@@ -61,6 +61,8 @@ transvectant によって明示する．Miniversal base は非被約で，二次
 は7次元，被約な二つの形式成分は次元11と2を持つ．さらに Jordanian 公式により，
 実際の左右 noetherian AS 正則代数の代数的1パラメーター族を構成する．
 この族では零と非零の二つの添字付き同型類が生じる．
+非零繊維の有限 thread の Hochschild 次元は $(1,1,0,4)$ であり，
+標準 tails の tilting を通じて，無標識の導来圏も古典 $V_5$ と非同値であることを示す．
 第一関係の行列式の微分が与える三変数五次式の局所座標も計算する．
 一般定理自体は既知であり，これらの具体的適用と計算の新規性は未確認である．
 全 AS locus，古典点を含まない成分，無標識圏の大域的分類は未完成である．
@@ -109,13 +111,19 @@ $(f,g,h)\in F_{10}\oplus F_6\oplus F_2$ に対する
 第~\ref{sec:jordanian} 節では正の filtration を構成し，
 任意の複素パラメーターで二次 Koszul，AS 型 $(4,4)$，左右 noetherian
 であることを証明する．非零パラメーターは互いに添字付き同型であり，
-古典代数とは同型でない．これは形式量子化の存在のみからの推論ではない．
+古典代数とは同型でない．第一関係の行列式も明示する．
+さらに第~\ref{sec:jordanian-invariants} 節は非零 thread の Hochschild 次元
+$(1,1,0,4)$ と形式剛性を証明する．既知の tails の tilting 理論を
+第~\ref{sec:as-tails} 節で適用し，標識を忘れた後でも古典圏と導来非同値であることを示す．
+これらは実際の複素繊維についての結果である．
 第一関係の行列式を用いる21次元の局所座標は
 第~\ref{sec:relation-net} 節で与える．
 
 以上は古典点の形式分類と一つの実際の代数的族の分類である．
 大域分類の到達基準は，全ての許容テンソルの存在と AS 性の必要十分条件，
 同型対応，境界・成分，標識忘却を証明することであり，その完成は主張しない．
+ただし標準 tails を全て保つ圏同値については，飽和性による復元
+（系~\ref{cor:marked-as-reconstruction}）が添字付き同型の分類との対応を与える．
 
 \subsection{先行研究と本稿の位置付け}
 
@@ -148,6 +156,8 @@ De Deken--Lowen の helix 変形比較 \cite{DeDekenLowen2011} を合成した�
 $V_5$ では polyvector の高次コホモロジーが消えることが決定的である．
 本稿は新しい formality 定理を主張せず，非被約基底・自然同型・trace を含む
 具体的な全形式モデルとその明示方程式を与える．
+一般の noetherian 標準 AS 型の tails の tilting は
+Efimov--Lunts--Orlov \cite[Proposition 8.21, Remark 8.23]{ELOIII} による．
 
 Jordanian の積の公式は Giaquinto--Zhang
 \cite[Theorem 2.6 とその直後]{GiaquintoZhang1998} の既知の universal deformation
@@ -162,6 +172,7 @@ AS 性・noetherian 性と添字付き同型の分類である．
 \input{sections/helix}
 \input{sections/numerics}
 \input{sections/definition}
+\input{sections/tails}
 \input{sections/tensor}
 \input{sections/classical_tensor}
 \input{sections/relation_net}
@@ -171,6 +182,7 @@ AS 性・noetherian 性と添字付き同型の分類である．
 \input{sections/formal_as}
 \input{sections/formal_poisson}
 \input{sections/jordanian}
+\input{sections/jordanian_invariants}
 
 \section{残る大域分類問題}
 \label{sec:open}
@@ -192,7 +204,8 @@ Artin 近傍での証明を一つの Zariski 開近傍の全ての点へ無条�
 Abel 圏同値と導来同値による分類を得る必要がある．
 形式比較で扱った自然同型の商と，異なる特殊繊維の同一視は別である．
 任意の Euler degree40 の非可換 minifold が本稿の標準型を持つかという
-認識問題も残る．既知の数値的 mutation 結果や古典点の形式比較を，
+認識問題も残る．Jordanian 圏と古典圏は Hochschild cohomology によって区別できたが，
+他の量子化同士の無標識同値類の分類は残る．既知の数値的 mutation 結果や古典点の形式比較を，
 これらの大域的主張の代用にはしない．
 
 \bibliographystyle{alpha}

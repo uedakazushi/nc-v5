@@ -181,25 +181,25 @@ top の自由加群を自明化すると，各 Frobenius pairing の行列式は
 パラメーター環上の代数の絶対大域次元と混同してはならない．
 
 \begin{corollary}[有限な二次表示]\label{cor:jordanian-relations}
-合成の順序で
+道の順序で $V_i=A^{\mathrm{cl}}_{i,i+1}$ と
 \[
 R_i^{\mathrm{cl}}=\ker\bigl(
-A^{\mathrm{cl}}_{i+1,i+2}\otimes A^{\mathrm{cl}}_{i,i+1}
-\longrightarrow A^{\mathrm{cl}}_{i,i+2}\bigr)
+V_i\otimes V_{i+1}\longrightarrow A^{\mathrm{cl}}_{i,i+2},\quad
+u\otimes v\longmapsto vu\bigr)
 \]
 と書く．下降冪を
 $H^{\underline n}=H(H-1)\cdots(H-n+1)$ とすると，族の二次関係は
 \begin{equation}\label{eq:jordanian-relations}
 \mathcal R_i(t)=
 \left(\sum_{n\geq0}\frac{t^n}{n!}
-       H^{\underline n}\otimes E^n\right)
+       E^n\otimes H^{\underline n}\right)
        \bigl(R_i^{\mathrm{cl}}\otimes\kk[t]\bigr)
 \end{equation}
 で与えられる．従って古典二次関係の基底から，係数の $t$ 次数が高々六である
 四周期の二次表示を直接生成できる．
 \end{corollary}
 \begin{proof}
-二次の積は古典の積に
+合成の順序 $V_{i+1}\otimes V_i$ では，二次の積は古典の積に
 $U_i(t)=\sum_n(-t)^nH^{\overline n}\otimes E^n/n!$ を前合成したものである．
 二つの tensor 因子上の作用は可換なので，二項展開から
 \[
@@ -207,11 +207,92 @@ U_i(t)^{-1}=\sum_{n\geq0}\frac{t^n}{n!}
 H^{\underline n}\otimes E^n
 \]
 を得る．両方とも第二因子上の $E$ の冪零性により有限な多項式である．
-従って合成の核は \eqref{eq:jordanian-relations} に等しい．
+従って合成の核は $U_i(t)^{-1}$ による古典の核の像である．
+これを道の順序 $V_i\otimes V_{i+1}$ に反転すると，
+$E^n$ は第一因子，$H^{\underline n}$ は第二因子に作用し，
+\eqref{eq:jordanian-relations} を得る．
 隣接表現の最高次数は六なので $E^7=0$ であり，次数の上限も従う．
 全関係がこの二次部分で生成されることは
 定理~\ref{thm:jordanian-as-family} による．
 \end{proof}
+
+\subsection{最初の二次関係の行列式}
+
+古典テンソルの座標では $V_0=F_4^*$，$V_1=F_2^*$ であった．
+以下では $e_i^{(d)}=x^{d-i}y^i$ と置き，$\SL_2$ 同変な自己双対写像
+\[
+s_d:F_d^*\longrightarrow F_d,\qquad
+(e_i^{(d)})^*\longmapsto(-1)^i\binom di e_{d-i}^{(d)}
+\]
+によって $V_0\otimes V_1$ を $F_4\otimes F_2$ と同定する．
+この写像は $H,E$ の作用を保つ．実際，双対表現上の生成元の行列は
+元の行列の負の転置であり，表示した $s_d$ はそれらを intertwine する．
+$e_i=e_i^{(4)}$，$q_j=e_j^{(2)}$ と略記する．
+
+式~\eqref{eq:classical-tensor} の最初の flattening の像は
+$F_4\otimes F_2$ の唯一の $F_4$ 成分であり，その最高重みベクトルは
+$e_0\otimes q_1-e_1\otimes q_0$ である．従って古典の関係空間の基底として
+\begin{equation}\label{eq:jordanian-classical-relations}
+r_k=-\frac{4-k}{4}e_{k+1}\otimes q_0
+       +\frac{2-k}{2}e_k\otimes q_1
+       +\frac{k}{4}e_{k-1}\otimes q_2,
+\qquad 0\leq k\leq4
+\end{equation}
+を取れる．範囲外の $e_i$ を含む項は零とする．これは下降作用素
+$f\otimes1+1\otimes f$ により
+$r_{k+1}=(f\otimes1+1\otimes f)r_k/(4-k)$ と生成される基底である．
+
+道の順序における逆 twist を $K_t=\sum_n t^nE^n\otimes H^{\underline n}/n!$
+と書く．$K_t r_0,\ldots,K_t r_4$ は $\mathcal R_0(t)$ の自由基底である．
+$z\in F_2^*$ の座標を $z(q_j)=z_j$ とし，写像
+\[
+\mathcal R_0(t)\longrightarrow F_4\otimes\kk[t],\qquad
+r\longmapsto(1\otimes z)(r)
+\]
+の行列を，この関係の基底と $e_0,\ldots,e_4$ に関して $M_t(z)$ とする．
+
+\begin{proposition}\label{prop:jordanian-net}
+上の基底では，最初の二次関係の net は
+\begin{equation}\label{eq:jordanian-net}
+M_t(z)=
+\begin{pmatrix}
+z_1-tz_0&\tfrac14z_2&-\tfrac12tz_2&\tfrac32t^2z_2&-6t^3z_2\\
+-z_0&\tfrac12z_1-\tfrac32tz_0&\tfrac12z_2&-\tfrac32tz_2&6t^2z_2\\
+0&-\tfrac34z_0&-\tfrac32tz_0&\tfrac34z_2&-3tz_2\\
+0&0&-\tfrac12z_0&-tz_0-\tfrac12z_1&z_2\\
+0&0&0&-\tfrac14z_0&-z_1
+\end{pmatrix}
+\end{equation}
+であり，その行列式は
+\begin{equation}\label{eq:jordanian-net-determinant}
+\det M_t(z)=-\frac38tz_0
+ (z_0z_2-z_1^2+tz_0z_1)
+ (z_0z_2-z_1^2+tz_0z_1+6t^2z_0^2)
+\end{equation}
+となる．特に古典点では行列式は恒等的に零であり，一般の $z$ で階数は $4$ である．
+一方，全ての $\lambda\ne0$ に対して $\det M_\lambda(z)$ は非零多項式である．
+\end{proposition}
+\begin{proof}
+$H(q_j)=(1-j)q_j$ および $E^n(e_p)=(p)^{\underline n}e_{p-n}$ を
+式~\eqref{eq:jordanian-classical-relations} と $K_t$ に代入する．
+$q_0$ 上では下降冪の次数二以上が消え，$q_1$ 上では正の次数が消え，
+$q_2$ 上では $(-1)^{\underline n}=(-1)^n n!$ となる．
+これにより式~\eqref{eq:jordanian-net} の各列が得られる．
+この $5\times5$ 行列の行列式を展開して因数分解すると
+\eqref{eq:jordanian-net-determinant} を得る．
+$t=0$，$z=(0,1,0)$ では対角行列
+$\operatorname{diag}(1,1/2,0,-1/2,-1)$ なので，古典の一般階数は $4$ である．
+また行列式の $z_0^3z_2^2$ の係数は $-3t/8$ であるから，
+全ての非零繊維でこの行列式は恒等的には消えない．
+\end{proof}
+
+\texttt{scripts/check\_jordanian.py} は，既存の古典テンソルの係数から
+最初の flattening の列空間を取り出し，$s_4\otimes s_2$ で移した空間が
+\eqref{eq:jordanian-classical-relations} の五次元空間と等しいことを有理数上で検証する．
+さらに四つの隣接表現の対で合成順序と道順序の反転，逆 twist の多項式恒等式，
+上の行列と行列式を厳密に検算する．有限範囲の Vandermonde 恒等式の点検も含むが，
+全ての次数における結合律と AS 正則性は上の証明による．
+行列式の零点集合を point module scheme と同定する主張はここでは行わない．
 
 \subsection{一次方向と非零繊維の同型類}
 
@@ -257,38 +338,16 @@ $\theta_c=c^H$ と書く．重みが整数なのでこれは平方根の選択�
 \]
 従って $\theta_c:A_\lambda\simeq A_{c\lambda}$ であり，非零繊維は全て同型である．
 
-非零繊維が古典繊維と同型であると仮定し，矛盾を導く．
-定理~\ref{thm:jordanian-as-family} により双対の成分は自由で，top pairing は完全である．
-その最初の四つの隣接空間と各 top line を自明化し，特殊繊維での自明化を
-固定済みのものに合わせると，積は通常の代数的なテンソル曲線
-\[
-\gamma:\mathbb A^1\longrightarrow\mathcal D^\circ,
-\qquad \gamma(0)=w_{\mathrm{cl}}
-\]
-を与える．全ての top trace が誘導する周期を使えば，
-$D(\gamma(\lambda))^!\simeq A_\lambda$ である．
-
-体上でも，二つの trace の系の比を頂点スカラーの漸化式
-$c_{i+4}/c_i=t_i$ で吸収できる．
-従って trace を忘れた添字付き代数同型があれば，対応する二つのテンソルは
-$\mathcal G$ の同じ軌道に属する．この点は
-定理~\ref{thm:formal-tensor-equivalence} の trace 忘却の議論と同じであり，
-そこでは $1+\mathfrak m$ を用いた箇所を今は $\kk^*$ とする．
-仮定と最初の段落により，$\gamma$ の全ての閉点の像は
-$\mathcal O=\mathcal G\cdot w_{\mathrm{cl}}$ に属する．
-
-線型代数群の軌道 $\mathcal O$ は局所閉であり，標数零なので滑らかである．
-テンソル空間のある開近傍で $\mathcal O$ を閉部分スキームとして見る．
-その ideal の $\gamma$ による引き戻しは全ての閉点で零であり，
-基底曲線は被約なので恒等的に零である．従って $0$ の近傍で $\gamma$ は
-スキームとして $\mathcal O$ へ因子化する．
-このため $\gamma'(0)\in T_{w_{\mathrm{cl}}}\mathcal O$ であり，
-系~\ref{cor:formal-tensor-hh} によりこの族の Kodaira--Spencer 類は零になる．
-これは命題~\ref{prop:jordanian-class} の非零性に反する．
+添字付き代数の同型は最初の二つの隣接空間 $V_0,V_1$ と
+関係空間 $R_0\subset V_0\otimes V_1$ の同型を誘導する．
+従って最初の net の行列は，$z$ の可逆な線型変換と，左右からの
+可逆な定数行列の積によって変換される．行列式が恒等的に零であることは
+この変換の不変量である．
+命題~\ref{prop:jordanian-net} により古典繊維では行列式が恒等的に零である一方，
+全ての非零繊維では非零多項式である．従って非零繊維は古典繊維と同型でない．
 \end{proof}
 
-ここで区別したのは，整数添字を保つ代数同型による二つの同型類である．
-無標識の $\qgr A_1$ と $\operatorname{coh}(V_5)$ の非同値や，
-導来圏の非同値までこの定理から結論してはいけない．
-一方で $A_1$ の存在・AS 正則性・noetherian 性は各複素繊維上で証明されており，
-形式的量子化の存在だけに留まる構成ではない．
+本節の行列式は添字付き同型類を直接区別する不変量である．
+標識を忘れた圏を区別するには別の不変量を用い，
+第~\ref{sec:jordanian-invariants} 節で Hochschild cohomology により
+非零 Jordanian 圏と古典圏の導来非同値を証明する．

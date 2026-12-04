@@ -24,7 +24,9 @@
 | 古典点の全次数形式分類 | `thm:formal-poisson-classification`。既知の大域formalityを適用し `Def ≃ [Jacobi_hat/exp(m sl2)]`。特殊繊維を固定した可換局所Artin基底、圏同値の自然同型類が射。選択に依存する同値。 |
 | 明示的な形式分類方程式 | `prop:obstruction-transvectants`, `cor:explicit-formal-model`。`F10⊕F6⊕F2` の21変数に `F12⊕F8⊕F0` の23二次式。Schur障害とPlücker射影の全係数を有理数で照合。実際のtensorへの全次数座標変換は未明示。 |
 | 非被約miniversal base | `cor:formal-hull-nonreduced`, `cor:formal-components`。二次nilradical7、被約形式成分は次元11のGrassmann錐と次元2のconic錐。gauge後もArtin冪零情報は必要。universal baseとはしない。 |
-| Jordanian代数的AS族 | `thm:jordanian-as-family`, `thm:jordanian-two-classes`。有限和の積、正の重みfiltrationで全複素fiberのAS/Koszul/左右noetherianを証明。添字付き同型類は古典と非零Jordanianの二つ。無標識qgrの非同値は未証明。 |
+| Jordanian代数的AS族 | `thm:jordanian-as-family`, `thm:jordanian-two-classes`。有限和の積、正の重みfiltrationで全複素fiberのAS/Koszul/左右noetherianを証明。添字付き同型類は古典と非零Jordanianの二つ。第一関係netとその行列式を明示。 |
+| 全noetherian型のtailsと標識復元 | `thm:as-tails-tilting`, `cor:marked-as-reconstruction`。既知ELO理論により四tailsはfull strong、Endは有限thread。全Aijの飽和性から標識を保つ圏同値とindexed同型の存在は同値。 |
+| Jordanian圏の非古典性と剛性 | `thm:jordanian-hochschild`：非零threadのHH次元 `(1,1,0,4)`。有限複体の収縮と階数により証明。HH2=0とDDL比較からthread・indexed AS・Grothendieck tails圏の形式剛性、tiltingとHH不変性から無標識qgr・導来圏も古典V5と非同値。 |
 | 第一関係の行列式による局所座標 | `prop:net-determinant-coordinate`, `prop:tensor-net-tangent`。net変形75、軌道54、det微分21。tensor一次商から三変数五次式へ同型。一般のdet表現は線束も持つので大域完全不変量とはしない。 |
 
 一般理論自体は既知。具体的適用・係数表示・非被約性・Jordanian族の先行性は未確認。
@@ -48,8 +50,9 @@
 23二次式のnilradicalの台・冪零指数・全ideal、二成分のscheme-theoreticな交差を求める。
 既存コードはdegree2と指定点のJacobianを計算するだけで、radical/saturation全体は未計算。
 形式モデルから実際のtensorへの量子化写像をできるだけ具体化する。
-Jordanianの明示関係を用い、point/line moduleなどqgrを区別する不変量を調べる。
-無標識圏の非古典性をindexed非同型から推測しない。
+Jordanianの無標識圏の非古典性はHHで判定できた。次はそのpoint/line moduleと、
+第一関係の行列式が定める直線・二つのconicの幾何を比較する。行列式の零点集合を
+point module schemeと未証明に同定しない。
 
 ### P3：全AS locusと標識忘却の分類
 

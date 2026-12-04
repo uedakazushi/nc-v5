@@ -1,0 +1,237 @@
+% !TeX root = ../nc-v5.tex
+\section{Jordanian 圏の Hochschild cohomology と剛性}
+\label{sec:jordanian-invariants}
+
+第~\ref{sec:jordanian} 節の族の有限 thread を
+\[
+ B_\lambda=\bigoplus_{0\leq i,j\leq3}(A_\lambda)_{ij}
+\]
+とする．本節では非零繊維の Hochschild cohomology を決定し，
+標識を忘れた圏も古典的な $V_5$ の圏とは異なることを示す．
+用いるのは有限自由な Hochschild 複体の消去であり，
+formality 同値による形式 Poisson 曲線の高次項を求める必要はない．
+この $V_5$ への適用と以下の数値的帰結の先行性は未確認である．
+
+\subsection{Aff 方向の一次微分}
+
+\begin{lemma}\label{lem:aff-poisson-cohomology}
+$v\ne0$ を $\operatorname{Aff}$ 成分の Poisson bivector とする．
+大域 Poisson 複体
+\[
+ \kk\xrightarrow{0}\mathfrak{sl}_2
+ \xrightarrow{[v,-]}V\xrightarrow{[v,-]}D
+\]
+の二つの非自明な微分の階数はそれぞれ $2,19$ である．
+従って，次数 $0,1,2,3$ の cohomology の次元は
+$(1,1,0,4)$ である．
+\end{lemma}
+\begin{proof}
+命題~\ref{prop:jordanian-class} の写像
+$\wedge^2\mathfrak{sl}_2\to V$ は非零かつ $\SL_2$ 同変である．
+従ってその像は $V\simeq F_{10}\oplus F_6\oplus F_2$ の $F_2$ 成分であり，
+$-H\wedge E$ の軌道は非零の冪零錐，すなわち
+$\operatorname{Aff}$ の非零アフィン錐である．
+二元形式の座標を用いて代表を $(f,g,h)=(0,0,x^2)$ と取れる．
+この点の $\mathfrak{sl}_2$ 軌道の接空間は
+$\langle x^2,xy\rangle$ なので，最初の階数は $2$ である．
+
+定理~\ref{thm:quadratic-jacobi-identification} によって
+式~\eqref{eq:obstruction-12}--\eqref{eq:obstruction-0} を
+自然な Jacobi 方程式の線型化に使える．上の代表での微分は
+\begin{align*}
+ \dot q_{12}&=60x^2\dot f,\\
+ \dot q_8&=-30\langle\dot f,x^2\rangle_2-44x^2\dot g,\\
+ \dot q_0&=560\langle x^2,\dot h\rangle_2.
+\end{align*}
+第一式が零なら $\dot f=0$，さらに第二式が零なら $\dot g=0$ である．
+$\dot h=ax^2+bxy+cy^2$ に対して
+$\langle x^2,\dot h\rangle_2=c$ なので，核は正確に
+$\dot f=\dot g=0$，$\dot h\in\langle x^2,xy\rangle$ となる．
+従ってこの微分の階数は $21-2=19$ である．
+Jacobi 写像 $q(\pi)=\tfrac12[\pi,\pi]$ の微分は $[v,-]$ なので，
+求める二つの階数が得られる．最後に
+$\dim(\mathfrak{sl}_2,V,D)=(3,21,23)$ を用いる．
+\end{proof}
+
+\subsection{有限自由複体から実際の繊維へ}
+
+\begin{theorem}\label{thm:jordanian-hochschild}
+任意の $\lambda\in\kk^*$ に対して
+\[
+ \dim_\kk\HH^n(B_\lambda)=
+ \begin{cases}
+  1&n=0,1,\\
+  0&n=2,\\
+  4&n=3,\\
+  0&n\geq4
+ \end{cases}
+\]
+である．
+\end{theorem}
+\begin{proof}
+$R=\kk[[t]]$，$K=\kk((t))$ とし，Jordanian 族の有限 thread を
+$R$ へ基底変換した代数を $B_R$ と書く．四つの冪等元は積の変形で
+保たれるので，$S=\bigoplus_{i=0}^3Re_i\subset B_R$ を固定できる．
+また $J=\bigoplus_{i<j}e_jB_Re_i$ は augmentation $B_R\to S$ の核である．
+$S$ は $R$ 上 separable であり，各 $e_jJe_i$ は有限自由である．
+従って normalized relative bar resolution は
+$B_R$ の projective な $B_R$-bimodule resolution であり，
+その cochain 複体は
+\begin{equation}\label{eq:jordanian-relative-cochains}
+ C_R^n=\Hom_{S\text{-}S}(J^{\otimes_S n},B_R),\qquad n\geq0,
+\end{equation}
+となる．$n=0$ では $J^{\otimes_S0}=S$ とする．
+各項は有限自由 $R$-加群である．
+合成可能な radical 成分は四頂点の添字を毎回狭義に増加させるため，
+$J^{\otimes_S n}=0$ for $n>3$ である．
+従ってこれは次数 $0,1,2,3$ の有限複体である．
+体上への基底変換後には通常の Hochschild cohomology を計算する．
+
+基底加群の古典的な同定を使い，その微分を
+$d(t)=d_0+t d_1+t^2d_2+\cdots$ と書く．
+次数零の Hochschild 複体には単位 $1$ が恒久的な cycle として含まれる．
+特殊繊維の cohomology は
+\[
+ \dim\HH^\bullet(B^{\mathrm{cl}})=(1,3,21,23)
+\]
+である．$d_0$ の可逆な行列成分を消去して contractible な二項直和因子を
+取り除くと，$C_R^\bullet$ と homotopy 同値な有限自由複体
+\begin{equation}\label{eq:jordanian-minimal-complex}
+ M^\bullet:
+ R\xrightarrow{0}R^3\xrightarrow{D^1(t)}R^{21}
+                  \xrightarrow{D^2(t)}R^{23}
+\end{equation}
+が得られ，その全ての微分の成分は $(t)$ に属する．
+ここで $M^0$ の基底は単位 $1$ を表すように取る．
+
+この消去の二つの性質を説明する．まず，$C_R^0$ の基底の最初に $1$ を取り，
+その零列を使わずに消去すれば，残った $M^0=R$ 上の微分は厳密に零である．
+次に，特殊繊維上で cycle の代表を選び，boundary とその逆像を対にして
+分裂させると，消去後の微分の $t$ の係数は $d_1$ が
+$H^\bullet(C_R/t,d_0)$ に誘導する写像である．
+これは，$d_0$ の contractible な対を消去する際の補正項が，
+cohomology 上では二次以上の $t$ を含むことから従う．
+
+積の一次項を $m_1$ とすると，この誘導写像は Hochschild cohomology 上の
+Gerstenhaber 括弧 $[m_1,-]$ である．
+命題~\ref{prop:jordanian-class} と第~\ref{sec:formal-poisson} 節の
+Gerstenhaber 構造を保つ HKR 比較により，これは
+$v=-H\wedge E$ に対する $[v,-]$ となる．
+従って補題~\ref{lem:aff-poisson-cohomology} から
+\[
+ \rank_\kk\bigl(t^{-1}D^1(t)\bmod t\bigr)=2,
+ \qquad
+ \rank_\kk\bigl(t^{-1}D^2(t)\bmod t\bigr)=19.
+\]
+$K$ 上の階数を $r_1,r_2$ と書くと，非零な minor は $K$ 上でも
+非零なので $r_1\geq2$，$r_2\geq19$ である．
+一方，$D^2D^1=0$ より $r_1+r_2\leq21$ である．
+従って $r_1=2$，$r_2=19$ であり，
+式~\eqref{eq:jordanian-minimal-complex} の $K$ 上の cohomology は
+次数の順に $(1,1,0,4)$ 次元となる．
+この議論は，無限スペクトル系列の収束や高次微分の消滅を仮定していない．
+
+最後に形式 generic fiber を実際の繊維に同定する．
+定理~\ref{thm:jordanian-two-classes} の Cartan 変換は任意の拡大体上でも
+定義でき，$H$ の重みは整数である．従って $c=t^{-1}$ を取ると
+\[
+ \theta_{t^{-1}}:B_R\otimes_R K\xrightarrow{\sim}B_1\otimes_\kk K
+\]
+を得る．有限複体~\eqref{eq:jordanian-relative-cochains} は体の拡大と可換なので，
+$\HH^n(B_1)\otimes_\kk K\simeq\HH^n(B_1\otimes_\kk K)$ である．
+これで $B_1$ の次元が決まり，さらに全ての非零 $B_\lambda$ が同型であることから
+結論を得る．$n\geq4$ の消滅は同じ relative 複体の長さによる．
+\end{proof}
+
+\subsection{形式剛性と標識を忘れた圏}
+
+\begin{corollary}\label{cor:jordanian-formal-rigidity}
+$\lambda\ne0$ とする．可換局所 Artin $\kk$-代数上の，特殊繊維への同定を
+固定した有限自由な単位的代数 $B_\lambda$ の変形は，全て定数変形と同型である．
+この同型は特殊繊維上恒等に取れる．
+\end{corollary}
+\begin{proof}
+基底の極大 ideal を $\mathfrak m$ とし，$\mathfrak m$ の冪について帰納する．
+前の商で積を定数にした後，次の商での積との差は
+$\mathfrak m^r/\mathfrak m^{r+1}$ に値を持つ normalized Hochschild
+$2$-cocycle である．定理~\ref{thm:jordanian-hochschild} の
+$\HH^2(B_\lambda)=0$ により，これは coboundary である．
+対応する $1$-cochain による，恒等にその ideal の元を加えた基底変換で
+差を消せる．$\mathfrak m$ は冪零なので帰納は有限回で終了する．
+\end{proof}
+
+この剛性は変形の同型類についての主張である．
+$\HH^1(B_\lambda)$ は一次元なので，変形 groupoid の自己同型を
+消して一点の groupoid と同一視する主張ではない．
+無限 $\mathbb Z$-代数と Grothendieck 圏への帰結には，次の比較を用いる．
+
+\begin{corollary}[Jordanian AS 点の形式剛性]
+\label{cor:jordanian-as-rigidity}
+$\lambda\ne0$ とし，$\mathcal C_\lambda=\operatorname{QMod}(A_\lambda)$ と置く．
+特殊繊維への同定を固定した可換局所 Artin $\kk$-代数上で，
+$A_\lambda$ の成分ごとに flat な添字付き線型変形は，
+全て自明変形と添字付き同型である．
+また $\mathcal C_\lambda$ の flat な Abel 圏変形は全て自明変形と同値である．
+ここでも剛性は対象の同型類について述べ，自己同型を捨てない．
+\end{corollary}
+\begin{proof}
+補題~\ref{lem:as-tails-saturation} により，$\mathcal E_i=\pi P_i$ の
+canonical directed Hom algebra は $A_\lambda$ である．
+Noetherian 性の下で tails topology の商は通常の torsion 商と一致する
+\cite[Section 3.3, Lemma 3.8]{DeDekenLowen2011}．
+従って $\mathcal C_\lambda=\operatorname{QMod}(A_\lambda)$ という表示が，
+同文献の Definition 3.14 の $\mathbb Z$-generating 条件を与える．
+
+\cite[Theorems 8.13--8.14]{ELOIII} により，全ての標準 tails は
+geometric helix をなし，各 thread は $D(\mathcal C_\lambda)$ の
+compact generators である．同定理の dg bimodule による非有界導来同値が，
+四項の thread を有限 thread algebra の標準 projectives に移すからである．
+Mutation の shift の規約を合わせれば
+\cite[Definition 5.12]{DeDekenLowen2011} の $(4,4)$-helix となる．
+基礎体上では対象と Hom の flatness は自動的であり，geometricity は
+必要な順方向の $\Ext^{1,2}$ 消滅を与える．
+従って，添字を反転して同文献の規約に合わせ，
+\cite[Theorems 4.5, 5.15]{DeDekenLowen2011} を適用すると
+\[
+ \Def_{\mathrm{ab}}(\mathcal C_\lambda)
+ \simeq\Def_{\mathrm{lin}}(A_\lambda)
+ \simeq\Def_{\mathrm{lin}}(B_\lambda)
+\]
+を得る．右端の対象の剛性は系~\ref{cor:jordanian-formal-rigidity} で示した．
+中央では異なる整数添字の対象は同型でないので，特殊繊維への同定と整合する
+圏同値を添字を固定した代数同型として表せる．これで両方の結論を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:jordanian-tails-nonclassical}
+$\lambda\ne0$ に対して
+\[
+ D^b(\qgr A_\lambda)\not\simeq D^b(\operatorname{coh}V_5)
+\]
+である．ここでは $\kk$-線型三角圏同値を考え，helix の標識を保つことは
+要求しない．特に $\qgr A_\lambda$ と $\operatorname{coh}V_5$ の間に
+$\kk$-線型 Abel 圏同値は存在しない．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:jordanian-as-family} により $A_\lambda$ は
+noetherian な標準 AS 型に属する．
+定理~\ref{thm:as-tails-tilting} を適用すると，四つの tails の直和は
+tilting object であり，その endomorphism algebra は $B_\lambda$ である．
+従って $D^b(\qgr A_\lambda)\simeq D^b(\operatorname{mod}\text{-}B_\lambda)$
+となる．古典側には標準 full strong collection による同様の同値がある．
+
+両 thread は有限次元の directed algebra であり，上の有限な relative bar
+resolution により大域次元は高々 $3$ である．
+仮に表示した三角圏同値があれば，regular module の像は
+他方の代数上の tilting complex となる．
+その dg endomorphism algebra の cohomology は次数零にのみあり，
+元の thread algebra に同型である．従ってこの dg algebra はその次数零の
+cohomology と quasi-isomorphic であり，両 thread の derived Morita 同値が得られる．
+ここでは仮定した三角圏同値自体に dg lift を要求する必要はない．
+Hochschild cohomology の derived Morita 不変性
+\cite[\S4.6]{KellerDerivedInvariance} により，両者の Hochschild
+cohomology は同型でなければならない．
+しかし $\dim\HH^2(B^{\mathrm{cl}})=21$ に対し
+$\HH^2(B_\lambda)=0$ であり，矛盾する．
+Abel 圏同値があれば bounded derived category の同値も誘導されるため，
+最後の主張も従う．
+\end{proof}

@@ -99,7 +99,7 @@ Corollary `cor:formal-hull-nonreduced` では、自然 Jacobi ring の原点の�
 
 Corollary `cor:first-order-integrability` は、一次類が二次の延長を持つことと、Poisson であることと、ある全次数形式変形を持つこととの同値を述べる。任意の既存高次 truncation が延長可能という強い主張ではない。
 
-未解決として分けるものは、一般の形式クラスの有限型基底上への代数化、一般の Poisson クラスに対応する明示的乗法、可換点を通らない成分、標識を忘れた大域分類である。一方、個別の Jordanian 族は `jordanian.tex` で有限和の積として構成し、全複素繊維の AS/Koszul/noetherian 性を別に直接証明している。これは大域 formality だけから得た結論ではない。同族の添字付き同型類の判定と、helix を忘れた `qgr`・導来圏の同値は分け、後者は未判定とする。
+未解決として分けるものは、一般の形式クラスの有限型基底上への代数化、一般の Poisson クラスに対応する明示的乗法、可換点を通らない成分、標識を忘れた大域分類である。一方、個別の Jordanian 族は `jordanian.tex` で有限和の積として構成し、全複素繊維の AS/Koszul/noetherian 性を別に直接証明している。これは大域 formality だけから得た結論ではない。同族の添字付き同型類は第一関係のdetで判定する。無標識の `qgr`・導来圏も、別証明 `jordanian_invariants.tex` の実際のHH次元 `(1,1,0,4)` と `tails.tex` のtiltingにより古典V5と非同値と判定した。
 
 ## 5. 第一関係 net の局所座標との関係
 
@@ -114,4 +114,4 @@ formality による Jacobi miniversal base の同定は存在定理である。�
 1. 上の V5 への formality 適用、具体的 Jacobi miniversal base、および非被約性の帰結が既に明記された文献の有無。
 2. Loginov–Orlov の minifold 論文本文との重複。現行の `notes/literature.md` と同じく abstract のみ確認済みで、本文未確認を維持する。
 3. 今回証明した全 Artin tensor/AS 比較、trace と `K_1` の処理、第一関係 net の quintic 局所座標の既出性。具体的な座標における formality 同値の記述も別に調べる。
-4. 一般の形式変形の代数化と具体的 quantum determinant の構成。既に構成した Jordanian 族だけで全 Poisson 成分や全 AS locus を尽くすとは扱わず、その V5 への適用の先行性と、標識を忘れた同値を調べる。
+4. 一般の形式変形の代数化と具体的 quantum determinant の構成。既に構成した Jordanian 族だけで全 Poisson 成分や全 AS locus を尽くすとは扱わず、その V5 への適用とHH計算の先行性、他の量子化との標識を忘れた同値を調べる。

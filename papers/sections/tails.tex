@@ -1,0 +1,135 @@
+% !TeX root = ../nc-v5.tex
+\section{標準 tails の tilting と有限 thread}
+\label{sec:as-tails}
+
+本節は，可換標準点の形式近傍に限らない．
+定義~\ref{def:as-v5} を満たす任意の左右 noetherian な代数について，
+標準 tails がその導来圏を生成することを確認する．
+これは幾何的 $\mathbb Z$-代数に関する既知の一般定理の適用である．
+とくに，有限 thread の不変量を無標識の圏の不変量へ移すために，
+tails の飽和性と導来同値の向きを明記する．
+
+\begin{lemma}[標準 projective の飽和性]\label{lem:as-tails-saturation}
+$A\in\mathfrak A_5^{\mathrm{noeth}}$ とする．全ての $i,j\in\mathbb Z$ について，
+自然な写像
+\[
+ A_{ij}=\Hom_{\Gr A}(P_i,P_j)
+ \longrightarrow\Hom_{\qgr A}(\pi P_i,\pi P_j)
+\]
+は同型であり，これらの同型は合成と両立する．
+\end{lemma}
+\begin{proof}
+有限次元右加群 $L$ は単純加群 $S_k$ を組成因子に持つ有限長加群である．
+AS 条件と組成列に関する帰納から
+\[
+ \Hom_A(L,P_j)=\Ext_A^1(L,P_j)=0
+\]
+を得る．特に $P_j$ は非零の有限次元部分加群を持たない．
+一つの torsion 元が生成する部分加群は，添字が上にも下にも有界で，
+局所有限性により有限次元である．従って $P_j$ の torsion 部分も零である．
+
+有限生成 torsion 加群は有限次元なので，$P_i$ の部分加群 $M$ で
+$P_i/M$ が torsion となるものに対し，ある $n$ について
+$(P_i)_{\leq n}\subset M$ である．従って Serre 商の Hom の公式
+\cite[Section 6, Definition 6.2 の直後]{ELOIII} は
+\[
+ \Hom_{\qgr A}(\pi P_i,\pi P_j)
+ =\varinjlim_{n\to-\infty}
+       \Hom_A((P_i)_{\leq n},P_j)
+\]
+となる．短完全列
+$0\to(P_i)_{\leq n}\to P_i\to P_i/(P_i)_{\leq n}\to0$
+に $\Hom_A(-,P_j)$ を適用する．商は有限次元なので上の二つの消滅が使え，
+各制限写像
+$\Hom_A(P_i,P_j)\to\Hom_A((P_i)_{\leq n},P_j)$ は同型である．
+これらは自然な制限写像なので，極限で得られる同型も合成を保つ．
+\end{proof}
+
+\begin{theorem}[標準 tails の tilting]\label{thm:as-tails-tilting}
+$A\in\mathfrak A_5^{\mathrm{noeth}}$ とし，$\mathcal E_i=\pi P_i$ と置く．
+任意の連続する四項
+\[
+ (\mathcal E_r,\mathcal E_{r+1},\mathcal E_{r+2},\mathcal E_{r+3})
+\]
+は $D^b(\qgr A)$ の full strong exceptional collection である．
+特に $T=\bigoplus_{i=0}^3\mathcal E_i$ と置くと，
+\begin{equation}\label{eq:as-tails-thread-end}
+ B_A:=\End_{\qgr A}(T)
+ \simeq\bigoplus_{0\leq i,j\leq3}A_{ij}
+\end{equation}
+であり，右辺の積は $A$ の射の合成から誘導される．
+さらに，右 $B_A$ 加群の圏を $\operatorname{mod}\!\text{-}B_A$ と書くと，
+\begin{equation}\label{eq:as-tails-derived-equivalence}
+ \mathbf R\Hom(T,-):D^b(\qgr A)
+ \xrightarrow{\ \sim\ }
+ D^b(\operatorname{mod}\!\text{-}B_A)
+\end{equation}
+は標準の dg enhancement と両立する導来同値である．
+\end{theorem}
+\begin{proof}
+本稿の右加群の規約は，\cite[Definitions 6.1--6.4]{ELOIII} の
+$\operatorname{Mod}\!\text{-}A=\operatorname{Fun}(A^{\mathrm{op}},\kk\text{-}\mathrm{Vect})$，
+$P_i=\Hom_A(-,i)$ と同じである．同文献では正の向きとは
+$A_{ij}=0$ for $i>j$ を意味し，torsion の方向も $i\to-\infty$ である．
+
+$A$ は Koszul で大域次元が四であり，AS--Gorenstein 条件から
+その二次双対は長さ四の Frobenius $\mathbb Z$-代数である．
+二次双対の添字の向きの規約を合わせて
+\cite[Proposition 6.7]{ELOIII} を適用すると，$A$ は co-Koszul でもある．
+従って \cite[Definition 8.12]{ELOIII} の意味で
+周期四の geometric $\mathbb Z$-代数である．
+この段階では一次生成空間の次元が一定であることを仮定しない．
+
+\cite[Theorem 8.14, Proposition 8.21]{ELOIII} により，連続する四つの
+$\pi P_i$ は $\operatorname{Perf}(\operatorname{QMod}A)$ の
+full strong exceptional collection であり，その自己準同型代数は
+対応する有限 thread である．添字を平行移動して任意の $r$ に適用できる．
+有限 thread の同定は補題~\ref{lem:as-tails-saturation} の自然な写像に一致する．
+
+Noetherian 性により有限生成加群の部分加群は有限生成であるから，
+$A$ は \cite[Definition 6.8]{ELOIII} の意味で coherent であり，
+coherent 加群は有限生成加群と一致する．
+また有限生成 torsion 加群は有限次元であるため，同文献の
+$\operatorname{qmod}A$ は本稿の $\qgr A$ と一致する．
+従って \cite[Remark 8.23]{ELOIII} により
+\[
+ \operatorname{Perf}(\operatorname{QMod}A)
+ =D^b_{\qgr A}(\operatorname{QMod}A)
+ \simeq D^b(\qgr A).
+\]
+ここで中央はコホモロジーが $\qgr A$ に属する有界導来部分圏である．
+これで例外列の fullness と strongness を得る．
+
+最後に同値の左右を明示する．$e_i\in B_A$ を
+$\mathcal E_i$ への射影とすると
+\[
+ e_jB_Ae_i=\Hom(\mathcal E_i,\mathcal E_j)=A_{ij}.
+\]
+$\Hom(T,F)$ には $f\cdot b=f\circ b$ という前合成による右 $B_A$ 作用がある．
+従って tilting functor の標的は式~\eqref{eq:as-tails-derived-equivalence}
+に書いた右加群の導来圏であり，$B_A^{\mathrm{op}}$ ではない．
+左加群の規約を用いる場合には $B_A^{\mathrm{op}}$ の左加群と書き換える．
+同文献の Theorem 8.14 の証明は同値を dg bimodule で構成している．
+また上の full strong collection 自体が通常の tilting 構成を与えるので，
+この同値は自然な dg enhancement に持ち上がる．
+\end{proof}
+
+この結果により，有限 thread の $\HH^\bullet(B_A)$ は
+$D^b(\qgr A)$ の標準 enhancement の Hochschild コホモロジーとして解釈できる
+\cite[Section 4.6]{KellerDerivedInvariance}．
+従って，二つの有限 thread の Hochschild コホモロジーが異なれば，
+それらに対応する無標識の $\kk$ 線型 Abel 圏 $\qgr A$ は同値でない．
+この帰結では，同値が四つの標準 tails を保つことを仮定する必要はない．
+
+\begin{corollary}[標識からの復元]\label{cor:marked-as-reconstruction}
+$A,A'\in\mathfrak A_5^{\mathrm{noeth}}$ が添字付き同型であるための必要十分条件は，
+$\qgr A$ と $\qgr A'$ の間に，全ての標準 tails の同型類を添字通りに保つ
+$\kk$ 線型 Abel 圏同値が存在することである．
+\end{corollary}
+\begin{proof}
+添字付き同型は加群圏とその torsion 商の同値を誘導し，標準 tails を保つ．
+逆に，圏同値の下で各標準 tail の同型を一つずつ選ぶ．
+補題~\ref{lem:as-tails-saturation} により，これらは各 $A_{ij}$ と $A'_{ij}$ の
+線型同型を誘導する．圏同値が合成と単位を保つので，これらは添字付き代数同型をなす．
+同型の選択による頂点スカラーの差は，同型類の存在に影響しない．
+\end{proof}

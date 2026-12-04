@@ -79,9 +79,23 @@ scheme-theoretic交差。現行コードは全radical/saturationを計算して�
 各HomでEは冪零なので多項式族になる。filtration `4(j-i)−Hweight` は正で、
 随伴次数付きは古典代数。この有限filtrationとbar複体が全複素fiberの
 Koszul/AS/左右noetherianを証明する。一次類は `−H∧E≠0`。
-Cartan scalingで非零fiberは互いに同型。もし古典と同型なら全curveがsmooth orbitへ
-因子化して一次類が零となるので、非零fiberは古典とindexed非同型。
-この非同型をqgr/derivedの非同値へ拡張するには別の不変量が必要。
+Cartan scalingで非零fiberは互いに同型。第一関係のdetは
+`−3t z0/8 · (Q+t z0z1) · (Q+t z0z1+6t²z0²)`、`Q=z0z2−z1²`。
+古典で恒等零、非零fiberで非零なのでindexed非同型を直接検出する。
+係数 `z0³z2²` は `−3t/8`。道順序の逆twistは `E^n⊗H^(falling n)` であり、
+合成順序の `H^(falling n)⊗E^n` と取り違えない。`check_jordanian.py` が全行列を照合する。
+
+無標識の非古典性も主稿 `jordanian_invariants.tex` で証明した。
+Aff代表 `(f,g,h)=(0,0,x²)` でJacobi微分rank19、sl2軌道rank2。
+四頂点relative normalized Hochschild complexは次数0..3で有限自由。
+単位を残して古典微分の可縮部分を消去するとrank `(1,3,21,23)` の最小複体となり、
+そのgeneric二微分rankは少なくとも2と19、和は21以下なのでちょうど2と19。
+Cartan scalingでgeneric fiberをB1へ移し、実際のHH次元 `(1,1,0,4)` を得る。
+これは750×233等の全Hochschild行列を直接計算した結果ではなく、有限複体と一次項の証明である。
+HH2=0から有限threadは形式剛性を持つ。非零点の標準tailsへDDLを再適用し、
+indexed AS変形とGrothendieck tails圏のAbel変形も形式剛である。HH1=1の自己同型は残る。
+ELOのtails theoremにより無標識のqgr・導来圏も古典圏と非同値となる。
+
 
 大きいGrassmann側の候補入力はF6内の二次元pencil。
 Beauvilleの行列式表示は平面五次曲線Cとdegree5のH0=0の線束Lを含むため、
@@ -96,7 +110,8 @@ detだけから一般netを復元しない。AS条件がLと残りの関係を�
 ## 6. 定義・先行性・依存
 
 `A_5` は標準二次Koszul AS型。一般のnoetherian性は未決なので三様体には
-`A_5^noeth` を用いる。qgrからのindexed復元には飽和性と標準tailsを追う必要がある。
+`A_5^noeth` を用いる。全標準tailsを保つqgr同値からは、AS Ext^0,1消滅による
+飽和性を使ってindexed algebraを復元できる（主稿 `cor:marked-as-reconstruction`）。
 Euler degree40の内在的minifoldとの比較は標準threadの存在を含む。
 一周期graded表示は現行矢次元と一致しないが、別偏極・Veroneseによる表示を排除しない。
 

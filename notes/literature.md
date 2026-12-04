@@ -213,7 +213,7 @@ Anthony Giaquinto, James J. Zhang, *Bialgebra actions, twists, and universal def
 
 **一次本文確認済み**：arXiv 版 Theorem 1.3、Theorem 2.6 と直後の `n=2` の場合（pp. 15–16）。`[H,E]=E` の二次元可解 Lie 代数について、rising factorial を用いる quasi-exponential formula が得られる。本稿の符号は `t -> −t` に対応する。この公式そのものは既知である。
 
-`jordanian.tex` は標準 helix の SL2 線型化に適用し、各 Hom 上の `E` の冪零性から積を有限和とする。結合律は Vandermonde 恒等式で直接確認する。Theorem `thm:jordanian-as-family` は `H=h/2`、filtration `4deg−Hwt` の随伴次数付き代数が古典モデルとなることを使い、全複素繊維の AS `(4,4)`、Koszul、左右 noetherian 性を証明する。Proposition `prop:jordanian-class` の KS 類は `−H∧E≠0` で Aff 成分に属する。Theorem `thm:jordanian-two-classes` の二つの添字付き同型類の主張と、helix を忘れた `qgr` の同値判定は分け、後者は未判定とする。この V5 への適用と正則性の明示化の先行性は未確認である。
+`jordanian.tex` は標準 helix の SL2 線型化に適用し、各 Hom 上の `E` の冪零性から積を有限和とする。結合律は Vandermonde 恒等式で直接確認する。Theorem `thm:jordanian-as-family` は `H=h/2`、filtration `4deg−Hwt` の随伴次数付き代数が古典モデルとなることを使い、全複素繊維の AS `(4,4)`、Koszul、左右 noetherian 性を証明する。Proposition `prop:jordanian-class` の KS 類は `−H∧E≠0` で Aff 成分に属する。Theorem `thm:jordanian-two-classes` は第一netのdetで添字付き同型類を判定する。無標識qgr・導来圏も、別証明 `cor:jordanian-tails-nonclassical` のHH比較で古典V5と非同値と判定した。この V5 への適用と正則性の明示化の先行性は未確認である。
 
 ## 8. 文献間で合わせる規約
 
@@ -230,3 +230,24 @@ Konstantin Loginov, Dmitri Orlov, *Non-commutative Fano varieties and three-dime
 先行性の確認では、(i) V5 型 AS-regular Z-algebra の大域分類、(ii) `5×3×5×7` tensor の既存分類と regular locus、(iii) 自然 Jacobi ideal の非被約性・二次冪零7次元、(iv) 今回証明した全 Artin tensor/AS/Poisson 比較の既出性、(v) 第一関係 net の quintic 局所座標、(vi) Jordanian 族の V5 への適用を対象とする。一般の形式クラスの代数化と、可換点を通らない成分・標識忘却を含む全分類は未解決である。
 
 標準古典モデルの構成、full very strong 性、AS/Koszul/noetherian 性、qgr 再構成、De Deken–Lowen の比較と大域 formality を V5 へ適用する部分は、既知一般理論に基づく。Poisson の被約分類と Jordanian 公式も既知であり、これらを新規の大域分類と呼ばない。主稿に加えた具体的な比較・座標・正則性の証明が既出でないことはまだ確認していない。今回の検索で smooth V5 型 AS-regular Z-algebra の大域分類定理を一次本文で確認できていないことは、そのような先行研究の不存在を意味しない。
+
+
+## 8. 全noetherian AS型のtailsと導来同値
+
+Efimov–Lunts–Orlov, *Deformation theory of objects in homotopy and derived categories III: abelian categories*, Advances in Mathematics **226** (2011), no.5,3857–3911, DOI [10.1016/j.aim.2010.11.003](https://doi.org/10.1016/j.aim.2010.11.003), [arXiv:math/0702840v3](https://arxiv.org/abs/math/0702840) を一次本文で確認した。
+
+- §6の正の向き・反変module・torsion方向は本稿と一致。二次双対は添字方向だけを合わせる。
+- Proposition6.7：Koszulかつ有限大域次元の下でGorenstein、co-Koszul、Frobenius dualは同値。
+- Definition8.12：Koszul・co-Koszul・大域次元nがgeometric Z-algebra of period n。
+- Theorem8.14、Proposition8.21：標準tailsの連続n項はfull strongで、自己準同型代数は有限thread。導来同値はdg bimoduleで構成される。
+- Remark8.23：coherentならPerf(QMod A)=D^b(qmod A)。本稿はnoetherianなのでcoherent、有限生成torsionは有限次元、qmod=qgrとなる。
+
+主稿 `tails.tex` はこの一般定理を全ての標準型 `A_5^noeth` へ適用する。
+ASのExt^0,1消滅から `Aij=Hom_qgr(Ei,Ej)` の飽和性も直接証明し、標準tailsを保つ圏同値とindexed同型の存在を同値にした。無標識分類全体の完成は意味しない。
+
+
+## 9. Jordanian圏の実際のHochschild次元
+
+主稿 `jordanian_invariants.tex` は、Aff方向の一次微分階数 `(2,19)` を明示transvectantから直接証明し、有限自由relative Hochschild複体を単位を保って消去する。generic fiberの階数和によりHH次元 `(1,1,0,4)` が強制され、Cartan scalingにより実際の非零複素fiberへ移る。全形式quantization写像やその高次Poisson曲線の明示には依存しない。これとELOのtiltingを使って、無標識のqgrおよび導来圏も古典V5とは非同値と判定する。一般の無標識分類は未完成。この具体的な族とHH計算の先行性は未確認。
+
+非零Jordanian点でも、飽和性・通常のtails商・ELOのgeometric helixとcompact生成からDDLのTheorems4.5/5.15を再適用できる。`cor:jordanian-as-rigidity` は有限threadのHH2=0を、indexed AS変形とGrothendieck tails圏のAbel変形の形式剛性へ移す。HH1=1の自己同型は残る。

@@ -20,7 +20,8 @@
 | 全形式分類 | 特殊繊維を固定した圏論的変形は、21変数・23二次式のJacobi完備錐の `exp(m sl2)` 商。既知formalityとDDL比較の適用。 |
 | 明示方程式 | 二元形式 `f∈F10, g∈F6, h∈F2` に対する `q12=q8=q0=0`。係数は主稿、全行列照合はコードに収録。 |
 | 非被約構造 | miniversal baseの二次nilradicalは7次元。被約形式成分はGrassmann錐の11次元とconic錐の2次元。 |
-| Jordanian族 | 有限和の積を持つ多項式族。全複素fiberがAS/Koszul/左右noetherian。添字付き同型類は古典と非零の二つ。 |
+| Jordanian族 | 有限和の積を持つ多項式族。全複素fiberがAS/Koszul/左右noetherian。添字付き同型類は古典と非零の二つ。第一関係のnetと行列式を明示。 |
+| 無標識圏と剛性 | 全noetherian標準AS型の四tailsはtilting。非零Jordanian threadのHHは `(1,1,0,4)`、HH2=0とDDL比較からAS点・Grothendieck tails圏の形式剛性。無標識のqgr・導来圏も古典V5と非同値。 |
 | 三変数五次式の局所座標 | 第一関係netのdet微分が21次元の一次商と同型。一般の行列式表示の大域分類には線束の情報も必要。 |
 
 射は圏同値の自然同型類である。strict代数同型groupoidを同じものとはしない。
@@ -47,6 +48,7 @@ python scripts/check_classical_tensor.py
 python scripts/check_poisson.py
 python scripts/check_tensor_obstruction.py
 python scripts/check_relation_net.py
+python scripts/check_jordanian.py
 ```
 
 LuaLaTeX、LuaTeX-ja、BibTeX、latexmkを備えたTeX環境では次で組版する。
