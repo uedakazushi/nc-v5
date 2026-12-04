@@ -1,0 +1,275 @@
+% !TeX root = ../nc-v5.tex
+\section{可換標準点の全次数形式分類}
+\label{sec:formal-poisson}
+
+本節では，可換局所 Artin $\kk$-代数 $(\Lambda,\mathfrak m)$ 上で
+特殊繊維への同定を固定する．射は節~\ref{sec:deformations} と同じく
+圏同値の自然同型類とする．大域 formality を使うと，
+一次・二次の比較を全次数の比較へ進められる．以下は既知の一般定理の
+$V_5$ への適用であり，新しい formality 定理とは位置付けない．
+
+\subsection{制御 dg Lie 代数}
+
+次数 $-1\leq i\leq2$ に
+\[
+ \mathfrak p_X^i=H^0(X,\wedge^{i+1}T_X),\qquad d=0
+\]
+を置き，他の次数を零とする．括弧は Schouten 括弧である．
+従って，次数の順に
+\begin{equation}\label{eq:global-polyvector-dglie}
+ \mathfrak p_X=(\kk,\mathfrak{sl}_2,V,D),\qquad
+ V=H^0(X,\wedge^2T_X),\quad D=H^0(X,\wedge^3T_X),
+ \quad (\dim V,\dim D)=(21,23).
+\end{equation}
+ここで $H^0(T_X)=\mathfrak{sl}_2$ は $\operatorname{Aut}(X)^0=
+\operatorname{PGL}_2$ の Lie 代数である．次数 $-1$ の成分は定数関数であり，
+$\mathfrak p_X$ の中心に含まれる．
+
+\begin{proposition}[大域 formality の適用]
+\label{prop:global-formality-v5}
+Hochschild cochain を Gerstenhaber 括弧で dg Lie 代数にすると，
+\[
+ C^\bullet(B^{\mathrm{cl}},B^{\mathrm{cl}})[1]
+ \simeq \mathfrak p_X
+\]
+は dg Lie 代数のホモトピー圏で同型である．単にコホモロジー上の
+括弧が同型であるという主張ではない．
+\end{proposition}
+\begin{proof}
+$\mathcal T_{\mathrm{poly}}=\bigoplus_{q\geq0}\wedge^qT_X$ とし，
+$\mathcal D_{\mathrm{poly}}$ を多重微分作用素の Hochschild 複体とする．
+$X$ は $\kk=\mathbb C$ 上の滑らかな分離スキームなので，大域 formality
+\cite[Theorem 1.1]{VandenBergh2007Global} により
+\[
+ \mathcal T_{\mathrm{poly}}[1]\simeq
+ \mathcal D_{\mathrm{poly}}[1]
+\]
+が層の dg Lie 代数のホモトピー圏で成り立つ．導来大域切断は
+Thom--Sullivan totalization などで dg Lie 代数として計算し，
+quasi-isomorphism を保つ．
+
+式~\eqref{eq:v5-polyvectors} の高次コホモロジー消滅により，
+自然な射
+\[
+ \mathfrak p_X=\Gamma(X,\mathcal T_{\mathrm{poly}})[1]
+ \longrightarrow
+ \mathbf R\Gamma_{\mathrm{Lie}}(X,\mathcal T_{\mathrm{poly}}[1])
+\]
+は quasi-isomorphism である．これは有限 affine cover の
+\v{C}ech 複体の各 polyvector 列の正次数コホモロジーが零であることからも従う．
+この議論そのものが
+\cite[Introduction, (1.7)--(1.8), Proposition B.8.1]{VandenBergh2007Global}
+に明記されている．
+
+さらに \cite[Theorem 3.1]{VandenBergh2007Global} は
+$\mathbf R\Gamma_{\mathrm{Lie}}(X,\mathcal D_{\mathrm{poly}}[1])$
+を affine cover に付随する線型圏の Hochschild dg Lie 代数と同定する．
+この複体と $\operatorname{coh}X$ の Hochschild 複体との比較，および
+その導来 enhancement との比較は
+\cite[Proposition 7.2.1, Corollary 7.7.3, Theorem 6.1]{LowenVandenBergh2005}
+による．これらは $B_\infty$ 構造を保つ比較であり，
+Hochschild cohomology のベクトル空間としての同型だけを用いてはいない．
+
+$E_0\oplus E_1\oplus E_2\oplus E_3$ は tilting generator なので，
+この enhancement は $B^{\mathrm{cl}}$ と derived Morita 同値である．
+\cite[\S4.6]{KellerDerivedInvariance} の Hochschild 複体の不変性を適用する．
+その比較は Hochschild 複体の制限による quasi-isomorphism の zigzag
+で実現され，dg Lie 構造も保つ．以上を合成すればよい．
+\end{proof}
+
+\begin{remark}[HKR と Todd 補正]
+大域 HKR を cochain 上の Lie 準同型と見なしてはならない．
+\cite[Theorems 1.3, 1.8]{CalaqueVandenBergh2010}
+では $\sqrt{\td(T_X)}$ による補正を含む HKR 同型が大域 formality
+から得られる．本例では正次数 $r$ の Todd 成分による縮約の像は
+$H^r(X,\wedge^{q-r}T_X)=0$ に入るため，補正は polyvector
+cohomology 上で恒等として作用する．これによって接空間の同定を
+通常の HKR と取れるが，$L_\infty$ 準同型の高次成分が零になるとは
+結論しない．以下の同値は formality の選択を固定した後のものであり，
+標準的な唯一の量子化写像を主張しない．
+\end{remark}
+
+\subsection{Jacobi 完備錐と gauge}
+
+節~\ref{sec:poisson} の記号で
+\[
+ \mathcal J=\Spec(R/I),\qquad
+ R=\Sym(V^\vee),\qquad
+ q(\pi)=\tfrac12[\pi,\pi],
+ \qquad \widehat R_{\mathcal J}=\widehat{(R/I)}_{0}
+\]
+と置く．$I$ は $q$ の座標関数が生成する自然な Jacobi ideal である．
+Artin 基底における原点の完備化の点は
+\[
+ \widehat{\mathcal J}_0(\Lambda)=
+ \{\pi\in\mathfrak m\otimes V\mid[\pi,\pi]=0\}.
+\]
+群 $G(\Lambda)=\exp(\mathfrak m\otimes\mathfrak{sl}_2)$ は
+\begin{equation}\label{eq:poisson-gauge-action}
+ \pi\longmapsto e^{\operatorname{ad}\xi}\pi,
+ \qquad \xi\in\mathfrak m\otimes\mathfrak{sl}_2,
+\end{equation}
+によって作用する．これは $\operatorname{PGL}_2$ の恒等元における
+形式完備化である．特殊繊維への同定を固定しているため，
+$\operatorname{PGL}_2(\kk)$ 全体による商はここには現れない．
+
+\begin{theorem}[可換標準点の形式分類]
+\label{thm:formal-poisson-classification}
+可換局所 Artin $\kk$-代数上の groupoid 値変形関手について，
+formality の選択後に
+\begin{equation}\label{eq:formal-poisson-groupoid}
+ \Def_{\mathrm{lin}}(B^{\mathrm{cl}})(\Lambda)
+ \simeq
+ \bigl[\widehat{\mathcal J}_0(\Lambda)/G(\Lambda)\bigr]
+\end{equation}
+という基底変換に整合する同値がある．右辺は式~\eqref{eq:poisson-gauge-action}
+の action groupoid である．命題~\ref{prop:deformation-comparison}
+を合成すると，左辺を $\Def_{\mathrm{lin}}(A^{\mathrm{cl}})$ または
+$\Def_{\mathrm{ab}}(\Qcoh X)$ に置き換えられる．
+\end{theorem}
+\begin{proof}
+dg Lie 代数 $\mathfrak g$ の reduced Deligne groupoid は，
+Maurer--Cartan 元 $\omega$ を対象とし，通常の gauge 射を
+\[
+ \exp\bigl(\im(d_\omega:\mathfrak m\otimes\mathfrak g^{-1}
+             \longrightarrow\mathfrak m\otimes\mathfrak g^0)\bigr),
+ \qquad d_\omega=d+[\omega,-],
+\]
+で割ったものである．その定義と quasi-isomorphism 不変性には
+\cite[Definition 2.12, Theorem 4.2]{Yekutieli2012} を用いる．
+基礎体は標数零，$\Lambda$ は可換局所 Artin であり，
+同定理の parameter algebra の条件を満たす．命題~\ref{prop:global-formality-v5}
+の zigzag に適用して reduced Deligne groupoid の同値を得る．
+
+$\mathfrak g=C^\bullet(B^{\mathrm{cl}},B^{\mathrm{cl}})[1]$ 側では，
+有限自由 $\Lambda$-加群 $\Lambda\otimes B^{\mathrm{cl}}$ の乗法を
+$\mu+\omega$ と書き，その代数を $B_\Lambda$ とする．
+Maurer--Cartan 方程式は結合律である．
+単位を固定する normalized cochain を用いてよい．
+通常の gauge 射は特殊繊維で恒等となる線型基底変換による
+代数同型であり，$d_\omega(B^{\mathrm{cl}})$ はその変形乗法に対する
+内部導分である．従って reduced quotient は $1+\mathfrak m B_\Lambda$
+による内部同型を同一視し，線型圏の射を自然同型で割る規約に一致する．
+四つの直交冪等元を固定した thread の cochain は
+$\kk^4$-relative Hochschild cochain である．この複体から通常の
+algebra cochain への写像は quasi-isomorphism であり
+\cite[\S4.2--4.3]{KellerDerivedInvariance}，単位を固定する正規化も
+cohomology を変えない．従って同じ reduced groupoid を得る．
+
+ここで自然同型の特殊繊維が恒等であるという正規化も矛盾しない．
+二つの恒等 modulo $\mathfrak m$ の射の間の自然同型は，特殊繊維で
+$Z(B^{\mathrm{cl}})^*=\kk^*$ に属する．その scalar を割れば
+$1+\mathfrak m B_\Lambda$ に属する自然同型にできる．
+特殊繊維で恒等と自然同型な射も，同様に内部同型を調整して
+恒等 modulo $\mathfrak m$ の代表を取れる．
+これは \cite[Definition 8.2 直後]{LowenVandenBergh2006}
+の射の規約と整合する．
+
+$\mathfrak p_X$ 側では $d=0$ なので Maurer--Cartan 方程式は
+ちょうど $q(\pi)=0$ であり，gauge は式~\eqref{eq:poisson-gauge-action} である．
+また $\mathfrak p_X^{-1}=\kk$ は中心なので
+$d_\pi:\mathfrak m\otimes\kk\to\mathfrak m\otimes\mathfrak{sl}_2$ は零である．
+従って reduced Deligne groupoid は上記 action groupoid に等しい．
+\end{proof}
+
+\begin{remark}[負次数と curvature]
+次数 $-1$ の定数は，Deligne 2-groupoid を保持する場合には中心的な
+2-automorphism を与える．それを Maurer--Cartan パラメーターや
+curvature 変数に加えてはいない．$B^{\mathrm{cl}}$ は次数零の通常の
+代数なので，その shifted Hochschild 複体の次数1の元は二項乗法の
+変形を表す．本定理は単位的な通常の代数・線型圏の flat deformation を扱う．
+また，厳密な代数同型を射とする groupoid から内部同型を除く操作は
+省略できない．本定理だけでその strict groupoid を
+式~\eqref{eq:formal-poisson-groupoid} に置き換えることはできない．
+\end{remark}
+
+\subsection{非被約性と延長可能性への帰結}
+
+\begin{corollary}\label{cor:formal-hull-nonreduced}
+同型類の変形関手は $\widehat R_{\mathcal J}$ を miniversal base に持つ．
+この環は21変数と23個の独立な二次関係によって表示でき，非被約である．
+二次の nilradical は7次元である．この冪零情報は，
+categorical gauge を取った後の Artin 変形問題にも必要である．
+\end{corollary}
+\begin{proof}
+action groupoid への自然な写像
+$\widehat{\mathcal J}_0\to\pi_0[\widehat{\mathcal J}_0/G]$ は，
+Artin 全射に沿って gauge が持ち上がることから形式的に滑らかである．
+原点では $d=0$ なので gauge は一次接空間に自明に作用し，
+この写像は接空間上の同型を誘導する．従って miniversal base を与える．
+環と nilradical の主張は定理~\ref{thm:poisson-nonreduced} と
+命題~\ref{prop:poisson-explicit} による．これは一般に
+変形同型類関手を表現する universal base という主張ではない．
+
+最後の主張は二次の Artin 商で直接見える．$\mathfrak n$ を
+$\widehat R_{\mathcal J}$ の極大 ideal とし，
+$\Lambda=\widehat R_{\mathcal J}/\mathfrak n^3$ とする．
+普遍元 $\pi\in\mathfrak m\otimes V$ における二次 nilradical の7類は
+非零かつ線型独立である．恒等 modulo $\mathfrak m$ の gauge は
+$\pi$ を $\mathfrak m^2\otimes V$ の元だけ変えるため，
+任意の二次式の値は $\mathfrak m^3=0$ により不変である．
+従ってこの対象を gauge で被約錐上の点へ移すことはできない．
+\end{proof}
+
+\begin{corollary}[一次類の延長判定]\label{cor:first-order-integrability}
+$v\in\HH^2(B^{\mathrm{cl}})=V$ に対し，次は同値である．
+\begin{enumerate}
+ \item $v$ が定める一次変形は $\kk[t]/(t^3)$ 上へ延長できる．
+ \item $[v,v]=0$．
+ \item $v$ を一次項に持つ $\kk[[t]]$ 上の形式変形が存在する．
+\end{enumerate}
+特に任意の Poisson bivector は有限 thread と無限 helix の
+両方の形式変形を与える．$v\ne0$ ならその変形は自明な形式変形と同値ではない．
+\end{corollary}
+\begin{proof}
+形式分類の下で二次までの元を $tv+t^2w$ と書くと，
+Jacobi 方程式の $t^2$ 係数は $[v,v]$ である．
+これが零なら $\pi(t)=tv$ 自身が全次数で方程式を満たす．
+formality のモデルを一度固定すれば各 Artin 商に整合する変形が得られ，
+有限自由 thread の乗法の逆極限は topologically free な形式変形になる．
+helix への対応は命題~\ref{prop:deformation-comparison} を使う．
+非零の一次類は恒等 modulo $t$ の gauge により消えない．
+\end{proof}
+
+この帰結は，既に選んだ任意の高次 truncation がさらに延長可能である，
+という主張ではない．また形式分類から，有限型基底への代数化，
+形式量子化の収束，任意の体上の全 AS 正則代数の分類は従わない．
+trace と各 Hom の基底を付した tensor 表示との比較は
+定理~\ref{thm:formal-tensor-equivalence} による．
+
+\subsection{二元形式による全形式モデル}
+
+\begin{corollary}\label{cor:explicit-formal-model}
+$F_d=\Sym^d\kk^2$ とする．定理~\ref{thm:formal-poisson-classification} の右辺は
+\[
+ \left[\left\{(f,g,h)\in\mathfrak m\otimes(F_{10}\oplus F_6\oplus F_2):
+ q_{12}=q_8=q_0=0\right\}/
+ \exp(\mathfrak m\otimes\mathfrak{sl}_2)\right]
+\]
+と書ける．三つの $q_d$ は式~\eqref{eq:obstruction-12}--\eqref{eq:obstruction-0}
+に与えた二元形式であり，群は標準の $\mathfrak{sl}_2$ 作用を指数化して作用する．
+これは古典 AS 代数の全次数の圏論的形式分類である．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:quadratic-jacobi-identification} の線型同型は
+$\SL_2$ 同変なので，Jacobi 完備錐だけでなく gauge 作用も同定する．
+これを定理~\ref{thm:formal-poisson-classification} と合成する．
+実際のテンソル $w$ と $(f,g,h)$ を結ぶ全次数の座標変換を明示したわけではない．
+$w=w_{\mathrm{cl}}+S(f,g,h)$ という線型代入を量子化公式としては用いない．
+\end{proof}
+
+\begin{corollary}\label{cor:formal-components}
+この miniversal base の被約完備局所環は，次元11の
+$\operatorname{cone}\Gr(2,7)$ と次元2の滑らかな conic の錐の，
+原点における完備化の和集合である．従って被約な形式成分はちょうど二つである．
+これは全 AS locus の大域的成分数や gauge 商の次元を述べるものではない．
+\end{corollary}
+\begin{proof}
+節~\ref{sec:poisson} の既知の被約零点集合の分類を用いる．
+両方の錐の座標環は normal な有限生成 $\kk$-代数であり，
+局所環は excellent である．従ってその原点での完備化は normal な局所整域である．
+完備化は exact なので，被約和集合を二つの錐へ埋め込む単射も保存する．
+従って和集合の完備化は reduced で，各錐の完備化がその二つの最小素成分となる．
+元の環の nilradical は有限生成で冪零なので，その完備化は正確に
+完備環の nilradical である．これより結論する．
+\end{proof}

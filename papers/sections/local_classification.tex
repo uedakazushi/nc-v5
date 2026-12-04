@@ -1,0 +1,249 @@
+% !TeX root = ../nc-v5.tex
+\section{古典点における二次障害}
+\label{sec:local-classification}
+
+本節では階数条件のスキーム $\mathcal D$ の古典点を調べる．
+一次空間の次元だけでなく，その一次方向が二次へ延長する際の障害を
+具体的な二次写像として計算する．以下の行列計算はすべて有理数上で行い，
+\texttt{scripts/check\_tensor\_obstruction.py} に再現手順を与える．
+計算が扱うのは $\mathcal D$ の一次障害であり，この段階では
+AS 変形函手との全次数での同値は仮定しない．新規性は未確認である．
+
+\subsection{Schur 補元と障害空間}
+
+$W=V_0\otimes V_1\otimes V_2\otimes V_3$ とおき，
+$w_0=w_{\mathrm{cl}}$ とする．二つの flattening を $M_0(w),M_1(w)$ と書く．
+それぞれ $15\times35$ 行列であり，$w_0$ での階数は $5,10$ である．
+各行列の左核・右核の基底を行列 $L_i,R_i$ で表し，
+\[
+ L_iM_i(w_0)=0,\qquad M_i(w_0)R_i=0
+\]
+とする．行列の成分は行の順に並べてベクトル化する．
+二つの $L_iM_i(h)R_i$ を連結して線型写像
+\[
+ D:W\longrightarrow N,\qquad \dim W=525,\quad \dim N=300+125=425
+\]
+を得る．基底変換の微分を $J:\operatorname{Lie}(\mathcal G)\to W$ とし，
+\[
+ \mathsf A=\ker D/\im J,\qquad \mathsf B=\operatorname{coker}D
+\]
+とおく．第~\ref{sec:classical-tensor} 節の計算により $\dim\mathsf A=21$，$\dim\mathsf B=23$ である．
+
+各 $M_i(w_0)$ に対し，可逆な $r_i\times r_i$ 部分行列 $B_i$ を選ぶ．
+対応する行・列の選択行列を $I_i,J_i$ と書き，
+$B_i=I_i^tM_i(w_0)J_i$ とする．この小行列が可逆である近傍で，
+階数条件は Schur 補元
+\begin{align}
+ F_i(h)
+ &=L_iM_i(h)R_i\\
+ &\quad-L_iM_i(h)J_i
+       \bigl(B_i+I_i^tM_i(h)J_i\bigr)^{-1}
+       I_i^tM_i(h)R_i=0
+ \label{eq:schur-equations}
+\end{align}
+と同値である．実際，定数行列 $\binom{I_i^t}{L_i}$ と
+$(J_i\ R_i)$ による行・列変換は $M_i(w_0)$ を
+$\left(\begin{smallmatrix}B_i&0\\0&0\end{smallmatrix}\right)$ に送る．
+これらの変換は可逆なので，通常の Schur 補元の議論を適用できる．
+
+\begin{proposition}\label{prop:primary-obstruction-formula}
+$h\in\ker D$ に対する二次障害は
+\begin{equation}\label{eq:primary-obstruction}
+ q([h])=
+ \left[
+ \left(-L_iM_i(h)J_iB_i^{-1}I_i^tM_i(h)R_i\right)_{i=0,1}
+ \right]\in\mathsf B
+\end{equation}
+で与えられる．この式は $\mathsf A$ 上の二次写像として定まり，
+$w_0+\epsilon h$ が
+$\kk[\epsilon]/(\epsilon^3)$ 上の $\mathcal D$ の点へ延長するための
+必要十分条件は $q([h])=0$ である．
+\end{proposition}
+
+\begin{proof}
+$w=w_0+\epsilon h+\epsilon^2k$ を
+\eqref{eq:schur-equations} に代入する．一次項は $Dh$，二次項は
+$Dk+F_2(h)$ となる．従って二次へ延長する $k$ が存在する条件は，
+$F_2(h)$ の $\operatorname{coker}D$ での類が零になることである．
+この類が式 \eqref{eq:primary-obstruction} である．
+一次の基底変換で $h$ を $h+J\xi$ に変更しても，
+$\mathcal G$ が階数条件を保つことから二次の変化は $Dk$ の形になる．
+よって障害は $\ker D/\im J$ 上に降りる．
+これは Schur 小行列や核の基底の選択を変えても，障害空間の自然な同型の下で
+変わらない一次障害である．
+\end{proof}
+
+\subsection{二十三個の独立な二次式}
+
+コードでは，$\im J$ の基底を先に選び，その後で $\ker D$ の基底を加えて
+線型な代表の空間 $S:\kk^{21}\to\ker D$ を選ぶ．
+また $D^t$ の核から $C:N\to\kk^{23}$ を選び，$\ker C=\im D$ とする．
+この意味での線型 slice は，形式近傍全体の商を同定済みであることを意味しない．
+
+\begin{proposition}[有理数上の厳密計算]\label{prop:obstruction-rank}
+式 \eqref{eq:primary-obstruction} の二次写像の係数行列
+\[
+ Q:\Sym^2\kk^{21}\longrightarrow\kk^{23}
+\]
+は階数 $23$ を持つ．従って一次障害は二十三個の線型独立な二次式を与える．
+\end{proposition}
+
+\begin{proof}[計算方法]
+$S$ の第 $a$ 列を $h_a$ とし，各 chart について
+\[
+ A_{i,a}=L_iM_i(h_a)J_i,\qquad
+ B_{i,a}=B_i^{-1}I_i^tM_i(h_a)R_i
+\]
+を求める．二次単項式 $x_a^2$ の係数は $-A_{i,a}B_{i,a}$，
+$a<b$ のとき $x_ax_b$ の係数は
+$-A_{i,a}B_{i,b}-A_{i,b}B_{i,a}$ である．
+二つの chart の成分を連結し $C$ を作用させると，
+$23\times231$ の有理係数行列 $Q$ を得る．
+コードはその階数が $23$ であることを厳密な行基本変形で検証する．
+同時に $DS=0$，$CD=0$，$\rank(G\ S)=123$ を検証する．
+ここで $G$ の列は $\im J$ の基底である．
+\end{proof}
+
+\subsection{\texorpdfstring{$\operatorname{SL}_2$}{SL2} 表現と二元形式による表示}
+
+$F_d=\Sym^d\kk^2$ とする．標準点が $\operatorname{SL}_2$ 不変なので，
+$\mathsf A,\mathsf B$ と $q$ は自然にこの群の作用を持つ．
+
+\begin{proposition}[表現と係数の厳密計算]\label{prop:obstruction-transvectants}
+障害写像の始域と終域は
+\[
+ \mathsf A\simeq F_{10}\oplus F_6\oplus F_2,\qquad
+ \mathsf B\simeq F_{12}\oplus F_8\oplus F_0
+\]
+と分解する．適切な $\operatorname{SL}_2$ 同変座標
+$(f,g,h)\in F_{10}\oplus F_6\oplus F_2$ によって，$q=0$ は次の
+三つの二元形式の消滅として表される．
+\begin{align}
+ q_{12}&=75\langle f,f\rangle_4-120\langle f,g\rangle_2
+               +60fh-64g^2,\label{eq:obstruction-12}\\
+ q_8&=15\langle f,f\rangle_6+30\langle f,g\rangle_4
+            -30\langle f,h\rangle_2-48\langle g,g\rangle_2-44gh,
+            \label{eq:obstruction-8}\\
+ q_0&=15\langle f,f\rangle_{10}-192\langle g,g\rangle_6
+                                     +280\langle h,h\rangle_2.
+            \label{eq:obstruction-0}
+\end{align}
+ここで $u\in F_a,v\in F_b$ に対し
+\[
+ \langle u,v\rangle_r
+   =\frac{(a-r)!(b-r)!}{a!b!}(u,v)_r
+\]
+は式 \eqref{eq:transvectant} を正規化した transvectant である．
+\end{proposition}
+
+\begin{proof}[計算方法と同変性の検査]
+四つの矢印空間上の $\mathfrak{sl}_2$ の作用から，
+$\ker D/\im J$ と $\operatorname{coker}D$ 上の三生成元の行列を構成する．
+コードでは $[H,E]=2E$，$[H,F]=-2F$，$[E,F]=H$，
+および $D\rho_W(X)=\rho_N(X)D$ を検査する．
+Cartan の重みの重複度は上記の分解に一致する．
+さらに $Q\rho_{\mathrm{mon}}(X)=\rho_{\mathsf B}(X)Q$ を検査する．
+ここで $\rho_{\mathrm{mon}}$ は二次単項式列に対する微分作用であり，
+この恒等式は $q$ の同変性そのものである．
+
+各既約成分の最高ウェイトベクトルの最初の非零座標を $1$ に正規化し，
+下降作用から通常の二元形式の基底を作る．終域の三成分をそれぞれ
+$144/5,198/5,1512$ 倍して座標を選ぶ．
+この基底変換後の $23\times231$ 行列と，
+\eqref{eq:obstruction-12}--\eqref{eq:obstruction-0} の全係数を比較すると
+完全に一致する．したがって表示は一部の標本点や重みの比較だけに依存しない．
+\end{proof}
+
+これらの二元形式の係数は $13+9+1=23$ 本の二次式である．
+例えば $f=g=0$ では条件は $\langle h,h\rangle_2=0$ となる．
+これは $F_2$ 内の二次錐を与えるが，この観察だけでは対応する一次方向の
+全次数の量子化や AS 正則性は結論しない．
+
+\subsection{自然な Jacobi 方程式との二次での同定}
+
+$E=F_6$ とする．標準埋込みの切断空間 $H^0(X,\mathcal O_X(H))$ は $E$ であり，
+Gaussian 同型 \eqref{eq:gaussian-v5} によって
+$H^0(X,\wedge^2T_X)\simeq\wedge^2E$ を得る．
+Clebsch--Gordan 分解は
+\[
+ \wedge^2E\simeq F_{10}\oplus F_6\oplus F_2,\qquad
+ \wedge^4E\simeq F_{12}\oplus F_8\oplus F_6\oplus F_4\oplus F_0
+\]
+であり，いずれの成分も重複度は $1$ である．
+$F_{12}\oplus F_8\oplus F_0$ への同変射影を $\operatorname{pr}$ と書き，
+\[
+ p(\pi)=\operatorname{pr}(\pi\wedge\pi)
+\]
+を考える．射影の各既約成分の非零スカラーを変更しても，その座標が生成する
+ideal は変わらない．
+
+\begin{lemma}\label{lem:jacobi-is-plucker-projection}
+Gaussian 同型の下で，自然な Jacobi 方程式の ideal は，
+$p(\pi)$ の $23$ 個の座標で生成される ideal に一致する．
+従ってこの一致は被約零点集合だけでなく，自然な二次スキームの一致である．
+\end{lemma}
+
+\begin{proof}
+Jacobi 二次式は $\operatorname{Gr}(2,E)$ 上で消えるので，その二次式の空間は
+Pl\"ucker 二次式の空間 $\wedge^4E^*$ に含まれる．
+これは $\operatorname{SL}_2$ 不変な部分空間である．
+標準的な $V_5\subset\mathbb P(E^*)$ の二次 ideal は $F_4$ であり，
+\[
+ H^0(X,\mathcal O_X(2H))
+ \simeq\Sym^2E/F_4
+ \simeq F_{12}\oplus F_8\oplus F_0.
+\]
+この表現の同定は，\cite[Proposition 2.1]{Faenzi2005} の
+$X=\overline{\SL_2\cdot[v]}$，$v=x^5y-xy^5\in F_6$ から直接確認できる．
+$\Sym^2F_6=F_{12}\oplus F_8\oplus F_4\oplus F_0$ において，
+$(v,v)_4=0$，$(v,v)_2=-50(x^8+14x^4y^4+y^8)$，
+$(v,v)_6=172800$ であり，$v^2\ne0$ である．
+従って二次式の制限の核は正確に $F_4$ で，像の次元は23である．
+$h^0(\mathcal O_X(2H))=23$ より像は全空間となる．
+Jacobi の $23$ 本の二次式は線型独立であることが
+命題~\ref{prop:poisson-explicit} で確認されている．
+従って二次式の空間は，上記終域の双対と同型な
+$F_{12}\oplus F_8\oplus F_0$ である．
+$\wedge^4E^*$ の分解は重複度が $1$ なので，この型を持つ部分空間は一意である．
+これは $p$ の座標の張る空間にほかならない．
+両 ideal はこの二次式の空間によって生成されるから一致する．
+\end{proof}
+
+\begin{theorem}[二次障害スキームの同定]\label{thm:quadratic-jacobi-identification}
+$\operatorname{Spec}\Sym(\mathsf A^*)/(q)$ は，線型な座標変換によって
+第~\ref{sec:poisson} 節の自然な Poisson スキーム $\mathfrak P$ と同型である．
+\end{theorem}
+
+\begin{proof}
+$\wedge^2F_6$ と $\wedge^4F_6$ に，増加する monomial wedge 基底を入れる．
+最高ウェイトベクトルの最初の非零係数を $1$ に正規化し，
+下降作用によって各既約成分の二元形式の基底を作る．
+$\wedge^4F_6$ 側の成分の順序を $(12,8,6,4,0)$ とする．
+$\pi\mapsto\pi\wedge\pi$ の行列は $35\times231$ であり，
+二つの互いに素な二添字の和集合に対して符号付き係数 $2$，
+それ以外に対して $0$ を持つ．これを $(12,8,0)$ 成分へ射影して $p$ の
+全係数を得る．
+
+コードの \texttt{compare\_plucker} は，各既約成分の座標を用いて
+\begin{equation}\label{eq:obstruction-plucker-scaling}
+ \begin{pmatrix}q_{12}\\q_8\\q_0\end{pmatrix}(f,g,h)
+ =\operatorname{diag}\!\left(\tfrac32,\tfrac{11}8,105\right)
+ p\!\left(f,\tfrac83g,2h\right)
+\end{equation}
+という恒等式を $23\times231$ の全係数で確認する．
+ここで左辺は式 \eqref{eq:obstruction-12}--\eqref{eq:obstruction-0} の整数係数表示である．
+始域と終域の変換はいずれも可逆なので，$q$ の零スキームは $p$ の零スキームと
+同型である．補題~\ref{lem:jacobi-is-plucker-projection} より結論を得る．
+\end{proof}
+
+この定理により，二次障害錐の被約部分は，次元 $11$ の
+$\operatorname{cone}\operatorname{Gr}(2,7)$ と次元 $2$ の conic の錐からなる．
+自然なスキーム構造では二次の nilradical が七次元であることも
+命題~\ref{prop:poisson-explicit} から引き継がれる．
+
+この計算だけでは二次障害錐を全形式 moduli と同一視できない．
+Schur 補元の展開には三次以上の項がある．本稿では別途，
+定理~\ref{thm:formal-tensor-equivalence} と
+定理~\ref{thm:formal-poisson-classification} を用いて全次数の分類を行う．
+系~\ref{cor:explicit-formal-model} はその結果と本節の線型同定を合成するものであり，
+ここで選んだ線型 slice 自体の式から高次項が消えると主張するものではない．

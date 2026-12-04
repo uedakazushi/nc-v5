@@ -1,4 +1,4 @@
-% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.1
+% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.2
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -41,26 +41,29 @@
 \DeclareMathOperator{\Qcoh}{Qcoh}
 \title{AS 正則 \texorpdfstring{$\mathbb Z$}{Z}-代数による\\
 非可換 quintic del Pezzo 三次元多様体\\
-\large 定義，古典テンソル，分類への還元}
+\large 形式分類と Jordanian 族}
 \author{}
-\date{2026年12月5日\quad v0.1\quad 研究草稿}
+\date{2026年12月5日\quad v0.2\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
-Quintic del Pezzo 三次元多様体 $V_5$ の標準 geometric helix に対応する
-AS 正則 $\mathbb Z$-代数の数値型を固定し，その型の非可換多様体の定義と
-分類問題を定式化する．既知の helix 理論を適用し，古典モデルの
-Koszul 性，大域次元 $4$，Gorenstein parameter $4$，noetherian 性と
-$\qgr$ による再構成を確認する．隣接生成空間の次元は $(5,3,5,7)$，
-二次関係の次元は $(5,10,5,10)$ である．二次双対の Frobenius 構造を使い，
-標識を付けた問題を四重線型形式の分類へ還元する．古典テンソルを二元形式の
-transvectant で明示し，階数条件の接空間の次元 $123$ と基底変換軌道の次元
-$102$ を有理数上で計算する．その差は $\dim\HH^2(V_5)=21$ と一致する．
-また，既知の被約 Poisson 多様体の分類から，自然な Jacobi 方程式の
-アフィンスキームは原点で非被約であり，二次 nilradical は $7$ 次元で
-あることを示す．これらの具体的帰結の新規性は未確認である．
-本稿は分類の基礎と明示的な古典点を与える段階にあり，
-全 AS 正則代数の軌道・既約成分・無標識圏の完全分類は未完成である．
+Quintic del Pezzo 三次元多様体 $V_5$ の標準 geometric helix に付随する
+AS 正則 $\mathbb Z$-代数の数値型を固定し，その非可換変形を分類する．
+隣接生成数は $(5,3,5,7)$，二次関係数は $(5,10,5,10)$ である．
+古典テンソルを transvectant で明示し，可換局所 Artin 基底上では，
+二つの flattening の exact rank 条件が相対 Koszul・AS 条件と
+左右 noetherian 性を保証することを示す．Trace と自然同型の商を明示して，
+このテンソル変形を線型圏の変形 groupoid と同定する．大域 formality と
+既知の変形比較を適用すると，古典点の全次数形式分類は，21変数・23二次式の
+自然な Jacobi 完備錐を $\exp(\mathfrak m\otimes\mathfrak{sl}_2)$ で割った
+作用 groupoid となる．その方程式を二元十次・六次・二次形式の
+transvectant によって明示する．Miniversal base は非被約で，二次 nilradical
+は7次元，被約な二つの形式成分は次元11と2を持つ．さらに Jordanian 公式により，
+実際の左右 noetherian AS 正則代数の代数的1パラメーター族を構成する．
+この族では零と非零の二つの添字付き同型類が生じる．
+第一関係の行列式の微分が与える三変数五次式の局所座標も計算する．
+一般定理自体は既知であり，これらの具体的適用と計算の新規性は未確認である．
+全 AS locus，古典点を含まない成分，無標識圏の大域的分類は未完成である．
 \end{abstract}
 \tableofcontents
 
@@ -71,83 +74,125 @@ $102$ を有理数上で計算する．その差は $\dim\HH^2(V_5)=21$ と一�
 AS-regular $\mathbb Z$-algebra によって定義し，その乗法と同型の分類を
 得ることである．標準モデルは滑らかな $V_5$ であり，
 $\operatorname{Pic}(V_5)=\mathbb ZH$，$-K_{V_5}=2H$，$H^3=5$ を満たす．
-基本偏極に関する次数 $5$ と反標準次数 $40$ は区別する．
+基本偏極に関する次数5と反標準次数40は区別する．
+標識は $(\mathcal O(-1),\mathcal U,\mathcal Q^\vee,\mathcal O)$ とし，
+$E_{i+4}=E_i(2H)$ と延長する．隣接空間の次元が一定でないため，
+この標識での表示は一種類の次数一空間を持つ connected graded algebra
+とは異なる．本稿ではこの標準型の添字付き代数から分類を始める．
+
+\subsection{主結果と分類の範囲}
+
+第一の主結果は，古典点の\emph{全次数形式分類}である．
+$\mathcal D$ を $5\times3\times5\times7$ テンソルの二つの flattening に
+階数5と10を課すスキームとする．定理~\ref{thm:formal-rank-as} は，
+その古典点の任意の Artin 変形が相対 AS 正則かつ左右 noetherian であることと，
+全ての成分ごとに flat な古典 AS 代数の変形がこのように得られることを示す．
+Trace を保つ基底変換群の自明作用する三次元中心を除くと，
+定理~\ref{thm:formal-tensor-equivalence} により圏論的変形 groupoid となる．
+
+次に $V=H^0(V_5,\wedge^2T_{V_5})$，$\dim V=21$ と置く．
+自然な Jacobi 方程式 $[\pi,\pi]=0$ は23個の独立な二次式を持つ．
+定理~\ref{thm:formal-poisson-classification} は，任意の可換局所 Artin
+$(R,\mathfrak m)$ 上でこの変形 groupoid を
+\[
+ \bigl[\{\pi\in\mathfrak m\otimes V:[\pi,\pi]=0\}
+       /\exp(\mathfrak m\otimes\mathfrak{sl}_2)\bigr]
+\]
+と同定する．同値は formality の選択に依存する．射は圏同値の自然同型類であり，
+厳密な代数同型を射とする groupoid の同一視ではない．
+二次障害の厳密計算と線型座標変換によって，この形式モデルを
+$(f,g,h)\in F_{10}\oplus F_6\oplus F_2$ に対する
+式~\eqref{eq:obstruction-12}--\eqref{eq:obstruction-0} で表す．
+この方程式系は非被約構造も保持する．
+
+第二の主結果は，Jordanian 公式を適用した実際の代数的族である．
+第~\ref{sec:jordanian} 節では正の filtration を構成し，
+任意の複素パラメーターで二次 Koszul，AS 型 $(4,4)$，左右 noetherian
+であることを証明する．非零パラメーターは互いに添字付き同型であり，
+古典代数とは同型でない．これは形式量子化の存在のみからの推論ではない．
+第一関係の行列式を用いる21次元の局所座標は
+第~\ref{sec:relation-net} 節で与える．
+
+以上は古典点の形式分類と一つの実際の代数的族の分類である．
+大域分類の到達基準は，全ての許容テンソルの存在と AS 性の必要十分条件，
+同型対応，境界・成分，標識忘却を証明することであり，その完成は主張しない．
+
+\subsection{先行研究と本稿の位置付け}
 
 Orlov の exceptional collection と Faenzi の対角解消
 \cite{Orlov1991,Faenzi2005} を Bondal--Polishchuk の helix 理論
-\cite{BondalPolishchuk1994} に組み合わせると，可換モデルの
-AS 正則表示が得られる．本稿では
-$(\mathcal O(-1),\mathcal U,\mathcal Q^\vee,\mathcal O)$ を標準標識とする．
-この標識で生じる隣接空間の次元は一定でないため，
-通常の connected graded algebra における一種類の次数一空間を固定した
-分類から始めることは適切でない．
+\cite{BondalPolishchuk1994} に組み合わせると古典 AS 表示を得る．
+Bondal--Polishchuk の Proposition 3.3 と Theorem 4.2 は geometric helix と
+Koszul--Gorenstein $\mathbb Z$-algebra を与え，Proposition 5.6 は trace 付き
+Frobenius 双対を quantum determinant へ翻訳する．この一般対応を新規としない．
+本稿は古典 transvectant，有限階数条件，Artin 基底での flatness・正則性と
+trace 忘却後の gauge を具体化する．
 
-\subsection{先行研究と本稿の範囲}
+Loginov--Orlov \cite{LoginovOrlov2026} は三次元 minifold の Euler 行列の
+mutation 類が Euler degree $22,40,54,64,72$ に分類されると abstract で述べる．
+本稿は degree40 の標準型を扱う．確認できたのは同論文の書誌と abstract であり，
+本文の具体的構成との精密比較は未了である．その未確認の主張を証明の入力にはしない．
 
-Bondal--Polishchuk の Proposition 3.3 と Theorem 4.2 は，
-長さが次元に $1$ を加えた数である full exceptional collection of sheaves
-から geometric helix と Koszul--Gorenstein $\mathbb Z$-algebra を与える．
-同論文の Proposition 5.6 は，trace を付けた Frobenius 双対を
-quantum determinant に翻訳する．したがって，この翻訳そのものを
-新しい分類成果とは扱わない．本稿は $V_5$ の型における入力，
-有限ランク条件，古典点と未解決の正則性条件を具体化する．
+$V_5$ の Poisson 構造について Loray--Pereira--Touzet と Mayanskiy
+\cite{LorayPereiraTouzet2013,Mayanskiy2015} は射影化された被約零点集合を
+$\Gr(2,7)$ と滑らかな conic の非交叉和として記述する．
+Mayanskiy の bracket と polyvector cohomology の計算，および
+\cite{BelmansFatighentiTanturri2023} の表を用いる．
+本稿は被約幾何と23個の Jacobi 二次式を比較し，二次 nilradical の次元7を導く．
 
-Loginov--Orlov のプレプリント \cite{LoginovOrlov2026} は，
-三次元 minifold の Euler 行列の mutation 類を
-$22,40,54,64,72$ の五つの Euler degree に分類することを abstract で
-述べている．本稿の型は degree $40$ に対応する．今回確認できたのは
-同論文の書誌と abstract であり，本文の具体的構成との精密比較は未了である．
-本研究では Euler 行列の数値分類を乗法の分類と区別し，同論文の未確認の
-主張を証明の入力にしない．
+形式分類は Van den Bergh の大域 formality
+\cite{VandenBergh2007Global}，Lowen--Van den Bergh と Keller の Hochschild
+複体の比較 \cite{LowenVandenBergh2005,KellerDerivedInvariance}，
+Yekutieli の reduced Deligne groupoid の不変性 \cite{Yekutieli2012}，
+De Deken--Lowen の helix 変形比較 \cite{DeDekenLowen2011} を合成したものである．
+$V_5$ では polyvector の高次コホモロジーが消えることが決定的である．
+本稿は新しい formality 定理を主張せず，非被約基底・自然同型・trace を含む
+具体的な全形式モデルとその明示方程式を与える．
 
-$V_5$ の Poisson 構造については Loray--Pereira--Touzet と Mayanskiy
-\cite{LorayPereiraTouzet2013,Mayanskiy2015} による分類がある．
-Mayanskiy は射影化された零点集合を $\Gr(2,7)$ と滑らかな conic の
-非交叉和として明示し，polyvector cohomology と Schouten bracket も計算する．
-Belmans--Fatighenti--Tanturri \cite{BelmansFatighentiTanturri2023} は
-Fano 三様体全体に対する polyvector cohomology の表を与える．
-本稿で用いる Hochschild 次元はこれらの既知結果に由来する．
-本稿ではさらに，この被約幾何と $23$ 本の Jacobi 二次式を比較して
-自然なスキームの非被約性を導く．これは既知結果からの短い帰結であり，
-先行性を確認するまでは独立の新定理としての優先権を主張しない．
-
-De Deken--Lowen \cite{DeDekenLowen2011} による変形比較は，
-可換点の形式近傍を有限 thread algebra から調べる根拠となる．
-一方，形式変形の存在から代数的なパラメータ族，全 AS locus の成分数，
-無標識 $\qgr$ 圏の同値類が直ちに決まるわけではない．
-これらを本研究の分類課題として残す．
-
-\subsection{確定した内容と分類の到達基準}
-
-本稿に証明を記載する内容は，古典モデルの正則性と再構成，
-標準数値型の Riemann--Roch 計算，quantum determinant への還元，
-および自然な Poisson スキームの非被約性である．
-古典テンソルを含む明示計算には，有理数上で実行できる検算コードを付す．
-全分類の到達基準は，許容されるテンソルを幾何学的構成データで記述し，
-必要十分条件と同型の対応を証明し，退化・成分・標識忘却を含めて
-分類の完全性を示すことである．その完成は本稿では主張しない．
+Jordanian の積の公式は Giaquinto--Zhang
+\cite[Theorem 2.6 とその直後]{GiaquintoZhang1998} の既知の universal deformation
+formula である．本稿で確認するのは，標準 helix への適用における全複素繊維の
+AS 性・noetherian 性と添字付き同型の分類である．
+古典の交代 net は既知の $V_5$ の記述であり，基底スキーム上の分類は
+\cite[Definition 3.1, Theorem 3.3]{ItoKanemitsuTakamatsuTanaka2025} にある．
+一般の行列式表示は曲線上の線束も保持する \cite{Beauville2000} ため，
+行列式だけを大域完全不変量として扱わない．
+これらの具体的帰結・計算と同じ結果の先行性は未確認であり，公表完成稿ではない．
 
 \input{sections/helix}
 \input{sections/numerics}
 \input{sections/definition}
 \input{sections/tensor}
 \input{sections/classical_tensor}
+\input{sections/relation_net}
+\input{sections/local_classification}
 \input{sections/poisson}
 \input{sections/deformations}
+\input{sections/formal_as}
+\input{sections/formal_poisson}
+\input{sections/jordanian}
 
-\section{残る分類問題}
+\section{残る大域分類問題}
 \label{sec:open}
 
-次の三段階を区別する．第一に，標準数値型の quantum determinant に対し，
-quadraticity，Koszul 性と noetherian 性の有効な必要十分条件を求める．
-有限階数条件の成立だけを AS 性の証明としない．第二に，可換点を通る形式的
-変形成分と実際の代数的族を比較し，既知の Poisson 二成分との対応を調べる．
-特に冪零構造を除去せずに比較する．第三に，標識を保つ同型，
-trace の忘却，標準 thread の変更，Abel 圏同値と導来同値の差を決める．
+古典点の形式分類を踏まえ，次の課題は次元11の Grassmann 錐の方向を
+実際の AS 正則代数の代数的族として構成することである．
+その点は二つの反標準半次数切断の pencil を表すが，形式的に存在する量子化の
+乗法を有限幾何データから復元するには追加の構成が必要である．
+第一関係の $5\times5$ 線型行列，その平面五次行列式と cokernel の線束，
+残りの関係との整合が候補となる．Jordanian 族は小さい成分の一方向を
+代数化するが，全ての量子化の代数化を意味しない．
 
-これらに加え，可換点を含まない成分の有無と，任意の Euler degree $40$ の
-非可換 minifold が標準型の表示を持つかは別途証明すべき大域的問題である．
-既知の数値的 mutation 結果や，可換点における変形関手の同値を，
+第二に，一般の量子行列式に対する Koszul 性と noetherian 性の有効な判定，
+古典点を含まない正則成分，境界と退化を決める必要がある．
+Artin 近傍での証明を一つの Zariski 開近傍の全ての点へ無条件に拡張しない．
+自然な Jacobi ideal の nilradical の全構造・台・冪零指数も未決である．
+
+第三に，添字付き同型から trace，thread，helix 標識を順に忘れ，
+Abel 圏同値と導来同値による分類を得る必要がある．
+形式比較で扱った自然同型の商と，異なる特殊繊維の同一視は別である．
+任意の Euler degree40 の非可換 minifold が本稿の標準型を持つかという
+認識問題も残る．既知の数値的 mutation 結果や古典点の形式比較を，
 これらの大域的主張の代用にはしない．
 
 \bibliographystyle{alpha}

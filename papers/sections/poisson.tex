@@ -1,11 +1,11 @@
 % !TeX root = ../nc-v5.tex
-% 2026-12-05 / v0.1
+% 2026-12-05 / v0.2
 \section{可換点の Poisson 障害と自然な二次スキーム}
 \label{sec:poisson}
 
 この節では $X=V_5$ を固定し，$-K_X=2H$ とする．
 ここで扱うスキームは大域双ベクトル場の Jacobi 方程式で定義されるものである．
-これと AS-regular $\mathbb Z$-algebra の変形関手との同値は，本稿ではまだ証明していない．
+このスキームと AS 変形の形式的な比較は第~\ref{sec:formal-as}，\ref{sec:formal-poisson} 節で証明する．
 以下の非被約性は既存の Poisson 分類から導く帰結であり，
 その主張自体の先行文献における有無は未確認である．
 
@@ -184,17 +184,15 @@ $a_{ij}(z_jdz_i-z_idz_j)$ の和から $\alpha\wedge d\alpha$ を計算し，
 これは有限計算の再現性を与えるが，イデアルの radical や saturation
 を計算したという意味ではない．
 
-\subsection{AS 分類に対する含意と残る比較問題}
+\subsection{AS 分類に対する含意}
 
 可換点での一次変形空間が $21$ 次元であること，Poisson 構造の被約空間が
 二成分を持つこと，自然な Jacobi スキームが非被約であることは別々の事実である．
 とくに二つの被約成分を列挙しただけでは，冪零を持つ基礎環上の変形を含む
 変形関手は記述できない．
 
-AS-regular $\mathbb Z$-algebra の分類へ進むためには，標識された
-helix algebra の変形関手，対応する圏の Hochschild 変形関手，および
-上の Poisson 方程式の関係を正確な仮定の下で示す必要がある．
-一般の形式量子化の存在から，有限表示された代数的族，AS 性，
-noetherian 性，あるいは大域的な分類同値が直ちに従うとはしない．
-定理~\ref{thm:poisson-nonreduced} はその比較に際して保持すべき
-可換点の障害を与える．
+第~\ref{sec:formal-as}，\ref{sec:formal-poisson} 節では，標識された
+helix algebra と有限 thread の変形を，自然な Jacobi 完備錐の gauge 商と比較する．
+定理~\ref{thm:poisson-nonreduced} の冪零情報はその形式分類にも残る．
+一方，形式量子化の存在だけから，一般の代数的族の存在や全 AS locus の
+大域的分類は従わない．第~\ref{sec:jordanian} 節の族は別の明示構成で与える．

@@ -1,79 +1,78 @@
 # nc-v5：現行研究方針
 
-2026-12-05 / v0.1。正本：このリポジトリの `main`。
+2026-12-05 / v0.2。正本：このリポジトリの `main`。
 
 ## 1. 最優先目標
 
 **AS-regular Z-algebra によって非可換 quintic del Pezzo 3-fold を定義し、分類する。**
-乗法の同型類、族・退化・既約成分、標識を忘れた圏の同値類を扱う。
-Euler 行列の数値分類や Poisson 構造の被約分類の確認だけを、この目標の達成とはしない。
+標準型の乗法・同型、族・退化・成分を扱い、最後に標識を忘れた圏の分類へ進む。
+標識は `E=(O(-1),U,Q^*,O)`、`E_(i+4)=E_i(2H)`。
+同じ数値型の二次Koszul AS代数のgroupoid `A_5` を定め、左右noetherianな部分の
+`qgr A` と標準tailsを非可換三様体とする。Euler degree40だけによる一般のminifoldとの同値は認識問題として残す。
 
-最初の標識は `E=(O(-1), U, Q^*, O)`、`E_{i+4}=E_i(2H)`。
-この標準型の AS 正則 Z-algebra の groupoid `A_5` をまず分類し、
-その noetherian locus から `qgr A` と標準 tails による非可換三様体を定義する。
-一般の Euler degree 40 の minifold がこの型の表示を持つことは追加の認識問題である。
-
-**到達基準：** 幾何学的構成データまたは有限テンソルの有効な条件により、対象の存在と AS 性の必要十分条件、同型対応、境界・成分と分類の完全性を証明する。最後に trace・helix 標識を忘れた分類を得る。
+**到達基準：** 構成データによる全対象の存在・AS性の必要十分条件、同型対応、成分と境界、分類の完全性を証明する。
+現在は古典点の全次数形式分類とJordanian代数的族を得た。次の優先課題は大きい形式成分の代数化と大域分類であり、元の目標の全達成とはしない。
 
 ## 2. 現在の到達点と証明の状態
 
-| 内容 | 状態・所在 |
+| 内容 | 状態・証明の所在 |
 | --- | --- |
-| 標準 collection は full very strong、helix algebra は Koszul・AS-Gorenstein `(4,4)`・大域次元4・左右 noetherian、`qgr A^cl ≃ coh(V5)` | 既知定理の適用。一次資料と仮定を確認し、主稿 `sec:helix` に証明を記載。新規結果ではない。 |
-| 隣接生成数 `(5,3,5,7)`、二次関係数 `(5,10,5,10)`、単純分解・Hilbert 行列・Euler degree 40 | 既知幾何からの計算。主稿 `sec:numerics`。有理数で独立な RR と行列計算を照合。 |
-| AS 型の定義と trace 付き `5×3×5×7` quantum determinant への還元 | 主稿 `sec:definition`, `sec:tensor`。BP の一般対応を適用。quadraticity は次数3,4,5の有限検査に帰着。Koszul/noetherian の一般判定は未解決。 |
-| 古典テンソル `w=((f0,f1)_1,(f2,f3)_3)_4` | 主稿 `thm:classical-tensor`。SL2 不変性と rank5 channel の一意性により古典モデルと同定。係数・flattening・overlap を厳密検算。新規性未確認。 |
-| 二つの flattening 階数条件の古典点での一次商は21次元 | `sec:classical-tensor`。接空間123、基底変換軌道102を有理数で計算。HH2=21と数値的に整合。AS変形との自然な同値を証明済みとはしない。 |
-| 自然な Jacobi スキームは原点で非被約、二次 nilradical は7次元 | `thm:poisson-nonreduced`, `prop:poisson-explicit`。少なくとも7の証明は既知分類と次元論のみ。正確に7と具体的元は公開式と独立局所 bracket 計算で照合。新規性未確認。 |
-| `Def(Qcoh V5) ≃ Def(A^cl) ≃ Def(B^cl)`、`dim B^cl=39` | De Deken–Lowen の既知定理の適用、主稿 `sec:deformations`。可換Artin基底で圏同値の自然同型類を射とする形式変形比較。厳密な代数同型groupoid・大域的分類・代数化とは区別。 |
+| 古典helixはfull very strong、Koszul・AS型 `(4,4)`・左右noetherian、`qgr A^cl ≃ coh V5` | 既知定理の適用。`sec:helix`。生成数 `(5,3,5,7)`、関係数 `(5,10,5,10)`、Euler degree40は `sec:numerics`。 |
+| 古典四重テンソル `w=((f0,f1)_1,(f2,f3)_3)_4` | `thm:classical-tensor`。SL2不変rank5 channelで同定。係数・階数・overlapを厳密検算。 |
+| Artin近傍でrank条件と相対AS変形の同値 | `thm:formal-rank-as`。exact rank→有限自由Frobenius商→二次性→各内部次数のbar複体→flat/Koszul/相対AS。左右noetherianは有限m進filtration。非体上の絶対大域次元4は主張しない。 |
+| Traceと自然同型を含めた形式groupoid比較 | `thm:formal-tensor-equivalence`。`[Dhat/(G1/K1)] ≃ Def_lin(A^cl)`、`K1≃(1+m)^3`。strict代数同型のgroupoidは別。DDLにより39次元thread・Qcohの変形とも同値。 |
+| 古典点の全次数形式分類 | `thm:formal-poisson-classification`。既知の大域formalityを適用し `Def ≃ [Jacobi_hat/exp(m sl2)]`。特殊繊維を固定した可換局所Artin基底、圏同値の自然同型類が射。選択に依存する同値。 |
+| 明示的な形式分類方程式 | `prop:obstruction-transvectants`, `cor:explicit-formal-model`。`F10⊕F6⊕F2` の21変数に `F12⊕F8⊕F0` の23二次式。Schur障害とPlücker射影の全係数を有理数で照合。実際のtensorへの全次数座標変換は未明示。 |
+| 非被約miniversal base | `cor:formal-hull-nonreduced`, `cor:formal-components`。二次nilradical7、被約形式成分は次元11のGrassmann錐と次元2のconic錐。gauge後もArtin冪零情報は必要。universal baseとはしない。 |
+| Jordanian代数的AS族 | `thm:jordanian-as-family`, `thm:jordanian-two-classes`。有限和の積、正の重みfiltrationで全複素fiberのAS/Koszul/左右noetherianを証明。添字付き同型類は古典と非零Jordanianの二つ。無標識qgrの非同値は未証明。 |
+| 第一関係の行列式による局所座標 | `prop:net-determinant-coordinate`, `prop:tensor-net-tangent`。net変形75、軌道54、det微分21。tensor一次商から三変数五次式へ同型。一般のdet表現は線束も持つので大域完全不変量とはしない。 |
 
-全 AS 正則代数の分類、全成分数、可換点を含まない成分、標識忘却は未解決。
-自然な Poisson スキームと AS モジュライの完備化の同値も、現行原稿の結論には含めない。
-原稿に証明があること、今回の論理点検、厳密計算、組版を区別し、実施範囲は [再現手順](docs/reproduction.md) に置く。
+一般理論自体は既知。具体的適用・係数表示・非被約性・Jordanian族の先行性は未確認。
+本文の証明を論理点検し、主要有限行列を有理数で検算した。形式証明器は使用していない。
+実際の計算・組版・保存の確認範囲は [再現手順](docs/reproduction.md) に分けて記す。
 
 ## 3. 優先順位と次の具体的な着手
 
-### P1：古典テンソル近傍の AS 条件を決める
+### P1：Grassmann側を実際のAS代数的族にする
 
-`scripts/check_classical_tensor.py` の transvectant テンソルを出発点にする。
-`F01|23` の rank5、`F12|30` の rank10 の determinantal locus の
-接空間と基底変換作用は計算済み。21次元の商方向に明示的な横断 slice を選び、
-二次 obstruction を計算して Jacobi の23式と比較する。
-低次数条件から AS 性を結論するための不足は、Frobenius 双対の quadraticity、
-Koszul 複体の完全性、noetherian 性である。形式局所と一般の体上の判定を分ける。
+全形式分類で `cone Gr(2,7)` の方向は量子化できるが、全てを代数化する構成は未了。
+二つの `H0(O(H))=F6` の切断のpencilを入力とし、第一関係netの変形を構成する。
+`scripts/check_relation_net.py` の21次元det座標と
+`check_tensor_obstruction.py` の `F10⊕F6⊕F2` 座標を接続する。
+平面五次曲線とcokernel線束を保持し、残りの関係・Frobenius条件を復元する。
+まず明示的な一般pencilに対して有限二次表示を作り、PBW/filtrationまたは幾何学で
+全次数Koszul性とnoetherian性を証明する。形式解だけで止めない。
 
-### P2：量子化族と幾何学的な分類データを得る
+### P2：局所モデルの幾何とJordanian表示を整理する
 
-被約 Poisson 錐は `cone Gr(2,7)` と `cone C` で、次元11と2。
-自然な Jacobi ideal の原点の冪零を保持して、P1 の slice と比較する。
-Rat(1,1) の del Pezzo 曲面 pencil、Aff の Borel/Jordanian 構成が、
-AS テンソルのどの実際の族になるかを調べる。形式量子化を代数的族と同一視しない。
+23二次式のnilradicalの台・冪零指数・全ideal、二成分のscheme-theoreticな交差を求める。
+既存コードはdegree2と指定点のJacobianを計算するだけで、radical/saturation全体は未計算。
+形式モデルから実際のtensorへの量子化写像をできるだけ具体化する。
+Jordanianの明示関係を用い、point/line moduleなどqgrを区別する不変量を調べる。
+無標識圏の非古典性をindexed非同型から推測しない。
 
-### P3：全 locus と標識忘却を分類する
+### P3：全AS locusと標識忘却の分類
 
-各引数非退化、二つの2対2階数、次数3/4/5の quadraticity 判定を使い、
-可換点を通らない正則領域の有無を調べる。一般の Koszul/noetherian 判定の
-必要十分条件を作り、既約成分・境界を決定する。
-indexed 同型、trace の選択、Zhang twist、helix の mutation、Abel 圏同値、導来同値の順に比較する。
+一般のrank条件の下で次数3/4/5のquadraticity判定に加え、Koszul/noetherian性の
+有効な必要十分条件を求める。古典点を含まない正則成分と退化を調べる。
+Artin近傍の証明は一つのZariski開集合上の全Koszul性を与えない。
+indexed同型、trace、Zhang twist、thread/helix mutation、Abel圏同値、導来同値を区別して比較する。
 
-### P4：先行研究と公表価値の確定
+### P4：先行性と公表価値の確定
 
-Loginov–Orlov `arXiv:2609.39766` は書誌と一次 abstract のみ確認できた。
-本文、とくに degree40 の具体的な非可換族の範囲を取得して照合する。
-数値型40は既知であり、本研究の新規性としない。
-自然な Jacobi スキームの非被約性、明示的 transvectant と一次商計算の
-先行性も確認する。独立した新規性を確定するまで公表完成稿とは扱わない。
+Loginov–Orlov `arXiv:2609.39766` の一次本文は未確認。
+degree40の具体的な構成・分類の範囲を照合する。abstractは証明の入力にしない。
+既知formalityの適用による形式分類自体、三つのtransvectant表示、二次nilradical7、
+Jordanian標準helix族、netのdet座標の先行性を調べ、公表の中心を確定する。
 
 ## 4. 正本と他研究との関係
 
-- 主原稿：[`papers/nc-v5.tex`](papers/nc-v5.tex)。本文は `papers/sections/` に分割。日本語 LuaLaTeX、著者欄空白。
-- 研究ノート：[`notes/research_notes.md`](notes/research_notes.md)。論文外の着想・障害・次の計算を保持。
-- 文献：[`notes/literature.md`](notes/literature.md) と [`papers/references.bib`](papers/references.bib)。一次資料・参照箇所・未確認範囲を明記。
-- 再現：[`docs/reproduction.md`](docs/reproduction.md)、`scripts/` の3本。大きな出力や外部PDFは収録しない。
-- 全体入口：[research-hub](https://github.com/uedakazushi/research-hub)。本研究の保存後に対応項目を更新する。
-- `nc-mukai-umemura` は degree22 の別の minifold、`nc-p3` は degree64 の別の AS 型。
-  方法を比較できるが、他repoの未公表定理を現行証明の入力には用いていない。
-  次数1・2の `nc-del-pezzo`、次数3・4の研究とは対象と正本を分ける。
+- [主原稿](papers/nc-v5.tex)：日本語LuaLaTeX、本文を `papers/sections/` に分割、著者欄空白。
+- [研究ノート](notes/research_notes.md)：論文外の着想・障害・具体的再開手順。
+- [文献確認](notes/literature.md)、[formalityの出典](notes/formality_sources.md)、[BibTeX](papers/references.bib)：定理・仮定・確認範囲。
+- [再現手順](docs/reproduction.md)、`scripts/`：外部データなしで主要有限計算を生成。
+- 全体入口は [research-hub](https://github.com/uedakazushi/research-hub)。この研究の保存後に要約を更新する。
+- `nc-mukai-umemura` はdegree22、`nc-p3` はdegree64の別の型。方法は比較できるが、他repoの未公表定理を現行証明の入力にしない。次数1・2の `nc-del-pezzo`、次数3・4の研究とは対象・正本を分ける。
 
 ## 5. 一般研究原則・保存許可（研究固有の計画とは別）
 

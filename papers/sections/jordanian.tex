@@ -1,0 +1,294 @@
+% !TeX root = ../nc-v5.tex
+\section{Jordanian twist による代数的 AS 正則族}
+\label{sec:jordanian}
+
+形式変形の存在とは別に，本節では実際の多項式パラメーターを持つ
+AS 正則 $\mathbb Z$-代数族を構成する．用いる積は既知の二次元可解 Lie 代数の
+universal deformation formula である．具体的には
+\cite[arXiv 版 Theorem 2.6 の $n=2$ の場合]{GiaquintoZhang1998} の
+quasi-exponential formula にパラメーターの符号を変えたものであり，
+この公式そのものを新しいものとは扱わない．
+$V_5$ の標準 helix への適用と以下の正則性の確認の先行性は未確認である．
+
+\subsection{有限和による積と結合律}
+
+標準束の $\SL_2$ 線型化を固定する．その作用は
+$A^{\mathrm{cl}}_{ij}=\Hom(E_i,E_j)$ の各成分を保ち，合成と両立する．
+従って $\mathfrak{sl}_2$ は $A^{\mathrm{cl}}$ に導分として作用する．
+通常の生成元 $h,e,f$ を $[h,e]=2e$ と正規化し，
+\[
+H=\tfrac12h,\qquad E=e,\qquad [H,E]=E
+\]
+と置く．ここで $H$ は偏極の記号とは別の Lie 代数の元である．
+隣接 Hom の表現は $\Sym^4,\Sym^2,\Sym^4,\Sym^6$ なので，
+$H$ の重みは整数であり，隣接空間での絶対値は高々 $3$ である．
+各 Hom は有限次元 $\SL_2$ 表現なので $E$ は各成分上で冪零である．
+
+$\mathcal A_{ij}=A^{\mathrm{cl}}_{ij}\otimes_\kk\kk[t]$ と置く．
+昇冪を $(\alpha)^{\overline0}=1$，
+$(\alpha)^{\overline n}=\alpha(\alpha+1)\cdots(\alpha+n-1)$ と書く．
+$H(a)=\alpha a$ を満たす $a$ と，合成可能な $b$ に対し
+\begin{equation}\label{eq:jordanian-product}
+a\star_t b=
+\sum_{n\geq0}\frac{(-t)^n}{n!}
+ (\alpha)^{\overline n}\,aE^n(b)
+\end{equation}
+と定め，線型に延長する．積 $ab$ は本稿の合成の順序による．
+$E$ の冪零性により各積は有限和であり，形式冪級数への完備化は不要である．
+
+\begin{proposition}\label{prop:jordanian-associativity}
+式~\eqref{eq:jordanian-product} は単位を持つ結合的な
+$\kk[t]$ 線型 $\mathbb Z$-代数 $\mathcal A$ を定める．
+各成分は $\kk[t]$ 上有限自由で，特殊繊維は $A^{\mathrm{cl}}$ である．
+幾何学的な四周期同型 $E_{i+4}=E_i(2)$ もこの積と両立する．
+\end{proposition}
+\begin{proof}
+$a,b,c$ を重み $\alpha,\beta,\gamma$ の合成可能な元とする．
+$E$ は導分であり，$E^r(b)$ の重みは $\beta+r$ である．
+従って $(a\star_t b)\star_t c$ における
+$(-t)^{r+s}aE^r(b)E^s(c)$ の係数は
+\[
+\frac{(\alpha)^{\overline r}
+      (\alpha+\beta+r)^{\overline s}}{r!s!}
+\]
+である．一方，$a\star_t(b\star_t c)$ における同じ項の係数は
+\[
+\sum_{u=0}^{s}
+\frac{(\alpha)^{\overline{r+s-u}}
+      (\beta)^{\overline u}}{r!(s-u)!u!}.
+\]
+$(\alpha)^{\overline{r+s-u}}
+=(\alpha)^{\overline r}(\alpha+r)^{\overline{s-u}}$ と
+昇冪の Vandermonde 恒等式により両者は一致する．
+全ての和は有限なので係数比較は通常の多項式の等式である．
+
+恒等射は $H,E$ によって零へ送られるので単位は保たれる．
+基底加群と特殊繊維については定義から明らかである．
+最後に，反標準束による幾何学的周期は $\SL_2$ 線型化と両立するので，
+$H,E$ と可換し，従って新しい積も保つ．
+\end{proof}
+
+形式的にはこの積は
+\[
+m\circ\exp\bigl(-H\otimes\log(1+tE)\bigr)
+\]
+と書ける．以下の証明はこの指数表示の Hopf 代数的な一般論には依存しない．
+
+\subsection{重み filtration による全繊維の正則性}
+
+$d=j-i$ を内部次数とする．古典代数は隣接 Hom によって生成されるから，
+$A^{\mathrm{cl}}_{ij}$ の任意の $H$ 重み $\alpha$ は
+$-3d\leq\alpha\leq3d$ を満たす．
+重み $\alpha$ の元に補助次数
+\begin{equation}\label{eq:jordanian-filtration}
+\nu(a)=4d-\alpha
+\end{equation}
+を与え，$F_p$ を補助次数が高々 $p$ の重み空間の和とする．
+$t$ の補助次数は零とする．$d>0$ なら
+$d\leq\nu(a)\leq7d$ なので，この filtration は非負であり，
+各内部次数で有限である．通常の $h$ ではなく $H=h/2$ を用いることが，
+この正値性に必要である．
+
+式~\eqref{eq:jordanian-product} の第 $n$ 項の補助次数は
+$\nu(a)+\nu(b)-n$ である．従って
+\begin{equation}\label{eq:jordanian-associated-graded}
+\operatorname{gr}_F\mathcal A\simeq A^{\mathrm{cl}}\otimes_\kk\kk[t],
+\qquad
+\operatorname{gr}_F A_\lambda\simeq A^{\mathrm{cl}},
+\quad
+A_\lambda=\mathcal A/(t-\lambda)\mathcal A.
+\end{equation}
+右辺には内部次数と補助次数の両方を保持する．
+
+\begin{theorem}\label{thm:jordanian-as-family}
+全ての $\lambda\in\kk$ について $A_\lambda$ は
+標準 $V_5$ 型の左右 noetherian な Koszul AS 正則
+$\mathbb Z$-代数である．大域次元と Gorenstein parameter はともに $4$ であり，
+生成数，関係数，単純加群の Betti 数，Hilbert 次元は古典モデルと一致する．
+したがって各 $\qgr A_\lambda$ は定義~\ref{def:nc-v5} の対象を与える．
+
+さらに全族 $\mathcal A$ は $\kk[t]$ 上で二次であり，
+その二次双対 $\mathcal D_J=\mathcal A^!$ の各成分は有限自由である．
+$\mathcal D_J$ は長さ四の Frobenius $\mathbb Z$-代数をなし，
+これらの構成は各 $\lambda$ への特殊化と可換である．
+\end{theorem}
+\begin{proof}
+最初に一つの $\lambda$ を固定する．内部次数 $n=j-i$ の reduced bar 複体に
+$F$ から誘導される tensor product filtration を入れる．
+各内部次数でこれは有限 filtration を持つ有限次元の有界複体であり，
+その随伴次数付き複体は $A^{\mathrm{cl}}$ の bar 複体である．
+従って収束に条件を要しない filtered-complex spectral sequence がある．
+古典代数の Koszul 性により，第一ページのホモロジーは
+bar 長さ $p=n$ のみに存在する．他の長さへの微分は全て零だから
+spectral sequence は退化し，$A_\lambda$ の bar ホモロジーも対角に集中する．
+これが Koszul 性を与え，対角ホモロジーの次元は古典モデルのものに等しい．
+この議論は左右とも適用できる．
+体上の bar 条件と線型解消の同値は
+\cite[Chapter 2, \S\S1,3]{PolishchukPositselski2005} の標準的な Koszul 判定であり，
+本例では各有限な添字区間に適用している．
+
+有限次元の双対 bar 複体にも双対 filtration を入れる．
+その積は道の分割から得られ，spectral sequence は乗法と両立する．
+Koszul 対角のコホモロジーは二次双対 $D_\lambda=A_\lambda^!$ なので，
+退化により代数として
+\[
+\operatorname{gr}_F D_\lambda\simeq D^{\mathrm{cl}}
+\]
+を得る．ここでは双対側の補助次数を反転して用いる．
+特に $D_\lambda$ は長さ五以上で零であり，top は一次元である．
+その top trace を古典 trace に持ち上げて選ぶ．
+長さの和が四である成分の積の pairing の随伴次数付き写像は，
+$D^{\mathrm{cl}}$ の完全 pairing である．
+有限 filtration の写像は随伴次数付き写像が同型なら同型なので，
+$D_\lambda$ 自身も Frobenius である．
+\cite[Proposition 4.1]{BondalPolishchuk1994} により
+$A_\lambda$ は AS--Gorenstein で，大域次元と parameter は $4$ になる．
+Hilbert 次元は基底加群の定義から，Betti 数は上の対角ホモロジーから定まる．
+
+Noetherian 性は次の filtered argument による．
+$P_j^\lambda=A_\lambda(-,j)$ とその任意の右部分加群 $N$ に誘導 filtration を入れる．
+すると $\operatorname{gr}N\subset\operatorname{gr}P_j^\lambda
+\simeq P_j^{\mathrm{cl}}$ である．古典側が noetherian なので
+$\operatorname{gr}N$ の有限個の斉次生成元を選び，それらを $x_1,\ldots,x_r\in N$
+に持ち上げる．任意の元の最高補助次数の項をこの生成元で消し，
+補助次数について帰納すれば，その元は $x_1,\ldots,x_r$ で生成される．
+filtration は非負なので帰納は終了する．従って $P_j^\lambda$ は
+noetherian である．左 projective にも同じ議論を適用する．
+
+最後に全族を調べる．随伴次数付き代数が次数一生成なので，
+同じ補助次数の帰納により $\mathcal A$ も隣接成分で生成される．
+次数二の合成の核を $\mathcal R_i$ とすると，その商は
+$\mathcal A_{i,i+2}$ で自由なので $\mathcal R_i$ は直和因子であり，
+形成は特殊化と可換である．二次近似
+$T(\mathcal A_1)/(\mathcal R_i)\twoheadrightarrow\mathcal A$ の
+各成分の核は有限生成 $\kk[t]$-加群である．
+右辺が自由なので核の形成は特殊化と可換であり，
+全ての繊維で $A_\lambda$ が二次であることからその特殊化は常に零である．
+有限生成 $\kk[t]$-加群は全閉点で零なら零なので，全族も二次である．
+
+二次双対の各成分は有限表示 $\kk[t]$-加群であり，
+特殊化は $D_\lambda$ と一致する．全ての $\lambda$ における次元は
+$D^{\mathrm{cl}}$ と同じである．$\kk[t]$ 上の有限生成加群の構造定理により，
+これはその成分が指定した階数の自由加群であることを意味する．
+実際，非零 torsion 因子があればその根で繊維の次元が増える．
+長さ五以上の成分は全繊維で零なので零である．
+top の自由加群を自明化すると，各 Frobenius pairing の行列式は
+全ての $\lambda$ で非零であり，$\kk[t]$ の単位になる．
+従って全族上でも pairing は完全である．
+\end{proof}
+
+この定理の大域次元 $4$ という主張は $\kk$ 上の繊維についてのものである．
+パラメーター環上の代数の絶対大域次元と混同してはならない．
+
+\begin{corollary}[有限な二次表示]\label{cor:jordanian-relations}
+合成の順序で
+\[
+R_i^{\mathrm{cl}}=\ker\bigl(
+A^{\mathrm{cl}}_{i+1,i+2}\otimes A^{\mathrm{cl}}_{i,i+1}
+\longrightarrow A^{\mathrm{cl}}_{i,i+2}\bigr)
+\]
+と書く．下降冪を
+$H^{\underline n}=H(H-1)\cdots(H-n+1)$ とすると，族の二次関係は
+\begin{equation}\label{eq:jordanian-relations}
+\mathcal R_i(t)=
+\left(\sum_{n\geq0}\frac{t^n}{n!}
+       H^{\underline n}\otimes E^n\right)
+       \bigl(R_i^{\mathrm{cl}}\otimes\kk[t]\bigr)
+\end{equation}
+で与えられる．従って古典二次関係の基底から，係数の $t$ 次数が高々六である
+四周期の二次表示を直接生成できる．
+\end{corollary}
+\begin{proof}
+二次の積は古典の積に
+$U_i(t)=\sum_n(-t)^nH^{\overline n}\otimes E^n/n!$ を前合成したものである．
+二つの tensor 因子上の作用は可換なので，二項展開から
+\[
+U_i(t)^{-1}=\sum_{n\geq0}\frac{t^n}{n!}
+H^{\underline n}\otimes E^n
+\]
+を得る．両方とも第二因子上の $E$ の冪零性により有限な多項式である．
+従って合成の核は \eqref{eq:jordanian-relations} に等しい．
+隣接表現の最高次数は六なので $E^7=0$ であり，次数の上限も従う．
+全関係がこの二次部分で生成されることは
+定理~\ref{thm:jordanian-as-family} による．
+\end{proof}
+
+\subsection{一次方向と非零繊維の同型類}
+
+\begin{proposition}\label{prop:jordanian-class}
+$t=0$ における族の Kodaira--Spencer 類は
+\[
+-[H]\smile[E]\in\HH^2(B^{\mathrm{cl}})
+\]
+であり，標準 HKR 同定の下で非零の Poisson bivector
+$-H\wedge E$ に対応する．これは
+定理~\ref{thm:known-poisson-v5} の $\operatorname{Aff}$ 成分の方向である．
+\end{proposition}
+\begin{proof}
+積の一次項は $m_1(a,b)=-H(a)E(b)$ であり，これは表示した Hochschild
+cup product である．有限 thread への制限はこの公式を保つ．
+束の線型化に由来する Lie 代数の導分のコホモロジー類は，
+tilting と HKR の比較の下で $X$ の対応するベクトル場になる．
+cup product の比較には第~\ref{sec:formal-poisson} 節で用いた
+$B_\infty$ 比較と HKR を用いる．標準の $1/n!$ による反対称化の規約では，
+$-[H]\smile[E]$ は $-H\wedge E$ に対応する．
+
+$[H,E]=E$ なので $[H\wedge E,H\wedge E]=0$ である．
+\cite[Proposition 2.1]{Faenzi2005} の開 $\SL_2$ 軌道は有限 stabilizer を持つため，
+その上で $H,E$ のベクトル場は独立である．よって $H\wedge E\ne0$ である．
+この二次元 Borel 部分代数に由来する Poisson 構造が
+$\operatorname{Aff}$ 成分を与えることは
+\cite[Theorems 7.1, 9.1]{LorayPereiraTouzet2013} および
+\cite[Theorem 3]{Mayanskiy2015} の記述による．
+\end{proof}
+
+\begin{theorem}\label{thm:jordanian-two-classes}
+この族の全ての非零繊維は添字付き $\mathbb Z$-代数として互いに同型であり，
+いずれも古典繊維 $A_0=A^{\mathrm{cl}}$ とは同型でない．
+従ってこの族に現れる添字付き代数の同型類は，古典点と Jordanian 点の二つである．
+\end{theorem}
+\begin{proof}
+$c\in\kk^*$ に対し，重み $\alpha$ の元を $c^\alpha$ 倍する線型写像を
+$\theta_c=c^H$ と書く．重みが整数なのでこれは平方根の選択なしに定まる．
+式~\eqref{eq:jordanian-product} の第 $n$ 項の重みは $\alpha+\beta+n$ だから
+\[
+\theta_c(a\star_\lambda b)
+=\theta_c(a)\star_{c\lambda}\theta_c(b).
+\]
+従って $\theta_c:A_\lambda\simeq A_{c\lambda}$ であり，非零繊維は全て同型である．
+
+非零繊維が古典繊維と同型であると仮定し，矛盾を導く．
+定理~\ref{thm:jordanian-as-family} により双対の成分は自由で，top pairing は完全である．
+その最初の四つの隣接空間と各 top line を自明化し，特殊繊維での自明化を
+固定済みのものに合わせると，積は通常の代数的なテンソル曲線
+\[
+\gamma:\mathbb A^1\longrightarrow\mathcal D^\circ,
+\qquad \gamma(0)=w_{\mathrm{cl}}
+\]
+を与える．全ての top trace が誘導する周期を使えば，
+$D(\gamma(\lambda))^!\simeq A_\lambda$ である．
+
+体上でも，二つの trace の系の比を頂点スカラーの漸化式
+$c_{i+4}/c_i=t_i$ で吸収できる．
+従って trace を忘れた添字付き代数同型があれば，対応する二つのテンソルは
+$\mathcal G$ の同じ軌道に属する．この点は
+定理~\ref{thm:formal-tensor-equivalence} の trace 忘却の議論と同じであり，
+そこでは $1+\mathfrak m$ を用いた箇所を今は $\kk^*$ とする．
+仮定と最初の段落により，$\gamma$ の全ての閉点の像は
+$\mathcal O=\mathcal G\cdot w_{\mathrm{cl}}$ に属する．
+
+線型代数群の軌道 $\mathcal O$ は局所閉であり，標数零なので滑らかである．
+テンソル空間のある開近傍で $\mathcal O$ を閉部分スキームとして見る．
+その ideal の $\gamma$ による引き戻しは全ての閉点で零であり，
+基底曲線は被約なので恒等的に零である．従って $0$ の近傍で $\gamma$ は
+スキームとして $\mathcal O$ へ因子化する．
+このため $\gamma'(0)\in T_{w_{\mathrm{cl}}}\mathcal O$ であり，
+系~\ref{cor:formal-tensor-hh} によりこの族の Kodaira--Spencer 類は零になる．
+これは命題~\ref{prop:jordanian-class} の非零性に反する．
+\end{proof}
+
+ここで区別したのは，整数添字を保つ代数同型による二つの同型類である．
+無標識の $\qgr A_1$ と $\operatorname{coh}(V_5)$ の非同値や，
+導来圏の非同値までこの定理から結論してはいけない．
+一方で $A_1$ の存在・AS 正則性・noetherian 性は各複素繊維上で証明されており，
+形式的量子化の存在だけに留まる構成ではない．

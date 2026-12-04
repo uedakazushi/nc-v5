@@ -1,0 +1,134 @@
+% !TeX root = ../nc-v5.tex
+\section{第一関係の行列式と三変数五次式の局所座標}
+\label{sec:relation-net}
+
+第一関係空間 $R_0\subset V_0\otimes V_1$ は $5$ 次元である．
+$R_0$ の基底を選ぶと，その包含は $5\times5$ 行列三つの組，すなわち
+三変数 $z_0,z_1,z_2$ の一次式を成分とする行列 $M(z)$ で表される．
+本節ではその行列式の微分を使い，前節の $21$ 次元の接空間商に
+三変数五次式という具体的な座標を与える．この行列式だけによる
+全 AS 代数の大域的分類は主張しない．
+
+\subsection{古典的な交代行列}
+
+標準の transvectant により $R_0\simeq F_4$ を同定すると，
+共通 scalar を除いて古典点は
+\begin{equation}\label{eq:first-relation-net}
+M_0(z)=\begin{pmatrix}
+0&0&0&-4z_2&8z_1\\
+0&0&2z_2&-z_1&-4z_0\\
+0&-2z_2&0&2z_0&0\\
+4z_2&z_1&-2z_0&0&0\\
+-8z_1&4z_0&0&0&0
+\end{pmatrix}
+\end{equation}
+となる．これは三重形式 $((f_0,f_1)_1,f_2)_4$ の係数行列であり，
+$w_{\mathrm{cl}}$ の最初の flattening の列空間と一致する．
+特に $M_0$ は交代行列で，$\det M_0=0$ である．
+古典 $V_5$ の交代 net による記述は既知であり，基底スキーム上の対応は
+\cite[Definition 3.1, Theorem 3.3]{ItoKanemitsuTakamatsuTanaka2025} を参照されたい．
+
+\begin{proposition}\label{prop:net-determinant-coordinate}
+$\mathcal N=\operatorname{Mat}_5(\kk)\otimes
+\langle z_0,z_1,z_2\rangle$ とおく．写像
+\[
+\operatorname{Det}:\mathcal N\longrightarrow
+\kk[z_0,z_1,z_2]_5,\qquad M\longmapsto\det M
+\]
+の $M_0$ における微分は全射である．
+左右の基底変換と変数の基底変換による軌道の接空間を $\mathcal O_0$ とすると，
+\[
+\ker(d\operatorname{Det}_{M_0})=\mathcal O_0,
+\qquad \dim\mathcal O_0=54.
+\]
+従って $\mathcal N/\mathcal O_0\simeq\kk[z_0,z_1,z_2]_5$ であり，
+行列式は任意の線型横断 slice 上で $M_0$ における形式座標を与える．
+\end{proposition}
+
+\begin{proof}
+\[
+q=\begin{pmatrix}
+z_0^2&2z_0z_1&2z_0z_2+z_1^2&2z_1z_2&z_2^2
+\end{pmatrix}^{t}
+\]
+とおく．$M_0$ の符号付き $4\times4$ Pfaffian は $-8q$ なので，
+\[
+\operatorname{adj}(M_0)=64qq^t,\qquad
+d\operatorname{Det}_{M_0}(\dot M)=64q^t\dot Mq.
+\]
+$q$ の成分が張る二次式の空間を $Q$ とすると，積
+$\Sym^2Q\to\kk[z_0,z_1,z_2]_4$ は同型である．実際，
+両辺は $15$ 次元であり，$q_iq_j$ から全ての四次単項式を得る．
+例えば $z_0^3z_2,z_0z_2^3,z_1^4$ はそれぞれ
+\[
+\tfrac12(q_0q_2-\tfrac14q_1^2),\quad
+\tfrac12(q_2q_4-\tfrac14q_3^2),\quad
+q_2^2-q_1q_3-4q_0q_4
+\]
+であり，他の単項式も直接得られる．一次式を掛けると全ての五次式を得るので，
+上の微分は全射である．
+
+$\det M_0=0$ なので，基底変換で得られる方向はこの微分の核に入る．
+軌道微分は
+\[
+(P,Q,C)\longmapsto PM_0+M_0Q+
+\sum_{i,j}c_{ij}z_jM_{0,i},\qquad
+M_0=\sum_i z_iM_{0,i}
+\]
+である．これは $75\times59$ の明示行列であり，階数は $54$ である．
+例えば辞書順の列 pivot と，その列部分行列の行 pivot が選ぶ
+$54\times54$ minor は $-2^{90}$ である．
+この有限線型代数と上記の多項式恒等式は
+\texttt{scripts/check\_relation\_net.py} で有理数上の消去により再現できる．
+微分の核も $75-21=54$ 次元なので，核と軌道接空間は一致する．
+最後にその補空間 $N$ を取り $M_0+N$ に制限すると，行列式写像の微分は
+同型になる．従ってこの $21$ 次元 affine slice 上で写像は $M_0$ において
+\'etale であり，完備局所環の同型を与える．
+\end{proof}
+
+\subsection{四重テンソルの一次商との比較}
+
+最初の flattening の可逆 minor を固定し，独立な五つの列を選ぶと，
+階数 $5$ の近傍で $R_0(w)$ の基底が正則に得られる．
+この基底から作る行列を $M_w(z)$ とする．$\det M_{w_{\mathrm{cl}}}=0$ なので，
+特殊繊維上の基底を固定した列基底の変更は行列式の微分に影響せず，
+矢空間の基底変換の軌道方向も微分で消える．
+特殊繊維上の列基底も変える場合には非零 scalar が掛かるので，
+以下の同型はその基底の選択の下での同型として解釈する．
+
+\begin{proposition}[有理数上の厳密計算]\label{prop:tensor-net-tangent}
+上の行列式微分が誘導する写像
+\[
+\frac{T_{w_{\mathrm{cl}}}\mathcal D}
+ {T_{w_{\mathrm{cl}}}(\mathcal G\cdot w_{\mathrm{cl}})}
+\longrightarrow\kk[z_0,z_1,z_2]_5
+\]
+は同型である．
+\end{proposition}
+\begin{proof}
+\texttt{check\_tensor\_obstruction.py} の決定的な有理数線型消去で
+接空間商の代表 $S:\kk^{21}\to\kk^{525}$ を選ぶ．
+選択した五列への射影と，上の $d\operatorname{Det}$ を合成した
+$21\times21$ 行列の階数は $21$ である．また $108$ 個全ての
+基底変換の無限小方向との合成は零である．
+係数は \eqref{eq:first-relation-net} と古典テンソルの式だけから生成され，
+\texttt{check\_relation\_net.py} が両主張を厳密に検査する．
+\end{proof}
+
+標準点の $\SL_2$ 作用に関して三変数の空間は $F_2$ である．従って
+この比較先は
+\[
+\Sym^5F_2\simeq F_{10}\oplus F_6\oplus F_2
+\]
+という分解を持つ．行列式はこうして局所計算の自然な候補座標を与えるが，
+AS 条件の二次・高次方程式や，遠く離れた点での同型の判定には
+追加の情報が必要である．
+
+\begin{remark}
+一般の滑らかな平面五次曲線 $C$ の $5\times5$ 線型行列式表示は，
+$C$ の方程式に加えて $\deg L=g(C)-1=5$，$H^0(C,L)=0$ を満たす
+線束 $L$ のデータを持つ \cite[Propositions 3.1, 3.3]{Beauville2000}．
+従って本節の古典点での横断 slice の形式座標を，一般の行列式表示の
+大域完全不変量と混同してはならない．AS 条件がその線束データをどう制限するかは
+今後の分類問題である．
+\end{remark}

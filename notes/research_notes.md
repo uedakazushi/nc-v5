@@ -1,80 +1,105 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.1。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.2。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 
-## 1. 表示と添字
+## 1. 添字・双対・変形の規約
 
-`A_ij=Hom(E_i,E_j)`、積 `A_jk ⊗ A_ij → A_ik`、右moduleは反変。
-`P_j=A(-,j)` のtailは負の添字側である。
-標準窓は `(O(-1),U,Q^*,O)`、階数は `(1,2,3,1)`。
-`H^3=5`、`-K=2H`、反標準次数は40。
+`A_ij=Hom(E_i,E_j)`、積 `A_jk⊗A_ij→A_ik`、右moduleは反変。
+`P_j=A(-,j)` のtailは負の添字側。標準窓の束の階数は `(1,2,3,1)`。
+`H^3=5`、`-K=2H`、反標準次数40。
+双対 `D=(A^!_cat)^op` は元の道と同じ向きで記す。
+矢空間 `V_i` と双対の入力 `U_i=V_i^*` を混同しない。
+テンソルは自己双対表現を使うと `w:F4⊗F2⊗F4⊗F6→C`。
+右単純分解の終点添字と、始点によるBetti列を区別する。
 
-矢空間 `V_i` と Frobenius dual の入力 `U_i=V_i^*` を区別する。
-双対は `D=(A^!_cat)^op` とし、元の道と同じ向きに書く。
-単なる添字反転で生成数と関係数の位相を変えない。
-自己双対なSL2表現を同定しても、コードのテンソルは
-`w: F4 ⊗ F2 ⊗ F4 ⊗ F6 → C` という4線形形式である。
-右単純分解は終点添字で書き、始点のBetti列を機械的に転記しない。
+形式分類の基底は可換局所Artin C代数、特殊繊維を同定したpointed deformation。
+`Def_lin` の射は圏同値の自然同型類。strict indexed同型groupoidは別物。
+テンソルの基底変換は `G1=ker(∏GL(a_i)(R)→∏GL(a_i)(C))`。
+自然同型は `K1={(s_i):∏s_i=1}` を除く。Trace差は無限頂点scalarの
+`c_(i+4)/c_i=t_i` を解いて吸収する。定数PGL2全体をpointed gaugeに加えない。
 
-## 2. 古典テンソルから始める局所計算
+## 2. 具体的な局所計算の入口
 
-`w=((f0,f1)_1,(f2,f3)_3)_4` の正しさは主稿 `thm:classical-tensor`。
-3次元の不変テンソル空間の共通成分は `F6,F4,F2`。
-最初のflatteningのrank5はF4成分だけを選ぶため、古典点が射影的に一意に決まる。
-係数525個のうち48個だけが非零。式から生成できるので巨大な係数表は保存しない。
+`w=((f0,f1)_1,(f2,f3)_3)_4` の同定は `thm:classical-tensor`。
+不変テンソルの共通成分F6,F4,F2のうちrank5条件がF4だけを選ぶ。
+525係数中48非零で、巨大な係数表は生成できるため保存しない。
 
-二つのdeterminantal rank条件を線形化した接空間は123次元、基底変換軌道は102次元。
-差21はHH2と一致するが、同じ次元というだけで自然な同型を結論しない。
-次は横断sliceの21座標を取り、二次方程式をSchouten bracketの23式と直接比較する。
-SL2表現分解を使ってsliceを選ぶと、基底変更と二次obstructionの比較を小さくできる可能性がある。
+`check_tensor_obstruction.py` の `build_linear_data()` は
+`D:425×525`、`J:525×108`、軌道基底 `G:525×102`、slice `S:525×21`、
+余核 `C:23×425` とSchur chartを返す。rank D=402、接空間123。
+`compute_obstruction` がSchur補元の二次項を計算し、23×231行列を返す。
+`compute_sl2`、`transvectant_normal_form`、`compare_plucker` が全係数を比較する。
+`F10⊕F6⊕F2` の座標で主稿の三つの明示式を得る。
+これは線型tensor slice上の一次障害の計算であり、実際の全次数量子化写像ではない。
+全次数の同値は別のbar/Frobenius論証と大域formalityによって証明する。
 
-HH2側の分解は具体的である。`F_d=Sym^d C^2` とすると、標準線形化で
-`H0(O(H))=F6`、Gaussian同型により `HH2=∧²F6`。
-Clebsch–Gordan分解の交換反対称部分から `∧²F6=F10⊕F6⊕F2` を得る。
-したがって比較先の21座標は11・7・3次元の三ブロックに分けられる。
-これはHH2側の分解であり、計算したテンソル接空間商との同変同型は別途構成する。
+`check_relation_net.py` は古典交代netと
+`q=(z0²,2z0z1,2z0z2+z1²,2z1z2,z2²)` を生成する。
+`adj(M0)=64qq^t`、det微分の核54はnetのgauge像。
+tensor sliceからternary quinticsへの21×21写像も可逆。
+特殊繊維の列基底を変えるとdet微分は非零scalar倍される。
+この座標での23二次式の最も幾何学的な形は次の具体化課題である。
 
-## 3. 有限窓と無限helix
+## 3. 形式分類で解決した点と残る障害
 
-有限threadは39次元、矢数 `(5,3,5)`、関係次元 `(5,10)`。
-三次overlapが7であることはEuler行列を保証する有限incidence条件である。
-その条件だけで任意の関係から得た無限helixのgeometricityは出ない。
-可換Artin形式近傍の比較にはDe Deken–Lowen Theorem5.15を適用できる。
-その変形groupoidの射は圏同値の自然同型類であり、厳密なindexed algebra同型の
-groupoidとそのまま同一視しない。内部自己同型のgaugeを比較する必要がある。
-全パラメータ空間の幾何と形式近傍を混同しない。
+古典点を持つ全Artin rank変形は有限自由Frobenius商を与え、quadraticityの
+次数3/4/5の開条件へ入る。各内部次数の有限自由bar複体のunit eliminationから
+全次数flatness/Koszul性を得る。m進filtrationはArtinなので有限で、左右noetherian性が従う。
+この証明を完全局所環上の通常の代数のnoetherian性へそのまま延ばさない。
+一般の点で全Koszul locusが一つのZariski開集合になるとは証明していない。
 
-Frobenius側のquadraticityは主稿 `prop:quadratic-finite-test` により
-次数3,4,5で判定できる。Koszul性は別途必要である。
-低次数計算を長く行うだけでは全次数の完全性の証明にならないので、
-PBW/Gröbner基底、幾何的helix、既知の変形保存定理など十分条件を探す。
+有限threadは39次元、矢 `(5,3,5)`、関係 `(5,10)`、三次overlap7。
+DDLの既知比較から、無限helixの圏論的Artin変形はthreadで回復する。
+大域formalityとpolyvector高次コホモロジー消滅から、
+`Def ≃ [Jacobi_hat/exp(m sl2)]`。HKRをcochain上のstrict Lie写像とは扱わず、
+B∞/dg Lieの比較を使う。詳細な一次資料は [formalityの出典](formality_sources.md)。
 
-## 4. Poisson の非被約性が意味すること
+miniversal baseは21変数・23二次式、HH1=3なので普遍表現環と断言しない。
+一次方向vは `[v,v]=0` と同値に全次数へ延長可能で、形式Poisson元 `t v` が使える。
+既に選んだ任意の高次truncationが延長できるという意味ではない。
+actual tensorのSchur補元の高次項を線型sliceのままで捨ててはいけない。
 
-被約射影空間は `Gr(2,7) ⊔ C`、アフィン錐は原点で交わる。
-自然なJacobiスキームはその被約和集合とは異なり、二次nilradicalが7次元ある。
-具体的な元 `alpha_2348` と証明は主稿のPoisson節にある。
-これは原点での形式計算が被約な二つの成分だけで終わらないことを示す。
+## 4. 非被約構造
 
-未解決なのは、nilradicalの台・冪零指数・全ideal、射影スキームの被約性と、
-AS moduliの形式sliceへの移送である。現状の計算はradicalやsaturation全体を計算していない。
-量子化の二成分や全AS moduliの二成分を既に証明したとはしない。
+被約射影空間は `Gr(2,7) ⊔ conic`、アフィン錐は原点で交わる。
+自然なJacobi ideal Iはdegree2で次元23、radicalのdegree2は30、差7。
+具体的元 `alpha_2348` と証明は主稿Poisson節。
+形式miniversal baseも非被約。m³=0の普遍Artin点で二次nil類の値は
+identity gaugeに不変なので、categorical商後もその情報を削除できない。
 
-## 5. 定義に関する選択と拡張
+未解決：nilradical全体、台、冪零指数、射影スキームの被約性、二成分の
+scheme-theoretic交差。現行コードは全radical/saturationを計算していない。
+二つという成分数は古典点のminiversal被約形式成分に限る。
 
-- `A_5` は標準の二次Koszul AS型全体。noetherian性は一般には未証明なので、
-  非可換三様体を定義する際には `A_5^noeth` を明示する。
-- `qgr A`と標準tailsからindexed algebraがそのまま復元できるかは、飽和性を含めて確認する。
-- Euler degree40だけを定義に使う内在的minifoldとの比較は、標準threadの存在を含む認識問題。
-- tensorにはtraceの選択が含まれる。裸の代数・圏への分類同値はその忘却を追う必要がある。
-- 一周期graded型では隣接次元が一定になるため現在の標識の表示にはならない。
-  別の偏極・Veronese・別の生成対象によるgraded表示の可能性は排除していない。
+## 5. 実際のJordanian族と次の幾何データ
 
-## 6. 先行性と依存
+`H=h/2,E=e,[H,E]=E` に対し、重みαのaの積を
+`a⋆b=Σ(-t)^n (α)^(rising n)/n! · a E^n(b)` とする。
+各HomでEは冪零なので多項式族になる。filtration `4(j-i)−Hweight` は正で、
+随伴次数付きは古典代数。この有限filtrationとbar複体が全複素fiberの
+Koszul/AS/左右noetherianを証明する。一次類は `−H∧E≠0`。
+Cartan scalingで非零fiberは互いに同型。もし古典と同型なら全curveがsmooth orbitへ
+因子化して一次類が零となるので、非零fiberは古典とindexed非同型。
+この非同型をqgr/derivedの非同値へ拡張するには別の不変量が必要。
 
-基礎のhelix/AS/qgr、HH次元、Poisson被約分類、形式変形比較は既知。
-明示transvectant、接空間の21、二次nilradical7は本文に記述・検算したが、
-その先行性は未確定。公表価値は実際のAS族、必要十分判定、分類への寄与で判断する。
-[文献一覧](literature.md) の未確認箇所を優先して解消する。
-他研究の未公表結果に依存する証明は現行原稿にない。
+大きいGrassmann側の候補入力はF6内の二次元pencil。
+Beauvilleの行列式表示は平面五次曲線Cとdegree5のH0=0の線束Lを含むため、
+detだけから一般netを復元しない。AS条件がLと残りの関係を決めるかを調べる。
+古典netのqはprojected Veroneseを与え、IKTTの既知記述と比較できる。
+
+補助的着想（未使用）：二つの二元六次形式f,gのBezoutian
+`(f(s)g(t)−f(t)g(s))/(s−t)` はs,tに対称なbidegree(5,5)形式で、
+`Sym²(P1)=P2` の五次式と対応する。`∧²F6 ≃ Sym²F5 ≃ Sym⁵F2` を明示する候補である。
+これと現行det座標が三つの既約成分でどのscalarにより対応するかは未計算。
+
+## 6. 定義・先行性・依存
+
+`A_5` は標準二次Koszul AS型。一般のnoetherian性は未決なので三様体には
+`A_5^noeth` を用いる。qgrからのindexed復元には飽和性と標準tailsを追う必要がある。
+Euler degree40の内在的minifoldとの比較は標準threadの存在を含む。
+一周期graded表示は現行矢次元と一致しないが、別偏極・Veroneseによる表示を排除しない。
+
+基礎helix/AS/qgr、HH、Poisson被約分類、一般formality・変形比較・Jordanian公式は既知。
+本稿の具体的な適用、全係数計算、局所det座標と非被約性の先行性は未確認。
+他研究の未公表結果への証明上の依存はない。[文献確認](literature.md) を参照。

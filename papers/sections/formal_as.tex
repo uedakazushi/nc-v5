@@ -1,0 +1,361 @@
+% !TeX root = ../nc-v5.tex
+\section{古典テンソルの形式近傍と相対 AS 変形}
+\label{sec:formal-as}
+
+本節では，古典点における形式局所問題について，二つの flattening の
+行列式条件が全次数の相対 AS 条件を与えることを証明する．
+基底は剰余体を $\kk$ と同定した可換局所 Artin $\kk$-代数
+$(R,\mathfrak m)$ とする．特殊繊維の同定も変形のデータに含める．
+非被約な基底を許し，行列式 ideal をその根基に置き換えない．
+
+Koszul 変形原理との関係を先に明確にする．
+\cite[Chapter 6, Theorem 2.1 and Corollary 2.2]{PolishchukPositselski2005}
+は，次数三の次元を固定した二次代数族で，有限次数までの Koszul 性と
+flatness を扱う．そこから全 Koszul locus の Zariski 開性を主張することは
+できない．以下では Frobenius 商が既に全次数で基底上 flat であることを
+使い，必要な Artin 基底上の主張を有限自由 bar 複体から直接証明する．
+このため，体上の点の議論を非被約基底へそのまま適用する必要はない．
+
+\subsection{行列式スキーム上の Frobenius 商}
+
+第~\ref{sec:classical-tensor} 節のテンソル空間と行列式スキームを
+$\mathcal D$ とし，$U_i=V_i^*$，$U_{i+4}=U_i$ と置く．
+$\mathcal D^\circ$ を，二つの flattening の階数がそれぞれ $5,10$ であり，
+各一引数 flattening が最大階数を持つ開部分とする．
+ここで階数条件は，上限を与える minor の消滅と，その階数の minor の
+少なくとも一つの可逆性によって定義する．
+特に単に幾何学的繊維の階数を指定するという意味ではない．
+定理~\ref{thm:classical-tensor} により
+$w_{\mathrm{cl}}\in\mathcal D^\circ$ である．
+
+\begin{lemma}\label{lem:relative-frobenius-tensor}
+$\mathcal D^\circ$ 上の普遍テンソルから得られる商 $D(w)$ は，
+各成分が局所自由である四周期 Frobenius $\mathbb Z$-代数をなす．
+その階数は
+\[
+\rank D(w)_{i,i+d}=
+\begin{cases}
+1&d=0,4,\\
+a_i&d=1,\\
+b_i&d=2,\\
+a_{i+3}&d=3,\\
+0&d>4.
+\end{cases}
+\]
+この構成は任意の基底変換と可換である．
+また $D(w)$ が二次である点は $\mathcal D^\circ$ の開部分をなし，
+その開部分は $w_{\mathrm{cl}}$ を含む．
+\end{lemma}
+\begin{proof}
+局所的に $r\times r$ minor を可逆にした行列は，行と列の基本変形で
+$\left(\begin{smallmatrix}I_r&0\\0&H\end{smallmatrix}\right)$ と書ける．
+$(r+1)\times(r+1)$ minor が零ならば $H=0$ である．
+従って exact rank の行列の核，像，余核は局所自由であり，
+核と像の構成は基底変換と可換である．この事実は非被約基底でも成り立つ．
+
+始点 $i$，長さ $d\leq4$ の道の空間を
+$T_{i,i+d}=U_i\otimes\cdots\otimes U_{i+d-1}$ とし，
+テンソル $w$ の循環的な並べ替えを用いて
+\[
+c_{i,d}:T_{i,i+d}\longrightarrow T_{i+d,i+4}^*
+\]
+を定める．$D(w)_{i,i+d}=T_{i,i+d}/\ker c_{i,d}$ と置き，
+長さ五以上を零とする．長さ一，二，三，四について上の行列の議論を
+適用すると，記載した階数と基底変換適合性を得る．
+例えば $c_{i,3}$ は一引数 flattening の転置なので全射である．
+
+これらの核は両側 ideal をなす．右から道を掛ける場合は，
+補道との積をまとめれば核の定義が適用できる．左から掛ける場合は，
+$w$ の循環的な並べ替えで左因子を補道の末尾へ移して同じ議論をする．
+商の乗法は従って well-defined である．長さの和が四である二成分の
+pairing は，局所自由加群の間で繊維ごとに完全であるから完全であり，
+長さ四の評価が top trace を与える．
+
+二次関係の部分束 $K_i=\ker c_{i,2}$ を用いて
+$D^{(2)}=T(U)/(K_i)$ とする．次数三，四，五の各成分について
+$D^{(2)}_{i,i+d}\twoheadrightarrow D(w)_{i,i+d}$ の核を $N_{i,d}$ と置く．
+右辺が局所自由なのでこの全射は局所的に分裂し，$N_{i,d}$ は有限表示で，
+その繊維は全射の核と一致する．従って $N_{i,d}=0$ となる点は開である．
+四つの始点と $d=3,4,5$ に対してこの開条件を課せば，
+命題~\ref{prop:quadratic-finite-test} と同じ生成の議論により
+$D^{(2)}\simeq D(w)$ を得る．古典双対は二次なので古典点はこの開部分に属する．
+\end{proof}
+
+従って，$w_{\mathrm{cl}}$ を特殊繊維に持つ Artin 点は自動的にこの二次な
+開部分へ因子化する．形式近傍の関手は明示的に
+\begin{equation}\label{eq:formal-rank-functor}
+\widehat{\mathcal D}_{w_{\mathrm{cl}}}(R)=
+\left\{w\equiv w_{\mathrm{cl}}\pmod{\mathfrak m}:
+ I_6(F_0(w))=0,\quad I_{11}(F_1(w))=0\right\}
+\end{equation}
+である．$I_r$ は全ての $r\times r$ minor が生成する ideal を表す．
+特殊繊維で可逆な minor は $R$ 上でも可逆なので，追加の階数下限は不要である．
+
+\subsection{全次数の flatness と Koszul 性}
+
+\begin{lemma}\label{lem:split-free-complex}
+$R$ を局所環，$C^\bullet$ を有限自由 $R$-加群の有界複体とする．
+剰余体とのテンソルのコホモロジーが一つの次数 $q$ のみにあるならば，
+$C^\bullet$ は可縮な複体と次数 $q$ に置かれた有限自由加群の直和に同型である．
+特に，特殊繊維で完全ならば $R$ 上でも分裂完全である．
+\end{lemma}
+\begin{proof}
+微分の行列に単位成分があれば，基底変換によって $R\xrightarrow{1}R$ を
+直和因子として取り除く．複体の全階数は有限なのでこの操作は終了する．
+残りの複体の微分は全て極大 ideal に値を持ち，剰余体上では零となる．
+従って残った各項の階数は特殊繊維の対応するコホモロジーの次元である．
+仮定により $q$ 以外の項は存在しない．
+\end{proof}
+
+\begin{lemma}[flat な Koszul 繊維の持ち上げ]
+\label{lem:artin-koszul-lift}
+$C$ を $C_{ii}=R$，$C_{ij}=0$ for $i>j$ を満たす $R$ 線型
+$\mathbb Z$-代数とし，各 $C_{ij}$ は有限自由とする．
+特殊繊維 $C_0=C\otimes_R\kk$ が Koszul ならば，以下が成り立つ．
+\begin{enumerate}
+\item $C$ は次数一で生成され，関係は二次である．
+\item 同じ向きで記した二次双対 $C^!$ の各成分も有限自由であり，
+$(C^!)\otimes_R\kk\simeq C_0^!$ である．
+\item $C$ と $C^!$ の左右の Koszul 複体は，頂点に置いた $R$ を解消する．
+各内部次数の複体は $R$-加群として分裂完全である．
+\end{enumerate}
+ここで添字差が内部次数を定める．四周期性は仮定しない．
+\end{lemma}
+\begin{proof}
+まず隣接成分のテンソル積から $C_{ij}$ への合成は，特殊繊維で全射なので
+Nakayama の補題により全射である．次数二の合成の核 $L_i$ は，
+その余核側である $C_{i,i+2}$ が自由なので直和因子であり，基底変換と可換である．
+二次近似 $Q=T(C_1)/(L_i)$ から $C$ への全射を取る．
+各成分で右辺が自由なので核も直和因子であり，その剰余体上のテンソルは
+$Q_0\to C_0$ の核に等しい．$C_0$ は二次だからこの核は零である．
+各成分の核は有限生成なので Nakayama の補題により零となり，$Q=C$ を得る．
+
+二次双対の flatness には bar 複体を用いる．$n=j-i>0$ を固定し，
+reduced bar 複体の成分を
+\[
+\operatorname{Bar}_p(C)_{ij}=
+\bigoplus_{i=i_0<i_1<\cdots<i_p=j}
+C_{i_0i_1}\otimes_R\cdots\otimes_R C_{i_{p-1}i_p}
+\qquad (1\leq p\leq n)
+\]
+と書く．微分は隣接因子の合成の交代和である．
+これは有限自由加群の有界複体である．$C_0$ の Koszul 性により，
+その特殊繊維のホモロジーは $p=n$ にのみ存在する．
+補題~\ref{lem:split-free-complex} を適用すると，この複体は
+可縮部分と $p=n$ に置かれた有限自由加群の直和に分解する．
+
+この分解を $R$ 上で双対化する．双対 bar 複体の最終コホモロジーは
+\[
+H^n\bigl(\operatorname{Bar}_\bullet(C)_{ij}^*\bigr)
+=\frac{C_{i,i+1}^*\otimes\cdots\otimes C_{j-1,j}^*}
+ {\sum_s C_{i,i+1}^*\otimes\cdots\otimes L_s^\perp
+                  \otimes\cdots\otimes C_{j-1,j}^*}
+=(C^!)_{ij}.
+\]
+実際，$p=n-1$ の項では一つの区間だけが長さ二であり，
+双対微分の像は二次関係 $L_s^\perp$ の挿入の和である．
+従って $(C^!)_{ij}$ は有限自由で，形成は剰余体への基底変換と可換である．
+
+最後に通常の Koszul 複体を考える．その係数は $C^!$ の成分の $R$ 双対である．
+各内部次数で有限自由複体となり，特殊繊維は $C_0$ の Koszul 解消である．
+補題~\ref{lem:split-free-complex} により，増大した複体は
+各内部次数で分裂完全である．左側も同様である．
+二次関係が直和因子なので $(C^!)^!\simeq C$ であり，
+体上では $C_0^!$ も Koszul である
+\cite[Chapter 2, Corollary 3.3]{PolishchukPositselski2005}．
+この双対性の証明も各有限区間の Koszul 複体の双対化なので
+$\mathbb Z$-代数にそのまま適用できる．同じ議論を $C^!$ に用いると
+その左右の Koszul 複体についても結論を得る．
+\end{proof}
+
+この補題は全次数での flatness を仮定している．一般の二次表示について，
+低次数の次元だけから無条件に全次数の flatness を導いたものではない．
+本稿では補題~\ref{lem:relative-frobenius-tensor} が有限な Frobenius 側の
+全次数 flatness を先に与えるため，この仮定を満たしている．
+
+\subsection{相対 AS 条件と noetherian 性}
+
+$R$ 上の代数では $S_j^R$ を，頂点 $j$ に $R$，それ以外に零を置いた
+右加群とする．$P_j^R=A(-,j)$ と書く．以下でいう相対 AS 条件は，
+$S_j^R$ の長さ四の線型射影解消と
+\begin{equation}\label{eq:relative-as-condition}
+\Ext^q_{\Gr A}(S_j^R,P_i^R)=
+\begin{cases}R&q=4,\ i=j-4,\\0&\text{その他}\end{cases}
+\end{equation}
+および左右を交換した条件を意味する．
+$R$ が体でない場合に，$\Gr A$ の絶対大域次元が四であるという意味ではない．
+
+\begin{theorem}\label{thm:formal-rank-as}
+$w\in\widehat{\mathcal D}_{w_{\mathrm{cl}}}(R)$ に対し
+$A(w)=D(w)^!$ と置く．
+\begin{enumerate}
+\item $D(w)$ は各成分が有限自由の二次 Koszul Frobenius
+$\mathbb Z$-代数であり，$A(w)$ も各成分が有限自由である．
+$A(w)\otimes_R\kk\simeq A^{\mathrm{cl}}$ である．
+\item $A(w)$ は左右の相対 AS 条件~\eqref{eq:relative-as-condition} を満たす．
+各 $S_j^R$ の射影解消は \eqref{eq:simple-resolution} と同じ項数と階数を持ち，
+左右 noetherian である．
+\item 逆に，$A^{\mathrm{cl}}$ の任意の成分ごとに flat な添字付き線型変形は，
+自動的に二次，相対 Koszul，相対 AS，左右 noetherian である．
+その双対の top trace を選び，最初の四つの隣接空間に基底を選べば，
+ある $w\in\widehat{\mathcal D}_{w_{\mathrm{cl}}}(R)$ から得られる．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+補題~\ref{lem:relative-frobenius-tensor} により $D(w)$ は全次数で自由であり，
+特殊繊維は既知の古典 Koszul 双対である．
+補題~\ref{lem:artin-koszul-lift} を適用すれば第一項を得る．
+双対が長さ五以上で零であるため，$A(w)$ の Koszul 解消は長さ四で終わる．
+その係数の階数は Frobenius pairing から \eqref{eq:simple-resolution} のものになる．
+
+この解消に $\Hom_A(-,P_i^R)$ を適用した複体は有限自由 $R$-加群の有界複体であり，
+特殊繊維は古典 AS 条件を計算する複体である．
+補題~\ref{lem:split-free-complex} によりそのコホモロジーは
+\eqref{eq:relative-as-condition} で与えられる．左側も同じである．
+
+Noetherian 性には Artin 基底の有限 filtration を使う．
+$\mathfrak m^N=0$ とすると各 projective の filtration の商は
+\[
+\mathfrak m^pP_j^R/\mathfrak m^{p+1}P_j^R
+\simeq
+(\mathfrak m^p/\mathfrak m^{p+1})\otimes_\kk P_j^{\mathrm{cl}}
+\qquad(0\leq p<N)
+\]
+である．これは $A$ の作用が $A^{\mathrm{cl}}$ を経由する加群であり，
+古典 projective の有限直和だから noetherian である．
+有限個の noetherian 加群の拡大も noetherian なので各 $P_j^R$ は
+noetherian である．左 projective にも同じ議論を適用する．
+
+逆に $A$ を成分ごとに flat な変形とする．Artin 基底上で特殊繊維の次元が
+有限なので，各成分は有限自由である．対角成分は単位によって $R$ と同定され，
+逆向きの成分は Nakayama の補題により零である．
+補題~\ref{lem:artin-koszul-lift} を $A$ に適用すると，$A$ と $D=A^!$ の
+二次性，flatness，左右の相対 Koszul 性を得る．
+特殊繊維に従い $D_{ij}=0$ for $j-i>4$，$D_{i,i+4}\simeq R$ である．
+各 top line に特殊繊維の trace を持ち上げ，$\tau_i:D_{i,i+4}\simeq R$
+とする．乗法による pairing は特殊繊維で完全な同階数自由加群間の写像なので，
+$R$ 上でも完全である．従って $D$ は Frobenius である．
+上と同じ解消と filtration の議論から相対 AS 条件と noetherian 性も従う．
+最後のテンソルへの復元とその同型関係は，次の定理の証明で明示する．
+\end{proof}
+
+\subsection{Trace の忘却と変形 groupoid}
+
+基底変換群は第~\ref{sec:classical-tensor} 節の $\mathcal G$ を用い，
+\[
+G_1(R)=\ker\bigl(\mathcal G(R)\longrightarrow\mathcal G(\kk)\bigr),
+\qquad
+K_1(R)=\left\{(s_0I,s_1I,s_2I,s_3I):
+s_i\in1+\mathfrak m,\ \prod_{i=0}^3s_i=1\right\}
+\]
+と置く．$K_1(R)\simeq(1+\mathfrak m)^3$ は $G_1(R)$ の中心部分群であり，
+全テンソルに自明に作用する．
+$\Def_{\mathrm{lin}}(A^{\mathrm{cl}})(R)$ の射は
+第~\ref{sec:deformations} 節と同じく，特殊繊維への同定と整合する
+圏同値の自然同型類とする．
+
+\begin{theorem}\label{thm:formal-tensor-equivalence}
+可換局所 Artin 基底について自然な変形 groupoid の同値
+\begin{equation}\label{eq:formal-tensor-equivalence}
+\left[\widehat{\mathcal D}_{w_{\mathrm{cl}}}(R)
+       \big/\bigl(G_1(R)/K_1(R)\bigr)\right]
+\simeq\Def_{\mathrm{lin}}(A^{\mathrm{cl}})(R)
+\end{equation}
+がある．左辺は表示した群の作用 groupoid である．
+$K_1$ を割らない作用 groupoid は，双対の全 top trace を保つ
+厳密な添字付き変形 groupoid に対応する．
+Trace を忘れる関手は厳密な代数同型類の集合上では全単射を誘導するが，
+厳密な同型を射とする groupoid 同士の同値ではない．
+\end{theorem}
+\begin{proof}
+まず trace が定める周期を確認する．$D$ を上の Frobenius 変形とし，
+積を道の順序で記す．$x\in D_{ij}$ に対して $\rho_{ij}(x)\in D_{i+4,j+4}$ を
+\begin{equation}\label{eq:trace-nakayama-period}
+\tau_i(xy)=\tau_j\bigl(y\rho_{ij}(x)\bigr)
+\qquad\bigl(y\in D_{j,i+4}\bigr)
+\end{equation}
+によって定める．完全 pairing により $\rho_{ij}$ は一意な同型である．
+結合律と再度の完全 pairing により $\rho$ は積と単位を保つ．
+さらに $j=i+4$ として
+$\tau_{i+4}\rho_{i,i+4}=\tau_i$ を得る．
+したがって周期同型を別に仮定する必要はなく，top trace が周期同型を誘導する．
+これは \cite[Section 5]{BondalPolishchuk1994} の構成であり，
+ここでは有限自由加群と完全 pairing のみを用いるので $R$ 上でも有効である．
+
+最初の四つの隣接空間の基底を選び，$\rho$ で全ての添字へ延長する．
+積と $\tau_0$ は四重線型形式 $w$ を与え，
+\eqref{eq:trace-nakayama-period} は他の始点の形式がその循環的な並べ替えで
+あることを意味する．全道の空間から $D_{i,i+d}$ への積は全射である．
+完全 pairing により，この全射の核は $w$ の補道による評価の核に等しい．
+従って $D\simeq D(w)$ である．
+次数二の完全 pairing は flattening の exact rank $b_i$ を与えるので
+$w$ は \eqref{eq:formal-rank-functor} に属する．
+基底と trace は特殊繊維における固定済みのものを持ち上げて選ぶ．
+これで $w\bmod\mathfrak m=w_{\mathrm{cl}}$ となる．
+
+Trace を保つ同型は誘導された $\rho$ を保ち，従って最初の四つの隣接空間の
+同型だけで決まる．逆に $w$ を保つ四つの基底変換は全ての評価の核を保ち，
+$D(w)$ の trace を保つ同型へ一意に延長する．
+二次双対の矢については逆写像の双対を用いれば，$A(w)$ への対応は共変となる．
+これが trace 付き厳密変形と $G_1(R)$ の作用 groupoid の対応である．
+
+次に trace を忘れる．二つの trace の系の比は
+$t_i\in1+\mathfrak m$ の系である．頂点 $i$ にスカラー
+$c_i\in1+\mathfrak m$ を置く $D$ の内部自己同型は，
+$D_{ij}$ 上で $x\mapsto(c_j/c_i)x$ と作用し，top line 上で
+$c_{i+4}/c_i$ を掛ける．
+各剰余類 $i\bmod4$ で $c_i$ を一つ選び，
+$c_{i+4}/c_i=t_i$ を正負両方向へ解けば，任意の二つの trace の系を
+内部自己同型で合わせられる．同様に，任意の trace を忘れた厳密同型は，
+内部自己同型を合成して trace を保つ同型へ変更できる．
+よって trace を忘れることは同型類の集合を変えない．
+
+最後に自然同型を割る．添字付き線型圏の自己 Hom は $R$ なので，
+添字を固定する二つの同型の間の自然同型は，頂点ごとの単位
+$c_i\in R^*$ によって与えられる．両同型が trace を保つならば
+$c_{i+4}=c_i$ が必要十分である．
+両同型が特殊繊維で恒等ならば，隣接 Hom が非零であることから
+$c_i\bmod\mathfrak m$ は $i$ によらず一定である．
+全 $c_i$ を同じ単位で割り，$c_i\in1+\mathfrak m$ としてよい．
+四周期の頂点スカラーが隣接空間に誘導する四つのスカラーの積は一であり，
+その像は正確に $K_1(R)$ である．
+従って trace を保つ同型の自然同型類は $G_1(R)/K_1(R)$ の矢に対応する．
+
+一般の線型変形から添字を固定した表示への strictification は
+\cite[Definition 8.2 and Appendix B]{LowenVandenBergh2006} の規約による．
+本例では異なる添字の対象は同型でないため，特殊繊維の同定と整合する
+圏同値は，この表示では添字を固定する．
+特殊繊維での整合が自然同型によってしか与えられていなくても，
+その頂点スカラーを $R^*$ に持ち上げれば恒等に直せる．
+以上により左辺から右辺への関手は本質的全射かつ充満忠実である．
+全ての構成は基底変換と適合するので，変形 groupoid の同値を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:formal-tensor-hh}
+古典点の行列式スキームの一次商は $\HH^2(A^{\mathrm{cl}})$ と同定でき，
+その次元は $21$ である．有効な無限小安定化は
+$\HH^1(A^{\mathrm{cl}})$ に対応し，次元は $3$ である．
+さらに命題~\ref{prop:deformation-comparison} と組み合わせると，
+\eqref{eq:formal-tensor-equivalence} の右辺は
+$\Def_{\mathrm{ab}}(\Qcoh V_5)$ および
+$\Def_{\mathrm{lin}}(B^{\mathrm{cl}})$ と同値である．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:formal-tensor-equivalence} を
+$R=\kk[\epsilon]/(\epsilon^2)$ に適用する．
+一次の対象の同型類は Hochschild 二次コホモロジーであり，
+自己同型を内部自己同型で割った無限小空間は Hochschild 一次コホモロジーである．
+数値は命題~\ref{prop:classical-tangent} および
+第~\ref{sec:deformations} 節の既知の Hochschild 計算と一致する．
+最後は比較同値の合成である．
+\end{proof}
+
+本節は古典点における全ての Artin 変形についての結果である．
+任意の体上の点で二つの flattening の階数条件だけから AS 正則性が従うこと，
+ある一つの Zariski 開近傍の全ての点で Koszul 性や noetherian 性が成立すること，
+および全 AS locus の大域的な軌道分類は，この証明には含まれない．
+また，ここでの有限 filtration による noetherian 性の証明は Artin 基底に
+依存する．完全局所基底上の通常の代数としての noetherian 性を
+この議論だけから結論してはいけない．
+本節の形式比較は既知の Koszul・Frobenius 理論の具体的適用であり，
+この標準数値型での明示化の先行性は未確認である．

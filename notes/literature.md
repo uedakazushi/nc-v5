@@ -1,6 +1,6 @@
 # nc-v5：文献と適用範囲
 
-2026-12-05 / v0.1。一次資料の確認日：2026-12-05。
+2026-12-05 / v0.2。一次資料の確認日：2026-12-05。
 
 本ノートは書誌、参照箇所、適用条件、実際の確認範囲を管理する。証明は `papers/nc-v5.tex` とその分割原稿、研究の優先順位は `00_research_plan.md` を正本とする。「本文確認済み」は使用する定理の記述と仮定を確認したことを意味し、原典の全証明を独立に再証明したことや形式証明器による検証を意味しない。
 
@@ -11,9 +11,13 @@
 | 標準 collection と fullness | Orlov; Faenzi | `papers/sections/helix.tex`。原典 Orlov の本文は未確認、Faenzi の対角解消を確認した。|
 | geometric helix と AS 性 | Bondal–Polishchuk; Bridgeland | 同上。長さ4・次元3を照合する。|
 | noetherian 性と qgr 再構成 | Bridgeland–Stern; Polishchuk | 同上。rolled-up から unrolled への議論、ample sequence の条件を別々に確認する。|
-| Frobenius dual と tensor | Bondal–Polishchuk §5 | top line の自明化と trace の選択を含む groupoid の主張。tensor 軌道だけでは AS 分類にならない。|
+| Frobenius dual と tensor | Bondal–Polishchuk §5 | top line の自明化と trace を含む。古典点の全 Artin 変形との比較は `formal_as.tex`。任意の体上の tensor 全体の AS locus は別問題。|
 | Abel 圏・helix・有限 thread の変形比較 | De Deken–Lowen | `papers/sections/deformations.tex`, Proposition `prop:deformation-comparison`。可換標準点の局所 Artin 基底上の flat deformation に適用する。|
+| tensor の全 Artin 近傍と相対 AS 性 | Bondal–Polishchuk; Polishchuk–Positselski | `papers/sections/formal_as.tex`。有限自由 bar 複体による直接証明を加え、trace と自然同型を処理する。|
+| 全次数の形式 Poisson 分類 | Van den Bergh; Calaque–Van den Bergh; Lowen–Van den Bergh; Keller; Yekutieli | `papers/sections/formal_poisson.tex`。自然 Jacobi 完備錐と reduced categorical deformation groupoid の同値。詳細な一次書誌は `notes/formality_sources.md`。|
 | HH と被約 Poisson 分類 | Mayanskiy; Loray–Pereira–Touzet; Belmans–Fatighenti–Tanturri | `papers/sections/poisson.tex`。既知結果と自然 Jacobi スキームの構造を区別する。|
+| 第一関係 net と determinant 座標 | Beauville; Ito–Kanemitsu–Takamatsu–Tanaka | `papers/sections/relation_net.tex`。古典 skew net、一般の行列式表示に必要な線束、今回の21次元局所座標を区別する。|
+| Jordanian の代数的 AS 族 | Giaquinto–Zhang; Faenzi | `papers/sections/jordanian.tex`。既知公式の適用と、全複素繊維の正則性・noetherian 性の直接証明。|
 | 最新の数値分類との重複 | Loginov–Orlov | abstract のみ確認。本文の定理は本稿の証明に使わない。|
 
 ## 2. Exceptional helix と AS-regular algebra
@@ -41,7 +45,7 @@ Alexei Bondal, Alexander Polishchuk, *Homological properties of associative alge
 - §5 冒頭（p. 239）は、index `n` の Frobenius Z-algebra `C` の完全 pairing から `C_ij ≃ (C_{j,i+n})^* ≃ C_{i+n,j+n}` を作り、その合成が乗法を保つことを述べる。index4の双対には4周期同型があり、二次双対を取り直しても4周期同型を得る。これは1周期の connected graded algebra への帰着ではない。
 - Proposition 5.6 の groupoid は top component `C_{i,i+n} ≃ k` の固定自明化、すなわち周期と整合する trace をデータに含み、射はその `k` 上で恒等とする。裸の AS Z-algebra から tensor へ移るには自明化を選び、標識忘却時には scalar gauge を処理する。幾何の `(-)⊗O(2)` が与える周期と Frobenius duality の周期を、選択について断りなく同一視しない。
 
-各引数非退化な4-tensorから Frobenius algebra を構成できても、quadratic/Koszul 条件は自動ではない。`5×3×5×7` tensor への還元では、関係空間の階数、Koszul 複体の完全性、noetherian 性、marked/unmarked の同値関係を保持する。
+一般の各引数非退化な4-tensorから Frobenius algebra を構成できても、quadratic/Koszul 条件は自動ではない。`5×3×5×7` tensor への還元では、関係空間の階数、Koszul 複体の完全性、noetherian 性、marked/unmarked の同値関係を保持する。古典点を特殊繊維とする全 Artin 変形については、§5 の直接証明がこれらの相対条件を与える。
 
 ### Bridgeland：simple/geometric helix の規約
 
@@ -87,9 +91,9 @@ Wendy Lowen, Michel Van den Bergh, *Deformation theory of abelian categories*, T
 
 **一次本文確認済み**：Definition 8.2 直後（p. 5470）、Appendix B, Theorem B.4（p. 5482）。前者では変形間の射を、特殊繊維への同定と整合する圏同値の**自然同型類**として扱う。この規約による `Def_lin` を、厳密な添字付き代数同型を射とする groupoid と同一視しない。内部自己同型に由来する gauge が自然同型によって同一視されるため、自己同型群の情報が異なり得る。
 
-Theorem B.4 の strict 版と skeleton の比較は、同型類を表す集合の全単射である。これを strict algebra 同型 groupoid と圏論的 deformation groupoid の同値へ強めて用いない。主稿 `deformations.tex` の比較命題はこの圏論的な射の規約を採り、定義 `def:as-v5` の strict な標識付き分類 groupoid との比較は別に残す。
+Theorem B.4 の strict 版と skeleton の比較は、同型類を表す集合の全単射である。これを strict algebra 同型 groupoid と圏論的 deformation groupoid の同値へ強めて用いない。主稿 `deformations.tex` の比較命題はこの圏論的な射の規約を採る。`formal_as.tex` は、古典点の Artin 近傍について trace 付き strict tensor groupoid から自然同型を割る操作を明示し、この圏論的 groupoid へ接続する。
 
-**適用範囲**：可換点の可換局所 Artin 基底上の flat deformation の比較である。体上の AS 性の定義と Artin 基底上の相対分解、代数的な有限型族への代数化、大域分類、strict な代数同型、trace 標識を忘れた同値は別問題である。また Jacobi スキームの完備化との全次数での同値には、大域 formality、gauge、上の比較との適合が必要であり、本稿で既に証明したとは扱わない。
+**現行の適用範囲**：可換点の可換局所 Artin 基底上の flat deformation については、相対 AS/Koszul/noetherian 性、tensor 表示、自然 Jacobi 完備錐との全次数 groupoid 同値を主稿に証明した。正確な射と trace の処理は§5を参照する。Artin 基底上の相対 AS 条件は絶対大域次元4という意味ではない。一般の形式クラスの有限型基底への代数化、可換点から離れた全 AS locus、helix を忘れた大域分類はこの比較定理に含まれない。
 
 ## 4. Hochschild cohomology と Poisson 分類
 
@@ -139,18 +143,90 @@ Pieter Belmans, Enrico Fatighenti, Fabio Tanturri, *Polyvector fields for Fano 3
 
 最後の二点のアフィン接空間次元は2と11であり、全点の主張へは拡張しない。radical/saturation 全体、冪零元の指数・台、射影スキームの被約性は未計算・未証明。`dim(sqrt I)_2=30` は公開された零点集合の分類と制限階数を組み合わせた結論であり、コードが radical を計算したわけではない。
 
-## 5. 文献間で合わせる規約
+## 5. 全 Artin tensor/AS 比較と形式 Poisson 分類
+
+### Polishchuk–Positselski：Koszul 双対と変形原理の範囲
+
+Alexander Polishchuk, Leonid Positselski, *Quadratic Algebras*, University Lecture Series **37**, American Mathematical Society, Providence, RI, 2005, xii+159 pp. DOI [10.1090/ulect/037](https://doi.org/10.1090/ulect/037). [著者の書誌ページ](https://users.math.cas.cz/~positselski/)。引用キー：`PolishchukPositselski2005`。
+
+**原著本文の確認箇所**：Chapter 2, §3, pp. 25–27 と Corollary 3.3（p. 27）、Chapter 6, Theorem 2.1 と Corollary 2.2（p. 120）。AMS の本文取得はできず、確認には[原著の画像複製・OCR](https://djvu.online/file/T1DOlccPNeqX0)を用いた。公式版の本文を直接取得したとはしない。書誌は著者ページと出版社の識別子に照合した。
+
+Chapter 2 の結果は quadratic algebra とその双対の Koszul 性の対応。Chapter 6 の変形原理は有限次数の Koszul 性と flatness を扱い、全 Koszul locus の Zariski 開性を与えるものとして引用しない。本稿の Artin 基底上の全次数結果は、この開性を仮定せず、既に全次数で有限自由な Frobenius 商の各内部次数の bar 複体から直接証明する。
+
+### 主稿で証明した Artin 基底上の範囲
+
+`formal_as.tex` の Theorem `thm:formal-rank-as` は、古典テンソルを特殊繊維とする二つの flattening の exact rank 条件（5と10）から、成分ごとの flatness、相対 Koszul・相対 AS 条件、左右 noetherian 性を得る。逆に古典 helix の任意の成分ごとに flat な添字付き Artin 変形がこれらを満たし、Frobenius 双対の trace と最初の四つの隣接空間の基底を選べば tensor から回収される。非被約基底を含み、minor ideal を根基へ置き換えない。
+
+Theorem `thm:formal-tensor-equivalence` は、特殊繊維の同定を固定し、
+
+`[Dhat_wcl(Λ) / (G_1(Λ)/K_1(Λ))] ≃ Def_lin(A^cl)(Λ)`
+
+を与える。`G_1=ker(∏ GL(V_i)(Λ) -> ∏ GL(V_i)(C))`、`K_1` は四つの scalar の積が1となる中心部分群で、`K_1≃(1+m)^3` である。`K_1` を割る前の action groupoid は全 top trace を保つ厳密な添字付き同型に対応する。trace を忘れる際は頂点 scalar でその比を吸収し、その後の trace を保つ自然同型がちょうど `K_1` となる。trace の忘却は厳密同型類の集合を変えないが、厳密同型 groupoid の自己同型群を変える。
+
+これらの証明は主稿にあり、今回、finite free bar 複体、trace の周期、自然同型の処理を論理点検した。一般の体上の点において階数条件だけで AS 性を結論する定理や、一つの Zariski 開近傍の全点で Koszul/noetherian 性が成り立つ定理にはしていない。
+
+### 大域 formality と Jacobi 完備錐
+
+全書誌・DOI・一次PDF・確認箇所は [formality_sources.md](formality_sources.md) §2 にまとめる。使用する結果は次の通り。
+
+| 一次資料 | 参照箇所 | 保持する構造・条件 |
+| --- | --- | --- |
+| Van den Bergh 2007 | Theorems 1.1, 3.1; Introduction (1.7)–(1.8); Proposition B.8.1 | 層の dg Lie の大域 formality と導来大域切断。smooth separated C-scheme。|
+| Calaque–Van den Bergh 2010 | Theorems 1.3, 1.8, 7.4.1 | Todd 補正を含む HKR と dg Lie homotopy type。|
+| Lowen–Van den Bergh 2005 | Proposition 7.2.1, Corollary 7.7.3, Theorem 6.1 | cover category、coh、derived enhancement の `B_∞` 比較。|
+| Keller, preprint 2003/2018 | §4.2–4.3, §4.6(b),(c) | tilting による derived Morita 不変性を Hochschild cochain の高次構造に適用。|
+| Yekutieli 2012 | Definition 2.12, Theorem 4.2 | 負次数を含む場合の reduced Deligne groupoid の quasi-isomorphism 不変性。|
+
+`formal_poisson.tex` の Theorem `thm:formal-poisson-classification` は、formality の選択後、
+
+`Def_lin(B^cl)(Λ) ≃ [ {π∈m⊗H^0(∧²T_X) : [π,π]=0} / exp(m⊗sl_2) ]`
+
+を全 Artin 次数で与える。`formal_as.tex` と De Deken–Lowen の比較を合成して、左辺を tensor の有効な商、相対 AS helix の圏論的変形、または `Qcoh V5` に置き換えられる。これは通常の HKR のベクトル空間同型からだけで導いた主張ではない。
+
+自然 Jacobi ring の完備化は21変数23個の独立二次関係を持つ miniversal base であり、二次 nilradical は7次元である。`Rhat/m^3` 上ではこの二次値が恒等 modulo `m` の gauge に不変であるため、categorical quotient 後も被約錐への置換は Artin 変形を失う。負次数の定数は中央2射に関係し、curvature 変数ではない。一般に同型類関手の universal base を与えるとも主張しない。
+
+## 6. 第一関係 net と determinant 座標
+
+### Ito–Kanemitsu–Takamatsu–Tanaka：古典の交代 net
+
+Tetsushi Ito, Akihiro Kanemitsu, Teppei Takamatsu, Yuuji Tanaka, *Quintic del Pezzo threefolds in positive and mixed characteristic*, [arXiv:2506.15086](https://arxiv.org/abs/2506.15086), [PDF](https://arxiv.org/pdf/2506.15086), 2025; 確認した本文は v2（2025-11-19）。
+
+**一次本文確認済み**：Introduction、Definition 3.1（p. 11）、Theorem 3.3 と Remark 3.5（pp. 12–13）。任意の基底 scheme 上で、古典 V5-scheme を rank4 の quinary alternating forms の net、および非退化三変数対称双線型形式と対応させる。Introduction の projected Veronese surface と trisecant lines の記述も確認した。これは可換 V5 の構造であり、非 skew 方向への非可換変形の大域分類ではない。
+
+### Beauville：線型行列式表示が保持する線束
+
+Arnaud Beauville, *Determinantal hypersurfaces*, Michigan Mathematical Journal **48** (2000), 39–64. DOI [10.1307/mmj/1030132707](https://doi.org/10.1307/mmj/1030132707). [arXiv:math/9910030](https://arxiv.org/abs/math/9910030), [著者 PDF](https://math.univ-cotedazur.fr/u/beauvill/pubs/det.pdf)。
+
+**一次本文確認済み**：Propositions 3.1, 3.3（arXiv pp. 9–10）。滑らかな平面次数 `d` の曲線 `C`、genus `g=(d−1)(d−2)/2` に対し、線型 `d×d` determinant 表示は `deg L=g−1`, `H^0(C,L)=0` の線束を伴い、左右の基底変換による商はその対 `(C,L)` に対応する。`d=5` なら `g=6`, `deg L=5` である。
+
+従って一般の net の大域的な同型類では、determinant が線束を忘れる。AS locus に制限した場合にどの情報が残るかは別途証明を要する。今回の determinant 微分の同型から、全 AS 代数が quintic 一つで大域分類されるとは結論しない。
+
+### 今回の局所計算の位置付け
+
+`relation_net.tex` の Proposition `prop:net-determinant-coordinate` は、古典の交代行列 `M_0` における `adj(M_0)=64 q q^t` と `Sym² span(q) ≃ C[z_0,z_1,z_2]_4` から、determinant 微分の全射性を証明する。核は54次元の net の基底変換軌道接空間であり、任意の線型横断 slice 上では形式座標を与える。Proposition `prop:tensor-net-tangent` は tensor の21次元接空間商との同型を有理数計算で検証する。
+
+`python scripts/check_relation_net.py` は今回独立に実行して全 assertion の成功を確認した。数値は quartic 積の階数15、det 微分の階数21、net gauge の階数54、tensor slice から quintics への階数21である。全射性には本文の単項式による証明もある。これらの局所結果の先行性は未確認であり、Beauville の smooth determinant locus の大域分類と、恒等的に determinant が零となる古典点での局所座標を混同しない。
+
+## 7. Jordanian 族の既知公式と本稿での適用
+
+Anthony Giaquinto, James J. Zhang, *Bialgebra actions, twists, and universal deformation formulas*, Journal of Pure and Applied Algebra **128** (1998), no. 2, 133–151. DOI [10.1016/S0022-4049(97)00041-8](https://doi.org/10.1016/S0022-4049(97)00041-8). [arXiv:hep-th/9411140](https://arxiv.org/abs/hep-th/9411140), [PDF](https://arxiv.org/pdf/hep-th/9411140)。引用キー：`GiaquintoZhang1998`。
+
+**一次本文確認済み**：arXiv 版 Theorem 1.3、Theorem 2.6 と直後の `n=2` の場合（pp. 15–16）。`[H,E]=E` の二次元可解 Lie 代数について、rising factorial を用いる quasi-exponential formula が得られる。本稿の符号は `t -> −t` に対応する。この公式そのものは既知である。
+
+`jordanian.tex` は標準 helix の SL2 線型化に適用し、各 Hom 上の `E` の冪零性から積を有限和とする。結合律は Vandermonde 恒等式で直接確認する。Theorem `thm:jordanian-as-family` は `H=h/2`、filtration `4deg−Hwt` の随伴次数付き代数が古典モデルとなることを使い、全複素繊維の AS `(4,4)`、Koszul、左右 noetherian 性を証明する。Proposition `prop:jordanian-class` の KS 類は `−H∧E≠0` で Aff 成分に属する。Theorem `thm:jordanian-two-classes` の二つの添字付き同型類の主張と、helix を忘れた `qgr` の同値判定は分け、後者は未判定とする。この V5 への適用と正則性の明示化の先行性は未確認である。
+
+## 8. 文献間で合わせる規約
 
 本稿は `A_ij=Hom(E_i,E_j)`、合成 `A_jk ⊗ A_ij -> A_ik`、右加群の作用 `M_j ⊗ A_ij -> M_i` を採る。`P_j=A(-,j)`、tail は負の添字側であり、AS 条件は `Ext_A^q(S_j,P_i)=k` が `q=4, i=j-4` の場合にのみ非零となる。積と右加群の向きが異なる文献から、射影分解の添字だけを転記しない。
 
 比較の際に区別する対象は、有限次元 thread algebra、無限頂点 helix Z-algebra、4頂点 rolled-up algebra、およびそれぞれの derived category と Abel 圏 qgr である。geometric helix による AS 性、成長、noetherian 性を別条件として照合し、top line の trace を固定した tensor groupoid と trace を忘れた代数・圏の groupoid も分ける。
 
-## 6. 未確認の先行研究と新規性の確認点
+## 9. 未確認の先行研究と新規性の確認点
 
 Konstantin Loginov, Dmitri Orlov, *Non-commutative Fano varieties and three-dimensional minifolds*, [arXiv:2609.39766](https://arxiv.org/abs/2609.39766), 2026-09-30。引用キー：`LoginovOrlov2026`。
 
 **一次 arXiv の abstract のみ確認**。抄録は geometric helices の Euler 行列を Euler degree `22,40,54,64,72` の5 mutation classes に分類し、40を V5 に対応させる。PDF/HTML の直接取得に失敗したため、本文の定理・仮定や V5 の非可換族の構成は未確認である。二次サイトの内容要約を数学的根拠に採用しない。本文を取得し、数値型の分類と AS-regular algebra の乗法の分類との重複を最優先で照合する。
 
-先行性の確認では、(i) V5 型 AS-regular Z-algebra の大域分類、(ii) `5×3×5×7` tensor の既存分類と regular locus の記述、(iii) 自然 Jacobi ideal の非被約性・二次冪零7次元の既出性、(iv) formal quantization と標識付き AS 変形・代数化の具体的比較を対象とする。
+先行性の確認では、(i) V5 型 AS-regular Z-algebra の大域分類、(ii) `5×3×5×7` tensor の既存分類と regular locus、(iii) 自然 Jacobi ideal の非被約性・二次冪零7次元、(iv) 今回証明した全 Artin tensor/AS/Poisson 比較の既出性、(v) 第一関係 net の quintic 局所座標、(vi) Jordanian 族の V5 への適用を対象とする。一般の形式クラスの代数化と、可換点を通らない成分・標識忘却を含む全分類は未解決である。
 
-標準古典モデルの構成、full very strong 性、AS/Koszul/noetherian 性、qgr 再構成、De Deken–Lowen の比較を V5 へ適用する部分は、既知一般定理に基づく基礎整備である。Poisson 分類も既知であり、これらを新規の大域分類と呼ばない。今回の検索で smooth V5 型 AS-regular Z-algebra の大域分類定理を一次本文で確認できていないことは、そのような先行研究の不存在を意味しない。
+標準古典モデルの構成、full very strong 性、AS/Koszul/noetherian 性、qgr 再構成、De Deken–Lowen の比較と大域 formality を V5 へ適用する部分は、既知一般理論に基づく。Poisson の被約分類と Jordanian 公式も既知であり、これらを新規の大域分類と呼ばない。主稿に加えた具体的な比較・座標・正則性の証明が既出でないことはまだ確認していない。今回の検索で smooth V5 型 AS-regular Z-algebra の大域分類定理を一次本文で確認できていないことは、そのような先行研究の不存在を意味しない。
