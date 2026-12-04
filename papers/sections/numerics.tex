@@ -1,0 +1,259 @@
+% !TeX root = ../nc-v5.tex
+\section{標準 helix の数値型と有限窓}
+\label{sec:numerics}
+
+この節の結果は，既知の $V_5$ の幾何と Riemann--Roch 公式からの帰結である．
+本研究で数値を整理し再計算したものであり，既存研究に対する新規性は主張しない．
+特に，数値の一致は変形代数の Koszul 性や AS 正則性の証明を代用しない．
+
+\subsection{Euler 行列}
+
+$X=V_5$，$H=\mathcal O_X(1)$ とし，直線と点の Chow 類をそれぞれ
+$\ell$，$p$ と書く．標準的な交点数と Chern 類は
+\[
+ H^2=5\ell,\qquad H\ell=p,\qquad \int_Xp=1,
+ \qquad c_1(X)=2H,\quad c_2(X)=12\ell,
+ \quad c_1(U)=-H,\quad c_2(U)=2\ell
+\]
+である．$c_2(X)$ の値は $\chi(\mathcal O_X)=1$ と Riemann--Roch から得られ，
+$c_2(U)$ の値は Grassmann 多様体上の普遍束の Schubert 計算による
+\cite[Section 3]{Faenzi2005}．
+また $0\to U\to\mathcal O_X^{\oplus5}\to Q\to0$ より
+$\ch(Q)=5-\ch(U)$ である．以下では
+\[
+ (E_0,E_1,E_2,E_3)
+   =(\mathcal O_X(-1),U,Q^*,\mathcal O_X),
+ \qquad E_{i+4}=E_i(2)
+\]
+を用いる．直接計算により
+\begin{align*}
+ \ch(E_0)&=1-H+\tfrac52\ell-\tfrac56p,&
+ \ch(E_1)&=2-H+\tfrac12\ell+\tfrac16p,\\
+ \ch(E_2)&=3-H-\tfrac12\ell+\tfrac16p,&
+ \ch(E_3)&=1,\\
+ \td(X)&=1+H+\tfrac83\ell+p.
+\end{align*}
+
+\begin{proposition}\label{prop:gram}
+標準基底に関する Euler 行列 $G=(\chi(E_i,E_j))_{0\leq i,j\leq3}$ は
+\[
+ G=\begin{pmatrix}
+ 1&5&10&7\\0&1&3&5\\0&0&1&5\\0&0&0&1
+ \end{pmatrix},\qquad
+ G^{-1}=\begin{pmatrix}
+ 1&-5&5&-7\\0&1&-3&10\\0&0&1&-5\\0&0&0&1
+ \end{pmatrix}
+\]
+である．$a_i=\dim\Hom(E_i,E_{i+1})$ とおくと
+\[
+ (a_0,a_1,a_2,a_3)=(5,3,5,7),\qquad a_{i+4}=a_i.
+\]
+\end{proposition}
+
+\begin{proof}
+上記 Chern 文字を
+\[
+ \chi(E_i,E_j(k))
+   =\int_X\ch(E_i^*)\ch(E_j)e^{kH}\td(X)
+\]
+に代入する．$k=0$ で $G$ が得られる．前節の geometric helix の消滅により，
+$i\leq j$ では Euler 数が $\Hom$ の次元に等しい．最後の隣接項は
+$\Hom(E_3,E_4)=H^0(X,\mathcal O_X(1))$ であり，その次元は $7$ である．
+$E_{i+4}=E_i(2)$ より周期性が従う．
+\end{proof}
+
+例えば構造層については
+\begin{equation}\label{eq:line-rr}
+ \chi(\mathcal O_X(k))
+   =\frac{(k+1)(5k^2+10k+6)}6
+\end{equation}
+となる．$k\geq0$ では高次コホモロジーが消滅するため，通常の斉次座標環の
+Hilbert 級数は $(1+3z+z^2)/(1-z)^4$ である．この環自体は本研究の
+AS 正則環ではない．その頂点は次元 $4$，埋込次元 $7$ の特異点であり，
+可換正則環ではないからである．研究対象はこの環の生成元をそのまま変形する
+方法に限定されず，標準 helix の $\mathbb Z$-algebra から定める．
+
+\subsection{二次関係と最小分解}
+
+$A_{ij}=\Hom(E_i,E_j)$ とおく．前節の Bondal--Polishchuk の定理により，
+この代数は二次かつ Koszul である．隣接する射の合成の核を
+\[
+ R_i=\ker\bigl(A_{i,i+1}\otimes A_{i+1,i+2}
+                    \longrightarrow A_{i,i+2}\bigr),
+ \qquad b_i=\dim R_i
+\]
+と書く．テンソルの順序は始点から終点に沿うものとし，写像そのものは合成である．
+
+\begin{proposition}\label{prop:betti}
+標準 helix の二次関係の次元および三次 Koszul 空間の次元は，順に
+\[
+ (b_0,b_1,b_2,b_3)=(5,10,5,10),\qquad
+ (c_0,c_1,c_2,c_3)=(7,5,3,5)
+\]
+であり，$c_i=a_{i+3}$ である．右加群を反変関手とする規約
+$P_j=A(-,j)$ では，単純加群 $S_j$ の最小射影分解は
+\begin{equation}\label{eq:simple-resolution}
+ 0\longrightarrow P_{j-4}
+ \longrightarrow P_{j-3}^{\oplus a_j}
+ \longrightarrow P_{j-2}^{\oplus b_{j-2}}
+ \longrightarrow P_{j-1}^{\oplus a_{j-1}}
+ \longrightarrow P_j\longrightarrow S_j\longrightarrow0
+\end{equation}
+という次元型を持つ．
+\end{proposition}
+
+\begin{proof}
+Riemann--Roch と geometricity から
+\[
+ \bigl(\dim A_{i,i+2}\bigr)_{i=0}^3=(10,5,30,25)
+\]
+となる．次数 $1$ での生成から合成は全射なので
+$b_i=a_ia_{i+1}-\dim A_{i,i+2}$ である．
+Koszul 双対の Frobenius 性と最上次数 $4$ の各成分が一次元であることから，
+三次の双対成分の次元は $a_{i+3}$，四次の次元は $1$ となる．
+Koszul 複体の完全性は前節の既知定理から従う．この複体を終点 $j$ で添字付け
+し直すと \eqref{eq:simple-resolution} を得る．
+\end{proof}
+
+右単純加群の Betti 数を，終点の剰余類 $j\bmod4$ で表示すると次の表となる．
+始点で添字付けした $(1,a_i,b_i,c_i,1)$ とは区別する必要がある．
+\[
+\begin{array}{c|rrrrr}
+ j\bmod4&\beta_0&\beta_1&\beta_2&\beta_3&\beta_4\\\hline
+ 0&1&7&5&5&1\\
+ 1&1&5&10&3&1\\
+ 2&1&3&5&5&1\\
+ 3&1&5&10&7&1
+\end{array}
+\]
+
+\subsection{行列 Hilbert 級数と成長}
+
+始点の剰余類を行，終点の剰余類を列とする Hilbert 行列を
+\[
+ \mathcal H_{rs}(t)
+ =\sum_{\substack{n\geq0\\r+n\equiv s\pmod4}}
+       \dim A_{r,r+n}\,t^n\qquad(0\leq r,s\leq3)
+\]
+と定義する．この定義はベクトル空間の次元の周期性のみを用いる．
+代数そのものの周期同型を追加データとして指定するものではない．
+
+\begin{proposition}\label{prop:hilbert}
+上の規約で $\mathcal H(t)=\mathcal Q(t)^{-1}$ であり，
+\begin{equation}\label{eq:hilbert-inverse}
+ \mathcal Q(t)=
+ \begin{pmatrix}
+ 1+t^4&-5t&5t^2&-7t^3\\
+ -5t^3&1+t^4&-3t&10t^2\\
+ 5t^2&-3t^3&1+t^4&-5t\\
+ -7t&10t^2&-5t^3&1+t^4
+ \end{pmatrix},\qquad
+ \det\mathcal Q(t)=(1-t^4)^4.
+\end{equation}
+各 $\mathcal H_{rs}$ の分母は $(1-t^4)^4$ を割る．
+\end{proposition}
+
+\begin{proof}
+式 \eqref{eq:simple-resolution} の各成分の交代和を取ると
+$\mathcal H\mathcal Q=I$ を得る．定数項が $I$ であるので逆は一意であり，
+$\mathcal Q\mathcal H=I$ も成立する．行列式は直接展開で求まる．
+また Riemann--Roch によれば
+$\chi(E_r,E_s(2m))$ は $m$ の三次多項式である．従ってその母関数は
+$(1-t^4)^4$ を分母とする有理式であり，これは上の逆行列と一致する．
+\end{proof}
+
+例えば
+\[
+ \mathcal H_{00}(t)
+ =\frac{1+19t^4+19t^8+t^{12}}{(1-t^4)^4}
+\]
+である．これは $\bigoplus_{m\geq0}H^0(X,\mathcal O_X(2m))$ の級数において
+一周期の次数を $4$ と数えたものである．各成分の次数ごとの増大は三次であり，
+累積増大は四次である．この有限多項式成長は，AS 条件と区別して追跡する．
+
+\subsection{反標準作用と Euler degree}
+
+\begin{proposition}\label{prop:degree-forty}
+標準基底に関する列ベクトル規約で
+\[
+ r=(1,2,3,1)^t,\qquad
+ v=G^{-1}r=(-1,3,-2,1)^t,\qquad
+ T=-G^{-t}G
+\]
+とおく．$r^t$ は階数写像，$v$ は点の構造層の類，$T$ は
+$-\otimes\mathcal O_X(2)$ の作用である．$N=T-I$ は
+\[
+ N^4=0,\qquad N^3=40vr^t\ne0
+\]
+を満たす．
+\end{proposition}
+
+\begin{proof}
+$\chi(E_i,\mathcal O_p)=\rank E_i$ だから点の類は $Gv=r$ で定まる．
+Serre 双対性から Serre 関手の行列は $G^{-1}G^t$ であり，三次元では
+$S^{-1}[3]=-\otimes\mathcal O_X(2)$ なので $T=-G^{-t}G$ である．
+Chern 文字を取ると $N$ は $e^{2H}-1$ の乗法に対応する．
+次数の理由から $(e^{2H}-1)^4=0$，
+$(e^{2H}-1)^3=8H^3=40p$ である．従って任意の類 $x$ に対して
+$N^3x=40(r^tx)v$ となる．
+\end{proof}
+
+従ってこの型は Euler degree $40$ の数値型である．最大 unipotent な
+反標準作用まで既知幾何から説明できるが，同じ Euler 行列を持つ代数の
+乗法の分類はこの計算からは従わない．
+
+\subsection{有限窓を使う分類の第一段階}
+
+最初の四対象に対応する代数を $B=A_{[0,3]}$ とする．
+$V_i=A_{i,i+1}$ とおくと，その生成 quiver は隣接頂点間に
+$(5,3,5)$ 本の矢印を持ち，関係は
+\[
+ R_0\subset V_0\otimes V_1,\quad\dim R_0=5,
+ \qquad
+ R_1\subset V_1\otimes V_2,\quad\dim R_1=10
+\]
+である．
+
+\begin{proposition}\label{prop:window-incidence}
+標準 $V_5$ 型の二次代数の有限窓は
+\begin{equation}\label{eq:overlap-seven}
+ \dim\bigl((R_0\otimes V_2)\cap(V_0\otimes R_1)\bigr)=7
+\end{equation}
+を満たす．逆に，次元 $(5,3,5)$ の三つのベクトル空間と次元 $(5,10)$ の
+関係部分空間が \eqref{eq:overlap-seven} を満たすならば，その二次 quiver
+代数の各成分の次元行列は $G$ となる．
+\end{proposition}
+
+\begin{proof}
+三次成分は
+\[
+ B_{03}=(V_0\otimes V_1\otimes V_2)
+       /(R_0\otimes V_2+V_0\otimes R_1)
+\]
+である．分子の次元は $75$，分母を構成する二つの空間の次元は $25$ と $50$ だから，
+その商の次元は交叉の次元に等しい．$G_{03}=7$ から必要性が従う．
+逆向きもこの計算および二次の次元 $15-5=10$，$15-10=5$ から従う．
+\end{proof}
+
+従って
+\[
+ \Gr(5,V_0\otimes V_1)\times\Gr(10,V_1\otimes V_2)
+\]
+の中の上記交叉次元条件と，
+$\operatorname{GL}(V_0)\times\operatorname{GL}(V_1)\times\operatorname{GL}(V_2)$
+による基底変換が，標識付き有限窓の具体的な分類問題を与える．
+これは無限 helix の AS 正則性を判定済みのパラメータ空間ではない．
+この有限窓から再構成する helix の geometricity，noetherian 性，
+および要求する無限列の分解の完全性を別に確認しなければならない．
+この必要条件を満たすことと非可換 $V_5$ であることの同値は，ここでは主張しない．
+
+\subsection{計算による検証範囲}
+
+\texttt{scripts/check\_numerics.py} は有理数上の厳密計算で
+Chern 文字からの $G$，二次関係数，左右の添字に対応する Betti 数，
+Riemann--Roch から独立に得た Hilbert 行列と
+$\mathcal Q\mathcal H=\mathcal H\mathcal Q=I$，および
+$N^4=0$，$N^3=40vr^t$ を検証する．有限次数の照合に加えて
+有理関数の恒等式を検証するため，Hilbert 行列の一致は打切り計算に依存しない．
+このコードは変形された個々の関係の完全性，noetherian 性，分類の完全性を
+検証するものではない．

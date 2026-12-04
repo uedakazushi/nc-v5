@@ -1,0 +1,194 @@
+% !TeX root = ../nc-v5.tex
+% 2026-12-05 / v0.1
+\section{古典的な quintic del Pezzo 三次元多様体と helix}
+\label{sec:helix}
+
+本節では基礎体を $\kk=\mathbb C$ とする．
+$X=V_5\subset\mathbb P^6$ は
+$\Gr(2,5)\subset\mathbb P^9$ の滑らかな余次元 $3$ の線形切断であり，
+Pl\"ucker 束の制限を $\mathcal O_X(H)=\mathcal O_X(1)$ と書く．
+このとき $H^3=5$，$\omega_X=\mathcal O_X(-2)$ である．
+普遍部分束と商束の制限を $\mathcal U,\mathcal Q$ とし，
+\begin{equation}\label{eq:universal-v5}
+  0\longrightarrow\mathcal U\longrightarrow\kk^5\otimes\mathcal O_X
+  \longrightarrow\mathcal Q\longrightarrow0
+\end{equation}
+を用いる．本節の結論は古典的な exceptional collection と
+一般的な helix の定理の帰結であり，新しい分類定理ではない．
+
+\subsection{標準 collection の very strongness}
+
+\begin{theorem}[Orlov; Faenzi]\label{thm:classical-collection}
+  $D^b(\operatorname{coh}X)$ は，ベクトル束からなる full exceptional collection
+  \begin{equation}\label{eq:standard-thread}
+    (E_0,E_1,E_2,E_3)
+    =(\mathcal O_X(-1),\mathcal U,\mathcal Q^\vee,\mathcal O_X)
+  \end{equation}
+  を持つ．
+\end{theorem}
+
+この定理の出典は \cite{Orlov1991} である．本稿で用いる束と添字は
+\cite[Definition 3.2, Proposition 3.4, Theorem 4.1]{Faenzi2005} に合わせた．
+特に同論文の対角層の解消は
+\begin{equation}\label{eq:faenzi-diagonal}
+  0\longrightarrow\mathcal O_X(-1)\boxtimes\mathcal O_X(-1)
+  \longrightarrow\mathcal U\boxtimes\bigwedge^2\mathcal Q^\vee
+  \longrightarrow\mathcal Q^\vee\boxtimes\mathcal U
+  \longrightarrow\mathcal O_X\boxtimes\mathcal O_X
+  \longrightarrow\mathcal O_\Delta\longrightarrow0
+\end{equation}
+である．任意の $F\in D^b(\operatorname{coh}X)$ に対し，この解消に
+$p_2^*F$ をテンソルし $Rp_{1*}$ を取ると，
+$F$ が \eqref{eq:standard-thread} の各項から生成されることが分かる．
+したがって fullness は対角解消からも確認できる．
+
+\begin{definition}\label{def:geometric-helix-classical}
+  標準 collection を
+  \begin{equation}\label{eq:helix-period}
+    E_{4m+r}=E_r\otimes\mathcal O_X(2m),
+    \qquad m\in\mathbb Z,\quad 0\leq r\leq3
+  \end{equation}
+  により延長する．すべての連続する $4$ 項が full exceptional collection
+  であるこの列を標準 helix と呼ぶ．一般に helix が \emph{geometric} であるとは
+  \[
+    \Ext_X^q(E_i,E_j)=0\qquad(i\leq j,\ q\neq0)
+  \]
+  が成り立つことをいう．本稿ではこの条件を満たす helix の thread を
+  \emph{full very strong exceptional collection} と呼ぶ．
+\end{definition}
+
+\begin{proposition}\label{prop:v5-very-strong}
+  \eqref{eq:helix-period} は geometric helix である．特に
+  \eqref{eq:standard-thread} は full very strong exceptional collection である．
+\end{proposition}
+
+\begin{proof}
+  Serre 関手は $S_X=(-\otimes\omega_X)[3]$ である．長さ $4$ の
+  full exceptional collection の helix 周期公式は
+  $E_{i-4}=S_X(E_i)[-3]=E_i\otimes\omega_X$ なので，
+  \eqref{eq:helix-period} は mutation による helix と一致する．
+  \cite[Proposition 3.3]{BondalPolishchuk1994} は，滑らかな射影
+  $n$ 次元多様体上の長さ $n+1$ の full exceptional collection of sheaves が
+  geometric であることを主張する．ここでは $n=3$ であり，
+  定理~\ref{thm:classical-collection} のすべての項がベクトル束なので適用できる．
+  この適用には各束が aCM であることからテンソル積の消滅を推論する必要はない．
+  同じ結論は \cite[Section 3.1]{Bridgeland2005} にも説明されている．
+\end{proof}
+
+\subsection{標準 helix の $\mathbb Z$-algebra}
+
+添字と右加群の向きを固定するため，以下の定義を明記する．
+\begin{equation}\label{eq:classical-z-algebra}
+  A^{\mathrm{cl}}_{ij}=
+  \begin{cases}
+    \Hom_X(E_i,E_j),& i\leq j,\\
+    0,&i>j
+  \end{cases}
+\end{equation}
+とし，積 $A^{\mathrm{cl}}_{jk}\otimes A^{\mathrm{cl}}_{ij}
+\longrightarrow A^{\mathrm{cl}}_{ik}$ を射の合成とする．
+右加群 $M$ の作用は $M_j\otimes A^{\mathrm{cl}}_{ij}\to M_i$ であり，
+$P_j=A^{\mathrm{cl}}(-,j)=\bigoplus_{i\leq j}A^{\mathrm{cl}}_{ij}$ と書く．
+$S_j$ は添字 $j$ の成分だけが $\kk$ である単純右加群を表す．
+したがって $P_j$ の tail は添字 $i\to-\infty$ の側にある．
+
+\begin{theorem}[古典モデルの正則性と再構成]\label{thm:classical-as-regular}
+  $A^{\mathrm{cl}}$ は次の性質を持つ．
+  \begin{enumerate}
+    \item connected かつ locally finite な $\mathbb Z$-algebra であり，
+      隣接する成分で生成され，関係式は二次である．
+    \item Koszul であり，大域次元は $4$ である．さらに
+      \begin{equation}\label{eq:classical-as-gorenstein}
+        \Ext_{A^{\mathrm{cl}}}^q(S_j,P_i)=
+        \begin{cases}
+          \kk,&q=4\text{ かつ }i=j-4,\\
+          0,&\text{それ以外}
+        \end{cases}
+      \end{equation}
+      および対応する左加群の条件を満たす．すなわち
+      AS-Gorenstein parameter は $(4,4)$ である．
+    \item 各 projective の累積次元は $4$ 次の多項式成長を持つ．
+    \item 左右 noetherian であり，
+      \begin{equation}\label{eq:classical-qgr}
+        \qgr A^{\mathrm{cl}}\simeq\operatorname{coh}X
+      \end{equation}
+      という $\kk$ 線型 Abel 圏の同値がある．この同値は
+      $P_j$ の像を $E_j$ に対応させる．
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  $X$ の固有性から各 Hom 空間は有限次元であり，exceptionality から
+  $A^{\mathrm{cl}}_{ii}=\kk$ である．
+  命題~\ref{prop:v5-very-strong} と
+  \cite[Theorem 4.2]{BondalPolishchuk1994} により，
+  $A^{\mathrm{cl}}$ は Koszul，co-Koszul で，大域次元が $4$ である．
+  Koszul 性から隣接成分による生成と二次関係が従う．
+  同論文の Proposition 4.1 と Theorem 4.2 の証明により
+  Gorenstein parameter は $(4,4)$ であり，現在の右加群規約では
+  \eqref{eq:classical-as-gorenstein} となる．
+
+  成長を示す．$0\leq r,s\leq3$ を固定すると，Serre 消滅と
+  Hirzebruch--Riemann--Roch により，十分大きい $m$ について
+  \begin{align*}
+    \dim\Hom_X(E_r,E_s(2m))
+      &=\chi\bigl(X,E_r^\vee\otimes E_s(2m)\bigr)\\
+      &=\frac{(2H)^3}{6}\rank(E_r)\rank(E_s)m^3+O(m^2)\\
+      &=\frac{20}{3}\rank(E_r)\rank(E_s)m^3+O(m^2).
+  \end{align*}
+  対象が $4$ 種類しかなく，すべての階数が正なので，
+  ある正の定数 $c_j,C_j$ に対して，十分大きい $N$ で
+  \[
+    c_jN^4\leq\sum_{j-N\leq i\leq j}\dim A^{\mathrm{cl}}_{ij}
+    \leq C_jN^4
+  \]
+  となる．これが主張する有限成長である．
+
+  noetherian 性のために，周期同型 $E_{i+4}=E_i(2)$ により helix を
+  巻き上げた次数付き代数 $B$ を考える．その次数 $d$ 成分は
+  \[
+    B_d=\bigoplus_{r=0}^3\Hom_X(E_r,E_{r+d})\qquad(d\geq0)
+  \]
+  であり，乗法は上記の周期同型を用いて定義する．
+  \cite[Theorem 3.6]{BridgelandStern2010} により $B$ は左右 noetherian
+  である．同定理の仮定は，$X$ が滑らかな Fano 多様体であることと，
+  helix が geometric であることであり，いずれも満たされている．
+  $P_j$ を $d=j-i$ の次数で見ると，周期同型によって graded right
+  $B$-module $e_{\bar j}B$ と同定できる．$P_j$ の
+  $A^{\mathrm{cl}}$-部分加群は，この同定の下で graded $B$-部分加群に対応する．
+  $e_{\bar j}B$ の部分加群の増大列は安定するので $P_j$ は noetherian
+  である．左 projective についても同様である．
+
+  最後に Abel 圏の再構成を示す．$\mathcal C=\operatorname{coh}X$ における
+  列 $(E_i)_{i\in\mathbb Z}$ に
+  \cite[Lemma 2.1, Proposition 2.3, Theorem 2.4]{Polishchuk2005}
+  を適用する．全射 $F\twoheadrightarrow G$ の核を $K$ とすると，
+  $\Ext_X^1(E_i,K)=0$ が $i\ll0$ で成り立つ．実際，各 residue について
+  $E_i^\vee\otimes K$ は固定された coherent sheaf の十分正の
+  $\mathcal O_X(2)$-twist だからである．従って $(E_i)$ は同論文の意味の
+  projective sequence である．また
+  \[
+    E_{4m}=\mathcal O_X(2m-1)
+  \]
+  という部分列を用いるだけで，任意の $F\in\mathcal C$ と任意の添字上限
+  $a$ に対し，$4m\leq a$ である $m$ とある有限整数 $N$ を選び
+  $E_{4m}^{\oplus N}\twoheadrightarrow F$ とできる．
+  これは $F(1-2m)$ の十分正の twist の大域生成による．
+  よって $(E_i)$ は ample sequence であり，同定理は
+  $\operatorname{cohproj}A^{\mathrm{cl}}\simeq\mathcal C$ を与える．
+  既に示した noetherian 性から coherent modules と finitely generated
+  modules が一致するので，これは \eqref{eq:classical-qgr} である．
+  同値の構成は $P_j$ を $E_j$ に送る．
+\end{proof}
+
+\begin{remark}\label{rem:classical-versus-abstract}
+  上の noetherian 性の証明は，古典的 Fano 多様体から得られる
+  rolled-up algebra の定理を用いている．任意の二次的
+  AS-Gorenstein $\mathbb Z$-algebra に対して noetherian 性が自動的に
+  従うと主張しているわけではない．また
+  $\End_X(E_0\oplus\cdots\oplus E_3)$ は有限次元の thread algebra，
+  $A^{\mathrm{cl}}$ は無限個の頂点を持つ helix algebra，$B$ は
+  $4$ 頂点の rolled-up algebra であり，これらを区別する．
+  $B$ の CY$_4$ 性と $\qgr A^{\mathrm{cl}}$ が表す三次元の幾何は
+  次元の数え方が異なる．
+\end{remark}

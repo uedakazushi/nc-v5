@@ -1,0 +1,94 @@
+% !TeX root = ../nc-v5.tex
+\section{AS 正則表示による定義と同値関係}
+\label{sec:definition}
+
+基礎体は $\kk=\mathbb C$ とする．積と右加群の規約は
+\eqref{eq:classical-z-algebra} の直後のものを用いる．
+一般の $A$ に対しても $P_j=A(-,j)$，$S_j=P_j/\operatorname{rad}P_j$
+と書く．添字差を内部次数とし，Koszul 性とは各 $S_j$ が線型最小射影分解を
+持つことをいう．$\Gr A$ はすべての右 $A$-加群の圏である．
+
+\begin{definition}[標準 $V_5$ 型 AS 正則 $\mathbb Z$-代数]
+\label{def:as-v5}
+$\mathfrak A_5$ の対象を，以下を満たす $\mathbb Z$-代数 $A$ とする．
+\begin{enumerate}
+\item $A_{ij}=0$ for $i>j$，$A_{ii}=\kk$，各 $A_{ij}$ は有限次元であり，
+単位と合成を持つ．隣接空間 $A_{i,i+1}$ で生成され，関係は二次である．
+\item $A$ は Koszul であり，左右の graded module 圏の大域次元は $4$ である．
+\item AS--Gorenstein 条件
+\[
+\Ext^q_{\Gr A}(S_j,P_i)=
+\begin{cases}\kk&q=4, i=j-4,\\0&\text{その他}\end{cases}
+\]
+と対応する左加群の条件を満たす．
+\item $a_i=\dim A_{i,i+1}$ と，長さ二の合成の核 $R_i$ の次元 $b_i$ は
+\[
+(a_0,a_1,a_2,a_3)=(5,3,5,7),\quad
+(b_0,b_1,b_2,b_3)=(5,10,5,10),\quad
+a_{i+4}=a_i,\quad b_{i+4}=b_i
+\]
+である．
+\end{enumerate}
+射はすべての整数添字と単位を保つ $\kk$ 線型代数同型とする．
+左右 noetherian である対象からなる充満部分 groupoid を
+$\mathfrak A_5^{\mathrm{noeth}}$ と書く．
+\end{definition}
+
+\begin{proposition}\label{prop:abstract-growth}
+定義~\ref{def:as-v5} の任意の $A$ の Hilbert 次元は古典モデルと一致する．
+特に各 projective の累積成長は四次であり，有限多項式成長を含む意味でも
+$A$ は AS 正則である．
+\end{proposition}
+\begin{proof}
+Koszul 性と AS--Gorenstein 条件から二次双対が index $4$ の Frobenius
+$\mathbb Z$-代数であることが従う
+\cite[Proposition 4.1]{BondalPolishchuk1994}．
+従って三次と四次の Betti 数も命題~\ref{prop:betti} と同じであり，
+各 $S_j$ の解消は \eqref{eq:simple-resolution} の型を持つ．
+各成分の交代和は対角から順に $\dim A_{ij}$ を一意に決めるので，
+古典モデルとすべての次数で一致する．命題~\ref{prop:hilbert} または
+定理~\ref{thm:classical-as-regular} の成長評価を使えば結論を得る．
+\end{proof}
+
+\begin{definition}[標準 helix 標識付きの非可換 quintic del Pezzo 三様体]
+\label{def:nc-v5}
+$A\in\mathfrak A_5^{\mathrm{noeth}}$ に対して
+\[
+\mathcal X_A=\bigl(\qgr A,(\mathcal E_i)_{i\in\mathbb Z}\bigr),
+\qquad \mathcal E_i=\pi P_i
+\]
+を，本稿の意味の標準 helix 標識付き非可換 quintic del Pezzo 三様体と呼ぶ．
+ここで $\qgr A$ は有限生成右加群の圏を有限次元加群の Serre 部分圏で割った
+Abel 圏であり，$\pi$ は商関手である．無標識の対象は $\qgr A$ である．
+\end{definition}
+
+この定義は標準型の AS 表示による定義である．一般の Fano minifold の
+内在的定義との同値は含めない．また $A$ の乗法を保つ同型の分類と，
+$\mathcal X_A$ の圏としての分類が同じであることも定義には含めない．
+自然な写像
+$A_{ij}\to\Hom_{\qgr A}(\mathcal E_i,\mathcal E_j)$ の飽和性や
+標識からの復元は，圏の分類を行う際に明記すべき条件である．
+古典点では定理~\ref{thm:classical-as-regular} により
+$\mathcal X_{A^{\mathrm{cl}}}$ は $\operatorname{coh}(V_5)$ と標準束列を回収する．
+
+\begin{remark}[分類を行う順序]\label{rem:equivalences}
+最初に $\mathfrak A_5$ の indexed algebra としての同型を分類し，
+その中で noetherian locus を決める．次に trace 等の計算上の標識を忘れ，
+$\mathcal E_i$ を保つ圏同値，任意の $\kk$ 線型 Abel 圏同値，導来同値の順に
+比較する．Zhang 型の twist は加群圏同値を生む場合があるが，
+それだけで元の indexed algebra 同型とはしない．
+mutation は一般に標準の数値列を変えるため，現在の chart の同型に含めない．
+同じ Euler degree を持つ他の chart への移動として記録する．
+\end{remark}
+
+\begin{proposition}\label{prop:not-one-periodic}
+標準型の $A$ は，添字の平行移動を許しても，connected graded algebra
+$C=\bigoplus_{d\geq0}C_d$ から $A_{ij}=C_{j-i}$ として得られる
+一周期 $\mathbb Z$-代数とは同型でない．
+\end{proposition}
+\begin{proof}
+そのような同型が存在すれば全ての $\dim A_{i,i+1}$ が $\dim C_1$ に
+等しくなるが，標準型では $5,3,5,7$ と変動する．
+\end{proof}
+この命題は，$\qgr A$ が別の graded algebra による表示を持たないという
+主張ではない．別の偏極や Veronese を用いた表示は別の問題である．

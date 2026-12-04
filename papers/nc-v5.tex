@@ -1,0 +1,154 @@
+% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.1
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs,array}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\newtheorem{problem}[theorem]{問題}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\kk}{\mathbb C}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\HH}{HH}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\qgr}{qgr}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\Qcoh}{Qcoh}
+\title{AS 正則 $\mathbb Z$-代数による非可換 quintic del Pezzo 三次元多様体\\
+\large 定義，古典テンソル，分類への還元}
+\author{}
+\date{2026年12月5日\quad v0.1\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+Quintic del Pezzo 三次元多様体 $V_5$ の標準 geometric helix に対応する
+AS 正則 $\mathbb Z$-代数の数値型を固定し，その型の非可換多様体の定義と
+分類問題を定式化する．既知の helix 理論を適用し，古典モデルの
+Koszul 性，大域次元 $4$，Gorenstein parameter $4$，noetherian 性と
+$\qgr$ による再構成を確認する．隣接生成空間の次元は $(5,3,5,7)$，
+二次関係の次元は $(5,10,5,10)$ である．二次双対の Frobenius 構造を使い，
+標識を付けた問題を四重線型形式の分類へ還元する．古典テンソルを二元形式の
+transvectant で明示し，階数条件の接空間の次元 $123$ と基底変換軌道の次元
+$102$ を有理数上で計算する．その差は $\dim\HH^2(V_5)=21$ と一致する．
+また，既知の被約 Poisson 多様体の分類から，自然な Jacobi 方程式の
+アフィンスキームは原点で非被約であり，二次 nilradical は $7$ 次元で
+あることを示す．これらの具体的帰結の新規性は未確認である．
+本稿は分類の基礎と明示的な古典点を与える段階にあり，
+全 AS 正則代数の軌道・既約成分・無標識圏の完全分類は未完成である．
+\end{abstract}
+\tableofcontents
+
+\section{Introduction}
+\label{sec:introduction}
+
+本研究の最優先課題は，非可換 quintic del Pezzo 三次元多様体を
+AS-regular $\mathbb Z$-algebra によって定義し，その乗法と同型の分類を
+得ることである．標準モデルは滑らかな $V_5$ であり，
+$\operatorname{Pic}(V_5)=\mathbb ZH$，$-K_{V_5}=2H$，$H^3=5$ を満たす．
+基本偏極に関する次数 $5$ と反標準次数 $40$ は区別する．
+
+Orlov の exceptional collection と Faenzi の対角解消
+\cite{Orlov1991,Faenzi2005} を Bondal--Polishchuk の helix 理論
+\cite{BondalPolishchuk1994} に組み合わせると，可換モデルの
+AS 正則表示が得られる．本稿では
+$(\mathcal O(-1),\mathcal U,\mathcal Q^\vee,\mathcal O)$ を標準標識とする．
+この標識で生じる隣接空間の次元は一定でないため，
+通常の connected graded algebra における一種類の次数一空間を固定した
+分類から始めることは適切でない．
+
+\subsection{先行研究と本稿の範囲}
+
+Bondal--Polishchuk の Proposition 3.3 と Theorem 4.2 は，
+長さが次元に $1$ を加えた数である full exceptional collection of sheaves
+から geometric helix と Koszul--Gorenstein $\mathbb Z$-algebra を与える．
+同論文の Proposition 5.6 は，trace を付けた Frobenius 双対を
+quantum determinant に翻訳する．したがって，この翻訳そのものを
+新しい分類成果とは扱わない．本稿は $V_5$ の型における入力，
+有限ランク条件，古典点と未解決の正則性条件を具体化する．
+
+Loginov--Orlov のプレプリント \cite{LoginovOrlov2026} は，
+三次元 minifold の Euler 行列の mutation 類を
+$22,40,54,64,72$ の五つの Euler degree に分類することを abstract で
+述べている．本稿の型は degree $40$ に対応する．今回確認できたのは
+同論文の書誌と abstract であり，本文の具体的構成との精密比較は未了である．
+本研究では Euler 行列の数値分類を乗法の分類と区別し，同論文の未確認の
+主張を証明の入力にしない．
+
+$V_5$ の Poisson 構造については Loray--Pereira--Touzet と Mayanskiy
+\cite{LorayPereiraTouzet2013,Mayanskiy2015} による分類がある．
+Mayanskiy は射影化された零点集合を $\Gr(2,7)$ と滑らかな conic の
+非交叉和として明示し，polyvector cohomology と Schouten bracket も計算する．
+Belmans--Fatighenti--Tanturri \cite{BelmansFatighentiTanturri2023} は
+Fano 三様体全体に対する polyvector cohomology の表を与える．
+本稿で用いる Hochschild 次元はこれらの既知結果に由来する．
+本稿ではさらに，この被約幾何と $23$ 本の Jacobi 二次式を比較して
+自然なスキームの非被約性を導く．これは既知結果からの短い帰結であり，
+先行性を確認するまでは独立の新定理としての優先権を主張しない．
+
+De Deken--Lowen \cite{DeDekenLowen2011} による変形比較は，
+可換点の形式近傍を有限 thread algebra から調べる根拠となる．
+一方，形式変形の存在から代数的なパラメータ族，全 AS locus の成分数，
+無標識 $\qgr$ 圏の同値類が直ちに決まるわけではない．
+これらを本研究の分類課題として残す．
+
+\subsection{確定した内容と分類の到達基準}
+
+本稿に証明を記載する内容は，古典モデルの正則性と再構成，
+標準数値型の Riemann--Roch 計算，quantum determinant への還元，
+および自然な Poisson スキームの非被約性である．
+古典テンソルを含む明示計算には，有理数上で実行できる検算コードを付す．
+全分類の到達基準は，許容されるテンソルを幾何学的構成データで記述し，
+必要十分条件と同型の対応を証明し，退化・成分・標識忘却を含めて
+分類の完全性を示すことである．その完成は本稿では主張しない．
+
+\input{sections/helix}
+\input{sections/numerics}
+\input{sections/definition}
+\input{sections/tensor}
+\input{sections/classical_tensor}
+\input{sections/poisson}
+\input{sections/deformations}
+
+\section{残る分類問題}
+\label{sec:open}
+
+次の三段階を区別する．第一に，標準数値型の quantum determinant に対し，
+quadraticity，Koszul 性と noetherian 性の有効な必要十分条件を求める．
+有限階数条件の成立だけを AS 性の証明としない．第二に，可換点を通る形式的
+変形成分と実際の代数的族を比較し，既知の Poisson 二成分との対応を調べる．
+特に冪零構造を除去せずに比較する．第三に，標識を保つ同型，
+trace の忘却，標準 thread の変更，Abel 圏同値と導来同値の差を決める．
+
+これらに加え，可換点を含まない成分の有無と，任意の Euler degree $40$ の
+非可換 minifold が標準型の表示を持つかは別途証明すべき大域的問題である．
+既知の数値的 mutation 結果や，可換点における変形関手の同値を，
+これらの大域的主張の代用にはしない．
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

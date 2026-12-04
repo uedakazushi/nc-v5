@@ -1,0 +1,198 @@
+% !TeX root = ../nc-v5.tex
+% 2026-12-05 / v0.1
+\section{可換点の Poisson 障害と自然な二次スキーム}
+\label{sec:poisson}
+
+この節では $X=V_5$ を固定し，$-K_X=2H$ とする．
+ここで扱うスキームは大域双ベクトル場の Jacobi 方程式で定義されるものである．
+これと AS-regular $\mathbb Z$-algebra の変形関手との同値は，本稿ではまだ証明していない．
+以下の非被約性は既存の Poisson 分類から導く帰結であり，
+その主張自体の先行文献における有無は未確認である．
+
+\subsection{既知のコホモロジーと被約な零点集合}
+
+Mayanskiy \cite[Lemma~4]{Mayanskiy2015} により
+\begin{equation}\label{eq:v5-polyvectors}
+ H^i(X,\wedge^jT_X)=0\quad(i>0,\ 0\leq j\leq3),
+ \qquad
+ \bigl(h^0(\mathcal O_X),h^0(T_X),h^0(\wedge^2T_X),h^0(\wedge^3T_X)\bigr)
+ =(1,3,21,23).
+\end{equation}
+したがって HKR 同型から，$\HH^i(X)$ の次元は $i=0,1,2,3$ に対して
+それぞれ $1,3,21,23$，$i\geq4$ に対して $0$ である．
+これらは本研究の新しい計算ではない．Fano 三次元多様体全体についての
+系統的な計算は \cite{BelmansFatighentiTanturri2023} を参照されたい．
+
+$W=H^0(X,\mathcal O_X(H))$，$V=H^0(X,\wedge^2T_X)$ とおく．
+$\dim W=7$ であり，Gaussian 写像
+\begin{equation}\label{eq:gaussian-v5}
+ \wedge^2 W\longrightarrow H^0(X,\Omega_X^1(2H))\simeq V,
+ \qquad s\wedge t\longmapsto s\,dt-t\,ds
+\end{equation}
+は同型である \cite[Lemma~6]{Mayanskiy2015}．
+右辺の式は直線束の局所自明化を用いた表示であり，自明化の変更に対して
+正しく変換するので大域的に定義される．
+
+\begin{theorem}[既知の Poisson 分類]\label{thm:known-poisson-v5}
+同型 \eqref{eq:gaussian-v5} の下で，非零 Poisson 構造の射影的な
+零点集合は
+\[
+ G\sqcup C\subset\mathbb P(V),
+ \qquad G=\Gr(2,W),\qquad C\simeq\mathbb P^1
+\]
+である．$G$ は Pl\"ucker 埋め込み，$C$ は平面内の滑らかな二次曲線であり，
+$C$ の張る平面と $G$ も交わらない．
+\end{theorem}
+
+これは Loray--Pereira--Touzet \cite[Theorems~7.1, 9.1]{LorayPereiraTouzet2013}
+の分類と Mayanskiy \cite[Theorem~3]{Mayanskiy2015} の明示的表示である．
+前者の二成分は $\operatorname{Rat}(1,1)$ と $\operatorname{Aff}$ である．
+前者は超平面切断の pencil，後者は
+$\mathfrak{sl}_2=H^0(X,T_X)$ の二次元 Borel 部分代数の作用に対応する．
+この定理を，自然な Jacobi 方程式が定めるスキームの被約性の主張と
+取り違えてはならない．
+
+\subsection{自然な Poisson スキームは非被約である}
+
+$D=H^0(X,\wedge^3T_X)=H^0(X,\mathcal O_X(2H))$ とし，
+二次写像
+\[
+ q\colon V\longrightarrow D,\qquad \pi\longmapsto\tfrac12[\pi,\pi]
+\]
+を考える．$R=\Sym(V^\vee)$ とおき，$q$ の座標関数が生成する
+同次イデアルを $I\subset R$ と書く．すなわち $I$ は
+$q^*(D^\vee)\subset R_2$ で生成される．自然なアフィン Poisson
+スキームを $\mathfrak P=\Spec(R/I)$ と定める．
+これは $\mathfrak P$ の閉点集合に被約構造を入れたものとは区別する．
+
+\begin{theorem}\label{thm:poisson-nonreduced}
+自然な Poisson スキーム $\mathfrak P$ は非被約であり，
+\[
+ \dim_\kk\bigl((\sqrt I)_2/I_2\bigr)\geq7
+\]
+である．さらに原点における局所環とその完備化も非被約である．
+\end{theorem}
+
+\begin{proof}
+$\dim D=23$ なので $\dim I_2\leq23$ である．一方，
+$G=\Gr(2,W)\subset\mathbb P(\wedge^2W)$ の Pl\"ucker イデアルを
+$J_G$ とすると
+\[
+ (J_G)_2\simeq\wedge^4W^\vee,\qquad
+ \dim(J_G)_2=\binom74=35.
+\]
+この記述は，四つの異なる添字に対する Pl\"ucker 二次式が
+線形独立であり，$G$ のイデアルを生成するという標準的な記述による．
+二次式を $C$ へ制限する写像
+\[
+ \rho\colon (J_G)_2\longrightarrow H^0(C,\mathcal O_C(2))
+\]
+を考える．$C$ は二次曲線なので，$C\simeq\mathbb P^1$ の下で
+$\mathcal O_C(2)\simeq\mathcal O_{\mathbb P^1}(4)$ であり，
+右辺の次元は $5$ である．従って $\dim\ker\rho\geq30$ である．
+
+定理~\ref{thm:known-poisson-v5} により $I$ のアフィン零点集合は
+$G$ と $C$ のアフィン錐の和集合である．
+$\ker\rho$ の元はこの和集合上で消えるので，Nullstellensatz から
+$\ker\rho\subset(\sqrt I)_2$ である．よって
+\[
+ \dim(\sqrt I)_2-\dim I_2\geq30-23=7.
+\]
+とくに $I\neq\sqrt I$ である．
+
+最後に $f\in(\sqrt I)_2\setminus I_2$ をとる．その像は $R/I$ の
+非零な同次冪零元である．原点の極大イデアルを $\mathfrak m$ とすると，
+$s\notin\mathfrak m$ に対して $sf\in I$ であることはない．
+実際，$s$ の定数項は非零であり，$sf$ の次数 $2$ の項をとると
+$f\in I_2$ という矛盾を得る．従って $f$ は局所化後も非零である．
+Noether 局所環の極大イデアル進完備化は忠実平坦なので，完備化後も
+この非零冪零元は残る．
+\end{proof}
+
+この証明には個々の Jacobi 方程式や計算機代数は必要ない．
+依存する入力は \eqref{eq:v5-polyvectors}，Gaussian 同型，
+被約な零点集合の既知分類だけである．また，この証明は
+原点以外における冪零構造の有無や射影化の被約性を決定しない．
+
+\subsection{公開座標による二次部分の精密化}
+
+再現可能な座標表示として \cite[\S3.3]{Mayanskiy2015} のものを使う．
+添字集合は $\{0,1,2,3,4,5,8\}$ であり，双ベクトル場の座標を
+$a_{ij}$ ($i<j$) とする．Pl\"ucker 二次式を
+\[
+ \alpha_{ijkl}=a_{ij}a_{kl}-a_{ik}a_{jl}+a_{il}a_{jk}
+ \quad(i<j<k<l)
+\]
+と書く．二次曲線 $C$ のアフィン錐は，次の表示を持つ：
+\begin{align*}
+ a_{23}&=4uv,&a_{01}&=10uv,&a_{58}&=18uv,\\
+ a_{28}&=3u^2,&a_{03}&=5u^2,&a_{14}&=-15u^2,\\
+ a_{35}&=6v^2,&a_{12}&=10v^2,&a_{04}&=30v^2,
+\end{align*}
+残りの座標はすべて $0$ である．この表示から
+\begin{align*}
+ \rho(\alpha_{0134})&=75u^4,&
+ \rho(\alpha_{0128})&=30u^3v,&
+ \rho(\alpha_{0123})&=90u^2v^2,\\
+ \rho(\alpha_{0135})&=60uv^3,&
+ \rho(\alpha_{0345})&=-180v^4
+\end{align*}
+を得る．従って $\rho$ は全射であり，
+定理~\ref{thm:known-poisson-v5} と合わせると
+\begin{equation}\label{eq:radical-degree-two}
+ \dim(\sqrt I)_2=30
+\end{equation}
+となる．これは表示式を代入するだけで確かめられる．
+
+\begin{proposition}[公開方程式の有限線形代数]\label{prop:poisson-explicit}
+上の座標において $\dim I_2=23$ であり，従って
+$\dim((\sqrt I)_2/I_2)=7$ である．また
+\[
+ f=\alpha_{2348}=a_{23}a_{48}-a_{24}a_{38}+a_{28}a_{34}
+\]
+は $(\sqrt I)_2\setminus I_2$ に属する．
+\end{proposition}
+
+\begin{proof}
+\cite[\S3.3]{Mayanskiy2015} に表示される $23$ 個の方程式を，
+$35$ 個の $\alpha_{ijkl}$ に関する線形形式として読む．
+その係数行列は，列の順序を適切に並べ替えると，
+$8$ 個の階数 $1$ の一列ブロック，一つの階数 $3$ の五列ブロック，
+二つの階数 $2$ の三列ブロック，四つの階数 $2$ の四列ブロックに分かれる．
+従って全体の階数は $8+3+2\cdot2+4\cdot2=23$ である．
+Pl\"ucker 二次式は線形独立なので，これが $I_2$ の次元である．
+完全な係数入力と有理数上の階数計算は
+\texttt{scripts/check\_poisson.py} に収めた．
+
+$f$ は Pl\"ucker 二次式なので $G$ 上で消え，上の $C$ の表示でも消える．
+従って $f\in\sqrt I$ である．一方，公開式において
+列 $\{\alpha_{0148},\alpha_{1358},\alpha_{2348}\}$ が現れるのは
+\[
+ \alpha_{0148}-5\alpha_{2348},\qquad
+ \alpha_{1358}-2\alpha_{2348}
+\]
+だけである．この二つの線形結合で $\alpha_{2348}$ 単独を得ることは
+できないので $f\notin I_2$ である．
+\end{proof}
+
+上記スクリプトは公開式の転記だけに依存する検算を避けるため，
+同じ論文の $\mathbb A^3$ chart 上で
+$a_{ij}(z_jdz_i-z_idz_j)$ の和から $\alpha\wedge d\alpha$ を計算し，
+得られる二次式の線形包と公開 $23$ 式の線形包の一致も検査する．
+これは有限計算の再現性を与えるが，イデアルの radical や saturation
+を計算したという意味ではない．
+
+\subsection{AS 分類に対する含意と残る比較問題}
+
+可換点での一次変形空間が $21$ 次元であること，Poisson 構造の被約空間が
+二成分を持つこと，自然な Jacobi スキームが非被約であることは別々の事実である．
+とくに二つの被約成分を列挙しただけでは，冪零を持つ基礎環上の変形を含む
+変形関手は記述できない．
+
+AS-regular $\mathbb Z$-algebra の分類へ進むためには，標識された
+helix algebra の変形関手，対応する圏の Hochschild 変形関手，および
+上の Poisson 方程式の関係を正確な仮定の下で示す必要がある．
+一般の形式量子化の存在から，有限表示された代数的族，AS 性，
+noetherian 性，あるいは大域的な分類同値が直ちに従うとはしない．
+定理~\ref{thm:poisson-nonreduced} はその比較に際して保持すべき
+可換点の障害を与える．

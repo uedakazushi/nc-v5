@@ -1,0 +1,174 @@
+% !TeX root = ../nc-v5.tex
+\section{標準点の明示的な四重テンソル}
+\label{sec:classical-tensor}
+
+一般のテンソルによる表示に対し，古典的 $V_5$ に対応する点を
+二元形式の transvectant で具体化する．以下の表式は標準 helix と
+$\operatorname{SL}_2$ 表現論からの帰結であり，独立した新規性は未確認である．
+幾何的な AS 正則性の証明と，テンソルの有限次元計算による点検を区別する．
+
+\subsection{表現と不変テンソル}
+
+$F_d=\Sym^d\kk^2$ とする．標準束の $\operatorname{SL}_2$ 線形化から，
+隣接する射の空間は
+\[
+ (V_0,V_1,V_2,V_3)\simeq(F_4^*,F_2^*,F_4^*,F_6^*)
+\]
+と同定できる．各 $F_d$ は自己双対だが，具体的な座標ではこの双対の位置を
+明示しておく．この表現の記述は Faenzi の標準束に関する計算
+\cite[Lemma 3.3, Proposition 3.4]{Faenzi2005} に従う．
+四重テンソル $w\in V_0\otimes V_1\otimes V_2\otimes V_3$ は，
+$F_4\times F_2\times F_4\times F_6$ 上の多重線形形式である．
+
+二元形式に対し，正規化しない $r$ 次 transvectant を
+\begin{equation}\label{eq:transvectant}
+ (f,g)_r=
+ \sum_{q=0}^r(-1)^q\binom rq
+ \frac{\partial^rf}{\partial x^{r-q}\partial y^q}
+ \frac{\partial^rg}{\partial x^q\partial y^{r-q}}
+\end{equation}
+と定める．$f\in F_d$，$g\in F_e$ に対し $(f,g)_r\in F_{d+e-2r}$
+であり，この写像は $\operatorname{SL}_2$ 同変である．
+
+\begin{theorem}\label{thm:classical-tensor}
+標準 $V_5$ helix の最上 Koszul 空間が定める射影的テンソルは，
+上の同定の下で
+\begin{equation}\label{eq:classical-tensor}
+ w_{\mathrm{cl}}(f_0,f_1,f_2,f_3)
+ =\bigl((f_0,f_1)_1,(f_2,f_3)_3\bigr)_4
+\end{equation}
+で表される．その隣接する $2\mid2$ flattening の階数は
+$(5,10,5,10)$ である．
+\end{theorem}
+
+\begin{proof}
+既知の geometric helix の Koszul 双対は最上次数 $4$ の Frobenius
+$\mathbb Z$-algebra である．従ってその最上 Koszul 空間は一次元であり，
+$V_0\otimes V_1\otimes V_2\otimes V_3$ の中の
+$\operatorname{SL}_2$ 不変な直線を定める．
+$\operatorname{SL}_2$ は非自明な代数的指標を持たないので，
+この直線の非零ベクトル自体が不変である．
+
+Clebsch--Gordan 分解は
+\[
+ F_4\otimes F_2=F_6\oplus F_4\oplus F_2,
+ \qquad
+ F_4\otimes F_6=F_{10}\oplus F_8\oplus F_6\oplus F_4\oplus F_2
+\]
+であり，いずれも重複度が $1$ である．従って不変四重テンソルの空間は
+共通成分 $F_6,F_4,F_2$ に対応する三次元空間となる．
+不変テンソルの $(01)\mid(23)$ flattening の階数は，非零の係数を持つ
+共通成分の次元 $7,5,3$ の和に等しい．
+標準 helix のこの階数は二次 Koszul 空間の次元 $b_0=5$ である．
+実際，二次双対の次数二への積は全射であり，相補的な次数二成分の
+Frobenius pairing は完全であるから，この flattening の階数は
+その次数二成分，すなわち $R_0^*$ の次元に等しい．
+従って $F_4$ 成分だけが非零でなければならず，この不変射影点は一意である．
+
+$F_4\otimes F_2\to F_4$ の同変写像は一次 transvectant，
+$F_4\otimes F_6\to F_4$ の同変写像は三次 transvectant，
+$F_4\otimes F_4\to\kk$ の不変完全対は四次 transvectant によって与えられる．
+これらはいずれも非零なので，その合成 \eqref{eq:classical-tensor} は
+上の唯一の射影点を表す．
+他の flattening の階数は標準 helix との同定と
+命題~\ref{prop:betti} より従う．
+\end{proof}
+
+この証明は，有限個の階数条件だけから一般のテンソルの AS 正則性を結論する
+ものではない．古典的な AS 正則代数が与える不変テンソルを一意性によって同定
+している．このため式 \eqref{eq:classical-tensor} を持つ標準点では既知の
+Koszul 性と AS 正則性を利用できるが，近傍の一般のテンソルには別の議論が要る．
+
+\subsection{座標と再現可能な検算}
+
+$F_d$ の基底を $x^{d-i}y^i$，$0\leq i\leq d$ とする．
+transvectant の係数は
+\[
+ C_{d,e,r}(i,j)=
+ \sum_{q=0}^r(-1)^q\binom rq
+ (d-i)_{r-q}(i)_q(e-j)_q(j)_{r-q}
+\]
+である．ここで $(a)_b=a(a-1)\cdots(a-b+1)$，$b>a$ のとき $0$ とする．
+テンソルの係数は，添字が範囲内にあるとき
+\[
+ w_{ijkl}
+ =C_{4,2,1}(i,j)\,
+  C_{4,6,3}(k,l)\,
+  C_{4,4,4}(i+j-1,k+l-3)
+\]
+であり，範囲外では $0$ である．重みの理由から
+$i+j+k+l=8$ 以外では消える．
+
+\texttt{scripts/check\_classical\_tensor.py} はこの式から係数を生成し，
+共通整数因子 $27648$ を除いて計算する．
+$5\cdot3\cdot5\cdot7=525$ 成分のうち非零成分は $48$ である．
+有理数上の厳密な行列計算により，次を確認する．
+\begin{enumerate}
+ \item $\mathfrak{sl}_2$ の三つの生成元に関する不変性．
+ \item 四つの隣接 $2\mid2$ flattening の階数 $(5,10,5,10)$．
+ \item 一つの因子と残り三つの因子の flattening の階数 $(5,3,5,7)$．
+ \item 二次関係を contraction の像として取り出したときの
+       最初の窓の三次 overlap の次元が $7$ となること．
+\end{enumerate}
+従ってこの式は，標準点からの変形を具体的な多重線形代数として開始するための
+小さな入力を与える．係数の巨大な出力を資料に複製せず，生成式と検算コードを
+保持する．
+
+\subsection{階数条件の一次方向}
+
+標準点の近傍で，二つの flattening の行列式条件
+\[
+ \mathcal D=
+ \{w\in V_0\otimes V_1\otimes V_2\otimes V_3:
+       \rank M_{01\mid23}(w)\leq5,\quad
+       \rank M_{12\mid30}(w)\leq10\}
+\]
+を考える．ここでは対応する minor で定義されたスキームを用いる．
+等号の成立する開部分に $w_{\mathrm{cl}}$ が属する．
+基底変換群を
+\[
+ \mathcal G=\operatorname{GL}(V_0)\times\operatorname{GL}(V_1)
+                \times\operatorname{GL}(V_2)\times\operatorname{GL}(V_3)
+\]
+とする．この条件は AS 正則性をすべて含む条件であるとはまだ主張しない．
+
+\begin{proposition}[有理数上の厳密計算]\label{prop:classical-tangent}
+標準点における上記スキームの Zariski 接空間と基底変換の軌道接空間の次元は
+\[
+ \dim T_{w_{\mathrm{cl}}}\mathcal D=123,\qquad
+ \dim T_{w_{\mathrm{cl}}}(\mathcal G\cdot w_{\mathrm{cl}})=102
+\]
+である．従ってその一次の商空間の次元は $21$ である．
+\end{proposition}
+
+\begin{proof}[計算方法と再現可能な検証]
+階数 $r$ の行列 $M$ における階数 $r$ 以下の行列式スキームの接条件は
+$L\,\delta M\,R=0$ である．ここで $L$ の行は左核の基底，
+$R$ の列は右核の基底である．最初の $15\times35$ 行列の核の次元は
+$(10,30)$，二番目は $(5,25)$ であるから，合わせて $300+125=425$ 本の
+線形方程式を，テンソルの $525$ 成分に課す．この係数行列を $D$ とする．
+また四因子の行列単位による作用を微分し，基底変換の微分行列
+$J$ を得る．その列数は $25+9+25+49=108$ である．
+
+上記コードの \texttt{tangent\_calculation} は
+\eqref{eq:classical-tensor} の有理係数から両行列を構成し，
+有理数上の行基本変形で
+\[
+ \rank D=402,\qquad \rank J=102,\qquad DJ=0
+\]
+を検証する．従って求める次元は $525-402=123$ および $102$ であり，
+$\dim(\ker D/\im J)=21$ となる．計算には浮動小数点やランダム標数での
+代用を用いない．
+\end{proof}
+
+射影化しても接空間と軌道接空間の次元がそれぞれ $1$ だけ下がるので，
+一次の商の次元は変わらない．また $\mathcal G$ の作用核には，
+四つのスカラーの積が $1$ となる三次元トーラスが含まれる．
+計算した安定化 Lie 代数の次元 $108-102=6$ からこの作用核を除くと，
+標準点での有効安定化の次元は $3$ である．
+
+この $21$ と $3$ はそれぞれ既知の $\dim\HH^2(V_5)$ と
+$\dim\HH^1(V_5)$ に一致する．現時点ではこの一致を，行列式スキームと
+AS 変形函手の同値の証明としては用いない．特に接空間の次元 $21$ から
+滑らかな $21$ 次元の変形空間の存在は従わず，二次以上の障害と
+AS 条件を満たす部分の同定が次の課題となる．

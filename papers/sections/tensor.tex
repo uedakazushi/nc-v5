@@ -1,0 +1,103 @@
+% !TeX root = ../nc-v5.tex
+\section{Quantum determinant への有限テンソル化}
+\label{sec:tensor}
+
+本節は \cite[Section 5, Proposition 5.6]{BondalPolishchuk1994} の構成を
+標準 $V_5$ 型に適用する．矢を反転する通常の二次双対を
+$A^!_{\rm cat}$ とし，本稿では $D=(A^!_{\rm cat})^{\rm op}$ を用いて
+元の道と同じ向きに記す．従って $D_{i,i+1}=A_{i,i+1}^*$ であり，
+二次関係は $R_i^\perp$ である．以下の $D(w)^!$ にもこの同じ向きの
+双対規約を用いる．テンソル因子は常に道の始点から終点へ並べる．
+$A\in\mathfrak A_5$ の二次双対を $D$ とすると
+\[
+D_{ij}=0\quad(j-i>4),\qquad D_{i,i+4}\simeq\kk
+\]
+であり，積の pairing
+$D_{ij}\otimes D_{j,i+4}\to D_{i,i+4}$ は完全である．
+この Frobenius 構造が四周期の同型を与える．
+
+\subsection{Trace を付けたテンソルと階数条件}
+
+$D_{i,i+4}\simeq\kk$ の同型を周期と整合的に選び，trace と呼ぶ．
+$U_i=D_{i,i+1}$ とおくと積と trace により
+\begin{equation}\label{eq:quantum-determinant}
+w:U_0\otimes U_1\otimes U_2\otimes U_3\longrightarrow\kk,
+\qquad (\dim U_0,\dim U_1,\dim U_2,\dim U_3)=(5,3,5,7)
+\end{equation}
+を得る．$w$ の各一引数 flattening は単射であり，
+隣接する二引数の flattening
+\[
+F_i:U_i\otimes U_{i+1}\longrightarrow
+                  (U_{i+2}\otimes U_{i+3})^*
+\]
+は，循環的な添字で
+\begin{equation}\label{eq:flattening-ranks}
+(\rank F_0,\rank F_1,\rank F_2,\rank F_3)=(5,10,5,10)
+\end{equation}
+を満たす．これは $D_{i,i+2}$ の次元が $b_i$ であり，補空間との積が
+完全 pairing であることによる．
+
+逆に，各一引数で非退化な $w$ から Frobenius 代数 $D(w)$ を構成できる．
+周期的な tensor $\mathbb Z$-代数 $T(U)$ に，全道長が $4$ になる積を
+$w$ で評価する pairing を入れ，その根基で割る．
+pairing の積に関する不変性から根基は両側 ideal であり，商は
+長さ $4$ の Frobenius 代数となる．ただし，この段階では根基が二次で
+生成されることも，Koszul 性も主張できない．
+
+\begin{proposition}[既知の Frobenius 対応の標準型への適用]
+\label{prop:tensor-reduction}
+Trace とその周期整合を付けた $A\in\mathfrak A_5$ は
+\eqref{eq:quantum-determinant} のテンソルを与える．
+逆向きには，\eqref{eq:flattening-ranks} を満たす各一引数非退化な $w$ に対し，
+$D(w)$ が二次かつ Koszul ならば $D(w)^!\in\mathfrak A_5$ である．
+さらに $D(w)^!$ が左右 noetherian ならば
+定義~\ref{def:nc-v5} の非可換三様体を与える．
+Trace を保つ側では，同型は四つの $U_i$ の基底変換に対応する．
+\end{proposition}
+\begin{proof}
+Frobenius 代数と各一引数非退化な多重線型形式の対応は
+\cite[Proposition 5.6]{BondalPolishchuk1994} である．
+二次かつ Koszul な Frobenius 代数の双対は同論文 Proposition 4.1 により
+Koszul--Gorenstein であり，最上次数が $4$ なので大域次元と Gorenstein
+parameter は $4$ である．一引数と二引数の階数が要求された生成数と関係数を
+与える．命題~\ref{prop:abstract-growth} が成長を保証する．
+noetherian 性を仮定すると $\qgr$ の定義を適用できる．
+\end{proof}
+
+Trace の自明化を忘れる際には scalar gauge を合わせて忘れる必要がある．
+本命題は trace 付きの Frobenius 対応を述べたもので，
+裸の代数や無標識 $\qgr$ 圏の moduli stack を
+単純なテンソル商 stack と既に同定した，という主張ではない．
+
+\subsection{Quadraticity の有限判定と残る Koszul 条件}
+
+固定した $w$ に対し，$K_i=\ker F_i$ と置き，二次近似を
+\[
+D^{(2)}(w)=T(U)/(K_i\mid i\in\mathbb Z)
+\]
+とする．自然な全射 $D^{(2)}(w)\twoheadrightarrow D(w)$ がある．
+
+\begin{proposition}\label{prop:quadratic-finite-test}
+各一引数非退化かつ \eqref{eq:flattening-ranks} を満たす $w$ に対し，
+$D(w)$ が二次であるための必要十分条件は，各 $i\bmod4$ について
+\[
+\dim D^{(2)}(w)_{i,i+3}=a_{i+3},\quad
+\dim D^{(2)}(w)_{i,i+4}=1,\quad
+D^{(2)}(w)_{i,i+5}=0
+\]
+が成立することである．
+\end{proposition}
+\begin{proof}
+Frobenius pairing と非退化性から $D(w)$ の次数 $0,1,2,3,4$ の次元は
+それぞれ $1,a_i,b_i,a_{i+3},1$，次数 $5$ 以上は零である．
+次数二まで二つの代数は一致する．全射が次数三と四で同じ次元を持てば
+その次数でも同型となる．次数五がすべての始点で零ならば，次数一での生成に
+よりそれ以上も零なので全次数で同型になる．逆向きは明らかである．
+\end{proof}
+
+これは有限行列の階数で判定できる具体的条件である．
+一方，この有限判定だけで Koszul 性や双対代数の noetherian 性までは
+従わない．本研究の核心は，これらの条件を幾何学的構成データで表し，
+許容テンソルの全軌道とその境界を決めることである．
+低次数の Hilbert 次元が合うことと，無限 Koszul 複体が完全であることを
+区別して計算を進める必要がある．
