@@ -53,8 +53,21 @@ PDFとSyncTeXを `build/` に出す。root指定とLaTeX Workshop設定は
 この配置に合わせてある。VS Codeでこのrepoをフォルダとして開き、
 `latexmk-project` レシピを使う。
 
-組版・PDF描画の実行状態は最終確認後にこの節へ記載する。
+2026-12-05に上記レシピ相当コマンドによるLuaLaTeX・BibTeX・latexmkの
+組版を実行し、終了コード0、**19頁のPDF**とSyncTeXの生成を確認した。
+最終ログに未解決の参照・引用、欠字、overfull/underfull、その他の警告はない。
+全19頁を画像へ描画し、全頁の縮小一覧と表紙・古典テンソル・接空間・
+非被約性・形式変形比較の主要頁を表示確認した。
+
+確認環境はLuaHBTeX 1.18.0、LaTeX2e 2024-11-01 patch level2、
+LuaTeX-ja 2025-02-08、HaranoAji明朝・ゴシックである。
+この作業環境では不足していたTeXパッケージとフォントをリポジトリ外の
+一時TeXツリーへ補った。再現にはLuaTeX-jaを含む整合したTeX Live環境を用いればよく、
+その一時ツリー自体を研究の入力や正本とはしない。
 VS CodeのUI操作、editor上のforward/inverse searchは未実施である。
+
+Markdownの相対リンク、TeXの50個のlabelと参照、12件の文献エントリと引用の
+整合も確認した。
 
 ## 3. 保存と外部依存
 

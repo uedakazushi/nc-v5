@@ -67,7 +67,7 @@ Alexander Polishchuk, *Simple helices on Fano threefolds*, [arXiv:0710.4195](htt
 
 Olivier De Deken, Wendy Lowen, *Abelian and derived deformations in the presence of Z-generating geometric helices*, Journal of Noncommutative Geometry **5** (2011), no. 4, 477–505. DOI [10.4171/JNCG/83](https://doi.org/10.4171/JNCG/83). [出版社 PDF](https://ems.press/content/serial-article-files/30497)。引用キー：`DeDekenLowen2011`。
 
-**一次本文確認済み**：§4.1 の基礎環・flatness の規約、Theorem 4.5（p. 495）、Definition 5.12 と Theorem 5.13（pp. 501–502）、§5.4 と Theorem 5.15（pp. 502–504）。原論文では coherent commutative rings の全射 `R -> k`、有限表示された `k` と冪零 kernel を扱う。本稿の局所 Artin `C`-代数はその範囲に入る。
+**一次本文確認済み**：§4.1 の基礎環・flatness の規約、Theorem 4.5（p. 495）、Definition 5.12 と Theorem 5.13（pp. 501–502）、§5.4 と Theorem 5.15（pp. 502–504）。原論文では coherent commutative rings の全射 `R -> k`、有限表示された `k` と冪零 kernel を扱う。本稿で使うのは、基底体への剰余を固定した**可換局所 Artin `C`-代数**であり、その範囲に入る。
 
 | 結果 | 主な仮定 | 使用する結論 |
 |---|---|---|
@@ -79,9 +79,17 @@ Olivier De Deken, Wendy Lowen, *Abelian and derived deformations in the presence
 
 `Def_ab(Qcoh V5) ≃ Def_lin(A^cl) ≃ Def_lin(B^cl)`
 
-を既知定理の適用として述べる。`B^cl=End(E_0⊕E_1⊕E_2⊕E_3)` は39次元で、右端は四対象・直交冪等元の標識を保つ thread として解釈する。束の perfect 性、fullness、ample sequence、geometricity、基礎体上の Hom-flatness を仮定に照合する。原論文の `O(-i)` の添字は本稿の規約に合わせて反転する。
+を既知定理の適用として述べる。`B^cl=End(E_0⊕E_1⊕E_2⊕E_3)` は39次元で、右端は四対象・直交冪等元の標識を用いる thread として解釈する。ただし射は下記の圏論的規約に従う。束の perfect 性、fullness、ample sequence、geometricity、基礎体上の Hom-flatness を仮定に照合する。原論文の `O(-i)` の添字は本稿の規約に合わせて反転する。
 
-**適用範囲**：可換点の nilpotent 基礎環上の flat deformation の比較である。体上の AS 性の定義と Artin 基底上の相対分解、代数的な有限型族への代数化、大域分類、trace 標識を忘れた同値は別問題である。また Jacobi スキームの完備化との全次数での同値には、大域 formality、gauge、上の比較との適合が必要であり、本稿で既に証明したとは扱わない。
+### Lowen–Van den Bergh：変形 groupoid の射の規約
+
+Wendy Lowen, Michel Van den Bergh, *Deformation theory of abelian categories*, Transactions of the American Mathematical Society **358** (2006), no. 12, 5441–5483. DOI [10.1090/S0002-9947-06-03871-2](https://doi.org/10.1090/S0002-9947-06-03871-2)。
+
+**一次本文確認済み**：Definition 8.2 直後（p. 5470）、Appendix B, Theorem B.4（p. 5482）。前者では変形間の射を、特殊繊維への同定と整合する圏同値の**自然同型類**として扱う。この規約による `Def_lin` を、厳密な添字付き代数同型を射とする groupoid と同一視しない。内部自己同型に由来する gauge が自然同型によって同一視されるため、自己同型群の情報が異なり得る。
+
+Theorem B.4 の strict 版と skeleton の比較は、同型類を表す集合の全単射である。これを strict algebra 同型 groupoid と圏論的 deformation groupoid の同値へ強めて用いない。主稿 `deformations.tex` の比較命題はこの圏論的な射の規約を採り、定義 `def:as-v5` の strict な標識付き分類 groupoid との比較は別に残す。
+
+**適用範囲**：可換点の可換局所 Artin 基底上の flat deformation の比較である。体上の AS 性の定義と Artin 基底上の相対分解、代数的な有限型族への代数化、大域分類、strict な代数同型、trace 標識を忘れた同値は別問題である。また Jacobi スキームの完備化との全次数での同値には、大域 formality、gauge、上の比較との適合が必要であり、本稿で既に証明したとは扱わない。
 
 ## 4. Hochschild cohomology と Poisson 分類
 

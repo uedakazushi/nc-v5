@@ -25,7 +25,7 @@ Euler 行列の数値分類や Poisson 構造の被約分類の確認だけを�
 | 古典テンソル `w=((f0,f1)_1,(f2,f3)_3)_4` | 主稿 `thm:classical-tensor`。SL2 不変性と rank5 channel の一意性により古典モデルと同定。係数・flattening・overlap を厳密検算。新規性未確認。 |
 | 二つの flattening 階数条件の古典点での一次商は21次元 | `sec:classical-tensor`。接空間123、基底変換軌道102を有理数で計算。HH2=21と数値的に整合。AS変形との自然な同値を証明済みとはしない。 |
 | 自然な Jacobi スキームは原点で非被約、二次 nilradical は7次元 | `thm:poisson-nonreduced`, `prop:poisson-explicit`。少なくとも7の証明は既知分類と次元論のみ。正確に7と具体的元は公開式と独立局所 bracket 計算で照合。新規性未確認。 |
-| `Def(Qcoh V5) ≃ Def(A^cl) ≃ Def(B^cl)`、`dim B^cl=39` | De Deken–Lowen の既知定理の適用、主稿 `sec:deformations`。Artin 基底での形式変形比較。大域的分類・代数化とは区別。 |
+| `Def(Qcoh V5) ≃ Def(A^cl) ≃ Def(B^cl)`、`dim B^cl=39` | De Deken–Lowen の既知定理の適用、主稿 `sec:deformations`。可換Artin基底で圏同値の自然同型類を射とする形式変形比較。厳密な代数同型groupoid・大域的分類・代数化とは区別。 |
 
 全 AS 正則代数の分類、全成分数、可換点を含まない成分、標識忘却は未解決。
 自然な Poisson スキームと AS モジュライの完備化の同値も、現行原稿の結論には含めない。

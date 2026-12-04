@@ -57,6 +57,8 @@ latexmk -norc -r .latexmkrc papers/nc-v5.tex
 出力先は `build/nc-v5.pdf` と `build/nc-v5.synctex.gz`。
 VS Codeではリポジトリをフォルダとして開き、LaTeX Workshopの
 `latexmk-project` レシピを使う。生成PDF・ログ・キャッシュはGitで追跡しない。
+2026-12-05に3本の厳密計算、19頁のLuaLaTeX組版・SyncTeX生成、
+全頁一覧と主要頁の表示を確認した。実施範囲は再現手順に記す。
 
 ## 全体研究との関係
 
