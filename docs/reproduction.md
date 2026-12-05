@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.120。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.121。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.121 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-low-two-way` は、右核次元と交換子階数を比較し、右核上の二次評価から短鎖が重み零の両方向結合を排除する。
 
 v0.120 の定理 `thm:split-one-three-multiplicity-one-three-one-top` は分裂商 $\{1,3\}$ の短鎖の重み二を全排除する。最後の四表示の接合階数十八、第二方向剛性階数二十二・二十三を `python scripts/check_split_zero_three_chain.py` で有理関数体上で照合する。
 
