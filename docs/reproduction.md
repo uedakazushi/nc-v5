@@ -1,8 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.195。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.196。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
+v0.196 の二系 `cor:split-one-three-multiplicity-two-mixed-q-kernel` と `cor:split-nonmonomial-multiplicity-two-mixed-p-two-weights` は、右核列の比例関係と交換子像から逆向き結合の全射枝と階数二の順向き結合の単一重み枝を排除する。続く系 `cor:split-nonmonomial-multiplicity-two-mixed-distinct-side-weights` は一側の単一重みの残余を Schur 性と接合階数で排除する。外部計算は不要。
 v0.195 の命題 `prop:split-nonmonomial-multiplicity-two-mixed-ranks` は、結合の重み支持、交換子の独立列、右核行列の射影から両結合階数の和を三以下に制限する。外部計算は不要。
 v0.194 の命題 `prop:split-nonmonomial-multiplicity-two-mixed-short-weight` は、両方向結合で短鎖の重みを $-1,0,1,2$ に制限する。重みの支持で有限化し、両端の候補を接合評価と跡変形で排除する。外部計算は不要。
 v0.193 の定理 `thm:split-one-three-multiplicity-two-forward-side-weight` は、短鎖が重み零の場合も一側作用の比例比を変える階数十八の変形で一側下段重み一を排除する。続く系 `cor:split-one-three-multiplicity-two-mixed-only` は下段重み零を右核の $uw$ 評価で排除する。外部計算は不要。

@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.195。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.196。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1362,3 +1362,7 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-nonmonomial-multiplicity-two-mixed-short-weight` で、両分裂商の重複度二・$(2,1)$ 型の両方向結合において、短鎖の重みを $-1,0,1,2$ に制限した。結合支持が与える範囲の両端 $-2,3$ は右核と接合評価、または接合階数を保つ跡変形で排除する。
 
 命題 `prop:split-nonmonomial-multiplicity-two-mixed-ranks` で、両分裂商の重複度二・$(2,1)$ 型における $(\operatorname{rank}P,\operatorname{rank}q)=(2,2)$ を排除した。$\{1,3\}$ 型で $q|_{\ker L}$ が全射の場合も、短鎖重み零・一側重み $-1,0$・$c=3$・$\operatorname{rank}N_v=2$・$\gamma=0$・$J-tF\ne0$ に限定した。
+
+v0.196 の二系により、$\{1,3\}$ 型で $q|_{\ker L}$ が全射となる残余枝と、両型で $P$ が階数二・一側が単一重みとなる枝を排除した。前者は第一成分評価が交換子像に入ると短鎖が $\operatorname{im}P$ を張り、交換子像が一側全体を含むことを使う。
+
+続く系 `cor:split-nonmonomial-multiplicity-two-mixed-distinct-side-weights` で、両型の単一重みの一側を全排除した。両結合が階数一なら一側作用が非零で、二重みが隣接することも Schur 性から従う。

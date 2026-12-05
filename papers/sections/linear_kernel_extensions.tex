@@ -13822,3 +13822,86 @@ $V=0$ なら $N_v$ の一側入力から非零の純粋な零側の列 $-tP$ が
 $q$ の全射性と合わせて $\operatorname{rank}N_v\ge3$ となる。
 従って $V\ne0$ である。
 \end{proof}
+
+\begin{corollary}[分裂商 $\{1,3\}$ 型の逆向き結合の制約]
+\label{cor:split-one-three-multiplicity-two-mixed-q-kernel}
+分裂商 $\{1,3\}$ 型の重複度二・$(2,1)$ 型の rigid Schur completion
+では $\operatorname{rank}(q|_{\ker L})\le1$ である。
+\end{corollary}
+\begin{proof}
+$q|_{\ker L}$ が全射であると仮定する。前命題により、短鎖の重みは零、
+一側の重みは $-1,0$ で、$c=3$、$\operatorname{rank}N_v=2$、$\gamma=0$、
+$V=J-tF\ne0$ である。
+$U_0=\langle b_0,b_s\rangle$ を零側の重み零空間、$b_1=Lb_0$ を終端とする。
+一側の上段を $e=qb_1$ とし、下段 $z$ を $Ve=\nu z$（$\nu\ne0$）と取る。
+$q|_{U_0}=\psi z$、$p=Pe\ne0$ と書く。重みより $Pz=0$、
+$p\in U_0$ であり、$\psi(b_s)\ne0$ である。
+
+分離表示で、$N_v$ の $b_1$ 列と $e$ 列は独立である。
+$U_0$ 入力からの列は一側上段成分を持たないので、
+階数二の条件によりすべて $e$ 列の倍数である。従って
+\[
+ (I-tX)|_{U_0}=\frac{t^2}{\nu}p\psi .
+\]
+従って $X|_{U_0}$ は $U_0/\mathbb Cp$ 上で $a=1/t$ 倍となる。
+一側成分を $D_1^{-2}$ 倍した座標で、交換子像は純粋な一側の $e$、
+列 $-LXb_s-qb_s$、および $(I-2L)p$ で張られる。
+これらは前命題で独立と確認した三列であり、交換子像の $U_0$ への
+射影は $\mathbb Cp$ である。
+
+第一成分 $f=w^2-v^2$ の $b_s$ における評価の $U_0$ 成分は、
+法 $\mathbb Cp$ で $f_t(X|_{U_0})b_s$ に等しい。
+実際、$L$ による補正は終端に入り、一側を経由して零側に戻る補正は
+$P$ の像に入る（正規化の因子 $I-L$ による補正も終端に入る）。
+$f_t(d)=d^2-(1-td)^2$ と置けば、この商での値は $a^2 b_s$ である。
+$\gamma=0$ だから評価は交換子像に入らなければならず、
+$b_s\in\mathbb Cp$ を得る。
+このとき $Xb_s\in\mathbb Cb_s$ なので、交換子列 $-LXb_s-qb_s$ は
+純粋な一側の $-qb_s$ となる。交換子像が $e$ と $z$ の両方を含むため、
+第二方向の $u^2$ 評価がすべて消える。これは剛性に反する。
+\end{proof}
+
+\begin{corollary}[階数二の順方向結合における一側の重み]
+\label{cor:split-nonmonomial-multiplicity-two-mixed-p-two-weights}
+分裂商 $\{1,3\},\{2,3\}$ 型の重複度二・$(2,1)$ 型の rigid Schur
+completion で $\operatorname{rank}P=2$ なら、
+一側の二つの重みは相異なる。
+\end{corollary}
+\begin{proof}
+一側が一つの重み $i$ を持つなら、$P$ の単射性から
+零側の重み $i$ の空間は二次元である。また $q\ne0$ なので
+零側には重み $i+1$ がある。長鎖の重みは零と一なので、
+$i=0$ で、短鎖の重みは零となる。
+従って $P(E_1)=U_0$、$q$ は長鎖の終端にのみ非零であり、
+$J=F=0$ である。交換子像は一側入力からの $(I-2L)P(E_1)$ と、
+終端入力からの純粋な一側の $-qb_1$ を含む。よって $c\ge3$ である。
+一方 $N_v$ の一側入力の像は純粋な零側の二次元空間であり、
+終端入力の一側成分は非零なので $\operatorname{rank}N_v\ge3$ である。
+これは $c+\operatorname{rank}N_v+\gamma=5$ に反する。
+\end{proof}
+
+\begin{corollary}[両方向結合における一側の重み]
+\label{cor:split-nonmonomial-multiplicity-two-mixed-distinct-side-weights}
+分裂商 $\{1,3\},\{2,3\}$ 型の重複度二・$(2,1)$ 型の rigid Schur
+completion では、一側の二つの重みは相異なる。
+また $\operatorname{rank}P=\operatorname{rank}q=1$ なら
+$J,F$ は同時に零にならず、一側の二重みは隣接する。
+\end{corollary}
+\begin{proof}
+$J=F=0$ かつ $P,q$ がともに階数一なら、
+$E_1/\operatorname{im}q$ から $\ker P$ への非零写像を一側だけに置けば、
+分離表示の三行列と可換になる。これは Schur 性に反する。
+従って両結合が階数一の場合、$J,F$ の少なくとも一方が非零であり、
+一側の二重みは隣接する。
+
+一側が単一重み $i$ なら $J=F=0$ なので、結合の少なくとも一方が階数二である。
+前系により $\operatorname{rank}P=2$ は排除されている。
+$\operatorname{rank}q=2$ なら零側の重み $i+1$ の空間が二次元でなければならず、
+また $P\ne0$ なので零側に重み $i$ がある。従って $i=0$ で、
+短鎖は終端と同じ重み一である。
+このとき $q(\ker L)=E_1$ を交換子像が純粋な一側に含み、
+一側入力からは $(I-2L)P$ の非零列も現れるので $c\ge3$ である。
+また $V=0$ なので $N_v$ の一側入力から純粋な零側の非零列が現れ、
+$q$ の全射性と合わせて $\operatorname{rank}N_v\ge3$ となる。
+従って接合条件に反する。
+\end{proof}
