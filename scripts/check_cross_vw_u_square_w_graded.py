@@ -64,11 +64,11 @@ def generic_block_rank(entries):
     return len(DomainMatrix.from_Matrix(matrix).to_sparse().rref(method="FF")[1])
 
 
-def obstruction(source, target, first):
+def graded_rank_cases(source, target, first):
     first_ranks = required_ranks(FIRST_SOURCE, FIRST_TARGET)
     second_ranks = required_ranks(source, target)
     if min(second_ranks.values()) < 0:
-        return "graded Schur exclusion"
+        return "graded Schur exclusion", {}, []
     second_ranks = {-degree: rank for degree, rank in second_ranks.items()}
     required = {degree: max(first_ranks.get(degree, 0), second_ranks.get(degree, 0))
                 for degree in first_ranks.keys() | second_ranks.keys()}
@@ -84,24 +84,28 @@ def obstruction(source, target, first):
             for r, c in product(range(5), repeat=2):
                 if target[r] - source[c] == weight:
                     blocks[FIRST_TARGET[i] - target[r]][5*i+r, 5*j+c] = value*variables[r, c]
-    def permits_ranks(bounds):
+    def possible_ranks(bounds):
         for ranks in rank_distributions(bounds, 18):
             kernel = {d: source_sizes[d] - rank for d, rank in zip(degrees, ranks)}
             cokernel = {d: target_sizes[d] - rank for d, rank in zip(degrees, ranks)}
             if all(sum(n*cokernel.get(a + degree, 0) for a, n in kernel.items()) >= rank
                    for degree, rank in required.items()):
-                return True
-        return False
+                yield ranks
 
     bounds = tuple(matching_bound(blocks[degree]) for degree in degrees)
     if sum(bounds) < 18:
-        return "incidence exclusion"
-    if not permits_ranks(bounds):
-        return "graded rigidity exclusion"
+        return "incidence exclusion", {}, []
+    if next(possible_ranks(bounds), None) is None:
+        return "graded rigidity exclusion", {}, []
     bounds = tuple(generic_block_rank(blocks[degree]) for degree in degrees)
-    if not permits_ranks(bounds):
-        return "symbolic graded exclusion"
-    return "remaining"
+    ranks = list(possible_ranks(bounds))
+    if not ranks:
+        return "symbolic graded exclusion", {}, []
+    return "remaining", blocks, ranks
+
+
+def obstruction(source, target, first):
+    return graded_rank_cases(source, target, first)[0]
 
 
 def main():
