@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.124。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.125。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.125 の系 `cor:split-nonmonomial-multiplicity-one-three-one-low-forward-middle-excluded` は、同スクリプトで第一 net の全七十五方向を検査し、残る二表示で第一方向剛性階数が十六となることを確認する。
 
 v0.124 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-low-forward-middle` の六表示は `python scripts/check_split_zero_three_chain.py` で検算する。四表示は第二方向剛性階数二十一または二十二、残る二表示は二十四で、第一 net の拡大方向四つの評価は独立である。
 

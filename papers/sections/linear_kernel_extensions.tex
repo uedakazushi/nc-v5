@@ -9745,3 +9745,22 @@ $d=1$ の四表示（固有値 $a$ と二根の一つ、$m$ は二根の一つ�
 $d=0$ で残るのは主張の二表示である。階数計算は
 \texttt{scripts/check\_split\_zero\_three\_chain.py} による。
 \end{proof}
+
+\begin{corollary}[重み零の短い鎖を持つ $(3,1)$ 型の中間結合の全排除]
+\label{cor:split-nonmonomial-multiplicity-one-three-one-low-forward-middle-excluded}
+分裂商 $\{1,3\},\{2,3\}$ 型の重複度一で零側が $(3,1)$、
+短い鎖が重み零である rigid Schur completion では、順向き結合は重み零に値を持つ。
+\end{corollary}
+\begin{proof}
+終端への結合は既に排除されている。中間への結合については
+命題~\ref{prop:split-nonmonomial-multiplicity-one-three-one-low-forward-middle}
+の二表示だけを調べればよい。
+各表示で第一 net の行列成分すべてを変分し、接合写像の左右核に射影して
+$\Psi_M$ を計算すると、$\mathbb Q(t)$ 上で階数はともに十六である
+（\texttt{scripts/check\_split\_zero\_three\_chain.py}）。
+実際、第一 net の変分を $uE_{ij},vE_{ij},wE_{ij}$ とし、
+各変分と固定した第二 net の接合行列を、接合写像の左右核の基底で圧縮する。
+圧縮した行列を列ベクトルにして並べた行列が $\Psi_M$ を表す。
+接合階数が十八に留まる限り、左右核は局所自由なので、許容される特殊化で
+この階数は十六を超えない。第一方向の相対剛性に必要な階数二十六に反する。
+\end{proof}

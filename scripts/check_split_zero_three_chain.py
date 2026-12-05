@@ -622,6 +622,14 @@ def main():
                     projected = left*over_field(contract(derivative, second))*right
                     extension_columns.append(over_field(s.Matrix(list(projected.to_Matrix()))))
                 assert DomainMatrix.hstack(*extension_columns).rank() == 4
+                first_columns = []
+                for arrow in (U, V, W):
+                    for row in range(5):
+                        for column in range(5):
+                            derivative = arrow*identity[:, row]*identity[column, :]
+                            projected = left*over_field(contract(derivative, second))*right
+                            first_columns.append(over_field(s.Matrix(list(projected.to_Matrix()))))
+                assert DomainMatrix.hstack(*first_columns).rank() == 16
     print('Verified rigidity ranks for the six lower-middle square (3,1) forms over QQ(t)')
 
     reverse_L = s.zeros(4)
