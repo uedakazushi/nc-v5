@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.101。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.102。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.102 の命題 `prop:split-two-three-multiplicity-one-aligned-two-two` と命題 `prop:split-one-three-multiplicity-one-aligned-two-two` は、両分裂商の重複度一の $(2,2)$ 型で始端が揃う配置を排除する。右核と交換子像の各重みでの評価は本文で計算する。`python scripts/check_split_zero_three_chain.py` で $g=uw$ の階数一の跡変形を有理数上の二点で照合する。
 
 v0.101 の命題 `prop:split-nonmonomial-multiplicity-one-jordan` は両分裂商の重複度一の零側から $(4)$ と半単純型を排除する。第一・第二方向の評価と、巡回行列の跡変形を本文で計算する。`python scripts/check_split_zero_three_chain.py` で半単純な枝の跡変形を有理数上の二点で照合する。
 

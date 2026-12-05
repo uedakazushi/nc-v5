@@ -486,6 +486,18 @@ def main():
         assert s.trace(A) == first_root+second_root+shift
     print('Verified the semisimple multiplicity-one deformation for split (1,3) over QQ')
 
+    aligned_D = s.zeros(5)
+    aligned_D[1, 0] = aligned_D[3, 2] = aligned_D[4, 4] = 1
+    for shift in (s.Integer(0), s.Rational(1, 4)):
+        X = s.diag(first_root+shift, first_root, second_root, second_root, 0)
+        X[2, 0] = shift
+        A = (s.eye(5)-aligned_D)*X
+        A[1, 4] = A[3, 4] = 1
+        B = identity-aligned_D-2*A
+        assert contract(mixed_first, U*aligned_D+V*B+W*A).rank() == 18
+        assert s.trace(A) == 2*(first_root+second_root)+shift
+    print('Verified the aligned multiplicity-one (2,2) deformation for split (1,3) over QQ')
+
     mixed_start_D = extreme_D.copy()
     mixed_start_D[1, 3] = 1
     for shift in (s.Integer(0), s.Rational(1, 4)):
