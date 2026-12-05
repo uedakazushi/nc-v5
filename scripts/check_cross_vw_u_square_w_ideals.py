@@ -205,17 +205,21 @@ def rank_normal_forms(ideal):
     return ring, reduce
 
 
-def binomial_normal_forms(equations, ring, monomial_normal):
-    """Use oriented binomial consequences without requiring a Gröbner basis."""
+def binomial_rules(polynomials, ring, squarefree=False):
     rules = set()
-    for equation in equations:
-        polynomial = monomial_normal(ring.from_expr(equation))
+    for polynomial in polynomials:
         if len(polynomial) == 1:
             leading = polynomial.LM
+            if squarefree:
+                leading = tuple(int(power > 0) for power in leading)
             rules.add((leading, None, ring.domain.zero))
         elif len(polynomial) == 2:
             (leading, coefficient), (tail, other) = polynomial.terms()
             rules.add((leading, tail, -other/coefficient))
+    return rules
+
+
+def rule_reducer(rules, ring, monomial_normal):
     rules = sorted(rules, key=lambda rule: (sum(rule[0]), rule[0],
                                             rule[1] is not None, rule[1] or (), rule[2]))
 
@@ -245,6 +249,30 @@ def binomial_normal_forms(equations, ring, monomial_normal):
         return ring.from_dict({term: value for term, value in remainder.items() if value})
 
     return normal
+
+
+def binomial_normal_forms(equations, ring, monomial_normal, complete=False):
+    """Use oriented binomial consequences without requiring a Gröbner basis."""
+    polynomials = [monomial_normal(ring.from_expr(equation)) for equation in equations]
+    rules = binomial_rules(polynomials, ring)
+    normal = rule_reducer(rules, ring, monomial_normal)
+    if not complete:
+        return normal
+
+    consequences = binomial_rules((normal(p) for p in polynomials), ring, squarefree=True)
+    for (a, tail_a, coef_a), (b, tail_b, coef_b) in combinations(rules, 2):
+        lcm = ring.monomial_lcm(a, b)
+        if sum(lcm) > 5 or sum(lcm) == sum(a) + sum(b):
+            continue
+        overlap = ring.zero
+        if tail_a is not None:
+            term = ring.monomial_mul(ring.monomial_div(lcm, a), tail_a)
+            overlap += ring.from_dict({term: coef_a})
+        if tail_b is not None:
+            term = ring.monomial_mul(ring.monomial_div(lcm, b), tail_b)
+            overlap -= ring.from_dict({term: coef_b})
+        consequences.update(binomial_rules([normal(overlap)], ring, squarefree=True))
+    return rule_reducer(rules | consequences, ring, monomial_normal)
 
 
 def generic_rank_test(rows, required, ring):
@@ -408,7 +436,8 @@ def census():
                 continue
             if result is None:
                 counts["second rigidity deferred"] += 1
-            normal = binomial_normal_forms(equations, forms_ring, normal)
+            monomial_normal = normal
+            normal = binomial_normal_forms(equations, forms_ring, monomial_normal)
             if all(not normal(forms_ring.from_expr(f)) for f in determinants):
                 counts["binomial determinant exclusions"] += 1
                 continue
@@ -423,6 +452,26 @@ def census():
                                                 variables, forms_ring, normal):
                 counts["binomial other extension exclusions"] += 1
                 continue
+            normal = binomial_normal_forms(equations, forms_ring, monomial_normal, complete=True)
+            if all(not normal(forms_ring.from_expr(f)) for f in determinants):
+                counts["overlap determinant exclusions"] += 1
+                continue
+            if any(rank and not next(block_minors(entries, rank, forms_ring, normal), None)
+                   for entries, rank in zip(blocks.values(), ranks)):
+                counts["overlap rank exclusions"] += 1
+                continue
+            if not first_degree_zero_nonvanishing(blocks, ranks, forms_ring, normal):
+                counts["overlap zero-weight exclusions"] += 1
+                continue
+            if not nonzero_extension_directions(source, target, blocks, ranks,
+                                                variables, forms_ring, normal):
+                counts["overlap other extension exclusions"] += 1
+                continue
+            result = second_rigidity_possible(source, target, blocks, ranks, first,
+                                              forms_ring, normal)
+            if result is False:
+                counts["overlap second rigidity exclusions"] += 1
+                continue
             if result is None:
                 counts["remaining second rigidity deferred"] += 1
             survivors += 1
@@ -434,13 +483,13 @@ def census():
 
 if __name__ == "__main__":
     counts = census()
-    expected = {
+    assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
         "rank lower bound exclusions": 122, "determinant exclusions": 174,
         "other extension exclusions": 115, "second rigidity exclusions": 17,
         "second rigidity deferred": 235, "binomial rank exclusions": 11,
         "binomial zero-weight exclusions": 27, "binomial other extension exclusions": 23,
-        "remaining layouts": 85, "remaining rank distributions": 219,
-    }
-    assert all(counts[key] == value for key, value in expected.items()), counts
+        "overlap zero-weight exclusions": 3, "remaining second rigidity deferred": 180,
+        "remaining layouts": 84, "remaining rank distributions": 216,
+    }, counts
     print(dict(counts), flush=True)
