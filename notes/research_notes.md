@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.185。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.186。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1338,3 +1338,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-two-three-multiplicity-two-reverse-short-zero-common-line` は、$\{2,3\}$ 型の逆方向のみの残余枝で始端・短鎖空間の $I-tX$ と $q$ の共通核が一次元となることを示す。共通核が零なら評価のグラフを保った跡変形、二次元なら終端評価と交換子像との不整合で排除する。
 
 定理 `thm:split-two-three-multiplicity-two-two-one-no-reverse-only` で $\{2,3\}$ 型の重複度二・$(2,1)$ 型における逆方向のみの結合を全排除した。一次元の共通核が始端成分を持てばグラフ条件が矛盾し、短鎖直線なら跡変形がある。両分裂商の残余枝で順向き結合は非零である。
+
+命題 `prop:split-nonmonomial-multiplicity-two-forward-nonzero-side` で、両分裂商の重複度二・$(2,1)$ 型で $q=J=F=0$ の枝を排除した。交換子平面と右核での平方評価を合わせると共通左固有行が得られ、第一方向の二次変形評価は階数一以下となる。
