@@ -4976,3 +4976,62 @@ $J=tF$，$P=(0\ \ (X-a)Lb_0)$ となる．
 階数十八の特殊点でもこの上界が成り立つ．
 計算は \nolinkurl{scripts/check_split_zero_three_chain.py} で再現できる．
 \end{proof}
+
+\begin{theorem}[分裂商の $\{0,3\}$ 型の重複度二における両方向結合の必要性]
+\label{thm:split-zero-three-multiplicity-two-both-directions}
+分裂商の $\{0,3\}$ 型の rigid Schur completion で第二行列式の $u$ の重複度が二なら，
+零側は Jordan 型 $(2,1)$ で，分離した pencil の正規化における二つの結合
+$P,q$ はともに非零である．
+\end{theorem}
+\begin{proof}
+定理~\ref{thm:split-zero-three-multiplicity-two-length-three} と
+定理~\ref{thm:split-zero-three-multiplicity-two-one-way-exclusion} により，
+零側の Jordan 型は $(2,1)$ で $P\ne0$ である．
+命題~\ref{prop:split-zero-three-multiplicity-two-reverse} を合わせると，
+$q=0$ かつ $LP\ne0$ の場合だけを排除すればよい．
+
+$t\ne0,\pm1$，$H(1,t)\ne0$ とする．
+長い鎖を $Lb_0=b_1$ と書き，重みを $0,1$ とする．
+$N_u+Z=I$ に正規化し，$D=N_u$，$A=N_w$，$D_1=(I+J)^{-1}$ と書く．
+$J,F$ は一側の同じ重みを下げる二次元行列なので可換である．
+$q=0$ のため交換子像は零側にあり，$H_0=\operatorname{im}[A,D]\subset E_0$ と置く．
+その零側の対角 block は $[X,L]$，上右 block は
+\[
+ (I-L)P D_1-LP
+\]
+である．ここで $LXL=0$ は $Xb_1$ が重み一にあることから従う．
+従って $H_0$ は $[X,L]$ の像を含み，
+$E_0/\ker L$ への射影については，上右 block の像は $P$ の像と同じである．
+特に $LP\ne0$ より $H_0$ は $\ker L$ に含まれない．
+
+第一成分の接合像は零側にあり，第二成分 $u^2$ の接合像は一側にある．
+実際，後者は一側の値を $D_1^{-2}$ 倍した座標では，
+$\ker N_v$ の一側への射影 $Y$ に等しい．
+従って $\ker\delta_C$ の第二成分への射影は
+純粋な零側の右核 $K_0=\ker(I-tX)$ に等しい．
+$K_0$ 上で第二成分の $uw$ 方向の列は $(t^{-1}Lx,0)$ であり，
+これが接写像に非零の値を持つためには，$K_0$ に $Lx\ne0$ の元があり，
+$b_1$ が接合余核で非零でなければならない．
+この $x$ に対して
+$[X,L]x=(X-t^{-1})Lx$ なので，$(X-t^{-1})b_1$ は $H_0$ に属する．
+
+重み一の零側空間を $U^{(1)}$ とすると，$U^{(1)}\subset\ker L$ である．
+第一成分 $f=w^2-v^2$ の評価はそこでは
+$f_t(X)$，$f_t(z)=z^2-(1-tz)^2$ となる．
+従って接合余核では $f_t(X)U^{(1)}$ と $(X-t^{-1})b_1$ がともに零である．
+$U^{(1)}/f_t(X)U^{(1)}$ が高々一次元なら，その上の $X$ は
+$f_t$ の根で作用し，根は $1/t$ でないので $b_1$ は零となる．
+ゆえに短い鎖は重み一であり，$U^{(1)}$ は二次元，
+$f_t(X)|_{U^{(1)}}=0$ である．$X|_{U^{(1)}}$ が scalar の場合も
+$(X-t^{-1})b_1$ から $b_1$ が消えるので，その固有値は二つの相異なる根である．
+一方，重み零は $b_0$ の直線であるから，$Lx\ne0$ と $x\in K_0$ により
+その上の固有値は $1/t$ となり，$K_0=\mathbb Cb_0$ である．
+
+右核の次元は $\beta_v=1+\dim Y$，$\beta_u=2$ なので
+$\gamma=\beta_v-c$ である．
+$H_0$ は零側にあり，第二成分だけで接合像の次元が $\dim Y$ となるため，
+$c=\dim H_0\le1$ が必要である．しかし $H_0$ は
+$U^{(1)}$ に属する非零列 $(X-t^{-1})b_1$ を含むと同時に，
+$LP\ne0$ より $\ker L$ の外にも成分を持つ．
+従って $c\ge2$ となり，矛盾する．
+\end{proof}

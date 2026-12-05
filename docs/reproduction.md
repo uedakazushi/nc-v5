@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.59。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.60。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.60 の $\{0,3\}$ 型の重複度二における両方向結合の必要性は定理 `thm:split-zero-three-multiplicity-two-both-directions` による。第二成分の $uw$ の評価と交換子像の零側への射影を比較し、記号行列でこれらの評価を照合した。latexmk で282ページの PDF と SyncTeX を生成し、最終ログに警告、組版のはみ出し・不足、欠落文字がないことを確認した。
 
 v0.59 の逆向き一方向結合で $LP=0$ の場合の排除は命題 `prop:split-zero-three-multiplicity-two-reverse` による。`python scripts/check_split_zero_three_chain.py` で最後の表示の接合階数18と第二方向の剛性階数16を有理関数体上で照合した。latexmk で282ページの PDF と SyncTeX を生成し、最終ログに警告、組版のはみ出し・不足、欠落文字がないことを確認した。
 
