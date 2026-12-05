@@ -432,6 +432,92 @@ def check_squarezero_simple_factor_variation():
     print('Simple factor, square-zero zero block: checked scalar variation with BP=0')
 
 
+def check_simple_factor_squarezero_families():
+    extension = jordan_lift(V**2-U**2, 0)
+    first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(JORDAN_Q))
+    D = s.diag(0, 0, 0, 0, 1)
+    D[:2, 2:4] = s.eye(2)
+    for offset in (-1, 0, 1):
+        traces = set()
+        for nu in (s.Integer(2), s.Integer(3)):
+            S = s.diag(nu, 1)
+            Z, u, m = s.zeros(2), s.zeros(2, 1), s.zeros(1, 2)
+            v, ell = s.Matrix([1, 0]), s.Matrix([[1-nu**2, 0]])
+            if offset == 1:
+                Z[1, 0] = 1
+                u[1] = 1/(nu-1)
+            if offset == -1:
+                Z[0, 1] = 1
+                m[1] = -nu-1
+            A = s.zeros(5)
+            A[:2, :2] = A[2:4, 2:4] = S
+            A[:2, 2:4] = Z-S
+            A[:2, 4], A[2:4, 4] = u-v, v
+            A[4, :2], A[4, 2:4] = ell, m
+            assert (A*D-D*A).rank() == 2
+            assert contract(first, U*A+V*(s.eye(5)-D)+W*D).rank() == 18
+            traces.add(s.trace(A))
+        assert len(traces) == 2
+        print(f'Square-zero simple factor, offset {offset}: verified trace family')
+
+
+def check_simple_factor_squarezero_rigidity():
+    from itertools import product
+
+    from sympy.polys.matrices import DomainMatrix
+
+    extension = jordan_lift(V**2-U**2, 0)
+    first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(JORDAN_Q))
+    D = s.diag(0, 0, 0, 0, 1)
+    D[:2, 2:4] = s.eye(2)
+    t = s.Symbol('t')
+    field = s.QQ.frac_field(t)
+
+    def over_field(matrix):
+        return DomainMatrix.from_Matrix(matrix).convert_to(field)
+
+    basis = s.eye(5)
+    perturbations = [
+        over_field(contract(first, arrow*basis[:, i]*basis[j, :]))
+        for arrow in (U, V, W) for i in range(5) for j in range(5)
+    ]
+
+    def rigidity_rank(A):
+        N = U*A + V*(s.eye(5)-t*A-D) + W*D
+        incidence = over_field(contract(first, N))
+        left = incidence.transpose().nullspace()
+        right = incidence.nullspace().transpose()
+        assert left.shape == (7, 25) and right.shape == (25, 7)
+        columns = [over_field(s.Matrix(list((left*delta*right).to_Matrix())))
+                   for delta in perturbations]
+        return DomainMatrix.hstack(*columns).rank()
+
+    signs = tuple(product((-1, 1), repeat=2))
+    aligned = []
+    for lower, upper in product(signs, repeat=2):
+        if lower == upper or (lower[0], upper[0]) == (lower[1], upper[1]):
+            continue
+        S = s.diag(*(1/(t+sign) for sign in lower))
+        T = s.diag(*(1/(t+sign) for sign in upper))
+        A = s.diag(S, T, 0)
+        A[:2, 2:4] = -T
+        A[4, 2:4] = s.ones(1, 2)
+        aligned.append(rigidity_rank(A))
+    assert sorted(aligned) == [18]*4 + [21]*6
+
+    for sign in (-1, 1):
+        a, b = 1/(t+sign), 1/(t-sign)
+        Kt = t**2-1
+        S, T = s.diag(a, b), s.diag(b, b)
+        Z = s.Matrix([[0, 0], [-Kt/(2*Kt*b-2*t), 0]])
+        A = s.diag(S, T, 0)
+        A[:2, 2:4] = Z-T
+        A[4, 2] = 1
+        A[1, 4], A[3, 4] = -1, 1
+        assert rigidity_rank(A) == 22
+    print('Square-zero simple factor: verified ten aligned and two staggered ranks over QQ(t)')
+
+
 if __name__ == '__main__':
     main()
     check_rank_boundaries()
@@ -446,3 +532,5 @@ if __name__ == '__main__':
     check_simple_factor_rank_two_families()
     check_simple_factor_rank_three_boundaries()
     check_squarezero_simple_factor_variation()
+    check_simple_factor_squarezero_families()
+    check_simple_factor_squarezero_rigidity()

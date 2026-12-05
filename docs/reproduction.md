@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.45。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.46。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.46 では `python scripts/check_double_line_eighth.py` で第8型の単根・平方零枝の三つの跡が変わる族を検算した。最終の同一重み十表示とずれた重み二表示では、第二方向の剛性階数を有理関数体 QQ(t) 上で照合した。一般の排除は命題 `prop:double-line-eighth-squarezero-kernel-exclusion` と定理 `thm:double-line-eighth-squarezero-exclusion` による。
+
+論文を latexmk でビルドし、268 ページの PDF と SyncTeX を生成した。最終ログに警告、組版のはみ出し・不足、欠落文字はない。
 
 v0.45 では `python scripts/check_double_line_eighth.py` で第8型の単根・階数三の小さい右核に対する交換子の階数障害と、一固有値側の scalar を動かす二例を検算した。一般の排除は命題 `prop:double-line-eighth-simple-rankthree-kernel` による。
 LuaLaTeX/latexmk は終了コード0で、264頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
