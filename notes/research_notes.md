@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.39。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.40。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -963,7 +963,7 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 
 二重直線商の第3型は定理 `thm:double-line-third-exclusion`、第5・第7型は定理 `thm:double-line-fifth-seventh-exclusion` で全排除。後二型の残余単項式について、重み付き Jordan 鎖から485配置を生成し、階数条件の ideal による剰余で非スカラー自己準同型の存在を確認する。
 
-第8型では第二行列式は $w^eH(u,v)$、$e=0,1,2$、$N_w$ の階数は二または三。重複度二なら階数三に限り、重複度零なら階数二に限る（系 `cor:double-line-eighth-rankone-exclusion`、定理 `thm:double-line-eighth-binary-rankthree-exclusion`）。重複度零・階数三の最後の二配置では、二次元 block の差と $J(A)=(I-tA)^2-A^2$ の像を計算し、固定第一 net に対して trace が変わる変形で排除した。次は重複度零・階数二と重複度正の枝に進む。
+第8型の第二行列式は $w^eH(u,v)$、$e=1,2$。$N_w$ は階数二または三で、$e=2$ なら三に限る。重複度零は、階数一は系 `cor:double-line-eighth-rankone-exclusion`、階数三は定理 `thm:double-line-eighth-binary-rankthree-exclusion`、階数二は定理 `thm:double-line-eighth-binary-ranktwo-exclusion` で全排除。階数二では $(3,1,1)$ を第二拡大成分の接写像で除き、$(2,2,1)$ の残る二重み表示では接合階数を保って trace が変わる変形を用いる。次は重複度一・二の枝を調べる。
 
 ### 課題別の着手手順
 

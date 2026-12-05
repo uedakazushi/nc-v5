@@ -166,6 +166,49 @@ def check_binary_three_two_inner_weights():
     )
 
 
+def check_binary_rank_two():
+    from itertools import combinations_with_replacement
+
+    B = s.zeros(5)
+    for i in (0, 1):
+        B[i, i+1] = 1
+    for first_weight, second_weight in combinations_with_replacement(range(3), 2):
+        weights = (0, 1, 2, first_weight, second_weight)
+        A = s.Matrix(5, 5, lambda i, j: (i+1)**2 + j + 1 if weights[i] == weights[j] else 0)
+        assert check_second_component(A, B, t=0) <= 1
+    print('Binary determinant, chains 3 + 1 + 1: checked six weight placements')
+
+    B = s.zeros(5)
+    B[0, 1] = B[2, 4] = 1
+    A = s.diag(1, s.Matrix([[1, 0, 0], [0, 1, 0], [0, 1, 2]]), 3)
+    assert check_second_component(A, B, t=0) <= 1
+    print('Binary determinant, staggered chains: checked the middle extra weight')
+
+
+def check_binary_two_levels():
+    extension = jordan_lift(V**2-U**2, 0)
+    first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(JORDAN_Q))
+    for injective in (False, True):
+        traces = set()
+        for value in (1, 3, 4) if injective else (3, 4):
+            B = s.zeros(5)
+            if injective:
+                B[:2, 3:] = s.eye(2)
+                Y = s.Matrix([[value, 2], [0, 1]])
+                X = Y.row_join(s.Matrix([0, 1])).col_join(
+                    s.Matrix([[1-value**2, -2*(value+1), -3]]))
+                assert X.det() != 0
+            else:
+                B[:2, 2:4] = s.eye(2)
+                X = s.diag(1, -1)
+                Y = s.Matrix([[2, 1, 1], [0, -1, 0], [0, 0, value]])
+            A = s.diag(X, Y)
+            assert contract(first, U*A + V*s.eye(5) + W*B).rank() == 18
+            traces.add(s.trace(A))
+        assert len(traces) == (3 if injective else 2)
+        print(f'Binary determinant, two weights, injective={injective}: verified trace family')
+
+
 def main():
     print('Upper, zero X:', check_case(s.zeros(2), s.eye(3)[:2, :],
                                         s.zeros(3, 2), s.zeros(3), 2))
@@ -185,3 +228,5 @@ if __name__ == '__main__':
     check_binary_four_one()
     check_binary_three_two_outer_weights()
     check_binary_three_two_inner_weights()
+    check_binary_rank_two()
+    check_binary_two_levels()
