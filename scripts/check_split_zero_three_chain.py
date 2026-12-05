@@ -214,6 +214,14 @@ def main():
             assert s.trace(A) == 2*alpha+first_root+terminal_value
     print('Verified the three two-way deformations at weights (0,1) over QQ')
 
+    for nu in (s.Integer(0), s.Rational(1, 4)):
+        A = s.diag(top_S*s.diag(half, half, nu, first_root), 0)
+        A[4, 1] = A[4, 3] = 1
+        B = identity-top_D-2*A
+        assert contract(first, U*top_D+V*B+W*A).rank() == 18
+        assert s.trace(A) == 2*half+first_root+nu
+    print('Verified the reverse-only deformation for (3,1) over QQ')
+
 
 if __name__ == '__main__':
     main()

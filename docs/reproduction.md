@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.83。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.84。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.84 の命題 `prop:split-zero-three-multiplicity-one-three-one-q` は $(3,1)$ 型の逆向き結合だけの枝を絞る。定理 `thm:split-zero-three-multiplicity-one-three-one-p` で残余も排除する。右核、交換子、二次評価、および接合階数を固定する跡変形を本文で計算する。`python scripts/check_split_zero_three_chain.py` で最後の跡変形を有理数上の二点で照合する。
 
 v0.83 の定理 `thm:split-zero-three-multiplicity-one-two-one-one-exclusion` は $(2,1,1)$ 型を全排除する。`python scripts/check_split_zero_three_chain.py` で最後の順向き結合六表示の接合階数と剛性階数を有理関数体上で確認し、両方向結合の三つの跡変形を有理数上の各二点で照合する。
 
