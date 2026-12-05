@@ -700,7 +700,7 @@ def joint_support_obstruction(blocks, ranks, determinant, normal, directions, la
 
 
 def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, rows, variations,
-                              open_products=False):
+                              open_products=False, split_factors=False):
     """Use a bounded list of ideal consequences over the rationals."""
     variables = sorted(set().union(*(f.free_symbols for block in blocks for f in block.values())),
                        key=str)
@@ -837,6 +837,52 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
             return "extended incidence basis"
     except ReductionLimit:
         pass
+    def split_monomial(depth, units):
+        nonlocal steps
+        steps = 0
+        if any(all(not bounded_reduce(f) for f in group) for group in families):
+            return True
+        if not depth:
+            return False
+        forced_zero = set()
+        choices = Counter()
+        for f in basis:
+            if len(f) != 1:
+                continue
+            support = {i for i, power in enumerate(f.LM) if power}
+            if len(support) == 1:
+                forced_zero.update(support)
+            elif len(support) > 1:
+                choices.update(support)
+        for index in forced_zero | units:
+            choices.pop(index, None)
+        if not choices:
+            return False
+        index = min(choices, key=lambda i: (-choices[i], i))
+        variable = ring.gens[index]
+        saved = basis[:]
+        try:
+            # The zero branch uses an actual linear equation, even if a power
+            # of a different variable already belongs to the ideal.
+            basis.insert(0, variable)
+            if not split_monomial(depth-1, units):
+                return False
+            basis[:] = saved
+            steps = 0
+            for f in saved:
+                power = min(term[index] for term in f)
+                if power:
+                    add_bounded(f.exquo(variable**power))
+            return split_monomial(depth-1, units | {index})
+        finally:
+            basis[:] = saved
+
+    if split_factors:
+        try:
+            if split_monomial(3, set()):
+                return "split incidence factors"
+        except ReductionLimit:
+            pass
     if not open_products:
         return None
     del basis[original_size:]
@@ -865,7 +911,7 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
     return None
 
 
-def census(determinant_degree, open_products=False):
+def census(determinant_degree, open_products=False, split_factors=False):
     statuses = Counter()
     charts = Counter()
     disconnected_charts = 0
@@ -928,7 +974,7 @@ def census(determinant_degree, open_products=False):
                     else:
                         obstruction = bounded_ideal_obstruction(
                             entries, profile, det, directions, columns, rows, variations,
-                            open_products=open_products,
+                            open_products=open_products, split_factors=split_factors,
                         )
                         if obstruction:
                             status = obstruction
@@ -947,6 +993,8 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--open-products", action="store_true",
                         help="also test bounded products and squares of open conditions")
+    parser.add_argument("--split-factors", action="store_true",
+                        help="also test three levels of incidence monomial factor branches")
     args = parser.parse_args()
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
@@ -1004,7 +1052,8 @@ def main():
         }, {}, 0, 53, 0, {'first rigidity': 21, 'determinant': 23, 'last case': 2, 'rank': 2}),
     }
     for determinant_degree, reference in sorted(expected.items()):
-        result = census(determinant_degree, open_products=args.open_products)
+        result = census(determinant_degree, open_products=args.open_products,
+                        split_factors=args.split_factors)
         assert result == reference, (determinant_degree, result)
         print(determinant_degree, result, flush=True)
 
