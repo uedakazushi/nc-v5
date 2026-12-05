@@ -1,8 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.216。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.217。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
+v0.217 の命題 `prop:cross-coupled-one-ga-compressed-rigidity` は接合階数と第一方向の剛性を十次行列の四次小行列式とその微分に帰着する。検査は `python scripts/check_coupled_cross_incidence.py 2` または引数 `1` で型別に実行する。系 `cor:cross-coupled-alpha-two-four-chain` の長さ四の鎖の排除は `python scripts/check_coupled_cross_incidence.py 2 --extreme` で再現できる。
 v0.216 の命題 `prop:cross-coupled-one-ga-weight-cover` の有限被覆と除外の集計は、`python scripts/check_coupled_cross_weight_supports.py` で再現する。残った配置の全特殊化に対する接合写像・剛性の検査は次の課題である。
 v0.215 の命題 `prop:cross-coupled-one-ga-incidence-tangent` は、二型の接合写像を六つの拡大座標で明示し、第一方向の剛性から $P$ の最小多項式の次数を制限する。外部計算は不要。
 v0.214 の命題 `prop:cross-coupled-one-ga-normalization` は、貼合せ座標 $(v^2,u^2w),(v^2,uw^2)$ の非零行列式と持上げ方程式を導出する。外部計算は不要。
