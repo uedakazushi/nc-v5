@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.152。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.153。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.153 の定理 `thm:split-multiplicity-three-semisimple-reverse-only-rank-two` は第一成分の中段評価を零側の二固有直線で比較し、逆方向のみで階数一の枝を排除する。外部計算は不要。
 
 v0.152 の命題 `prop:split-multiplicity-three-semisimple-no-forward-constraints` は、一側の重み別生成、右核の二次評価、交換子階数条件による。外部計算は不要。
 
