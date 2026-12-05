@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.32。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.33。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.33 では `python scripts/check_double_line_lifts.py` で二重直線商の第3・第5・第7型の矢安定化作用を有理数上で照合した。第3型の全排除と第5・第7型の可逆チャートへの縮約は主稿の定理 `thm:double-line-third-exclusion` とその直後に証明を記す。
+LuaLaTeX/latexmk は終了コード0で、241頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.32 では `python scripts/check_smooth_image_family.py` を実行し、偏差の像を固定する族の境界六例で、交換子の像と接合写像の階数を有理数上で照合した。固有値の重なり、特異な二次元 block、商の非巡回性を含む。一般の全排除は主稿の定理 `thm:smooth-quotient-no-rigid-completion` による。
 LuaLaTeX/latexmk は終了コード0で、240頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。

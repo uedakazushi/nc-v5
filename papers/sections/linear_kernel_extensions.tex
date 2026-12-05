@@ -885,7 +885,7 @@ source，target，三つの矢の定数基底変換で割る．その全同型�
 \begin{corollary}[線型核を持つ AS 第一 net の候補]
 \label{cor:linear-kernel-as-candidate-list}
 線型原始右核を持つ AS 第一 net は核次数 $(1,3,0)$ を持ち，
-十八個のパラメータを持たない型または二つの一変数族のいずれかである．
+十七個のパラメータを持たない型または二つの一変数族のいずれかである．
 残る各型での AS completion の存在は別に判定する必要がある．
 \end{corollary}
 \begin{proof}
@@ -897,6 +897,7 @@ source，target，三つの矢の定数基底変換で割る．その全同型�
 定理~\ref{thm:diagonal-eight-no-rigid-completion} によりさらに八型を排除する．
 定理~\ref{thm:smooth-quotient-no-rigid-completion} により，滑らかな商の五型と
 一つの一変数族，一つの二変数族も排除する．
+定理~\ref{thm:double-line-third-exclusion} により二重直線商の第三型も排除する．
 AS completion はこの剛性条件を満たすので，前の定理の一覧からこれらを除けばよい．
 \end{proof}
 
@@ -1848,3 +1849,78 @@ $\sum d_i^2-\sum_{ij}d_i d_j\le1$ が必要である．
 次元付き支持，開軌道の代表，その階数は
 \nolinkurl{scripts/check_diagonal_large_weights.py} で再現できる．
 \end{proof}
+
+\subsection{二重直線商の単項式行列式と第三型の排除}
+
+\begin{theorem}\label{thm:double-line-third-exclusion}
+二重直線商の第三型 $(f,g)=(u^2,v^2)$ は rigid Schur completion を持たない．
+第五型 $(uv,v^2)$ と第七型 $(v^2,u^2)$ については，任意の rigid Schur completion で
+\[
+ \det(uN_u+vN_v+wN_w)=c\,v^m w^{5-m},\qquad
+ c\ne0,\qquad r=\operatorname{rank}N_w\in\{2,3\},\qquad m\ge5-r
+\]
+である．第五型ではさらに $m\le4$ である．
+\end{theorem}
+\begin{proof}
+特異な第二 net は系~\ref{cor:linear-kernel-partner-nonsingular} により排除済みである．
+二重直線商の有限作用式~\eqref{eq:jordan-quotient-finite-action} から，
+三型の全てで第一側の $u\partial_w$ が拡大 class を保つ．
+第三型では $v\partial_w$ も保つ．
+実際，$b$ の移動は $-uf_u$ の倍数を $g$ に加え，三型ともこれは $f$ の倍数である．
+第三型では $f_v=0$ なので $e$ の移動は自明である．
+第五型，第七型には，それぞれ $\operatorname{diag}(1/2,1,0)$，
+$\operatorname{diag}(2,1,0)$ の無限小矢作用もある．
+これは対角変換の $h=1$ で，第五型では $a^2d=d^2$，
+第七型では $ad^2=a^2$ となることから分かる．
+
+第二方向の剛性で，双対側の作用が $N$ の頂点に持ち上がる．
+従って第二行列式はこれらの作用の半不変式である．
+冪零な作用は固定次数の多項式上で冪零なので，半不変式に対する固有値は零である．
+双対側の $w\partial_u$ により行列式は $u$ に依存せず，
+第三型ではさらに $w\partial_v$ により $v$ に依存しない．
+第五・第七型では $v,w$ の対角重みが異なるので，
+行列式は単項式 $c v^m w^{5-m}$ となる．
+
+第三型で行列式が $cw^5$ なら $N_w$ は可逆だが，
+二重直線商の縮約
+\[
+ Q_N=\begin{pmatrix}N_w&N_u\\0&N_w\end{pmatrix}
+\]
+は階数十となる．可逆係数を持つとき $K_N$ の階数は十以上であり，
+$\Phi$ の階数は両対角 block の階数和以上なので階数十八に反する．
+
+第五・第七型では，双対側の $w\partial_u$ の持上げから
+$N_u=L N_w-N_w P$ と書ける．
+特に $N_u$ は $\ker N_w$ を $\operatorname{im}N_w$ に移し，
+$Q_N$ の上右 block は定数 block shear で消去できる．
+従って $\operatorname{rank}Q_N=2r$ である．
+$\beta=10-2r\le7$ かつ $10+2r\le18$ より，まず $2\le r\le4$ を得る．
+もし $r=4$ なら $\beta=2$ で，$\kappa=7-\beta+\gamma\ge5$ となる．
+可逆係数チャートで $\kappa$ は残り二係数の交換子の余核次元なので $\kappa=5$ は可換性，
+従って Schur 性に反する．ゆえに $r\in\{2,3\}$ である．
+$v=0$ での $N_w+vN_v$ の行列式の消滅次数は少なくとも $5-r$ であり，$m\ge5-r$ を得る．
+
+第五型で $m=5$ なら $N_v$ が可逆である．これを単位行列に正規化すると，
+持ち上げた対角作用は共役となり，残りの二係数は同符号の非零重みを持つ．
+対角作用の semisimple 部分を用いて，符号を反転して両方が重みを上げるとする．
+固有値の実部が最小の空間から最大の空間への非零写像を他の空間上で零とすると，
+両係数と可換になる．固有値の実部が一つだけなら両係数は零である．
+いずれも Schur 性に反するので，第五型では $m\le4$ である．
+\end{proof}
+
+\begin{remark}[第五・第七型に共通する可逆チャート]
+上の単項式から $N_v+N_w$ は常に可逆である．
+これを単位行列に正規化し $A=N_u$，$D=N_w$，$N_v=I-D$ と置く．
+対角作用を $(h,1,0)$ に取り，双対側の符号は持上げの符号で調整する．
+対角作用と $w\partial_u$ の source 側の持上げを $T,S$ とすると，
+target 側との差はそれぞれ $I-D,A$ である．従って
+\[
+ [T,D]=D^2-D,\qquad [T,A]=h A-(I-D)A,\qquad
+ [S,D]=(I-D)A,\qquad [S,A]=-A^2
+\]
+を得る．$D$ の固有値は $0,1$ に限り，各代数的重複度は $m,5-m$ である．
+また $c=\operatorname{rank}[A,D]$ と置くと，
+$r=2$ では $2\le c\le4$，$r=3$ では $1\le c\le2$ が必要である．
+実際，$\kappa=5-c$，$\beta=10-2r$ であり，$\gamma=\kappa+\beta-7\ge0$ と
+第一方向の接写像の必要条件 $(7-\kappa)(7-\beta)\ge 6-\dim\End Q=4$ を使えばよい．
+\end{remark}
