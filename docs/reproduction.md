@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.113。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.114。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.114 の定理 `thm:split-one-three-multiplicity-one-two-one-one-mixed` は重み $(0,1)$ を全排除する。第一成分の評価の重み零への射影を固定し、終端作用の跡だけを変える。有理数例を `python scripts/check_split_zero_three_chain.py` で照合する。
 
 v0.113 の命題 `prop:split-one-three-multiplicity-one-mixed-upper-forward` は、重み $(0,1)$ で交換子像と接合像の和の重み一との交わりを調べ、跡変形で重み一への順向き結合を排除する。三場合の有理数例を `python scripts/check_split_zero_three_chain.py` で照合する。
 
