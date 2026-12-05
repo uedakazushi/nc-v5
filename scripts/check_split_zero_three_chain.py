@@ -759,6 +759,24 @@ def main():
         assert s.trace(A**2) == 2*first_root**2+half**2+second_root**2+2*off_diagonal
     print('Verified the squared-trace deformation for the short-chain target over QQ')
 
+    for terminal_root in (root_1, root_2):
+        for short_value, expected_rank in ((root_1, 23), (root_2, 23), (a, 19)):
+            X = s.diag(short_value, terminal_root, terminal_root, short_value)
+            X[3, 1] = terminal_root-short_value
+            A = s.diag(top_reverse_J*X, 0)
+            A[:4, 4] = top_reverse_J[:, 1]+top_reverse_J[:, 3]
+            B = identity-top_reverse_D-t*A
+            incidence = over_field(contract(square_first, U*top_reverse_D+V*B+W*A))
+            left = incidence.transpose().nullspace()
+            right = incidence.nullspace().transpose()
+            assert left.shape == (7, 25) and right.shape == (25, 7)
+            columns = [
+                over_field(s.Matrix(list((left*variation*right).to_Matrix())))
+                for variation in square_variations
+            ]
+            assert DomainMatrix.hstack(*columns).rank() == expected_rank
+    print('Verified ranks 19 and 23 for the six middle-forward terminal-root forms')
+
     reverse_L = s.zeros(4)
     reverse_L[2, 0] = reverse_L[3, 0] = 1
     reverse_D = s.diag(reverse_L, 1)

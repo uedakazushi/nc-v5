@@ -10336,3 +10336,54 @@ $\langle P,b_2\rangle$ に留まり、右核と接合階数も一定である。
 $v$ の係数は $2c\ne0$ である（$A$ は一側から零側、各重みから同じか高い重みに値を持つ）。
 これも第二方向の剛性に反する。
 \end{proof}
+
+\begin{proposition}[重み一への順向き結合における終端固有値]
+\label{prop:split-nonmonomial-multiplicity-one-three-one-middle-forward-terminal-a}
+分裂商 $\{1,3\},\{2,3\}$ 型の重複度一で零側が $(3,1)$、
+短い鎖が重み一である rigid Schur completion の終端固有値は $a$ である。
+\end{proposition}
+\begin{proof}
+先の結果より $q=0$、$P\in T_1$、$\ell(P)=1$ としてよい。
+ここで $L|_{T_1}=b_2\ell$、$M=X|_{T_1}$、$Xb_0=\alpha b_0$、
+$Xb_2=\nu b_2$ とする。$S$ は交換子像と接合像の和である。
+$\nu\ne a$ で $b_2\in S$ なら、右核と終端直線を法とする作用を固定して
+$\nu$ を動かせる。一般の近傍点で交換子列 $(\nu\ell-\ell M)b_2$ により
+$b_2\in S$ が保たれるので、接合階数十八を保った跡変形となり矛盾する。
+
+従って $\nu\ne a$ なら $b_2\notin S$、$\ell M=\nu\ell$、$f_t(\nu)=0$ である。
+$H=\ker\ell$ は $M$ 不変で、その上の固有値を $k$ とする。
+右核の重み一と一側の方程式 $(M-aI)x_1=-Py$ に対して
+$(\nu-a)\ell(x_1)=-y$ である。
+$g=uw$ なら $y\ne0$ の右核元の評価 $a\ell(x_1)b_2$ により $b_2\in S$ となり矛盾する。
+
+$g=w^2$ とする。$G=(I-2L)T_1$ と置く。
+交換子像は $(I-2L)P$ と $(I-2L)(M-\alpha I)b_1$ で張られる。
+第一成分の評価像は $f_t(k)H$ である。
+右核の重み一と一側からなる元の $w^2$ 評価は
+$a(I-2L)Mx_1$ である。実際、右核上で $A(x,y)=a(I+L)^{-1}x$ であり、
+$\ell M=\nu\ell$ と終端固有値 $\nu$ を用いてもう一度 $A$ を作用させればよい。
+以上の像はすべて $G$ に入り、$\alpha=a$ のときだけ
+$b_0$ 上の $g$ の評価が $b_0$ 成分を持つ独立な方向を加える。
+従って $S\cap G$ の次元は $1+\dim\ker(M-aI)$ である。
+
+$k\ne a$ なら $S\cap G$ は $(I-2L)P$ の直線である。
+$Mx_1=ax_1-Py$ なので $y\ne0$ の元に対して $x_1\in\mathbb CP$ となり、
+$P$ は固有値 $\nu$ の固有ベクトルである。
+また $f_t(k)=0$、$(M-\alpha I)b_1\in\mathbb CP$ である。
+$b_1\in\mathbb CP$ なら $H$ が直和因子になるので、
+$b_1$ の商 $T_1/\mathbb CP$ における像は非零であり、$\alpha=k$ である。
+
+$k=a$ なら $P\in\operatorname{im}(M-aI)$ なので、やはり $P$ は
+固有値 $\nu$ の固有ベクトルであり $b_1\notin\mathbb CP$ である。
+このとき $S\cap G=G$ なので、もし $\alpha\ne a$ なら
+$\alpha$ を動かしても $S=G$ と右核次元は保たれる。跡が変わるため矛盾する。
+従って $\alpha=a=k$ である。
+
+両場合とも $P=b_1+d_0$ と正規化できる。基底 $(b_0,b_1,b_2,d_0,e_1)$ において
+$X=\operatorname{diag}(k,\nu,\nu,k)+(\nu-k)E_{42}$、
+$k$ は $f_t$ の根または $a$ である。
+六表示は接合階数十八であり、第二方向の剛性階数は $\mathbb Q(t)$ 上で
+$k=a$ なら十九、他では二十三である。
+接合階数十八を保つ全特殊点でこれらは階数の上界なので剛性に反する。
+計算は \nolinkurl{scripts/check_split_zero_three_chain.py} で再現できる。
+\end{proof}
