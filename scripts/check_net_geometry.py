@@ -43,7 +43,11 @@ def recognize_classical_net(matrix):
 
 
 def rank_drop_net():
-    """A first-net brick of kernel type (1,2,1); AS completion is unknown."""
+    """A first-net brick of type (1,2,1), with no rigid Schur completion.
+
+    The exclusion is proved in boundary_completions.tex and certified by
+    check_rank_drop_completion.py and check_rank_drop_nonsingular.py.
+    """
     z0, z1, z2 = Z
     return s.Matrix([[-z2, -z2, 0, 0, 0],
                      [z1, 0, -z2, 0, -z0],
@@ -121,7 +125,7 @@ def main():
         'rank_drop_example': drop_data,
         'rank_drop_relation_inclusion_rank': relation_inclusion.rank(),
         'rank_drop_line': 'z2=0',
-        'rank_drop_example_AS_status': 'not asserted',
+        'rank_drop_example_AS_status': 'no completion by thm:mdrop-no-rigid-completion; not proved by this geometry entry',
     }, indent=2))
 
 

@@ -1,4 +1,4 @@
-% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.9
+% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.10
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -43,7 +43,7 @@
 非可換 quintic del Pezzo 三次元多様体\\
 \large 大域的な有限還元，古典 GIT fiber と形式構成}
 \author{}
-\date{2026年12月5日\quad v0.9\quad 研究草稿}
+\date{2026年12月5日\quad v0.10\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -58,7 +58,8 @@ Rigid Schur completion の商は $\Gr(5,15)$ 上の準有限・非分岐な代�
 Kronecker 半安定性と低階数行列空間の分類により一般階数三以下を排除する．
 第一 net の行列式が非零の部分を純一次元 acyclic 層で表し，
 行列式零・一般階数四の境界を原始核の五つの次数型へ絞る．
-線型核と scalar な二次元商を持つ境界は二軌道に分類できる．
+線型核と scalar な二次元商を持つ境界は二軌道に分類でき，
+両軌道とも rigid Schur completion を持たない．
 基点を持つ具体的な交代 net では，剛 completion の全候補を四つに尽くして排除する．
 第一 Serre 判定は，二方向の剛性，二つの四次分配条件，上三角六 corner に縮約される．
 また七十八次元の二次 Frobenius 代数で Koszul でない有理数例を構成し，
@@ -152,6 +153,8 @@ $2\times2$ net の直和に分裂するため Schur 性に反する．
 特に商が $\ell I_2$ の場合は，拡大空間が二変数二次形式の空間となり，
 Schur な拡大の全 net は基点を持たない pencil と共通一次因子を持つ pencil の
 二軌道に分類される（命題~\ref{prop:scalar-quotient-two-orbits}）．
+この二軌道ではともに rigid Schur completion が存在せず，
+従って AS completion も存在しない（定理~\ref{thm:scalar-quotient-no-rigid-completion}）．
 次数 $(2,2)$ でも射影基点があれば古典型とは限らず，
 各部分の全 AS completion の列挙はなお必要である．
 基点を持つ具体的な交代 net $M_{\mathrm{cyc}}$ については，
@@ -161,8 +164,13 @@ Schur な拡大の全 net は基点を持たない pencil と共通一次因子�
 唯一階数十八の候補も相対剛性の階数が二十となる．
 従って $M_{\mathrm{cyc}}$ の rigid Schur completion は存在せず，
 AS completion も存在しない（定理~\ref{thm:cycle-no-rigid-completion}）．
-また $M_{\mathrm{drop}}$ では，剛 completion の非零行列式を
-二直線の積の四重複度型へ絞る（命題~\ref{prop:mdrop-rigid-determinant-four-types}）．
+scalar 商の基点なし軌道 $M_{\mathrm{drop}}$ も，rigid Schur completion を持たない
+（定理~\ref{thm:mdrop-no-rigid-completion}）．
+第二行列式が零の枝は原始核と不変拡大の分類により排除する．
+非零の枝は二直線の四重複度型から，二百五十の重み付き Jordan 表示を経て
+四十の線型族へ還元する．二次条件の全既約成分を覆い，
+相対剛性の階数と，incidence の階数が下がる全境界上の可換射影で排除する．
+この境界排除は generic 点での検査だけに依存しない．
 
 古典第一関係と非零 Jordanian 第一関係では，rigid Schur completion は各一つである．
 その結果，二つの有限行列の階数が $49,26$ であることが AS 性と同値になり，
@@ -414,6 +422,7 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 \input{sections/net_geometry}
 \input{sections/determinantal_sheaves}
 \input{sections/first_net_stability}
+\input{sections/boundary_completions}
 \input{sections/finite_candidate_space}
 \input{sections/as_recognition}
 \input{sections/serre_corner_reduction}
@@ -449,9 +458,10 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 全 completion を覆う必要がある．一般階数三以下と両側線型核型は既に排除された．
 候補数の構成可能性と一様有限上界の存在は，支持層・被覆次数・分岐の列挙とは異なる．
 古典・非零 Jordanian 第一関係は既に各一候補に確定している．
-scalar 商を持つ線型核型は二軌道に確定したが，各軌道の全 completion は残る．
-$M_{\mathrm{cyc}}$ は全 completion の不存在によって候補から除外できる．
-$M_{\mathrm{drop}}$ の非零行列式枝は二直線の四重複度型と冪零行列の四 Jordan 型から再開する．
+scalar 商を持つ線型核型は二軌道に確定し，両軌道とも
+全 rigid Schur completion の不存在によって候補から除外できる．
+次は非 scalar な Jordan 商・可約商の拡大空間と，安定化導分の持上げを調べる．
+$M_{\mathrm{cyc}}$ も同じ意味で全排除したが，残る五次数型全体の排除ではない．
 特異・可約・非被約の determinant を除外して，滑らかな五次曲線上の
 線束だけで全対象を記述したとしてはならない．
 

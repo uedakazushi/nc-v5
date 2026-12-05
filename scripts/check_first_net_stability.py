@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Exact certificates for the first-net restrictions (2026-12-05 / v0.9).
+"""Exact certificates for the first-net restrictions (2026-12-05 / v0.10).
 
 The universal results are proved in first_net_stability.tex using the
 hereditary Euler form and the Atkinson--Lloyd / Atkinson classification.
 This script checks the small Euler table and concrete boundary examples.
-The cycle net has no AS completion by the manuscript's exhaustive proof.
-Existence or nonexistence for the rank-drop net is still unresolved.
+The cycle net and both scalar-quotient orbits have no AS completion by
+the exhaustive proofs in boundary_completions.tex. The corresponding
+completion entries certify the separate exhaustive finite calculations.
 """
 import json
 
@@ -49,7 +50,7 @@ def check_rank_drop_block():
     assert net_schur_rank([matrix.diff(z) for z in Z]) == 49
     return {"kernel_degrees": [1, 2], "h": data["rank_drop_divisor"],
             "schur_rank": 49, "quotient_conic": str(block[3:, 3:].det()),
-            "AS_completion": "unresolved"}
+            "AS_completion": "excluded_by_thm_mdrop_no_rigid_completion"}
 
 
 def check_scalar_quotient_orbits():
@@ -87,7 +88,7 @@ def check_scalar_quotient_orbits():
             assert matrix.subs({z0: 0, z1: 1, z2: 0}).rank() == 2
         results[name] = {"extension_pencil": [str(x) for x in binary],
                          "kernel_degrees": [1, 2], "schur_rank": 49,
-                         "AS_completion": "unresolved"}
+                         "AS_completion": "excluded_by_thm_scalar_quotient_no_rigid_completion"}
     return {"extension_dimension": 3, "normal_forms": results,
             "scope": "All complex Schur nets with scalar quotient Q=ell*I2; not all double-line quotients"}
 
@@ -195,7 +196,7 @@ def check_rank_drop_rigid_stabilizer():
             "Ga2_and_rotation_group_identities": True,
             "nonzero_rigid_determinants": "c*(z0+i*z1)^a*(z0-i*z1)^(5-a), a=1,2,3,4",
             "nilpotent_N2_Jordan_types": [[3, 1, 1], [2, 2, 1], [4, 1], [3, 2]],
-            "AS_completion": "unresolved"}
+            "AS_completion": "excluded_by_thm_mdrop_no_rigid_completion"}
 
 
 def check_linear_kernel_completion_blocks():
@@ -285,7 +286,7 @@ def main():
         "linear_kernel_completion_blocks": check_linear_kernel_completion_blocks(),
         "excluded_examples": check_excluded_examples(),
         "arrow_SL3_semistability_obstruction": check_arrow_group_obstruction(),
-        "scope": "Universal exclusions use manuscript proofs; the cycle net has no rigid Schur or AS completion; rank-drop completion is unresolved",
+        "scope": "Universal exclusions use manuscript proofs; the cycle net and both scalar-quotient orbits have no rigid Schur or AS completion; separate completion entries certify the exhaustive calculations",
     }
     print(json.dumps(results, ensure_ascii=False, indent=2))
 

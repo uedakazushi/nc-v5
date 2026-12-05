@@ -1,6 +1,6 @@
 # nc-v5：完全分類の研究方針
 
-2026-12-05 / v0.9。正本は本リポジトリの `main`。この文書を最初に読み、[AGENTS.md](AGENTS.md)、必要な本文・ノートへ進む。
+2026-12-05 / v0.10。正本は本リポジトリの `main`。この文書を最初に読み、[AGENTS.md](AGENTS.md)、必要な本文・ノートへ進む。
 
 ## 1. 最優先目標と完了条件
 
@@ -52,9 +52,10 @@ Euler degree 40 だけを仮定した全 minifold の分類とは区別する。
 | 第一netの幾何データ | `prop:determinantal-acyclic-sheaf`。det≠0全域はP2上の純1次元acyclic層、χ(F(t))=5tで記述。smooth quinticではPic^5(C)\Theta。Beauvilleの既知対応の適用。 |
 | 二次性からの両brick・半安定性 | `prop:quadratic-frobenius-two-bricks`、`lem:five-five-brick-semistable`。二次Frobenius locus全体で両netのEnd=C。次元(5,5)のEuler形式から縮小部分空間を排除。arrow群も含む半安定性とは区別。 |
 | det=0境界の排除と残る五型 | `cor:first-net-generic-rank-at-least-four`、`cor:first-net-five-kernel-types`。Atkinson–Lloyd/Atkinsonの分類を適用して一般rank≤3を排除し、直和分解により(1,1)も排除。残る核次数は `(1,2),(2,1),(1,3),(3,1),(2,2)`。線型右核は3+2 blockとなりhはquotient conicを割る。 |
-| scalar商を持つ線型核型の全軌道 | `prop:scalar-quotient-two-orbits`。Q=ell I2のSchur拡大は二軌道。Ext1(Pell,K3)を二変数二次式に同定し、rank2のpencilを分類する。M_dropは基点なしの軌道。各AS completionは未決。 |
+| scalar商を持つ線型核型の全排除 | `prop:scalar-quotient-two-orbits`、`thm:scalar-quotient-no-rigid-completion`。Q=ell I2のSchur拡大は基点なし・共通一次因子付きの二軌道で、両軌道ともrigid Schur/AS completionを持たない。後者は追加導分v∂uで第二detを零へ限定し、前者の原始核分類に戻して全排除。 |
 | 基点付き交代netの全completion排除 | `thm:cycle-no-rigid-completion`。M_cycのrigid Schur/AS completionは不存在。非零detを排除後、primitive kernelとstabilizerから候補を転置・交換を除き四つに尽くし、Φ18/19/20/22・唯一18でΨ20から全排除。二次Frobenius completionは存在する。 |
-| M_dropの非零det枝の縮約 | `prop:mdrop-rigid-determinant-four-types`。rigid SchurならdetNは二直線の積 `(z0+i z1)^a(z0−i z1)^(5−a)`、a=1..4。N0=IでN2はrank2/3・四Jordan型の冪零行列。全completionの存在・不存在は未決。 |
+| M_dropの全rigid Schur completion排除 | `thm:mdrop-no-rigid-completion`。非零detを二直線の四重複度型へ限定後、250の重み付きJordan表示→32表示→204二重重み表示→40線型族で全候補を覆う。二段16族、三・四段24系の全56成分を、Φ・Ψの階数と全rank-drop境界の可換射影により排除。AS completionも不存在。 |
+| M_dropのdetN=0枝の全排除 | `thm:mdrop-no-singular-completion`。一次核は商四型と全拡大、二次核は成分spanで尽くす。span5のP1族は二つの20次minorからt=1だけを残し、その両転置でΨ15となるため全排除。 |
 | 二次Frobeniusの非Koszul点 | `prop:quadratic-frobenius-nonkoszul-boundary`。M_cycと明示した有理Nのpairは全支持・全quadを満たすが、両Ψは15/20、第一Serre Ext総次元は(0,19,288,1366)。二次性だけの十分性を否定。両剛性またはU1を加えた条件への反例ではない。 |
 | 古典・Jordanian第一netの全分類 | `thm:classical-net-unique-completion`、`thm:jordanian-net-unique-completion`。各一同型類で左右Noetherian。rank49/26、末端Serre rank1/24/26による有限認識。 |
 | 一定rank4の古典型認識 | `cor:classical-net-finite-recognition`。det=0かつ四次minor係数行列rank15。一般rank4との区別が必要。 |
@@ -76,20 +77,18 @@ Euler degree 40 だけを仮定した全 minifold の分類とは区別する。
 ### P1：候補被覆を実際に決める
 
 読む順は `global_recognition.tex` → `jordanian_completion.tex` →
-`finite_candidate_space.tex` → `determinantal_sheaves.tex` → `first_net_stability.tex`。
+`finite_candidate_space.tex` → `determinantal_sheaves.tex` → `first_net_stability.tex` → `boundary_completions.tex`。
 第一netはdet≠0の純層locusと、det=0・一般rank4の五次数型に絞る。
 一般rank≤3と(1,1)は二次Frobenius条件に反するため除外済みである。
 古典の一定rank4と非零Jordanianは既知の一意性で先に確定する。
 残る各層でrank18 incidence、両netのrank49、二方向のrank26、支持条件を解き、候補被覆の存在・次数・退化を求める。
 線型核型では `[K3 C;0 Q2]` を使い、(1,2)ではdet Q2が可約・非被約conicとなる条件から着手する。
-Q2=ell I2の枝は二軌道まで分類済みである。基点なしpencilのM_dropと共通一次因子を持つ第二代表のcompletionを調べる。
-M_cycの(2,2,0)・基点付き型はrigid Schur/AS completionの全不存在を証明済みなので、
-この軌道を残余候補から除く。その証明で用いたprimitive kernelと安定化群の持上げを、
-他の境界netの有限候補分類へ適用する。
-M_dropの二次Frobenius completionでdetN≠0ならNの五次曲線は指定点で重複度≥2となるため、滑らかな第二detは除外済み。
-さらに剛性を課すと非零detは二直線 `(z0+i z1),(z0−i z1)` の積で、重複度はa=1..4に限定される。
-N0=Iに正規化し、N1の二固有値とN2の四つの冪零Jordan型からincidenceを解く。
-detN恒等零・rank4の枝も別に保持する。
+Q2=ell I2の枝は、基点なしpencilのM_dropと共通一次因子付きの二軌道をともに全排除した。
+次は非scalarなJordan商・可約商の拡大を優先する。まず商Q2を固定し、Ext1(Q2,K3)とその安定化作用を求める。
+quotient conicの支持と冪零構造を保ってSchur拡大を層別化し、各層で持ち上がる導分を求める。
+M_cycの(2,2,0)・基点付き軌道も全排除済みである。これらを他の同次数型へ一般化したとはせず、未処理の各軌道を尽くす。
+境界netでは、primitive kernelとstabilizerのLie持上げから全候補を覆う不変部分空間または重み付き表示を先に求める。
+一般rank計算だけではrank-drop境界が残るので、minorと非scalar Endの恒等式で特殊点まで閉じる。
 滑らかな五次曲線の線束だけに制限せず、特異・可約・非被約のFitting曲線も扱う。
 層別化の存在定理を、その層の具体的な列挙と混同しない。
 

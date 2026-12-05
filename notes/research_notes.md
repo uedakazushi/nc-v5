@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.9。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.10。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -163,7 +163,7 @@ hはrank≤3への因子的退化を記録し、u,vの基点は別に保持す�
 もう一つの試験例M_cycは、z0(E01−E10)+z1(E12−E21+E34−E43)+z2(E23−E32+E40−E04)。
 核u=(z1²,z2²,z0z1,z1z2,z0z2)、adj=uuᵗ、Θのrank49、四次minor係数rank12。
 [1:0:0]でrank2となるため、(2,2,0)のSchur netでも古典型ではない。
-M_cycのAS completionは全不存在を証明済みで、M_dropは未判定である。
+M_cycとM_dropのrigid Schur/AS completionは、いずれも全不存在を証明済みである。
 M_dropには追加制約がある：rankΦ=18ならr=rankN2は2,3,4。
 NがSchurでdetN≠0ならKoszul flatteningのrank≥11からr=4も除かれる。
 従って第二det五次曲線は[0:0:1]に重複度≥2を持ち、滑らかな第二detを持つcompletionはない。
@@ -172,14 +172,17 @@ block恒等式・正規化後のrank=10+rank[A,B]の普遍多項式恒等式を�
 剛性も課すと `prop:mdrop-rigid-determinant-four-types` により非零detNは
 `c(z0+i z1)^a(z0−i z1)^(5−a)`、a=1,2,3,4に限られる。
 N0=IにするとN2はrank2/3の冪零行列で、Jordan型は(3,1,1),(2,2,1),(4,1),(3,2)。
-この有限な非零det枝とdetN恒等零・generic rank4の枝が次の対象となる。
-この五型とdet≠0の純層に対し、有限候補被覆の存在・次数・退化を求める。
+detN恒等零・generic rank4の枝は `thm:mdrop-no-singular-completion` で全排除した。
+非零det枝も `thm:mdrop-no-rigid-completion` の全重み付き表示の排除により閉じた。
+この二つの軌道を除き、残る五型とdet≠0の純層に対し、有限候補被覆の存在・次数・退化を求める。
 
 scalar商 `Q=ell I2` の線型核型は第一netとして二軌道に分類できる
 （`prop:scalar-quotient-two-orbits`）。`Ext1(Pell,K3)=P2/ell P1` は二変数二次式の空間であり、
 拡大 `e:C²→Ext1` がrank2であることとSchur性が同値。
 GL2商で二次式のpencilとなり、基点なしの `⟨z0²,z1²⟩` と
-共通因子を持つ `⟨z0²,z0z1⟩` が二軌道を尽くす。M_dropは前者である。
+共通因子を持つ `⟨z0²,z0z1⟩` が二軌道を尽くす。M_dropは前者で、全AS completionを排除した。
+後者も、追加導分v∂uを用いる `thm:scalar-quotient-no-rigid-completion` により全排除した。
+次は非scalarなJordan商・可約商のExt空間とstabilizerを優先する。
 これは商のdetが二重直線となる全場合の分類ではなく、Jordan商は別に残る。
 
 M_cycにはより強いcompletionの必要条件がある
@@ -195,6 +198,43 @@ detN恒等零・一般rank4の枝も、`thm:cycle-no-rigid-completion` により
 最終四候補のΦ階数は18,19,20,22、唯一18の候補もΨ=20で剛性を失う。
 従ってM_cycはrigid Schur/AS completionを持たない。
 全候補を尽くす証明は本文に、有限な作用表・階数の証明書は `check_cycle_completion.py` に置く。
+
+境界completionの全証明は `boundary_completions.tex` に集約する。
+M_dropのdetN=0枝では、u=z0+i z1,v=z0−i z1,w=z2とすると
+u∂w,v∂wと全対角導分が持ち上がる。一次核の商はuI2、Jordan、diag(u,v)、
+非分裂交差商の四型で、全不変拡大のΦは19/20となる。
+二次核の成分span≤3は縮小部分空間、span4は商とExt4の二候補で排除する。
+span5は唯一の単項式空間から二孤立点とP1族へ減り、二つの20次minor
+16(t−1)^4と−16(t−1)^3によりt=1だけが残るが、両向きのΨは15である。
+M_dropは交代ではないので、転置は同じ階数と仮定せず全候補で別々に検算した。
+証明書は `check_rank_drop_completion.py`。
+
+M_dropの非零det枝では、N=(I,A,B)とし、安定化導分の持上げから
+`[S,A]=B, [S,B]=0, [X,A]=−BA, [X,B]=−B², [T,A]=0, [T,B]=B, [U,A]=I+A², [U,B]=AB`
+を得る。Schur性とJacobi・traceによりT,Uは可換な半単純行列となる。
+Tの十二次元列とAの二primary Jordan分割から250表示を列挙する。
+218表示は全係数空間上でEndが二次元以上。残る32表示は、Jordan chainを結ぶDのグラフの
+全域木から204の二重重み表示に尽くされ、線型条件とSchur性により40族へ減る。
+二段16族ではΦ≤17またはrank18部分でΨ≤11となる。
+三・四段24系は全56既約成分に覆われ、36成分はEndで排除。残る20成分のΦは
+17が2、18が10、19が8である。rank18成分のΨは9,12,13,16で、26に届かない。
+rank19成分のrank低下境界は明示的19次minorで座標超平面に入り、各超平面で固定の非scalar射影が可換する。
+証明の一般化に使える点は、二次錐を外積の多項式表示で零境界まで覆うこと、
+全成分被覆を `I⊂J_a` と `∏J_a⊂I` のGröbner包含で確認すること、
+Φのrank一定開集合上のkernel/cokernel束によりgeneric Ψの階数を全点の上界にすることである。
+証明書は `check_rank_drop_nonsingular.py`、生成は共有モジュール `rank_drop_models.py`。
+250は解の同型類の個数ではなく必要方程式の表示数である。全点被覆の論証は本文に置き、
+数値標本や有限個の代入の成功から完全性を推定していない。
+
+共通一次因子付きのscalar商の代表は、K3にC=((u,v),(0,0),(0,0))と商wI2を付けたnetである。
+そのarrow stabilizerは全対角とu∂w,v∂w,v∂uを含む。第二detが非零ならcv⁵となり、
+可逆係数をIにした残る二係数が同じ正次数となるため、共通top→socleの非scalar Endで矛盾する。
+det零の候補はM_dropの原始核分類を用い、追加v∂uで絞る。
+一次核はscalar/Jordanの二商型だけが残り、rank18候補のΨは11または14。
+二次核span4は内在subとquotientが同じ一次元表現となってSchur性に反する。
+span5は二超平面だけとなり、片方は一次核の場合に戻り、もう片方は両向きΦ20である。
+証明は `thm:tangent-no-rigid-completion`、再現は `check_scalar_quotient_completion.py`。
+従ってscalar商二軌道の全排除が閉じており、これらの探索を繰り返さない。
 
 ### GITの全分類へ向かう認識と残る障害
 

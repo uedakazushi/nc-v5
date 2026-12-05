@@ -1,6 +1,6 @@
 # nc-v5 の作業指示
 
-2026-12-05 / v0.9
+2026-12-05 / v0.10
 
 ## 入口と正本
 
@@ -41,7 +41,7 @@
 - 最優先は AS-regular Z-algebra による非可換 quintic del Pezzo 3-fold の定義と分類。数値型の分類、Poisson 構造の分類、形式量子化を、乗法を持つ代数・qgr 圏の大域分類の代わりにしない。
 - 完全分類への主軸は第一netと全rigid Schur completionの候補空間。`finite_candidate_space.tex` の準有限・非分岐な候補商と `determinantal_sheaves.tex` の純層・階数境界を入口に、全対象を覆う候補被覆と全次数AS/noetherian認識を進める。候補の有限層別化や一様個数上界の存在を、層・数値上界の列挙や一様Serre停止と混同しない。古典点を通らない成分も対象に含める。
 - 二次Frobenius locusでは両netがbrickで、この(5,5)三矢型ではKronecker半安定。一般rank≤3と両側線型核(1,1)は排除済み。rank4の残る五型・非零det純層・両方向剛性rank26を入口にする。第一Serreの下三角6cornerと両端2cornerを処理した後、内部対角の四次商次元83/183と上三角6cornerが残る。U1と全反復を混同しない。
-- scalar商Q=ell I2の線型核Schur netは二軌道に分類済みだが、その全AS completionは未判定。M_cycのrigid Schur/AS completionは全候補分類によって不存在を証明済みであり、二次Frobenius completionは存在する。M_dropの非零det枝は二直線の積・四重複度型へ限定済み。新しい有理数例は全二次Frobenius条件を満たして非Koszulであり、二次性だけの十分性は否定済み。ただし両剛性またはU1を課した十分性の反例ではない。
+- scalar商Q=ell I2の線型核Schur netは基点なし・共通一次因子付きの二軌道に分類済みで、両軌道とも全rigid Schur/AS completionの不存在を証明済み。次は非scalarなJordan商・可約商の拡大を優先する。基点なしのM_dropはdetN=0の原始核分類とdetN≠0の全重み付き表示・全成分・全rank-drop境界の排除によって閉じている。共通因子付きの軌道は追加導分v∂uによって全排除する。同じ次数型の全netへ一般化しない。基点付き交代net M_cycも全rigid Schur/AS completionを持たない。証明はboundary_completions.texに集約する。M_cycには二次Frobenius completionがあり、全二次条件を満たす非Koszulな有理数例により二次性だけの十分性は否定済み。ただし両剛性またはU1を課した十分性の反例ではない。
 - 曲面からのambient構成は有効な補助構成として保持する。全AS対象に滑らかなPoisson切断があるとは仮定しない。形式Cartier対・一つの量子中心元による商と、非形式的代数化・quantum Serreとの比較・二つの量子中心元の同時持上げは別問題である。全分類の被覆・認識を短縮する場合に限って補助構成を優先する。
 - 標準 helix (O(-1), U, Q^*, O) の標識を保った分類を先に扱い、その後に標識忘却・mutation・圏同値を扱う。noetherian 性、AS 性、Koszul 性、成長、形式変形、代数化を混同しない。
 - papers/nc-v5.tex が本文のある主原稿。notes/literature.md は一次文献と参照箇所、docs/reproduction.md は現在の再現方法・実際の検証範囲を管理する。

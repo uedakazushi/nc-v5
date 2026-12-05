@@ -1,6 +1,6 @@
 # nc-v5：文献と適用範囲
 
-2026-12-05 / v0.9。一次資料の確認日：2026-12-05。
+2026-12-05 / v0.10。一次資料の確認日：2026-12-05。
 
 本ノートは書誌、参照箇所、適用条件、実際の確認範囲を管理する。証明は `papers/nc-v5.tex` とその分割原稿、研究の優先順位は `00_research_plan.md` を正本とする。「本文確認済み」は使用する定理の記述と仮定を確認したことを意味し、原典の全証明を独立に再証明したことや形式証明器による検証を意味しない。
 
@@ -262,9 +262,13 @@ M. D. Atkinson, *Primitive spaces of matrices of bounded rank. II*, 同誌 **34*
 
 **出版社の一次PDF確認済み**：1981 Theorem 1（pp.475–476）・Lemma 2、1983 Theorem A（pp.307–308）・§4とTheorem C（p.313）。基礎体の濃度が上限階数より大きいという仮定をC上で満たす。primitive core分解では上限階数がp+q+ρ(Y)となる。rank3 primitive spaceは、転置を許して4次元U上の交代双線型写像φから作るS(φ)である。primitive性でU→S(φ)が単射となり、coreの行列空間次元は4。三次元以下のnetの部分行列像には入らない。rank2 primitive coreは3×3交代行列全体、rank1非零primitive coreは存在しない。この既知分類を半安定5×5 netへ適用してgeneric rank≤3を排除した。
 
-`prop:linear-kernel-net-block` と `cor:first-net-five-kernel-types` は線型kernelのKoszul syzygyによる直接証明。a=1なら3+2 blockとなり、hはquotient conicを割る。a=b=1なら定数shearで直和に分裂するためbrickではない。`prop:rank-drop-completion-singularity` はM_dropの特定のblockとKoszul flattening rank=10+rank[A,B]から、NがSchurでdetN≠0のcompletionの第二五次曲線に指定点で重複度≥2を強制する。一般のAS completion不存在を意味しない。
+`prop:linear-kernel-net-block` と `cor:first-net-five-kernel-types` は線型kernelのKoszul syzygyによる直接証明。a=1なら3+2 blockとなり、hはquotient conicを割る。a=b=1なら定数shearで直和に分裂するためbrickではない。`prop:rank-drop-completion-singularity` はM_dropの特定のblockとKoszul flattening rank=10+rank[A,B]から、NがSchurでdetN≠0のcompletionの第二五次曲線に指定点で重複度≥2を強制する。全不存在には、以下の剛性から得る条件も必要となる。
 
 `prop:scalar-quotient-two-orbits` は、商Q=ell I2の拡大を二変数二次式のpencilに同定する直接証明で、この枝のSchur第一netを二軌道に分類する。`prop:mdrop-rigid-determinant-four-types` はM_dropの明示stabilizerと相対剛性の微分から、非零detNを二直線の四重複度型へ絞る。いずれも既存文献から全completion分類を引用したものではない。
+
+`boundary_completions.tex` の `thm:mdrop-no-rigid-completion` はM_dropの全rigid Schur/AS completion不存在を示す。detN=0は原始核・一次syzygy・不変拡大の全分類、detN≠0はLie持上げ・Schur性からの可換半単純作用素・全重み付きJordan表示による。全成分を覆うGröbner包含と、rank18開集合でのΨの階数上界、rank19成分の全rank低下境界での定数可換射影を組み合わせる。有限計算は `check_rank_drop_completion.py` と `check_rank_drop_nonsingular.py`、後者の共有生成は `rank_drop_models.py` で再現する。これらの全点被覆は本文で証明し、数値標本を完全性の根拠にしない。この具体的境界定理の先行性は未確認であり、他の(1,2)型全体の排除を主張しない。
+
+`thm:tangent-no-rigid-completion` は共通一次因子付きの第二軌道も、追加導分v∂uを用いて全排除する。第一netのLie恒等式から第二detをcv⁵へ限定して非零の場合を除き、零の場合はM_dropの原始核分類へ追加不変性を課す。一次核の二商型、二次核span4の自己準同型、span5の二超平面で尽くす。`thm:scalar-quotient-no-rigid-completion` はこれとM_dropの結果を合わせ、scalar商を持つ線型核型の全AS completionを排除する。有限恒等式は `check_scalar_quotient_completion.py`。一般の線型核型または非scalarな商まで排除したものではなく、この具体的結果の先行性は未確認である。
 
 `thm:cycle-no-rigid-completion` は具体的な基点付き交代net M_cycの全rigid Schur/AS completionを排除する。非零detの排除、不変primitive kernel、一次syzygy、六次元拡大空間の作用表により全候補を四つに尽くし、厳密な階数計算で除く。一般の基点付き(2,2)型全体の排除ではなく、この軌道の定理である。`check_cycle_completion.py` に有限恒等式を収録する。この具体的境界定理と二軌道分類の新規性は未確認。
 
