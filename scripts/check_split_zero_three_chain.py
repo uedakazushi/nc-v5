@@ -341,6 +341,26 @@ def main():
             assert s.trace(A) == base_trace+shift
     print('Verified three mixed and middle (3,1,1) deformations over QQ')
 
+    two_two_D = s.zeros(5)
+    two_two_D[1, 0] = two_two_D[3, 2] = 1
+    for shift in (s.Integer(0), s.Rational(1, 4)):
+        short_at_end = s.diag(half, 0, shift, 0, 0)
+        short_at_end[4, 1] = 1
+        short_at_end[1, 4] = -first_root*second_root
+        short_at_end[4, 4] = first_root+second_root
+        short_at_start = s.diag(half, 0, first_root+second_root,
+                                first_root+second_root, shift)
+        short_at_start[1, 3] = short_at_start[0, 2] = -first_root*second_root
+        short_at_start[3, 1] = 1
+        for A, fixed_trace in (
+            (short_at_end, half+first_root+second_root),
+            (short_at_start, half+2*(first_root+second_root)),
+        ):
+            B = identity-2*A
+            assert contract(first, U*two_two_D+V*B+W*A).rank() == 18
+            assert s.trace(A) == fixed_trace+shift
+    print('Verified both aligned (2,2,1) deformations over QQ')
+
 
 if __name__ == '__main__':
     main()
