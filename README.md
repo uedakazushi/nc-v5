@@ -1,6 +1,6 @@
 # Noncommutative quintic del Pezzo threefolds
 
-2026-12-05 / v0.162。日本語研究草稿。正本は `main`。
+2026-12-05 / v0.163。日本語研究草稿。正本は `main`。
 
 **最優先目標は、標準V5型AS-regular Z-algebraの完全分類です。**
 再開は [研究方針](00_research_plan.md) から。分類対象は隣接生成数 `(5,3,5,7)`、
