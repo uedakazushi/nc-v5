@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.87。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.88。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.88 の定理 `thm:split-zero-three-multiplicity-one-exclusion` は分裂商 $\{0,3\}$ 型の正の重複度を全排除する。`python scripts/check_split_zero_three_chain.py` で最後の二表示の接合階数十八と第二方向の剛性階数二十二を有理関数体上で確認する。
 
 v0.87 の定理 `thm:split-zero-three-multiplicity-one-three-one-middle-p` は順向き結合が重み一に値を持つ枝を全排除する。二次評価、右核の次元、交換子列を本文で比較する。
 

@@ -87,6 +87,15 @@ def main():
         lower_A[4, 1] = nu-a
         lower_three_one.append((top_D, lower_A, 23))
 
+    last_three_one = []
+    for m in (root_1, root_2):
+        X = s.diag(a, a, a, m)
+        X[1, 3] = 1
+        last_A = s.diag(top_S*X, 0)
+        last_A[:4, 4] = top_S[:, 0]
+        last_A[4, 3] = -a**2/((a-m)*(1-t**2))
+        last_three_one.append((top_D, last_A, 22))
+
     extension = split_lift(W**2-V**2, U**2)
     first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(SPLIT_Q))
     field = s.QQ.frac_field(t)
@@ -102,7 +111,7 @@ def main():
     for D, A, expected in ((outgoing_D, outgoing_A, 20),
                            (incoming_D, incoming_A, 16),
                            (aligned_D, aligned_A, 21),
-                           (top_D, top_A, 19), *upper_cases, *lower_cases, *mixed_cases, *lower_three_one):
+                           (top_D, top_A, 19), *upper_cases, *lower_cases, *mixed_cases, *lower_three_one, *last_three_one):
         incidence = over_field(contract(first, U*D + V*(identity-t*A-D) + W*A))
         left = incidence.transpose().nullspace()
         right = incidence.nullspace().transpose()
