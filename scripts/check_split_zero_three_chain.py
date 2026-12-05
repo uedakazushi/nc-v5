@@ -33,6 +33,15 @@ def main():
     aligned_A[:, 4] = s.Matrix([0, 1, 0, -1, 0])
     aligned_A[4, 3] = -1/(t**2*(1-t**2))
 
+    top_L = s.zeros(4)
+    top_L[1, 0] = top_L[2, 1] = 1
+    top_S = (s.eye(4)+top_L).inv()
+    root_1, root_2 = 1/(t+1), 1/(t-1)
+    terminal = s.Matrix([[0, -root_1*root_2], [1, root_1+root_2]])
+    top_D = s.diag(top_S*top_L, 1)
+    top_A = s.diag(top_S*s.diag(1/t, 1/t, terminal), 0)
+    top_A[4, 0] = 1
+
     extension = split_lift(W**2-V**2, U**2)
     first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(SPLIT_Q))
     field = s.QQ.frac_field(t)
@@ -47,7 +56,8 @@ def main():
 
     for D, A, expected in ((outgoing_D, outgoing_A, 20),
                            (incoming_D, incoming_A, 16),
-                           (aligned_D, aligned_A, 21)):
+                           (aligned_D, aligned_A, 21),
+                           (top_D, top_A, 19)):
         incidence = over_field(contract(first, U*D + V*(identity-t*A-D) + W*A))
         left = incidence.transpose().nullspace()
         right = incidence.nullspace().transpose()
@@ -58,6 +68,18 @@ def main():
         ]
         assert DomainMatrix.hstack(*columns).rank() == expected
         print(f'Verified incidence rank 18 and second rigidity rank {expected} over QQ(t)')
+
+    traces = []
+    for terminal_value in (s.Integer(0), s.Rational(1, 4)):
+        middle_A = s.diag(top_S*s.diag(s.Rational(1, 2), s.Rational(1, 2),
+                                      terminal_value, s.Rational(1, 3)), 0)
+        middle_A[4, 1] = 1
+        middle_B = identity-top_D-2*middle_A
+        incidence = contract(first, U*top_D+V*middle_B+W*middle_A)
+        assert incidence.rank() == 18
+        traces.append(s.trace(middle_A))
+    assert traces == [s.Rational(4, 3), s.Rational(19, 12)]
+    print(f'Verified incidence rank 18 at traces {traces} over QQ')
 
 
 if __name__ == '__main__':
