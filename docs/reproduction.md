@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.225。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.226。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.226 の命題 `prop:cross-vw-u-square-w-second-derivatives` は `python scripts/check_cross_vw_u_square_w_ideals.py` で再現する。第二方向の同じ重みの係数行列を余因子ベクトルから構成し、厳密な階数不足でのみ排除する。計算規模の上限に達した候補は保留する。第二方向の検査により17候補を排除し、98配置の280候補が残る。
 
 v0.225 の命題 `prop:cross-vw-u-square-w-rectangular-derivatives` は `python scripts/check_cross_vw_u_square_w_ideals.py` で再現する。非零重みの四拡大方向を検査し、前命題の412階数候補から115候補を追加で排除する。
 

@@ -2,7 +2,9 @@
 """Exact rank-stratum equations for the (vw, u^2 w) torus case."""
 
 from collections import Counter
+from functools import lru_cache
 from itertools import combinations, product
+from math import comb, prod
 
 import sympy as s
 
@@ -12,7 +14,7 @@ from check_cross_vw_u_square_w import (
     candidates, first_coefficients, generic_decomposition, reflection_excludes_schur,
 )
 from check_cross_vw_u_square_w_graded import (
-    FIRST_SOURCE, FIRST_TARGET, graded_rank_cases, matching_bound,
+    ARROW_WEIGHTS, FIRST_SOURCE, FIRST_TARGET, graded_rank_cases, matching_bound, required_ranks,
 )
 
 
@@ -106,7 +108,7 @@ def projected_kernel_generators(entries, columns, rank, active, ring, normal):
     matrix = {row: {col: normal(ring.from_expr(entries.get((row, col), s.S.Zero)))
                     for col in columns} for row in rows}
     determinant = minor_evaluator(matrix, ring.zero, normal)
-    seen = set()
+    seen = {}
     for selected_cols in combinations(columns, rank + 1):
         projected_slots = [(i, col) for i, col in enumerate(selected_cols) if col in active]
         if not projected_slots:
@@ -119,9 +121,9 @@ def projected_kernel_generators(entries, columns, rank, active, ring, normal):
                 if value:
                     vector[col] = value
             key = tuple(vector.items())
-            if key and key not in seen:
-                seen.add(key)
-    return [dict(key) for key in seen]
+            if key:
+                seen.setdefault(key, vector)
+    return list(seen.values())
 
 
 def nonzero_extension_directions(source, target, blocks, ranks, variables, ring, normal):
@@ -169,6 +171,156 @@ def nonzero_extension_directions(source, target, blocks, ranks, variables, ring,
     return True
 
 
+def add_row(basis, row):
+    for pivot, previous in basis:
+        scale = row[pivot]
+        if scale:
+            row = [x - scale*y for x, y in zip(row, previous)]
+    if any(row):
+        pivot = next(i for i, value in enumerate(row) if value)
+        scale = row[pivot]
+        basis.append((pivot, [value/scale for value in row]))
+
+
+def rank_normal_forms(ideal):
+    """Reduce squarefree monomial ideals by testing monomial supports."""
+    ring, normal = normal_forms(ideal)
+    generators = [ring.from_expr(equation) for equation in ideal]
+    if any(len(g) != 1 or any(power > 1 for power in g.LM) for g in generators):
+        return ring, normal
+
+    def support(powers):
+        return sum(1 << i for i, power in enumerate(powers) if power)
+
+    masks = [support(g.LM) for g in generators]
+
+    @lru_cache(maxsize=4096)
+    def survives(powers):
+        mask = support(powers)
+        return all(mask & divisor != divisor for divisor in masks)
+
+    def reduce(polynomial):
+        return ring.from_dict({m: c for m, c in polynomial.items() if survives(m)})
+
+    return ring, reduce
+
+
+def generic_rank_test(rows, required, ring):
+    """Return false only when the rank bound is disproved by exact arithmetic."""
+    point = tuple(range(2, 2+len(ring.gens)))
+    seen = set()
+    basis = []
+
+    @lru_cache(None)
+    def evaluate(polynomial):
+        return sum((coefficient * prod(value**power for value, power in zip(point, monomial))
+                    for monomial, coefficient in polynomial.items()), s.QQ.zero)
+
+    for index, row in enumerate(rows):
+        if index == 32 or row is None:
+            return None
+        if not any(row) or row in seen:
+            continue
+        seen.add(row)
+        add_row(basis, list(map(evaluate, row)))
+        if len(basis) == required:
+            return True
+    if len(seen) < required:
+        return False
+
+    basis = []
+    for coefficients in sorted(seen, key=lambda row: (sum(map(len, row)),
+                                                       tuple(str(value) for value in row))):
+        row = list(coefficients)
+        denominator = ring.one
+        for pivot, previous in basis:
+            scale = row[pivot]
+            numerator = previous[pivot]
+            # Large symbolic systems are left unresolved by this test.
+            cost = len(numerator)*sum(map(len, row)) + len(scale)*sum(map(len, previous))
+            if cost > 5000:
+                return None
+            row = [(numerator*x - scale*y).exquo(denominator) for x, y in zip(row, previous)]
+            if not any(row):
+                break
+            denominator = numerator
+        if any(row):
+            pivot = next(i for i, value in enumerate(row) if value)
+            basis.append((pivot, row))
+            if len(basis) == required:
+                return True
+    return False
+
+
+def second_rigidity_possible(source, target, blocks, ranks, first, ring, normal):
+    """Use the cofactor generators to bound each graded second differential."""
+    columns = {degree: [] for degree in blocks}
+    rows = {degree: [] for degree in blocks}
+    for i, j in product(range(5), repeat=2):
+        columns[FIRST_SOURCE[i] - source[j]].append(5*i+j)
+        rows[FIRST_TARGET[i] - target[j]].append(5*i+j)
+    ranks = dict(zip(blocks, ranks))
+
+    @lru_cache(None)
+    def right(degree):
+        return projected_kernel_generators(
+            blocks[degree], columns[degree], ranks[degree], set(columns[degree]), ring, normal,
+        )
+
+    @lru_cache(None)
+    def left(degree):
+        entries = {(col, row): value for (row, col), value in blocks[degree].items()}
+        return projected_kernel_generators(
+            entries, rows[degree], ranks[degree], set(rows[degree]), ring, normal,
+        )
+
+    def pairings(degree, variations):
+        components = {}
+        for index, (arrow, r, c) in enumerate(variations):
+            for i, j, coefficient in first[arrow]:
+                incoming = FIRST_SOURCE[j] - source[c]
+                components.setdefault(incoming, []).append((5*i+r, 5*j+c, index, coefficient))
+        for incoming, entries in components.items():
+            outgoing = incoming - degree
+            if len(columns[incoming]) == ranks[incoming] or len(rows[outgoing]) == ranks[outgoing]:
+                continue
+            left_count = comb(len(rows[outgoing]), ranks[outgoing] + 1) * comb(
+                len(columns[outgoing]), ranks[outgoing],
+            )
+            right_count = comb(len(columns[incoming]), ranks[incoming] + 1) * comb(
+                len(rows[incoming]), ranks[incoming],
+            )
+            if left_count + right_count > 200:
+                yield None
+                return
+            for left_vector, right_vector in product(left(outgoing), right(incoming)):
+                terms = [(index, value, left_vector[row], right_vector[col])
+                         for row, col, index, value in entries
+                         if row in left_vector and col in right_vector]
+                if sum(len(l)*len(r) for _, _, l, r in terms) > 1500:
+                    yield None
+                    return
+                coefficients = [ring.zero] * len(variations)
+                for index, value, l, r in terms:
+                    coefficients[index] += value*l*r
+                yield tuple(map(normal, coefficients))
+
+    by_degree = {}
+    for arrow, r, c in product(range(3), range(5), range(5)):
+        degree = target[r] - source[c] - ARROW_WEIGHTS[arrow]
+        by_degree.setdefault(degree, []).append((arrow, r, c))
+    requirements = required_ranks(source, target)
+    deferred = False
+    for degree in sorted(requirements, key=lambda d: (-abs(d), d)):
+        if requirements[degree] <= 0:
+            continue
+        result = generic_rank_test(pairings(degree, by_degree[degree]), requirements[degree], ring)
+        if result is False:
+            return False
+        deferred |= result is None
+    return None if deferred else True
+
+
 def census():
     first = first_coefficients()
     counts = Counter()
@@ -192,7 +344,7 @@ def census():
         for ranks in cases:
             equations = rank_equations(blocks, ranks, ring, reduce)
             ideal = small_ideal(equations, zero)
-            forms_ring, normal = normal_forms(ideal)
+            forms_ring, normal = rank_normal_forms(ideal)
             if all(not normal(forms_ring.from_expr(f)) for f in determinants):
                 counts["determinant exclusions"] += 1
                 continue
@@ -207,6 +359,13 @@ def census():
                                                 variables, forms_ring, normal):
                 counts["other extension exclusions"] += 1
                 continue
+            result = second_rigidity_possible(source, target, blocks, ranks, first,
+                                              forms_ring, normal)
+            if result is False:
+                counts["second rigidity exclusions"] += 1
+                continue
+            if result is None:
+                counts["second rigidity deferred"] += 1
             survivors += 1
         if survivors:
             counts["remaining layouts"] += 1
@@ -219,7 +378,8 @@ if __name__ == "__main__":
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
         "rank lower bound exclusions": 122, "determinant exclusions": 174,
-        "other extension exclusions": 115, "remaining layouts": 102,
-        "remaining rank distributions": 297,
+        "other extension exclusions": 115, "second rigidity exclusions": 17,
+        "remaining layouts": 98, "remaining rank distributions": 280,
+        "second rigidity deferred": 235,
     }, counts
     print(dict(counts), flush=True)
