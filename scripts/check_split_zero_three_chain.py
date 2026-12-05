@@ -42,6 +42,23 @@ def main():
     top_A = s.diag(top_S*s.diag(1/t, 1/t, terminal), 0)
     top_A[4, 0] = 1
 
+    short_L = s.zeros(4)
+    short_L[1, 0] = 1
+    short_S = s.eye(4)-short_L
+    short_D = s.diag(short_L, 1)
+    upper_cases = []
+    for repeated in (root_1, root_2):
+        upper_A = s.diag(short_S*s.diag(1/t, terminal, repeated), 0)
+        upper_A[:4, 4] = s.Matrix([0, -repeated, 1, 1])
+        upper_cases.append((short_D, upper_A, 18))
+    a = 1/t
+    cubic = s.Matrix([[0, 0, a*root_1*root_2],
+                      [1, 0, -a*(root_1+root_2)-root_1*root_2],
+                      [0, 1, a+root_1+root_2]])
+    upper_A = s.diag(short_S*s.diag(a, cubic), 0)
+    upper_A[:4, 4] = short_S[:, 0]
+    upper_cases.append((short_D, upper_A, 21))
+
     extension = split_lift(W**2-V**2, U**2)
     first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(SPLIT_Q))
     field = s.QQ.frac_field(t)
@@ -57,7 +74,7 @@ def main():
     for D, A, expected in ((outgoing_D, outgoing_A, 20),
                            (incoming_D, incoming_A, 16),
                            (aligned_D, aligned_A, 21),
-                           (top_D, top_A, 19)):
+                           (top_D, top_A, 19), *upper_cases):
         incidence = over_field(contract(first, U*D + V*(identity-t*A-D) + W*A))
         left = incidence.transpose().nullspace()
         right = incidence.nullspace().transpose()
@@ -95,10 +112,6 @@ def main():
             assert s.trace(A) == starting_trace+shift
     print('Verified terminal one-way deformations at two points per direction over QQ')
 
-    short_L = s.zeros(4)
-    short_L[1, 0] = 1
-    short_S = s.eye(4)-short_L
-    short_D = s.diag(short_L, 1)
     first_root, second_root = s.Rational(1, 3), s.Integer(1)
     for vary_outer in (True, False):
         for shift in (s.Integer(0), s.Rational(1, 4)):
@@ -131,6 +144,19 @@ def main():
             traces.append(s.trace(A))
         assert traces[1]-traces[0] == half
     print('Verified the three two-way deformations at weights (1,1) over QQ')
+
+    root_block = s.Matrix([[0, -first_root*second_root], [1, first_root+second_root]])
+    for reverse in (True, False):
+        for shift in (s.Integer(0), s.Rational(1, 4)):
+            A = s.diag(short_S*s.diag(half, root_block, shift), 0)
+            if reverse:
+                A[4, 3] = 1
+            else:
+                A[:4, 4] = s.Matrix([0, -half, 1, 1])
+            B = identity-short_D-2*A
+            assert contract(first, U*short_D+V*B+W*A).rank() == 18
+            assert s.trace(A) == half+first_root+second_root+shift
+    print('Verified the two one-way deformations at weights (1,1) over QQ')
 
 
 if __name__ == '__main__':
