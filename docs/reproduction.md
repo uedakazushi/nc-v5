@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.103。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.104。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.104 の定理 `thm:split-two-three-multiplicity-one-two-two` と系 `cor:split-nonmonomial-multiplicity-one-two-two-exclusion` は両分裂商の重複度一の $(2,2)$ 型を全排除する。`python scripts/check_split_zero_three_chain.py` で最終二表示の接合階数十八と第二方向の剛性階数二十三を確認する。
 
 v0.103 の命題 `prop:split-nonmonomial-multiplicity-one-staggered-two-two-support` は両分裂商の重複度一の $(2,2)$ 型で始端の重みと両結合の支持を制限する。命題 `prop:split-nonmonomial-multiplicity-one-staggered-two-two-p` は順向き結合の重み一も排除する。交換子列と二次評価は本文で比較する。
 

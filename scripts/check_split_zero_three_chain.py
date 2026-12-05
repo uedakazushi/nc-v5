@@ -498,6 +498,33 @@ def main():
         assert s.trace(A) == 2*(first_root+second_root)+shift
     print('Verified the aligned multiplicity-one (2,2) deformation for split (1,3) over QQ')
 
+    square_first = K.row_join(split_lift(W**2-V**2, W**2)).col_join(
+        s.zeros(2, 3).row_join(SPLIT_Q)
+    )
+    square_variations = [
+        over_field(contract(square_first, arrow*identity[:, i]*identity[j, :]))
+        for arrow in (U, V, W) for i in range(5) for j in range(5)
+    ]
+    stagger_L = s.zeros(4)
+    stagger_L[1, 0] = stagger_L[3, 2] = 1
+    stagger_D = s.diag(stagger_L, 1)
+    for alpha, nu in ((root_1, root_2), (root_2, root_1)):
+        X = s.diag(alpha, alpha, nu, nu)
+        X[1, 2] = 1
+        A = s.diag((s.eye(4)-stagger_L)*X, 0)
+        A[:4, 4] = (s.eye(4)-stagger_L)[:, 0]
+        B = identity-stagger_D-t*A
+        incidence = over_field(contract(square_first, U*stagger_D+V*B+W*A))
+        left = incidence.transpose().nullspace()
+        right = incidence.nullspace().transpose()
+        assert left.shape == (7, 25) and right.shape == (25, 7)
+        columns = [
+            over_field(s.Matrix(list((left*variation*right).to_Matrix())))
+            for variation in square_variations
+        ]
+        assert DomainMatrix.hstack(*columns).rank() == 23
+    print('Verified second rigidity rank 23 for the two staggered split (2,3) forms over QQ(t)')
+
     mixed_start_D = extreme_D.copy()
     mixed_start_D[1, 3] = 1
     for shift in (s.Integer(0), s.Rational(1, 4)):
