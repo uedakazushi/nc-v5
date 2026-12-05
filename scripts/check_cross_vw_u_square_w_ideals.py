@@ -10,6 +10,7 @@ import sympy as s
 
 from check_coupled_cross_incidence import minor_evaluator, normal_forms
 from cross_multidegree import multidegree_normal_forms
+from cross_support import compatible_support, minimal_supports
 from check_coupled_cross_weight_supports import groebner
 from check_cross_vw_u_square_w import (
     candidates, first_coefficients, generic_decomposition, reflection_excludes_schur,
@@ -537,6 +538,19 @@ def census():
             if first_result is False:
                 counts["multidegree full first rigidity exclusions"] += 1
                 continue
+            nonzero_groups = [minimal_supports(reduce_grade(forms_ring.from_expr(f))
+                                                for f in determinants)]
+            nonzero_groups.extend(minimal_supports(reduce_grade(value) for value in
+                                 block_minors(entries, rank, forms_ring, normal))
+                                  for entries, rank in zip(blocks.values(), ranks) if rank)
+            raw_equations = [forms_ring.from_expr(f) for f in equations]
+            support = compatible_support(positions, nonzero_groups,
+                                         [*raw_equations, *(normal(f) for f in raw_equations)])
+            if support is False:
+                counts["support exclusions"] += 1
+                continue
+            if support is None:
+                counts["support deferred"] += 1
             if first_result is None:
                 counts["remaining first rigidity deferred"] += 1
             if result is None:
@@ -559,7 +573,8 @@ if __name__ == "__main__":
         "overlap zero-weight exclusions": 3, "multidegree rank exclusions": 1,
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
-        "remaining first rigidity deferred": 85, "remaining second rigidity deferred": 45,
-        "remaining layouts": 47, "remaining rank distributions": 103,
+        "support exclusions": 16, "remaining first rigidity deferred": 77,
+        "remaining second rigidity deferred": 43, "remaining layouts": 45,
+        "remaining rank distributions": 87,
     }, counts
     print(dict(counts), flush=True)
