@@ -885,14 +885,15 @@ source，target，三つの矢の定数基底変換で割る．その全同型�
 \begin{corollary}[線型核を持つ AS 第一 net の候補]
 \label{cor:linear-kernel-as-candidate-list}
 線型原始右核を持つ AS 第一 net は核次数 $(1,3,0)$ を持ち，
-三十五個のパラメータを持たない型，三つの一変数族，一つの二変数族のいずれかである．
+三十二個のパラメータを持たない型，三つの一変数族，一つの二変数族のいずれかである．
 残る各型での AS completion の存在は別に判定する必要がある．
 \end{corollary}
 \begin{proof}
 定理~\ref{thm:scalar-quotient-no-rigid-completion} により scalar 商の二型，
 定理~\ref{thm:cross-five-no-rigid-completion} と \ref{thm:cross-last-no-rigid-completion}
 により非分裂二直線商の $(1,2,1)$ 六型に rigid Schur completion が存在しない．
-AS completion はこの剛性条件を満たすので，合計八型を前の定理の一覧から除く．
+さらに系~\ref{cor:jordan-split-three-full-exclusions} により $(1,3,0)$ の三型を排除する．
+AS completion はこの剛性条件を満たすので，合計十一型を前の定理の一覧から除く．
 \end{proof}
 
 ここで有限個の型とは軌道の代表が自由パラメータを持たないという意味であり，
@@ -1437,4 +1438,105 @@ $R_E$ を $\ker E$ の包含とすると，階数十八のためには
 各商で $a,b$ の零・非零を分け，各層で選んだ pivot minor の分子・分母が
 非零定数または非零とした係数の単項式であることも照合する．
 すべての場合に corner の消滅は $\xi\eta=0$ を強制するため矛盾する．
+\end{proof}
+
+\begin{theorem}[二重直線商・分裂商の特異な補完の全排除]
+\label{thm:jordan-split-no-singular-completion}
+二重直線商の八型と分裂商の十型はいずれも，行列式が恒等的に零となる
+rigid Schur completion を持たない．
+\end{theorem}
+\begin{proof}
+定理~\ref{thm:no-linear-four-component-partner} により，
+第二 net $N$ の左右原始核はともに五成分が独立な二次核である．
+右核の成分空間 $E\subset S_2$ を消す双対二次形式を $\lambda$ とする．
+階数三なら $E$ は古典 net の二次核の成分空間と同値である．実際，
+命題~\ref{prop:constant-rank-four-net} の古典二次式の消去汎関数は非退化で，
+その最小分解から一次 syzygy 空間は五次元である．
+その全体が $N$ の行空間になるので，$N$ は古典 net である．
+古典 net は射影平面の全点で階数四であり，$\operatorname{rank}\Phi(K,N)=15$ である．
+後者は古典代表で計算すればよく，$K$ の矢基底変換は定数左右変換に吸収される．
+第一商が分裂または二重直線なら $\operatorname{rank}Q_N\ge8$ なので，
+block 階数下界から $\operatorname{rank}\Phi\ge23$ となる．
+$\lambda$ の階数が二なら $E=\langle u^2,v^2,uw,vw,w^2\rangle$ とでき，
+五行を持つ標準一次 syzygy 行列は非零の一次左核を持つ．
+従ってここでは $\lambda$ は階数一であり，$E$ は一点で消える全二次式の空間である．
+
+\paragraph{階数一の双対形式の被覆．}
+第二方向の剛性により，第一 net の矢安定化 Lie 代数から
+双対側に誘導される導分は $N$ に持ち上がる．
+原始核 $q$ を微分すると，$Dq$ は定数行列を $q$ に作用させたものと
+有理関数倍の $q$ の和になる．$q$ が原始で次数が一定なので後者の係数は定数である．
+従って $E$ は不変で，$\lambda$ は双対 Lie 作用の同時固有直線になる．
+全代表の矢像を線型方程式で求めると，対角作用と冪零作用に分けられる．
+対角作用の共通重み空間を冪零作用の核と交差させ，その中の階数一の形式だけを取ると，
+対応する点の全被覆は次の通りである．$e_u,e_v,e_w$ は座標点を表す．
+\[
+\begin{array}{c|l}
+ \text{第一 net の型}&\text{双対階数一の点}\\\hline
+ \text{二重直線 }1,2,3&e_w\\
+ \text{二重直線 }4,5,6,7&e_v,e_w\\
+ \text{二重直線 }8&\{w=0\}\cup\{e_w\}\\
+ \text{分裂 }\{0,0\},\{0,1\},\{0,2\},\{0,3\}&e_u,e_v\\
+ \text{分裂 }\{1,1\},\{1,2\},\{2,2\}&e_u,e_v,e_w\\
+ \text{分裂 }\{1,3\},\{2,3\}&\{v=0\}\cup\{e_v\}\\
+ \text{分裂 }\{3,3\}&\mathbb P^2
+\end{array}
+\]
+例えば混合項だけの重み空間は非零の階数一形式を含まない．
+平面上の binary quadratic の重み空間なら，その階数一部分は対応する射影直線上の点全体である．
+
+\paragraph{矩形行列と全超平面の検査．}
+基点を $[1:0:0]$ に送る座標 $(c,\alpha,\beta)$ では
+$q=(c\alpha,\alpha^2,c\beta,\alpha\beta,\beta^2)^t$ とできる．
+一次 syzygy の六行を $R$ に並べると，$N=HR$，$\ker H=\mathbb C\ell$ となる．
+この一般表示は基点の座標変換で得られるので，各チャートで同じ六行を使える．
+階数検査を両向きで行うため，
+$F=\Phi(M,R)$ または $F=\Phi(M,R^t)^t$ と置く．
+いずれも $F$ の像を $I_5\otimes H$ で圧縮した階数が incidence 階数に等しい．
+$L_F$ を $F$ の左核の基底を行に持つ行列として，
+\[
+ \operatorname{rank}\Phi(M,N)
+   =\operatorname{rank}F-5+\operatorname{rank}\bigl(L_F(I_5\otimes\ell)\bigr)
+\]
+を得る．実際，$\operatorname{im}F$ と $\mathbb C^5\otimes\ell$ の交わりが
+圧縮で失われる部分であり，後者上に制限した $L_F$ の核がその交わりである．
+
+非座標点のチャートは，二重直線では $(1,t,0)$，
+分裂では $(1,0,t)$ と，最後の型について $(1,t,k)$，$(1,t,0)$，$(0,1,t)$ を用いる．
+すべて表示したパラメータは非零とし，零の境界は他のチャートまたは座標点に入る．
+これらのチャートでは各向きで $\operatorname{rank}F\ge24$，
+または $\operatorname{rank}F=23$ かつ $L_F(I_5\otimes\ell)$ の六変数に関する係数行列が階数六である．
+用いる minor と左核基底の分母が各チャートで単元であることも検算する．
+
+座標点では $\operatorname{rank}F$ は二十二以上である．
+階数二十三では $L_F(I_5\otimes\ell)=0$，二十二ではその $2\times2$ minor の消滅が必要である．
+$\ell$ の最初の非零座標を一にする六つのチャートでこの条件を解くと，
+残る行超平面は次のものに限られる（ここでは行番号を零から数える）：
+\[
+\begin{array}{c|c|c}
+ \text{第一 net の型}&\text{基点}&\text{syzygy 行列から除く行}\\\hline
+ \text{二重直線 }1,2,4&e_w&2\\
+ \text{分裂 }\{0,0\},\{0,1\},\{1,1\}&e_u,e_v&0
+\end{array}
+\]
+いずれも残る五行の行列は一次左核を持つため，両側二次原始核に反する．
+座標点の行順は単項式順 $(u^2,uv,v^2,uw,vw,w^2)$ の syzygy 線型計算から得る．
+以上の矢像，minor，六チャートの ideal，および一次左核は
+\nolinkurl{scripts/check_jordan_split_singular.py} で厳密に照合できる．
+\end{proof}
+
+\begin{corollary}[二重直線商の二型と分裂商の一型の全排除]
+\label{cor:jordan-split-three-full-exclusions}
+二重直線商の第一・第二型と分裂商の $\{0,0\}$ 型は rigid Schur completion を持たない．
+\end{corollary}
+\begin{proof}
+特異枝は前定理で除いた．二重直線の二型では第二側の $v\partial_u,v\partial_w$，
+分裂の $\{0,0\}$ では $w\partial_u,w\partial_v$ が持ち上がる．
+従って非零の第二行列式はそれぞれ $v^5$ または $w^5$ の定数倍となる．
+その可逆係数を $I$ に正規化する．二重直線では重み $(1/2,0,1)$，
+分裂では $(1,1,0)$ の対角作用が持ち上がるため，
+残る二係数はともに重みを正に上げる．
+従って両係数の生成する作用には共通の top と socle があり，
+top から socle への非零の階数一写像が両係数と可換する．
+これは第二 net の Schur 性に反する．
 \end{proof}

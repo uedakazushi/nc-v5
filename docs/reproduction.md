@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.23。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.24。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.24 では `python scripts/check_jordan_split_singular.py` で二重直線商・分裂商の18型の矢安定化、矩形 incidence、各射影チャートの ideal と残存一次核を厳密に照合した。非零枝を全排除する三型の導分も確認した。
+LuaLaTeX/latexmk は終了コード0で、228頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.23 では `python scripts/check_four_component_partner.py` で二重直線・分裂商の8係数層の pivot、隣接拡大の制限、最終 corner の恒等式を厳密に検証した。
 LuaLaTeX/latexmk は終了コード0で、227頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
