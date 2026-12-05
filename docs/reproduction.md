@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.142。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.143。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.143 の定理 `thm:split-two-three-multiplicity-three-no-start` は、第一成分の評価の重み $-1$ を比較し、始端結合が非零なら $J=tF$ と第一方向の階数矛盾を得る。
 
 v0.142 の命題 `prop:split-two-three-multiplicity-three-start-no-top` は、重み一の右核元での $w^2$ 評価の零側成分から終端結合を制約する。
 
