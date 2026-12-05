@@ -59,6 +59,14 @@ def main():
     upper_A[:4, 4] = short_S[:, 0]
     upper_cases.append((short_D, upper_A, 21))
 
+    lower_cases = []
+    for alpha in (root_1, root_2):
+        X = s.diag(alpha, alpha, root_1, root_2)
+        X[2, 0] = X[3, 0] = 1
+        lower_A = s.diag(short_S*X, 0)
+        lower_A[:4, 4] = short_S[:, 0]
+        lower_cases.append((short_D, lower_A, 21))
+
     extension = split_lift(W**2-V**2, U**2)
     first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(SPLIT_Q))
     field = s.QQ.frac_field(t)
@@ -74,7 +82,7 @@ def main():
     for D, A, expected in ((outgoing_D, outgoing_A, 20),
                            (incoming_D, incoming_A, 16),
                            (aligned_D, aligned_A, 21),
-                           (top_D, top_A, 19), *upper_cases):
+                           (top_D, top_A, 19), *upper_cases, *lower_cases):
         incidence = over_field(contract(first, U*D + V*(identity-t*A-D) + W*A))
         left = incidence.transpose().nullspace()
         right = incidence.nullspace().transpose()
@@ -157,6 +165,17 @@ def main():
             assert contract(first, U*short_D+V*B+W*A).rank() == 18
             assert s.trace(A) == half+first_root+second_root+shift
     print('Verified the two one-way deformations at weights (1,1) over QQ')
+
+    for alpha in (s.Integer(0), s.Rational(1, 4)):
+        X = s.diag(alpha, alpha, first_root, second_root)
+        X[2, 0] = X[3, 0] = 1
+        A = s.diag(short_S*X, 0)
+        A[:4, 4] = short_S[:, 0]
+        A[4, 1] = (alpha**2-(1-2*alpha)**2)/3
+        B = identity-short_D-2*A
+        assert contract(first, U*short_D+V*B+W*A).rank() == 18
+        assert s.trace(A) == 2*alpha+first_root+second_root
+    print('Verified the two-way deformation at weights (0,0) over QQ')
 
 
 if __name__ == '__main__':

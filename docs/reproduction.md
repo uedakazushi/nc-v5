@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.80。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.81。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.81 の定理 `thm:split-zero-three-multiplicity-one-two-one-one-lower` は重み $(0,0)$ を全排除する。`python scripts/check_split_zero_three_chain.py` で順向き結合の二表示の剛性階数を有理関数体上で確認し、両方向結合の跡変形を有理数上の二点で照合する。
 
 v0.80 の定理 `thm:split-zero-three-multiplicity-one-two-one-one-upper` は重み $(1,1)$ を全排除する。`python scripts/check_split_zero_three_chain.py` で終端結合の二表示と始端結合の一表示の剛性階数を有理関数体上で確認する。一方向結合の跡変形も各方向で有理数上の二点を照合する。
 
