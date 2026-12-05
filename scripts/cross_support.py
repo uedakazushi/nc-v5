@@ -18,7 +18,7 @@ def minimal_supports(polynomials):
     return tuple(minimal)
 
 
-def compatible_support(positions, nonzero_groups, equations, budget=10000):
+def compatible_support(positions, nonzero_groups, equations, budget=10000, fixed_support=None):
     """Return false only if all scalar support patterns contradict a necessary condition."""
     equations = tuple(sorted({
         tuple(sorted(support_mask(monomial) for monomial in polynomial))
@@ -59,10 +59,13 @@ def compatible_support(positions, nonzero_groups, equations, budget=10000):
             if len(possible) == 1:
                 singleton_terms.append(possible[0])
         if not singleton_terms:
-            return True
-
-        # A valid subset must kill the sole surviving term of this equation.
-        term = min(singleton_terms, key=lambda mask: (mask.bit_count(), mask))
+            result = True if fixed_support is None else fixed_support(zeros)
+            if result is not False:
+                return result
+            term = all_edges ^ zeros
+        else:
+            # A valid subset must kill the sole surviving term of this equation.
+            term = min(singleton_terms, key=lambda mask: (mask.bit_count(), mask))
         deferred = False
         while term:
             bit = term & -term

@@ -2,19 +2,24 @@
 """Exact rank-stratum equations for the (vw, u^2 w) torus case."""
 
 from collections import Counter
+from fractions import Fraction
 from functools import lru_cache
-from itertools import combinations, product
-from math import comb, prod
+from itertools import combinations, islice, product
+from math import comb, lcm, prod
 
 import sympy as s
+from sympy.polys.matrices import DomainMatrix
 
 from check_coupled_cross_incidence import minor_evaluator, normal_forms
 from cross_multidegree import multidegree_normal_forms
 from cross_support import compatible_support, minimal_supports
+from cross_torus_support import torus_test
 from check_coupled_cross_weight_supports import groebner
 from check_cross_vw_u_square_w import (
     candidates, first_coefficients, generic_decomposition, reflection_excludes_schur,
 )
+from check_diagonal_thin_completions import second_rigidity_rank
+from check_jordanian_completion import net_schur_rank
 from check_cross_vw_u_square_w_graded import (
     ARROW_WEIGHTS, FIRST_SOURCE, FIRST_TARGET, graded_rank_cases, matching_bound, required_ranks,
 )
@@ -68,7 +73,7 @@ def small_ideal(equations, zero):
     return groebner(selected, zero.gens)
 
 
-def first_degree_zero_nonvanishing(blocks, ranks, ring, normal, final=None):
+def first_degree_zero_evaluations(blocks, ranks, ring, normal, final=None):
     """Test the independent first extension direction a1 at degree zero."""
     final = normal if final is None else final
     for entries, rank in zip(blocks.values(), ranks):
@@ -98,9 +103,11 @@ def first_degree_zero_nonvanishing(blocks, ranks, ring, normal, final=None):
                                                     selected_cols[:j] + selected_cols[j+1:])
                                         if rank else ring.one)
                             derivative += (-1)**(i+j) * value * cofactor
-                if final(derivative):
-                    return True
-    return False
+                yield final(derivative)
+
+
+def first_degree_zero_nonvanishing(blocks, ranks, ring, normal, final=None):
+    return any(first_degree_zero_evaluations(blocks, ranks, ring, normal, final))
 
 
 def projected_kernel_generators(entries, columns, rank, active, ring, normal):
@@ -429,6 +436,32 @@ def graded_rigidity_possible(source, target, blocks, ranks, first, ring, normal,
     return None if deferred else True
 
 
+def exact_torus_point(positions, values, source, target, first):
+    """Check both rigidities at the unique possible point of a fixed support."""
+    scale = lcm(*(value.denominator for value in values))
+    net = [s.zeros(5) for _ in ARROW_WEIGHTS]
+    for (r, c), value in zip(positions, values):
+        arrow = ARROW_WEIGHTS.index(target[r] - source[c])
+        net[arrow][r, c] = int(scale*value)
+    if not any((point*net[0]+net[1]+net[2]).det() for point in (1, 2, 3)):
+        return False
+    if net_schur_rank(net) != 49:
+        return False
+    coefficients = [tuple((r, c, int(value)) for (r, c), value in matrix.todok().items())
+                    for matrix in net]
+    entries = {(5*i+r, 5*j+c): s.ZZ(a*b)
+               for left, right in zip(first, coefficients)
+               for i, j, a in left for r, c, b in right}
+    incidence = DomainMatrix.from_dok(entries, (25, 25), s.ZZ)
+    if incidence.rank() != 18 or second_rigidity_rank(first, incidence) != 26:
+        return False
+    swapped = DomainMatrix.from_dok(
+        {(5*(i % 5)+i//5, 5*(j % 5)+j//5): value for (i, j), value in entries.items()},
+        (25, 25), s.ZZ,
+    )
+    return second_rigidity_rank(coefficients, swapped) == 26
+
+
 def census():
     first = first_coefficients()
     counts = Counter()
@@ -538,19 +571,43 @@ def census():
             if first_result is False:
                 counts["multidegree full first rigidity exclusions"] += 1
                 continue
-            nonzero_groups = [minimal_supports(reduce_grade(forms_ring.from_expr(f))
-                                                for f in determinants)]
-            nonzero_groups.extend(minimal_supports(reduce_grade(value) for value in
-                                 block_minors(entries, rank, forms_ring, normal))
-                                  for entries, rank in zip(blocks.values(), ranks) if rank)
+            open_polynomials = [tuple(reduce_grade(forms_ring.from_expr(f)) for f in determinants)]
+            open_polynomials.extend(tuple(reduce_grade(value) for value in
+                                     block_minors(entries, rank, forms_ring, normal))
+                                    for entries, rank in zip(blocks.values(), ranks) if rank)
+            nonzero_groups = [minimal_supports(group) for group in open_polynomials]
             raw_equations = [forms_ring.from_expr(f) for f in equations]
-            support = compatible_support(positions, nonzero_groups,
-                                         [*raw_equations, *(normal(f) for f in raw_equations)])
+            support_equations = [*raw_equations, *(normal(f) for f in raw_equations)]
+            support = compatible_support(positions, nonzero_groups, support_equations)
             if support is False:
                 counts["support exclusions"] += 1
                 continue
             if support is None:
                 counts["support deferred"] += 1
+
+            def rational_terms(polynomial):
+                return tuple((powers, Fraction(int(c.numerator), int(c.denominator)))
+                             for powers, c in polynomial.items())
+
+            derivatives = list(islice(first_degree_zero_evaluations(
+                blocks, ranks, forms_ring, normal, reduce_grade,
+            ), 257))
+            if len(derivatives) <= 256:
+                open_polynomials.append(tuple(filter(None, derivatives)))
+                nonzero_groups.append(minimal_supports(derivatives))
+
+            fixed_support = torus_test(
+                positions, [rational_terms(f) for f in support_equations],
+                [tuple(map(rational_terms, group)) for group in open_polynomials],
+                exact_point=lambda values: exact_torus_point(positions, values, source, target, first),
+            )
+            support = compatible_support(positions, nonzero_groups, support_equations,
+                                         budget=500, fixed_support=fixed_support)
+            if support is False:
+                counts["torus support exclusions"] += 1
+                continue
+            if support is None:
+                counts["torus support deferred"] += 1
             if first_result is None:
                 counts["remaining first rigidity deferred"] += 1
             if result is None:
@@ -573,8 +630,8 @@ if __name__ == "__main__":
         "overlap zero-weight exclusions": 3, "multidegree rank exclusions": 1,
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
-        "support exclusions": 16, "remaining first rigidity deferred": 77,
-        "remaining second rigidity deferred": 43, "remaining layouts": 45,
-        "remaining rank distributions": 87,
+        "support exclusions": 16, "torus support exclusions": 27, "torus support deferred": 31,
+        "remaining first rigidity deferred": 60, "remaining second rigidity deferred": 42,
+        "remaining layouts": 33, "remaining rank distributions": 60,
     }, counts
     print(dict(counts), flush=True)
