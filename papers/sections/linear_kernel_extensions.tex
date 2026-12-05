@@ -4910,3 +4910,69 @@ $X$ の三固有値は相異なり，$L b_0$ は二つの固有成分を持つ�
 接合階数十八の特殊点でもこの上界が成り立つ．
 計算は \nolinkurl{scripts/check_split_zero_three_chain.py} で再現できる．
 \end{proof}
+
+\begin{proposition}[重複度二の $(2,1)$ 型で $q=0$ の枝の制約]
+\label{prop:split-zero-three-multiplicity-two-reverse}
+分裂商の $\{0,3\}$ 型で第二行列式の $u$ の重複度が二，
+零側の Jordan 型が $(2,1)$ であるとする．
+命題~\ref{prop:split-zero-three-multiplicity-two-short-chain} の記法で
+$q=0$ かつ $LP=0$ の rigid Schur completion は存在しない．
+\end{proposition}
+\begin{proof}
+定理~\ref{thm:split-zero-three-multiplicity-two-one-way-exclusion} により $P\ne0$ としてよい．
+$t\ne0,\pm1$，$H(1,t)\ne0$ とし，$V_*=J-tF$ と置く．
+$N_u+Z=I$ に正規化し，$D_1=(I+J)^{-1}$ と書くと，
+交換子像は零側にあり，$[X,L]$ の像と $P$ の像で張られる．
+実際，零側の対角 block では $LXL=0$ を用い，
+上右 block は $LP=0$ により $PD_1$ となる．
+一側の対角 block は $J,F$ が可換であるため零となる．
+この交換子像を $H_0\subset E_0$ と書く．
+第一成分の評価はすべて零側にあり，$J,F$ に依存しない．
+第二成分 $u^2$ の評価は一側の座標を $D_1^{-2}$ 倍すれば
+右核の一側への射影 $Y$ に等しい．
+
+$V_*\ne0$ なら $J,F$ はともに $V_*$ の倍数である．
+$F\mapsto F+sV_*$，$J\mapsto J+tsV_*$ と動かす．
+分離した pencil の正規化で $N_v$ の全 block は固定されるので $Y$ は変わらない．
+また $H_0$ と第一成分の接合像も固定されるため接合階数は十八に留まる．
+この変形では $J,F$ の $V_*$ に対する係数が変わる．
+pencil の二つの primary 空間を保つ同型は，一側の $J,F,V_*$ を同時共役するので，
+この係数を変えられない．従って変形は第二方向の剛性に反する．
+よって $V_*=0$ が必要である．
+
+この場合，$\ker\delta_C$ の第二成分への射影は純粋な零側の
+$K_0=\ker(I-tX)$ に等しい．
+実際，第一成分の接合像と交換子像は零側にあり，
+第二成分の接合列は一側への射影だからである．
+$uw$ の評価は $K_0$ 上で $(t^{-1}Lx,0)$ となる．
+これが接写像に非零の値を与えるためには，
+ある $x\in K_0$ に対して $Lx$ が鎖の終端 $b_1$ の非零倍となり，
+かつ $b_1$ が接合余核で非零でなければならない．
+交換子の零側成分 $[X,L]x=(X-t^{-1})Lx$ から，
+$(X-t^{-1})b_1$ は接合余核で零である．
+重み一の空間 $U^{(1)}$ は $L$ に殺され，
+第一成分の評価はそこでは $f_t(X)$（$f_t(z)=z^2-(1-tz)^2$）になる．
+従って命題~\ref{prop:split-zero-three-multiplicity-two-short-chain} と同じ商の議論により，
+短い鎖は重み一で，$X|_{U^{(1)}}$ は $f_t$ の二根を固有値に持つ．
+重み零の固有値は $Lx\ne0$ から $a=1/t$ である．
+また $b_1$ は固有ベクトルではない．そうなら $(X-a)b_1$ が $b_1$ の非零倍になるためである．
+
+このとき $K_0=\mathbb C b_0$ であり，$\beta_v=1+\dim Y$ である．
+第二成分の像だけで次元 $\dim Y$ を持ち，
+$\gamma=\beta_v-c$ より $c\le1$ となる．
+$H_0$ は $(X-a)b_1\ne0$ を含むので，
+$H_0=\operatorname{im}P=\mathbb C(X-a)b_1$ となる．
+もし $F=0$ なら $J=0$ であり，$\ker P$ に像を持つ非零写像を一側だけに置けば
+Schur 性に反する．また $P$ が $\ker F$ を殺すなら $F$ を一側だけに置いても同様である．
+従って $F$ は長さ二の鎖を持ち，$P$ はその下段から重み一の $H_0$ への非零写像である．
+上段の重みは二なので $P$ は上段を殺す．
+
+$E_0$ の固有基底を取り，
+$X=\operatorname{diag}(a,\alpha,\beta)$，$Lb_0=(0,1,1)^t$ とする
+（$\alpha,\beta$ は $f_t$ の二根）．
+一側の鎖を取り直せば $F=\left(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\right)$，
+$J=tF$，$P=(0\ \ (X-a)Lb_0)$ となる．
+この表示の接合階数は十八，第二方向の剛性階数は $\mathbb Q(t)$ 上で十六である．
+階数十八の特殊点でもこの上界が成り立つ．
+計算は \nolinkurl{scripts/check_split_zero_three_chain.py} で再現できる．
+\end{proof}
