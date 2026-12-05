@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.46。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.47。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.47 の重みの排除は命題 `prop:double-line-eighth-length-three-weights` による。交換子像と接合像を鎖基底で比較し、重み三の場合は $Gd$ と $Gb_1$ の列から跡が変わる変形を得る。右核三次元枝の鎖座標を訂正し、残る二つの根の表示の非零冪零自己準同型を行列で照合した。論文を latexmk でビルドし、269ページの PDF と SyncTeX を生成した。最終ログに警告、組版のはみ出し・不足、欠落文字はない。
 
 v0.46 では `python scripts/check_double_line_eighth.py` で第8型の単根・平方零枝の三つの跡が変わる族を検算した。最終の同一重み十表示とずれた重み二表示では、第二方向の剛性階数を有理関数体 QQ(t) 上で照合した。一般の排除は命題 `prop:double-line-eighth-squarezero-kernel-exclusion` と定理 `thm:double-line-eighth-squarezero-exclusion` による。
 
