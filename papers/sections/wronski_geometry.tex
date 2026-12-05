@@ -1,0 +1,165 @@
+% !TeX root = ../nc-v5.tex
+\section{Grassmann 方向の有限 Wronski 表示と半古典的な不安定 locus}
+\label{sec:wronski-geometry}
+
+第~\ref{sec:determinant-geometry} 節の pencil を，さらに十一個の座標と有限個の
+選択へ移す．ここでは既知の Wronski 写像の幾何を本稿の $F_{10}$ 成分と結び付ける．
+Wronski 写像の有限平坦性，次数，重根と Schubert 条件の関係は
+\cite[Theorem 1.1, Proposition 2.1, Theorem 2.5, Corollary 2.6]{Purbhoo2010}
+で確認できる．これらの一般結果を新規と主張しない．
+本節は Grassmann 型の\emph{Poisson データ}の分類であり，
+実際の量子化代数の大域モジュライをこの有限被覆と同定するものではない．
+
+\subsection{二元十次形式上の次数四十二の有限自由表示}
+
+$E=F_6$，$X=\Gr(2,E)$ とし，その Pl\"ucker アフィン錐を $C_X$ と書く．
+\[
+ \mathcal W:\wedge^2E\longrightarrow F_{10},\qquad
+ \mathcal W(f\wedge g)=\frac16(f_xg_y-f_yg_x)
+\]
+と定める．この写像は $\SL_2$ 同変であり，既約分解
+$\wedge^2F_6=F_{10}\oplus F_6\oplus F_2$ の最初の射影の非零 scalar 倍である．
+本節ではこの式で $F_{10}$ 座標の scalar を固定する．
+
+\begin{proposition}[Grassmann 方向の有限表示]
+\label{prop:wronski-finite-free}
+写像 $\mathcal W:C_X\to F_{10}$ は階数四十二の有限自由写像である．
+より正確に，$S=\Sym(F_{10}^*)$ とすると，$C_X$ の座標環は graded $S$ 加群として
+\begin{equation}\label{eq:wronski-free-module}
+ \mathbb C[C_X]\simeq
+ S\oplus S(-1)^{10}\oplus S(-2)^{20}\oplus S(-3)^{10}\oplus S(-4)
+\end{equation}
+と同型である．この加群同型は標準的な代数の直積分解ではない．
+任意の二元十次形式に対する scheme fiber の長さは四十二であり，
+一般の fiber は相異なる四十二点からなる．
+\end{proposition}
+\begin{proof}
+独立な $f,g$ に対して Wronskian は零にならない．実際，アフィン座標では
+$fg'-f'g=0$ なら $(f/g)'=0$ となり，標数零では $f/g$ は定数である．
+従って $\mathcal W$ は射影的な射 $X\to\mathbb P(F_{10})$ を定め，
+$\mathcal W^*\mathcal O(1)=\mathcal O_X(1)$ は ample である．
+正次元 fiber 内の曲線ではこの束の次数が零になってしまうので，射は有限である．
+両辺の次元が十であることから全射でもある．
+
+錐の座標環 $R_X$ では，十一個の Wronski 座標の共通零点は頂点だけである．
+従ってこれらは homogeneous system of parameters であり，
+$S\hookrightarrow R_X$ は有限な拡大である．Pl\"ucker 座標環の
+Cohen--Macaulay 性から，この parameter 系は regular sequence になる．
+ここで必要な Cohen--Macaulay 性は，Pl\"ucker 埋め込みの射影正規性と
+$H^i(X,\mathcal O_X(n))=0$ $(0<i<10,\ n\in\mathbb Z)$ からも得られる．
+後者は $\omega_X=\mathcal O_X(-7)$，Kodaira 消滅と Serre 双対による．
+
+Schur 加群の次元公式から
+\[
+ \dim(R_X)_d=\frac{(d+6)!(d+5)!}{6!\,5!\,(d+1)!\,d!},\qquad
+ H_{R_X}(t)=\frac{1+10t+20t^2+10t^3+t^4}{(1-t)^{11}}
+\]
+である．従って parameter 系で割った商の Hilbert 級数は分子に等しい．
+その斉次基底を持ち上げると，graded Nakayama により
+式~\eqref{eq:wronski-free-module}の右辺から $R_X$ への全射を得る．
+両辺の Hilbert 級数が同じなので核は零である．
+自由階数は $1+10+20+10+1=42$ である．
+標数零の有限写像は一般点で分離的なので，一般 fiber は被約である．
+\end{proof}
+
+従って，Grassmann 型の Poisson 構造では $F_{10}$ 成分を固定した後に残る
+$F_6\oplus F_2$ 成分は，scheme の長さで四十二個の有限な選択である．
+この主張を Jacobi 錐全体へ拡張してはならない．Conic 成分の $F_{10}$ 成分は
+恒等的に零であり，全 Jacobi 錐から $F_{10}$ への射は有限ではない．
+また $\mathcal W^{-1}(0)$ は頂点に支持される長さ四十二の fiber であり，
+第~\ref{sec:jacobi-scheme} 節の長さ三百八十五の nilradical とは別の対象である．
+
+\subsection{安定性と三つの被約不安定成分}
+
+$L=\langle f,g\rangle\in X$ とし，$p\in\mathbb P^1$ での vanishing sequence を
+$a_p<b_p$ と書く．基点も含めた消滅次数なので，$0\le a_p<b_p\le6$ である．
+局所座標で先頭次数を異ならせた基底を選ぶと，先頭係数に $b_p-a_p\ne0$ が現れ，
+\begin{equation}\label{eq:wronski-vanishing-sequence}
+ \operatorname{ord}_p\mathcal W(L)=a_p+b_p-1
+\end{equation}
+となる．
+
+\begin{proposition}[半古典的な安定性の判定]
+\label{prop:pencil-stability-wronski}
+Pl\"ucker 線型化について $L$ が $\SL_2$ 安定，半安定であるための必要十分条件は，
+それぞれ全ての $p$ について
+\[
+ a_p+b_p<6,\qquad a_p+b_p\le6
+\]
+となることである．これは二元十次形式 $\mathcal W(L)$ の安定性，半安定性と一致する．
+Grassmann 錐内の被約 nullcone は正確に三つの既約成分を持ち，各成分は六次元である．
+それらの一般点での不安定な vanishing sequence は
+\begin{equation}\label{eq:pencil-nullcone-types}
+ (1,6),\qquad(2,5),\qquad(3,4)
+\end{equation}
+である．非零の不安定 pencil には，不安定性を与える点 $p$ が一意に存在する．
+\end{proposition}
+\begin{proof}
+$p$ を $y=0$ とし，その消滅次数に適合した echelon 基底を取る．
+$\lambda(t)=\operatorname{diag}(t^{-1},t)$ に対する
+$f\wedge g$ の最小重みは $2(a_p+b_p)-12$ である．
+$\SL_2$ の一径数群は共役と正の冪を除けばこの形なので，
+Hilbert--Mumford 判定から前半を得る．二元十次形式に対する重みは
+式~\eqref{eq:wronski-vanishing-sequence}により同じ条件になる．
+
+固定した $p$ で $a_p\ge a,b_p\ge b$ という条件は Schubert variety であり，
+その余次元は $a+b-1$ である．$a+b\ge7$ を満たす最小の組は
+式~\eqref{eq:pencil-nullcone-types}の三つで，各々の Schubert variety は四次元である．
+これを $p\in\mathbb P^1$ 上で動かす incidence は，Schubert variety を fiber とする
+五次元の既約な射影的 family である．
+不安定な点が二つあれば，十次の非零 Wronskian に六重以上の根が二つできるので矛盾する．
+従って各 incidence の像は五次元である．三つの exact vanishing sequence は
+それぞれ実現でき，点 $p$ の一意性から一方の一般点は他方の像に属さない．
+よって射影的な被約不安定 locus はこの三つの既約成分からなり，
+アフィン錐では各次元が六になる．
+\end{proof}
+
+ここで被約という限定は必要である．固定した $p$ における
+$\operatorname{ord}_p\mathcal W\ge6$ を\emph{方程式として}課すと，
+その scheme cycle は
+\begin{equation}\label{eq:wronski-sixfold-cycle}
+ 5[\Omega_{(5,1)}(p)]+9[\Omega_{(4,2)}(p)]+5[\Omega_{(3,3)}(p)]
+\end{equation}
+となる \cite[Corollary 2.6]{Purbhoo2010}．
+係数は対応する形の standard Young tableaux の個数である．
+これは固定重根条件の重複度であり，全不変式の ideal で定まる
+scheme-theoretic nullcone の重複度を計算した主張ではない．
+
+\begin{corollary}[一般の六重根 fiber の六点]
+\label{cor:wronski-sixfold-fiber}
+一般の二元十次形式 $\ell^6h_4$ に対する射影的 Wronski fiber は，
+次の六点からなる零次元 scheme である．$p$ は $\ell=0$ の点とする．
+\[
+\begin{array}{c|c|c|c}
+ (a_p,b_p)&\text{Schubert shape}&\text{幾何学的な点の数}
+   &\text{各点での局所長さ}\\\hline
+ (1,6)&(5,1)&1&5\\
+ (2,5)&(4,2)&3&9\\
+ (3,4)&(3,3)&2&5
+\end{array}
+\]
+従って scheme fiber の長さは $1\cdot5+3\cdot9+2\cdot5=42$ である．
+「一般」はこの六重根 stratum 内の稠密開集合を意味する．
+単に $h_4$ が square-free で $\ell$ と互いに素である全ての場合を主張しない．
+\end{corollary}
+\begin{proof}
+固定した $p$ に対する各被約 Schubert variety から
+$\mathbb P(F_4)$ への射 $L\mapsto\mathcal W(L)/\ell^6$ は有限全射である．
+その次数は，長方形 $(5,5)$ からそれぞれ $(5,1),(4,2),(3,3)$ を除いた
+skew shape の standard Young tableaux の個数であり，順に $1,3,2$ である
+\cite[Theorem 2.5]{Purbhoo2010}．標数零なので，稠密開集合上でこれらの
+被約な有限被覆はそれぞれこの数の相異なる点を持つ．
+二つの Schubert 成分の交点では vanishing sequence が各々の下界を同時に満たし，
+Wronskian の $p$ での消滅次数は七以上になる．従って六重根がちょうど六重である
+一般 fiber では三つの成分は交わらない．式~\eqref{eq:wronski-sixfold-cycle}の
+一般点での重複度 $5,9,5$ と generic flatness から，各点の局所長さを得る．
+\end{proof}
+
+\begin{remark}\label{rem:wronski-quantization-scope}
+本節の nullcone は古典点の Poisson 表現に対する $\SL_2$ の nullcone である．
+四重テンソル空間の $G_{\mathrm s}$ 商の fiber と，そのまま同一視していない．
+形式分類の同値の同変性と代数化を追加せずに，三つの半古典成分から
+実際のテンソル成分の次元や個数を推論してはならない．
+ただし，第一関係の行列式の逆補正，Wronski 表示，消滅次数という三段階により，
+Grassmann 方向の有限パラメーターと不安定な方向の探索範囲は明示できる．
+\end{remark}

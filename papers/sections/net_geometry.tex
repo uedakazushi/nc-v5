@@ -1,0 +1,155 @@
+% !TeX root = ../nc-v5.tex
+\section{一定階数の第一 net による古典型の有限認識}
+\label{sec:net-geometry}
+
+第一 net が射影平面上で階数四を保つ場合には，交代性を仮定せずに
+古典型を認識できる．交代 $5\times5$ net の一定階数 locus が一軌道であることは
+\cite[Proposition 1]{ManivelMezzetti2005} に示されており，一般の一定階数四の
+行列の分類は \cite[Theorem 1, Section 4.2]{ManivelMiroRoig2024} に含まれる．
+以下では，必要な $5\times5$ の場合を自己完結に証明し，
+定理~\ref{thm:classical-net-unique-completion} と組み合わせて
+AS 分類の一つの部分を完全に決める．行列の分類自体を新規結果とはしない．
+
+\subsection{交代性を仮定しない一定階数の分類}
+
+$P=\kk[z_0,z_1,z_2]$ と置き，$M(z)$ を三変数の一次式を成分とする
+$5\times5$ 行列とする．同値は左右の定数基底変換と三変数の線型変換を意味する．
+
+\begin{proposition}[一定階数四の net]
+\label{prop:constant-rank-four-net}
+次の二条件は同値である：
+\begin{enumerate}
+\item 任意の $[z]\in\mathbb P^2$ で $\rank M(z)=4$．
+\item $M$ は式~\eqref{eq:first-relation-net} の古典 net $M_0$ と同値である．
+\end{enumerate}
+特に第一条件だけから，適切な左右の基底により $M$ を交代行列にできる．
+\end{proposition}
+\begin{proof}
+第一条件を仮定する．束の写像
+\[
+ M:\mathcal O_{\mathbb P^2}(-1)^5\longrightarrow
+            \mathcal O_{\mathbb P^2}^5
+\]
+の核と余核は直線束である．これらを $\mathcal O(k),\mathcal O(c)$ と書くと，
+Chern character の一次，二次部分から
+\[
+ c=k+5,\qquad c^2=k^2-5
+\]
+を得る．従って $k=-3,c=2$ であり，$-2$ を twist すると完全列
+\begin{equation}\label{eq:constant-rank-net-sheaf-resolution}
+ 0\longrightarrow\mathcal O(-5)\longrightarrow\mathcal O(-3)^5
+ \xrightarrow{M}\mathcal O(-2)^5\xrightarrow{q}\mathcal O
+ \longrightarrow0
+\end{equation}
+を得る．$q=(q_1,\ldots,q_5)$ は共通零点を持たない二次式の組である．
+
+ここで sheaf の完全性だけから graded module の完全性を推論しない．
+$\mathcal E=\im M=\ker q$ とすると
+\[
+ 0\longrightarrow\mathcal O(-5)\longrightarrow\mathcal O(-3)^5
+    \longrightarrow\mathcal E\longrightarrow0
+\]
+であり，$H^1(\mathbb P^2,\mathcal O(n-5))=0$ は全ての整数 $n$ で成り立つ．
+従って全ての twist の大域切断を取ると，$\mathcal O(-2)^5$ の項でも完全性が
+保たれる．左の二項での完全性には大域切断の左完全性を用いればよい．
+よって $J=(q_1,\ldots,q_5)$ に対して
+\begin{equation}\label{eq:constant-rank-net-free-resolution}
+ 0\longrightarrow P(-5)\longrightarrow P(-3)^5
+ \xrightarrow{M}P(-2)^5\xrightarrow{q}P\longrightarrow P/J
+ \longrightarrow0
+\end{equation}
+は graded free resolution である．全微分の成分は正次数なので最小である．
+$q_i$ に共通零点がないことから $P/J$ は Artin 代数であり，Hilbert 級数は
+\[
+ H_{P/J}(t)=\frac{1-5t^2+5t^3-t^5}{(1-t)^3}=1+3t+t^2
+\]
+となる．
+
+三変数の Koszul 複体では最上 homology は socle に一致するので，
+$\operatorname{Tor}_3^P(P/J,\kk)_d\simeq
+\operatorname{soc}(P/J)_{d-3}$ である．
+最小分解~\eqref{eq:constant-rank-net-free-resolution} の最終項から，
+socle は二次の一次元だけである．従って積
+\[
+ (P/J)_1\otimes(P/J)_1\longrightarrow(P/J)_2\simeq\kk
+\]
+は非退化な対称双線型形式である．実際，その radical にある非零な一次の元は
+一次の socle を与えてしまう．三次以上は零なので，この積が graded algebra 全体を
+決める．複素数体上の非退化な三変数対称形式は線型変換で互いに同値であり，
+$P/J$ の graded 同型類は唯一である．
+
+古典行列については，既に得た
+\[
+ \operatorname{adj}(M_0)=64qq^t,\qquad
+ q=(z_0^2,2z_0z_1,2z_0z_2+z_1^2,2z_1z_2,z_2^2)^t
+\]
+を用いる．$q$ の成分に共通の射影零点はないので，$M_0$ は至る所階数四である．
+従って $M_0$ についても上記の最小分解が成り立つ．唯一の Artin 代数の
+最小 graded free resolution は基底変換を除いて一意なので，$M$ と $M_0$ は
+左右の定数基底変換と三変数の線型変換で一致する．逆は $M_0$ の一定階数から従う．
+\end{proof}
+
+\subsection{四次 minor の有限判定と AS completion}
+
+$M$ の全 $4\times4$ minor を，十五個の四次単項式に関する係数で並べた
+$15\times25$ 行列を $C_4(M)$ と書く．符号を付けて adjugate の成分を使っても
+階数は変わらない．
+
+\begin{corollary}[古典第一関係の有限認識]
+\label{cor:classical-net-finite-recognition}
+任意の $5\times5$ net $M$ に対して，次は同値である：
+\begin{enumerate}
+\item $M$ は古典第一 net と同値である．
+\item $\det M$ は恒等的に零であり，$\rank C_4(M)=15$ である．
+\end{enumerate}
+従って古典第一関係は，二十一個の行列式係数の消滅と，一つの有限行列の
+最大階数条件によって認識できる．この条件を満たす第一関係の標準 AS completion は
+存在し，同型類は古典型の一つだけであり，左右 Noetherian である．
+\end{corollary}
+\begin{proof}
+第二条件なら，四次 minor が $P_4$ 全体を張るので共通の射影零点を持たない．
+従って至る所 $\rank M\ge4$ であり，$\det M=0$ と合わせて階数は正確に四である．
+命題~\ref{prop:constant-rank-four-net} が適用できる．
+逆に古典点では，adjugate の成分は $64q_iq_j$ であり，
+命題~\ref{prop:net-determinant-coordinate} の証明で
+$\Sym^2\langle q_1,\ldots,q_5\rangle\to P_4$ が同型であることを示した．
+従って $C_4(M_0)$ の階数は十五である．これらの条件は左右の基底変換と
+変数変換で不変である．completion の存在は古典モデルから，一意性は
+定理~\ref{thm:classical-net-unique-completion} から従う．
+\end{proof}
+
+\begin{corollary}[非古典型の第一 net に必要な退化]
+\label{cor:nonclassical-net-rank-drop}
+非古典的な標準 AS 代数の第一 net $M$ について，次のいずれかが成り立つ：
+\begin{enumerate}
+\item $\det M\ne0$．
+\item $\det M=0$ であり，ある $[z]\in\mathbb P^2$ で $\rank M(z)\le3$．
+\end{enumerate}
+特に Jordanian 軌道閉包の不安定部分に AS 点があるなら，その第一 net は
+系~\ref{cor:classical-net-finite-recognition} の有限判定を満たさない．
+\end{corollary}
+\begin{proof}
+いずれも系~\ref{cor:classical-net-finite-recognition} の対偶である．
+最後の主張では古典テンソルが特殊線型群に関して半安定であること
+（補題~\ref{lem:classical-sl-orbit-closed}）を併せて用いる．
+\end{proof}
+
+\begin{remark}
+一定階数と一般点での階数を区別する必要がある．例えば
+\[
+ M_{\mathrm{drop}}=
+ \begin{pmatrix}
+ -z_2&-z_2&0&0&0\\
+ z_1&0&-z_2&0&-z_0\\
+ 0&z_0&0&-z_2&z_1\\
+ 0&0&z_0&z_1&0\\
+ 0&0&0&0&z_2
+ \end{pmatrix}
+\]
+は $\det M_{\mathrm{drop}}=0$，一般点で階数四であり，関係包含も単射であるが，
+$z_2=0$ 上で階数が三以下になる．この行列の五列は
+$(z_0z_1,z_0z_2,z_1z_2,z_2^2,z_0^2-z_1^2)$ の線型 syzygy であり，
+四次 minor の張る空間は十次元である．この例に AS completion があるとは
+主張しない．\texttt{scripts/check\_net\_geometry.py} は有限認識行列とこの例を
+有理数上で再現する．
+\end{remark}

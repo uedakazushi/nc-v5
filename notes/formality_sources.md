@@ -1,8 +1,8 @@
 # nc-v5：形式分類・代数的実現・成分の出典
 
-2026-12-05 / v0.4。一次本文確認日：2026-12-05。
+2026-12-05 / v0.5。一次本文確認日：2026-12-05。
 
-主稿の形式比較は `papers/sections/formal_as.tex` と `papers/sections/formal_poisson.tex`、局所AS族と有限jet近似は `grassmann_construction.tex`、実際の複素繊維と代数成分は `algebraic_components.tex` を参照する。基本的なhelix・Poisson文献と新しい書誌は [literature.md](literature.md) にまとめる。本ノートは各段階の仮定と射の規約を保持し、形式分類、局所Noetherian AS族、Artin近似、stable Noetherian性とvery generalな複素繊維を区別する。一般理論は既知で、V5への具体的適用と帰結の新規性は未確認。全AS locusの大域分類の完成は主張しない。
+主稿の形式比較は `papers/sections/formal_as.tex` と `papers/sections/formal_poisson.tex`、局所AS族と有限jet近似は `grassmann_construction.tex`、実際の複素繊維と代数成分は `algebraic_components.tex` を参照する。基本的なhelix・Poisson文献と新しい書誌は [literature.md](literature.md) にまとめる。本ノートは各段階の仮定と射の規約を保持し、形式分類、局所Noetherian AS族、Artin近似、stable Noetherian性とvery generalな複素繊維を区別する。古典GIT fiberの正のAS証明書は `serre_obstruction.tex`、半古典pencilの有限写像と不安定成分は `wronski_geometry.tex` にあり、両者の範囲も区別する。一般理論は既知で、V5への具体的適用と帰結の新規性は未確認。全AS locusの大域分類の完成は主張しない。
 
 ## 1. 証明に必要な比較
 
@@ -26,6 +26,8 @@
 | 任意の体拡大 | Rogalski 2021, Theorem 6.3 | 局所有限N-graded、right Noetherian、homologically smoothな折り畳みのstable Noetherian性。左側は反対代数。 |
 | 非常に一般の複素繊維 | 可算体への降下と上記stable Noetherian性 | 古典を通る各成分、または近似曲線上で、可算個の真の閉集合を除いた実際の複素AS点。 |
 | 形式近傍から代数成分へ | Schlessinger 1968, Proposition 2.9 と有限型局所環のexcellent性 | 古典軌道方向102次元との形式積、古典を通る代数成分113/104。 |
+| 古典と同じGIT商を持つ複素点 | Luna §I.1、局所AS定理、有限体拡大と忠実降下 | 閉rank locus内の古典GIT fiberの全複素点でNoetherian AS。有限不変式の具体的生成系は未計算。 |
+
 
 この鎖は `C(B^cl)[1] ≃ Γ(∧^{•+1}T_X)` を dg Lie のホモトピー圏で与える。後者は次数 `−1,0,1,2` に `(C, sl_2, C^21, C^23)` を持ち、微分零、括弧は Schouten 括弧である。詳細な証明を本ノートに重複させない。
 
@@ -129,6 +131,14 @@ Corollary `cor:first-order-integrability` は、一次類が二次の延長を�
 
 `thm:local-noetherian-as` は、古典を特殊繊維とする可換Noetherian局所環 `(R,m)` 上のexact rank tensorについて、相対Koszul・AS性と左右Noetherian性を得る。有限自由bar複体の単位除去にはArtin nilpotenceが不要である。Noetherian性には、完備化後の `gr_m A=A_cl⊗gr_m R` と固定した正次数内での逐次持上げを用い、忠実平坦性で元の局所環へ降下する。従って `Spec O_(D,wcl)` の全一般化で実際のAS代数を得る。これは局所環上の結論であり、共通の一つの有限型開近傍の全複素閉点を含む主張ではない。
 
+### 古典GIT fiberの全複素点でのAS性
+
+`serre_obstruction.tex` の `prop:classical-orbit-generization-as` は、閉rank locus内の複素tensor `w` について、古典点が `Gs·w` の閉包に属すれば `A_w` は左右Noetherian ASとなることを示す。閉包の古典点の局所環に上の定理を適用する。一般点が元の `w` と同型になることは、有限型のorbit mapのfiberの閉点から**有限**関数体拡大を取って保証する。Noetherian性の保存には有限中央拡大を使い、元の複素点への帰還には忠実な体拡大による降下を使う。この証明は全形式解の代数化を必要としない。
+
+Luna §I.1によるaffine reductive quotientの唯一の閉軌道を用いると、`cor:classical-git-fiber-as` の有限不変式による十分条件を得る。古典の `Gs=SL5×SL3×SL5×SL7` 商fiberと閉rank locusの交わりでは**全複素点**がASとなる。不変式の有限生成は既知だが、具体的な生成系の計算は未了である。全非定数斉次不変式の次数は中心の作用から105の倍数となる。
+
+`cor:classical-git-fiber-grassmann` は大成分上の同fiberの局所次元下限104とJordanian閉包内での上限103から、Jordanian閉包外の実際のAS点も存在すると示す。半古典pencilのnullconeとの同変な同一視をこの次元比較に使っていない。
+
 ### 有限jetを保つ曲線とvery generalな複素AS
 
 `thm:algebraic-curve-approximation` はArtin近似により、任意の指定有限jetを保つ代数的曲線と、その局所環上のAS族を与える。形式テンソルの全係数を含む可算代数閉部分体 `k⊂C` を取れば、この近似をk上で行える。これは既に得た形式解を小さい体へ降下する操作であり、formalityを最初からk上で構成したとは主張しない。
@@ -153,12 +163,23 @@ Corollary `cor:first-order-integrability` は、一次類が二次の延長を�
 
 formality による Jacobi miniversal base の同定は存在定理である。任意に選んだ determinant 座標で全次数の定義式がそのまま公開された23 Jacobi 式になる、という具体的な座標同一性までは主張しない。
 
-二つのnetへの大域還元は `global_recognition.tex` の `thm:global-pair-classification` が与える。五次元Rと十次元Sの七次元overlapから第四因子を復元し、標準AS代数の添字付き同型類を有限threadの同型類で決定する。二つの5次正方netの150係数と `rank(ΣM_j⊗N_j)=18` による有限incidenceで表せる。`completion_classification.tex` は任意のAS completionの剛性と固定第一netの有限性、古典第一netの大域一意性を示す。`as_recognition.tex` はAS性をthreadの3-RI性と同定し、可算個の有限行列の開条件に翻訳する。全incidence点がASであることや、有限段階での判定可能性は結論していない。
+二つのnetへの大域還元は `global_recognition.tex` の `thm:global-pair-classification` が与える。五次元Rと十次元Sの七次元overlapから第四因子を復元し、標準AS代数の添字付き同型類を有限threadの同型類で決定する。二つの5次正方netの150係数と `rank(ΣM_j⊗N_j)=18` による有限incidenceで表せる。`completion_classification.tex` は任意のAS completionの剛性と固定第一netの有限性、古典第一netの大域一意性を示す。`as_recognition.tex` はAS性をthreadの3-RI性と同定し、可算個の有限行列の開条件に翻訳する。`jordanian_completion.tex` は古典・非零Jordanian第一netで全rigid Schur completionの一意性を証明する。`serre_obstruction.tex` のterminal corner比較を合わせると、この二つのfiberでは小さい複体 `1→25→50→49` のrank `(1,24,26)`、第一Serre条件U1、AS性が同値となる。一般の第一netで有限段階が十分かは未解決である。明示的34項tensorはfull incidenceに属し第一netも古典だが、overlap `(7,6,3,5)` で二次Frobenius条件を失い、非ASとなる。二次Frobenius locus内の非Koszul反例とはしていない。
+
+`net_geometry.tex` は任意の5次正方線型netがP2上の全点でrank4なら古典netであることを既知の行列幾何に位置付け、直接証明する。有限条件 `det M≡0` と四次minor係数rank15によって古典第一netを認識できる。全AS第一netが一定階数であるとの主張は含まない。
+
+### 半古典Wronski幾何と同変性の未解決点
+
+`wronski_geometry.tex` は `cone Gr(2,F6)→F10` を有限自由次数42のWronski写像として記述する。Purbhooの既知結果とHilbert級数から自由加群の次数を `(0,1^10,2^20,3^10,4)` と決める。pencilのvanishing sequenceを `(a_p,b_p)` とすると不安定性はあるpで `a_p+b_p>6` と同値であり、最小型 `(1,6),(2,5),(3,4)` の三つの被約成分が各affine次元6となる。
+
+固定点pでの六重根条件はSchubert cycleに重複度 `(5,9,5)` を持つ。一般の `ℓ^6h4` のfiberでは対応する被約点の数が `(1,3,2)`、局所長さが各 `(5,9,5)` となり、総長さは42である。六重根stratum内の稠密開集合での記述であって、square-freeな残り四根を持つ全点の主張ではない。Wronski零fiberの長さ42や六重根条件の重複度を、Jacobi nilradicalの長さ385または不変式nullconeのscheme重複度と同一視しない。
+
+既存のSchlessingerによるhull同型はpointedかつ非標準的であり、古典安定化群全体の代数的作用に関する同変同型を与えてはいない。従ってPoisson表現の上の三成分から、実際のtensor GIT fiberの成分数や次元107を推論できない。同変な形式比較と適切な代数化を追加して初めてこの比較が可能となる。古典GIT fiberの全点AS性とその非Jordanian点の存在は、前節の独立した証明で確保されている。
 
 ## 7. 今後の一次資料・先行性確認
 
 1. V5へのformality適用、自然Jacobi miniversal base、全radicalと頂点の有限長nilradicalが既に明記された文献の有無。
 2. Loginov–Orlovのminifold論文本文との重複。2026-12-05の再確認でも本文を取得できていないため、[literature.md](literature.md) と同じくabstract-onlyを維持し、本文の未確認定理を証明の入力にしない。
 3. 全Artin tensor/AS比較、traceとKの処理、第一関係netの局所座標、二つのnetによる大域還元とcompletionの局所一意性の既出性。
-4. 局所Noetherian AS族、任意有限jetの近似、very generalな実際の複素AS、113/104次元成分、一般Grassmann型HH=(1,0,8,13)の先行性。
-5. 全形式変形の代数化や明示的quantum determinantの構成、古典点外の成分、標識を忘れた全同値関係。今回得た一般点の構成を全AS locusの完全分類とは扱わない。
+4. 局所Noetherian AS族、任意有限jetの近似、very generalな実際の複素AS、113/104次元成分、一般Grassmann型HH=(1,0,8,13)、古典GIT fiberの全点AS性と非Jordanian点の存在の先行性。
+5. 相対untwistによる全rigid Schur completion、二つの既知fiberでの有限Serre判定の先行性。一定階数netの分類とWronskiの有限平坦次数42自体は既知。Poisson nullconeから実際のtensor GIT fiberへの移行には追加の同変性・代数化を要する。
+6. 全形式変形の代数化や明示的quantum determinantの構成、古典点外の成分、標識を忘れた全同値関係。今回得た一般点の構成を全AS locusの完全分類とは扱わない。

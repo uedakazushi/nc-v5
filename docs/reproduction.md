@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.4。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.5。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 1. 数学的な点検と厳密計算
@@ -21,6 +21,14 @@ JordanianのSL軌道閉包とGL半安定部分の二軌道分類、正規conic�
 Jacobi nilradicalの全Hilbert級数・長さ385・指数3とprimary分解、
 AS/3-RI/higher zigzag/preprojectiveの同値、第一Serre複体と可算個の開条件も
 証明と有限証明書を独立に点検した。
+`jordanian_completion.tex` は古典・非零Jordanian第一netの全rigid Schur completionを
+分類し、`serre_obstruction.tex` はこの二つのfiberで第一Serre条件がAS性と同値となる
+有限判定を証明した。`net_geometry.tex` は一般の一定階数4の5次正方netの古典型認識を、
+`wronski_geometry.tex` は半古典pencilの有限自由次数42のWronski写像・不安定成分・
+一般六重根fiberの局所長さを扱う。さらに、閉rank locusと古典GIT fiberとの交わりの全複素点のNoetherian AS性と
+Jordanian閉包外のAS点の存在、およびfull incidence内の明示的な非AS境界を証明した。
+これらの新しい論証も独立した読み直しを行い、有限体拡大によるNoetherian性の移行、
+terminal cornerの添字、相対untwistの非制限Artin持上げを確認した。
 これらの論理・添字・引用する仮定・groupoidの射を点検した。
 形式比較、Jacobiスキーム、有限incidence、局所AS性、安定noetherian性の適用、
 代数的成分と一般HHの論証は複数の独立した読み直しを行った。
@@ -45,11 +53,15 @@ python scripts/check_completion_classification.py
 python scripts/check_determinant_geometry.py
 python scripts/check_serre_recognition.py
 python scripts/check_jacobi_nilpotents.py
+python scripts/check_jordanian_completion.py
+python scripts/check_net_geometry.py
+python scripts/check_wronski_geometry.py
+python scripts/check_serre_obstruction.py
 ```
 
-既存8本は2026-12-05に終了コード0を確認した。今回その計算内容を変更していない。
-追加4本（completion、determinant、Serre、nilpotents）も同日に全実行し、
-終了コード0を確認した。nilpotentsはpython-flintを用いて数分程度を要する。
+上記16本は2026-12-05に全実行の終了コード0を確認した。既存12本の有効な検証に加え、
+新しい4本（Jordanian completion、net geometry、Wronski geometry、Serre obstruction）
+を全実行した。nilpotentsと全Serre複体はpython-flintを用いて数分程度を要する。
 
 | スクリプト | 確認した内容 | 計算だけでは結論しない内容 |
 | --- | --- | --- |
@@ -65,6 +77,11 @@ python scripts/check_jacobi_nilpotents.py
 | `check_determinant_geometry.py` | Bezout降下、21×21のdet微分との恒等式、三既約成分の倍率 `(1,1/4,−1/6)`、逆作用素、補正なしの階数4反例。 | 高次量子化の明示公式、有限パラメーターでの全AS認識。 |
 | `check_serre_recognition.py` | 古典とJordanianの双対Koszul複体を16cornerで構成し、整数上のd²=0とmod1000003の階数下限からQQ階数 `(179,1429,1801)`、Ext3の16corner・総次元1097を確定。3-RF排除の数値rank恒等式と、二次PBWを排除する全441組の単語計数も確認。 | 検算は最初のSerre反復だけ。全反復の消滅やNoetherian性はこの計算だけでは結論しない。PBW不可能性の対象は隣接矢基底とpath orderによる二次表示。 |
 | `check_jacobi_nilpotents.py` | 次数2–5の全重みブロックのQQ階数23/483/5060/33707、666本のRREF初項、8個のS-pair、六次標準単項式60997、N²≠0の証明書。Hilbert級数・長さ385・指数3、primary商の長さ26507を照合。 | 全Gröbner基底は生成しない。六次の一致から全高次への移行は本文の次数2/3生成と合わせて証明。 |
+| `check_jordanian_completion.py` | QQ[t]上の15×5第一関係のorientation gauge、exp/logとprimitive action、三因子twist恒等式、既知第二関係のuntwist、古典・Jordanianの有限gate `(49,26)`。冪零型 `(5),(3,2)` と冪零指数が変化するdual-number持上げも確認。 | 任意のrigid Schur加群の相対untwist・一意性は本文の証明。標本だけから全completionを分類しない。 |
+| `check_net_geometry.py` | 古典netと非交代な基底変換についてdet=0、四次minor係数rank15。Artin Hilbert関数 `(1,3,1)` と乗法pairing、rank-drop例のrank5 inclusion・四次minor rank10。 | 一定階数netの全分類は本文の束とgraded resolutionの証明。rank-drop例のAS性は判定していない。 |
+| `check_wronski_geometry.py` | 21個の単項式Wronskianとrank11、Hilbert多項式恒等式、tableau数42、最小不安定型三つ。六重根条件の重複度 `(5,9,5)`、被約被覆次数 `(1,3,2)` と総長さ42。 | 有限性・平坦性は既知Wronski幾何と本文による。実際のtensor GIT fiberの成分や不変式idealは計算していない。 |
+| `check_serre_obstruction.py` | 古典・Jordanianのterminal複体rank `(1,24,26)`。34項の非AS境界で支持・pair rank、overlap `(7,6,3,5)`、第一Rの一致、SL不安定weights、End次元5、completion自己Ext `(5,10,29)`、terminal rank `(1,20,20)`、全Serre rank `(179,1357,1363)` とExt総次元 `(0,72,510,1535)`。 | この反例は二次Frobenius条件を満たさない。二つの既知fiber外で第一Serre条件の十分性は未証明。正のGIT認識証明書の不変式生成系は未計算。 |
+
 
 二次radical30は既知の被約分類と制限行列を合わせた帰結。
 全radicalの三次までの生成はconic上の加群のpresentationと厳密線型計算を合わせて証明する。
@@ -84,6 +101,12 @@ Nilradicalの新証明書では全Macaulay階数と八つの還元を有理数�
 既知の被約環のHilbert次元による下界が六次で一致することを使う。
 Serre複体では各mod p階数がQQ階数の下界となり、d²=0と前段の完全性が上界を与える。
 両者が一致するため厳密なQQ証明書である。一般の入力で一致しない場合はQQ階数へ戻る。
+新しい非AS境界の全Serre計算ではQQ階数へのfallbackを実行した。
+terminal複体は `1→25→50→49` で、古典・Jordanian第一net上に限って
+二つのrank条件24・26が全AS性と同値になる。一般の第一netでは必要条件である。
+古典GIT fiberのAS証明はLunaの商の性質と局所AS定理を用いる数学的論証である。
+有限個の不変式生成元は存在するが具体的には計算しておらず、非定数斉次不変式の次数は
+105の倍数となる。半古典Wronski nullconeと実際のtensor GIT fiberを同一視していない。
 
 ## 2. 組版と表示
 
@@ -98,13 +121,12 @@ latexmk -norc -r .latexmkrc papers/nc-v5.tex
 `build/nc-v5.pdf` と `build/nc-v5.synctex.gz` を出力する。
 VS Codeではrepoをフォルダとして開き、LaTeX Workshopの `latexmk-project` を使う。
 
-追加節を含むv0.4を組版し、81頁のPDFとSyncTeXを生成した。
-最終ログに未定義参照・引用、警告、overfull/underfull boxはない。
-全81頁の縮小一覧と、nilradicalのHilbert級数、行列式とBezout写像の比較、
-古典第一関係の一意性、ASのSerre判定、二次PBWの不可能性、Jordanian境界の
-分類を含む選択頁を拡大表示し、欠落やはみ出しがないことを確認した。
-197個のTeXラベル、32件の文献、分割原稿のinput、Markdownの相対参照について、
-重複・参照切れ・欠落がないことを確認した。
+v0.5の新規4節を含むTeX参照点検では、27個のTeXファイル・233個のラベル・
+35件の文献について未定義参照・引用と重複ラベルがないことを確認した。
+LuaLaTeX・BibTeX・latexmkの終了コード0を確認し、現行v0.5の97頁のPDFとSyncTeXを生成した。
+最終ログに警告・overfull/underfull boxはなく、PDFは全TeXソースより新しい。
+全97頁の縮小一覧と、表紙、Wronski表示、Jordanianの逆twist・一意性・量子化直線、
+末端Serre判定、古典GIT fiber、非AS境界の主要頁を目視した。欠落・文字化け・重なりは認めなかった。
 
 確認に使う環境はLuaHBTeX 1.18.0、LaTeX2e 2024-11-01 patch level2、
 LuaTeX-ja 2025-02-08、HaranoAji明朝・ゴシック。
@@ -120,3 +142,6 @@ VS Code UIとeditor内のforward/inverse searchは未実施。
 AS/noetherian判定、古典点を通らない大域成分、無標識圏の全分類は未解決。
 有限jetを保つ代数曲線、関数体上および非常に一般の複素AS繊維の存在は証明済み。
 Jordanian族は別の明示構成によって全複素パラメーターでAS/noetherian性を保証する。
+古典・Jordanian第一netのcompletionは有限rank判定で完全に認識できる。
+さらに古典GIT fiberと閉rank locusの交わりは全複素点でNoetherian ASであり、
+Jordanian閉包外の点も含む。これらの十分条件を全大域AS locusの必要十分条件とはしない。

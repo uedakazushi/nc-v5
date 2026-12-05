@@ -1,6 +1,6 @@
 # nc-v5：現行研究方針
 
-2026-12-05 / v0.4。正本：このリポジトリの `main`。
+2026-12-05 / v0.5。正本：このリポジトリの `main`。
 
 ## 1. 最優先目標
 
@@ -15,11 +15,18 @@
 両成分の非常に一般の複素点における左右noetherian AS代数の存在を得た。
 小さい成分はJordanian開軌道の閉包で、大きい成分の一般軌道の余次元は8である。
 任意の第一関係に対するAS completionは剛性を持ち、同型類は有限個である。
-古典第一関係ではcompletionの大域一意性を証明した。
-Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分類できた。
-一般Grassmann方向の実際の存在が解決したため、最優先の核心は有限なAS/noetherian認識と
-一般第一関係の有限個のcompletion、不安定な境界の分類へ移る。
-古典点を通らない成分も未分類であり、元の目標の全達成とはしない。
+古典・非零Jordanianの両第一関係では、同変性を仮定せず全AS completionを各一同型類に分類し、
+Schur性・相対剛性の階数49/26、または末端Serre複体の階数1/24/26を必要十分条件とした。
+第一関係の量子化直線上では、基底変換を残したrigid Schur locusは `A1×PGL5` である。
+一定階数4の第一netは、交代性を仮定せず古典型と認識できる。
+Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分類済み。
+閉flattening階数上界locusと古典テンソルのaffine GIT fiberとの交わりでは、
+全複素点の左右noetherian AS性を証明し、
+その中にJordanian成分外の点も存在する。一方、有限不変式生成元の実際の列挙は未了である。
+Grassmann型Poissonデータは既知のWronski写像によりF10上の次数42の有限自由被覆で扱えるが、
+これを実際の量子化モジュライや古典GIT fiberと同一視していない。
+最優先の核心は一般の第一関係での有限AS/noetherian認識、有限completionの選別、
+不安定境界と古典点を通らない成分の分類であり、元の全分類目標は未達である。
 
 ## 2. 現在の到達点と証明の状態
 
@@ -45,11 +52,18 @@ Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分�
 | 二つのnetによる大域的還元 | `thm:global-pair-classification`。二つの関係空間と七次元overlapから四重テンソルを復元。二netの25×25行列 `Φ=ΣM_i⊗N_i` のrank18と支持条件で有限incidenceを記述。39次元threadはAS対象のindexed同型類の完全不変量。全incidence点のAS性は未証明。 |
 | Completionの局所一意性と代数的消去 | `thm:net-completion-elimination`, `cor:jordanian-open-tensor-orbit`。第一netを固定したcompletionは古典・Jordanian両点で形式的に一意。古典の21次元sliceのétale近傍上に23正則関数の表示を得る。Jordanianテンソル点の滑らかさと開軌道次元104を全行列検算。 |
 | 全AS completionの剛性と有限性 | `prop:completion-module-rigid`, `thm:fixed-net-finite-completions`。三対象代数Cに対する接合加群Mの自己Ext次元は `(1,0,23)`。固定した第一関係に対するAS completionの同型類は有限個、形式fiberはscalarを除き自明。Noetherian性は不要。 |
-| 古典第一関係の大域的認識 | `thm:classical-net-unique-completion`。剛性からSL2作用を持ち上げ、五次元表現の全候補を尽くして、古典第一関係のAS completionが古典型だけであると証明。 |
+| 古典・Jordanian第一関係の全AS completion | `prop:classical-rigid-schur-completion`, `thm:jordanian-net-unique-completion`。通常のSchur性と相対剛性を持つ全rank18 completionは各一軌道。同変性・Noetherian性・既知族への特殊化は仮定しない。AS completionはこれらに含まれ、唯一の既知モデルは左右noetherianである。 |
+| 二つの第一関係上の有限認識と族 | `lem:completion-finite-gates`, `cor:jordanian-completion-line`, `cor:two-net-finite-serre-recognition`。Schur/相対接空間の階数49/26、末端複体1→25→50→49の階数1/24/26、U1、AS性が同値。第一関係の量子化直線上のrigid Schur locusはschemeとしてA1×PGL5。一般第一関係への十分性の拡張は未証明。 |
+| 一定階数4のnetと古典型の有限認識 | `prop:constant-rank-four-net`, `cor:classical-net-finite-recognition`。任意の5×5一次netがP2全体で階数4なら古典と同値。detの21係数が零かつ四次minor係数行列15×25がrank15という有限条件と同値。行列の分類自体は既知文献に含まれ、本稿では必要な場合を自己完結に証明。 |
 | Jordanian境界の半安定部分 | `thm:jordanian-sl-two-orbits`, `thm:jordanian-semistable-boundary`。特殊線型群の103次元閉包はJordanian103次元軌道と古典101次元閉軌道の二つだけ。横断曲面は正規conic錐。GL閉包の半安定部分も古典・非零Jordanianの二種類で、全点が左右noetherian AS。不安定AS境界の有無は未解決。 |
 | 行列式とBezoutianの正確な比較 | `prop:determinant-bezout-transform`, `cor:determinant-integrability-test`。det微分は非零scalarを除き `(1−ΔL/24)B`。三既約成分の倍率は `(1,1/4,−1/6)`。逆補正後のbivectorの階数2からGrassmann方向とpencilを復元する。これは古典点の一次方向の認識で、大域構成ではない。 |
 | AS条件の正確なSerre認識 | `thm:v5-as-serre-recognition`。標準AS性は39次元threadの3-representation-infiniteness、78次元higher zigzag代数のKoszul性、4-preprojective代数のbimodule4-CY性と同値。Noetherian性は別。 |
 | 有限行列による可算個の開条件 | `prop:first-serre-rank-test`, `prop:as-countable-open-tests`。AS locusはinverse Serre複体の反復から作る減少開集合列U_mの共通部分。第一段の項次元は `(179,1608,3230,2898)`、階数条件は `(179,1429,1801)`。有限段階での安定化は未証明。 |
+| 古典GIT fiberによる全複素点の正則性 | `prop:classical-orbit-generization-as`, `cor:classical-git-fiber-as`。閉flattening階数上界locusと古典点のaffine G_s商fiberとの交わりの全複素点は左右noetherian AS。有限個の不変式等式による十分条件の存在を証明したが、生成元は未計算。非定数斉次不変式の次数は105の倍数。 |
+| 認識された非Jordanian AS点 | `cor:classical-git-fiber-grassmann`。上記GIT fiberと113次元成分の交わりは古典点で局所次元104以上。一方、Jordanian閉包との交わりは次元103以下なので、古典・Jordanian以外の実際の複素AS点を含む。fiberの正確な次元・成分・全軌道は未決。 |
+| 全支持を保つ非AS境界 | `prop:classical-incidence-non-as-boundary`, `prop:bad-boundary-orbit-position`。古典第一関係を保つ34項の境界tensorは全一因子支持と二因子rankを保つが、巡回三次overlapは(7,6,3,5)で二次性を失う。接合加群Endは5次元、全Serre複体のExt次元は(0,72,510,1535)。古典・Jordanian閉包内の不安定な非AS点であり、二次Frobenius条件後の非Koszul反例ではない。 |
+| Grassmann方向のWronski有限表示 | `prop:wronski-finite-free`。Grassmann錐→F10は次数42の有限自由写像、自由加群の次数別重複度は(1,10,20,10,1)。既知Wronski幾何の具体化。全Jacobi錐への有限性や実際の量子化分類は主張しない。 |
+| 半古典的な不安定方向 | `prop:pencil-stability-wronski`。vanishing sequence(a,b)の和による安定性判定はWronskianと一致。Grassmann錐の被約nullconeは各6次元の三成分で一般型は(1,6),(2,5),(3,4)。固定六重根条件のscheme重複度5/9/5と、一般fiberの各型1/3/2点を区別する。実際の四重tensorのGIT fiberへの同定は未証明。 |
 | 二次PBW方針の不可能性 | `prop:no-quadratic-pbw`。隣接矢のどの基底・admissible path orderについても、標準threadとそのFrobenius双対は二次Gröbner基底を持たない。合計5・10の三つ組の内積が7にならないことから証明。高次Gröbner基底や別filtrationは排除しない。 |
 
 一般理論自体は既知。具体的適用・係数表示・Jacobiスキームの構造・AS族と成分・圏の不変量の先行性は未確認。
@@ -61,37 +75,55 @@ Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分�
 
 ## 3. 優先順位と次の具体的な着手
 
-### P1：有限incidence上で全AS/noetherian locusを認識する
+### P1：一般第一関係で有限AS/noetherian認識へ進む
 
-`sec:as-recognition` の同値定理により、二netのrank18と支持条件から得る
-39次元thread Bに対し、全inverse Serre反復 `F^mB` の次数零への集中を判定すればよい。
-対応する78次元Frobenius代数は `Triv4(B!)`、折り畳んだ代数は `Π4(B)` である。
-数値型の正のrankベクトル `(1,2,3,1)` は3-representation-finiteを排除するため、
-3-hereditaryまで示せれば3-RIになる。ただし3-hereditaryも全反復の条件である。
-`scripts/check_serre_recognition.py` の第一段を入力として、第二段以降の
-有限行列条件U_mを構成し、何段階で全反復を制御できるかを調べる。
-可算共通部分の表示は証明済みだが、有限段階での安定化は未解決である。
-二次Gröbner/PBWによる有限証明書はこの数値型では存在しないことが分かった。
-従ってこの方法を候補から外し、Serre複体、三次以上のGröbner基底、
-古典代数を随伴次数付きに持つfiltration、幾何学的復元を使う。
-左右noetherian性はΠ4(B)の別の条件として認識する。元の完全分類目標は維持する。
-局所基底・一般繊維・非常に一般の複素点での存在は証明済みだが、
-一つのZariski開集合上の全点の正則性は別の課題として残す。
+古典・非零Jordanian第一関係のfiberでは有限認識が解決した。
+`jordanian_completion.tex` の階数49/26、または `serre_obstruction.tex` の
+末端複体の階数1/24/26だけで、既知の唯一のAS completionと判定できる。
+一般の第一関係では、まずこの小さい必要条件を用いて候補を絞り、
+`sec:as-recognition` の全inverse Serre反復 `F^mB` の次数零への集中を調べる。
+対応する78次元代数は `Triv4(B!)`、折り畳んだ代数は `Π4(B)` である。
+数値型の正のrankベクトル `(1,2,3,1)` は3-representation-finiteを排除するが、
+3-hereditaryも全反復条件なので、Euler行列だけでは代用できない。
+`check_serre_recognition.py` と `check_serre_obstruction.py` を入力として
+第二段以降のU_mを構成し、小さい条件がどの範囲で完全性を伝播させるかを調べる。
+一般RでSchur・剛性やU1が十分か、可算開条件が有限段で安定するかは未解決。
 
-### P2：有限completion、不安定なJordanian境界と8次元の幾何
+古典GIT fiber内の全複素点については、flatteningの階数上界と有限不変式の等式から
+左右noetherian AS性が従う。ただし不変式環の生成元は実際には求めておらず、
+非定数斉次不変式の次数は105の倍数である。
+具体的な一径数群で古典点へ退化するtensorを構成する方法と、
+必要な不変式の部分系を求める方法を比較する。
+これは十分条件の明示化であり、全AS locusの必要十分条件との同一視はしない。
 
-第一関係を固定した全AS completionは剛性を持ち有限個である。古典netの一意性は解決済み。
-三対象代数Cの次元ベクトル `(7,5,5)` のrigid brickを列挙する方法と、
-それらが標準AS completionを与える条件を具体化する。
-Jordanian開軌道の閉包の半安定部分は二軌道に分類済みなので、
-不変式が消える不安定部分にAS点が存在するかを二net表示で調べる。
-大きい成分では、第一netの平面五次曲線とcokernel線束を保持し、
-一般軌道の余次元8を記述する幾何学的データとその同型条件を探す。
-`determinant_geometry.tex` の逆作用素 `1+ΔL/6−Δ²L²/24` とBezout逆写像を使うと、
-古典点でのdet一次方向からGrassmann pencilを復元できる。
-この一次の認識を、任意の具体的なpencilから関係式を出す明示構成へ進める。
-一般の実際のGrassmann型の存在は解決済みだが、全形式級数の代数化・明示公式・
-全特殊繊維のAS性を同じものとはしない。行列式の零点集合とpoint module schemeの同定は未証明。
+二次Gröbner/PBW表示はこの数値型で不可能なので候補から外す。
+Serre複体、三次以上のGröbner基底、古典代数を随伴次数付きに持つfiltration、
+幾何学的復元を使う。左右noetherian性は一般にはΠ4(B)の別条件として保つ。
+
+### P2：第一netの型、不安定境界、八次元の幾何
+
+固定第一関係の全AS completionは有限個であり、古典・Jordanianは各一個と解決した。
+`net_geometry.tex` のdet恒等零・四次minorのrank15という有限判定で古典第一netを先に除く。
+非古典netはdetが非零であるか、det恒等零でもP2のどこかでrank≤3に落ちる。
+残る三対象代数Cのrigid brickを列挙し、AS性とNoetherian性を選別する。
+
+Jordanian閉包の半安定部分は二軌道に分類済み。
+不安定部分には全支持を持つ非AS境界を明示したが、この例は二次性を失うため、
+二次Frobenius条件を保つ不安定境界、特にAS点の有無は残る。
+新しいAS境界があれば第一関係は古典型でもJordanian型でもない。
+34項の境界入力と `check_serre_obstruction.py` を基準に、
+巡回二次性と末端Serre条件を保つ退化を探索する。
+
+大きい成分では、第一netの平面五次曲線とcokernel線束を保持する。
+古典GIT fiberにはJordanian成分外の実際のAS点が存在するが、
+そのfiberの正確な次元・成分数・全軌道は未決である。
+`determinant_geometry.tex` の逆補正からGrassmann pencilを取り出し、
+`wronski_geometry.tex` の次数42の有限自由表示を半古典的な候補列挙に使う。
+六重根の一般Wronskianの三型・計六点とscheme長、被約nullconeの三成分を
+不安定なPoisson方向の探索範囲とする。
+この半古典的nullconeを実際のG_s商fiberと同定するには別の同変比較・代数化が必要である。
+pencilから関係式を出す一様な明示構成、指定した全形式級数の代数化、
+全特殊繊維のAS性、point module schemeとの同定は引き続き未解決である。
 
 ### P3：古典点を含まない成分と無標識圏の全同値関係
 
@@ -107,16 +139,19 @@ Euler degree40から標準AS表示を認識する内在的問題も残す。
 Loginov–Orlov `arXiv:2609.39766` の一次本文は未確認。
 degree40の具体的な構成・分類の範囲を照合する。abstractは証明の入力にしない。
 既知formalityの適用による形式分類自体、三つのtransvectant表示、Jacobiスキームのradicalと頂点の冪零構造、
-実際のAS成分・一般Grassmann型のHH、Jordanian半安定境界、全completionの有限性と古典netの一意性、
-det/Bezout補正、AS/3-RI認識、二netの復元と消去の
-先行性を調べ、公表の中心を確定する。
+実際のAS成分・一般Grassmann型のHH、Jordanian半安定境界、全completionの有限性、
+古典・Jordanianの全fiberと量子化直線、det/Bezout補正、有限Serre認識と古典GIT fiberの
+正則性、二netの復元と消去の先行性を調べ、公表の中心を確定する。
+一定階数netの分類とWronski写像の有限性・次数・重根のSchubert幾何は既知結果として扱い、
+本研究のAS認識への適用と区別する。
 
 ## 4. 正本と他研究との関係
 
 - [主原稿](papers/nc-v5.tex)：日本語LuaLaTeX、本文を `papers/sections/` に分割、著者欄空白。
 - [研究ノート](notes/research_notes.md)：論文外の着想・障害・具体的再開手順。
+- 有限認識の本文：[固定第一関係](papers/sections/jordanian_completion.tex)、[一定階数net](papers/sections/net_geometry.tex)、[Serre判定・GIT fiber・非AS境界](papers/sections/serre_obstruction.tex)。半古典的な有限データは [Wronski幾何](papers/sections/wronski_geometry.tex)。
 - [文献確認](notes/literature.md)、[formalityの出典](notes/formality_sources.md)、[BibTeX](papers/references.bib)：定理・仮定・確認範囲。
-- [再現手順](docs/reproduction.md)、`scripts/`：外部データなしで主要有限計算を生成。二net、固定第一関係のcompletion、det/Bezout比較、第一Serre反復、Jacobiのradicalと全nilradicalの証明書を含む。各スクリプトの役割と限界は再現手順の表を参照する。
+- [再現手順](docs/reproduction.md)、`scripts/`：外部データなしで主要有限計算を生成。二net、古典・Jordanianのcompletionと相対逆twist、一定階数net、det/Bezout・Wronski比較、第一Serre反復と非AS境界、Jacobiのradicalと全nilradicalの証明書を含む。各スクリプトの役割と限界は再現手順の表を参照する。
 - 全体入口は [research-hub](https://github.com/uedakazushi/research-hub)。この研究の保存後に要約を更新する。
 - `nc-mukai-umemura` はdegree22、`nc-p3` はdegree64の別の型。方法は比較できるが、他repoの未公表定理を現行証明の入力にしない。次数1・2の `nc-del-pezzo`、次数3・4の研究とは対象・正本を分ける。
 

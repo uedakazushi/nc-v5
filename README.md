@@ -1,14 +1,19 @@
 # Noncommutative quintic del Pezzo threefolds
 
-2026-12-05 / v0.4。現行資料の正本は `main`。
+2026-12-05 / v0.5。現行資料の正本は `main`。
 
 **最初に [研究方針](00_research_plan.md) を読む。**
 最優先目標はAS-regular Z-algebraによる非可換quintic del Pezzo 3-foldの定義と分類である。
-現在、**古典点の全次数形式分類、古典点を通る二つの実際の代数的成分、
-その非常に一般の複素点におけるnoetherian AS代数の存在**を得ている。
-小さい成分はJordanian開軌道の閉包であり、大きい成分の一般軌道の余次元は8である。
-さらに、**任意の第一関係のAS completionは有限個、古典第一関係のcompletionは一意**である。
-Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分類できた。
+現在、標準数値型では**任意の第一関係のAS completionは有限個であり、古典・非零Jordanianの
+両第一関係では、同変性を仮定せず一同型類と完全分類**している。
+この二つのfiberでは、末端Serre複体の階数 `(1,24,26)` がAS性の必要十分条件となる。
+一定階数四の5×5第一netは、交代性を仮定せず古典型に認識できる。
+
+古典点の全次数形式分類と、古典点を通る113/104次元の二つの実際の代数的成分も得ている。
+小さい成分はJordanian開軌道の閉包であり、その半安定部分は古典・非零Jordanianの二軌道である。
+大きい成分の一般軌道の余次元は8である。両成分の非常に一般の複素点での存在に加えて、
+**古典GIT fiberと閉rank locusの交わりの全複素点が左右noetherian AS**となる十分条件を得た。
+この認識された部分にはJordanian成分外の実際の複素AS点も存在する。
 全点の有限なAS/noetherian認識、古典点を含まない成分、不安定な境界と無標識圏の完全分類は未完成である。
 
 ## 現在の主要結果
@@ -34,9 +39,14 @@ Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分�
 | 二つのnetによる大域的還元 | 最初の関係空間 `R,S` と七次元overlapから四重テンソルを復元。二つの5×5 netの `Φ=ΣM_i⊗N_i` のrank18と支持条件で有限incidenceを記述。39次元の四頂点threadはAS対象のindexed同型類の完全不変量。 |
 | Completionの局所一意性 | 古典点とJordanian点で第一netを固定したcompletionは左右基底変換を除いて形式的に一意。古典点の21次元sliceのétale近傍上で、26補助変数を消去した23正則関数の表示を得る。 |
 | 任意の第一関係のcompletion | 接合加群の自己Ext次元は `(1,0,23)`。任意のAS点で固定した第一関係のcompletionは剛性を持ち、その同型類は有限個。Noetherian性は不要。 |
-| 古典第一関係の大域一意性 | 古典第一関係を持つ標準AS代数は古典型と添字付き同型。SL2作用の持ち上げと五次元表現の全候補から証明。 |
+| 古典・Jordanian第一関係の大域一意性 | 古典第一関係ではSL2作用の持ち上げと五次元表現の全候補、非零Jordanian第一関係では加法群作用の持ち上げと相対逆twistにより、全AS completionを各一同型類と分類。未知のcompletionの同変性・Noetherian性は仮定しない。 |
+| 二つのfiberの有限AS判定 | rank18 incidence内で、Schur/相対剛性の行列階数 `(49,26)`、末端複体 `(1,25,50,49)` の微分階数 `(1,24,26)`、最初のSerre条件U1、AS性が同値。量子化直線上のAS completion locusは `A1×PGL5`。一般第一関係への十分性は未証明。 |
+| 一定階数四の第一net | 任意の三変数5×5線型netについて、至る所階数四であることと古典netとの同型が同値。有限判定は `det M=0` と4×4 minorの15×25係数行列の階数15。行列の分類は既知の幾何で、古典AS completionの一意性と組み合わせる。 |
 | Jordanianの半安定境界 | SL軌道閉包はJordanianと古典の二軌道だけ。GL軌道閉包の半安定部分も二種類で、横断曲面は正規conic錐。不安定なAS境界の有無は未決。 |
+| 古典GIT fiberによるAS十分条件 | 閉rank locus内で、古典テンソルをSL軌道閉包に持つ点は左右noetherian AS。閉rank locusと古典affine quotient fiberの交わりは有限不変式で定まり、その全複素点がASとなる。113次元成分との交わりは古典点で少なくとも104次元、Jordanian側は高々103次元なので、Jordanian成分外の認識された複素AS点がある。不変式生成元の列挙は未実施。 |
+| 支持を保つ非AS境界 | 古典テンソルの48項から34項を残す明示退化は、一因子・隣接二因子rankと最初のoverlap7を保ち、第一関係も古典型のままだが、別の巡回overlapが6となって二次性を失う。SL不安定で、最初のSerre条件にも不合格。全二次Frobenius条件を満たす非Koszul反例とは区別する。 |
 | 行列式からのpencil復元 | det微分とBezout写像の差は明示作用素 `1−ΔL/24`。逆補正後にbivectorの階数を調べて積分可能なGrassmann方向とpencilを認識する。 |
+| Grassmann方向のWronski表示 | Plücker錐から二元十次形式F10へのWronski写像は次数42の有限自由写像。被約SL2-nullconeはvanishing sequence `(1,6),(2,5),(3,4)` に対応する六次元の三成分。既知Wronski幾何による半古典的Poissonデータの記述であり、実際の量子化代数の全モジュライやテンソルGIT fiberとの同定ではない。 |
 | AS/3-RIの同値 | 標準AS性は39次元threadの3-representation-infinitenessと同値。78次元higher zigzag双対と4-preprojective表示を同定。Noetherian性は別の認識条件。 |
 | 可算個の有限階数条件 | AS locusは減少開集合列U_mの共通部分。最初のinverse Serre複体は項次元 `(179,1608,3230,2898)`、必要な階数は `(179,1429,1801)`。全反復を有限回へ縮める上界は未決。 |
 | 二次PBW表示の障害 | 隣接矢の任意の基底・単語順序について、標準threadおよびFrobenius双対に二次Gröbner基底は存在しない。有限判定はSerre複体や別filtration等から進める。 |
@@ -46,9 +56,14 @@ Artin基底の相対AS条件を絶対大域次元4と取り違えない。
 「非常に一般」は可算個の真の閉部分集合を除いた複素点についての主張であり、
 一つのZariski開集合上の全点に対するAS/noetherian判定ではない。
 二つの代数的成分は古典点を通るものだけであり、全AS locusの成分数を決めたものではない。
+古典GIT fiberは有限な代数的十分条件を与えるが、全AS点を尽くす必要条件ではない。
+Wronski写像の42点という値はGrassmann型Poissonデータの有限fiberの長さであり、
+固定第一関係のAS completion数やJacobi nilradicalの長さ385とは異なる。
 各具体的帰結の新規性は未確認。証明・計算・先行文献は現行原稿に区別して記載する。
-次は二つのnetの有限incidence上でAS/noetherian性の必要十分条件を求め、
-一般第一関係の有限completion、不安定なJordanian境界、大きい成分の8次元の幾何を調べる。
+次は二つのnetの有限incidence上で、二つのfiberに得られた有限Serre判定を
+どの第一関係まで拡張できるかを調べる。一般第一関係の有限completion、
+古典GIT fiberの具体的な不変式・軌道、不安定なAS境界、大きい成分の8次元の幾何が残る。
+Wronski表示と三つの半古典的な不安定成分は、その幾何学的復元の入力として用いる。
 
 ## 現行資料
 
@@ -57,6 +72,13 @@ Artin基底の相対AS条件を絶対大域次元4と取り違えない。
 - [研究ノート](notes/research_notes.md)：論文外の着想・障害・入力。
 - [文献確認](notes/literature.md)、[formalityの出典](notes/formality_sources.md)、[BibTeX](papers/references.bib)。
 - [再現手順・検証範囲](docs/reproduction.md)、[AGENTS.md](AGENTS.md)。
+
+新しい有限認識と幾何は、主稿の
+[Jordanian completion](papers/sections/jordanian_completion.tex)、
+[一定階数net](papers/sections/net_geometry.tex)、
+[Serre判定とGIT fiber](papers/sections/serre_obstruction.tex)、
+[Wronski表示](papers/sections/wronski_geometry.tex) に統合している。
+いずれも独立した別論文ではなく、主原稿の構成部分である。
 
 ## 再生成
 
@@ -76,6 +98,10 @@ python scripts/check_completion_classification.py
 python scripts/check_determinant_geometry.py
 python scripts/check_serre_recognition.py
 python scripts/check_jacobi_nilpotents.py
+python scripts/check_jordanian_completion.py
+python scripts/check_net_geometry.py
+python scripts/check_serre_obstruction.py
+python scripts/check_wronski_geometry.py
 ```
 
 LuaLaTeX、LuaTeX-ja、BibTeX、latexmkを備えたTeX環境では次で組版する。

@@ -1,0 +1,307 @@
+% !TeX root = ../nc-v5.tex
+\section{有限 Serre 判定と軌道閉包による正則性}
+\label{sec:serre-obstruction}
+
+本節では，古典・Jordanian 第一関係について AS 条件を一つの小さい有限複体へ還元する．
+さらに局所 AS 定理から有限不変式による十分条件を取り出す．
+この条件で認識される部分には，Jordanian 成分外の実際の複素 AS 点も存在する．
+他方，古典第一関係を保つ明示的な退化により，有限 incidence の支持条件を
+すべて満たしても AS 性を失うことを示す．この反例は二次性の条件で既に排除される．
+従って，二次 Frobenius 代数の Koszul 性や，最初の Serre 判定の十分性についての
+反例とは区別する．以下の帰結の新規性は未確認である．
+
+\subsection{末端 corner と二つの第一関係の有限認識}
+
+任意の $(R,S)\in\mathcal I$ に対し，標準 projective を $E_0,\ldots,E_3$，
+$C=\End(E_0\oplus E_1\oplus E_2)$，$M=\Hom(E_0\oplus E_1\oplus E_2,E_3)$ とする．
+$I_3=\nu E_3$ は対応する injective である．
+
+\begin{proposition}[末端 Serre corner の一般公式]
+\label{prop:terminal-serre-completion-ext}
+AS 性を仮定しなくても，次の自然な同型がある：
+\begin{align*}
+ \Hom_B(I_3,E_3)&=0,\\
+ \Ext_B^1(I_3,E_3)&\simeq\End_C(M)/\mathbb C,\\
+ \Ext_B^2(I_3,E_3)&\simeq\Ext_C^1(M,M),\\
+ \Ext_B^3(I_3,E_3)&\simeq\Ext_C^2(M,M).
+\end{align*}
+従って最初の Serre 条件 $U_1$ は $M$ の Schur 性と剛性を含意する．
+この二条件は，末端 corner の複体
+\begin{equation}\label{eq:terminal-serre-small-complex}
+ \mathbb C\longrightarrow\mathbb C^{25}
+ \longrightarrow\mathbb C^{50}\longrightarrow\mathbb C^{49}
+\end{equation}
+の階数が $(1,24,26)$ となることに同値である．
+\end{proposition}
+\begin{proof}
+$\mathcal C=\langle E_0,E_1,E_2\rangle$ と置く．Serre 双対性により
+$\Hom(E_3,I_3)=\mathbb C$ である．非零射 $E_3\to I_3$ を取り，
+\[
+ P\longrightarrow E_3\longrightarrow I_3\longrightarrow P[1]
+\]
+という三角形を作る．$\mathbf R\Hom(E_3,-)$ による中間の写像は同型なので，
+$P\in E_3^\perp=\mathcal C$ である．また
+$\mathbf R\Hom(\mathcal C,I_3)=\mathbf R\Hom(E_3,\mathcal C)^*=0$ だから，
+$P$ は $\mathcal C$ の tilting 同値の下で $M$ に対応し，
+$\mathbf R\Hom(P,E_3)\simeq\mathbf R\Hom_C(M,M)$ となる．
+三角形に $\mathbf R\Hom(-,E_3)$ を適用して
+\[
+ \mathbf R\Hom_B(I_3,E_3)
+ \longrightarrow\mathbb C
+ \longrightarrow\mathbf R\Hom_C(M,M)
+ \longrightarrow\mathbf R\Hom_B(I_3,E_3)[1]
+\]
+を得る．中央の射は恒等射を $\operatorname{id}_M$ へ送る．$M\ne0$ なので
+次数零で単射であり，長完全列から表示の同型が従う．
+
+$M$ の解消は
+$0\to P_0^7\to P_1^{10}\to P_2^5\to M\to0$ である．
+これに $\Hom_C(-,M)$ を適用すると項の次元は $(25,50,49)$ となり，
+上の単位写像を加えたものが式~\eqref{eq:terminal-serre-small-complex} である．
+これは双対 Koszul bimodule 複体の $(3,3)$ corner とも一致する．
+$\End_C M=\mathbb C$ と $\Ext_C^1(M,M)=0$ は，その最初の三箇所の完全性，
+すなわち三階数 $(1,24,26)$ に同値である．
+\end{proof}
+
+\begin{corollary}[古典・Jordanian 第一関係の有限 AS 判定]
+\label{cor:two-net-finite-serre-recognition}
+$R$ が古典第一関係または非零 Jordanian 第一関係と同型であるとする．
+このとき任意の $(R,S)\in\mathcal I$ に対し，次は同値である：
+\begin{enumerate}
+\item 式~\eqref{eq:terminal-serre-small-complex} の階数が $(1,24,26)$ である．
+\item $(R,S)\in U_1$，すなわち最初の逆 Serre 反復が次数零に集中する．
+\item $(R,S)\in\mathcal I^{\mathrm{AS}}$．
+\item $(R,S)$ はその第一関係に対応する既知の古典または Jordanian completion と同型である．
+\end{enumerate}
+これらの条件を満たす代数は左右 Noetherian でもある．
+\end{corollary}
+\begin{proof}
+第二条件は第一条件を含意し，第三条件は第二条件を含意する．
+第一条件から前命題により $M$ は rigid Schur である．
+命題~\ref{prop:classical-rigid-schur-completion} と
+定理~\ref{thm:jordanian-net-unique-completion} の，AS を仮定しない剛性を持つ
+Schur completion の分類によって第四条件を得る．
+既知の二モデルの AS 性と左右 Noetherian 性から，第四条件は第三条件を含意する．
+\end{proof}
+
+この有限認識は指定した二つの第一関係の fiber 上の定理である．
+一般の第一関係について，Schur 性と剛性，あるいは $U_1$ が AS 性を保証するかは未解決である．
+
+\subsection{古典軌道へ特殊化する点の正則性}
+
+前節の $W=V_0\otimes V_1\otimes V_2\otimes V_3$ と $G_{\mathrm s}=\prod_i\mathrm{SL}(V_i)$
+を用いる．隣接二因子 flattening の階数がそれぞれ高々 $5,10$ となる
+\emph{閉}部分スキームを $\mathcal D_{\le}\subset W$ とする．
+反対側の flattening は転置なので，この二条件で四つの階数上界を指定している．
+
+\begin{proposition}[軌道閉包を逆向きにたどる正則性]
+\label{prop:classical-orbit-generization-as}
+$w\in\mathcal D_{\le}(\mathbb C)$ とし，
+\[
+ w_{\mathrm{cl}}\in\overline{G_{\mathrm s}w}
+\]
+と仮定する．このとき $w$ は各一因子で非退化であり，隣接二因子階数は
+正確に $(5,10,5,10)$ である．$D(w)$ は二次 Koszul であり，
+$A_w=D(w)^!$ は標準型の左右 Noetherian AS $\mathbb Z$-代数である．
+\end{proposition}
+\begin{proof}
+$Z=\overline{G_{\mathrm s}w}_{\mathrm{red}}$ と置く．これは既約であり，
+$G_{\mathrm s}w$ はその稠密開部分である．各 flattening の階数は軌道上で一定で，
+特殊化によって増加しない．$w_{\mathrm{cl}}$ が各一因子で最大階数を持ち，
+二因子階数がちょうど指定した上界であることから，$w$ でも同じ階数となる．
+従って $w$ と $w_{\mathrm{cl}}$ はともに exact rank locus $\mathcal D^\circ$ に入る．
+
+$R=\mathcal O_{Z,w_{\mathrm{cl}}}$ とし，$K=\mathbb C(Z)$ と書く．
+$\mathcal D^\circ$ は $Z$ 内で $w_{\mathrm{cl}}$ を含む開部分なので，
+$\Spec R$ 上の普遍テンソルに定理~\ref{thm:local-noetherian-as} を適用できる．
+その一般繊維 $A_K$ は左右 Noetherian かつ Koszul--AS である．
+
+一般点 $\eta\in Z(K)$ は軌道 $G_{\mathrm s}w$ に入る．軌道写像の $\eta$ 上の
+fiber は空でない有限型 $K$-スキームだから，ある\emph{有限}拡大 $L/K$ 上に点を持つ．
+従って $g\in G_{\mathrm s}(L)$ を取り，$\eta=g\cdot w$ とできる．
+二次表示の基底変換により
+\[
+ A_K\otimes_KL\simeq A_w\otimes_{\mathbb C}L
+\]
+を得る．有限拡大であることが Noetherian 性に必要な点である．
+左辺は $A_K$ 上左右有限自由なので左右 Noetherian であり，
+右辺から $A_w$ へは忠実平坦な体拡大によって Noetherian 性が降下する．
+厳密には四頂点への折り畳みで通常の代数についてこの議論を行い，
+頂点 projective の部分加群へ戻せばよい．
+
+$D(w)$ の二次性と各内部次数の Koszul 複体の完全性も体拡大で検出できる．
+Frobenius pairing と指定された Hilbert 型を用いると，
+$A_w$ 自体の左右 Koszul--AS 条件 $(4,4)$ が従う．
+ここでは任意の無限体拡大が Noetherian 性を保存するという主張を使っていない．
+\end{proof}
+
+\begin{corollary}[有限不変式が定める AS 部分]
+\label{cor:classical-git-fiber-as}
+$q:W\to W/\!/G_{\mathrm s}$ を affine quotient とし，
+\[
+ \mathcal F_{\mathrm{cl}}
+ =\mathcal D_{\le}\cap q^{-1}\bigl(q(w_{\mathrm{cl}})\bigr)
+\]
+と置く．その全複素点は標準型の左右 Noetherian AS 代数を与える．
+特に，有限個の斉次不変式 $f_1,\ldots,f_s$ を
+$\mathbb C[W]^{G_{\mathrm s}}$ の代数生成元として取れば，
+flattening の階数上界と
+\[
+ f_a(w)=f_a(w_{\mathrm{cl}})\qquad(1\le a\le s)
+\]
+は AS 性と左右 Noetherian 性の十分条件となる．
+\end{corollary}
+\begin{proof}
+補題~\ref{lem:classical-sl-orbit-closed} により $G_{\mathrm s}w_{\mathrm{cl}}$ は
+$W$ の閉軌道である．還元群の affine quotient の各 fiber は唯一の閉軌道を含み，
+その fiber 内のすべての軌道の閉包はこの閉軌道を含む
+\cite[\S I.1, pp.~83--84]{Luna1973Slices}．
+従って前命題を適用できる．不変式環の有限生成も同じ箇所で述べられている．
+\end{proof}
+
+この系はすべての AS 点の必要十分条件ではない．また，ここでは上記の
+不変式生成元を実際に列挙したわけではない．有限な代数的十分条件の存在と，
+既知の軌道閉包条件を持つ点での全次数の正則性を与える結果である．
+具体的な一パラメーター部分群による $w_{\mathrm{cl}}$ への極限が与えられれば，
+不変式の全リストを計算せずに前命題を適用できる．
+なお，$W$ 上の非定数斉次 $G_{\mathrm s}$-不変式の次数はすべて
+$\operatorname{lcm}(5,3,5,7)=105$ の倍数である．
+実際，各 $\mathrm{SL}(V_i)$ の中心の $\dim V_i$ 乗根は $W$ に scalar として作用するため，
+不変式の次数はそれぞれの $\dim V_i$ で割り切れる必要がある．
+従ってこの存在定理を低次数の容易な実装済み判定と読み替えてはならない．
+
+\begin{corollary}[Jordanian 成分外の認識された AS 点]
+\label{cor:classical-git-fiber-grassmann}
+$\overline{Z}_{\mathrm{Gr}}\subset\mathcal D_{\le}$ を
+定理~\ref{thm:classical-algebraic-components} の百十三次元成分の閉包とする．
+$\mathcal F_{\mathrm{cl}}\cap\overline{Z}_{\mathrm{Gr}}$ は，古典点において
+少なくとも百四次元であり，Jordanian 成分の閉包に含まれない．
+従って $\mathcal F_{\mathrm{cl}}$ の AS 点は古典・非零 Jordanian の二型では尽くされない．
+\end{corollary}
+\begin{proof}
+$G_{\mathrm s}$ は連結なので $\overline{Z}_{\mathrm{Gr}}$ を保つ．
+一般の $G=\prod_i\operatorname{GL}(V_i)$ 軌道は百五次元である．
+$G$ の作用は $\mathbb C^*G_{\mathrm s}$ の作用と同じなので，一般の
+$G_{\mathrm s}$ 軌道は少なくとも百四次元であり，$\dim G_{\mathrm s}=104$ から
+正確に百四次元となる．従って
+\[
+ \dim q(\overline{Z}_{\mathrm{Gr}})\le113-104=9.
+\]
+還元群の quotient は閉不変集合を閉集合へ送るので，この像は閉じている．
+fiber の次元不等式より，$w_{\mathrm{cl}}$ における fiber の局所次元は
+少なくとも $113-9=104$ である．
+
+他方，$w_{\mathrm{cl}}$ で非零な正次数 $d$ の斉次不変式 $f$ を一つ取ると，
+$\mathcal F_{\mathrm{cl}}$ の全点で $f=f(w_{\mathrm{cl}})\ne0$ なので半安定である．
+定理~\ref{thm:jordanian-semistable-boundary} より，Jordanian 成分の閉包との
+交わりは $Gw_{\mathrm J}\cup Gw_{\mathrm{cl}}$ に含まれる．
+このうち $cG_{\mathrm s}w_{\mathrm J}$ が $f=f(w_{\mathrm{cl}})$ を満たすには
+$f(w_{\mathrm J})=f(w_{\mathrm{cl}})\ne0$ より $c^d=1$ が必要であり，
+古典軌道についても同様である．
+従ってその交わりの次元は高々 $103$ である．
+先ほどの百四次元以上の fiber を含むことはできない．
+\end{proof}
+
+ここで fiber の正確な次元・成分数や，その内部の全軌道は決定していない．
+特に一般の不変式値に対する AS 認識や，$U_m$ の有限段階での安定化は依然として残る．
+
+\subsection{古典第一関係を保つ非 AS 境界}
+
+第~\ref{sec:classical-tensor} 節の単項式双対基底における古典テンソルを
+\[
+ w_{\mathrm{cl}}=\sum_{i,j,k,l}c_{ijkl}\,e_i\otimes e_j\otimes e_k\otimes e_l
+\]
+と書く．その $48$ 個の非零項のうち，$k\ge2$ または $l=6$ を満たす
+$34$ 項だけを残したテンソルを $w_{\mathrm{bad}}$ とする．
+
+\begin{proposition}[支持条件を保つ非正則境界]
+\label{prop:classical-incidence-non-as-boundary}
+$w_{\mathrm{bad}}$ は各一因子で非退化で，隣接二因子階数は $(5,10,5,10)$，
+巡回三次 overlap の次元は
+\[
+ (7,6,3,5)
+\]
+である．従って最初の二つの関係空間 $(R,S_{\mathrm{bad}})$ は
+$\mathcal I$ の点であり，$R$ は古典第一関係と完全に一致する．
+しかし $D(w_{\mathrm{bad}})$ は二次でなく，AS completion を与えない．
+
+対応する三矢印 Kronecker 表現の endomorphism 空間は五次元であり，
+三次元の source 部分空間の像が二次元となるため，$\theta(c,f)=f-c$ に関して不安定である．
+四頂点 thread $B_{\mathrm{bad}}$ の最初の双対 Koszul 複体の階数は
+\[
+ (179,1357,1363)
+\]
+で，従って
+\[
+ \bigl(\dim\Ext^p_{B_{\mathrm{bad}}}(\mathbb DB_{\mathrm{bad}},B_{\mathrm{bad}})\bigr)_{p=0}^3
+ =(0,72,510,1535).
+\]
+\end{proposition}
+\begin{proof}
+入力と全計算は \texttt{scripts/check\_serre\_obstruction.py} で再生成する．
+四つの一因子 flattening の有理数上の階数は $(5,3,5,7)$，二因子の階数は
+表示の通りである．その像を $R_i$ とし，
+\[
+ \dim\bigl((R_i\otimes V_{i+2})\cap(V_i\otimes R_{i+1})\bigr)
+\]
+を二つの包含行列を並べた行列の階数から求めると $(7,6,3,5)$ を得る．
+$R_0$ と古典第一関係を合わせた行列の階数も $5$ であるため，両者は一致する．
+最初の overlap は $7$ 次元であり，$w_{\mathrm{bad}}$ の $V_3^*$ からの像を含むので，
+これと一致する．その二因子 contraction は $R_0,R_1$ 全体であり，
+全一因子も支持されるから $\mathcal I$ のすべての条件が成立する．
+一方，$i=1$ の三次 overlap が要求された $5$ 次元より大きいことから，
+命題~\ref{prop:quadratic-finite-test} の二次性が破れる．
+
+$N:V_1\otimes V_2\twoheadrightarrow(V_1\otimes V_2)/R_1$ を
+有理数上の消去で取り，その三成分を $N_j$ と書く．
+$YN_j=N_jX$ を定める $75\times50$ 行列の階数は $45$ であり，
+endomorphism 空間の次元は $5$ となる．さらに
+$V_2'=\langle e_2,e_3,e_4\rangle$ に対して
+\[
+ \dim\sum_{j=0}^2N_j(V_2')=2
+\]
+である．これが Kronecker 不安定性の有限な証明書を与える．
+
+最後に \texttt{check\_serre\_recognition.py} の一般の複体構成をこの $R_0,R_1$ に適用する．
+整数上で $d^2=0$ を確認した後，有理数上の階数を求めると表示した三階数となる．
+項の次元 $(179,1608,3230,2898)$ から各 cohomology の全次元が従う．
+従ってこれは二次性の失敗とは別の，最初の Serre 条件による非 AS 証明書でもある．
+\end{proof}
+
+\begin{proposition}[古典・Jordanian 閉包内での位置]
+\label{prop:bad-boundary-orbit-position}
+$w_{\mathrm{bad}}$ は古典 $G$ 軌道の閉包，従って Jordanian $G$ 軌道の閉包に属する．
+また $G_{\mathrm s}$ に関して不安定である．
+第一関係を固定した incidence 内で，古典 AS completion の軌道は閉じていない．
+\end{proposition}
+\begin{proof}
+古典テンソルの非零項には $k\ge2$ と $l=6$ を同時に満たすものがない．
+従って
+\[
+ w(t)=w_{\mathrm{bad}}+t(w_{\mathrm{cl}}-w_{\mathrm{bad}})
+\]
+は，$t\ne0$ において
+\[
+ t\bigl(1,1,\operatorname{diag}(1,1,t^{-1},t^{-1},t^{-1}),
+             \operatorname{diag}(1,1,1,1,1,1,t^{-1})\bigr)w_{\mathrm{cl}}
+\]
+に等しい．前二因子の部分空間は変わらず，$t=0$ でも第一関係は古典型である．
+前命題より $t=0$ でも incidence の条件が成立する．
+従ってこれは固定第一関係の古典軌道から非 AS 点への退化である．
+古典テンソルが Jordanian 軌道の閉包に属することから後者の閉包にも入る．
+
+特殊線型群の一パラメーター部分群として，最初の二因子の重みを零，
+後二因子の重みをそれぞれ
+\[
+ (-21,-21,14,14,14),\qquad(-5,-5,-5,-5,-5,-5,30)
+\]
+と取る．各組の重みの和は零であり，$w_{\mathrm{bad}}$ の全非零項の重みは $9$ である．
+従って $\lambda(t)w_{\mathrm{bad}}=t^9w_{\mathrm{bad}}\to0$ となり，不安定性が従う．
+\end{proof}
+
+この退化は，AS completion の有限性と，周囲の有限 incidence における軌道の
+閉性を区別する具体例である．実際，第二 net の Schur 性から古典点の
+$\operatorname{PGL}_5$ 軌道は $24$ 次元であり，この境界点では
+endomorphism 空間の次元が $5$ なので軌道次元は $20$ となる．
+一方，$w_{\mathrm{bad}}$ は既に二次性を失っているため，
+全巡回の二次 Frobenius 条件を加えた後にも非 Koszul 点が残ることは，この例からは結論しない．

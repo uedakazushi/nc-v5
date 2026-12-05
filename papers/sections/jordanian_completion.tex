@@ -1,0 +1,355 @@
+% !TeX root = ../nc-v5.tex
+\section{Jordanian 第一関係の全 completion と有限認識}
+\label{sec:jordanian-completion}
+
+本節では非零 Jordanian 第一関係の全 AS completion を分類する．
+未知の completion が Borel 同変であることは仮定しない．
+第一関係の加法群作用を剛性から持ち上げ，作用素を含めた相対逆 twist を使う．
+この逆 twist が一般に AS 性を保つとは主張せず，
+通常の Schur 性と固定第一関係での剛性を保存することを証明する．
+古典側でこの二条件を満たす全 completion を先に分類するので，論証は閉じている．
+
+\subsection{Schur 性と相対剛性による有限条件}
+
+$A=V_0$，$B=V_1$，$U=V_2$ と書き，次元をそれぞれ $5,3,5$ とする．
+第一関係 $R\subset A\otimes B$ を固定する．
+\[
+ Y_R=\{S\in\operatorname{Gr}(10,B\otimes U):
+       \dim((R\otimes U)\cap(A\otimes S))=7\}
+\]
+を exact-rank の局所閉 scheme とする．
+$W=(B\otimes U)/S$，$\beta:B\otimes U\twoheadrightarrow W$ と置くと，
+$\dim W=5$ であり，第~\ref{sec:global-recognition} 節の
+$\Phi=\sum_{j=0}^2M_j\otimes N_j$ は階数 $18$ を持つ．
+ここでは $Y_R$ の定義に contraction の全射条件を加えない．
+$\beta$ の三矢 Kronecker 表現が Schur で，かつ
+\[
+ T_SY_R=T_S(\operatorname{PGL}(U)\cdot S)
+\]
+となる開部分を $\mathcal W_R$ と書く．
+
+\begin{lemma}[加群表示と二つの階数判定]
+\label{lem:completion-finite-gates}
+$C_R$ を第一の三頂点の代数とし，$S\in Y_R$ に対し
+\[
+ M_2=U,\qquad M_1=W,\qquad
+ M_0=\operatorname{coker}\Phi
+\]
+を自然な合成写像によって右 $C_R$ 加群とする．このとき
+\[
+ \End_{C_R}M\simeq\End_{\operatorname{Kr}_3}(\beta),\qquad
+ \Ext^1_{C_R}(M,M)\simeq
+ T_SY_R/T_S(\operatorname{GL}(U)\cdot S).
+\]
+従って $\mathcal W_R$ は通常の Schur 性と $\Ext^1=0$ を満たす加群の locus であり，
+有限個の自由な $\operatorname{PGL}_5$ 開軌道の非交和である．
+全ての標準 AS completion は $\mathcal W_R$ に属する．
+
+$\beta$ の基底表示を使えば，$S\in\mathcal W_R$ は二つの有限条件
+\begin{equation}\label{eq:completion-gates-49-26}
+ \operatorname{rank}\Theta_N=49,\qquad
+ \operatorname{rank}\Psi_{R,N}=26
+\end{equation}
+と同値である．ここで
+\begin{align*}
+ \Theta_N:\End(U)\oplus\End(W)&\longrightarrow
+                    \Hom(B\otimes U,W),\\
+ (X,Y)&\longmapsto(YN_j-N_jX)_{j=0}^2,\\
+ \Psi_{R,N}:\Hom(B\otimes U,W)&\longrightarrow
+                    \Hom(\ker\Phi,\operatorname{coker}\Phi),\\
+ (\dot N_j)&\longmapsto
+ \left.\pi\left(\sum_jM_j\otimes\dot N_j\right)\right|_{\ker\Phi}.
+\end{align*}
+$\pi$ は余核への商写像である．
+\end{lemma}
+\begin{proof}
+$M$ は $M_2$ で生成され，$M_1$ の表示は $\beta$，
+$M_0$ の表示は $A\otimes W$ を $R$ の像で割ったものである．
+従って $(M_2,M_1)$ 上の Kronecker 自己準同型は $M_0$ 上へ一意に降り，
+第一の同型を得る．
+
+この表示は小さい Artin 基底上の変形についても成り立つ．
+生成性と二つの合成の全射性は Nakayama の補題で保たれる．
+$A\otimes M_1\to M_0$ の核は階数 $18$ の直和因子であり，
+$R\otimes M_2$ の像は特殊繊維でこの核に等しいので，
+再び Nakayama の補題によって基底上でも一致する．
+従って $M_1,M_0$ の基底を忘れた加群の変形は，正確に $Y_R$ における
+$S$ の変形であり，残る基底変換は $\operatorname{GL}(U)$ である．
+これが第二の同型を与える．
+
+Schur 点では $\operatorname{PGL}(U)$ の軌道次元は $24$ である．
+相対接空間が零なら局所次元と接空間次元も $24$ なので，点は滑らかで軌道は開である．
+接空間次元の上半連続性と Schur 性の開性により $\mathcal W_R$ は開であり，
+有限型 scheme の既約成分は有限個なので，その開軌道も有限個である．
+AS 点については命題~\ref{prop:completion-module-rigid}を適用する．
+
+最後に，$N$ を商の基底を含む $75$ 個の係数で表示する．
+階数 $18$ locus の接空間は Schur 補行列の微分の核であるから，
+その次元は $75-\operatorname{rank}\Psi_{R,N}$ である．
+自己準同型が scalar のみであることは $\operatorname{rank}\Theta_N=49$ と同値で，
+その場合の $\operatorname{GL}(U)\times\operatorname{GL}(W)$ 軌道次元も $49$ である．
+従って相対接空間が零である条件は第二の階数条件となる．
+\end{proof}
+
+\begin{proposition}[古典第一関係の有限認識]
+\label{prop:classical-rigid-schur-completion}
+$R=R^{\mathrm{cl}}$ のとき，$\mathcal W_R$ は古典第二関係 $S^{\mathrm{cl}}$ の
+一つの $\operatorname{PGL}_5$ 軌道である．従ってこの fiber では
+式~\eqref{eq:completion-gates-49-26} は AS 性の必要十分条件であり，
+合格した全ての点は左右 Noetherian でもある．
+\end{proposition}
+\begin{proof}
+前補題の加群 $M$ は次元ベクトル $(7,5,5)$ の rigid brick である．
+補題~\ref{lem:rigid-brick-sl2-lift}により古典 $C_R$ の $\SL_2$ 作用は $M$ に持ち上がる．
+中心 $-I$ は $M$ 上 scalar であり，五次元の頂点があるのでその作用は $+1$ である．
+従って $U=M_2$ と $W=M_1$ の候補は
+$F_4,F_2\oplus2F_0,5F_0$ だけである．
+定理~\ref{thm:classical-net-unique-completion}の Clebsch--Gordan の表は，
+ここでも $\beta:F_2\otimes U\twoheadrightarrow W$ の全候補を尽くす．
+可約候補では $R\otimes2F_0$ が overlap に入り，その次元は少なくとも $10$ なので，
+$Y_R$ の条件に反する．残る $U=W=F_4$ の同変写像は scalar を除いて一意である．
+従って $S=S^{\mathrm{cl}}$ である．この論証では未知の点の AS 性を使わない．
+逆に古典点は AS なので前補題により $\mathcal W_R$ に属する．
+\end{proof}
+
+\subsection{道の順序を変えずに行う基底変換}
+
+本稿の Jordanian 関係は
+\[
+ R_t=K_tR^{\mathrm{cl}},\qquad
+ K_t=\sum_{n\ge0}\frac{t^n}{n!}E_A^n\otimes H_B^{\underline n}
+     =\exp\bigl(\log(1+tE_A)\otimes H_B\bigr)
+\]
+である．未知の $U$ 上に $H_U$ を仮定することはできないので，
+この表示にそのまま Borel 同変な inverse twist を適用してはならない．
+以下の有限な基底変換で，必要な作用素の向きを整える．
+
+$F_d$ の単項式基底を零始まりとし，行列単位を $e_{ij}$ と書く．
+\[
+ G_4(t)=I+2te_{01}+2te_{12}-4te_{34}+2t^2e_{02},\qquad
+ G_2(t)=I+te_{01}.
+\]
+これらは行列式一の多項式行列であり，逆行列も多項式である．
+$R^{\mathrm{cl}}$ の列行列を式~\eqref{eq:jordanian-classical-relations}の基底で $r$ と書くと，
+\begin{equation}\label{eq:jordanian-first-net-gauge}
+ (G_4(t)\otimes G_2(t))K_tr
+ =\exp\bigl(H_A\otimes\log(1-tE_B)\bigr)rG_4(t)
+\end{equation}
+が成り立つ．右辺の指数作用素は
+\[
+ I-tH_A\otimes E_B+\frac{t^2}{2}H_A(H_A-I)\otimes E_B^2
+\]
+である．式~\eqref{eq:jordanian-first-net-gauge}は，表示した五本の $r_k$ を代入すれば
+$\mathbb Q[t]$ 上の行列恒等式として直接確認できる．
+\texttt{scripts/check\_jordanian\_completion.py} はその全係数を検査する．
+従って $R_1$ は
+\begin{equation}\label{eq:jordanian-oriented-first-net}
+ \widehat R_1=\exp(-2H_A\otimes N_B)R^{\mathrm{cl}},
+ \qquad N_B=-\tfrac12\log(1-E_B)
+\end{equation}
+と基底変換で同型である．同じ基底変換は
+$Y_{R_1}\simeq Y_{\widehat R_1}$ と $\mathcal W_{R_1}\simeq\mathcal W_{\widehat R_1}$ を与える．
+
+\subsection{加法群の持ち上げと相対逆 twist}
+
+$N_A=-\tfrac12\log(1-E_A)$ と置く．
+$N_A\otimes1+1\otimes N_B$ は $\widehat R_1$ を保つ．
+実際，$F_{AB}=\exp(2H_A\otimes N_B)$ とすると
+\[
+ F_{AB}\bigl(1-\exp(-2(N_A\otimes1+1\otimes N_B))\bigr)F_{AB}^{-1}
+ =E_A\otimes1+1\otimes E_B,
+\]
+右辺は $R^{\mathrm{cl}}$ を保つ．冪零作用素上の $\exp$ と $\log$ は互いに逆な
+有限和なので，主張が従う．
+
+\begin{lemma}[一意な冪零 lift]
+\label{lem:v5-jordanian-ga-lift}
+任意の $S_1\in\mathcal W_{\widehat R_1}$ に対して，一意な冪零作用素
+$N_U\in\End(U)$ が存在し，
+\[
+ (N_B\otimes1+1\otimes N_U)S_1\subset S_1
+\]
+を満たす．古典側でも $N_B$ を $E_B$ に置き換えた同じ主張が成り立つ．
+\end{lemma}
+\begin{proof}
+$B$ 上の $\exp(sN_B)$ は $Y_{\widehat R_1}$ と $\mathcal W_{\widehat R_1}$ に作用する．
+後者は有限個の開軌道の非交和なので，$\mathbb G_a$ の連結性から各軌道を保つ．
+従って $\mathbb G_a\times\operatorname{GL}(U)$ における $S_1$ の安定化群は
+$\mathbb G_a$ へ全射し，その Lie algebra から $(N_B,X)$ の lift を取れる．
+$N_B\otimes1+1\otimes X$ の半単純部分は $1\otimes X_{\mathrm s}$ であり，
+元の作用素の多項式として $S_1$ を保つ．Schur 性から $X_{\mathrm s}$ は scalar である．
+これを除けば所要の冪零 lift が得られる．二つの lift の差も Schur 性から scalar であり，
+両者の trace が零なのでその差は零である．古典側の証明も同じである．
+\end{proof}
+
+$S_1,N_U$ に対し
+\begin{equation}\label{eq:v5-relative-untwist}
+ E_U=1-\exp(-2N_U),\qquad
+ F_{BU}=\exp(2H_B\otimes N_U),\qquad
+ S_0=F_{BU}S_1
+\end{equation}
+と定める．$U$ 上の $H$ 作用は使わない．
+
+\begin{lemma}[作用素付き変形の同値]
+\label{lem:v5-decorated-untwist}
+式~\eqref{eq:v5-relative-untwist}は $S_0\in Y_{R^{\mathrm{cl}}}$ を与え，
+$S_0$ は $E_B\otimes1+1\otimes E_U$ に不変である．
+さらに，作用素も動かし，Jordan 型や冪零指数を固定しない Artin 形式変形函手の同型を与える．
+逆は $N_U=-\frac12\log(1-E_U)$ と $S_1=F_{BU}^{-1}S_0$ である．
+\end{lemma}
+\begin{proof}
+$D_1=N_B\otimes1+1\otimes N_U$，$D_0=E_B\otimes1+1\otimes E_U$ と置く．
+$[H_B,E_B]=E_B$ より
+\[
+ F_{BU}\exp(-2D_1)F_{BU}^{-1}=1-D_0.
+\]
+従って $S_1$ の $D_1$ 不変性と $S_0$ の $D_0$ 不変性は同値である．
+
+三重テンソル上に $F_{AU}=\exp(2H_A\otimes N_U)$ も定めると，
+$F_{AU}$ は $F_{AB},F_{BU}$ と可換であり，
+\[
+ T=F_{AU}F_{BU}F_{AB}
+   =F_{BU}\exp\bigl(2H_A\otimes(N_B+N_U)\bigr)
+\]
+となる．最初の表示から
+$T(\widehat R_1\otimes U)=R^{\mathrm{cl}}\otimes U$ を得る．
+ここで $F_{AU}F_{BU}=\exp(2(H_A+H_B)\otimes N_U)$ は
+$R^{\mathrm{cl}}\otimes U$ を保つことを使った．
+最後の表示では右端が $A\otimes S_1$ を保つので，
+$T(A\otimes S_1)=A\otimes S_0$ である．
+可逆な $T$ は二つの部分空間の交わりの次元を保存するから，rank 条件を保つ．
+
+Artin 局所基底上で residue が冪零な行列は，十分大きい冪で零となる．
+従って同じ有限和と恒等式が成立し，exact-rank 条件と両方向の構成を保つ．
+作用素の lift に固定の冪零指数を課してはならず，tracefree 条件も課さない．
+特に scalar な一次変位も，両側の変形函手に含める．
+\end{proof}
+
+\begin{proposition}[通常の Schur 性と相対剛性の保存]
+\label{prop:v5-untwist-rigidity}
+相対逆 twist は，$\mathcal W_{\widehat R_1}$ と $\mathcal W_{R^{\mathrm{cl}}}$ の
+$\operatorname{PGL}(U)$ 軌道の集合の間に全単射を与える．
+\end{proposition}
+\begin{proof}
+まず通常の Schur 性を調べる．商空間 $W$ を
+$\beta_0=\beta_1F_{BU}^{-1}$ によって両側で同一視する．
+$D_1$ の商作用を $N_W$ とすると，$D_0$ の商作用は
+$E_W=1-\exp(-2N_W)$ である．
+$\End_{\operatorname{Kr}_3}(\beta_i)$ は，$U,W$ 上の共役による有限次元
+$\mathbb G_a$ 表現である．scalar 自己準同型は
+$(g_U,g_W)\mapsto\operatorname{tr}(g_U)/5$ によって直和因子となる．
+非零の有限次元 $\mathbb G_a$ 表現は非零の不変ベクトルを持つので，
+通常の自己準同型空間が一次元であることと，不変部分が一次元であることは同値である．
+$N_U$ と可換な写像は $E_U$ と可換であり，その逆も成立する．
+同じことが $W$ 側にも成り立ち，そのような $g_U$ は $F_{BU}$ と可換である．
+従って両側の同変自己準同型空間は一致し，通常の Schur 性が保存される．
+
+次に両側を Schur 点として，
+\[
+ Q_i=T_{S_i}Y_{R_i}/T_{S_i}(\operatorname{PGL}(U)\cdot S_i)
+\]
+と置く．ただし $R_1=\widehat R_1$，$R_0=R^{\mathrm{cl}}$ と略記した．
+$S_i$ を固定する対角的な加法群作用は $Q_i$ にも作用し，その微分 $L_i$ は冪零である．
+作用素を含む変形の接空間を $Z_i$ とする．その元は
+$v\in T_{S_i}Y_{R_i}$ と $n\in\End(U)$ の組であり，不変性の一次式
+\[
+ \widetilde L_i v+\delta_i(n)=0
+\]
+を満たす．$\delta_i$ は $U$ の基底変換軌道の微分で，核は scalar の一次元である．
+任意の $Q_i$ の不変ベクトルを $v$ に持ち上げれば $n$ を選べる．
+この写像の核は $24$ 次元の軌道方向と一次元の scalar 作用素方向なので，
+\[
+ \dim Z_i=25+\dim\ker(L_i:Q_i\to Q_i).
+\]
+補題~\ref{lem:v5-decorated-untwist}より $\dim Z_0=\dim Z_1$ である．
+冪零作用素の核が零であることと，その作用する有限次元空間が零であることは同値なので，
+$Q_0=0$ と $Q_1=0$ は同値になる．従って相対剛性も保存される．
+
+両側の $\mathcal W$ 上で冪零 lift は一意であるため，逆 twist とその逆は
+軌道上で互いに逆である．全ての式は $U$ の基底変換と可換する．
+\end{proof}
+
+\subsection{全 fiber の分類}
+
+\begin{theorem}[非零 Jordanian 第一関係の大域的一意性]
+\label{thm:jordanian-net-unique-completion}
+第一関係が非零 Jordanian net と同型な標準 AS $\mathbb Z$-代数は，
+既知の非零 Jordanian 代数と添字付き同型である．
+同変性，Noetherian 性，既知の族への特殊化は仮定しない．
+さらに，この第一関係上では
+\[
+ \mathcal W_{R_1}=\operatorname{PGL}_5\cdot S_1^{\mathrm J},
+\]
+従って $Y_{R_1}$ の点について，式~\eqref{eq:completion-gates-49-26}は
+標準 AS completion であるための必要十分条件である．
+合格した全ての点は左右 Noetherian でもある．
+\end{theorem}
+\begin{proof}
+式~\eqref{eq:jordanian-first-net-gauge}により第一関係を $\widehat R_1$ に変換する．
+AS 点は補題~\ref{lem:completion-finite-gates}より $\mathcal W_{\widehat R_1}$ に入る．
+命題~\ref{prop:v5-untwist-rigidity}と
+命題~\ref{prop:classical-rigid-schur-completion}により，この $\mathcal W$ の軌道は一個だけである．
+既知の Jordanian completion は定理~\ref{thm:jordanian-as-family}により
+左右 Noetherian AS であるから，この唯一の軌道の代表である．
+定理~\ref{thm:global-pair-classification}が添字付き AS 代数の一意性を与える．
+\end{proof}
+
+この定理は第一関係を固定した全 fiber の分類であり，
+Jordanian テンソル軌道閉包の半安定部分を分類する
+定理~\ref{thm:jordanian-semistable-boundary}とは仮定が異なる．
+特に任意の別成分から同じ Jordanian 第一関係へ写る AS completion も排除している．
+一方，Jordanian 閉包の不安定部分では第一関係自体が別の型になり得るため，
+その全体の分類は残る．
+
+\subsection{第一関係の量子化直線上の族}
+
+$t\mapsto R_t$ という第一関係の表示を固定し，
+上の階数条件で定まる局所閉 scheme を
+\[
+ \mathcal W_{\mathrm{line}}=\{(t,S):t\in\mathbb A^1,\ S\in\mathcal W_{R_t}\}
+\]
+と書く．ここで $S$ は Grassmannian の点であり，第二の商写像 $N$ の基底は含めない．
+従って基底変換群は $\operatorname{PGL}(U)$ であり，その軌道次元は $24$ である．
+$N$ を基底付き行列として保持する場合の $49$ 次元の軌道とは区別する．
+
+\begin{corollary}[量子化直線上の自明化]
+\label{cor:jordanian-completion-line}
+既知の族の第二関係を $S_t^{\mathrm J}$ とすると，射
+\[
+ \mathbb A^1\times\operatorname{PGL}_5\longrightarrow\mathcal W_{\mathrm{line}},
+ \qquad (t,g)\longmapsto(t,(1\otimes g)S_t^{\mathrm J})
+\]
+は scheme の同型である．従って $U$ の基底変換だけで割った商は
+$\mathbb A^1$ であり，この直線上に追加の completion や冪零な相対変形はない．
+\end{corollary}
+\begin{proof}
+$t=0$ の fiber は命題~\ref{prop:classical-rigid-schur-completion}により一軌道である．
+$t\ne0$ では，$H$ の整数重みによるトーラスの基底変換が $R_1$ を $R_t$ に送るので，
+定理~\ref{thm:jordanian-net-unique-completion}から同じ結論を得る．
+各 fiber は Schur かつ相対剛性を持つ locus として定義されているので，
+滑らかで次元 $24$ である．これらの議論は標数零の任意の代数閉拡大体上でも成立する．
+既知の関係 $S_t^{\mathrm J}$ は多項式の twist 行列から得られる部分束であり，
+表示した射 $\phi$ は全ての幾何学的点で全単射となる．
+
+全空間の被約性を仮定せずに確認する．
+任意の閉点 $x=(t,gS_t^{\mathrm J})$ で，$\phi$ の軌道方向の微分は
+$24$ 次元の fiber 接空間への同型である．$t$ 方向の微分は基底の接空間へ非零に写る．
+一方，fiber の接空間と基底の接空間の完全列から
+$\dim T_x\mathcal W_{\mathrm{line}}\le24+1$ である．従って $\dim T_x\mathcal W_{\mathrm{line}}=25$ であり，
+$d\phi$ は同型である．
+
+$\phi$ は有限型で，幾何学的 fiber は一点なので準有限である．
+全射な $\phi$ の始域は既約で次元 $25$ だから，$\mathcal W_{\mathrm{line}}$ も位相的に既約で次元 $25$ である．
+複素数上有限型の既約 scheme の閉点の局所次元は $25$ であり，
+上の接空間次元との一致により全ての閉点の局所環は正則である．
+従って $\mathcal W_{\mathrm{line}}$ は滑らかであり，特に冪零元を持たない．
+$d\phi$ が同型なので $\phi$ は \'etale である．
+全ての幾何学的点で単射な \'etale 射は開埋込みであり，さらに全射だから同型となる．
+これで全空間の scheme 構造まで決まる．
+\end{proof}
+
+この系は第一関係の表示と $t$ を保持した分類である．
+全ての隣接矢空間の基底変換を忘れると，既知のトーラス作用により
+$t\ne0$ は一つの同型類となるので，粗い添字付き分類は古典型と非零 Jordanian 型の二種類である．
+一般の第一関係上で式~\eqref{eq:completion-gates-49-26}が AS 性に十分であることや，
+全 AS locus の有限認識は，この系からは従わない．

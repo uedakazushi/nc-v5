@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.4。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.5。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 
 ## 1. 添字・双対・変形の規約
@@ -51,11 +51,34 @@ indexed algebraの完全不変量となる（`thm:global-pair-classification`）
 接合加群Mの自己Extは `(1,0,23)` となる（`prop:completion-module-rigid`）。
 有限型の `Rep_C(7,5,5)` 内で各AS completionの軌道が開になるため、
 固定した第一関係のAS completion同型類は有限個である。
-古典第一関係では、MへSL2作用を持ち上げると五次元頂点表現は
+第一関係を固定したrank18 locusをY_Rとし、第二関係SをGrassmannianの点として扱う。
+`jordanian_completion.tex` の `lem:completion-finite-gates` では、支持条件を加えないY_R上でも
+生成されたC加群MのEndが通常の三矢Kronecker Endと一致し、
+Ext1がY_Rの接空間をGL(V2)軌道で割った商と一致することを示す。
+従って通常のSchur性と相対剛性のlocus W_Rは有限個の自由なPGL5開軌道の和である。
+古典第一関係ではMへSL2作用を持ち上げると五次元頂点表現は
 `F4, F2+2F0, 5F0` に限られ、合成の全射性とoverlap7が古典候補だけを残す。
-従って古典netのcompletionは大域一意である。一般netの存在・個数は未決。
-また、有限threadの条件を満たす全候補について、無限代数のAS性と
-noetherian性が無条件に確定したわけではない。
+この議論は未知の点のAS性を使わず、全rigid Schur completionを一軌道に分類する
+（`prop:classical-rigid-schur-completion`）。
+Jordanian側も相対逆twistにより同じ一意性を持つ。一般netの存在・個数は未決。
+
+有限認識に使う二つの線型写像は、商写像Nの基底を残すと
+`Θ_N:(X,Y)↦(YN_j−N_jX)` と
+`Ψ_(R,N):δN↦π(ΣM_j⊗δN_j)|kerΦ` である。
+サイズはそれぞれ75×50と49×75で、Schur性・相対剛性はrank49・rank26に同値。
+古典・Jordanianの両第一関係ではこれらがAS性の必要十分条件となり、Noetherian性も従う。
+SをGrassmannianの点として保持した軌道次元24と、Nの商基底を含む軌道次元49を区別する。
+一般第一関係で同じ二条件がAS性に十分かは証明していない。
+
+古典第一net自体にも有限認識がある（`net_geometry.tex`）。
+`det M=0` の21係数と、全四次minorの係数行列 `C4(M):15×25` のrank15が必要十分。
+これによりP2全体でrank4となり、核・余核直線束からArtin Gorenstein環の
+最小分解 `0→P(−5)→P(−3)^5→P(−2)^5→P` を得る。
+Hilbert関数(1,3,1)の非退化な積と最小分解の一意性が古典netを回復する。
+この行列分類自体は既知文献に含まれる。自己完結な証明とASへの適用は
+`prop:constant-rank-four-net`, `cor:classical-net-finite-recognition` を参照。
+`check_net_geometry.py` のM_dropはdet恒等零・一般rank4だがrank≤3へ落ち、
+C4のrankは10である。det恒等零だけでは古典netとは認識できず、この例のAS completionは未確認。
 
 ## 3. 形式分類と局所AS族・実際の複素繊維
 
@@ -89,10 +112,30 @@ very generalな複素点、すなわち可算個の真閉集合を除いた点�
 任意のPoisson方向を保った代数的曲線にもこの結果を適用できる
 （`cor:poisson-algebraic-complex`）。
 
-したがってGrassmann側の実際の量子化の存在は、形式解と関数体の段階を越えた。
-一方、除外すべき可算個の集合を有限個へ減らして、全AS locusを有限条件で
-判定する問題は残る。全Koszul/noetherian locusが一つのZariski開集合になるとは
-証明していない。pencilから乗法を直接計算する一様な幾何学的公式も未構成である。
+古典点へ軌道閉包で特殊化する点については、さらに全複素点の正則性が得られる
+（`serre_obstruction.tex`, `prop:classical-orbit-generization-as`）。
+閉flattening階数上界locus D_≤のwに対し、w_clがSL各因子の積G_sの軌道閉包に入るなら、
+各一因子・二因子のexact rankが自動的に回復し、局所AS定理を軌道閉包の古典局所環へ適用できる。
+軌道の一般点をwへ移す基底変換は関数体の有限拡大上に取れる。
+Noetherian性をその有限拡大へ持ち上げ、忠実平坦性でwへ降下する。
+任意の無限体拡大がNoetherian性を保つと仮定してはならない。
+
+affine quotient q:W→W//G_sの古典fiberについて、
+`F_cl=D_≤∩q^{-1}(q(w_cl))` の全複素点は左右noetherian ASである
+（`cor:classical-git-fiber-as`）。古典軌道が閉なので各軌道閉包がそこへ到達するためである。
+不変式環の有限生成により有限個の等式を使う十分条件となるが、その生成元を実際に列挙してはいない。
+非定数斉次不変式の次数は中心作用から105の倍数なので、低次数の実装済み判定とは扱わない。
+具体的な一径数群による古典点への極限があれば、不変式の全計算を経ずに適用できる。
+
+F_clと113次元成分の交わりは古典点で局所次元104以上となる一方、
+F_cl内のJordanian閉包の部分は次元103以下である。
+従ってこの有限な代数的十分条件で認識される実際のAS点は、古典・Jordanian以外も含む
+（`cor:classical-git-fiber-grassmann`）。fiberの正確な次元・成分数・全軌道は未決。
+この存在をPoisson nullconeの三成分との同定から推論してはいない。
+
+Grassmann側の実際の量子化の存在は、形式解と関数体の段階を越えている。
+一方、一般の不変式値に対するAS性、全Koszul/noetherian locusの有限認識、
+可算開条件の有限段階での安定化は残る。pencilから乗法を直接計算する一様な公式も未構成である。
 
 ## 4. Jacobiスキームの全radicalと頂点の冪零構造
 
@@ -144,6 +187,30 @@ Cartan scalingで非零fiberは互いに同型。第一関係のdetは
 係数 `z0³z2²` は `−3t/8`。道順序の逆twistは `E^n⊗H^(falling n)` であり、
 合成順序の `H^(falling n)⊗E^n` と取り違えない。`check_jordanian.py` が全行列を照合する。
 
+第一関係が既知の非零Jordanianと同型である全AS completionの一意性は
+`jordanian_completion.tex`, `thm:jordanian-net-unique-completion` による。
+同変性・Noetherian性・既知族への特殊化は仮定しない。
+道順序の関係 `exp(log(1+tE4)⊗H2)R_cl` に相対逆twistをそのまま適用すると、
+未知の五次元空間にH作用を要求してしまう。そこで明示的なG4(t),G2(t)の基底変換により
+`exp(H4⊗log(1−tE2))R_cl` へ移す。全係数恒等式は
+`eq:jordanian-first-net-gauge` と `check_jordanian_completion.py` にある。
+
+W_Rの各軌道は開なので、第一関係のGa作用は各completionの軌道を保つ。
+Schur性により作用素の半単純部分はscalarとなり、差し引くと一意な冪零lift N_Uを得る。
+相対逆twist `S0=exp(2H_B⊗N_U)S1` はH_Uを使わず、
+`E_U=1−exp(−2N_U)` により作用素付きincidenceを対応させる。
+通常のEndからequivariant Endだけを見てSchur性を推論する際には、
+scalarをtraceで直和因子に分け、非零Ga表現が不変ベクトルを持つことを使う。
+通常の相対接空間Qは、作用素付き接空間の `dim Z=25+dim Q^Ga` から回復する。
+Artin基底上で作用素のJordan型・冪零指数・tracefree条件を固定してはいけない。
+この方法が保存するのはSchur性と相対剛性であり、一般的なAS性の保存ではない。
+古典W_Rの全分類と既知Jordanian点のAS性を別々に使って証明を完結させる。
+
+第一関係の表示t↦R_tを保持すると、rigid Schur locusはschemeとして
+`A1×PGL5` である（`cor:jordanian-completion-line`）。
+各fiberの唯一の24次元軌道と全空間の接空間次元25から正則性を示し、冪零な相対構造も除く。
+全隣接矢の基底変換を忘れると非零tは一同型類となるので、粗い分類は二種類のままである。
+
 無標識の非古典性も主稿 `jordanian_invariants.tex` で証明した。
 Aff代表 `(f,g,h)=(0,0,x²)` でJacobi微分rank19、sl2軌道rank2。
 四頂点relative normalized Hochschild complexは次数0..3で有限自由。
@@ -167,14 +234,26 @@ GL軌道閉包の半安定部分も古典・Jordanianの二軌道だけである
 （`thm:jordanian-semistable-boundary`）。残る境界問題は不安定AS点の有無。
 有限成分群の作用そのものは分類していない。
 
-半安定性への一般的な近道の障害として、標準数値型とは別の
-`(C²)^⊗4` のtensor `w=yxxx+xyxx+xxyx+xxxy` を考える。
-全ての一因子flatteningはrank2で、apolar構成は長さ4のFrobenius代数を与えるが、
-各因子の `diag(t,t^{-1})∈SL2` はwをt²wへ送るため不安定である。
-二次のapolar関係は `yy=0, xy−yx=0` であり、これだけでは四次のxxxxを殺せない。
-したがってapolar代数は二次でなく、標準ASの例ではない。
-この例は全支持とFrobenius性だけでは半安定性を導けないことを示す。
-V5型の不安定AS境界を除くには、正確な階数と二次Koszul正則性を使う入力が必要である。
+同じV5数値型の有限incidenceにも、全支持を保つ非AS境界がある
+（`serre_obstruction.tex`, `prop:classical-incidence-non-as-boundary`）。
+古典tensorの48項から、第三添字k≥2または第四添字l=6の34項を残したw_badを取る。
+第一関係は古典と一致し、一因子rankは(5,3,5,7)、二因子rankは(5,10,5,10)である。
+しかし巡回三次overlapは(7,6,3,5)となり、apolar/Frobenius代数は二次性を失う。
+従ってこの例は二次Frobenius条件後の非Koszul反例でも、U1十分性の反例でもない。
+
+接合加群のEndは5次元で、sourceの三次元部分空間の像が二次元となるためKronecker不安定。
+最初のSerre複体のrankは(179,1357,1363)、Ext次元は(0,72,510,1535)である。
+`check_serre_obstruction.py` が入力から全支持、overlap、End、複体の階数を再現する。
+古典軌道からの明示退化は `w(t)=w_bad+t(w_cl−w_bad)`。
+G_sの後二因子の重みを(-21,-21,14,14,14)と(-5,-5,-5,-5,-5,-5,30)に取ると
+w_badの全項の重みが9となり、不安定性の証明書を与える。
+古典・JordanianのGL軌道閉包内に位置するがASではなく、
+第一関係を固定したAS軌道の有限性と、周囲のincidence内の閉性が異なることも示す。
+
+全支持・Frobenius性だけでは半安定性を導けない小さい例として、別の数値型の
+`w=yxxx+xyxx+xxyx+xxxy∈(C²)^⊗4` もある。一因子rank2で長さ4のapolar Frobenius代数を持つが、
+各因子diag(t,t^{-1})はwをt²wへ送る。二次関係yy=0,xy−yx=0だけではxxxxを殺せず、やはり二次ではない。
+V5型の不安定AS境界を排除するには、全巡回の二次性とKoszul完全性を保った候補を扱う必要がある。
 
 ## 6. Grassmann成分と八次元の分類問題
 
@@ -217,33 +296,54 @@ conic方向は `P=Δ²ℓ`、ℓが対角conicの接線となる場合。
 `3(e0∧e3+e1∧e2)/4` となり階数4である。従って同じconicに対する
 Poncelet条件を未補正のdet五次式へ直接課してはいけない。
 
+Wronski写像は半古典的な有限パラメーターを与える
+（`wronski_geometry.tex`, `prop:wronski-finite-free`）。
+`Wr(f∧g)=(f_xg_y−f_yg_x)/6` はF10への射影で、
+Grassmann錐→F10は次数42の有限自由写像である。
+座標環は `S⊕S(−1)^10⊕S(−2)^20⊕S(−3)^10⊕S(−4)`、`S=Sym(F10*)` として自由。
+従ってF10成分を固定したF6⊕F2の選択はscheme長42であり、一般fiberは42点となる。
+これは既知Wronski幾何の適用である。零fiberの長さ42と、Jacobi nilradicalの長さ385は別の対象。
+全Jacobi錐ではconic成分がF10=0へ写るため有限ではない。
+
+pencilのpでのvanishing sequenceをa<bとすると、Wrの重複度はa+b−1である。
+安定条件は全pでa+b<6、半安定条件は全pでa+b≤6。
+Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一般のvanishing sequenceは
+(1,6),(2,5),(3,4)。不安定性を与えるpは一意である。
+固定pのSchubert varietyは余次元6・次元4で、pを動かす射影的incidenceは次元5となる。
+これらはPoisson表現のSL2に対する主張であり、実際のtensorのG_s商fiberと同一視していない。
+
+固定pで六重根を課すschemeのcycle multiplicityは、Schubert形(5,1),(4,2),(3,3)に対して5,9,5。
+一般の十次式ℓ⁶h4（h4はsquarefreeでℓと互いに素）には、各型1,3,2個、計6個のpencilがあり、
+各点の局所長はそれぞれ5,9,5となるので総長は42である。
+「一般」は各制限Wronski写像の分岐も避ける条件であり、squarefree・互いに素だけへ弱めない。
+これは固定重根条件のscheme構造であって、全不変式idealによるnullconeの重複度計算ではない。
+具体的な有限検算は `check_wronski_geometry.py` を参照する。
+
 ## 7. 次の着手と避けるべき飛躍
 
-1. **有限なAS認識条件。** 標準AS性は39次元threadの3-RI性と同値になった。
-   `F=ν^{-1}[3]` の全反復F^mBが加群となる条件を、有限回の行列条件へ縮める。
-   `check_serre_recognition.py` は第一段の双対Koszul複体の三階数
-   `(179,1429,1801)` と最終cokernel1097を検算する。
-   各段階の開条件U_mは明示的だが、その可算共通部分の有限段階での安定化は未証明。
-   `Π4(B)` のnoetherian性は別条件として保つ。78次元Frobenius代数は
-   `Triv4(B!)` と同定される。一方、二次PBW証明書はこの数値型で不可能である。
-   中央の三本の矢を通る二次単語の個数をr,sとすると、各成分≤5、
-   合計5と10なのに三次のnormal word数r・sを7にする必要があり、これは起こらない。
-   標準threadとその双対の両方に適用できる。三次以上のGröbner基底や、
-   随伴次数付きが古典代数となるfiltrationの構成はこの障害では排除されない。
-   `r=(1,2,3,1)` はinverse Serre作用で不変、Serre作用で符号が変わるので、
-   projectiveが反復でinjectiveになる3-RFの枝は数値的に排除できる。
-   3-hereditaryまで示せれば3-RIだが、Euler行列のunipotenceだけでは
-   異なるcohomology次数の相殺を排除できず、全反復条件は残る。
-2. **二つの既知成分の幾何学的分類。** 小さい成分では不安定な境界のAS性を調べる。
-   一般第一関係では有限個のrigid completionを列挙する。
-   大きい成分では八次元の商をpencil・平面五次曲線・cokernel線束等の
-   データで記述し、同型条件を具体化する。第一netの有限completionと
-   detの局所座標を使うが、detだけを大域完全不変量にしない。
-3. **全体の成分と標識忘却。** 古典点を通らないAS成分の有無を調べる。
-   indexed同型、traceの選択、Zhang twist、helix mutation、Abel圏同値、導来同値を
-   区別し、39次元の標識付きthreadの完全不変性から無標識の完全分類へ飛躍しない。
-4. **明示的構成と先行性。** 決定した非被約形式モデルを保持し、実際のtensorとの
-   高次座標変換を具体化する。既知一般理論と具体的帰結の先行性を照合し、公表の中心を確定する。
+1. **一般第一関係での有限AS認識。** 標準AS性は39次元threadの3-RI性と同値である。
+   `F=ν^{-1}[3]` の全反復を有限回の条件へ縮める問題は一般Rで残る。
+   最初の全双対Koszul複体は階数(179,1429,1801)、最終cokernel1097を要求する。
+   その末端cornerは1→25→50→49で、Ext¹=End_C(M)/C、Ext²=Ext_C¹(M,M)である。
+   古典・Jordanian第一関係では、その階数1/24/26だけでASかつNoetherianと判定できる
+   （`cor:two-net-finite-serre-recognition`）。一般Rでは必要条件として使い、十分性は仮定しない。
+   `Π4(B)` のNoetherian性は一般には別条件であり、78次元双対は `Triv4(B!)`。
+   二次PBW表示は中央三矢に対する合計5・10の三つ組の内積を7にできないため不可能。
+   高次Gröbner基底・古典随伴次数付きfiltration・幾何学的復元は引き続き候補となる。
+   正のrankベクトル(1,2,3,1)により3-RFは排除できるが、Euler行列のunipotenceだけでは
+   cohomology次数間の相殺を排除できず、3-hereditaryも全反復条件である。
+2. **有限十分条件の具体化と不安定境界。** 古典GIT fiberでのAS/noetherian性は全点で成立する。
+   不変式生成元は未計算で、次数は105の倍数である。古典点への一径数群による退化と、
+   必要な不変式の部分系の計算を具体的な入口とする。
+   不安定境界の既知w_badは二次性を失うので、全巡回二次性を保つ境界の探索を続ける。
+   もし別の不安定AS点があれば、その第一関係は古典型でもJordanian型でもない。
+3. **一般netと八次元の幾何。** det恒等零とC4のrank15で古典netを認識し、残る第一関係の
+   有限個のrigid completionを列挙する。detだけから一般netを復元しない。
+   半古典的な候補は逆Bezout補正と次数42のWronski写像で整理し、実際の関係式への構成を探す。
+   Poisson nullconeの三成分・六重根fiberを実際のテンソルの成分数や軌道へ直結させない。
+4. **全体の成分・標識忘却・先行性。** 古典点を通らないAS成分、Grassmann成分内の
+   無標識Abel圏・導来圏の同値は未分類。indexed同型、trace、Zhang twist、helix mutationを区別する。
+   全次数形式モデルと実際のtensorとの座標変換を具体化し、既知一般理論と本稿の帰結を分けて公表の中心を確定する。
 
 ## 8. 定義・先行性・依存
 
@@ -254,7 +354,10 @@ Euler degree40の内在的minifoldとの比較は標準threadの存在を含む�
 一周期graded表示は現行矢次元と一致しないが、別偏極・Veroneseによる表示を排除しない。
 
 基礎helix/AS/qgr、古典HH、Poisson被約分類、一般formality・変形比較・Jordanian公式、
-Borel不動点定理、Artin近似、stable noetherian性の一般定理は既知。
-本稿の具体的な適用、全係数計算、有限不変量、局所det座標、全radicalと成分・HHの
-具体的帰結について、先行性の網羅的確認は未了である。
-他研究の未公表結果への証明上の依存はない。[文献確認](literature.md) を参照。
+Borel不動点定理、Artin近似、stable noetherian性、一定階数netの分類、Wronski写像の
+有限平坦性・次数・重根のSchubert幾何は既知。
+本稿の具体的な適用、全係数計算、有限不変量、局所det座標、全radical、成分・HH、
+固定第一関係の全分類と有限Serre認識、古典GIT fiberの正則性について、先行性の網羅的確認は未了である。
+Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較したが、
+本稿の道順序に必要なgaugeを明示し、作用の持上げ・通常Schur性・相対剛性を自己完結に証明した。
+他研究の未公表定理を証明の入力にはしていない。[文献確認](literature.md) を参照。
