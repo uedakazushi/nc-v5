@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.22。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.23。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.23 では `python scripts/check_four_component_partner.py` で二重直線・分裂商の8係数層の pivot、隣接拡大の制限、最終 corner の恒等式を厳密に検証した。
+LuaLaTeX/latexmk は終了コード0で、227頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.22 では `python scripts/check_paired_linear_kernels.py` で二商の組合せ四通りについて、両方の核の向きで対角階数・拡大の接合式を照合した。逆向きでは残る双線型 corner の恒等式を記号的に確認した。
 LuaLaTeX/latexmk は終了コード0で、225頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。

@@ -1347,3 +1347,94 @@ Schur 性より $m_0\ne0$ である．従って $H=0$ は $n_0=n_2+n_3=0$ を強
 その $N$ を固定すれば全ての $m_i$ で $H=0$ となる．
 再び第一の三次元空間が残るから，相対剛性に反する．
 \end{proof}
+
+\begin{theorem}[線型核と四成分二次核を持つ対の排除]
+\label{thm:no-linear-four-component-partner}
+$M,N$ を $5\times5$ Kronecker brick とし，$M$ は線型原始核を持ち，
+$N$ の行列式は恒等的に零であるとする．
+$\operatorname{rank}\Phi(M,N)=18$ と両方向の相対剛性が成り立つなら，
+$N$ の左右原始核はともに五成分が独立な二次核である．
+\end{theorem}
+\begin{proof}
+前定理により $N$ は線型原始核を持たない．
+一般階数三以下の排除と，三成分以下の二次核を排除する補題から，
+四成分の二次核を持つ場合だけを除けばよい．
+補題~\ref{lem:quadratic-four-double-scalar-block} により，$N$ は
+\[
+ N=\begin{pmatrix}\ell_1&c&e\\0&K&d\\0&0&\ell_0\end{pmatrix}
+\]
+またはその転置に取れる．転置した場合にも block 順を逆にし，$K^t=-K$ の符号を吸収すれば
+同じ表示を使える．従って両 net の同時転置により $M$ を右核型にしてよい．
+$\ell_1,\ell_0$ は比例しない．比例すれば $N\twoheadrightarrow P_{\ell_0}\simeq P_{\ell_1}
+\hookrightarrow N$ が非 scalar 自己準同型になるためである．
+$c,d$ に対応する拡大 class はともに非零である．
+実際，$c$ が分裂なら $e$ の変更を許して $c=0$ にでき，
+$Kz=0$ から $N$ の線型右核を得る．$d$ が分裂なら同様に線型左核を得る．
+$c,d$ の class はそれぞれ $cz\bmod\ell_1$，$z^td\bmod\ell_0$ の二次式で表される．
+この商は $K$ の一次 syzygy により得られ，各二次式の勾配の半分を
+行または列として持ち上げられる．正規化しても $e$ は任意の一次式である．
+
+交差商・滑らかな商は既に四成分の場合を排除しており，scalar 商にも剛 completion はない．
+二重直線商と分裂商について，命題~\ref{prop:jordan-split-partner-rank-bound} の
+最小階数三の十二型が除かれる．残る六型では
+\[
+  18\ge13+\operatorname{rank}M(\ell_1)+\operatorname{rank}M(\ell_0)
+\]
+である．階数二の点は一つだけで二係数は比例しないため，
+一方がその点 $p$ を表し，他方は階数三の点 $h$ を表す．
+従って対角 block の階数和は正確に十八となる．
+
+\paragraph{第一 net の座標．}
+二重直線商では $Q_M=wI+uJ$，$p=v$ であり，
+階数三の点 $h$ は $w=0$ 上の $p$ 以外の点なので $h=u+t v$ と正規化できる．
+第一側に $v\mapsto v+t'u$ を施すと商を保ち，
+反変な第二側の矢変換により $h=u$ にできる．
+分裂商では $Q_M=\operatorname{diag}(u,v)$，$p=w$ であり，
+必要なら $u,v$ を交換して $h=v+t w$ とできる．類似の $w\mapsto w+t'v$ により $h=v$ にする．
+両方の標準形で，$p$ での階数二により二つの拡大二次式の $p^2$ の係数は零である．
+さらに $h$ での階数三により $f$ の $h^2$ の係数は零である．
+実際，そこで $Q_M$ の核は第一列の方向で，$K$ の余核への射影はその列の二次式の評価である．
+$f\ne0$ を scalar 倍して，次の代表に取れる：
+\[
+  (f,g)=
+  \begin{cases}
+   (uv,a u^2+buv)&Q_M=wI+uJ,\\
+   (vw,a u^2+buw)&Q_M=\operatorname{diag}(u,v).
+  \end{cases}
+\]
+
+\paragraph{隣接 block と corner の条件．}
+$A=\Phi(M,\ell_1)$，$D=\Phi(M,K)$，$E=\Phi(M,\ell_0)$ とする．
+階数十八のためには $\Phi(M,c)$ と $\Phi(M,d)$ がそれぞれ
+$\ker D\to\operatorname{coker}A$ と $\ker E\to\operatorname{coker}D$ に零を誘導しなければならない．
+$\ell_1=p$ のとき，最初の写像は $c$ の三次元拡大空間上で階数三である．
+従って $c$ が分裂して矛盾する．
+
+$\ell_1=h,\ell_0=p$ のとき，二つの隣接条件の核を合わせると
+\[
+ \begin{array}{c|c|c}
+ Q_M&c&d\\\hline
+ wI+uJ&(0,\xi v,0)&(\eta u,0,0)^t\\
+ \operatorname{diag}(u,v)&(0,0,\xi w)&(\eta v/2,\eta u/2,0)^t
+ \end{array}
+\]
+となる．$\xi,\eta$ は非零である．
+$D^+$ を正則 pivot の逆写像，$P_A$ を $\operatorname{coker}A$ への射影，
+$R_E$ を $\ker E$ の包含とすると，階数十八のためには
+\[
+ P_A\bigl(\Phi(M,e)-\Phi(M,c)D^+\Phi(M,d)\bigr)R_E=0
+\]
+も必要である．$e=xu+yv+zw$ として，この消去の結果は
+\[
+\begin{array}{c|c}
+ Q_M & P_A(\Phi(M,e)-\Phi(M,c)D^+\Phi(M,d))R_E\\\hline
+ wI+uJ,\ a\ne0 & \left(\begin{smallmatrix}z/a&z&-\xi\eta/a\\0&0&z\end{smallmatrix}\right)\\
+ wI+uJ,\ a=0 & \left(\begin{smallmatrix}-z&0&\xi\eta\\0&0&z\end{smallmatrix}\right)\\
+ \operatorname{diag}(u,v) & \left(\begin{smallmatrix}-x&\xi\eta&0\\0&x&0\end{smallmatrix}\right)
+\end{array}
+\]
+である．隣接条件とこの表示は \nolinkurl{scripts/check_four_component_partner.py} で再現できる．
+各商で $a,b$ の零・非零を分け，各層で選んだ pivot minor の分子・分母が
+非零定数または非零とした係数の単項式であることも照合する．
+すべての場合に corner の消滅は $\xi\eta=0$ を強制するため矛盾する．
+\end{proof}

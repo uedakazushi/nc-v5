@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.22。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.23。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -272,7 +272,9 @@ Sylvester 逆写像で B を動かして接合条件を保つ。rankB=0 は Schu
 階数二の点を互いの商の一次因子に合わせると、二重直線・分裂の四組に同時正規化できる。
 同じ向きでは一次接合式だけ、逆向きでは残る双線型 corner を加えても自明でない拡大変形が残る。
 `check_paired_linear_kernels.py` が商の四組・両向きで階数と接合式を再現する。
-従って線型核を持つ第一 net と対になる特異な第二 net は両側とも二次核を持つ。
+定理 `thm:no-linear-four-component-partner` により、線型核を持つ第一 net と対になる特異な第二 net は両側とも五成分独立な二次核を持つ。
+四成分の場合は scalar–Koszul–scalar 三角表示を使い、階数二・三の点に合わせた二つの順序を検討する。
+`check_four_component_partner.py` が隣接拡大と最終 corner の式を全係数境界で検算する。
 
 任意の商について、第二netで評価したKoszul blockと商blockのcorankをκ,β、
 接合写像 `δ_C:ker Q_N→coker K_N` のrankをγとすると、rankΦ18は `κ+β−γ=7` と同値。
