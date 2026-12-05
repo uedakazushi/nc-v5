@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.168。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.169。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.169 の命題 `prop:split-one-three-multiplicity-two-semisimple-side-action` は、一側の作用が零の半単純枝と、順向き結合が階数二で $J-tF=0$ の枝を、重み別の接合評価と跡変形で排除する。外部計算は不要。
 
 v0.168 の定理 `thm:split-one-three-multiplicity-two-semisimple-no-upper-only` は、順向き結合のみの半単純枝を、二固有値での右核評価と接合階数を保つ跡変形で排除する。外部計算は不要。
 
