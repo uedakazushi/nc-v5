@@ -12,7 +12,9 @@ from sympy.polys.matrices import DomainMatrix
 from check_coupled_cross_incidence import normal_forms
 from check_coupled_cross_weight_supports import groebner
 from check_cross_vw_u_square_w_graded import matching_bound, required_ranks
-from check_cross_vw_u_square_w_ideals import block_minors, projected_kernel_generators, small_ideal
+from check_cross_vw_u_square_w_ideals import (
+    block_minors, generic_rank_test, projected_kernel_generators, rank_equations, small_ideal,
+)
 from check_cross_vw_u_w_square_degree_two import (
     ARROW_WEIGHTS, arrow_matrix, first_coefficients, graded_layouts, rank_charts,
 )
@@ -192,6 +194,52 @@ def second_support_possible(blocks, ranks, variations, columns, rows, ring, redu
     return True
 
 
+def second_pairings_possible(blocks, ranks, variations, columns, rows, ring, reduce):
+    """Check rank bounds of the cofactor evaluations in each variation weight."""
+    transposes = tuple({(c, r): f for (r, c), f in entries.items()} for entries in blocks)
+
+    @lru_cache(None)
+    def projected(index, slots, transpose):
+        entries = transposes[index] if transpose else blocks[index]
+        positions = rows[index] if transpose else columns[index]
+        return projected_kernel_generators(entries, positions, ranks[index], slots, ring, reduce)
+
+    def evaluation_rows(directions):
+        pieces = defaultdict(list)
+        for index, direction in enumerate(directions):
+            for k, c, l, r, value in direction:
+                pieces[k, l].append((r, c, index, value))
+        for (k, l), entries in pieces.items():
+            if ranks[k] == len(columns[k]) or ranks[l] == len(rows[l]):
+                continue
+            right_count = comb(len(columns[k]), ranks[k]+1)*comb(len(rows[k]), ranks[k])
+            left_count = comb(len(rows[l]), ranks[l]+1)*comb(len(columns[l]), ranks[l])
+            if right_count + left_count > 350:
+                yield None
+                return
+            right = projected(k, frozenset(c for _, c, _, _ in entries), False)
+            left = projected(l, frozenset(r for r, _, _, _ in entries), True)
+            for left_vector, right_vector in product(left, right):
+                terms = [(index, coefficient, left_vector[r], right_vector[c])
+                         for r, c, index, coefficient in entries
+                         if r in left_vector and c in right_vector]
+                if sum(len(a)*len(b) for _, _, a, b in terms) > 1500:
+                    yield None
+                    return
+                values = [ring.zero for _ in directions]
+                for index, coefficient, a, b in terms:
+                    values[index] += coefficient*a*b
+                yield tuple(map(reduce, values))
+
+    deferred = False
+    for required, directions in sorted(variations, key=lambda item: item[0]):
+        status = generic_rank_test(evaluation_rows(directions), required, ring, compress=True)
+        if status is False:
+            return False
+        deferred |= status is None
+    return None if deferred else True
+
+
 def chart_statuses(blocks, distributions, determinant, directions, columns, rows, variations):
     bounds = tuple(matching_bound(block) for block in blocks)
     variables = sorted(set().union(*(value.free_symbols for b in blocks for value in b.values())),
@@ -248,12 +296,72 @@ def chart_statuses(blocks, distributions, determinant, directions, columns, rows
             ):
                 yield "second support"
             else:
-                yield "independence deferred" if independent is None else "remaining"
+                second = second_pairings_possible(
+                    blocks, ranks, variations, columns, rows, polynomial_ring, reduce,
+                )
+                if second is False:
+                    yield "second pairings"
+                else:
+                    statuses = {
+                        (True, True): "remaining",
+                        (None, None): "both deferred",
+                        (None, True): "independence deferred",
+                        (True, None): "second pairings deferred",
+                    }
+                    yield statuses[independent, second]
+
+
+
+def connected_coordinates(arrows):
+    """Check whether the permitted entries can connect all ten basis vectors."""
+    neighbors = [set() for _ in range(10)]
+    for arrow in arrows:
+        for row, col in arrow.todok():
+            neighbors[col].add(5+row)
+            neighbors[5+row].add(col)
+    seen = {0}
+    pending = [0]
+    while pending:
+        for vertex in neighbors[pending.pop()] - seen:
+            seen.add(vertex)
+            pending.append(vertex)
+    return len(seen) == 10
+
+
+
+def quintic_ideal_obstruction(blocks, ranks, determinant):
+    """Test the determinant and rank lower bounds against all upper-rank minors."""
+    variables = sorted(set().union(*(value.free_symbols for b in blocks for value in b.values())),
+                       key=str)
+    zero = groebner([], variables)
+    ring, identity = normal_forms(zero)
+    equations = rank_equations(dict(enumerate(blocks)), ranks, ring, identity)
+    if len(equations) > 80:
+        return None
+    ideal = groebner(equations, variables)
+    ring, reduce = normal_forms(ideal)
+
+    def vanishes_up_to_fourth_power(polynomial):
+        power = polynomial
+        for _ in range(3):
+            if not power:
+                return True
+            if len(power)*len(polynomial) > 5000:
+                return False
+            power = reduce(power*polynomial)
+        return not power
+
+    if all(vanishes_up_to_fourth_power(reduce(ring.from_expr(f))) for f in determinant):
+        return True
+    return any(rank and next(block_minors(block, rank, ring, reduce), None) is None
+               for block, rank in zip(blocks, ranks))
 
 
 def census(determinant_degree):
     statuses = Counter()
     charts = Counter()
+    disconnected_charts = 0
+    quintic_deferred = 0
     live_charts = Counter()
     live_layouts = set()
     for source, target, blocks, distributions in graded_layouts(determinant_degree):
@@ -265,44 +373,62 @@ def census(determinant_degree):
         arrows = [arrow_matrix(source, target, i) for i in range(3)]
         for ranks, _, normal, det in rank_charts(source, target, arrows, determinant_degree):
             charts[sum(ranks)] += 1
+            if not connected_coordinates((*arrows[:2], normal)):
+                disconnected_charts += 1
+                statuses["disconnected support"] += len(distributions)
+                continue
             subs = {value: normal[i, j]
                     for (i, j), value in s.SparseMatrix(arrows[2]).todok().items()}
             entries = tuple({key: f for key, value in block.items() if (f := value.xreplace(subs))}
                             for block in blocks.values())
             directions = extension_positions(source, target, blocks, (*arrows[:2], normal))
-            outcomes = Counter(chart_statuses(
-                entries, distributions, det, directions, columns, rows, variations,
-            ))
+            outcomes = Counter()
+            results = chart_statuses(entries, distributions, det, directions, columns, rows, variations)
+            for profile, status in zip(distributions, results):
+                if determinant_degree == 5 and status in (
+                    "remaining", "independence deferred", "second pairings deferred", "both deferred",
+                ):
+                    obstruction = quintic_ideal_obstruction(entries, profile, det)
+                    if obstruction is None:
+                        quintic_deferred += 1
+                    elif obstruction:
+                        status = "quintic ideal"
+                outcomes[status] += 1
             statuses.update(outcomes)
-            if outcomes["remaining"] or outcomes["independence deferred"]:
+            if any(outcomes[status] for status in (
+                "remaining", "independence deferred", "second pairings deferred", "both deferred",
+            )):
                 live_charts[sum(ranks)] += 1
                 live_layouts.add((source, target))
-    return dict(charts), dict(statuses), dict(live_charts), len(live_layouts)
+    return (dict(charts), dict(statuses), dict(live_charts), len(live_layouts),
+            disconnected_charts, quintic_deferred)
 
 
 def main():
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
-            "incidence support": 48, "extension support": 88,
-            "determinant": 24, "lower rank": 11,
-            "reduced extension support": 14, "cofactor pairings": 10,
-            "second support": 9, "independence deferred": 80,
-            "remaining": 39,
-        }, {2: 12, 3: 22, 4: 7}, 22),
+            "disconnected support": 100, "incidence support": 24,
+            "extension support": 45, "determinant": 20,
+            "lower rank": 10, "reduced extension support": 13,
+            "cofactor pairings": 7, "second support": 8,
+            "second pairings deferred": 22, "both deferred": 68,
+            "remaining": 6,
+        }, {2: 8, 3: 16, 4: 7}, 22, 23, 0),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
-            "incidence support": 330, "extension support": 514,
-            "determinant": 207, "lower rank": 3,
-            "reduced extension support": 40, "cofactor pairings": 47,
-            "second support": 25, "independence deferred": 184,
-            "remaining": 210,
-        }, {1: 10, 2: 47, 3: 30, 4: 5}, 26),
+            "disconnected support": 986, "incidence support": 85,
+            "extension support": 131, "determinant": 111,
+            "lower rank": 2, "reduced extension support": 15,
+            "cofactor pairings": 17, "second support": 14,
+            "second pairings": 1, "second pairings deferred": 61,
+            "both deferred": 112, "remaining": 25,
+        }, {1: 3, 2: 15, 3: 18, 4: 5}, 26, 68, 0),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
-            "incidence support": 176, "extension support": 110,
-            "determinant": 90, "reduced extension support": 37,
-            "cofactor pairings": 2, "dependent extensions": 1,
-            "second support": 4, "independence deferred": 7,
-            "remaining": 61,
-        }, {1: 5, 2: 16, 3: 9, 4: 1}, 6),
+            "disconnected support": 439, "determinant": 28,
+            "reduced extension support": 1, "cofactor pairings": 1,
+            "quintic ideal": 6, "independence deferred": 1,
+            "second pairings deferred": 3, "both deferred": 3,
+            "remaining": 6,
+        }, {2: 1, 3: 5}, 5, 53, 3),
     }
     for determinant_degree, reference in sorted(expected.items()):
         result = census(determinant_degree)
