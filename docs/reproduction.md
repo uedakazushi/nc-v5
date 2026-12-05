@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.155。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.156。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.156 の定理 `thm:split-multiplicity-three-semisimple-no-reverse-only` は、逆方向のみで残る二つの重み次元列を、右核評価と交換子の制約により排除する。外部計算は不要。
 
 v0.155 の定理 `thm:split-multiplicity-three-semisimple-reverse-only-adjacent` は重み差二を、右核の零側成分と接合評価の比較で排除する。外部計算は不要。
 
