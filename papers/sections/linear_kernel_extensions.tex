@@ -12693,3 +12693,103 @@ $\mathbb Q(t)$ 上で二十二である。
 \nolinkurl{scripts/check_split_two_three_short_one_jordan.py} で再現できる。
 従ってこの場合も剛性に反する。
 \end{proof}
+
+\begin{theorem}[分裂商 $\{1,3\}$ 型の逆方向のみの枝における短鎖重み一の排除]
+\label{thm:split-one-three-multiplicity-two-reverse-short-zero}
+分裂商 $\{1,3\}$ 型の重複度二・$(2,1)$ 型で、順向き結合が零なら、
+rigid Schur completion の短鎖の重みは長鎖の始端の重みと等しい。
+\end{theorem}
+\begin{proof}
+短鎖が重み一だと仮定する。前諸命題により $V\ne0$、$a_0=a=1/t$ である。
+$t\ne0,\pm1$ を選び、一側の基底を $e,z$ として $Ve=z$、
+$Je=jz$、$Fe=(j-1)z/t$ と置く。$q|_{W_0}=\ell e$、$qb_0=\rho z$、
+$\xi=\ell(b_1)$ とする。$K=\ker(I-tX_1)\cap\ker q|_{W_0}$ とし、
+$d=\dim K\le1$ とする。右核は $b_0+t\rho e,z$ および $K$ で張られる。
+以下、一側の値を $D_1^{-2}$ 倍する。
+交換子像は $H'=\langle e,(X_1-a)b_1+(j\xi-\rho)z\rangle$ である。
+$g=uw$ の評価は始端を含む右核元で $ab_1+j\rho z$、
+他の右核元で零である。
+
+$S=H'+f(W_0)$ と置く。$g$ の始端評価が $S$ に入らなければ、
+接合写像の核から右核への射影は $K+\mathbb Cz$ に含まれる。
+その上での $w^2$ 評価は第一成分の $K$ での評価に等しく、
+接合余核で消えるので第二方向の剛性に反する。
+よって $g$ の全評価は $S$ に含まれ、$\dim S=c+\gamma=2+d$ である。
+また $z\in S$ なら $u^2$ の右核評価は全て $S$ に入るので、
+$z\notin S$ である。ゆえに $S/\mathbb Ce$ は
+零側の $W_0$ 内の次元 $1+d$ の部分空間 $R$ 上の
+行汎関数 $\theta$ のグラフであり、$b_1\in R$ である。
+$f$ 評価の零側と一側最下段は、それぞれ
+\[
+ f_t(X_1),\qquad \ell C(X_1),\qquad
+ C(s)=j\bigl((1-t^2)s+t+1/t\bigr)+t-1/t
+\]
+である。ここで $f_t(s)=s^2-(1-ts)^2$ であり、
+一側成分は $(I+J)q(X_1+t(I-tX_1))+(F+tV)q$ から得られる。
+交換子と $g$ のグラフ条件は
+\[
+ \theta((X_1-a)b_1)=j\xi-\rho,\qquad a\theta(b_1)=j\rho
+\]
+である。
+
+\paragraph{$d=1$ の場合．}
+$K$ の基底元を $v$ とし、$\ell(u)=1$ となる $u$ を取る。
+$X_1v=av$、$X_1u=su+\mu v$ と書く。
+$R=W_0$ であり、$f(v)=a^2v$ から $\theta(v)=0$ である。
+$\vartheta=\theta(u)$ とすると上の三条件は
+\[
+ f_t(s)\vartheta=C(s),\qquad
+ (s-a)\xi\vartheta=j\xi-\rho,\qquad a\xi\vartheta=j\rho .
+\]
+$\xi=0$ なら $\rho=0$、$b_1\in K$ なので交換子像は $\mathbb Ce$ に等しい。
+この場合 $f(W_0)$ は $W_0$ に全射であり、$f_t(s)\ne0$ である。
+$s$ を動かしてもこれらの条件が保たれ、跡変形が得られる。
+
+$\xi\ne0$ なら消去により $(a+j(s-a))C(s)-j^2f_t(s)=0$ である。
+左辺は
+\[
+ t^{-2}(-j+t+1)(j+t-1)
+\]
+なので $j=t+1$ または $j=1-t$ である。
+また $(a+j(s-a))\vartheta=j^2$ より分母 $a+j(s-a)$ は非零である。
+$j$ を固定して $s$ を動かし、
+$\vartheta=j^2/(a+j(s-a))$ および $\rho=\xi(j-(s-a)\vartheta)$ と定める。
+これらの式により全評価は上のグラフに留まる。
+$K$ の次元が保たれ、接合像と交換子像の和の次元は高々三、開性から
+三を保つ。従って接合階数十八を保つが跡が変化し、剛性に反する。
+
+\paragraph{$d=0$ の場合．}
+$R=\mathbb Cb_1$ であり、$X_1b_1=sb_1$ である。
+$\ell(u)=\zeta$ となる補基底元 $u$ を取り、
+$X_1u=ru+\mu b_1$ と書く。$f_t(X_1)$ の像が $R$ に入るので、
+$r=1/(t+\delta)$、$\delta=\pm1$ である。
+$\vartheta=\theta(b_1)$ とするとグラフ条件は
+\begin{align*}
+ f_t(s)\vartheta&=C(s)\xi,&
+ (s-a)\vartheta&=j\xi-\rho,& a\vartheta&=j\rho,\\
+ \mu f_t[s,r]\vartheta&=C(r)\zeta+j(1-t^2)\mu\xi .
+\end{align*}
+ここで $f_t[s,r]$ は差商であり、$s=r$ では $f_t'(r)$ とする。
+
+$\xi\ne0$ なら前段と同じ消去により $j=t+1$ または $1-t$ であり、
+$\vartheta=\xi j^2/(a+j(s-a))$ となる。$s$ を動かし、$\rho$ を
+上の式で定める。最終式は $C(r)\ne0$ なら $\zeta$ を定める。
+$C(r)=0$ なら最終式は、$C(s)=j(1-t^2)(s-r)$ と
+$f_t(s)=(s-r)f_t[s,r]$ により恒等的に成り立つ。
+$s=r$ でも有理式の延長により成り立つ。共通核の消滅は開条件なので、
+この変形は右核次元と接合階数十八を保ちつつ跡を変える。
+
+$\xi=0$ かつ $\vartheta=0$ なら $\rho=0$、
+$C(r)\zeta=0$ であり、$s$ を動かしても上の条件を保つ。
+ここでも跡変形が得られる。
+最後に $\xi=0$、$\vartheta\ne0$ とすると $f_t(s)=0$ であり、
+$s=1/(t+\epsilon)$ と書けば $j=1+t\epsilon$ となる。
+基底を取り直して $\zeta=1$、$\vartheta=1$ とすると $\rho=1/(tj)$ である。
+$s\ne r$ なら $u$ を固有ベクトルに取り $\mu=0$ とできる。
+$s=r$ なら最終式から $\mu=C(r)/f_t'(r)=j$ である。
+残る四表示の接合階数は十八であり、
+第二方向の剛性行列の階数は $\mathbb Q(t)$ 上で
+$s=r$ のとき二十三、$s\ne r$ のとき二十二である。
+\nolinkurl{scripts/check_split_one_three_short_one_reverse.py} で再現できる。
+従って第二方向の剛性に反し、短鎖の重み一は全排除される。
+\end{proof}

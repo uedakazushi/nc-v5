@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.177。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.178。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.178 の定理 `thm:split-one-three-multiplicity-two-reverse-short-zero` は、逆方向のみの {1,3} 型で短鎖重み一を全排除する。`python scripts/check_split_one_three_short_one_reverse.py` で最後の四表示の接合階数十八と第二方向剛性階数二十二、二十三を確認する。
 
 v0.177 の定理 `thm:split-two-three-multiplicity-two-reverse-short-zero` は、逆方向のみの {2,3} 型で短鎖重み一を全排除する。`python scripts/check_split_two_three_short_one_jordan.py` で最後の二表示の接合階数十八と第二方向剛性階数二十二を確認する。
 
