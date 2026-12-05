@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.151。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.152。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1270,3 +1270,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 定理 `thm:split-multiplicity-three-semisimple-rank-one-upper-no-three-weights` で重複度三・半単純・階数一の一方向結合の三段を両型で排除した。$V=J-tF\ne0$ なら $F$ に $V$ の倍数を足し、$V$ と交換子を保って重み別の係数比を変える。$V=0$ なら右核での $u^2$ または $uw$ の評価が接合余核で消える。残る一側の重み次元は $(1,2)$。
 
 定理 `thm:split-multiplicity-three-semisimple-no-upper-only` は残る $(1,2)$ も両型で排除する。$w^2$ 型では接合像が零側の商を尽くすため第一方向の評価が消え、$uw$ 型では右核への射影で $u^2$ の評価が接合像に入り第二方向の階数は高々一。重複度三の半単純枝に残るのは $q\ne0$ かつ $\operatorname{rank}P\le1$ の場合である。
+
+命題 `prop:split-multiplicity-three-semisimple-no-forward-constraints` で重複度三・半単純の逆方向のみの枝を制約した。逆向き結合の階数一なら、零側は同一重み、一側は三つの連続する重み直線で $J-tF$ は階数一である。階数二なら $[J,F]$ の像は逆向き結合の像に入る。

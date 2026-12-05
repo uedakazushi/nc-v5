@@ -11058,3 +11058,69 @@ $Vy=0$ と合わせると $y\in T_0$ である。
 $g$ の像 $T_0$ に入る。従って $u^2$ ともとの $uw$ の方向は
 接写像を零にし、第二方向に必要な階数二を得られない。
 \end{proof}
+
+\begin{proposition}[重複度三の半単純枝における逆方向のみの結合]
+\label{prop:split-multiplicity-three-semisimple-no-forward-constraints}
+分裂商 $\{1,3\},\{2,3\}$ 型で第二行列式の $u$ の重複度が三であり、
+零側が半単純な rigid Schur completion を考える。
+$P=0$ とし、$V=J-tF$ と置く。
+$\operatorname{rank}q=1$ なら、零側は同一重みを持ち、一側は連続する
+三つの重み直線からなり、$\operatorname{rank}V=1$ である。
+$\operatorname{rank}q=2$ なら $\operatorname{im}[J,F]\subset\operatorname{im}q$ である。
+\end{proposition}
+\begin{proof}
+$Q=\operatorname{im}q$、$B_0=I-tX$、$C=[J,F]$ と置く。
+$q\ne0$ であり、Schur 性から $Q$ は $J,F$ の反復で $E_1$ を生成する。
+実際 $E_1/(Q+\operatorname{im}J+\operatorname{im}F)$ が非零なら、
+この商から $\ker J\cap\ker F$ への非零写像を一側だけに置くと
+全係数と可換になる。商が零なら重みごとの帰納法で生成性が従う。
+正規化後に値域の一側を $D_1^{-2}$ 倍した交換子像は
+$H'=Q+\operatorname{im}C$ である。
+右核は分離表示で $B_0x=0$、$Vy=tqx$ を満たす元からなり、
+接合条件は $c+\gamma=\beta_v$ である。
+
+\paragraph{$\operatorname{rank}q=1$ の場合．}
+$\ker q$ は $X$ 不変ではない。不変なら、$E_0/\ker q$ 上の
+固有値を $\lambda$ とし、$X$ が非スカラーなら $X-\lambda I$ を、
+スカラーなら像が $\ker q$ に入る非零写像を零側だけに置けば
+Schur 性に反する。$q$ は一つの重みに支持するので、零側が
+異なる二つの重みを持てば $\ker q$ は $X$ 不変となる。従って零側は同一重みである。
+
+一側は最上段の $Q$ から生成される。特に $V$ の像は $Q$ より低い重みにあり、
+右核は $(0,\ker V)$ である。実際 $Vy=tqx$ の両辺は零であり、
+$\ker B_0\cap\ker q=0$ である。全次元が三なので一側の重み次元は
+高い順に $(1,2)$ または $(1,1,1)$ である。
+前者では $J,F$ の $Q$ からの像が二次元最下段を張るため、
+$V$ は階数一で右核は最下段に等しい。右核上で $uw,w^2$ の
+評価はともに零であるから、どちらの分裂商でも第二方向の接写像の
+階数は高々一となり矛盾する。
+
+後者で $\operatorname{rank}V=2$ なら右核は最下段直線である。
+再び $uw,w^2$ の評価はともに零となり排除される。
+$V=0$ なら $J=tF$ で、生成性より $F$ は隣接二段に非零成分を持つ。
+このとき $H'=Q$、$\beta_v=3$、$\gamma=2$ である。
+第一成分 $f=w^2-v^2$ の評価の一側成分は、$Q$ を法として
+中段 $\operatorname{im}(Fq)$ に入る。実際、再正規化後の
+$A=N_w$、$N_v$ の下左は $D_1q,-tD_1q$、下右は $D_1F,0$ であり、
+$D_1^{-2}$ 倍した各二次評価の下左は
+$(I+J)qX+Fq$ と $-t(I+J)qB_0$ である。
+$g=uw$ なら $g$ の評価像は $\operatorname{im}F$ の二次元を尽くす。
+接合写像の核から右核への射影に属する元 $(0,y)$ では、
+$Fy$ は中段にあるので $y$ は最上段と最下段の和に属する。
+その上での $u^2$ 評価は $Q+\operatorname{im}F$ に入り、
+$w^2$ の評価も $F^2y\in\operatorname{im}F$ なので、ともに接合余核で消える。
+従って第二方向の剛性に反する。
+$g=w^2$ なら $g$ の評価像は最下段 $\operatorname{im}F^2$ である。
+従って接合写像の核から右核への射影は $\ker F^2$ に含まれ、
+その上の $uw$ の評価は $g$ の像に入る。もとの $w^2$ とともに
+接写像を零にし、再び第二方向の剛性に反する。ゆえに $\operatorname{rank}V=1$ である。
+
+\paragraph{$\operatorname{rank}q=2$ の場合．}
+$\operatorname{im}C$ が $Q$ に含まれなければ $c=3$ である。
+$N_v$ の零側入力からの列は $q$ が単射なので階数二であり、
+$c+\gamma=\beta_v$ より $\operatorname{rank}N_v=2$、$\gamma=0$ が必要となる。
+交換子像は一側だけにあるため、第一成分の二次評価の零側成分
+$X^2-B_0^2$ は零でなければならない。従って $B_0$ は可逆である。
+右核は $(0,\ker V)$ となり、$\beta_v=3$ により $V=0$ となる。
+すると $J=tF$ なので $C=0$ であり矛盾する。
+\end{proof}
