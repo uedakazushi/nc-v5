@@ -472,6 +472,20 @@ def main():
         assert s.trace(A) == 2*half+2*first_root+mu
     print('Verified the last split (1,3) weight-(0,1) deformation over QQ')
 
+    scalar_side_D = s.diag(0, 0, 0, 0, 1)
+    for shift in (s.Rational(1, 4), s.Rational(3, 4)):
+        characteristic = s.Poly(lam*(lam-shift)*(lam-first_root)*(lam-second_root), lam)
+        cyclic = s.zeros(4)
+        for index in range(3):
+            cyclic[index+1, index] = 1
+        cyclic[:, 3] = s.Matrix([-characteristic.nth(index) for index in range(4)])
+        A = s.diag(cyclic, 0)
+        A[0, 4] = 1
+        B = identity-scalar_side_D-2*A
+        assert contract(mixed_first, U*scalar_side_D+V*B+W*A).rank() == 18
+        assert s.trace(A) == first_root+second_root+shift
+    print('Verified the semisimple multiplicity-one deformation for split (1,3) over QQ')
+
     mixed_start_D = extreme_D.copy()
     mixed_start_D[1, 3] = 1
     for shift in (s.Integer(0), s.Rational(1, 4)):

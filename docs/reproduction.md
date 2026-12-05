@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.100。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.101。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.101 の命題 `prop:split-nonmonomial-multiplicity-one-jordan` は両分裂商の重複度一の零側から $(4)$ と半単純型を排除する。第一・第二方向の評価と、巡回行列の跡変形を本文で計算する。`python scripts/check_split_zero_three_chain.py` で半単純な枝の跡変形を有理数上の二点で照合する。
 
 v0.100 の定理 `thm:split-nonmonomial-multiplicity-zero-exclusion` は両分裂商の重複度零を全排除する。`python scripts/check_split_zero_three_chain.py` で最後の十二表示の接合階数と第二方向の剛性階数を確認し、重み $(0,1)$ の跡変形を有理数上の二点で照合する。
 
