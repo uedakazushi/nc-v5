@@ -1,8 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.73。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.74。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
+v0.74 の命題 `prop:split-zero-three-multiplicity-one-top-chain` は、最高重みの短い鎖を持つ $(3,1)$ 型の両方向結合に対する必要条件である。右核の次元、交換子列、第一方向の接写像を本文で直接比較する。LuaLaTeX で297ページの PDF と SyncTeX を生成し、最終組版ログに警告、はみ出し・不足、欠落文字がないことを確認した。
 v0.73 の重複度一・$(2,2)$ の全排除は定理 `thm:split-zero-three-multiplicity-one-two-two-exclusion` による。一段ずれた配置の接合階数を調べ、重み一の最後の枝の跡変形を有理数上の二点で照合した。latexmk で297ページの PDF と SyncTeX を生成し、最終ログに警告、組版のはみ出し・不足、欠落文字がないことを確認した。
 
 v0.72 の重複度一・$(2,2)$ における同じ開始重みの排除は命題 `prop:split-zero-three-multiplicity-one-aligned-exclusion` による。`python scripts/check_split_zero_three_chain.py` で最後の表示の接合階数18と第二方向の剛性階数21を有理関数体上で確認した。latexmk で295ページの PDF と SyncTeX を生成し、最終ログに警告、組版のはみ出し・不足、欠落文字がないことを確認した。
