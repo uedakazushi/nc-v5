@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.17。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.18。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -256,7 +256,8 @@ Sylvester 逆写像で B を動かして接合条件を保つ。rankB=0 は Schu
 四段の両端点型は `prop:cross-last-four-level-endpoints` で排除済み。
 定理 `thm:cross-last-four-level-exclusion` で内点型も排除済み。
 命題 `prop:cross-last-three-level-endpoints` は三段の (3,1,1)・(1,1,3)・(2,1,2) を排除する。
-**残る三段8表示の次元列は (1,2,2)・(2,2,1)・(1,3,1)** である。
+命題 `prop:cross-last-three-level-middle` は中央の Jordan block を扱い (1,3,1) を排除する。
+**残る三段6表示の次元列は (1,2,2)・(2,2,1)** である。
 双線型系の残余の全解は未証明。
 
 任意の商について、第二netで評価したKoszul blockと商blockのcorankをκ,β、
@@ -934,7 +935,7 @@ Q2=ell I2の枝は基点なしpencilのM_dropと共通一次因子付きの二�
 detN=0とN_u可逆は全排除済み。二段・四段・五段の全枝も排除し、**detN≠0・N_u非可逆**で三段の枝だけが残る。
 その矢安定化から第二側には `v∂v` と `w∂v` が持ち上がる。
 二係数の一般の和をIに正規化して重み付き表示を使う。N_u自体の可逆性を仮定しない。
-具体的には `N_u+cN_w`、c=1,…,6の六chartと、Bの残る三段8個の斉次Jordan表示で全残余を覆う。
+具体的には `N_u+cN_w`、c=1,…,6の六chartと、Bの残る三段6個の斉次Jordan表示で全残余を覆う。
 `check_cross_quotient_nonsingular.py --residual-models` から生成し、各隣接blockの階数和で処理する。
 生成された双線型系の全解・不存在は未証明であり、この有限化を分類完了としない。
 個別の一般点でなく、原始核・重み付き表示による被覆と全階数低下境界を閉じる。
