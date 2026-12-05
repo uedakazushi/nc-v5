@@ -1,8 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.188。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.189。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
+v0.189 の定理 `thm:split-two-three-multiplicity-two-forward-short-zero-excluded` は、接合平面と最下段に持ち上がる右核元の平方評価から短鎖が直和因子となることを示す。外部計算は不要。
 v0.188 の定理 `thm:split-two-three-multiplicity-two-forward-short-zero-v` は、右核での $uw,w^2$ 評価、交換子像、短鎖の直和分解から $J-tF\ne0$ を排除する。外部計算は不要。
 v0.187 の命題 `prop:split-nonmonomial-multiplicity-two-forward-short-weight` は、順方向のみの場合の短鎖の重みを交換子像と第一方向の剛性から制限する。外部計算は不要。
 v0.186 の命題 `prop:split-nonmonomial-multiplicity-two-forward-nonzero-side` は、交換子平面の定義行と右核上の平方評価から第一変形の階数を高々一に制限する。外部計算は不要。
