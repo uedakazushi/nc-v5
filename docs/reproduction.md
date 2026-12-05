@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.33。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.34。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.34 では `python scripts/check_double_line_zero_boundary.py` で、階数二の三つの次元分割につき階数一自己準同型を有理数上で照合した。階数三かつ零固有値が半単純な例では、二つの向きの接合写像も第5・第7型に対して検算した。第7型の可逆 $N_v$ 枝では二つの Jordan 型の交換子の対角成分と重みの互いに素な条件を照合した。一般の排除は主稿の命題 `prop:double-line-zero-semisimple-exclusion` と系 `cor:double-line-seventh-pure-v-exclusion` による。
+LuaLaTeX/latexmk は終了コード0で、242頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.33 では `python scripts/check_double_line_lifts.py` で二重直線商の第3・第5・第7型の矢安定化作用を有理数上で照合した。第3型の全排除と第5・第7型の可逆チャートへの縮約は主稿の定理 `thm:double-line-third-exclusion` とその直後に証明を記す。
 LuaLaTeX/latexmk は終了コード0で、241頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。

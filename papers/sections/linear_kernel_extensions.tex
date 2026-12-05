@@ -1924,3 +1924,114 @@ $r=2$ では $2\le c\le4$，$r=3$ では $1\le c\le2$ が必要である．
 実際，$\kappa=5-c$，$\beta=10-2r$ であり，$\gamma=\kappa+\beta-7\ge0$ と
 第一方向の接写像の必要条件 $(7-\kappa)(7-\beta)\ge 6-\dim\End Q=4$ を使えばよい．
 \end{remark}
+
+\begin{proposition}[二重直線商第五・第七型の階数二と零固有値境界の排除]
+\label{prop:double-line-zero-semisimple-exclusion}
+定理~\ref{thm:double-line-third-exclusion} の第五・第七型の rigid Schur completion は
+$r=3$，$m\ge3$ を満たす．
+\end{proposition}
+\begin{proof}
+前述の可逆チャートで $D=N_w$ の一般化零固有空間を $E_0$，
+一般化固有値一の空間を $E_1$ とする．
+$E_0$ 上の $N_v$ と $E_1$ 上の $N_w$ をそれぞれ単位行列に取り直して
+\[
+ N_v=\begin{pmatrix}I&0\\0&C_1\end{pmatrix},\qquad
+ N_w=\begin{pmatrix}B_0&0\\0&I\end{pmatrix},\qquad
+ N_u=\begin{pmatrix}A_0&P\\-Q_1&F\end{pmatrix}
+\]
+と書く．$w\partial_u$ の持上げを $L,S$ とすると，
+$N_u=L N_w-N_w S$，$L N_v=N_v S$ である．
+従って $L_{00}=S_{00}$，$A_0=[S_{00},B_0]$ となる．
+
+$r=2$ なら $\operatorname{rank}B_0=m-3$，$\dim E_1=5-m$ である．
+$\operatorname{im}B_0+\operatorname{im}A_0+\operatorname{im}P$ の次元は
+$2\operatorname{rank}B_0+\dim E_1=m-1$ 以下である．
+実際 $\operatorname{im}A_0\subset \operatorname{im} B_0+S_{00}(\operatorname{im}B_0)$ である．
+同様に行空間を用いると，$\ker B_0\cap\ker A_0\cap\ker Q_1$ の余次元は $m-1$ 以下である．
+前者の和を殺し後者の交叉に像を持つ非零作用を $E_0$ 上に取り，
+$E_1$ 上で零とすれば三係数と可換である．
+作用は階数一に選べるので Schur 性に反する．
+
+残る $r=3$ で $m=2$ とすると，$B_0=A_0=0$，
+$(\dim E_0,\dim E_1)=(2,3)$ である．
+$\operatorname{rank}P,\operatorname{rank}Q_1$ の両方が二未満なら，
+$\operatorname{im}P$ を殺し $\ker Q_1$ に像を持つ階数一作用を $E_0$ 上に取れる．
+その作用を $E_1$ 上で零とすれば三係数と可換となり，Schur 性に反する．
+$K_N$ の左核の元を $(p_0,p_1,p_2)$ と書くと
+\[
+ p_1 N_w=p_2 N_v,\qquad
+ p_0 N_w=p_2 N_u,\qquad
+ p_0 N_v=p_1 N_u
+\]
+を満たす．$p_{i,j}$ を $p_i$ の $E_j$ への制限とすれば，
+$p_{2,0}=0$，$p_{1,1}=p_{2,1}C_1$，$p_{2,1}Q_1=0$，
+$p_{0,1}=p_{2,1}F$，$p_{0,0}=-p_{2,1}C_1 Q_1$，
+$p_{1,0}P=p_{2,1}[F,C_1]$ を得る．
+従って左核の次元は
+\[
+ \kappa\le 5-\operatorname{rank}P-\operatorname{rank}Q_1
+\]
+である．実際，$p_{2,1}$ の選択には高々 $3-\operatorname{rank}Q_1$ 次元，
+固定した $p_{2,1}$ に対する $p_{1,0}$ の選択には高々 $2-\operatorname{rank}P$ 次元の自由度がある．
+一方 $\beta=4$ なので $\kappa=3+\gamma\ge3$ である．
+ここで Schur 性から $P,Q_1$ の少なくとも一方は階数二なので，
+それぞれの階数は $(2,0)$ または $(0,2)$ に限られ，$\kappa=3$，$\gamma=0$ となる．
+
+$\ker Q_N$ の元 $(x,y)$ は
+\[
+ y=(y_0,0),\qquad x=(x_0,Q_1y_0)
+\]
+と書ける．二重直線商の標準拡大表示を使うと，第五型の上右 block は
+$C_5=\left(\begin{smallmatrix}v&0\\0&v\\0&0\end{smallmatrix}\right)$，
+第七型は $C_7=\left(\begin{smallmatrix}0&u\\v&0\\0&0\end{smallmatrix}\right)$ である．
+$P=0$ の場合は $p_0=p_2=0$ かつ $p_1=(p_{1,0},0)$ と置ける．
+この左核上での接合写像は，第五型では $p_{1,0}y_0$，
+第七型では $p_{1,0}x_0$ となり，$\gamma=0$ に反する．
+$Q_1=0$ の場合は全ての左核の元について $p_{0,0}=p_{2,0}=0$ である．
+また $x,y$ は $E_0$ に属し，$N_u,N_w$ は $E_0$ を殺す．
+従って $\gamma=0$ を標準拡大 $C_5$ または $C_7$ で評価すると，
+それぞれ $p_{1,0}y_0=0$ または $p_{1,0}x_0=0$ となり，
+$p_{1,0}$ も零である．
+よって任意の上右 block の変形に対して接合写像は零であり，
+第一方向の剛性に必要な normal map の階数四が得られない．
+\end{proof}
+
+\begin{corollary}[二重直線商第七型の $N_v$ 可逆枝の排除]
+\label{cor:double-line-seventh-pure-v-exclusion}
+第五・第七型の rigid Schur completion では $r=3$，$m\in\{3,4\}$ である．
+\end{corollary}
+\begin{proof}
+前命題と第五型の上界から，第七型の $m=5$ だけを排除すればよい．
+$N_v=I$ と正規化し，$B=N_w$，$A=N_u$ と置く．
+$B$ は階数三の冪零行列で，$\operatorname{rank}[A,B]\le2$ である．
+対角作用 $(2,1,0)$ と $w\partial_u$ の source 側の持上げを $T,S$ とすると
+\[
+ [T,B]=-B,\qquad [T,A]=A,\qquad [S,B]=A,\qquad [S,A]=0 .
+\]
+従って Jacobi 恒等式により $[T,S]-2S$ は $A,B$ に可換なので scalar である．
+$S$ に scalar を加えて $[T,S]=2S$ とできる．
+$T$ の semisimple 部分についても $B$ は重み $-1$，$S$ は重み $2$ である．
+$B$ の核と像の旗はこの重み分解と両立するから，
+各 Jordan 鎖のベクトルを重み付きで選べる．
+階数三の五次冪零行列の鎖の長さは $(4,1)$ または $(3,2)$ である．
+
+長さ四の鎖では，鎖内の $S$ は二つ上への二成分 $x,y$ に限られる．
+この鎖における $[A,B]=[[S,B],B]$ の対角 block は対角行列で，
+その成分は順に $x,y-2x,x-2y,y$ である．
+$(x,y)\ne(0,0)$ なら少なくとも三成分が非零であり，階数二以下に反する．
+長さ三の鎖では鎖内の $S$ は二つ上への一成分 $x$ だけで，
+交換子の対角 block は $(x,-2x,x)$ となるから，やはり $x=0$ である．
+長さ一または二の鎖には鎖内の重み二成分が存在しない．
+従って全ての鎖内 block は零である．
+
+長い鎖の最低重みを零，短い鎖の最低重みを $d$ と書く．
+長さ $(4,1)$ では短い鎖から長い鎖への重み二成分は $d\in\{-2,-1,0,1\}$ のときだけ，
+逆向きは $d\in\{2,3,4,5\}$ のときだけ存在しうる．
+長さ $(3,2)$ では，この二集合はそれぞれ $\{-3,-2,-1,0\}$ と $\{1,2,3,4\}$ である．
+いずれも互いに素なので，$S$ と $A=[S,B]$ は高々一方向の鎖間 block しか持たない．
+その方向に，source 鎖を $\operatorname{im}B$ で割った一次元空間から
+target 鎖の $\ker B$ への非零作用を取る．
+他の block を零とすれば，この作用は $B$ と可換であり，$A$ との積は両順序で零である．
+$A=0$ の場合も同じ作用を任意の方向に取れる．
+従って非 scalar 自己準同型が存在し，Schur 性に反する．
+\end{proof}

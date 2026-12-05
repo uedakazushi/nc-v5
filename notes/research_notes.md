@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.33。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.34。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -961,7 +961,7 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 今回の証明点検・計算・組版の範囲は [再現手順](../docs/reproduction.md) に明記する。
 原稿にある全証明を今回すべて独立に検証したとはしない。形式証明器は使用していない。
 
-二重直線商の第3型は定理 `thm:double-line-third-exclusion` により全排除。第5・第7型は `det N=c v^m w^(5-m)` なので `N_v+N_w=I` に正規化し、同定理直後の四つの持上げ式と、偏差係数の階数二・三の枝を調べる。
+二重直線商の第3型は定理 `thm:double-line-third-exclusion` により全排除。第5・第7型は `det N=c v^m w^(5-m)` なので `N_v+N_w=I` に正規化し、同定理直後の四つの持上げ式を使う。命題 `prop:double-line-zero-semisimple-exclusion` により rank N_w=2 の全枝と零固有値が半単純な枝を全排除した。系 `cor:double-line-seventh-pure-v-exclusion` は第7型の m=5 も二つの Jordan 鎖の重みで排除する。両型とも rank N_w=3、m=3,4 が残る。
 
 ### 課題別の着手手順
 
