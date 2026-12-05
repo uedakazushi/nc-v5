@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.174。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.175。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1316,3 +1316,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-nonmonomial-multiplicity-two-short-one-reverse-rank` は、重複度二・$(2,1)$ 型で $P=0$、短鎖が重み一のとき $q|_{\ker L}$ の階数が一に限られることを両型で示す。階数零は接合余核、階数二は第二方向の評価と交換子階数で排除する。
 
 命題 `prop:split-nonmonomial-multiplicity-two-short-one-reverse-kernel` により、重複度二・$(2,1)$ 型で $P=0$、短鎖が重み一、$V=J-tF\ne0$ なら長鎖始端の固有値は $1/t$ で、右核の始端射影は全射となる。$\{1,3\}$ 型では $V=0$ の場合も第二方向の評価で排除した。
+
+定理 `thm:split-two-three-multiplicity-two-short-one-reverse-zero-v` で $\{2,3\}$ 型・重複度二・$(2,1)$ 型・$P=0$・短鎖重み一の $V\ne0$ を排除した。始端成分を持つ $w^2$ 評価で交換子階数二を排除し、階数一の二表示に接合階数十八と第二方向剛性階数十九を得る。この枝に残るのは $V=0$ のみである。

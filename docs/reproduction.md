@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.174。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.175。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.175 の定理 `thm:split-two-three-multiplicity-two-short-one-reverse-zero-v` は、終端と短鎖が同重みで順向き結合が零の {2,3} 型において $J-tF\ne0$ を排除する。`python scripts/check_split_two_three_short_one_reverse.py` で最後の二表示の接合階数十八、第二方向剛性階数十九を確認する。
 
 v0.174 の命題 `prop:split-nonmonomial-multiplicity-two-short-one-reverse-kernel` は、終端と短鎖が同重みで順向き結合が零の場合の始端固有値と右核を、第二方向の二次評価から制約する。外部計算は不要。
 
