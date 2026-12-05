@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.234。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.235。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.235 の命題 `prop:cross-vw-u-w-square-degree-two` は `python scripts/check_cross_vw_u_w_square_degree_two.py` で再現する。$r=2$ の四配置を $N_w$ の階数で分け、行列式が恒等的に零でない六場合と、直和を強制する三場合と、第二方向の剛性に反する一場合を確認する。
 
 v0.234 の命題 `prop:cross-vw-u-w-square-torus` と `prop:cross-vw-u-w-square-graded` は `python scripts/check_cross_vw_u_w_square.py` で再現する。二本の同重みの矢を区別し、完全マッチング、Euler 値、反射と直和、接合と剛性の重み別次元条件を検査する。137配置のうち65配置に505個の接合階数候補が残る。
 
