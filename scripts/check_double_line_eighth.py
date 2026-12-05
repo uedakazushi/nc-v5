@@ -300,6 +300,46 @@ def check_double_factor_commutator_one():
         print(f'Double root, coupling two, rho=0, sign={sign}: verified rigidity obstruction')
 
 
+def check_double_factor_commutator_two():
+    from sympy.polys.matrices import DomainMatrix
+
+    extension = jordan_lift(V**2-U**2, 0)
+    first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(JORDAN_Q))
+    D = s.diag(0, 0, 0, 1, 1)
+    D[0, 1] = D[4, 3] = 1
+    t = s.Symbol('t')
+    field = s.QQ.frac_field(t)
+
+    def over_field(matrix):
+        return DomainMatrix.from_Matrix(matrix).convert_to(field)
+
+    basis = s.eye(5)
+    perturbations = [
+        over_field(contract(first, arrow*basis[:, i]*basis[j, :]))
+        for arrow in (U, V, W) for i in range(5) for j in range(5)
+    ]
+    for weight in (1, 2):
+        for sign in (-1, 1):
+            alpha = 1/(t + sign)
+            f = 1/(sign - t)
+            A = s.zeros(5)
+            A[0, 0] = A[1, 1] = alpha
+            A[4, 3] = f
+            A[0, 1] = -alpha
+            A[3, 0] = A[4, 0] = 1
+            A[4, 1] = -1
+            A[2, 2+weight] = 1
+            N = U*A + V*(s.eye(5)-t*A-D) + W*D
+            incidence = over_field(contract(first, N))
+            left = incidence.transpose().nullspace()
+            right = incidence.nullspace().transpose()
+            assert left.shape == (7, 25) and right.shape == (25, 7)
+            columns = [over_field(s.Matrix(list((left*delta*right).to_Matrix())))
+                       for delta in perturbations]
+            assert DomainMatrix.hstack(*columns).rank() == 22
+            print(f'Double root, commutator two, weight {weight}, sign {sign}: rigidity rank 22 over QQ(t)')
+
+
 def main():
     print('Upper, zero X:', check_case(s.zeros(2), s.eye(3)[:2, :],
                                         s.zeros(3, 2), s.zeros(3), 2))
@@ -323,3 +363,4 @@ if __name__ == '__main__':
     check_binary_two_levels()
     check_double_factor_semisimple()
     check_double_factor_commutator_one()
+    check_double_factor_commutator_two()

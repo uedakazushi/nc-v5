@@ -3240,3 +3240,96 @@ $t=0$ での表示は，鎖を scalar 倍して $q_l b=q_l d=1$ と正規化す�
 このチャートで残りうる六表示はすべて排除済みなので $c=1$ は起こらない．
 階数式 $c+\rho+\gamma=2$ から $c=2$，$\rho=\gamma=0$ が従う．
 \end{proof}
+
+\begin{theorem}[第八型の二重因子の全排除]
+\label{thm:double-line-eighth-double-factor-exclusion}
+二重直線商第八型の rigid Schur completion では，
+第二行列式の $w$ の重複度は一である．
+\end{theorem}
+\begin{proof}
+既出の排除により $e=2$，$c=2$，$\rho=\gamma=0$ の場合だけを扱えばよい．
+前命題の記号で $D=B\oplus(I+J)$，$F=fJ$ とする．
+$X=(I-B)X_0$，$P=(I-B)P_0$，$Q_1=(I+J)Q_0$ と書けば，
+$X_0,P_0$ は重み零，$Q_0$ は重み一である．
+$b,b',d$ の重みは $0,1,k$，
+$Jr=s$ となる $r,s$ の重みは $\theta,\theta+1$ とする．
+$H=\operatorname{im}[A,D]$ と書く．
+
+\paragraph{結合の階数による場合分け．}
+$\rho=0$ より $X(\ker B)\subset\mathbb Cb$ であり，
+従って $\operatorname{im}[X,B]\subset\mathbb Cb$ である．
+$P$ が $d$ 成分を持たなければ $H$ の $E_0$ 射影も $d$ 成分を持たない．
+しかし $(d,0)\in\ker Q_N$ に対して $(V_0^2-A^2)d$ の $d$ 成分は一である．
+実際 $Xd$ と $X^2d$ は $\mathbb Cb$ に入り，$P$ を経由する項も $d$ 成分を持たない．
+これは $\gamma=0$ に反する．従って $P$ は $d$ 成分を持ち，特に非零である．
+前の命題により $Q_1$ も非零である．
+交換子の二つの非対角 block $C_{01}=P(I+J)-BP$，$C_{10}=Q_1 B-(I+J)Q_1$
+はともに階数一となる．
+
+$u=P_0r$，$v=P_0s$ とすると $C_{01}$ の二列は
+$u-2Bu+v-Bv$ と $v-2Bv$ である．
+$P$ が階数二なら $v\ne0$ であり，重み別の比較により $u=-Bv\ne0$，
+$\theta=0$ となる．
+一方 $Q_1$ が階数二なら，
+前命題の二行の重み比較から $q_h=-q_lB$，$q_l b\ne0$ であり，$\theta=1$ である．
+従って両方が階数二となることはない．
+
+$P$ が階数二なら，$P$ の $d$ 成分は $v$ から来るので $k=1$ である．
+$Q_0$ の重み一の条件により $Q_1$ は $b$ を $\mathbb Cs$ に送り，他の基底を殺す．
+$[A,D]b$ から $p s=0$ が従う．さらに $P s=v-Bv$ は
+$C_{01}$ の像を法とすると $Bv$ と同じで，$Bv\in\mathbb Cb$ である．
+このため $y\in\ker D$ に対する $pAy,pA^2y$ は $y=b$ の成分しか持たず，
+ともに $pb$ を経由する．従って第二拡大成分の必要階数二に反する．
+
+両方が階数一の場合，$Q_1=r_0q$ と書く．
+$q|_{\ker B}=0$ なら $Ay\in\mathbb Cb$ かつ $Ab\in\mathbb Cb$ なので，
+第二拡大成分は階数一以下である．従って $q|_{\ker B}\ne0$ である．
+もし $r_0$ が $J$ の固有ベクトルなら $r_0$ は $s$ の倍数で，
+$[A,D]y$ により左核では $ps=0$ である．
+$P s\ne0$ なら $P_0$ は高い列 $v$ だけを持つが，
+$\operatorname{rank}C_{01}=1$ から $Bv=0$ となるため $P s$ も $H$ に入る．
+この場合，$pAy,pA^2y$ はともに
+$Xy$ の $b$ 成分と $pb$ の積の倍数であり，やはり比例する．
+
+$r_0$ が固有ベクトルでなければ，
+$C_{10}=r_0qB-(I+J)r_0q$ の階数一から $qB=0$ である．
+$Q_0$ の像は低い重みの $\mathbb Cr$ なので $q$ は重み $\theta-1$ に支持する．
+$q|_{\ker B}\ne0$，$qb=0$ から $qd\ne0$ であり，$k=\theta-1$ となる．
+しかし $P_0$ は重み零で $d$ 成分を持つので $k\in\{\theta,\theta+1\}$ であり矛盾する．
+
+\paragraph{残る $P$ 階数一，$Q_1$ 階数二の場合．}
+$\theta=1$ であり，$P_0$ が $d$ 成分を持つので $k=1$ または $2$ である．
+$Q_0$ の二行は $q_l,q_h=-q_lB$ で，$q_l$ は $b$ だけに支持する．
+基底の scalar 倍で $Q_1 b=r+s$，$Q_1b'=-s$，$Q_1d=0$ とできる．
+$Xd=0$ なので $Ad=0$ であり，$\gamma=0$ より $(V_0^2-A^2)d=d$ は $H$ に入る．
+従って $\operatorname{im}C_{01}=\mathbb Cd$ である．
+上の列表示を用いれば，$k=1$ では $P r$，$k=2$ では $P s$ が
+$d$ の非零倍で，他方の列は零である．
+また交換子を $b$ に作用させると
+$H=\langle d,r+2s\rangle$ である．
+
+$Xb=\alpha b$ と書き，$(b,0)$ の接合像を $H$ で割ると
+$J_t(\alpha)=0$，$f=\alpha-2t/(t^2-1)$ を得る．
+実際，$E_1$ 成分は $(K\alpha-t)r+K(\alpha+f)s$ である（$K=t^2-1$）．
+$Xb'=\beta(b'-b)+\eta d$ と書く．
+$y=b$ に対する右核の $x_0$ は $-\alpha b'$ なので，
+$x$ の接合像の $b'$ 成分から $J_t(\beta)=0$ となる．
+その $b$ 成分を比較すると
+\[
+ \beta(\beta+\alpha)-(1-t\beta)\bigl((1-t\beta)+(1-t\alpha)\bigr)=0 .
+\]
+$J_t$ の異なる根では $1-t\alpha$ と $1-t\beta$ はそれぞれ
+$\alpha,\beta$ の逆符号の倍数となり，左辺は $2\alpha\beta\ne0$ である．
+従って $\beta=\alpha$ である．
+$b'$ を $b'+(\eta/\alpha)d$ に替えて $\eta=0$ とできる．
+
+以上，$\alpha=1/(t+\epsilon)$，$f=1/(\epsilon-t)$，$\epsilon=\pm1$ と書ける．
+$d$ の scalar 倍により $P$ の非零成分を一に取ると，
+$k=1,2$ と $\epsilon=\pm1$ の四つの有理関数族を得る．
+いずれも $\mathbb Q(t)$ 上で $\Phi$ の階数は十八，第二方向の $\Psi_N$ の階数は二十二である
+（\nolinkurl{scripts/check_double_line_eighth.py}）．
+$\Phi$ の階数十八の locus 上で，左右核はベクトル束になり，
+$\Psi_N$ の階数が二十二以下であることは閉条件である．
+よって各族の全特殊点で，階数十八を持つなら第二方向の剛性を満たさない．
+これで重複度二の全ての枝を排除した．
+\end{proof}
