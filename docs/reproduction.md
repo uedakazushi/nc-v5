@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.24。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.25。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.25 では `python scripts/check_cross_smooth_singular.py` で非分裂二直線商・滑らかな商の矩形階数、十四の型・族の座標点、および族の例外値を厳密に照合した。共通計算を使う `check_jordan_split_singular.py` も再実行した。
+LuaLaTeX/latexmk は終了コード0で、230頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.24 では `python scripts/check_jordan_split_singular.py` で二重直線商・分裂商の18型の矢安定化、矩形 incidence、各射影チャートの ideal と残存一次核を厳密に照合した。非零枝を全排除する三型の導分も確認した。
 LuaLaTeX/latexmk は終了コード0で、228頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。

@@ -120,7 +120,9 @@ def unit_minor(matrix, parameters):
     rows = DomainMatrix.from_Matrix(matrix[:, columns].T).rref()[1]
     numerator, denominator = s.cancel(matrix[rows, columns].det()).as_numer_denom()
     for polynomial in (numerator, denominator):
-        assert polynomial != 0 and len(s.Poly(polynomial, *parameters).terms()) == 1
+        assert polynomial != 0
+        if parameters:
+            assert len(s.Poly(polynomial, *parameters).terms()) == 1
     return len(columns)
 
 

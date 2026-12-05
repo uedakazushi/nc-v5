@@ -885,15 +885,16 @@ source，target，三つの矢の定数基底変換で割る．その全同型�
 \begin{corollary}[線型核を持つ AS 第一 net の候補]
 \label{cor:linear-kernel-as-candidate-list}
 線型原始右核を持つ AS 第一 net は核次数 $(1,3,0)$ を持ち，
-三十二個のパラメータを持たない型，三つの一変数族，一つの二変数族のいずれかである．
+三十一個のパラメータを持たない型，三つの一変数族，一つの二変数族のいずれかである．
 残る各型での AS completion の存在は別に判定する必要がある．
 \end{corollary}
 \begin{proof}
 定理~\ref{thm:scalar-quotient-no-rigid-completion} により scalar 商の二型，
 定理~\ref{thm:cross-five-no-rigid-completion} と \ref{thm:cross-last-no-rigid-completion}
 により非分裂二直線商の $(1,2,1)$ 六型に rigid Schur completion が存在しない．
-さらに系~\ref{cor:jordan-split-three-full-exclusions} により $(1,3,0)$ の三型を排除する．
-AS completion はこの剛性条件を満たすので，合計十一型を前の定理の一覧から除く．
+さらに系~\ref{cor:jordan-split-three-full-exclusions} と \ref{cor:cross-v-square-u-cube-exclusion}
+により $(1,3,0)$ の四型を排除する．
+AS completion はこの剛性条件を満たすので，合計十二型を前の定理の一覧から除く．
 \end{proof}
 
 ここで有限個の型とは軌道の代表が自由パラメータを持たないという意味であり，
@@ -1539,4 +1540,102 @@ $\ell$ の最初の非零座標を一にする六つのチャートでこの条�
 従って両係数の生成する作用には共通の top と socle があり，
 top から socle への非零の階数一写像が両係数と可換する．
 これは第二 net の Schur 性に反する．
+\end{proof}
+
+\begin{theorem}[非分裂二直線商・滑らかな商の特異な補完の全排除]
+\label{thm:cross-smooth-no-singular-completion}
+線型原始核を持つ第一 net の商が非分裂二直線または滑らかな conic であるとき，
+第二行列式が恒等零となる rigid Schur completion は存在しない．
+\end{theorem}
+\begin{proof}
+原始核次数 $(1,2)$ の非分裂二直線商は既に全排除したので，残る $(1,3)$ を扱う．
+系~\ref{cor:cross-smooth-partner-five-quadrics} により，特異な第二 net $N$ の左右原始核は
+どちらも五成分独立な二次核である．
+右核の成分を消す双対二次形式が階数二なら，第二 net の左核は一次となって矛盾する．
+階数三なら前定理の議論により $N$ は古典 net で，
+$\operatorname{rank}\Phi(K,N)=15$ である．
+任意の非零の $Q$ の成分に対応する $N$ の評価は階数四だから，
+$\operatorname{rank}\Phi(Q,N)\ge4$ となり，全階数は十九以上になる．
+
+従って双対二次形式は階数一であり，基点 $p$ を持つ五成分二次核の全行空間を
+標準の六行一次 syzygy 行列 $R$ の行超平面として扱える．
+前定理と同じ記法で，圧縮前の $F=\Phi(M,R)$ または $\Phi(M,R^t)^t$ が
+階数二十四以上であれば，行超平面で圧縮した階数は十九以上である．
+$\operatorname{rank}\Phi(K,R)=\operatorname{rank}\Phi(K,R^t)=15$ は基点の位置によらない．
+実際，$K$ の矢変換は定数左右変換に吸収され，基点を座標点に取って検算できる．
+
+\paragraph{滑らかな商．}
+$Q=\left(\begin{smallmatrix}u&v\\w&-u\end{smallmatrix}\right)$ と取る．
+共役作用で $Q$ の矢空間は $\mathfrak{sl}_2$ であり，trace 形式で双対も同一視できる．
+従って基点 $p$ の軌道は，非零半単純元と非零冪零元の射影軌道の二つである．
+代表を $e_u,e_v$ とすると，両方において
+$\operatorname{rank}\Phi(Q,R)=\operatorname{rank}\Phi(Q,R^t)=10$ である．
+よって拡大成分によらず $F$ の階数は少なくとも二十五である．
+
+\paragraph{非分裂二直線商．}
+$Q=\left(\begin{smallmatrix}u&w\\0&v\end{smallmatrix}\right)$ と取る．
+基点が座標点以外なら，$(1,t,0),(1,0,t),(0,1,t),(1,t,k)$ の四つのチャートで覆える．
+表示したパラメータはすべて非零である．
+各チャートで，$\Phi(Q,R),\Phi(Q,R^t)$ はそれぞれ九次の単元 minor を持つ．
+基点を $[1:0:0]$ に送る座標 $(c,\alpha,\beta)$ を使ったときの minor は次の通りである：
+\[
+\begin{array}{c|c|rr}
+ p&(c,\alpha,\beta)&\Phi(Q,R)&\Phi(Q,R^t)\\\hline
+ (1,t,0)&(u,v-tu,w)&t^2&-t\\
+ (1,0,t)&(u,v,w-tu)&-t^2&t\\
+ (0,1,t)&(v,u,w-tv)&-1&t^2\\
+ (1,t,k)&(u,v-tu,w-ku)&-k^2&-t
+\end{array}
+\]
+従って $\operatorname{rank}F\ge24$ である．
+座標点では，順に $e_u,e_v,e_w$ として
+$(\operatorname{rank}\Phi(Q,R),\operatorname{rank}\Phi(Q,R^t))$ は
+$(8,9),(9,8),(9,9)$ であり，同じ下界から残るのは $e_u$ の右核表示と $e_v$ の左核表示だけである．
+
+$e_u$ の右核表示では，標準の $(1,3)$ の十二型と二つの一変数族の全てに対して
+$\operatorname{rank}F\ge24$ となる．具体的に十二型の pivot 階数は，
+\[
+\begin{array}{c|rrrr|rrrr}
+  &\multicolumn{4}{c|}{f=v^2}&\multicolumn{4}{c}{f=vw}\\
+ g&u^3&u^2w&uw^2&uw(w-u)&u^3&u^2w&uw^2&uw(w-u)\\\hline
+ \operatorname{rank}F&24&24&24&24&25&25&25&25
+\end{array}
+\]
+で，残る節点値非零の四型では $f=w^2$ の二型が二十四，$f=w(w-v)$ の二型が二十五である．
+一変数族の $\lambda$ を $g=-w(w-u)(w-\lambda u)$ に取ると，
+$f=w^2$ では二十四次 minor $-2\lambda$ が使え，
+$f=w(w-v)$ では $\lambda\ne-1$ で二十五次 minor $\lambda+1$ が使える．
+$\lambda=-1$ の特別化でも階数二十五である．
+
+$e_v$ の左核表示では全て $\operatorname{rank}F=23$ であるが，
+$L_F(I_5\otimes\ell)=0$ の六変数に関する係数行列は階数六である．
+パラメータ族では上と同じチャートを取り，minor と左核基底の分母が単元であることを検査する．
+従って $\ell\ne0$ に対して圧縮後の階数は十九以上である．
+これらの quotient block，座標点の例外，族の相異なる全チャートは
+\nolinkurl{scripts/check_cross_smooth_singular.py} で再現できる．
+\end{proof}
+
+\begin{corollary}[非分裂二直線商の $(v^2,u^3)$ 型の全排除]
+\label{cor:cross-v-square-u-cube-exclusion}
+$(f,g)=(v^2,u^3)$ を持つ第一 net は rigid Schur completion を持たない．
+\end{corollary}
+\begin{proof}
+特異枝は前定理で除いた．この型では第二側の $w\partial_u,w\partial_v$ と
+重み $(2/3,1,0)$ の対角導分が持ち上がる．
+従って第二行列式が非零なら $w^5$ の定数倍であり，$N_w=I$ と正規化できる．
+$N_u,N_v$ はいずれも重みを正に上げるので，共通の top から socle への非 scalar 写像が
+両者と可換する．これは Schur 性に反する．
+\end{proof}
+
+\begin{corollary}[線型原始核を持つ net の特異な相手の不存在]
+\label{cor:linear-kernel-partner-nonsingular}
+第一 net が線型原始核を持つ rigid Schur completion では，
+第二行列式は非零である．
+\end{corollary}
+\begin{proof}
+線型原始右核を持つ場合の五商型について，scalar 商は
+定理~\ref{thm:scalar-quotient-no-rigid-completion} で全排除される．
+二重直線商・分裂商は定理~\ref{thm:jordan-split-no-singular-completion}，
+非分裂二直線商・滑らかな商は定理~\ref{thm:cross-smooth-no-singular-completion} が特異枝を排除する．
+一次左核には両 net を同時に転置すれば同じ結論を得る．
 \end{proof}
