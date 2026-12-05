@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.129。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.130。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1230,3 +1230,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 定理 `thm:split-nonmonomial-multiplicity-one-three-one-low-no-reverse` で短鎖が重み零の逆向き結合を両分裂商で全排除した。最後の $m=a$、右核の重み零部分が零の場合には、交換子列を固定して短鎖方向に跡変形を作れる。
 
 命題 `prop:split-nonmonomial-multiplicity-one-three-one-low-common-a` で短鎖が重み零の場合の中間と終端の共通固有値は $a$ に限られる。共通値が二次式の根なら、$\{2,3\}$ は直和分解で排除し、$\{1,3\}$ の残る二表示も第二方向剛性階数二十一で排除した。
+
+定理 `thm:split-nonmonomial-multiplicity-one-three-one-low` で短鎖の重み零を両分裂商で全排除した。二根を固有値とする最後の枝では、固有値と順向き結合を同時に変形し、二次係数を選んで接合階数十八を保つ跡変形を得る。

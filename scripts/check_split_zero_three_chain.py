@@ -658,6 +658,24 @@ def main():
         assert DomainMatrix.hstack(*columns).rank() == 21
     print('Verified rigidity rank 21 for both bottom-weight common-root (3,1) forms')
 
+    def quadratic(value):
+        return value**2-(1-2*value)**2
+
+    for shift in (s.Integer(0), s.Rational(1, 8)):
+        first_value = first_root+shift
+        short_value = second_root-shift+shift**2
+        X = s.diag(first_value, half, half, short_value)
+        A = s.diag(lower_middle_J*X, 0)
+        if shift == 0:
+            P = s.Matrix([2, 0, 0, -2])
+        else:
+            P = s.Matrix([quadratic(first_value), 0, 0, -quadratic(short_value)])/shift
+        A[:4, 4] = lower_middle_J*P
+        B = identity-lower_middle_D-2*A
+        assert contract(mixed_first, U*lower_middle_D+V*B+W*A).rank() == 18
+        assert s.trace(A) == first_root+second_root+2*half+shift**2
+    print('Verified the second-order trace deformation for the bottom weight (3,1) over QQ')
+
     reverse_L = s.zeros(4)
     reverse_L[2, 0] = reverse_L[3, 0] = 1
     reverse_D = s.diag(reverse_L, 1)

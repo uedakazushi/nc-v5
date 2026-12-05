@@ -9948,3 +9948,63 @@ $\mathbb Q(t)$ 上でともに二十一である
 （\texttt{scripts/check\_split\_zero\_three\_chain.py}）。
 接合階数十八を保つ特殊化でも階数は二十一以下なので、剛性に反する。
 \end{proof}
+
+\begin{theorem}[両非単項式分裂商の重複度一の $(3,1)$ 型で短鎖の重み零を排除]
+\label{thm:split-nonmonomial-multiplicity-one-three-one-low}
+分裂商 $\{1,3\},\{2,3\}$ 型の重複度一で零側が $(3,1)$、
+短い鎖が重み零である rigid Schur completion は存在しない。
+\end{theorem}
+\begin{proof}
+これまでの結果により $q=0$、$0\ne P\in T_0$ であり、
+$Xb_1=ab_1$、$Xb_2=ab_2$ である。$M=X|_{T_0}$、
+$L|_{T_0}=b_1\ell$、$H=\ker\ell$ とする。
+右核に一側成分が非零の元が必要なので $P\in\operatorname{im}(M-aI)$ である。
+$d=\dim\ker(M-aI)\le1$ とすれば $\beta_v=3+d$ である。
+交換子像と接合像の和 $S$ は四次元の零側に含まれ、
+接合階数十八には $\dim S=3+d$ が必要である。
+
+$d=1$ なら $S$ は零側全体である。
+$T=M-aI\ne0$ とし、$\operatorname{tr}(TE)\ne0$ となる行列 $E$ を取り、
+$M_s=aI+T(I+sE)$ とする。
+近傍で $\operatorname{im}(M_s-aI)=\operatorname{im}T$ なので
+$P$ はその像に留まり、右核の次元は一定である。
+$S$ の次元は高々四なので、近傍で四が保たれる。
+接合階数十八を保ったまま跡が変わり、矛盾する。
+
+以下 $d=0$ とする。$f$ の $b_2$ での評価により $b_2\in S$ である。
+$g=w^2$ なら $b_1$ での評価から $b_1\in S$ となる。
+$g=uw$ なら、$a\ell-\ell M$ が非零（$M-aI$ が可逆）なので、
+交換子列 $(a\ell-\ell M)(b_1-2b_2)$ からやはり $b_1\in S$ である。
+従って $W_0=\langle b_1,b_2\rangle\subset S$ であり、
+$\dim S=3$ から $S$ の $T_0$ への射影は $\mathbb CP$ に等しい。
+特に $f_t(M)H\subset\mathbb CP$ である。
+
+$g=w^2$ なら、右核の重み零部分 $x_0$ に対する評価の重み零への射影は
+$a^2x_0-aPy$ である。これが $\mathbb CP$ に入るため、$y\ne0$ の元から
+$P$ は $M$ の固有ベクトルとなる。
+$\mathbb CP$ への射影 $E$ を取り $M_s=M+sE$ とすれば、
+$\mathbb CP$ は不変であり、商上の作用が固定されるので
+$f_t(M_s)H\subset\mathbb CP$ が保たれる。
+また $M_s-aI$ は可逆なので右核上の $w^2$ 評価の射影も $\mathbb CP$ に入る。
+よって $S=W_0+\mathbb CP$ が保たれ、跡が変わる。
+
+$g=uw$ なら、右核の次元が三となる近傍で
+$P\ne0$ と $f_t(M)H\subset\mathbb CP$ を保てば $S=W_0+\mathbb CP$ が保たれる。
+$H$ の生成元を $h_0$ とする。$f_t(M)h_0\ne0$ なら、$M$ に微小なスカラーを足し、
+$P$ を変形後の $f_t(M)h_0$ の同じ定数倍に取ればよい。
+$f_t(M)h_0=0$ かつ $H$ が $M$ 不変なら、$H$ 上の作用を固定し、
+商の固有値を動かせる。いずれも跡が変わる。
+最後に $f_t(M)h_0=0$ かつ $H$ が不変でなければ、$h_0$ は巡回ベクトルで、
+$M$ は $f_t$ の相異なる二根 $r_+,r_-$ を固有値とする。
+$h_0=h_++h_-$ と固有成分に分解し、$P=p_+h_++p_-h_-$ と書く。
+各根は単純なので、任意の $c_+,c_-$ に対して近傍の解析的固有値
+$r_\pm(s)$ を
+\[
+ f_t(r_\pm(s))=s p_\pm+s^2c_\pm,\qquad r_\pm(0)=r_\pm
+\]
+で定められる。固有方向を固定して $M_s$ を定め、
+$P_s=P+s(c_+h_++c_-h_-)$ とすれば $f_t(M_s)h_0=sP_s$ である。
+$\operatorname{tr}M_s$ の二次係数は $c_+,c_-$ の係数として
+$1/f_t'(r_+),1/f_t'(r_-)$ を持つので、跡が変わるように選べる。
+いずれの場合も接合階数十八を保つ跡変形が第二方向の剛性に反する。
+\end{proof}
