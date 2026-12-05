@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.173。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.174。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.174 の命題 `prop:split-nonmonomial-multiplicity-two-short-one-reverse-kernel` は、終端と短鎖が同重みで順向き結合が零の場合の始端固有値と右核を、第二方向の二次評価から制約する。外部計算は不要。
 
 v0.173 の命題 `prop:split-nonmonomial-multiplicity-two-short-one-reverse-rank` は、終端と短鎖が同重みで順向き結合が零なら、零側の右核上の逆向き結合は階数一に限ることを示す。外部計算は不要。
 
