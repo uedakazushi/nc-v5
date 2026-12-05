@@ -777,6 +777,21 @@ def main():
             assert DomainMatrix.hstack(*columns).rank() == expected_rank
     print('Verified ranks 19 and 23 for the six middle-forward terminal-root forms')
 
+    target_basis = s.Matrix([[1, 1], [0, 1]])
+    for middle_value in (s.Integer(0), s.Rational(1, 4)):
+        X = s.diag(0, 0, half, 0)
+        M = s.Matrix([[0, 1], [middle_value-s.Rational(5, 3), middle_value]])
+        M = target_basis*M*target_basis.inv()
+        for row in range(2):
+            for column in range(2):
+                X[(1, 3)[row], (1, 3)[column]] = M[row, column]
+        A = s.diag(top_reverse_J*X, 0)
+        A[:4, 4] = top_reverse_J[:, 1]+top_reverse_J[:, 3]
+        B = identity-top_reverse_D-2*A
+        assert contract(mixed_first, U*top_reverse_D+V*B+W*A).rank() == 18
+        assert s.trace(A) == half+middle_value
+    print('Verified the final multiplicity-one forward deformation over QQ')
+
     reverse_L = s.zeros(4)
     reverse_L[2, 0] = reverse_L[3, 0] = 1
     reverse_D = s.diag(reverse_L, 1)
