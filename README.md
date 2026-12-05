@@ -1,6 +1,6 @@
 # Noncommutative quintic del Pezzo threefolds
 
-2026-12-05 / v0.217。日本語研究草稿。正本は `main`。
+2026-12-05 / v0.218。日本語研究草稿。正本は `main`。
 
 **最優先目標は、標準V5型AS-regular Z-algebraの完全分類です。**
 再開は [研究方針](00_research_plan.md) から。分類対象は隣接生成数 `(5,3,5,7)`、
@@ -10,6 +10,8 @@
 
 **完全分類は未完成です。** 古典点の形式分類、古典・Jordanian第一net上の全分類、古典GIT fiber内の全indexed同型類は得ていますが、
 一般第一netでの候補被覆の具体化、全次数AS認識、左右Noetherian性、古典点を通らない成分と境界が残ります。
+
+非分裂二直線商の二型で長さ四の Jordan 鎖を排除し、$(v^2,uw^2)$ 型を一つの重み配置に限定しました。
 
 ## Cloud Codex で研究を継続する
 

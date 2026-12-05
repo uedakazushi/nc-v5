@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.217。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.218。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.218 の系 `cor:cross-coupled-alpha-two-one-layout` は `python scripts/check_coupled_cross_incidence.py 1 --extreme` と同スクリプトの引数 `2` で再現する。後者は接合条件後の64配置を第一方向の剛性で一配置に絞り、残余の重みも出力する。
 
 v0.217 の命題 `prop:cross-coupled-one-ga-compressed-rigidity` は接合階数と第一方向の剛性を十次行列の四次小行列式とその微分に帰着する。検査は `python scripts/check_coupled_cross_incidence.py 2` または引数 `1` で型別に実行する。系 `cor:cross-coupled-alpha-two-four-chain` の長さ四の鎖の排除は `python scripts/check_coupled_cross_incidence.py 2 --extreme` で再現できる。
 v0.216 の命題 `prop:cross-coupled-one-ga-weight-cover` の有限被覆と除外の集計は、`python scripts/check_coupled_cross_weight_supports.py` で再現する。残った配置の全特殊化に対する接合写像・剛性の検査は次の課題である。

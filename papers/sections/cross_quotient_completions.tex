@@ -1786,3 +1786,31 @@ $R$ の誘導写像であり、前命題で求めたものと一致する。
 \nolinkurl{scripts/check_coupled_cross_incidence.py} の引数
 \texttt{2 --extreme} で再現できる。
 \end{proof}
+
+\begin{corollary}[長さ四の鎖の排除と $(v^2,uw^2)$ 型の残余配置]
+\label{cor:cross-coupled-alpha-two-one-layout}
+非零行列式を持つ rigid Schur completion について次が成り立つ。
+\begin{enumerate}
+\item 貼合せ座標 $(v^2,u^2w)$ では長さ四の Jordan 鎖は現れない。
+\item 貼合せ座標 $(v^2,uw^2)$ では、固有値零と一の最大鎖はともに長さ二であり、
+追加の長さ一の鎖は固有値零に属する。命題
+\ref{prop:cross-coupled-one-ga-weight-cover} の順序で重みを
+$(0,-2,-1,1,-1)$ に取れる。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+接合階数の検査では、加法作用と冪零性のイデアルによる剰余で、
+非零有理定数の成分を pivot として Schur 補行列を取る。
+定数は全特殊化で可逆なので、階数上限を一ずつ減らし、
+残りの階数上限に対応する小行列式を課すことは元の階数条件と同値である。
+剛性には元の十次行列の微分を用いる。
+微分係数の剰余行列の上界は多項式環の分数体上の行消去で計算する。
+
+第一の型で長さ四を持つ十二配置のうち、線型 Schur 検査で七配置、
+接合条件を加えた後に五配置が残る。全五配置で微分の階数上界は五未満である。
+第二の型では全五百九十四配置を検査する。線型 Schur 検査の後に六十六配置、
+接合条件を加えた後に六十四配置が残り、微分の階数上界が五に達するのは
+記載の一配置だけである。この一配置の保持は必要条件を与える。
+集計と残余配置は \nolinkurl{scripts/check_coupled_cross_incidence.py} の
+引数 \texttt{1 --extreme} および \texttt{2} で再現できる。
+\end{proof}
