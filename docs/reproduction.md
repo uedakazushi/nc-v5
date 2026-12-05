@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.111。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.112。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.112 の命題 `prop:split-one-three-multiplicity-one-two-one-one-low-terminal` は、重み零への二次評価の射影階数を保つ跡変形により終端結合を排除する。有理数上の二点を `python scripts/check_split_zero_three_chain.py` で照合する。
 
 v0.111 の定理 `thm:split-two-three-multiplicity-one-two-one-one` は、残った重み $(0,1)$ の順向き結合を始端への射影で分け、接合階数を保つ跡変形で排除する。各場合の有理数上の二点を `python scripts/check_split_zero_three_chain.py` で照合する。
 

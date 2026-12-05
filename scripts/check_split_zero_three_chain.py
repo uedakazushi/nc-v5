@@ -607,6 +607,15 @@ def main():
             assert s.trace(A) == trace_offset+short_value
     print('Verified both forward deformations for mixed square (2,1,1) forms over QQ')
 
+    for shift in (s.Integer(0), s.Rational(1, 4)):
+        X = s.diag(half, first_root, shift, shift)
+        A = s.diag((s.eye(4)-lowest_L)*X, 0)
+        A[1, 4] = 1
+        B = identity-lowest_D-2*A
+        assert contract(mixed_first, U*lowest_D+V*B+W*A).rank() == 18
+        assert s.trace(A) == half+first_root+2*shift
+    print('Verified the lower mixed (2,1,1) terminal deformation over QQ')
+
     mixed_start_D = extreme_D.copy()
     mixed_start_D[1, 3] = 1
     for shift in (s.Integer(0), s.Rational(1, 4)):
