@@ -13452,3 +13452,87 @@ $\mathbb Cp$ は $X_1$ 不変となる。
 $b_1\notin S$ と $w=(X_1-a)b_1\in\mathbb Cp$ から、$X_1$ は
 $W_1/\mathbb Cp$ 上で固有値 $a$ を持つため、$B_0|_{W_1}$ の可逆性に反する。
 \end{proof}
+
+\begin{theorem}[分裂商 $\{2,3\}$ 型の順方向のみの候補の有限化]
+\label{thm:split-two-three-multiplicity-two-forward-normal-forms}
+先の分裂商 $\{2,3\}$ 型の重複度二・$(2,1)$ 型で $q=0$ の
+rigid Schur completion は、以下の二表示に限られる。
+$t\ne0,\pm1$ とし、$s,\lambda$ を $d^2-(1-td)^2$ の相異なる二根とする。
+分離表示において
+\[
+ \begin{gathered}
+ Lb_0=b_1,\quad Xb_0=sb_0,\quad Xb_1=sb_1,\quad Xb_s=\lambda b_s,\\
+ Fe=z,\quad Fz=0,\quad J=tF,\quad Pz=b_0,\quad
+ Pe=t b_1+\frac{1-t\lambda}{\lambda-s}(b_1+b_s).
+ \end{gathered}
+\]
+二表示は根の順序で区別する。
+\end{theorem}
+\begin{proof}
+前定理の記号を用いる。短鎖の重みは一で、$J=tF$、$F\ne0$ である。
+一側の基底を $Fe=z$ により取る。右核方程式は $B_0x=tPy$ であり、
+その階数は三である。実際、像は零側にあり、既に $\operatorname{rank}N_v\ge3$
+を得ている。従って $S\subset E_0$ は平面である。
+前定理と同様に $p=Pz\ne0$ であり、下段の重みは零または一である。
+
+下段の重みが一なら $P$ の像は $W_1$ に入り、$s_0=a$ では右核方程式の
+階数が三に届かない。$s_0\ne a$ なら右核の零側成分は $W_1$ にある。
+このとき交換子と両接合評価はすべて $W_1$ に入る。
+従って $S=W_1$ となって第一方向の全評価が消える。ゆえに下段の重みは零である。
+
+$b_0=p$、$b=b_1=Lb_0$、$R=S\cap W_1$ とする。
+交換子の $z$ 列 $h=b_0-2b$ が $S$ に入るため、$R$ は直線である。
+また交換子の $b_0$ 列は $(X_1-s_0)b$ であり、$e$ 列に $z$ 列の
+$t$ 倍を加えると $Pe-tb$ となる。従って
+\[
+ (X_1-s_0)b\in R,\qquad Pe=tb+v,\quad v\in R .
+\]
+$B=I-tX_1$ が特異なら、$a$ の固有直線上での第二成分の平方評価から
+その直線が $R$ に入る。第一方向のすべての評価はこの固有直線を殺し、
+一次元の $E_0/S$ に値を持つので矛盾する。従って $B$ は可逆である。
+
+$(B^{-1}tPe,e)$ での平方評価を $h$ で割ると、
+$X_1 B^{-1}Pe+b=B^{-1}(b+X_1v)$ を得る。
+実際、$F e=z$ の寄与は $(I-L)Pz=b_0-b$ であり、法 $h$ で $b$ となる。
+従って $b+X_1v\in B R$ である。
+もし $R$ が $X_1$ 不変なら $b\in R$ となり、第一方向の全評価が
+$R$ を殺すため、階数は高々一となる。よって $R$ は不変でない。
+第一成分の評価像 $f_t(X_1)W_1$ は $R$ に含まれ、かつ $X_1$ 不変である。
+従って $f_t(X_1)=0$ である。$R$ が不変でないので $X_1$ は非スカラーであり、
+その固有値は二根 $s,\lambda$ である。
+
+$b$ が固有ベクトルでないと仮定する。$w_*=(X_1-s_0)b$ は非零で、
+$R=\mathbb Cw_*$、$v=\eta w_*$ と書ける。
+$X_1 w_*=c w_*+d b$ と書けば、$c=\operatorname{tr}X_1-s_0$、
+$d=-\det(s_0 I-X_1)$ である。条件 $b+\eta X_1w_*\in\mathbb C B w_*$ は
+$1-tc+\eta d=0$ に等しい。$d=0$ なら $R$ が不変になるので $d\ne0$ である。
+そこで $s_0$ を動かし、$w_*$、$c$、$d$ をこの式で更新して
+$Pe=tb+((tc-1)/d)w_*$ とする。右核の次元は二のままである。
+一つの右核元は $(t b_0,(1-ts_0)z)$ であり、その平方評価は
+法 $h$ で $-w_*$ となる。もう一つの右核元 $(B^{-1}tPe,e)$ の平方評価も
+上の条件により法 $h$ で $\mathbb Cw_*$ に入る。
+第一成分の評価は零であり、交換子像は $\langle h,w_*\rangle$ に等しいため、
+$\dim S=2$、接合階数十八を保つ。一方、$A$ の跡は $s_0$ とともに変わる。
+これは第二方向の剛性に反する。
+
+従って $X_1b=sb$ と取れる。$(s-s_0)b\in R$ であり、
+$R$ は不変でないので $s_0=s$ である。もう一つの固有値を $\lambda$ とし、
+その固有ベクトル $b_s$ を $R=\mathbb C(b+b_s)$ となるよう取る。
+$v=\eta(b+b_s)$ に対し、$b+X_1v\in B R$ は
+$1-t\lambda=\eta(\lambda-s)$ に等しい。これで二表示を得る。
+\end{proof}
+
+\begin{corollary}[分裂商 $\{2,3\}$ 型の重複度二における両方向結合]
+\label{cor:split-two-three-multiplicity-two-mixed-only}
+分裂商 $\{2,3\}$ 型の重複度二・$(2,1)$ 型の rigid Schur completion
+では $P,q$ はともに非零である。
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:split-two-three-multiplicity-two-two-one-no-reverse-only}
+により $P\ne0$ である。$q=0$ なら前定理の二表示に限られる。
+どちらも接合行列の階数は十八で、第二方向の剛性行列の階数は
+$\mathbb Q(t)$ 上で二十三である。
+\nolinkurl{scripts/check_split_two_three_forward.py} は
+各矢の行列単位を接合行列の左右核へ射影し、その列の階数を正確に計算する。
+従って両表示は第二方向の剛性に反する。
+\end{proof}

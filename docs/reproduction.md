@@ -1,8 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.190。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.191。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
+v0.191 の定理 `thm:split-two-three-multiplicity-two-forward-normal-forms` は、接合平面と階数十八を保つ跡変形で順方向のみの候補を二表示に絞る。続く系 `cor:split-two-three-multiplicity-two-mixed-only` の排除は、`python scripts/check_split_two_three_forward.py` で二表示の接合階数18・第二方向の剛性階数23を有理関数体上で再現できる。
 v0.190 の定理 `thm:split-two-three-multiplicity-two-forward-v` は、終端と短鎖が同じ重みの場合、最下段の重みを分けて $J-tF\ne0$ を排除する。外部計算は不要。
 v0.189 の定理 `thm:split-two-three-multiplicity-two-forward-short-zero-excluded` は、接合平面と最下段に持ち上がる右核元の平方評価から短鎖が直和因子となることを示す。外部計算は不要。
 v0.188 の定理 `thm:split-two-three-multiplicity-two-forward-short-zero-v` は、右核での $uw,w^2$ 評価、交換子像、短鎖の直和分解から $J-tF\ne0$ を排除する。外部計算は不要。
