@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.147。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.148。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.148 の定理 `thm:split-multiplicity-three-semisimple-rank-two-two-way-exclusion` は、重み基底での交換子と両接合評価の計算および接合階数を保つ跡変形による。二因子への分解は展開で照合でき、外部計算は不要。
 
 v0.147 の命題 `prop:split-nonmonomial-multiplicity-three-semisimple-rank-two` は、交換子と右核の階数条件、重み別のグラフ表示、Schur 性による。系 `cor:split-multiplicity-three-semisimple-rank-two-gap-one` は第一成分の二次評価で重み差二を排除する。外部計算は不要。
 

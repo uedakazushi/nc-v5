@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.147。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.148。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1263,4 +1263,4 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 
 命題 `prop:split-nonmonomial-multiplicity-three-terminal-weights` で両分裂商の重複度三・長さ二の鎖の終端結合を絞った。一側の重みは $1,0,-1$ の各一直線、$a_0=a$、$(J-tF)q_1\ne0$ である。定理 `thm:split-two-three-multiplicity-three-no-two-chain` は $\{2,3\}$ 型のこの鎖型を全排除する。始端成分を持つ右核元での $w^2$ 評価が交換子像の外に出る。$\{1,3\}$ 型も定理 `thm:split-one-three-multiplicity-three-no-two-chain` でこの鎖型を全排除した。$uw$ と $w^2-v^2$ の評価条件を連立すると二つの一次因子に分かれ、各枝で接合階数十八を保つ跡変形がある。
 
-命題 `prop:split-nonmonomial-multiplicity-three-semisimple-rank-two` は両非単項式分裂商の重複度三・半単純枝で、順向き結合が階数二かつ両方向結合なら、逆向き結合は階数一、接合の追加階数は零、零側の重み差は一または二に限る。差が二なら $J-tF$ は上段から中段への非零成分だけを持つ。系 `cor:split-multiplicity-three-semisimple-rank-two-gap-one` は第一成分の評価から両型の差二を排除する。残る隣接重みで $f,g$ の評価を調べる。
+命題 `prop:split-nonmonomial-multiplicity-three-semisimple-rank-two` は両非単項式分裂商の重複度三・半単純枝で、順向き結合が階数二かつ両方向結合なら、逆向き結合は階数一、接合の追加階数は零、零側の重み差は一または二に限る。差が二なら $J-tF$ は上段から中段への非零成分だけを持つ。系 `cor:split-multiplicity-three-semisimple-rank-two-gap-one` は第一成分の評価から両型の差二を排除する。定理 `thm:split-multiplicity-three-semisimple-rank-two-two-way-exclusion` で隣接重みも排除した。$uw$ 型の第二接合条件は自動的であり、$w^2$ 型の条件は二因子の積となる。全枝で接合階数十八を保つ跡変形がある。
