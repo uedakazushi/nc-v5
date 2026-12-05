@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.136。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.137。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1244,3 +1244,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 定理 `thm:split-nonmonomial-multiplicity-one-three-one-middle-no-reverse` で残る重み一の短鎖でも逆向き結合を全排除した。最後の始端支持では右核と評価像は始端固有値に依らず、交換子像の始端列だけが一側の成分を持つ。
 
 命題 `prop:split-nonmonomial-multiplicity-one-three-one-middle-start-terminal-a` で、短鎖が重み一で順向き結合が始端に値を持つ場合は終端固有値が $a$ に限られる。終端が評価で消える場合は跡変形、残る標準形は第二方向剛性階数二十二で排除する。
+
+定理 `thm:split-nonmonomial-multiplicity-one-three-one-middle-no-start-forward` で始端への順向き結合を全排除した。終端固有値 $a$ の枝を中間への射影で分け、跡または固有直線と長鎖で定まる同時共役不変量を動かす。残る二表示の第二方向剛性階数は二十一である。
