@@ -4583,3 +4583,55 @@ $H'$ は最上段と最下段だけにあり，$Y$ も中段を含まない．
 $B$ 上でも $uw$ は零である（$D|_B=0$，$N_w|_B=t^{-1}$）．
 従って第二成分の接写像の階数は高々一で，矛盾する．
 \end{proof}
+
+\begin{proposition}[分裂商の $\{0,3\}$ 型の重複度二における半単純な零側]
+\label{prop:split-zero-three-multiplicity-two-semisimple}
+分裂商の $\{0,3\}$ 型で第二行列式の $u$ の重複度が二，
+かつ零側が半単純であるとする．命題~\ref{prop:split-multiplicity-three-one-way} と同じ
+pencil の正規化を用いると，$\dim E_0=3$，$\dim E_1=2$，$L=0$ である．
+rigid Schur completion では
+\[
+ F\ne0,\qquad J=tF,\qquad P\ne0,\qquad\operatorname{rank}q\le1
+\]
+が必要である．$Y$ を $\ker N_v$ の一側への射影とすると，
+$Y$ は一次元で，$F(Y)$ は $Y$ に入らない．
+さらに $q\ne0$ なら $Y=\operatorname{im}q$ であり，
+一般に $Y=P^{-1}((I-tX)(\ker q))$ である．
+\end{proposition}
+\begin{proof}
+$t\ne0$ かつ $H(1,t)\ne0$ とする．
+$J,F$ はいずれも二次元の同じ重み空間を一段下げる．
+従って張る空間は高々一次元である．実際，二つの重みが異なる場合でも
+許される非零成分は高い一次元から低い一次元への一成分だけである．
+
+$N_u+Z=I$ に再正規化し，$D_1=(I+J)^{-1}$ とする．
+正規化後の係数 $D=N_u$，$A=N_w$ は
+\[
+ D=0\oplus D_1,\qquad A=\begin{pmatrix}X&P\\D_1q&D_1F\end{pmatrix}.
+\]
+一側の値の座標を $D_1^{-2}$ 倍すると，交換子像は
+$\operatorname{im}P\oplus\operatorname{im}q$ となる．
+実際，二つの非対角 block は $PD_1$ と $-D_1^2q$ で，
+対角 block は $[J,F]=0$ によりともに零である．
+$g=u^2$ の接合列は $(x,y)\in\ker N_v$ に対して $y$ である．
+一方，第二拡大 class の $uw$ 方向の列は $DA$ の評価であり，
+この座標で $qx+Fy$ となる．$qx$ は交換子像に入る．
+
+第二成分の拡大空間は $u^2,uw,w^2$ で張られ，
+もとの $u^2$ 方向は接写像を零にする．
+従って剛性のためには $uw$ 方向が接写像に非零の値を持つ必要がある．
+特に $F\ne0$ であり，$F(Y)\not\subset Y+\operatorname{im}q$ が必要である．
+ここで $Y$ は $u^2$ の接合像を交換子像で割る前の表示である．
+もし $J-tF\ne0$ なら $F$ は $J-tF$ に比例し，
+分離した pencil の正規化で右核の条件 $(J-tF)y=tqx$ から
+$F(Y)\subset\operatorname{im}q$ となって矛盾する．
+従って $J=tF$ である．このとき同じ右核条件は $qx=0$ と
+$(I-tX)x=tPy$ に帰着する．これが $Y=P^{-1}((I-tX)(\ker q))$ を与える．
+
+$P=0$ なら $Y=E_1$ となり矛盾する．
+また $F(Y)\not\subset Y+\operatorname{im}q$ と $\dim E_1=2$ から，
+$Y+\operatorname{im}q$ は一次元である．$Y=0$ なら $F(Y)=0$ なので，
+$Y$ はこの直線に等しい．
+よって $\operatorname{rank}q\le1$，$F(Y)\not\subset Y$ であり，
+$q\ne0$ なら $Y=\operatorname{im}q$ である．
+\end{proof}
