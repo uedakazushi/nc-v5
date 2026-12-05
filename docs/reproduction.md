@@ -1,8 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.194。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.195。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
+v0.195 の命題 `prop:split-nonmonomial-multiplicity-two-mixed-ranks` は、結合の重み支持、交換子の独立列、右核行列の射影から両結合階数の和を三以下に制限する。外部計算は不要。
 v0.194 の命題 `prop:split-nonmonomial-multiplicity-two-mixed-short-weight` は、両方向結合で短鎖の重みを $-1,0,1,2$ に制限する。重みの支持で有限化し、両端の候補を接合評価と跡変形で排除する。外部計算は不要。
 v0.193 の定理 `thm:split-one-three-multiplicity-two-forward-side-weight` は、短鎖が重み零の場合も一側作用の比例比を変える階数十八の変形で一側下段重み一を排除する。続く系 `cor:split-one-three-multiplicity-two-mixed-only` は下段重み零を右核の $uw$ 評価で排除する。外部計算は不要。
 v0.192 の命題 `prop:split-one-three-multiplicity-two-forward-terminal-side-weight` は、短鎖重み一で一側の下段も重み一の場合を、一側作用の比例比を変える階数十八の変形で排除する。続く系 `cor:split-one-three-multiplicity-two-forward-terminal-excluded` で、下段重み零の場合も右核評価から排除する。外部計算は不要。
