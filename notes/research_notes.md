@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.204。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.205。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1388,3 +1388,7 @@ v0.196 の二系により、$\{1,3\}$ 型で $q|_{\ker L}$ が全射となる残
 命題 `prop:split-nonmonomial-multiplicity-two-mixed-proportional-right-kernel` で比例枝の $\beta_v=c=2$、$\gamma=0$、終端固有値の二根条件を得た。続く定理 `thm:split-two-three-multiplicity-two-mixed-proportional-excluded` で $\{2,3\}$ 型の比例枝を全排除した。平方評価から右核の重み零直線と順向き結合像が一致し、跡または二写像の共役不変な比例係数が変わる。
 
 定理 `thm:split-one-three-multiplicity-two-mixed-proportional-excluded` で $\{1,3\}$ 型の比例枝も排除した。接合評価を交換子像に入れる条件から、短鎖の対角係数を動かし非対角結合を更新する跡変形を得る。これで両型の残余はいずれも $J-tF\ne0$ である。
+
+命題 `prop:split-nonmonomial-multiplicity-two-mixed-outer-side-weights` により、両分裂商で短鎖重み $-1$ なら一側は重み $\{-1,0\}$ で短鎖への $P$ が非零、短鎖重み $2$ なら一側は重み $\{0,1\}$ で短鎖からの $q$ が非零である。外側の配置は第一方向の剛性または接合階数に反する。
+
+系 `cor:split-nonmonomial-multiplicity-two-mixed-short-minus-one` により、短鎖重み $-1$ の残余も両分裂商で全排除した。右核次元と交換子階数がともに二に固定されるが、終端固有値が $1/t$ となり第一成分の評価が交換子像を出る。
