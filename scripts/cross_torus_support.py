@@ -173,12 +173,12 @@ def saturated_obstruction(equations, groups):
                                      for selection in product(*choices))
 
 
-def torus_test(positions, equations, nonzero_groups, exact_point=None, saturate=False):
+def torus_test(positions, equations, nonzero_groups, exact_point=None, saturate=False, normalize=True):
     """Construct the necessary torus test for an already connected support."""
     width = len(positions)
 
     def check(zeros):
-        units = tree_mask(positions, zeros)
+        units = tree_mask(positions, zeros) if normalize else 0
         specialized = sorted({specialize(f, zeros, units) for f in equations})
         if any(len(f) == 1 for f in specialized):
             return False

@@ -3157,3 +3157,33 @@ r&\text{追加排除}&\text{残る配置}&\text{残る場合}&\text{階数候補
 探索の上限に達した場合は候補を残す。
 \nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
 \end{proof}
+
+\begin{proposition}[$(vw,uw^2)$ 型の固定支持上の Laurent 検査]
+\label{prop:cross-vw-u-w-square-joint-laurent}
+命題 \ref{prop:cross-vw-u-w-square-joint-support} の残余で、
+各支持上の Laurent 関係を使うと次の残数を得る。
+\[
+\begin{array}{c|r|r|r|r}
+r&\text{追加排除}&\text{残る配置}&\text{残る場合}&\text{階数候補}\\\hline
+3&1&21&30&68\\
+4&8&24&38&118
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+前命題の探索で、零にした座標以外をすべて非零とする支持を固定する。
+上限階数の式とその簡約形をこの座標トーラスに制限する。
+二項式の消滅は Laurent 単項式が所定の非零定数に等しいことを意味する。
+指数の整数格子を Smith 標準形で計算し、定数の不整合を調べる。
+残る消滅式を Laurent 関係で簡約して行消去し、
+非零単項式を得る場合は支持を除く。行列式係数の組、
+またはある指定階数の小行列式の組がすべて零に簡約される場合も支持を除く。
+固定した (w) の標準形を保つため、追加の座標の値は固定しない。
+
+式の規模が上限内にある場合、座標の積の逆元を加えて Gröbner 基底を計算する。
+さらに非零であるべき組の一つ、または複数の組から一式ずつ取った積を調べる。
+可能な選択のすべてについて、その式の逆元を加えたイデアルが単位イデアルなら、
+同時非消滅は不可能である。支持を除いても、それに含まれる真部分支持も探索する。
+計算上限に達した候補は保留する。
+\nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
+\end{proof}

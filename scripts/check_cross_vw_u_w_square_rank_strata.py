@@ -2,6 +2,7 @@
 """Necessary rank-stratum tests after normalizing the w arrow in degrees three through five."""
 
 from collections import Counter, defaultdict
+from fractions import Fraction
 from functools import lru_cache
 from itertools import islice, product
 from math import comb
@@ -11,6 +12,7 @@ from sympy.polys.matrices import DomainMatrix
 
 from check_coupled_cross_incidence import normal_forms
 from cross_support import compatible_support, minimal_supports
+from cross_torus_support import torus_test
 from check_jordanian_completion import net_schur_rank
 from check_coupled_cross_weight_supports import groebner
 from check_cross_vw_u_square_w_graded import matching_bound, required_ranks
@@ -632,7 +634,7 @@ def expanded_binomial_obstruction(blocks, ranks, determinant, directions, column
 
 
 
-def joint_support_obstruction(blocks, ranks, determinant, normal, directions):
+def joint_support_obstruction(blocks, ranks, determinant, normal, directions, laurent=False):
     """Use one support pattern for exact rank, determinant, and first rigidity."""
     variables = sorted(set().union(*(f.free_symbols for block in blocks for f in block.values())),
                        key=str)
@@ -648,13 +650,15 @@ def joint_support_obstruction(blocks, ranks, determinant, normal, directions):
     binomials = [f for f in sparse if len(f) <= 2]
     base = rule_reducer(binomial_rules(binomials, ring, squarefree=True), ring, identity)
     reduce = binomial_normal_forms([f.as_expr() for f in binomials], ring, base, complete=True)
-    nonzero_groups = [minimal_supports(reduce(ring.from_expr(f)) for f in determinant)]
+    open_polynomials = [[reduce(ring.from_expr(f)) for f in determinant]]
     for block, rank in reduced:
         if rank == 0:
             continue
         minors = list(islice(block_minors(block, rank, ring, reduce), 97))
         if len(minors) <= 96:
-            nonzero_groups.append(minimal_supports(minors))
+            open_polynomials.append(minors)
+
+    nonzero_groups = [minimal_supports(group) for group in open_polynomials]
 
     @lru_cache(None)
     def coordinate_support(index, coordinate, side):
@@ -676,9 +680,21 @@ def joint_support_obstruction(blocks, ranks, determinant, normal, directions):
         nonzero_groups.append(tuple(sorted(possible)))
 
     positions = tuple(divmod(int(str(z).split("_")[1]), 5) for z in variables)
+    constraints = (*sparse, *(reduce(f) for f in sparse))
+    check = None
+    if laurent:
+        def terms(polynomial):
+            return tuple((powers, Fraction(int(coefficient.numerator), int(coefficient.denominator)))
+                         for powers, coefficient in polynomial.items())
+
+        check = torus_test(
+            positions, [terms(f) for f in constraints],
+            [[terms(f) for f in group] for group in open_polynomials],
+            normalize=False, saturate=True,
+        )
     return compatible_support(
-        positions, nonzero_groups, (*sparse, *(reduce(f) for f in sparse)),
-        constant_edges=tuple(normal.todok()),
+        positions, nonzero_groups, constraints, budget=400 if laurent else 10000,
+        fixed_support=check, constant_edges=tuple(normal.todok()),
     ) is False
 
 
@@ -740,6 +756,8 @@ def census(determinant_degree):
                         status = obstruction
                     elif joint_support_obstruction(entries, profile, det, normal, directions):
                         status = "joint support"
+                    elif joint_support_obstruction(entries, profile, det, normal, directions, laurent=True):
+                        status = "Laurent joint support"
                 outcomes[status] += 1
             statuses.update(outcomes)
             if any(outcomes[status] for status in (
@@ -759,20 +777,22 @@ def main():
             "extension support": 45, "factor localization determinant": 1,
             "factor localization extension support": 5, "factor localization first rigidity": 1,
             "factor localization rank": 1, "incidence support": 24, "joint support": 1,
+            "Laurent joint support": 1,
             "low-degree determinant": 1, "low-degree extension support": 10,
             "low-degree rank": 7, "lower rank": 10,
             "reduced extension support": 13, "remaining": 4,
-            "second pairings deferred": 16, "second support": 8,
+            "second pairings deferred": 15, "second support": 8,
         }, {3: 15, 2: 8, 4: 7}, 21, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
-            "both deferred": 88, "cofactor pairings": 17,
+            "both deferred": 87, "cofactor pairings": 17,
             "determinant": 111, "disconnected support": 986,
             "extension support": 131, "factor localization determinant": 5,
             "factor localization extension support": 6, "factor localization first rigidity": 2,
+            "Laurent joint support": 8,
             "incidence support": 85, "joint support": 20, "low-degree determinant": 28,
             "low-degree rank": 11, "lower rank": 2,
-            "reduced extension support": 15, "remaining": 11,
-            "second pairings": 1, "second pairings deferred": 27,
+            "reduced extension support": 15, "remaining": 8,
+            "second pairings": 1, "second pairings deferred": 23,
             "second support": 14,
         }, {3: 17, 2: 15, 1: 3, 4: 3}, 24, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {

@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.245。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.246。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.246 の命題 `prop:cross-vw-u-w-square-joint-laurent` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。固定支持上の Laurent 検査で9候補を追加排除し、45配置・68正規化ケース・186階数候補に絞った。残余は $r=3$ が68候補、$r=4$ が118候補。
 
 v0.245 の命題 `prop:cross-vw-u-w-square-joint-support` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。行列式・指定階数・第一方向の剛性に共通の支持を要求し、21候補を追加排除する。残余は $r=3$ で69候補、$r=4$ で126候補。
 
