@@ -837,6 +837,43 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
             return "extended incidence basis"
     except ReductionLimit:
         pass
+    before_a1 = len(basis)
+    steps = 0
+    try:
+        tests = list(islice(extension_evaluations(
+            blocks, ranks, directions[-1], columns, rows, ring, bounded_reduce,
+        ), 65))
+        if len(tests) <= 64 and all(value is not None for value in tests):
+            a1 = sorted(set(filter(None, tests)), key=lambda f: (len(f), str(f)))
+            if not a1:
+                return "a1 open condition"
+            factor = a1[0]
+            for f in a1[1:]:
+                factor = factor.gcd(f)
+                if factor.is_ground:
+                    break
+            if not factor.is_ground:
+                for f in tuple(basis):
+                    quotient = f
+                    while not (common := quotient.gcd(factor)).is_ground:
+                        quotient = quotient.exquo(common)
+                    if quotient != f:
+                        add_bounded(quotient)
+            for group in families:
+                if len(group)*len(a1) <= 48 and all(
+                    len(f)*len(g) <= 400 and not bounded_reduce(f*g)
+                    for f, g in product(group, a1)
+                ):
+                    return "a1 open condition"
+                if all(not bounded_reduce(f) for f in group):
+                    return "a1 open condition"
+            if all(not bounded_reduce(f) for f in a1):
+                return "a1 open condition"
+    except ReductionLimit:
+        pass
+
+    del basis[before_a1:]
+
     def split_monomial(depth, units):
         nonlocal steps
         steps = 0
@@ -909,6 +946,78 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
     except ReductionLimit:
         pass
     return None
+
+
+def extension_evaluations(blocks, ranks, direction, columns, rows, ring, reduce):
+    """Enumerate cofactor evaluations for one direction or yield a limit marker."""
+    @lru_cache(None)
+    def compress(index, transpose):
+        block = blocks[index]
+        if transpose:
+            block = {(c, r): value for (r, c), value in block.items()}
+        active = list(rows[index] if transpose else columns[index])
+        other = list(columns[index] if transpose else rows[index])
+        lifted = {slot: {slot: ring.one} for slot in active}
+        matrix = {key: ring.from_expr(f) for key, f in block.items()}
+        rank = ranks[index]
+        while rank:
+            pivot = next((key for key, f in matrix.items() if f.is_ground), None)
+            if pivot is None:
+                break
+            i, j = pivot
+            unit = matrix[i, j]
+            active.remove(j)
+            other.remove(i)
+            relation = {c: -matrix[i, c].exquo(unit) for c in active if (i, c) in matrix}
+            for vector in lifted.values():
+                coefficient = vector.pop(j, None)
+                if coefficient:
+                    for c, value in relation.items():
+                        vector[c] = vector.get(c, ring.zero) + coefficient*value
+            result = {}
+            for row, col in product(other, active):
+                term = matrix.get((row, col), ring.zero)
+                if (row, j) in matrix and col in relation:
+                    term += matrix[row, j]*relation[col]
+                if term:
+                    result[row, col] = term
+            matrix = result
+            rank -= 1
+        return ({key: f.as_expr() for key, f in matrix.items()}, active, other, rank, lifted)
+
+    pieces = defaultdict(dict)
+    for k, c, l, r, value in direction:
+        coefficient = reduce(ring.from_expr(value))
+        if coefficient:
+            pieces[k, l][r, c] = coefficient
+    for (k, l), entries in pieces.items():
+        kb, kc, kr, rk, K = compress(k, False)
+        lb, lc, lr, rl, L = compress(l, True)
+        if rk == len(kc) or rl == len(lc):
+            continue
+        projected = defaultdict(lambda: ring.zero)
+        for (r, c), value in entries.items():
+            for (i, a), (j, b) in product(L[r].items(), K[c].items()):
+                projected[i, j] += a*value*b
+        entries = {key: value for key, f in projected.items() if (value := reduce(f))}
+        count = comb(len(kc), rk+1)*comb(len(kr), rk)
+        count += comb(len(lc), rl+1)*comb(len(lr), rl)
+        if count > 350:
+            yield None
+            return
+        right = projected_kernel_generators(kb, kc, rk, {c for _, c in entries}, ring, reduce)
+        left = projected_kernel_generators(lb, lc, rl, {r for r, _ in entries}, ring, reduce)
+        if len(left)*len(right) > 500:
+            yield None
+            return
+        for L, R in product(left, right):
+            terms = [(L[r], value, R[c]) for (r, c), value in entries.items() if r in L and c in R]
+            if sum(len(a)*len(b)*len(c) for a, b, c in terms) > 2000:
+                yield None
+                return
+            value = reduce(sum((a*b*c for a, b, c in terms), ring.zero))
+            if value:
+                yield value
 
 
 def census(determinant_degree, open_products=False, split_factors=False):
@@ -999,7 +1108,8 @@ def main():
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
             "Laurent joint support": 1,
-            "both deferred": 47,
+            "a1 open condition": 4,
+            "both deferred": 45,
             "bounded ideal": 5,
             "cofactor pairings": 7,
             "determinant": 20,
@@ -1016,13 +1126,14 @@ def main():
             "low-degree rank": 7,
             "lower rank": 10,
             "reduced extension support": 13,
-            "remaining": 3,
-            "second pairings deferred": 13,
+            "remaining": 2,
+            "second pairings deferred": 12,
             "second support": 8,
-        }, {2: 8, 3: 15, 4: 7}, 21, 23, 0, {}),
+        }, {2: 7, 3: 15, 4: 7}, 20, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
-            "both deferred": 79,
+            "a1 open condition": 8,
+            "both deferred": 78,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1039,11 +1150,11 @@ def main():
             "low-degree rank": 11,
             "lower rank": 2,
             "reduced extension support": 15,
-            "remaining": 7,
+            "remaining": 5,
             "second pairings": 1,
-            "second pairings deferred": 20,
+            "second pairings deferred": 15,
             "second support": 14,
-        }, {1: 3, 2: 15, 3: 15, 4: 2}, 22, 68, 0, {}),
+        }, {1: 3, 2: 14, 3: 15, 4: 1}, 21, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,

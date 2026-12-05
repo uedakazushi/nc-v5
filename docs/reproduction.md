@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.251。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.252。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.252 の命題 `prop:cross-vw-u-w-square-a1-open` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。第一方向の非消滅条件を指定階数と行列式に合わせ12候補を追加排除し、41配置・62正規化ケース・157階数候補に絞った。残余は $r=3$ が59候補、$r=4$ が98候補。
 
 v0.251 では命題 `prop:cross-vw-u-w-square-extended-incidence` の三候補を重みと階数で特定し、いずれも第一方向の $a_1$ の余因子評価が消えることを確認した。任意の追加検査 `python scripts/check_cross_vw_u_w_square_rank_strata.py --split-factors` は、接合イデアルの単項式に現れる変数の零・非零で深さ三まで分岐し、行列式と指定階数の非消滅を調べる。既存候補からの再計算では追加排除0件。
 
