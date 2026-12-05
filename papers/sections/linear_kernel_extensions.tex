@@ -11825,3 +11825,84 @@ $k=0$ の場合は $j=tm\ne0$ なので $c=2$、$\gamma=1$ だが、
 交換子像は純粋な零側の元を含まないので、二列はやはり独立である。
 以上で長さ三の鎖が排除される。
 \end{proof}
+
+\begin{proposition}[重複度二の半単純枝における結合階数の制約]
+\label{prop:split-nonmonomial-multiplicity-two-semisimple-ranks}
+分裂商 $\{1,3\},\{2,3\}$ 型で第二行列式の $u$ の重複度が二、
+零側が半単純な rigid Schur completion を考える。
+分離表示で $L=0$、$\dim E_0=3$、$\dim E_1=2$ とし、
+$P,q$ の階数をそれぞれ $p,r$ とする。このとき $p+r\le3$ である。
+\end{proposition}
+\begin{proof}
+二次元の一側で $J,F$ は同じ重みを一つ下げるため、その張る空間は
+高々一次元である。従って $[J,F]=0$ であり、交換子像は正規化後に
+一側を $D_1^{-2}$ 倍した表示で $\operatorname{im}P\oplus\operatorname{im}q$ である。
+実際、$D=N_u=0\oplus D_1$ と $A=N_w$ の交換子の非対角ブロックは
+$PD_1$ と $-D_1^2 q$ で、対角ブロックは零である。
+$\beta_u=3$ による接合条件は
+$c+\operatorname{rank}N_v+\gamma=6$ であり、$c=p+r$ である。
+
+仮に $p=r=2$ なら $\operatorname{rank}N_v=2$、$\gamma=0$ となる。
+分離表示では零側と一側への射影像はそれぞれ少なくとも二次元である。
+ゆえに $N_v$ の像は $\operatorname{im}P$ から $E_1$ への同型 $R$ の
+グラフとなる。$V=J-tF$ と置けば、一側入力の列
+$(-tPy,Vy)$ より $V=-tRP$ である。これは $V$ の階数が高々一であることに反する。
+\end{proof}
+
+\begin{proposition}[分裂商 $\{2,3\}$ 型の重複度二における半単純枝]
+\label{prop:split-two-three-multiplicity-two-semisimple-pencil}
+前命題の仮定のもと分裂商を $\{2,3\}$ 型とし、
+$Y$ を $\ker N_v$ の一側への射影とする。
+このとき $J=tF$、$F\ne0$ であり、一側には隣接する二つの重み直線が現れる。
+$Y$ は上段を含み、$q=0$ または $q$ の像は上段直線である。
+$B_0=I-tX$、$M=\operatorname{im}P$ と置けば
+\[
+ Y=P^{-1}(B_0\ker q),\qquad
+ \gamma=6-2(p+r)-\dim\bigl((M+B_0\ker q)/M\bigr)
+\]
+である。特に $p+r=3$ なら $B_0\ker q\subset M$、$\gamma=0$ である。
+\end{proposition}
+\begin{proof}
+$g=w^2$ なので第二成分の剛性には $uw$ 方向の接写像が非零であることが
+必要である。$uw$ の右核での評価 $DA(x,y)$ は、一側に $D_1^{-2}$ を
+作用させた表示では $(0,qx+Fy)$ である。
+分離表示における右核方程式は $B_0x=tPy$、$Vy=tqx$ である。
+$V\ne0$ なら比例性により $F$ は $V$ の倍数であり、評価は
+$\operatorname{im}q$ に入って消える。従って $V=0$ である。
+$F=0$ でも同じ評価は消えるので $F\ne0$ であり、二重みは隣接する。
+また $FY$ が $\operatorname{im}q$ に含まれる場合も評価が消える。
+$Y$ は重み分解と両立し、$F$ の像は最下段直線である。
+従って $Y$ は上段を含み、$\operatorname{im}q$ は最下段を含まない。
+$q$ は重みを一つ下げるので、非零ならその像は上段直線である。
+
+$V=0$ なので右核方程式は $qx=0$ と $B_0x=tPy$ となり、
+$Y=P^{-1}(B_0\ker q)$ を得る。また $N_v$ の一側への射影の像は
+$\operatorname{im}q$ であり、この射影の核における零側成分は
+$M+B_0\ker q$ である。従って
+$\operatorname{rank}N_v=r+p+\dim((M+B_0\ker q)/M)$ である。
+前命題の接合条件に代入すると主張の式が得られる。
+\end{proof}
+
+\begin{corollary}
+\label{cor:split-two-three-multiplicity-two-semisimple-mixed-rank-one}
+前命題の仮定のもと、$q\ne0$ なら $\operatorname{rank}P\le1$ である。
+\end{corollary}
+\begin{proof}
+$p=2$ と仮定する。非零の $q$ の像は一側の上段直線なので $r=1$ である。
+一側上段の重みを $i$ とすると、$P$ の単射性から零側に
+重み $i,i-1$ があり、$q$ の支持により重み $i+1$ もある。
+従って零側の各重みは直線である。重み $i+1$ の基底元を $h$ とし
+$Xh=sh$、$b=1-ts$ と置く。交換子像は $M\oplus\mathbb C qh$ で、
+$\gamma=0$ が必要である。
+$f(h)$ の零側の重み $i+1$ 成分は $(s^2-b^2)h$ であり、
+交換子像に属するため $b=\epsilon s$、$\epsilon=\pm1$ である。
+$J=tF$ のもと、正規化後に一側を $D_1^{-2}$ 倍した
+$f(h)$ の最下段成分は
+\[
+ (s+t(b+1))Jqh+(1-t^2)Fqh=(1+\epsilon t)Fqh
+\]
+である。これは $A,N_v$ の下左ブロック $D_1q,-tD_1q$ と
+下右ブロック $D_1F,0$ を用いて得られる。
+$F$ は上段から最下段への非零写像なのでこの成分は非零であり、
+交換子像に入らない。従って $p=2$ は不可能である。
+\end{proof}
