@@ -589,6 +589,41 @@ def main():
         assert s.trace(A) == terminal_value+first_root
     print('Verified the low-weight terminal forward (3,1) deformation over QQ')
 
+    lower_middle_L = top_reverse_L.copy()
+    lower_middle_L[1, 3] = 1
+    lower_middle_J = (s.eye(4)+lower_middle_L).inv()
+    lower_middle_D = s.diag(lower_middle_J*lower_middle_L, 1)
+    for terminal_root in (root_1, root_2):
+        for first_value, short_value, expected_rank in (
+            (root_1, root_2, 24),
+            (a, root_1, 22 if terminal_root == root_1 else 21),
+            (a, root_2, 22 if terminal_root == root_2 else 21),
+        ):
+            X = s.diag(first_value, terminal_root, terminal_root, short_value)
+            A = s.diag(lower_middle_J*X, 0)
+            A[:4, 4] = lower_middle_J[:, 1]
+            B = identity-lower_middle_D-t*A
+            incidence = over_field(contract(
+                square_first, U*lower_middle_D+V*B+W*A
+            ))
+            left = incidence.transpose().nullspace()
+            right = incidence.nullspace().transpose()
+            assert left.shape == (7, 25) and right.shape == (25, 7)
+            columns = [
+                over_field(s.Matrix(list((left*variation*right).to_Matrix())))
+                for variation in square_variations
+            ]
+            assert DomainMatrix.hstack(*columns).rank() == expected_rank
+            if expected_rank == 24:
+                second = U*lower_middle_D+V*B+W*A
+                extension_columns = []
+                for f, g in ((V**2, 0), (V*W, 0), (0, U**2), (0, U*W)):
+                    derivative = s.zeros(3, 3).row_join(split_lift(f, g)).col_join(s.zeros(2, 5))
+                    projected = left*over_field(contract(derivative, second))*right
+                    extension_columns.append(over_field(s.Matrix(list(projected.to_Matrix()))))
+                assert DomainMatrix.hstack(*extension_columns).rank() == 4
+    print('Verified rigidity ranks for the six lower-middle square (3,1) forms over QQ(t)')
+
     reverse_L = s.zeros(4)
     reverse_L[2, 0] = reverse_L[3, 0] = 1
     reverse_D = s.diag(reverse_L, 1)

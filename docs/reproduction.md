@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.123。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.124。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.124 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-low-forward-middle` の六表示は `python scripts/check_split_zero_three_chain.py` で検算する。四表示は第二方向剛性階数二十一または二十二、残る二表示は二十四で、第一 net の拡大方向四つの評価は独立である。
 
 v0.123 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-low-forward-terminal` は、終端直線を法とした作用と右核評価を固定して終端固有値を変え、順向き結合の終端支持を排除する。両分裂商の有理数例を `python scripts/check_split_zero_three_chain.py` で照合する。
 
