@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.179。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.180。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.180 の定理 `thm:split-nonmonomial-multiplicity-two-reverse-short-zero-v` は、短鎖と始端が同重みの逆方向のみの枝で、重み零の右核次元を分けて $J-tF$ が非零の場合を排除する。外部計算は不要。
 
 v0.179 の命題 `prop:split-nonmonomial-multiplicity-two-short-zero-terminal-nonzero` は、逆方向のみで短鎖と始端が同重み、$J-tF$ が非零の場合に、長鎖の終端からの結合が必要であることを示す。右核での第二成分の評価と跡変形による。外部計算は不要。
 
