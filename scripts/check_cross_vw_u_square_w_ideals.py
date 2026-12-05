@@ -2,7 +2,7 @@
 """Exact rank-stratum equations for the (vw, u^2 w) torus case."""
 
 from collections import Counter
-from itertools import combinations
+from itertools import combinations, product
 
 import sympy as s
 
@@ -11,7 +11,9 @@ from check_coupled_cross_weight_supports import groebner
 from check_cross_vw_u_square_w import (
     candidates, first_coefficients, generic_decomposition, reflection_excludes_schur,
 )
-from check_cross_vw_u_square_w_graded import graded_rank_cases, matching_bound
+from check_cross_vw_u_square_w_graded import (
+    FIRST_SOURCE, FIRST_TARGET, graded_rank_cases, matching_bound,
+)
 
 
 def block_minors(entries, order, ring, reduce):
@@ -96,6 +98,77 @@ def first_degree_zero_nonvanishing(blocks, ranks, ring, normal):
     return False
 
 
+def projected_kernel_generators(entries, columns, rank, active, ring, normal):
+    """Polynomial cofactor vectors spanning the projected kernel on the rank stratum."""
+    if rank == 0:
+        return [{col: ring.one} for col in active]
+    rows = sorted({row for row, _ in entries})
+    matrix = {row: {col: normal(ring.from_expr(entries.get((row, col), s.S.Zero)))
+                    for col in columns} for row in rows}
+    determinant = minor_evaluator(matrix, ring.zero, normal)
+    seen = set()
+    for selected_cols in combinations(columns, rank + 1):
+        projected_slots = [(i, col) for i, col in enumerate(selected_cols) if col in active]
+        if not projected_slots:
+            continue
+        for selected_rows in combinations(rows, rank):
+            vector = {}
+            for i, col in projected_slots:
+                value = (-1)**i * determinant(selected_rows,
+                                               selected_cols[:i] + selected_cols[i+1:])
+                if value:
+                    vector[col] = value
+            key = tuple(vector.items())
+            if key and key not in seen:
+                seen.add(key)
+    return [dict(key) for key in seen]
+
+
+def nonzero_extension_directions(source, target, blocks, ranks, variables, ring, normal):
+    """Test a0, a2, b0, b2 in the rectangular weight components."""
+    columns = {degree: [] for degree in blocks}
+    rows = {degree: [] for degree in blocks}
+    for i, j in product(range(5), repeat=2):
+        columns[FIRST_SOURCE[i] - source[j]].append(5*i+j)
+        rows[FIRST_TARGET[i] - target[j]].append(5*i+j)
+    ranks = dict(zip(blocks, ranks))
+    transposes = {degree: {(col, row): value for (row, col), value in entries.items()}
+                  for degree, entries in blocks.items()}
+    for i, j, arrow_weight in ((1, 3, 2), (2, 3, 0), (0, 4, 1), (2, 4, 0)):
+        directions = {}
+        shift = FIRST_TARGET[i] - FIRST_SOURCE[j] - arrow_weight
+        for r, c in product(range(5), repeat=2):
+            if target[r] - source[c] == arrow_weight:
+                value = normal(ring.from_expr(variables[5*r+c]))
+                if value:
+                    degree = FIRST_SOURCE[j] - source[c]
+                    directions.setdefault(degree, {})[5*i+r, 5*j+c] = value
+
+        def pairing_nonzero(degree, direction):
+            out = degree + shift
+            if len(columns[degree]) <= ranks[degree] or len(rows[out]) <= ranks[out]:
+                return False
+            right = projected_kernel_generators(
+                blocks[degree], columns[degree], ranks[degree],
+                {c for _, c in direction}, ring, normal,
+            )
+            left = projected_kernel_generators(
+                transposes[out], rows[out], ranks[out],
+                {r for r, _ in direction}, ring, normal,
+            )
+            for left_vector, right_vector in product(left, right):
+                value = sum((left_vector[row]*entry*right_vector[col]
+                             for (row, col), entry in direction.items()
+                             if row in left_vector and col in right_vector), ring.zero)
+                if normal(value):
+                    return True
+            return False
+
+        if not any(pairing_nonzero(degree, direction) for degree, direction in directions.items()):
+            return False
+    return True
+
+
 def census():
     first = first_coefficients()
     counts = Counter()
@@ -130,6 +203,10 @@ def census():
             if not first_degree_zero_nonvanishing(blocks, ranks, forms_ring, normal):
                 counts["first extension exclusions"] += 1
                 continue
+            if not nonzero_extension_directions(source, target, blocks, ranks,
+                                                variables, forms_ring, normal):
+                counts["other extension exclusions"] += 1
+                continue
             survivors += 1
         if survivors:
             counts["remaining layouts"] += 1
@@ -142,6 +219,7 @@ if __name__ == "__main__":
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
         "rank lower bound exclusions": 122, "determinant exclusions": 174,
-        "remaining layouts": 128, "remaining rank distributions": 412,
+        "other extension exclusions": 115, "remaining layouts": 102,
+        "remaining rank distributions": 297,
     }, counts
     print(dict(counts), flush=True)
