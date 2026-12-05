@@ -201,7 +201,7 @@ def main():
     parser.add_argument('--stop',type=int,default=88)
     parser.add_argument('--verbose',action='store_true')
     parser.add_argument('--residual-models', action='store_true',
-                        help='regenerate the weighted systems and count the remaining three-level models')
+                        help='regenerate the weighted systems covered by the final exclusion')
     parser.add_argument('--residual-rankone-check', action='store_true',
                         help='check the rank-one formula on rational companion blocks')
     args=parser.parse_args()
@@ -213,13 +213,7 @@ def main():
         models = residual_models()
         counts = Counter(len(model['dimensions']) for model in models)
         print('Fourth first net: 24 necessary models; level counts', dict(sorted(counts.items())))
-        # Only these weight dimensions survive the manuscript's exclusions.
-        unresolved_dimensions = {(1, 2, 2), (2, 2, 1)}
-        remaining = Counter(model['dimensions'] for model in models
-                            if model['dimensions'] in unresolved_dimensions and model['B'].rank() == 2)
-        assert remaining == {(1, 2, 2): 2, (2, 2, 1): 2}
-        print('Unresolved: four three-level models; six charts c=1,...,6.',
-              dict(sorted(remaining.items())))
+        print('The manuscript excludes all 24 models in the six normalization charts.')
         return
     models=joint_models()
     print('Regenerated 538 -> 64 -> 328 -> 88 weighted models.',flush=True)

@@ -1336,9 +1336,100 @@ $A$ と $D$ は $\operatorname{im}A$ 上で同じ非零固有値を持つ．
 従って両次元列で第二方向の剛性に反する．
 \end{proof}
 
-残余は $\det N\ne0$，$N_u$ 非可逆かつ三段の次元列が $(1,2,2)$ または $(2,2,1)$ で，
-二つの二次元空間を結ぶ $B$ block が階数一の枝である．
-$N_v=0$ は正規化後に一行列の中心化代数が残り Schur 性に反する．
+\begin{proposition}[三段で隣接 block がともに階数一の最終二次元列の排除]
+\label{prop:cross-last-three-level-rank-one-edges}
+最後の交差商について，次元列 $(1,2,2)$ または $(2,2,1)$ は全て排除される．
+\end{proposition}
+\begin{proof}
+前命題により二次元間の $B$ block は階数一とする．
+
+\paragraph{次元列 $(1,2,2)$．}
+$P=(a,A,D)$，隣接 $B$ block を $r,us$ と書く．終点の Schur 条件により
+$u$ は $D$ に対して巡回的である．従って $L=Du\,s-u\,sA$ の階数は
+$sA$ が $s$ の倍数であるとき一，そうでなければ二である．
+$R=(A-aI)r$ と書けば，階数式は
+\[
+\begin{aligned}
+ &\operatorname{rank}R+\operatorname{rank}L+
+ \mathbf 1_{a\ne0}+\operatorname{rank}(sA) \\
+ &\qquad+\operatorname{rank}\bigl(G(A)|_{\ker(sA)\to\mathbb C^2/\operatorname{im}R}\bigr)
+ +\operatorname{rank}\bigl(G(D):\mathbb C^2\to\mathbb C^2/\operatorname{im}L\bigr)=3 .
+\end{aligned}
+\]
+$L$ の階数が二なら $sA\ne0$ なので最初の四項の和は既に三以上である．
+$D$ を scalar 移動すると $L$ の可逆性と他の項が保たれるので，剛性に反する．
+
+従って $sA=\lambda s$ と書ける．$sr=0$ なら $\ker s=\mathbb Cr$ は $A$ 不変である．
+$A$ の二固有値が異なる場合は二つの固有直線に入る矢と出る矢が分かれるため直和分解する．
+固有値が等しい場合は中央にだけ作用する $rs$ が $P,B$ と可換して Schur 性に反する．
+よって $sr\ne0$ である．また $r$ が $A$ の固有ベクトルなら
+$\mathbb Cr$ と $\ker s$ は $A$ 不変な補空間で，後者が直和因子になる．
+従って $R\ne0$ である．階数式の最初の四項の和は
+$2+\mathbf 1_{a\ne0}+\mathbf 1_{\lambda\ne0}$ になる．
+
+$a\ne0$ なら $\lambda=0$ で二つの接合寄与は零である．
+$G(A)$ の像は $\ker s$ に含まれ，$sR=-asr\ne0$ だから $G(A)=0$ である．
+よって $a$ を動かせる．以下 $a=0$ とする．
+$\lambda=0$ なら $A$ の階数は一で $\operatorname{im}A=\mathbb CR=\ker s$ だから，
+中央の接合寄与は零で終点の寄与は一である．
+$D$ が非可逆なら $G(D)$ の像は $\operatorname{im}D=\mathbb C Du$ に入り矛盾する．
+$D$ は可逆であり，$L=Du\,s$ の像を法とした $G(D)$ の階数一は開条件なので，
+$D$ を scalar 移動できる．
+
+$\lambda\ne0$ なら二つの接合寄与は零である．
+中央では $sR=\lambda sr\ne0$ から $G(A)$ は $\ker s$ を殺す．
+終点では $G(D)$ の像が $\mathbb C(D-\lambda I)u$ に入る．
+$G(D)=0$ なら $A$ の $sA=\lambda s$ を保つ形で $\lambda$ だけを動かせる．
+実際，$\ker s$ 上の作用を固定し，商上の係数を動かせば，
+$R\ne0$ と中央の接合階数が保たれる．
+
+$G(D)\ne0$ なら $D-\lambda I$ は非可逆である．
+可逆なら $(D-\lambda I)u$ が巡回的で，その直線に $D$ 不変な非零像が入らないからである．
+このとき $\lambda$ は $G$ の根である．実際，$A$ の $\ker s$ 上の固有値が $\lambda$ なら，
+既に $G(A)\ker s=0$ から従う．異なるなら $Az=\lambda z$，$sz\ne0$ となる $z$ があり，
+持上げ式 $S_1 A-D S_1=usA$ を $z$ に適用すると $u$ が $D-\lambda I$ の像に入って
+巡回性に反する．従って $\lambda$ を固定して $D$ の特性多項式のもう一つの一次因子を動かす．
+$u$ を固定する companion 表示により，$D(t)-\lambda I$ の像は
+$\mathbb C(D(t)-\lambda I)u$ であり，$G(x)$ は $x-\lambda$ で割り切れるため，
+終点の接合階数零が保たれる．これらの変形は全て階数十八を保ち trace を動かす．
+
+\paragraph{次元列 $(2,2,1)$．}
+$P=(A,D,a)$，隣接 $B$ block を $uv,s$ とする．
+$v$ は始点の Schur 条件から $A$ に対して巡回的である．
+従って $L=Du\,v-u\,vA$ は $Du$ が $u$ の倍数なら階数一，そうでなければ階数二である．
+$L$ の階数が二なら，$vA\ne0$ なので階数式から
+$sD=0$ と $as-sD=0$，従って $a=0$ である．
+中央と終点の接合寄与は零で，始点の接合寄与は $A,v$ のみに依存する．
+従って $sD=0$ を保つよう，像が $\ker s$ にある trace 一の行列を $D$ に加えると，
+$L$ の階数二を保ったまま trace が動く．
+
+残る $L$ の階数一の場合，$Du=\lambda u$ と書ける．
+$su=0$ なら $\ker s=\mathbb Cu$ は $D$ 不変である．
+$D$ の二固有値が異なる場合は入る矢と出る矢が異なる固有直線に接続して直和分解し，
+固有値が等しい場合は中央にだけ作用する $us$ が $P,B$ と可換する．
+従って $su\ne0$ である．$s$ が $D$ の左固有ベクトルなら，
+$\mathbb Cu$ と $\ker s$ が $D$ 不変な補空間になり，$\ker s$ が直和因子となる．
+よって $sD$ は $s$ の倍数ではなく，$as-sD$ と $sD$ はともに非零である．
+二つの可換子 block と二つの $BP$ block はいずれも階数一なので，
+階数十八の条件に反する．
+\end{proof}
+
+\begin{theorem}[最後の交差商の全排除]
+\label{thm:cross-last-no-rigid-completion}
+$M_4=M_{(0,uw(w-u))}$ は rigid Schur completion を持たず，従って AS completion を持たない．
+\end{theorem}
+\begin{proof}
+$\det N=0$ は定理~\ref{thm:cross-six-no-singular-completion} で排除済みである．
+$\det N\ne0$ では六チャートのいずれかで正規化できる．
+$B=0$ は $P$ の中心化代数が残り Schur 性に反する．
+$B\ne0$ のとき，重み空間は連続し二段から五段までである．
+二段は定理~\ref{thm:cross-last-two-level-exclusion}，
+四段は定理~\ref{thm:cross-last-four-level-exclusion}，
+五段は命題~\ref{prop:cross-last-five-level-exclusion} により排除される．
+三段は命題~\ref{prop:cross-last-three-level-endpoints}，
+\ref{prop:cross-last-three-level-middle}，\ref{prop:cross-last-three-level-invertible-edge}，
+\ref{prop:cross-last-three-level-rank-one-edges} が全次元列と全階数を覆う．
+\end{proof}
 
 \subsection{全対角作用を持つ特異 net の補助候補表}
 \label{subsec:cross-full-torus-invariant-table}

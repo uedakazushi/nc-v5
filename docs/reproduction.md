@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.19。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.20。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.20 では最後の交差商の全排除を証明した。
+`check_cross_quotient_nonsingular.py --residual-models` で主稿が覆う24表示を再生成した。
+LuaLaTeX/latexmk は終了コード0で、223頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.19 では二次元空間を結ぶ B block が可逆な二表示を排除した。
 `check_cross_quotient_nonsingular.py --residual-models` で残余4表示の内訳を確認した。
@@ -141,7 +145,7 @@ v0.12の研究継続で実行し、終了コード0を確認した13本は次の
 | `python scripts/check_linear_kernel_extensions.py` | 五商型のdet/End/両Hom/Ext、Jordan全群作用と8代表、分裂の独立Affine作用と16→10代表、crossの貼合せと18型・2族・S3恒等式、smoothのSL2作用・六係数五次式・普遍adjugateを検証。 |
 | `python scripts/check_linear_kernel_incidence.py` | Laurent六係数とgauge、全961支持対・Schur支持241対・80個のnormal rank3、自由非可換代数の接合式、Cauchy七変数の恒等式と全点の核直線条件、四対角支持配置を検算。明示例のΦ18・全支持・両Θ49・両Ψ18/24・非二次性・五点因子も確認。 |
 | `python scripts/check_cross_quotient_completion.py --invariant-table` | 六つの安定化Lie像、三つの定数Koszul block、span4のsyzygy上界に使う十五の単項式集合、36個のspan5矩形階数と十個の35×6単射を検算。補助の19+10拡大代表・全導分作用とΘ49も確認。五成分二次核の六行syzygy表示、双対rank2の左線型核、二基点Schur例のadjugate恒等式・両核span5・基点rank3・Θ49を厳密検算。 |
-| `python scripts/check_cross_quotient_nonsingular.py` | 538→64→328→88の重み付き表示の全生成、二次式の全有理chartと全minor境界を再帰的に検証。M2/M3/M6の全rank18枝のΨ_N上界は23/21/24、未処理の非線型枝と残存候補は零。別に `--residual-models` で未解決M4を覆う24表示・六chartの生成恒等式も確認。 |
+| `python scripts/check_cross_quotient_nonsingular.py` | 538→64→328→88の重み付き表示の全生成、二次式の全有理chartと全minor境界を再帰的に検証。M2/M3/M6の全rank18枝のΨ_N上界は23/21/24、未処理の非線型枝と残存候補は零。別に `--residual-models` でM4を覆う24表示・六chartの生成恒等式も確認。 |
 
 nilpotentsと全Serre複体はpython-flintを用いて数分程度を要する。
 
@@ -170,7 +174,7 @@ nilpotentsと全Serre複体はpython-flintを用いて数分程度を要する�
 | `check_linear_kernel_incidence.py` | Laurent拡大商、全支持の有限分割、全Cauchy有理恒等式、full-incidence非二次例。 | 全係数の被覆・接空間・接線正規化・trace矛盾は本文による。全非scalar商の補完排除を主張しない。 |
 | `check_cross_quotient_completion.py` | 交差・smooth商の普遍的な相手排除に使う定数blockと十五の単項式集合、全6型の全超平面排除。任意で19+10不変拡大の詳細表。 | 原始核と不変部分空間による全被覆は本文による。非零detの全排除は別入口と構造的証明を用いる。 |
 | `check_cross_quotient_nonsingular.py` | M2/M3/M6の全重み付きモデル、二次式と全階数低下境界の有理chart。 | Lie持上げ・半単純性・全域木の被覆・rank18開集合でのΨ上界は本文による。M4の残余には適用しない。 |
-| `cross_quotient_models.py` | 非零枝の538入力と88線型族、および未解決M4の24必要表示の共有生成。Jordan/重みとexact rankは既存rank_drop_modelsを再使用。 | 補助生成モジュールであり、生成する必要条件の逆向きの十分性は主張しない。 |
+| `cross_quotient_models.py` | 非零枝の538入力と88線型族、およびM4の24必要表示の共有生成。Jordan/重みとexact rankは既存rank_drop_modelsを再使用。 | 補助生成モジュールであり、生成する必要条件の逆向きの十分性は主張しない。 |
 | `check_cycle_completion.py` | 不変kernelとsyzygyの全有限一覧、Jordan拡大の商・作用、最終四候補の階数。 | M_cyc全排除の網羅論証は本文にある。他の基点付きnetの全排除を意味しない。 |
 | `check_rank_drop_completion.py` | M_dropの第二det恒等零の全候補、拡大空間、P1族のminor・両転置の例外点。 | 原始核の全被覆とSchur性による排除の論証は本文による。 |
 | `check_rank_drop_nonsingular.py` | M_dropの第二det非零の全重み付き表示・全二次系・全退化境界。 | Lie持上げ、半単純性、全域木の網羅性、rank一定開集合でのΨの全点上界は本文で証明する。 |

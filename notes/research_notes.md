@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.19。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.20。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -200,7 +200,7 @@ K部分表現は内在的に一意なので、拡大の全群作用による分�
 
 合計43個のパラメータを持たない型・3一変数族・1二変数族。
 連続族の有限同一視は本文に明記し、有限型が他の族の閉包で孤立するとは主張しない。
-scalar商2型と交差商5型の全排除後、AS第一net候補は36型と上記連続族となる。
+scalar商2型と交差商6型は全排除され、AS第一net候補は35型と上記連続族となる。
 核次数(1,2)はscalar2型と、非分裂商の
 `(0,u³),(0,u²w),(0,uw²),(0,uw(w−u)),(v²,0),(vw,0)` の6型だけ。
 残る(1,3)は35型と3一変数族・1二変数族である。転置で左線型核も尽くす。
@@ -222,12 +222,12 @@ M2,M3,M6は538重み型→64型→328二重重み型→88線型族で全てを�
 Φの19次minorが消える全境界も再帰的に処理する。全rank18枝でΨ_Nの上界は順に23,21,24。
 有理関数の分母の非零条件を保持することが、再現コードの被覆の完全性に必要である。
 
-唯一残るM4=(0,uw(w−u))も、`thm:cross-last-invertible-u-exclusion` によりN_u可逆の全枝を排除した。
+M4=(0,uw(w−u))も、`thm:cross-last-invertible-u-exclusion` によりN_u可逆の全枝を排除した。
 N=(I,B,C)ではrankΦ18が `rank[C,B]+rankB+rankδ=3` に等しく、
 δは `C(C−I):kerB→coker[C,B]`。rankB1はcyclicな二primary部分へ分けて排除する。
 rankB2では重み二段・三段だけとなり、二段はSylvester写像とcyclic vectorで矛盾、
 三段は半単純性の矛盾またはtraceが変わる固定Mの変形でΨ_N≤25となる。
-**残余はdetN≠0かつN_u非可逆の枝だけ。** 安定化群は第二側のu軸を保つので、
+残る非可逆枝では以下の六チャートを使う。 安定化群は第二側のu軸を保つので、
 座標変更によってN_u可逆と仮定してはならない。
 
 この残余ではw∂vの持上げからdetNはu,wの二変数式である。
@@ -258,8 +258,8 @@ Sylvester 逆写像で B を動かして接合条件を保つ。rankB=0 は Schu
 命題 `prop:cross-last-three-level-endpoints` は三段の (3,1,1)・(1,1,3)・(2,1,2) を排除する。
 命題 `prop:cross-last-three-level-middle` は中央の Jordan block を扱い (1,3,1) を排除する。
 命題 `prop:cross-last-three-level-invertible-edge` は二次元間の B block が可逆な枝を排除する。
-**残る三段4表示は (1,2,2)・(2,2,1) で隣接 B block がともに階数一**である。
-双線型系の残余の全解は未証明。
+命題 `prop:cross-last-three-level-rank-one-edges` が次元列 (1,2,2)・(2,2,1) の階数一の隣接 block を排除する。
+定理 `thm:cross-last-no-rigid-completion` により M4 の全枝が閉じる。
 
 任意の商について、第二netで評価したKoszul blockと商blockのcorankをκ,β、
 接合写像 `δ_C:ker Q_N→coker K_N` のrankをγとすると、rankΦ18は `κ+β−γ=7` と同値。
@@ -895,7 +895,7 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 | det=0境界の排除と残る五型 | `cor:first-net-generic-rank-at-least-four`、`cor:first-net-five-kernel-types`。Atkinson–Lloyd/Atkinsonの分類を適用して一般rank≤3を排除し、直和分解により(1,1)も排除。残る核次数は `(1,2),(2,1),(1,3),(3,1),(2,2)`。線型右核は3+2 blockとなりhはquotient conicを割る。 |
 | 線型原始右核を持つ全Schur第一net | `thm:linear-kernel-first-net-classification`。商五型、Ext次元6と全群作用から43型・3つの一変数族・1つの二変数族に全分類。Jordan8、分裂10、非分裂二直線18＋2族、smooth conicは二元五次式。重複根も含む五点divisorがrank-drop schemeとなる。AS補完の分類とは区別する。 |
 | scalar商を持つ線型核型の全排除 | `prop:scalar-quotient-two-orbits`、`thm:scalar-quotient-no-rigid-completion`。Q=ell I2のSchur拡大は基点なし・共通一次因子付きの二軌道で、両軌道ともrigid Schur/AS completionを持たない。後者は追加導分v∂uで第二detを零へ限定し、前者の原始核分類に戻して全排除。 |
-| 交差商の五型の全排除と残余候補 | `thm:cross-five-no-rigid-completion`、`cor:linear-kernel-as-candidate-list`。非分裂二直線商の(1,2)六型のうち五型にはrigid Schur/AS completionがない。線型核候補は36型・3一変数族・1二変数族、(1,2)は `(0,uw(w−u))` 一型だけ。 |
+| 核次数 (1,2) の全排除 | `thm:cross-five-no-rigid-completion`、`thm:cross-last-no-rigid-completion`、`cor:linear-kernel-as-candidate-list`。非分裂二直線商の六型と scalar 商の二型を排除し、線型核候補は (1,3) の35型・3一変数族・1二変数族。 |
 | 拡大方向の剛性とsmooth商の行列式制約 | `prop:linear-kernel-extension-tangent-obstruction`、`thm:smooth-rigid-determinant-nonreduced`。rank(dδ)=6−dimEnd(Q)が第一方向剛性に必要。smooth商は全ての単純非零スペクトルでΨ_N≤24となり、第二行列式が非零なら非被約であることが必要。全支持・Cauchy型・双対conic因子を処理した。恒等零と非被約の枝は未判定。 |
 | 基点付き交代netの全completion排除 | `thm:cycle-no-rigid-completion`。M_cycのrigid Schur/AS completionは不存在。非零detを排除後、primitive kernelとstabilizerから候補を転置・交換を除き四つに尽くし、Φ18/19/20/22・唯一18でΨ20から全排除。二次Frobenius completionは存在する。 |
 | M_dropの全rigid Schur completion排除 | `thm:mdrop-no-rigid-completion`。非零detを二直線の四重複度型へ限定後、250の重み付きJordan表示→32表示→204二重重み表示→40線型族で全候補を覆う。二段16族、三・四段24系の全56成分を、Φ・Ψの階数と全rank-drop境界の可換射影により排除。AS completionも不存在。 |
@@ -930,17 +930,8 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 残る各層でrank18 incidence、両netのrank49、二方向のrank26、支持条件を解き、候補被覆の存在・次数・退化を求める。
 線型核型は `[K3 C;0 Q2]` と五商型の拡大分類で全第一netを尽くした。
 Q2=ell I2の枝は基点なしpencilのM_dropと共通一次因子付きの二軌道をともに全排除済み。
-非分裂二直線商 `Q2=[[u,w],[0,v]]` の(1,2)六型のうち五型は全排除した。
-最初に残る `(f,g)=(0,uw(w−u))` の全completionを決める。
-`thm:cross-six-no-singular-completion` と `thm:cross-last-invertible-u-exclusion` により、
-detN=0とN_u可逆は全排除済み。二段・四段・五段の全枝も排除し、**detN≠0・N_u非可逆**で三段の枝だけが残る。
-その矢安定化から第二側には `v∂v` と `w∂v` が持ち上がる。
-二係数の一般の和をIに正規化して重み付き表示を使う。N_u自体の可逆性を仮定しない。
-具体的には `N_u+cN_w`、c=1,…,6の六chartと、Bの残る三段4個の斉次Jordan表示で全残余を覆う。
-`check_cross_quotient_nonsingular.py --residual-models` から生成し、各隣接blockの階数和で処理する。
-生成された双線型系の全解・不存在は未証明であり、この有限化を分類完了としない。
-個別の一般点でなく、原始核・重み付き表示による被覆と全階数低下境界を閉じる。
-次に(1,3)の35個のパラメータを持たない型、3つの一変数族、1つの二変数族を処理する。
+非分裂二直線商 `Q2=[[u,w],[0,v]]` の(1,2)六型も全排除した。
+次は(1,3)の35個のパラメータを持たない型、3つの一変数族、1つの二変数族を処理する。
 smooth商では二元五次式と `coker M=I_Z(3)` の表示を使い、重複を含む長さ5因子Zを保持する。
 一般のblock条件 `κ+β−rankδ=7` と、第一方向の剛性条件
 `rank(dδ)=6−dimEnd(Q2)` を先に課し、余分な拡大変形が残る枝を除く。
