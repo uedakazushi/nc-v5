@@ -213,10 +213,12 @@ def main():
         models = residual_models()
         counts = Counter(len(model['dimensions']) for model in models)
         print('Fourth first net: 24 necessary models; level counts', dict(sorted(counts.items())))
-        # The manuscript excludes the two- and five-level cases.
-        remaining = [model for model in models if len(model['dimensions']) in (3, 4)]
-        assert len(remaining) == 17
-        print('Unresolved: 17 models in three or four levels; six normalization charts c=1,...,6.')
+        # The manuscript excludes the two- and five-level cases and both four-level endpoints.
+        remaining = [model for model in models if len(model['dimensions']) == 3
+                     or model['dimensions'] in ((1, 2, 1, 1), (1, 1, 2, 1))]
+        remaining_counts = Counter(len(model['dimensions']) for model in remaining)
+        assert remaining_counts == {3: 11, 4: 4}
+        print('Unresolved: 11 three-level and 4 interior four-level models; six charts c=1,...,6.')
         return
     models=joint_models()
     print('Regenerated 538 -> 64 -> 328 -> 88 weighted models.',flush=True)
