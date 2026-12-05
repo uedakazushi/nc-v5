@@ -6453,3 +6453,67 @@ $f_t(\lambda)=0$ は固定されるので $\gamma=1$ も保たれる。
 いずれも接合階数十八を保ちながら $\operatorname{tr} A$ が変わり、
 第二方向の剛性に反する。
 \end{proof}
+
+\begin{theorem}[$(2,1,1)$ 型の重み $(1,1)$ における両方向結合の排除]
+\label{thm:split-zero-three-multiplicity-one-two-one-one-upper-two-way}
+分裂商 $\{0,3\}$ 型の重複度一の rigid Schur completion で
+零側の Jordan 型が $(2,1,1)$ であり、二本の短い鎖の重みがともに一なら、
+$P,q$ がともに非零であることはない。
+\end{theorem}
+\begin{proof}
+前定理の記号を用いる。重み零は $\mathbb Cb_0$、
+重み一は $U=\ker L$ である。従って両方向結合では
+$P=p b_0$ ($p\ne0$)、$q$ は $U$ に支持する。
+$Xb_0=\alpha b_0$、$M=X|_U$、$S=I-L$ と置く。
+交換子像は
+\[
+ H_*=E_1+\mathbb C(b_0-2b_1)+\mathbb Cw,
+ \qquad w=(M-\alpha I)b_1 .
+\]
+実際、$U$ からの交換子列が一側全体を張り、一側からの上成分は
+$S^2P=p(b_0-2b_1)$、$b_0$ からの上成分は $w$ である。
+右核では $b_0$ の係数 $x_0$ に対し $y=(a-\alpha)x_0/p$ であり、
+終端成分は $E=\ker(M-aI)\cap\ker q$ に属する。
+$d=\dim E$、$\epsilon=\dim\mathbb Cw$ とすれば
+\[
+ \beta_v=1+d,\qquad c=2+\epsilon,\qquad \gamma=d-\epsilon .
+\]
+
+第一方向の二次評価の像は交換子余核で $U$ の像に入る。
+実際、一回の作用は $U$ を $U+E_1$ に送り、二回目の作用で増える
+上成分 $SP=p(b_0-b_1)$ は交換子余核で $p b_1$ に等しい。
+$E$ 上で $(D,A,B)=(0,aI,0)$ なので、
+$f=w^2-v^2$ の評価像によって $E$ は接合余核で消える。
+従って第一方向の接写像は $\operatorname{Hom}(U/E,U/E)$ を経由し、
+$d\ge2$ なら階数が高々一となる。よって $d\le1$ である。
+さらに第二方向の $uw$ の評価が必要なので、$b_1$ は接合余核で非零である。
+
+$f_t(z)=z^2-(1-tz)^2$ と置く。第一成分の $U$ 上の評価は
+交換子余核では次の行列の像である。
+\[
+ F=f_t(M)+(1-t^2)p b_1q .
+\]
+ここで $g=u^2$ の評価は一側に値を持つので交換子余核で零である。
+従って $\gamma=\dim (F(U)+\mathbb Cw)/\mathbb Cw$ である。
+$F|_E=a^2 I_E$ であることから、$\epsilon=1$ なら $d=1$、$\gamma=0$
+なので $\mathbb Cw=E$ である。$\epsilon=0$ のときも
+$\gamma=d$ と $F|_E=a^2 I_E$ から $F(U)=E$ を得る。
+従って全場合で $w\in E$、$F(U)\subset E$ である。
+
+$b_1$ は $E$ に属さないので、$U/E$ 上のその像を $b$ と書く。
+$M$ と $q$ はともに $U/E$ に降り、降りた作用を $\bar M,\bar q$ と書くと
+\[
+ \bar M b=\alpha b,\qquad
+ f_t(\bar M)=-(1-t^2)p b\bar q .
+\]
+$R:U\to U$ を像が $\mathbb Cb_1$ にあり $Rb_1=b_1$、$R|_E=0$ となる射影とし、
+$\alpha_s=\alpha+s$、$M_s=M+sR$ とする。
+すると $(M_s-\alpha_s I)b_1=w$ であり、$U/(E+\mathbb Cb_1)$ 上の作用も固定される。
+この商で $f_t$ は零のままなので、$f_t(\bar M_s)$ は $\mathbb C b$ に値を持つ。
+上式を保つように $\bar q_s$ を一意に定め、$U$ に引き戻す。
+これにより $F_s(U)\subset E$ と $F_s|_E=a^2 I_E$ が保たれる。
+$q_s\ne0$ と $\ker(M_s-aI)\cap\ker q_s=E$ は近傍で保たれ、
+$H_*$、右核の次元および $\gamma$ は一定である。従って接合階数は十八のままである。
+一方、正規化後の $\operatorname{tr} A$ は $2s$ だけ変わる。
+この変形は同時共役ではなく、第二方向の剛性に反する。
+\end{proof}

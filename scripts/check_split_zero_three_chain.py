@@ -118,6 +118,20 @@ def main():
             assert s.trace(A) == starting_trace+shift
     print('Verified the two outer-weight deformations for (2,1,1) over QQ')
 
+    for d, epsilon in ((0, 0), (1, 0), (1, 1)):
+        traces = []
+        for alpha in (s.Integer(0), s.Rational(1, 4)):
+            middle = s.diag(alpha, half if d else second_root, first_root)
+            middle[1, 0] = epsilon
+            A = s.diag(short_S*s.diag(alpha, middle), 0)
+            A[:4, 4] = short_S[:, 0]
+            A[4, 1] = (alpha**2-(1-2*alpha)**2)/3
+            B = identity-short_D-2*A
+            assert contract(first, U*short_D+V*B+W*A).rank() == 18
+            traces.append(s.trace(A))
+        assert traces[1]-traces[0] == half
+    print('Verified the three two-way deformations at weights (1,1) over QQ')
+
 
 if __name__ == '__main__':
     main()

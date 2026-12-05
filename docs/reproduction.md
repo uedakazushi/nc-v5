@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.78。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.79。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.79 の定理 `thm:split-zero-three-multiplicity-one-two-one-one-upper-two-way` では、$(2,1,1)$ 型の重み $(1,1)$ の両方向結合を、接合階数十八を保つ跡変形で排除する。`python scripts/check_split_zero_three_chain.py` で三つの次元配置の変形をそれぞれ有理数上の二点で照合する。
 
 v0.78 の定理 `thm:split-zero-three-multiplicity-one-two-one-one-weights` は、$(2,1,1)$ 型で長い鎖から外れる重みを排除する。右核と接合余核の計算、および跡変形は本文で再現できる。`python scripts/check_split_zero_three_chain.py` で重み二の二つの変形をそれぞれ有理数上の二点で照合する。
 
