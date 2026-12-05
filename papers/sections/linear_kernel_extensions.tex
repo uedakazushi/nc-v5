@@ -14036,3 +14036,60 @@ $\{2,3\}$ 型では右核元 $((tj/(1-ts))b,e)$ を取る。
 $jsb/(1-ts)+m(I-L)p$ である。
 法 $H$ でこれは $mb/(1-ts)$ となり、やはり $\gamma=0$ に反する。
 \end{proof}
+
+\begin{theorem}[比例する一側作用と階数二の逆向き結合の排除]
+\label{thm:split-nonmonomial-multiplicity-two-mixed-q-two-v}
+分裂商 $\{1,3\},\{2,3\}$ 型の重複度二・$(2,1)$ 型の rigid Schur
+completion で $\operatorname{rank}q=2$ なら $J-tF\ne0$ である。
+従って $J=tF$ の場合、両結合はいずれも階数一である。
+\end{theorem}
+\begin{proof}
+$J=tF$ と仮定する。先の交換子列の命題から $P$ は階数一であり、
+$e=qb_1$ を一側上段とすると、下段 $z$ と上段 $e$ の重みは $-1,0$ である。
+$Fe=mz$、$Je=jz$（$j=tm\ne0$）と取る。
+また $q(\ker L)=\mathbb Ce$、$qb_0=jz$ である。最後の等式は $qb_0-Jqb_1\in\mathbb Ce$ と
+$qb_0$ の重みが $-1$ であることから従う。
+右核方程式は $B_0x=tPy$、$qx=0$ であり、$B_0=I-tX$ とすれば
+$\operatorname{rank}N_v=2+\dim(\operatorname{im}P+B_0\ker q)\ge3$ である。
+交換子像は純粋な一側の $e$ と、一側入力からの非零の純粋な零側の列を含む。
+従って接合条件から $c=2$、$\operatorname{rank}N_v=3$、$\gamma=0$ であり、
+$B_0\ker q\subset\operatorname{im}P$ を得る。
+
+短鎖の重みが二なら $P,q$ は短鎖に結合せず、$X,L$ とも短鎖を保つため、
+短鎖は直和因子となる。残る重みは $-1,0,1$ である。
+短鎖の重みが $-1$ なら、Schur 性から $Pz$ が短鎖を張り $Pe=0$ である。
+このとき交換子像は、一側を $D_1^{-2}$ 倍した座標で
+$H=\langle b_s,e\rangle$ である。
+
+短鎖の重みが一なら $Pz=0$、$Pe$ は始端を張り、
+$H=\langle (I-2L)Pe,e\rangle$ である。
+$K=\ker q$ は重み一の直線であり、$B_0K\subset\operatorname{im}P$
+は重みの違いから $B_0K=0$ を意味する。$L$ と $q$ は $K$ を殺し、
+$X$ は $K$ 上で $a=1/t$ 倍である。従って第一成分 $f=w^2-v^2$ の
+$K$ 上の評価は $a^2$ 倍の包含である。これは $H$ に入らず、
+$\gamma=0$ に反する。
+
+短鎖の重みが零なら $Pz=0$、$p=Pe$ は重み零にあり、
+$H=\langle (I-2L)p,e\rangle$ である。
+$q(\ker L)=\mathbb Ce$ より $qb_s=0$、従って $\ker q=\mathbb Cb_s$ である。
+$Lx=\ell(x)b_1$、$Xb_1=sb_1$ と書けば、零側入力の交換子の
+零側成分 $(s\ell-\ell X)(x)b_1$ は $H$ に入る。
+$H$ に純粋な $b_1$ は含まれないので $\ell X=s\ell$ となり、
+$X$ は短鎖を保つ。もし $\mathbb Cp\ne\mathbb Cb_s$ なら
+$B_0\ker q\subset\mathbb Cp$ より $Xb_s=ab_s$ となる。
+しかしその場合 $f(b_s)=a^2b_s$ は $H$ に入らない。
+従って $\mathbb Cp=\mathbb Cb_s$ であり、$H=\langle b_s,e\rangle$ を得る。
+
+残る重み $-1,0$ のいずれでも $Xb_1=sb_1$ と書け、
+$H=\langle b_s,e\rangle$ である。$B=1-ts$ と置くと、
+$f(b_1)$ の法 $H$ での評価は
+\[
+ (s^2-B^2)b_1+m(1+ts+t^2B)z
+\]
+である。実際、$P$ を経由する零側補正は短鎖に入り、
+$A^2,N_v^2$ の一側成分を $D_1^{-2}$ 倍した値は
+それぞれ $s(e+Je)+Fe$、$-t B(e+Je)$ である。
+$s^2=B^2$ なら $s=1/(t+\epsilon)$、$B=\epsilon s$（$\epsilon=\pm1$）で、
+$1+ts+t^2B=\epsilon(t+\epsilon)\ne0$ となる。
+従ってこの評価は法 $H$ で消えず、$\gamma=0$ に反する。
+\end{proof}
