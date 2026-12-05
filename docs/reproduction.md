@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.34。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.35。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.35 では `python scripts/check_double_line_mixed_completions.py` で二重直線商の第5・第7型を検証した。Jordan 鎖の四型から連結な485重み配置を再帰生成し、接合階数の ideal で自己準同型の小行列式が消えることを有理数上で確認した。各鎖型・第一 net 型の一例では、縮約階数を元の縮約行列の階数と直接照合した。全境界の被覆は主稿の定理 `thm:double-line-fifth-seventh-exclusion` にある。
+LuaLaTeX/latexmk は終了コード0で、244頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.34 では `python scripts/check_double_line_zero_boundary.py` で、階数二の三つの次元分割につき階数一自己準同型を有理数上で照合した。階数三かつ零固有値が半単純な例では、二つの向きの接合写像も第5・第7型に対して検算した。第7型の可逆 $N_v$ 枝では二つの Jordan 型の交換子の対角成分と重みの互いに素な条件を照合した。一般の排除は主稿の命題 `prop:double-line-zero-semisimple-exclusion` と系 `cor:double-line-seventh-pure-v-exclusion` による。
 LuaLaTeX/latexmk は終了コード0で、242頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。

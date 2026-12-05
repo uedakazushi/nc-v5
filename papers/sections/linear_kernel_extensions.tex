@@ -885,7 +885,7 @@ source，target，三つの矢の定数基底変換で割る．その全同型�
 \begin{corollary}[線型核を持つ AS 第一 net の候補]
 \label{cor:linear-kernel-as-candidate-list}
 線型原始右核を持つ AS 第一 net は核次数 $(1,3,0)$ を持ち，
-十七個のパラメータを持たない型または二つの一変数族のいずれかである．
+十五個のパラメータを持たない型または二つの一変数族のいずれかである．
 残る各型での AS completion の存在は別に判定する必要がある．
 \end{corollary}
 \begin{proof}
@@ -897,7 +897,8 @@ source，target，三つの矢の定数基底変換で割る．その全同型�
 定理~\ref{thm:diagonal-eight-no-rigid-completion} によりさらに八型を排除する．
 定理~\ref{thm:smooth-quotient-no-rigid-completion} により，滑らかな商の五型と
 一つの一変数族，一つの二変数族も排除する．
-定理~\ref{thm:double-line-third-exclusion} により二重直線商の第三型も排除する．
+定理~\ref{thm:double-line-third-exclusion}，\ref{thm:double-line-fifth-seventh-exclusion} により
+二重直線商の第三・第五・第七型も排除する．
 AS completion はこの剛性条件を満たすので，前の定理の一覧からこれらを除けばよい．
 \end{proof}
 
@@ -2034,4 +2035,93 @@ target 鎖の $\ker B$ への非零作用を取る．
 他の block を零とすれば，この作用は $B$ と可換であり，$A$ との積は両順序で零である．
 $A=0$ の場合も同じ作用を任意の方向に取れる．
 従って非 scalar 自己準同型が存在し，Schur 性に反する．
+\end{proof}
+
+\begin{theorem}[二重直線商第五・第七型の全排除]
+\label{thm:double-line-fifth-seventh-exclusion}
+二重直線商の第五・第七型には両方向に剛な Schur completion が存在しない．
+\end{theorem}
+\begin{proof}
+系~\ref{cor:double-line-seventh-pure-v-exclusion} の残余 $r=3$，$m=3,4$ を扱う．
+一般化固有空間 $E_0,E_1$ 上の正規化は前命題と同じとし，
+$N_v=\operatorname{diag}(I,C_1)$，$N_w=\operatorname{diag}(B_0,I)$ と書く．
+$B_0,C_1$ は冪零で，$B_0$ の階数は $m-2$ である．
+両者の Jordan 鎖の長さは従って
+\[
+ ((2,1),(2)),\quad ((2,1),(1,1)),\quad ((3,1),(1)),\quad ((2,2),(1))
+\]
+の四通りである．
+
+\paragraph{持上げの全表示．}
+対角作用の持上げは $E_0,E_1$ を保つ．実際，$N_v+N_w=I$ の表示で
+$[T,D]=D^2-D$ の非対角 block は零なので，スペクトルの差により $T$ の非対角 block は零である．
+正規化後，対角作用の source と target の差は $E_0$ 上で単位行列，$E_1$ 上で零となる．
+その semisimple 部分に関して $B_0$ は重み $-1$，$C_1$ は重み $1$ である．
+二つの持上げの括弧は矢に作用すると $w\partial_u$ の $h$ 倍なので，
+Schur 性から同時 scalar の差しかない．$w\partial_u$ の持上げに同時 scalar を加え，
+その source，target の作用をともに重み $h$ とできる．この性質は対角作用の
+semisimple 部分でも保たれる．
+
+重みを二倍し，第五型の $k=1$，第七型の $k=4$ を統一して扱う．
+$w\partial_u$ の source 持上げ $S$，target 持上げ $L$ は
+\[
+ S=\begin{pmatrix}H&P C_1\\Q_1&X\end{pmatrix},
+ \qquad
+ L=\begin{pmatrix}H&P\\C_1 Q_1&X+F\end{pmatrix}.
+\]
+ここで $H,X,F,Q_1$ の source 重み差は $k$，$P$ の source 重み差は $k-2$ である．
+これは $L N_v=N_v S$ の block 比較そのものであり，
+$C_1\ne0$ の場合は二次元の単一鎖なので重み差 $k$ の $X,F$ は零である．
+$C_1=0$ の場合はそれらに条件がない．
+残る方程式は
+\[
+ N_u=L N_w-N_w S,\qquad L N_u-N_u S=0 .
+\]
+
+各鎖に重み付き Jordan 基底を取り，最低添字のベクトルの重みを鎖の始点とする．
+標準の上超対角表示において，始点からの重みは $E_0$ では $0,2,4,\ldots$，
+$E_1$ では $0,-2,-4,\ldots$ である．
+各 block の許される重み差から鎖間に辺を置くと，Schur 性のためこのグラフは連結である．
+実際，切断を横切る $H,P,Q_1,F$ が全て零なら，$N$ もその切断で分解する．
+$X$ の許容辺は $F$ と同じなので，辺の集合に追加の自由度は生じない．
+従って第一鎖の始点を零に置き，既配置の鎖に隣接する未配置の鎖を一つずつ追加すれば
+全ての必要な配置を生成できる．許容成分は全て独立な変数とし，零への特殊化も許す．
+
+\paragraph{接合条件の五行表示と有限証明書．}
+$N_v+N_w$ の逆を左から作用させて三係数を $a,v_0,b$ とし，
+$v_0=I-b$ とする．$K_N$ の十個の pivot を除くと，
+左側の残り五行は $(p a,p v_0,p b)$ により与えられ，
+$K_N$ から残る条件は $p[a,b]=0$ である．
+$Y$ を $\ker b$ の二列基底とし，$x=(Y,SY)$，$y=(0,Y)$ と置く．
+すると $(x,y)^t$ は $Q_N$ の右核基底となる．
+$N_u=L N_w-N_w S$ より，$y\in\ker b$ に対して $a y=-b S y$ だからである．
+標準の拡大 block を代入すると，残る接合列は
+\[
+ G_5=a v_0 x+v_0^2 y,\qquad G_7=v_0^2 x+a^2 y
+\]
+となる．従って $\Phi$ の階数は $16+\operatorname{rank}([a,b]\mid G_i)$ である．
+右辺の定数十六は $K_N$ の十 pivot と $Q_N$ の六 pivot の和である．
+各配置ごとに $L N_u-N_u S$ の成分と，$([a,b]\mid G_i)$ の三次小行列式を
+多項式 ideal $I$ の生成元とする．
+
+自己準同型の探索では，可逆係数を単位行列にした表示で $a,b$ と可換な行列 $Z$ を取る．
+$b$ のスペクトルから $Z$ は二分割を保ち，$b$ と可換であることは
+$\operatorname{diag}(B_0,C_1)$ と可換であることに同値である．
+第一対角成分を零と置けば scalar を除くことができる．
+重み差ごとにこれらの定数線型条件を解き，残る $[Z,a]=0$ の係数行列を作る．
+各配置で少なくとも一つの重み差に対して，この係数行列の全列サイズの小行列式が
+$I$ の有理数上の Gr\"obner 基底で剰余零となる．
+従ってその重み差に必ず非零の解があり，Schur 性に反する．
+配置の生成と全小行列式の剰余は
+\nolinkurl{scripts/check_double_line_mixed_completions.py} で次の件数を検証する．
+\[
+\begin{array}{c|rr}
+ (B_0,C_1)\text{ の鎖の長さ}&\text{第五型}&\text{第七型}\\\hline
+ ((2,1),(2))&21&44\\
+ ((2,1),(1,1))&61&232\\
+ ((3,1),(1))&19&44\\
+ ((2,2),(1))&20&44
+\end{array}
+\]
+ideal への所属で検証しており，各変数の非零性や点の一般性を仮定しない．
 \end{proof}

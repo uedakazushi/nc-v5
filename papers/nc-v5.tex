@@ -1,4 +1,4 @@
-% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.34
+% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.35
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -43,7 +43,7 @@
 非可換 quintic del Pezzo 三次元多様体\\
 \large 大域的な有限還元，古典 GIT fiber と形式構成}
 \author{}
-\date{2026年12月5日\quad v0.34\quad 研究草稿}
+\date{2026年12月5日\quad v0.35\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -63,7 +63,7 @@ Kronecker 半安定性と低階数行列空間の分類により一般階数三�
 滑らかな conic 商では二元五次式の軌道に対応し，その五点因子が階数低下を記述する．
 scalar 商の二型と非分裂二直線商の六型は rigid Schur completion を持たず，
 核次数 $(1,2)$ の全枝を排除する．滑らかな conic 商も全排除し，
-残る十七型と二つの一変数族の AS completion の存在判定へ縮約する．
+残る十五型と二つの一変数族の AS completion の存在判定へ縮約する．
 基点を持つ具体的な交代 net では，剛 completion の全候補を四つに尽くして排除する．
 第一 Serre 判定は，二方向の剛性，二つの四次分配条件，上三角六 corner に縮約される．
 また七十八次元の二次 Frobenius 代数で Koszul でない有理数例を構成し，
@@ -167,7 +167,7 @@ scalar 商は二軌道，非 scalar 二重直線商は八軌道，分裂する�
 （定理~\ref{thm:cross-five-no-rigid-completion}，\ref{thm:cross-last-no-rigid-completion}）．
 六型全ての零 determinant 枝は原始核の成分空間と矩形 block の階数下界で排除し，
 非零枝は導分の持上げ，重み付き表示，階数低下境界の解析で排除する．
-後述の排除を合わせると，残る線型核型は $(1,3,0)$ の十七型と二つの一変数族である．
+後述の排除を合わせると，残る線型核型は $(1,3,0)$ の十五型と二つの一変数族である．
 残る各型の AS completion の存在判定は今後の課題である．
 
 二重直線商・分裂商の特異な補完は全て排除し，二重直線商の第一・第二型と
@@ -513,11 +513,9 @@ scalar 商を持つ線型核型は二軌道に確定し，両軌道とも
 全 rigid Schur completion の不存在によって候補から除外できる．
 線型核の五商型と全拡大の分類も完了し，核次数 $(1,2)$ の全枝を排除した．
 滑らかな商も全排除した（定理~\ref{thm:smooth-quotient-no-rigid-completion}）．
-二重直線商の第三型も全排除し，第五・第七型を単項式行列式の可逆チャートに縮約した
-（定理~\ref{thm:double-line-third-exclusion}）．
-第五・第七型では $N_w$ の階数三と第二行列式の指数 $m=3,4$ まで絞った
-（系~\ref{cor:double-line-seventh-pure-v-exclusion}）．
-次は $(1,3)$ の十七型と二つの一変数族の全 completion を処理する．
+二重直線商の第三・第五・第七型も全排除した
+（定理~\ref{thm:double-line-third-exclusion}，\ref{thm:double-line-fifth-seventh-exclusion}）．
+次は $(1,3)$ の十五型と二つの一変数族の全 completion を処理する．
 それらの非零行列式の枝で接合写像と両方向の剛性を課す．
 $M_{\mathrm{cyc}}$ も同じ意味で全排除したが，残る五次数型全体の排除ではない．
 特異・可約・非被約の determinant を除外して，滑らかな五次曲線上の
