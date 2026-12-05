@@ -5625,3 +5625,75 @@ $Bx\in\mathbb Cp$ であり，同時に $[X,L]=0$ から $Bx\in\ker L$ である
 この非零の値は $\ker L$ に属し，
 $\mathbb C(p-2Lp)$ には入らない．これは必要な接合階数に反する．
 \end{proof}
+
+\begin{proposition}[分裂商の $\{0,3\}$ 型の重複度一における長さ四の鎖の排除]
+\label{prop:split-zero-three-multiplicity-one-length-four}
+分裂商の $\{0,3\}$ 型の rigid Schur completion で第二行列式の $u$ の重複度が一なら，
+零側の Jordan 型は $(4)$ ではない．
+\end{proposition}
+\begin{proof}
+$t\ne0$，$H(1,t)\ne0$ とする．重複度一の pencil を分離して
+\[
+ N_u=L\oplus 1,\qquad Z=N_v+tN_w=I_4\oplus 0,\qquad
+ N_w=\begin{pmatrix}X&P\\q&0\end{pmatrix}
+\]
+とする．一側が一次元なので $J,F$ はともに零である．
+$Lb_i=b_{i+1}$ ($i=0,1,2$)，$Lb_3=0$ とし，$b_i$ の重みは $i$ と取る．
+$Xb_i=a_i b_i$ である．$qb_3=0$ なら $\ker N_u=\mathbb Cb_3$ は
+$N_v,N_w$ の共通固有直線なので，第一成分の変形の評価は比例する．
+これは剛性に反するから $qb_3\ne0$ である．従って $q$ は $b_3$ のみに支持し，
+一側の重みは二である．また $P$ の値は $b_2$ の倍数である．
+
+$N_u+Z=I$ に再正規化して $D=N_u$，$A=N_w$ とし，
+交換子像を $H_*=\operatorname{im}[A,D]$，その次元を $c$ とする．
+$h$ を $H_*$ の $\operatorname{coker}D^2$ への射影階数とし，
+$d=\dim(\ker N_v\cap\ker D^2)$ と置く．
+第二成分 $u^2$ の接合像は $D^2(\ker N_v)$ の $H_*$ を法とした像なので，
+その階数は少なくとも $\beta_v-d-c+h$ である．
+$\beta_u=1$ から $\gamma=\beta_v-c-1$ となるため $d\ge1+h$ を得る．
+$\ker D^2=\langle b_2,b_3\rangle$ であり，$qb_3\ne0$ なので
+$\ker N_v\cap\ker D^2\subset\mathbb Cb_2$ である．
+従って $d=1$，$h=0$，$a_2=1/t$ となる．
+また $h=0$ より交換子像の零側への射影は $\langle b_2,b_3\rangle$ に入る．
+零側の対角 block の $b_0$ 列の $b_1$ 成分は $a_1-a_0$ である．
+実際，$S_0=(I+L)^{-1}$ とすればこの block は $[S_0X,S_0L]$ である．
+従って $a_0=a_1$ となる．
+
+分離した正規化での右核の条件は $(I-tX)x=tPy$，$qx=0$ である．
+従って $x$ の $b_3$ 成分は零で，$b_2$ 成分は任意である．
+$b_0,b_1$ 成分は $a_0=a_1=1/t$ のときに限り任意となる．
+$P\ne0$ なら $a_2=1/t$ から $y=0$ となり，
+$\beta_v\ge c+1\ge2$ より $a_0=a_1=1/t$ が必要である．
+$P=0$ なら $y$ は任意であり，仮に $a_0=a_1\ne1/t$ であれば
+$\beta_v=2$，$c=1$，$\gamma=0$ となる．
+このとき $H_*$ は一側だけにある．実際，$b_3$ の交換子列は
+$(0,-qb_3)$ である．しかし交換子の零側の対角 block の $b_1$ 列の $b_2$ 成分は
+$a_2-a_1\ne0$ であり，これは矛盾する．
+従ってこの場合も $a_0=a_1=1/t$ である．
+
+よって $b_0,b_1$ は右核に属し，
+$D^2b_0=b_2-2b_3$，$D^2b_1=b_3$ なので，
+第二成分の接合像は $H_*$ を法として $b_2,b_3$ の両方向を含む．
+一側の直線は $b_3$ の交換子列によって既に $H_*$ に含まれる．
+正規化後の $N_v,N_w$ は $b_3$ を $\langle b_2,b_3\rangle\oplus E_1$ に送り，
+この三次元空間を保存する．従って $\ker N_u=\mathbb Cb_3$ 上の
+第一成分の三つの二次評価はすべて接合余核で消える．
+第一方向の剛性に必要な階数二に反する．
+\end{proof}
+
+\begin{corollary}[分裂商の $\{0,3\}$ 型の重複度一に残る Jordan 型]
+\label{cor:split-zero-three-multiplicity-one-jordan}
+分裂商の $\{0,3\}$ 型の rigid Schur completion で第二行列式の $u$ の重複度が一なら，
+零側の Jordan 型は $(3,1),(2,2),(2,1,1)$ のいずれかである．
+\end{corollary}
+\begin{proof}
+前命題によって $(4)$ は排除した．$L=0$ と仮定すると，
+分離した pencil の正規化で $N_u+Z=I$ である．
+$D=N_u=0\oplus1$，$A=N_w$ とすれば，
+$(x,y)\in\ker N_v$ は $qx=0$ を満たし，$DA(x,y)=(0,qx)=0$ となる．
+従って第二拡大成分 $g=u^2$ に対する $uw$ 方向の評価は，
+接合余核に移る前から零である．
+もとの $u^2$ 方向も接写像を零にするので，
+第二成分に必要な接写像の階数二は得られない．
+よって半単純な型 $(1,1,1,1)$ も不可能である．
+\end{proof}
