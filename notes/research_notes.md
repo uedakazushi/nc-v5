@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.127。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.128。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1226,3 +1226,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-nonmonomial-multiplicity-one-three-one-low-terminal-values` で、短鎖が重み零なら終端固有値 $\rho$ は $a$ または $\rho=\nu$ かつ $f_t(\rho)=0$ に限られる。$\rho=a\ne\nu$ では中間方向 $b_1$ が接合余核に残る。
 
 系 `cor:split-nonmonomial-multiplicity-one-three-one-low-equal-terminal` で短鎖が重み零の場合は $\rho=\nu$ となる。残る不一致 $\rho=a\ne\nu$ では、逆向き結合は右核上の独立な評価を消し、順向き結合はその消失または接合像の次元矛盾を生む。
+
+定理 `thm:split-nonmonomial-multiplicity-one-three-one-low-no-reverse` で短鎖が重み零の逆向き結合を両分裂商で全排除した。最後の $m=a$、右核の重み零部分が零の場合には、交換子列を固定して短鎖方向に跡変形を作れる。

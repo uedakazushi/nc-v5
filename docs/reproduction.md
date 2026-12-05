@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.127。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.128。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.128 の定理 `thm:split-nonmonomial-multiplicity-one-three-one-low-no-reverse` は、右核評価と接合階数を保つ跡変形から短鎖が重み零の逆向き結合を全排除する。最後の跡変形の有理数例を `python scripts/check_split_zero_three_chain.py` で照合する。
 
 v0.127 の系 `cor:split-nonmonomial-multiplicity-one-three-one-low-equal-terminal` は、終端の固有値が $a$ で中間が異なる枝を、両方向それぞれの右核評価により排除する。
 
