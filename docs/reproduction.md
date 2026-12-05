@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.256。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.257。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.257 の命題 `prop:cross-vw-u-w-square-localized-schur` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。局所化後の重み別自己準同型方程式を使い9候補を追加排除し、33配置・50正規化ケース・113階数候補に絞った。残余は $r=3$ が34候補、$r=4$ が79候補。
+
+同じスクリプトは例 `ex:cross-vw-u-w-square-nonrigid-schur` の行列式、重み別接合階数、Schur 性、両方向の微分階数も有理数上で検算する。
 
 v0.256 の命題 `prop:cross-vw-u-w-square-localized-differential-rank` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。局所化後に接合微分の階数を再検査し1候補を追加排除し、34配置・52正規化ケース・122階数候補に絞った。残余は $r=3$ が42候補、$r=4$ が80候補。
 

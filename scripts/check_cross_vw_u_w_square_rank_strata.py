@@ -16,6 +16,7 @@ from cross_support import compatible_support, minimal_supports
 from cross_torus_support import torus_test
 from check_jordanian_completion import net_schur_rank
 from check_coupled_cross_weight_supports import groebner
+from check_diagonal_thin_completions import second_rigidity_rank
 from check_cross_vw_u_square_w_graded import matching_bound, required_ranks
 from check_cross_vw_u_square_w_ideals import (
     binomial_normal_forms, binomial_rules, block_minors, generic_rank_test, projected_kernel_generators, rank_equations, rule_reducer, small_ideal,
@@ -700,7 +701,7 @@ def joint_support_obstruction(blocks, ranks, determinant, normal, directions, la
 
 
 def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, rows, variations,
-                              open_products=False, split_factors=False):
+                              open_products=False, split_factors=False, graded_arrows=None):
     """Use a bounded list of ideal consequences over the rationals."""
     variables = sorted(set().union(*(f.free_symbols for block in blocks for f in block.values())),
                        key=str)
@@ -990,6 +991,26 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                 return "localized differential rank"
         except ReductionLimit:
             pass
+    if graded_arrows is not None:
+        source, target, normal = graded_arrows
+        for required, equations in graded_endomorphism_equations(source, target, normal):
+            steps = 0
+            try:
+                matrix = tuple(tuple(bounded_reduce(ring.from_expr(f)) for f in row)
+                               for row in equations)
+                if generic_rank_test(iter(matrix), required, ring, compress=True) is False:
+                    return "localized graded Schur"
+                rows_of_matrix = tuple(dict.fromkeys(row for row in matrix if any(row)))
+                live = tuple(i for i in range(len(matrix[0])) if any(row[i] for row in rows_of_matrix))
+                if required <= 4 and comb(len(rows_of_matrix), required)*comb(len(live), required) <= 420:
+                    entries = {i: {j: row[j] for j in live} for i, row in enumerate(rows_of_matrix)}
+                    determinant_of = minor_evaluator(entries, ring.zero, bounded_reduce)
+                    if all(not determinant_of(I, J)
+                           for I in combinations(range(len(rows_of_matrix)), required)
+                           for J in combinations(live, required)):
+                        return "localized graded Schur"
+            except ReductionLimit:
+                continue
     del basis[before_a1:]
 
     def split_monomial(depth, units):
@@ -1153,6 +1174,38 @@ def extension_evaluations(blocks, ranks, direction, columns, rows, ring, reduce)
         yield None if row is None else row[0]
 
 
+def graded_endomorphism_equations(source, target, normal):
+    """Use the w commutation equations to parametrize each weight space."""
+    by_weight = defaultdict(list)
+    for side, weights in enumerate((source, target)):
+        for i, j in product(range(5), repeat=2):
+            pair = [s.zeros(5), s.zeros(5)]
+            pair[side][i, j] = 1
+            by_weight[weights[i]-weights[j]].append(pair)
+
+    def commutator(pair, arrow):
+        left, right = pair
+        return right*arrow - arrow*left
+
+    arrows = [arrow_matrix(source, target, index) for index in (0, 1)]
+    for weight, endomorphisms in sorted(by_weight.items()):
+        constraints = s.Matrix.hstack(*(
+            s.Matrix(25, 1, list(commutator(pair, normal))) for pair in endomorphisms
+        ))
+        vectors = constraints.nullspace()
+        required = len(vectors) - int(weight == 0)
+        if required <= 0:
+            continue
+        allowed = [tuple(sum((coefficient*pair[side] for coefficient, pair in
+                              zip(vector, endomorphisms) if coefficient), s.zeros(5))
+                         for side in range(2)) for vector in vectors]
+        equations = []
+        for arrow in arrows:
+            columns = [list(commutator(pair, arrow)) for pair in allowed]
+            equations.extend(row for row in zip(*columns) if any(row))
+        yield required, equations
+
+
 def census(determinant_degree, open_products=False, split_factors=False):
     statuses = Counter()
     charts = Counter()
@@ -1217,6 +1270,7 @@ def census(determinant_degree, open_products=False, split_factors=False):
                         obstruction = bounded_ideal_obstruction(
                             entries, profile, det, directions, columns, rows, variations,
                             open_products=open_products, split_factors=split_factors,
+                            graded_arrows=(source, target, normal),
                         )
                         if obstruction:
                             status = obstruction
@@ -1231,6 +1285,35 @@ def census(determinant_degree, open_products=False, split_factors=False):
             disconnected_charts, quintic_deferred, dict(scalar_charts))
 
 
+def check_nonrigid_schur_example():
+    entries = (
+        {(1, 1): 1, (1, 2): 1, (2, 0): -1, (2, 2): 1, (3, 3): 1},
+        {(2, 1): -1, (4, 4): 1},
+        {(0, 0): 1, (1, 3): 1, (3, 4): 1},
+    )
+    net = [s.SparseMatrix(5, 5, coefficients) for coefficients in entries]
+    u, v, w = s.symbols("u v w")
+    assert s.expand((u*net[0] + v*net[1] + w*net[2]).det() - u**2*v*w*(u+v)) == 0
+    assert net_schur_rank(net) == 49
+    first = first_coefficients()
+    first_net = [s.SparseMatrix(5, 5, {(i, j): c for i, j, c in group}) for group in first]
+    tensor = sum((s.kronecker_product(M, N) for M, N in zip(first_net, net)), s.zeros(25))
+    swapped = sum((s.kronecker_product(N, M) for M, N in zip(first_net, net)), s.zeros(25))
+    source, target = (0, 0, 0, 1, 2), (0, 1, 1, 2, 3)
+    source_weights = [a-b for a, b in product(FIRST_SOURCE, source)]
+    target_weights = [a-b for a, b in product(FIRST_TARGET, target)]
+    weights = sorted(set(source_weights) | set(target_weights))
+    block_ranks = tuple(tensor.extract(
+        [i for i, value in enumerate(target_weights) if value == weight],
+        [j for j, value in enumerate(source_weights) if value == weight],
+    ).rank() for weight in weights)
+    assert block_ranks == (1, 3, 6, 6, 2, 0)
+    assert tensor.rank() == 18
+    second = [tuple((i, j, c) for (i, j), c in group.items()) for group in entries]
+    assert second_rigidity_rank(first, DomainMatrix.from_Matrix(tensor)) == 20
+    assert second_rigidity_rank(second, DomainMatrix.from_Matrix(swapped)) == 15
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--open-products", action="store_true",
@@ -1238,11 +1321,12 @@ def main():
     parser.add_argument("--split-factors", action="store_true",
                         help="also test three levels of incidence monomial factor branches")
     args = parser.parse_args()
+    check_nonrigid_schur_example()
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
             "Laurent joint support": 1,
             "a1 open condition": 4,
-            "both deferred": 35,
+            "both deferred": 29,
             "bounded ideal": 5,
             "cofactor pairings": 7,
             "compressed second rigidity": 2,
@@ -1257,14 +1341,15 @@ def main():
             "incidence support": 24,
             "joint differential open conditions": 1,
             "joint support": 1,
+            "localized graded Schur": 8,
             "low-degree determinant": 1,
             "low-degree extension support": 10,
             "low-degree rank": 7,
             "lower rank": 10,
             "reduced extension support": 13,
-            "second pairings deferred": 7,
+            "second pairings deferred": 5,
             "second support": 8,
-        }, {2: 7, 3: 11, 4: 3}, 14, 23, 0, {}),
+        }, {2: 7, 3: 10, 4: 2}, 13, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
             "a1 open condition": 8,
@@ -1286,13 +1371,14 @@ def main():
             "joint differential open conditions": 3,
             "joint support": 20,
             "localized differential rank": 1,
+            "localized graded Schur": 1,
             "low-degree determinant": 28,
             "low-degree rank": 11,
             "lower rank": 2,
             "reduced extension support": 15,
             "remaining": 1,
             "second pairings": 1,
-            "second pairings deferred": 11,
+            "second pairings deferred": 10,
             "second support": 14,
         }, {1: 3, 2: 14, 3: 14}, 20, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {

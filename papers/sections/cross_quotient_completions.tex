@@ -3452,3 +3452,47 @@ $(0,0,0,1,2)$ と $(0,1,1,2,3)$、$N_w$ の重み別階数が $(1,1,1)$、
 第二方向の重み三の微分に必要な階数二が、この再計算で失われる。
 \nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
 \end{proof}
+
+\begin{proposition}[$(vw,uw^2)$ 型の重み別自己準同型方程式]
+\label{prop:cross-vw-u-w-square-localized-schur}
+命題 \ref{prop:cross-vw-u-w-square-localized-differential-rank} の残余に対して、
+自己準同型の重み別の階数を検査すると次の残数を得る。
+\[
+\begin{array}{c|r|r|r|r}
+r&\text{追加排除}&\text{残る配置}&\text{残る場合}&\text{階数候補}\\\hline
+3&8&13&19&34\\
+4&1&20&31&79
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+第二 net の自己準同型を source と target の行列の組 $(X,Y)$ とする。
+重み差ごとに成分を分け、各重みで定数行列 $N_w$ に対する
+$YN_w-N_wX=0$ の解空間を有理数上で求める。
+その解空間に $YN_u-N_uX=YN_v-N_vX=0$ を制限し、
+係数を先の開条件で局所化した消滅式のリストで簡約する。
+Schur 性には、重み零では共通 scalar 一次元だけが残り、
+他の重みでは核が零であることが必要である。
+
+簡約した係数行列の有理関数体上の階数は各点の階数の上界となる。
+さらに必要階数が四以下で、小行列式が四百二十個以下の場合には
+該当小行列式を直接簡約する。必要階数に達しないことが確定した候補だけを除く。
+\nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
+\end{proof}
+
+\begin{example}[$(vw,uw^2)$ 型の Schur 接合点で剛性を欠く例]
+\label{ex:cross-vw-u-w-square-nonrigid-schur}
+$E_{ij}$ を行列単位とし、
+\[
+N_u=E_{22}+E_{23}-E_{31}+E_{33}+E_{44},\qquad
+N_v=-E_{32}+E_{55},\qquad N_w=E_{11}+E_{24}+E_{45}
+\]
+とする。source・target の重みは $(0,0,0,1,2)$ と $(0,1,1,2,3)$ である。
+行列式は $u^2vw(u+v)$ であり、自己準同型方程式は階数 $49$ を持つ。
+第一 net と接合した行列の重み別階数は $(1,3,6,6,2,0)$ で、和は $18$ である。
+一方、両 net を動かす二つの接合微分の階数は $(20,15)$ であり、
+それぞれに必要な階数 $26$ に達しない。
+これらは、接合行列および因子を交換した接合行列の左右の核を
+有理数上で求め、その間で微分を評価すれば確認できる。
+\nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} がこれらの数値を検算する。
+\end{example}
