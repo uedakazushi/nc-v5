@@ -1,8 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.214。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.215。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
+v0.215 の命題 `prop:cross-coupled-one-ga-incidence-tangent` は、二型の接合写像を六つの拡大座標で明示し、第一方向の剛性から $P$ の最小多項式の次数を制限する。外部計算は不要。
 v0.214 の命題 `prop:cross-coupled-one-ga-normalization` は、貼合せ座標 $(v^2,u^2w),(v^2,uw^2)$ の非零行列式と持上げ方程式を導出する。外部計算は不要。
 v0.213 の定理 `thm:split-one-three-multiplicity-two-mixed-excluded` は、$\{1,3\}$ 型の重複度二の残余を、右核直線と接合階数十八を保つ共役不変量の変形により排除する。外部計算は不要。
 v0.212 の定理 `thm:split-nonmonomial-multiplicity-two-mixed-upper-q-excluded` は、上段への逆向き結合を右核次元と第一成分の下段係数から排除する。続く系 `cor:split-nonmonomial-multiplicity-two-mixed-lower-q-nullity` は下段の残余の右核次元と終端固有値を制限する。定理 `thm:split-two-three-multiplicity-two-mixed-excluded` で $\{2,3\}$ 型の重複度二の残余を跡変形により排除する。外部計算は不要。

@@ -1621,3 +1621,59 @@ $[H,C_1]=\alpha C_1$ が得られる。
 行先成分のすべてと可換する。よって $P,B$ と可換であり、
 Schur 性により scalar であるが、冪零なので零である。
 \end{proof}
+
+\begin{proposition}[二型の接合写像と最小多項式の制約]
+\label{prop:cross-coupled-one-ga-incidence-tangent}
+前命題の二型について、第二 net を $N=uP+vB+wQ$、$Q=I-P$ と
+正規化する。$c=\operatorname{rank}[P,B]$、$d=\operatorname{rank}(BP)$ とする。
+接合写像は $\ker(BP)$ から $\operatorname{coker}[P,B]$ への
+\[
+ \delta=
+ \begin{cases}
+ P^2Q-B^2Q,& (f,g)=(v^2,u^2w),\\
+ PQ^2-B^2Q,& (f,g)=(v^2,uw^2)
+ \end{cases}
+\]
+の誘導写像であり、その階数を $\gamma$ とすれば $c+d+\gamma=3$ である。
+両方向の剛性を満たす場合、$P$ の最小多項式の次数は四以上である。
+特に $E_0,E_1$ 上の最大 Jordan 鎖長の和は四以上であり、
+二つの最大鎖を選べば、それらの外の次元は高々一である。
+\end{proposition}
+\begin{proof}
+補題~\ref{lem:linear-kernel-incidence-block-ranks} の記号を用いる。
+$P+Q=I$、$PQ=QP$ なので、標準交代 net の左核は
+$(\xi P,\xi B,\xi Q)$（$\xi[P,B]=0$）であり、階数は $10+c$ である。
+また二直線商の評価
+$\left(\begin{smallmatrix}P&Q\\0&B\end{smallmatrix}\right)$ の右核は
+$(-Qz,Pz)$（$BPz=0$）である。
+実際、$Px+Qy=0$ から $z=y-x$ と置けば $x=-Qz$、$y=Pz$ を得る。
+従って商の階数は $5+d$ である。
+
+六係数の拡大座標
+$(a_0,a_1,a_2,b_0,b_1,b_2)$ を
+式~\eqref{eq:cross-conic-canonical-extension} の順に取る。
+拡大 block を上の左右核で評価すると、その六つの誘導写像は
+\[
+ -B^2Q,\quad -BQ^2,\quad -Q^3,\quad
+ P^3,\quad P^2Q,\quad PQ^2
+\]
+となる。例えば $a_0$ は第一列の第二行にある $v$ なので $-B^2Q$ を、
+$b_1$ は第二列の第一行にある $w$ なので $PQP=P^2Q$ を与える。
+二型では $a_0$ と $b_1$ または $b_2$ が一なので、表示の接合写像となる。
+階数式 $18=(10+c)+(5+d)+\gamma$ により必要条件を得る。
+Schur 性より $c\ge1$ なので $d\le2$ でもある。
+
+第一方向の剛性には、命題~\ref{prop:linear-kernel-extension-tangent-obstruction} により
+$\operatorname{rank}(d\delta_C)=5$ が必要である。
+実際、非分裂二直線商の自己準同型次元は一であり、
+拡大変形の核は、元の拡大 class の方向だけでなければならない。
+しかし $P$ の最小多項式の次数が三以下なら、
+$-Q^3,P^3,P^2Q,PQ^2$ に非自明な線型関係がある。
+これらは $Q=I-P$ を代入すると三次以下の多項式の基底であり、
+その空間には $P$ を殺す非零多項式が存在するためである。
+この関係は $a_0=a_1=0$ の非零拡大変形を与え、
+接合写像自体を零だけ変化させるので $d\delta_C$ の核に入る。
+元の拡大 class は $a_0=1$ なので、この方向と独立である。
+従って剛性に反する。$P$ の固有値は零と一だけなので、
+最小多項式の次数は両一般化固有空間の最大 Jordan 鎖長の和に等しい。
+\end{proof}
