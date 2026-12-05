@@ -590,6 +590,23 @@ def main():
         assert DomainMatrix.hstack(*columns).rank() == 23
     print('Verified second rigidity rank 23 for both lower square (2,1,1) forms over QQ(t)')
 
+    for short_value in (s.Integer(0), s.Rational(1, 4)):
+        short_target_X = s.diag(half, 0, short_value, first_root+second_root)
+        short_target_X[3, 1] = 1
+        short_target_X[1, 3] = -first_root*second_root
+        start_target_X = s.diag(first_root, first_root, short_value, half)
+        start_target_X[2, 0] = start_target_X[3, 1] = 1
+        for X, target, trace_offset in (
+            (short_target_X, 2, half+first_root+second_root),
+            (start_target_X, 0, half+2*first_root),
+        ):
+            A = s.diag((s.eye(4)-lowest_L)*X, 0)
+            A[:4, 4] = (s.eye(4)-lowest_L)[:, target]
+            B = identity-lowest_D-2*A
+            assert contract(square_first, U*lowest_D+V*B+W*A).rank() == 18
+            assert s.trace(A) == trace_offset+short_value
+    print('Verified both forward deformations for mixed square (2,1,1) forms over QQ')
+
     mixed_start_D = extreme_D.copy()
     mixed_start_D[1, 3] = 1
     for shift in (s.Integer(0), s.Rational(1, 4)):
