@@ -4248,3 +4248,80 @@ $g=w^2$ なら $F^2(E^{(1)})=E^{(3)}$ であり，
 どちらの入力も $\ker V_*$ に属する．
 従って接合像は非零であり，$\gamma=0$ に反する．
 \end{proof}
+
+\begin{proposition}[重複度三で零側が長さ二の鎖を持つ一方向結合]
+\label{prop:split-multiplicity-three-one-way}
+定理~\ref{thm:split-nonmonomial-multiplicity-four-exclusion} の三型で，
+$u$ の重複度が三であり，$N_u$ の階数が四であるとする．
+$Z=N_v+tN_w$ と $N_u$ の pencil の primary 空間を $E_0,E_1$ とし，
+そこで $Z|_{E_0}$ と $N_u|_{E_1}$ を単位行列にして
+\[
+ N_u=L\oplus I_3,\qquad Z=I_2\oplus J,\qquad
+ N_w=\begin{pmatrix}X&P\\ q&F\end{pmatrix}
+\]
+と表す．ここで $L$ は長さ二の冪零鎖である．
+rigid Schur completion では $q|_{\ker L}\ne0$ が必要である．
+$P=0$ なら $[J,F]=0$ かつ $\operatorname{rank}(J-tF)\le1$ が必要であり，
+$g=u^2$ の場合には $P=0$ の枝全体が排除される．
+\end{proposition}
+\begin{proof}
+$t\ne0$ かつ $H(1,t)\ne0$ とする．
+前の命題と同じ pencil の正規化と対角持上げを用いる．
+$Lb_0=b_1$ とし，$b_0,b_1$ に重み $0,1$ を割り当てる．
+$Xb_i=a_i b_i$ であり，$q_i=qb_i$ の重みは $i-1$ である．
+今 $q_1=0$ なら $N_v,N_w$ は $\ker N_u=\mathbb C b_1$ を保存する．
+この直線における第一拡大成分の評価はすべて一つの評価の倍数であり，
+第一方向の剛性に反する．従って $q_1\ne0$ である．
+
+$P=0$ とする．
+$q_0,q_1$ は $J,F$ の反復で $E_1$ を生成する．
+実際，$E_1/(\operatorname{im}J+\operatorname{im}F+\langle q_0,q_1\rangle)$ が非零なら，
+そこから $\ker J\cap\ker F$ への階数一写像を一側だけに置いて Schur 性に反する．
+従って一側の最上段は重み零の $\mathbb C q_1$ である．
+$V_*=J-tF$，$k=\dim\ker V_*$ とし，$b_i'=1-ta_i$ と書く．
+$N_v$ の零側の対角 block は $\operatorname{diag}(b_0',b_1')$ で，
+下左 block は $-t q$ である．
+$V_*$ の像は負の重みにあるので，$\ker N_v$ の零側への射影は
+$\mathbb C b_0$ に含まれる．この射影次元を $\eta\in\{0,1\}$ とすると，
+$\beta_v=k+\eta$ であり，$\eta=1$ は $a_0=1/t$ を含意する．
+
+$N_u+Z=I$ に再正規化し，$D_1=(I+J)^{-1}$ と置く．
+交換子像の表示で一側だけを $D_1^{-2}$ 倍すると，
+その像 $H'$ は
+\[
+ q_1,\qquad
+ (a_1-a_0)b_1+Jq_1-q_0,\qquad
+ \operatorname{im}[J,F]
+\]
+により張られる．実際，正規化後の $N_u$ の二つの対角 block は $L,D_1$，
+$N_w$ の二つの対角 block は $(I-L)X,D_1F$ で，下左 block は $D_1q$ である．
+これらの交換子の $b_1$ 列は $-D_1^2q_1$，$b_0$ 列は
+$(a_1-a_0)b_1+D_1q_1-D_1^2q_0$ となる．
+一側の対角 block の像は座標変更後に $\operatorname{im}[J,F]$ であり，
+最上段の $q_1$ と独立である．
+特に $c=\dim H'\ge1+\operatorname{rank}[J,F]$ であり，
+$a_1\ne a_0$ なら右辺はさらに一増える．
+
+$\beta_u=1$ より $\gamma=\beta_v-c-1\ge0$ である．
+もし $\operatorname{rank}V_*\ge2$ なら $\beta_v\le2$ なので，
+$\beta_v=2$，$c=1$，$\gamma=0$，$\eta=1$ となる．
+従って $a_1=a_0=1/t$ かつ $H'$ はすべて一側にある．
+しかし第一拡大成分の接合列
+$(N_w^2-N_v^2)b_1$ は，零側に
+$(a_1^2-(1-ta_1)^2)b_1=t^{-2}b_1$ の成分を持ち，
+$\gamma=0$ に反する．ここで接合列には再正規化後の係数を用いた．
+また $\operatorname{rank}V_*=1$ かつ $[J,F]\ne0$ なら，
+$\beta_v\le3$，$c\ge2$ から $\beta_v=3$，$c=2$，$\gamma=0$，$\eta=1$ となり，
+同じ議論で矛盾する．$V_*=0$ なら自動的に $[J,F]=0$ である．
+
+最後に $g=u^2$ とする．
+第二拡大成分は $N_u^2$ の評価であり，一側の $\ker V_*$ 上で単射である．
+$h_0$ を $H'$ の零側への射影階数とすれば，
+第二拡大成分の接合像の次元は少なくとも $k-c+h_0$ である．
+一方 $\gamma=k+\eta-c-1$ なので $\eta\ge1+h_0$，従って $\eta=1$，$h_0=0$ である．
+これらから $a_0=a_1=1/t$ が従う．
+第一方向の剛性には $\ker\delta_C$ の第一直線への射影が非零，
+すなわち第一拡大成分の接合列が第二成分の接合像に入ることが必要である．
+しかし第二拡大成分と $H'$ は一側にあり，第一拡大成分は
+零側に $t^{-2}b_1$ の成分を持つので不可能である．
+\end{proof}
