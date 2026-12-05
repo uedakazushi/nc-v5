@@ -748,6 +748,17 @@ def main():
         assert DomainMatrix.hstack(*columns).rank() == 21
     print('Verified rigidity rank 21 for both final start-forward (3,1) forms')
 
+    for off_diagonal in (s.Integer(0), s.Rational(1, 4)):
+        X = s.diag(first_root, first_root, half, second_root)
+        X[1, 3] = 1
+        X[3, 1] = off_diagonal
+        A = s.diag(top_reverse_J*X, 0)
+        A[3, 4] = 1
+        B = identity-top_reverse_D-2*A
+        assert contract(mixed_first, U*top_reverse_D+V*B+W*A).rank() == 18
+        assert s.trace(A**2) == 2*first_root**2+half**2+second_root**2+2*off_diagonal
+    print('Verified the squared-trace deformation for the short-chain target over QQ')
+
     reverse_L = s.zeros(4)
     reverse_L[2, 0] = reverse_L[3, 0] = 1
     reverse_D = s.diag(reverse_L, 1)

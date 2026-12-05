@@ -10288,3 +10288,51 @@ $Md_0=m d_0+v b_1$ とすると $v=0$ は直和因子を生むため除かれる
 計算は \nolinkurl{scripts/check_split_zero_three_chain.py} で再現できる。
 よって両表示も排除される。
 \end{proof}
+
+\begin{proposition}[重み一の短い鎖を持つ $(3,1)$ 型の短鎖への結合の排除]
+\label{prop:split-nonmonomial-multiplicity-one-three-one-middle-not-short-target}
+分裂商 $\{1,3\},\{2,3\}$ 型の重複度一で零側が $(3,1)$、
+短い鎖が重み一である rigid Schur completion では、順向き結合の値は
+短い鎖の直線に含まれない。
+\end{proposition}
+\begin{proof}
+$q=0$ であり、順向き結合 $P$ が短い鎖に値を持つと仮定して $P=d_0$ とする。
+$Xb_0=\alpha b_0$、$Xb_2=\nu b_2$、$M=X|_{T_1}$、
+$L|_{T_1}=b_2\ell$ と置く。
+交換子の一側列は $P$ である。もし $\ell(MP)=0$ なら、短鎖と終端は
+すべての矢作用の共通固有直線で、短鎖は交換子像で消える。
+すると第一方向の階数は高々一となる。従って $\ell(MP)\ne0$ である。
+$P$ 上の交換子列は $-\ell(MP)b_2$ なので、$S$ は $P,b_2$ を含む。
+
+もし $\nu\ne a$ なら、$\nu$ を動かしても右核と $b_2$ を法とした作用が固定され、
+$P$ 上の交換子列により $b_2$ も $S$ に留まる。
+接合階数十八を保って跡が変わるので矛盾する。従って $\nu=a$ である。
+右核に一側成分が非零の元が必要なので $P\in\operatorname{im}(M-aI)$ である。
+$P$ と $(M-aI)P$ が独立なため $M-aI$ は可逆である。
+$z=(M-aI)^{-1}P$ とすると $z\notin\mathbb CP$ であり、
+右核は $(z,-1)$、$b_2$、および $\alpha=a$ のときの $b_0$ で張られる。
+接合条件は $\dim S=2+\mathbf1_{\alpha=a}$ である。
+
+$g=w^2$ なら、$(z,-1)$ 上の評価の重み一成分は $a^2z+aP$ であり、
+$P,b_2$ と合わせて独立な三方向を与える。
+$\alpha=a$ なら $b_0$ 上の評価の $b_0$ 成分がさらに独立である。
+いずれも接合条件に反する。
+
+$g=uw$ で $\alpha=a$ なら、$b_0$ 上の評価 $a(b_1-2b_2)$ と
+$P,b_2$ により $S=T_1\oplus T_2$ である。
+$M-aI$ の可逆性と $\ell(MP)\ne0$ を保って $M$ にスカラーを加えても、
+右核次元は一定であり、$S$ はこの三次元空間に等しい。跡が変わるので矛盾する。
+
+$g=uw$ で $\alpha\ne a$ なら $S=\langle P,b_2\rangle$ であり、
+交換子と第一成分の射影から $Mb_1=\alpha b_1+vP$、
+$f_t(M)P\in\mathbb CP$ である。
+$MP=c b_1+mP$ と書くと $c\ne0$ である。
+Cayley--Hamilton により $f_t(M)P$ の $b_1$ 成分は
+$c\bigl((1-t^2)\operatorname{tr}M+2t\bigr)$ であり、
+この係数を零にする条件は $v$ に依らない。
+従って $v$ だけを動かしても交換子像と両評価像は
+$\langle P,b_2\rangle$ に留まり、右核と接合階数も一定である。
+しかし $\operatorname{tr}(A^2)=\alpha^2+\nu^2+\operatorname{tr}(M^2)$ の
+$v$ の係数は $2c\ne0$ である（$A$ は一側から零側、各重みから同じか高い重みに値を持つ）。
+これも第二方向の剛性に反する。
+\end{proof}
