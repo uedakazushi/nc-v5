@@ -1,0 +1,521 @@
+% !TeX root = ../nc-v5.tex
+\section{同変形式比較の代数化と古典 GIT fiber の分類}
+\label{sec:equivariant-germ}
+
+本節では，古典点における hull の非標準的同型を，接空間の同定を保ったまま
+古典安定化群について同変に取り直す．そのために量子化写像自体の標準性や
+同変性を仮定する必要はない．線型還元群の一次コホモロジー消滅を用いて，
+完備局所環の二つの作用の差を順に消す．この形式的議論は冪零元を保持する．
+続いて Luna の slice と不変式の完備化を用い，古典 GIT fiber の形式模型を決める．
+商が一点である affine scheme では，座標環は固定点での完備環の
+群作用に関して局所有限な部分から復元される．この事実により，形式模型を
+scheme 全体の代数的な模型へ移し，その軌道と四つの被約既約成分を記述する．
+これは指定された一つの商 fiber の
+結果であり，全 AS locus の半安定性や，古典点を通らない成分の不存在を含まない．
+
+\subsection{接作用の等しい還元群作用の共役}
+
+以下，完備局所 $\mathbb C$ 代数上の群作用が有理的であるとは，各有限商
+$R/\mathfrak m^n$ に代数的な群作用を誘導することをいう．
+
+\begin{lemma}[完備局所環上の二つの作用]
+\label{lem:formal-reductive-conjugacy}
+$(R,\mathfrak m)$ を剰余体 $\mathbb C$ の完備 Noetherian 局所環，
+$L$ を線型還元的な代数群とする．$R$ 上の二つの有理的な $L$ 作用
+$\alpha,\beta$ が $\mathfrak m/\mathfrak m^2$ 上で一致すれば，
+この余接空間上で恒等となる連続環自己同型 $u$ が存在して
+\[
+ u\alpha(g)u^{-1}=\beta(g)\qquad(g\in L)
+\]
+となる．従って二つのそのような $L$ 環の間の環同型が余接空間上で同変ならば，
+その一次項を変えずに同変な環同型へ取り直せる．被約性は仮定しない．
+\end{lemma}
+\begin{proof}
+$U_n$ を $R/\mathfrak m^{n+1}$ 上で恒等となる連続自己同型の群とする
+$(n\ge1)$．最低次数の差を取ると
+\[
+ U_n/U_{n+1}\hookrightarrow
+ \Hom_{\mathbb C}(\mathfrak m/\mathfrak m^2,
+                          \mathfrak m^{n+1}/\mathfrak m^{n+2})
+\]
+は加法群への単射であり，その像はベクトル部分空間である．最後の点は
+$v\in U_n$ に対し $\exp(t\log v)$ が任意の $t\in\mathbb C$ について
+自己同型になることから分かる．実際，有限商上ではこの式は $t$ の多項式であり，
+整数 $t$ では $v^t$ なので積を保つ．無限個の整数での恒等式から全ての $t$ で
+積を保ち，逆極限でも同じことが成り立つ．従って上の像は scalar 倍にも閉じている．
+また $[U_n,U_m]\subset U_{n+m}$ である．
+
+$\beta$ による共役は $U_n/U_{n+1}$ を有限次元有理 $L$ 加群にする．
+$\alpha,\beta$ が $R/\mathfrak m^{n+1}$ 上で等しいとき，
+$\alpha(g)\beta(g)^{-1}$ の $U_n/U_{n+1}$ における像は有理的な
+一次 cocycle である．線型還元性により $H^1_{\mathrm{alg}}(L,U_n/U_{n+1})=0$
+なので，ある $v_n\in U_n$ による共役を行うと二つの作用は
+$R/\mathfrak m^{n+2}$ 上で等しくなる．ここで cocycle を消す元は
+上に表示した\emph{像の部分空間}内に取るため，実際の $U_n$ の元へ持ち上がる．
+
+$n=1$ から繰り返すと，$v_n$ は各固定有限商上で最終的に恒等となるので，
+その積と逆積はともに収束する．極限が要求された $u$ である．
+これは同変な versal 変形の一意性に用いられる逐次 cocycle 消去
+\cite[\S2, pp.~224--225]{Rim1980} の，完備局所環に必要な形での証明である．
+\end{proof}
+
+この補題は，非同変な量子化を平均すれば乗法を保てる，という主張ではない．
+平均するのは，各次数の線型な群コホモロジーの問題だけである．
+
+\subsection{古典安定化群と scalar 方向の除去}
+
+第~\ref{sec:jordanian-boundary} 節の記号
+$G_{\mathrm s}=\SL_5\times\SL_3\times\SL_5\times\SL_7$，
+$W$，$w_{\mathrm{cl}}$ を用いる．
+
+\begin{lemma}[古典テンソルの全安定化群]
+\label{lem:classical-full-stabilizer}
+$H=(G_{\mathrm s})_{w_{\mathrm{cl}}}$ は
+\[
+ H\simeq\operatorname{PGL}_2\times\mu_5
+\]
+である．第二因子は
+$(\zeta I_5,I_3,\zeta^{-1}I_5,I_7)$ で与えられ，$W$ 全体に自明に作用する．
+従って $H$ の実効的作用は連結群 $\operatorname{PGL}_2$ の作用である．
+\end{lemma}
+\begin{proof}
+補題~\ref{lem:classical-sl-orbit-closed} により
+$H^\circ=\operatorname{PGL}_2$ である．任意の $h\in H$ は $H^\circ$ を正規化する．
+$\operatorname{PGL}_2$ の代数群自己同型は内的なので，$H^\circ$ の元を掛けると
+$h$ は $H^\circ$ を中心化すると仮定してよい．四つの表現
+$F_4,F_2,F_4,F_6$ は各々既約だから，Schur の補題により
+$h=(s_0I_5,s_1I_3,s_2I_5,s_3I_7)$ となる．
+特殊線型条件とテンソルの安定化条件は
+\[
+ s_0^5=s_2^5=s_1^3=s_3^7=1,
+ \qquad s_0s_1s_2s_3=1.
+\]
+$5,3,7$ は互いに素なので $s_1=s_3=1$，$s_2=s_0^{-1}$ を得る．
+$\operatorname{PGL}_2$ の中心は自明だから積は直積である．
+\end{proof}
+
+以下，$\mathcal J$ は自然な Jacobi scheme であり，原点での完備環を
+$\widehat R_{\mathcal J}$ と書く．非零な正次数の斉次 $G_{\mathrm s}$ 不変式 $f$ を
+$a=f(w_{\mathrm{cl}})\ne0$ となるように取る．その次数を $d$ とする．
+\[
+ T=\mathcal D_{\le}\cap\{f=a\}
+\]
+と置く．古典点での radial 接ベクトル $w_{\mathrm{cl}}$ に対し
+$df(w_{\mathrm{cl}})=da\ne0$ である．従ってこの条件は形式的にも
+全体 scalar の一方向をちょうど除く．
+
+\begin{proposition}[同変な Jacobi 形式モデル]
+\label{prop:equivariant-jacobi-slice}
+$w_{\mathrm{cl}}$ における $T$ の Luna slice を $Y$，その固定点を $y$ とする．
+必要なら $Y$ を縮める．標準の $\operatorname{PGL}_2$ 作用について，
+接空間の HKR 同定を保つ非標準的な同変同型
+\[
+ \widehat{\mathcal O}_{Y,y}\simeq\widehat R_{\mathcal J}
+\]
+が存在する．$\mu_5$ は両辺に自明に作用する．
+\end{proposition}
+\begin{proof}
+Luna の slice 定理 \cite[\S III.1]{Luna1973Slices} は非被約 affine scheme
+にも適用でき，$G_{\mathrm s}\times^H Y\to T$ を古典軌道の近くで
+強い \'etale 射として与える．閉階数条件は古典点の近くでは exact rank 条件と同じである．
+非被約構造を保つ点は，まず滑らかな ambient 空間 $W$ の強い slice を取り，
+閉不変 ideal によって $T$ へ引き戻しても確認できる．商の側の \'etale
+基底変換は平坦であり，不変式を取る関手は完全なので，Cartesian な正方形と
+閉 ideal はこの基底変換に保たれる．
+
+$\mathcal G=\prod_i\GL(V_i)$ と $G_{\mathrm s}$ の実効的な作用の差は scalar
+の一方向である．古典点を特殊繊維とする Artin 変形に対し，$f/a$ の
+恒等 modulo 極大 ideal な $d$ 乗根を一意に取れるから，$f=a$ への正規化で
+この一方向を除ける．従って $Y$ の完備化から，特殊繊維の同定を固定した
+線型圏の変形同型類関手への写像は形式的に滑らかであり，その接空間は
+\[
+ T_yY\simeq\HH^2(B^{\mathrm{cl}})
+       \simeq H^0(X,\wedge^2T_X)
+\]
+である．これは定理~\ref{thm:formal-tensor-equivalence} と
+命題~\ref{prop:classical-formal-product} の hull の議論を，
+scalar を正規化した slice に適用したものである．
+
+系~\ref{cor:formal-hull-nonreduced} の Jacobi 完備環も同じ関手の hull なので，
+Schlessinger の一意性 \cite[Proposition 2.9]{Schlessinger1968} により両環は同型となる．
+この同型は同じ変形関手の接空間を通じる同定を誘導するように取れる．
+その一次同定は HKR による同変な同定である．
+補題~\ref{lem:formal-reductive-conjugacy} を適用して環同型を同変に取り直す．
+補題~\ref{lem:classical-full-stabilizer} が有限因子の自明性を保証する．
+形式環を被約化する操作は，どの段階にも含まれていない．
+\end{proof}
+
+\subsection{不変式の完備化と商 fiber}
+
+\begin{lemma}[固定点での不変式と完備化]
+\label{lem:invariant-completion-fixed-point}
+線型還元群 $L$ が有限型 $\mathbb C$ 代数 $A$ に作用し，
+$\mathfrak m\subset A$ を $L$ 固定閉点の極大 ideal とする．
+$\mathfrak n=\mathfrak m\cap A^L$ と置くと
+\[
+ (\widehat A_{\mathfrak m})^L
+       \simeq\widehat{(A^L)}_{\mathfrak n}.
+\]
+従って quotient fiber の固定点での完備環は
+$\widehat A_{\mathfrak m}$ を，その不変式のうち定数項が零であるものが
+生成する閉 ideal で割った環である．
+\end{lemma}
+\begin{proof}
+線型還元性より
+$(A/\mathfrak m^r)^L=A^L/(\mathfrak m^r\cap A^L)$ である．
+この右辺の filtration と $\mathfrak n$ 進 filtration が同値であることを示せばよい．
+Rees 代数 $\bigoplus_{r\ge0}\mathfrak m^rt^r$ は有限型であり，その不変環
+\[
+ \bigoplus_{r\ge0}(\mathfrak m^r\cap A^L)t^r
+\]
+も有限型である．正次数の斉次生成元の次数を全て $D$ 以下に取る．
+それらの係数は $\mathfrak n$ に属するので
+\[
+ \mathfrak n^r\subset\mathfrak m^r\cap A^L
+       \subset\mathfrak n^{\lceil r/D\rceil}
+\]
+となる．正次数の生成元がない場合には，右辺の filtration は既に零であり同じ結論となる．
+よって二つの位相は同値である．逆極限を取れば前半を得る．
+最後に $A^L$ は Noetherian であり，$\mathfrak n$ は有限生成なので，
+完備化後の quotient fiber の ideal は表示した不変式 ideal に一致する．
+\end{proof}
+
+\subsection{商が一点の場合の同変形式同型の代数化}
+
+\begin{lemma}[完備環の局所有限部分による復元]
+\label{lem:quotient-point-formal-algebraization}
+線型還元群 $L$ が有限型 $\mathbb C$ 代数 $A$ に有理的に作用し，
+$A^L=\mathbb C$ とする．$\mathfrak m$ を $L$ 固定閉点の極大 ideal とする．
+このとき $A\to\widehat A_{\mathfrak m}$ は単射であり，
+\[
+ A=(\widehat A_{\mathfrak m})_{\mathrm{lf}}
+\]
+である．右辺は有限次元有理 $L$ 部分表現の和を意味する．
+従って，この条件を満たす二つの affine $L$ scheme の固定点での同変な形式同型は，
+一意に大域的な $L$ scheme 同型へ代数化する．被約性と $L$ の連結性は不要である．
+\end{lemma}
+\begin{proof}
+まず $I=\ker(A\to\widehat A_{\mathfrak m})$ とする．
+Noetherian 局所環の Krull 交差定理により，これは局所化 $A\to A_{\mathfrak m}$ の核でもある．
+$I$ は $L$ 不変な有限生成 ideal であり，$I_{\mathfrak m}=0$ である．
+$I\ne0$ ならば $\operatorname{Supp}_A I$ は非空の閉不変集合となり，
+$\Spec A/\!/L$ が一点なので唯一の閉軌道 $\{\mathfrak m\}$ を含む．
+これは $I_{\mathfrak m}=0$ に反する．よって単射である．
+
+任意の有限次元有理 $L$ 表現 $V$ に対し
+\[
+ C_V=\Hom_L(V,A)=(A\otimes V^*)^L
+\]
+は有限次元である．実際，Hilbert の有限生成定理
+\cite[\S I.1]{Luna1973Slices} を
+$(A\otimes\operatorname{Sym}(V^*))^L$ に適用し，対称代数の次数で
+斉次な有限生成元を選ぶ．次数零の環は $A^L=\mathbb C$ だから，
+次数一の部分は有限個の次数一生成元で張られる．これが上の主張である．
+
+不変式の完全性により
+\[
+ \Hom_L(V,A/\mathfrak m^r)
+   =C_V/\Hom_L(V,\mathfrak m^r)
+\]
+である．右辺の分母は有限次元空間 $C_V$ 内の降鎖であり，
+先ほどの単射性からその共通部分は零となる．従って有限段階以降その分母は零である．
+逆極限を取って
+\[
+ \Hom_L(V,\widehat A_{\mathfrak m})=\Hom_L(V,A)
+\]
+を得る．完備環内の有限次元 $L$ 安定部分空間は，十分高い有限 jet へ単射するので，
+その作用は実際に有理的である．以上から局所有限部分は正確に $A$ となる．
+同変な形式同型とその逆はこの部分を保つので，要求された一意な代数同型を得る．
+この証明は座標環の冪零元を除去しない．
+\end{proof}
+
+Jacobi scheme に対する nullcone を
+\[
+ \mathcal N_{\mathcal J}
+   =\mathcal J\mathbin{\times}_{\mathcal J/\!/\operatorname{PGL}_2}\{q_{\mathcal J}(0)\}
+\]
+と定める．ここでは scheme 構造を保つ．
+\begin{theorem}[古典 GIT fiber の代数的な模型]
+\label{thm:classical-git-fiber-algebraic}
+\label{thm:classical-git-fiber-formal}
+系~\ref{cor:classical-git-fiber-as} の
+\[
+ \mathcal F_{\mathrm{cl}}
+   =\mathcal D_{\le}\cap q^{-1}\bigl(q(w_{\mathrm{cl}})\bigr)
+\]
+に対して，非標準的な $G_{\mathrm s}$ 同変 scheme 同型
+\begin{equation}\label{eq:classical-fiber-algebraic-model}
+ \mathcal F_{\mathrm{cl}}\simeq
+ G_{\mathrm s}\mathbin{\times^H}\mathcal N_{\mathcal J}
+\end{equation}
+がある．従って商 stack には
+\[
+ [\mathcal F_{\mathrm{cl}}/G_{\mathrm s}]
+       \simeq[\mathcal N_{\mathcal J}/H]
+\]
+という同値があり，複素点の $G_{\mathrm s}$ 軌道は
+$\mathcal N_{\mathcal J}(\mathbb C)$ の $\operatorname{PGL}_2$ 軌道と全単射で対応する．
+特に，完備局所環には
+\[
+ \widehat{\mathcal O}_{\mathcal F_{\mathrm{cl}},w_{\mathrm{cl}}}
+    \simeq
+ \widehat{\mathcal O}_{\mathcal N_{\mathcal J},0}
+       [[u_1,\ldots,u_{101}]]
+\]
+という同型がある．その被約な形式枝は四つであり，次元は
+$107,107,107,103$ である．前三者は vanishing sequence
+$(1,6),(2,5),(3,4)$ の Grassmann nullcone に，最後の一つは conic 錐に対応する．
+\end{theorem}
+\begin{proof}
+$\mathcal D_{\le}$ は閉不変 scheme なので，線型還元性により
+$\mathbb C[W]^{G_{\mathrm s}}\to
+\mathbb C[\mathcal D_{\le}]^{G_{\mathrm s}}$ は全射である．
+従って表示した $\mathcal F_{\mathrm{cl}}$ は $\mathcal D_{\le}$ の商 fiber そのものである．
+同じ議論は $f=a$ を課した $T$ についても成り立つ．
+
+強い \'etale slice の Cartesian な商の正方形を，
+$Y/\!/H$ の選んだ点 $q_Y(y)$ に引き戻す．商の剰余体は両方とも
+$\mathbb C$ なので，得られる射は fiber の同型である：
+\[
+ \mathcal F_{\mathrm{cl}}\simeq G_{\mathrm s}\times^H Y_0,
+ \qquad Y_0=Y\mathbin{\times}_{Y/\!/H}\{q_Y(y)\}.
+\]
+実際，slice 定理の不変開近傍は商からの引戻しに取れ，古典閉軌道を含むため
+その商 fiber 全体を含む．この帰結は
+\cite[\S III.1, Corollaire 2, pp.~98--99]{Luna1973Slices} とも一致する．
+
+命題~\ref{prop:equivariant-jacobi-slice} と
+補題~\ref{lem:invariant-completion-fixed-point} により
+\[
+ \widehat{\mathcal O}_{Y_0,y}
+      \simeq\widehat{\mathcal O}_{\mathcal N_{\mathcal J},0}
+\]
+であり，これは $H$ 同変である．両 affine scheme の不変環は $\mathbb C$ である．
+例えば $\mathbb C[Y]^H$ の極大 ideal を $\mathfrak n$ とすると，
+Reynolds 射影の $\mathbb C[Y]^H$ 線型性により
+$(\mathfrak n\mathbb C[Y])^H=\mathfrak n$ だから
+$\mathbb C[Y_0]^H=\mathbb C$ となる．Jacobi 側も同様である．
+従って補題~\ref{lem:quotient-point-formal-algebraization} により，上の形式同型は
+$Y_0\simeq\mathcal N_{\mathcal J}$ という大域的な $H$ 同変 scheme 同型へ代数化する．
+これで式~\eqref{eq:classical-fiber-algebraic-model} と軌道の対応を得る．
+商 stack では自明に作用する $\mu_5$ も保持する必要があるが，点の軌道には影響しない．
+$G_{\mathrm s}/H$ は滑らかで次元 $101$ なので，付随束の
+形式局所自明化が主張の形式円板因子を与える．
+
+残るのは nullcone の被約成分である．$\mathcal J_{\mathrm{red}}$ は
+Grassmann 錐と conic 錐の和集合である．各成分への不変式の制限は全射なので，
+nullcone を取って被約化したものは，各成分の被約 nullcone の和集合になる．
+命題~\ref{prop:pencil-stability-wronski} により Grassmann 側は三つの六次元錐，
+conic 側はその全体である．後者の正次数不変式が零なのは，非零軌道の閉包が
+原点を含むためである．前三者の異なる一般 vanishing sequence と，
+射影化した Grassmann 成分と conic 成分が交わらないことから，四成分は相異なる．
+錐の各被約成分は原点で単枝であり，従って四つの形式枝を与える．
+この単枝性は，補題~\ref{lem:quotient-point-unibranch} を
+$L=\operatorname{PGL}_2$ に適用しても得られる．
+次元に $101$ を加えれば表示の数値となる．
+\end{proof}
+
+\begin{corollary}[固定 fiber 内の添字付き AS 同型類]
+\label{cor:classical-fiber-indexed-classification}
+$\mathcal F_{\mathrm{cl}}(\mathbb C)$ 内では
+$\mathcal G=\prod_i\GL(V_i)$ 軌道と $G_{\mathrm s}$ 軌道は一致する．
+従ってこの fiber が与える標準 AS 代数の添字付き同型類は，
+$\mathcal N_{\mathcal J}(\mathbb C)$ の $\operatorname{PGL}_2$ 軌道と全単射で対応する．
+原点は古典代数，conic 錐の非零軌道は非零 Jordanian 代数に対応する．
+\end{corollary}
+\begin{proof}
+まず
+\[
+ \{c\in\mathbb C^*:q(cw_{\mathrm{cl}})=q(w_{\mathrm{cl}})\}=\mu_{105}
+\]
+を示す．$cw_{\mathrm{cl}}$ も閉軌道の点なので，同じ商の像を持てば
+ある $h\in G_{\mathrm s}$ に対し $hw_{\mathrm{cl}}=cw_{\mathrm{cl}}$ となる．
+この $h$ は $H^\circ=\operatorname{PGL}_2$ を正規化する．
+その内的自己同型を $H^\circ$ の元で除くと，各既約因子上で scalar となる．
+その scalar はそれぞれ $\mu_5,\mu_3,\mu_5,\mu_7$ に属するので，
+その積 $c$ は $\mu_{105}$ に属する．逆にこれらの中心の scalar の積は
+$\mu_{105}$ 全体となるから，全て実現する．
+
+$w,w'\in\mathcal F_{\mathrm{cl}}$ が $\mathcal G$ 同値なら，
+$w'=cg\cdot w$，$c\in\mathbb C^*$，$g\in G_{\mathrm s}$ と書ける．
+全ての斉次不変式を評価すると
+$q(cw_{\mathrm{cl}})=q(w_{\mathrm{cl}})$ となるので $c\in\mu_{105}$ である．
+この scalar は $G_{\mathrm s}$ の中心作用へ吸収でき，$w,w'$ は既に
+$G_{\mathrm s}$ 同値である．
+テンソルの $\mathcal G$ 軌道と添字付き AS 同型類の対応は
+定理~\ref{thm:global-pair-classification} による．
+古典点と Jordanian 点の対応は，形式比較の二つの成分と
+定理~\ref{thm:jordanian-sl-two-orbits} から従う．
+この系は同型類の集合についての主張であり，strict な全自己同型群の同定ではない．
+\end{proof}
+
+\subsection{非零 Grassmann nullcone の九つの標準形}
+
+第~\ref{sec:wronski-geometry} 節の同変同定により，Grassmann 型の点を
+非零な $f\wedge g\in\wedge^2F_6$ として扱う．
+以下の表の多項式 $F(z),G(z)$ に対応する二元六次形式は
+$y^6F(x/y),y^6G(x/y)$ とする．
+
+\begin{theorem}[古典 GIT fiber の全軌道の標準形]
+\label{thm:classical-fiber-normal-forms}
+古典 GIT fiber が与える標準 AS 代数の添字付き同型類は，
+古典型一つ，非零 Jordanian 型一つ，および次の九つの族で尽くされる．
+九つの族は互いに交わらず，同じ行の係数が同型を与える必要十分条件は，
+表示した有限群の作用で同じ軌道に入ることである．
+表の $\zeta$ はその行に表示した $\mu_k$ の任意の元を表す．
+\begingroup
+\small
+\setlength{\arraycolsep}{4pt}
+\[
+\begin{array}{c|c|c|c|c}
+ (m,n)&(a_p,b_p)&F(z)&G(z)&\text{係数の同一視}\\\hline
+ (5,0)&(1,6)&z^5+az^3+bz^2+cz&1&(a,b,c)\in\mathbb A^3\\
+ (4,1)&(2,5)&z^4+az^2+b&z+c&(a,b,c)\in\mathbb A^3\\
+ (3,2)&(3,4)&z^3+az+b&z^2+c&(a,b,c)\in\mathbb A^3\\
+ (4,0)&(2,6)&z^4+az^2+bz&1&(a,b)\sim(a,-b)\\
+ (3,1)&(3,5)&z^3+a&z+b&(a,b)\sim(-a,-b)\\
+ (3,0)&(3,6)&z^3+az&1&a\sim\zeta a,\ \zeta^3=1\\
+ (2,1)&(4,5)&z^2+a&z&a\sim\zeta a,\ \zeta^3=1\\
+ (2,0)&(4,6)&z^2&1&\text{一点}\\
+ (1,0)&(5,6)&z&1&\text{一点}
+\end{array}
+\]
+\endgroup
+最初の三族はそれぞれ $\mathbb A^3$ であり，
+第四族は $\mathbb A^2/\mu_2$ の重み $(0,1)$，第五族は重み $(1,1)$ の商，
+第六・第七族は $\mathbb A^1/\mu_3$ として記述される．
+ここでは点の同型類を分類しており，有限群の固定点での stabilizer を消した
+coarse space と moduli stack は区別する．
+\end{theorem}
+\begin{proof}
+非零な不安定 pencil の不安定点 $p$ は一意である
+（命題~\ref{prop:pencil-stability-wronski}）．$p$ を $y=0$ へ移し，
+$z=x/y$ と置く．vanishing sequence を $a_p<b_p$ とすると，
+対応する二多項式の次数は
+\[
+ m=6-a_p>n=6-b_p\ge0,\qquad m+n\le5.
+\]
+この条件を満たす組は表の九つだけである．Wronskian の $p$ における重複度は
+$11-m-n\ge6$ であり，別の不安定点が存在しないこともこの式から確認できる．
+
+多項式を monic にし，高次数の多項式の $z^n$ 係数を低次数の多項式の倍で除くと，
+bivector は一意に
+\[
+ \lambda F(z)\wedge G(z),\qquad\lambda\ne0,
+ \quad F=z^m+\sum_{\substack{0\le i<m\\i\ne n}}a_i z^i,
+ \quad G=z^n+\sum_{0\le j<n}b_jz^j
+\]
+と書ける．ここでは $y^6$ による六次への斉次化を省略している．
+この monic な row reduction は，pencil の基底変更による曖昧さを除く．
+
+$p$ を保つ $\operatorname{PGL}_2$ は $z\mapsto cz+b$ という affine 変換の群である．
+$m>n+1$ ならば，translation により $F$ の $z^{m-1}$ 係数を一意に零にできる．
+$m=n+1$ かつ $n\ge1$ ならば，代わりに $G$ の $z^{n-1}$ 係数を一意に零にする．
+各操作の後で上記の row reduction を行う．前者の係数は translation の量に
+$m$ を掛けただけ変わり，後者では $n$ を掛けただけ変わるので，一意性が従う．
+例外 $(m,n)=(1,0)$ では $F=z,G=1$ であり，translation は bivector に自明に作用する．
+
+中心化したこの表示に対し，torus の変換則は
+\[
+ \lambda\longmapsto\lambda c^{m+n-6},\qquad
+ a_i\longmapsto c^{i-m}a_i,\qquad
+ b_j\longmapsto c^{j-n}b_j.
+\]
+実際，$c=t^2$ とすれば，$\SL_2$ の $\operatorname{diag}(t,t^{-1})$ は
+$y^6F(z)$ を $t^{-6}y^6F(t^2z)$ へ送る．二つの因子を monic に戻すと表示の指数を得る．
+$k=6-m-n\ge1$ なので $c^k=\lambda$ を選べば $\lambda=1$ に正規化できる．
+残余の torus は $\mu_k$ であり，係数の作用は上の式そのものである．
+中心化した二表示の間の affine 変換は，例外の一行を除き translation 成分が零である．
+従ってこの有限群以外の同一視は残らない．
+
+九つの組にこの規則を適用すると表を得る．例えば $(4,0)$ では
+$k=2$，二係数の重みは $-2,-3$ なので $(a,b)\sim(a,-b)$，
+$(3,1)$ では二重み $-3,-1$ から $(a,b)\sim(-a,-b)$ となる．
+$(2,0)$ には $\mu_4$，$(1,0)$ には $\mu_5$ と translation の stabilizer が残るが，
+係数がないため点の同型類はそれぞれ一つである．
+
+不安定点の一意性により，同型を与える $\operatorname{PGL}_2$ の元は
+正規化後には必ずこの affine 群に属する．また vanishing sequence は保存されるので，
+異なる行の間には同型がない．Jacobi scheme の被約点は Grassmann 錐と conic 錐で
+尽くされ，両者の交わりの台は原点だけである．conic 側は原点と非零の一軌道を持つ．
+系~\ref{cor:classical-fiber-indexed-classification} を適用して結論する．
+\end{proof}
+
+この表は，非標準的な代数同型~\eqref{eq:classical-fiber-algebraic-model} を一つ固定した後の
+完全な orbit parameter である．各係数を $525$ 個の top tensor 係数へ送る
+多項式写像を計算した，という意味ではない．また異なる行の閉包は境界で交わり得る．
+
+\subsection{形式枝から実際の成分へ}
+
+式~\eqref{eq:classical-fiber-algebraic-model} は既に大域 scheme の同型なので，
+成分数は Jacobi nullcone の成分数から直接決まる．形式枝の数との一致についても，
+次の一般的な単枝性の補題により独立に確認できる．
+
+\begin{lemma}[固定点と商が一点の場合の単枝性]
+\label{lem:quotient-point-unibranch}
+$L$ を連結還元群とし，$Z$ を $L$ が作用する既約 affine 複素多様体とする．
+$\mathbb C[Z]^L=\mathbb C$ であり，$Z$ が $L$ 固定点 $z$ を持つならば，
+$\widehat{\mathcal O}_{Z,z}$ は整域である．
+より一般に，$Z$ が被約で，商が一点であり固定点 $z$ を持つ場合には，
+全ての既約成分が $z$ を含み，その既約成分と $z$ での形式枝が全単射で対応する．
+\end{lemma}
+\begin{proof}
+まず既約の場合を考える．正規化 $\widetilde Z\to Z$ は有限で，
+$L$ 作用は正規化へ一意に持ち上がる．$A=\mathbb C[Z]$，
+$B=\mathbb C[\widetilde Z]$ とする．$b\in B^L$ の整従属方程式に Reynolds 射影を適用すると，
+$b$ が不変であることから係数を $A^L=\mathbb C$ に取れる．
+従って $b$ は $\mathbb C$ 上代数的であり，$B$ は整域だから $b\in\mathbb C$ である．
+これで $\widetilde Z/\!/L$ も一点と分かる．
+
+$z$ の逆像は有限非空であり，$L$ は連結なので，その各点を固定する．
+還元群の affine 商の各 fiber は唯一の閉軌道を持つため，
+この逆像は一点 $\widetilde z$ だけからなる．
+局所化して有限な単射
+$\mathcal O_{Z,z}\hookrightarrow\mathcal O_{\widetilde Z,\widetilde z}$ を得る．
+右辺は excellent な正規局所環なので，その完備化は正規局所整域である．
+有限加群の完備化は完全であり，逆像の点が一つなので，
+$\widehat{\mathcal O}_{Z,z}$ はこの整域へ単射する．よって整域である．
+
+被約の場合，連結性により各既約成分は $L$ 不変である．
+不変式の完全性から各成分の商も一点であり，その唯一の閉軌道は $z$ となる．
+各成分へ前半を適用する．元の環から各成分の環の直和への単射は
+平坦な完備化で保存され，各成分の完備環は整域である．
+従って追加の形式枝も，異なる成分の同一視も生じない．
+\end{proof}
+
+\begin{theorem}[古典 GIT fiber の被約成分の決定]
+\label{thm:classical-git-fiber-four-components}
+$\mathcal F_{\mathrm{cl}}$ の被約既約成分は正確に四つである．
+三つは次元 $107$ で $\overline Z_{\mathrm{Gr}}$ に含まれ，
+残る一つは次元 $103$ の
+$\overline{G_{\mathrm s}w_{\mathrm J}}$ である．
+全ての成分は古典閉軌道を含み，その全複素点は標準型の
+左右 Noetherian AS 代数を与える．
+\end{theorem}
+\begin{proof}
+定理~\ref{thm:classical-git-fiber-algebraic} の代数的な付随束表示を使う．
+Jacobi nullcone の被約既約成分は
+三つの六次元成分と一つの二次元成分であり，実効的な安定化群
+$\operatorname{PGL}_2$ は連結なので各成分を保つ．
+$G_{\mathrm s}$ も連結なので，付随束には対応する四成分があり，
+次元は $101$ を加えた数になる．各成分が原点を含むので，付随束の各成分は古典閉軌道を含む．
+
+全成分が古典閉軌道を含むため，それらを含む
+$\mathcal D_{\le}$ の成分は古典点を通る．古典点の近くで
+$\mathcal D_{\le}$ と $\mathcal D^\circ$ は同じなので，
+命題~\ref{prop:classical-formal-product} によりその成分は
+Grassmann と Jordanian の二つだけである．形式比較で三つの大きい枝は
+Grassmann 側に属する．
+$\overline{G_{\mathrm s}w_{\mathrm J}}$ は $\mathcal F_{\mathrm{cl}}$ に含まれ，
+次元 $103$，古典点での横断形式枝は conic 側であるから，残る成分に一致する．
+全点での AS 性と左右 Noetherian 性は，独立に証明した
+系~\ref{cor:classical-git-fiber-as} による．
+\end{proof}
+
+この定理は，古典 GIT fiber の内部にも三つの大きい AS 成分があることを示す．
+それらを同じ閉軌道に特殊化するというだけで，添字付き同型や圏同値で同一視してはならない．
+また，四つという数はこの fiber の被約成分数であり，全テンソル空間の成分数でも，
+一般 Grassmann 成分の moduli 次元八でもない．
+本節は全 $G_{\mathrm s}$ 軌道の標準形を与えるが，同変同型のテンソル係数による
+明示式や，scheme-theoretic nullcone の重複度は決定しない．
+特に固定した六重根条件の重複度 $5,9,5$ を，この fiber の重複度と解釈しない．

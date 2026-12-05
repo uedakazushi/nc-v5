@@ -1,0 +1,236 @@
+% !TeX root = ../nc-v5.tex
+% 現行内容：2026-12-05 / v0.7
+\section{第一 net の行列式層と残る階数境界}
+\label{sec:determinantal-sheaves}
+
+第一関係を先に分類し，その有限個の completion を選別する方針では，
+行列式だけで失われる情報を保持する必要がある．本節では
+$\det M\ne0$ の全域を，特異・可約・非被約な行列式も含めて
+一つの層の条件で記述する．これは Beauville の ACM 層と線型表示の対応
+\cite[Theorem A, Propositions 1.11, 3.1, 3.3]{Beauville2000}
+をこの数値型へ適用した既知の構成であり，それ自体を新規分類定理とはしない．
+続いて $\det M=0$ かつ一般階数四の境界を，原始的な核ベクトルの次数で分ける．
+どちらの記述も AS completion の存在を自動的に与えるものではない．
+
+\subsection{非零行列式を持つ第一 net と acyclic な純一次元層}
+
+$P=\kk[z_0,z_1,z_2]$，$\mathbb P^2=\Proj P$ と置く．
+純一次元層とは，支持の次元が一で，零次元の非零部分層を持たない
+連接層をいう．以下の同値は固定した $\mathbb P^2$ 上の同型 groupoid
+について述べ，基底を動かす相対 moduli の主張は別にする．
+
+\begin{proposition}[非零行列式 locus の完全な層データ]
+\label{prop:determinantal-acyclic-sheaf}
+次の二つの groupoid は同値である：
+\begin{enumerate}
+\item $\det M\ne0$ を満たす $5\times5$ 線型行列と，
+      $M' = gMh^{-1}$ を満たす $(g,h)\in\GL_5\times\GL_5$．
+\item $\mathbb P^2$ 上の純一次元層 $\mathcal F$ で
+\begin{equation}\label{eq:determinantal-sheaf-conditions}
+ \chi(\mathcal F(t))=5t,\qquad
+ H^0(\mathbb P^2,\mathcal F)=H^1(\mathbb P^2,\mathcal F)=0
+\end{equation}
+      を満たすものと，その層同型．
+\end{enumerate}
+対応は最小線型表示
+\begin{equation}\label{eq:determinantal-sheaf-resolution}
+ 0\longrightarrow\mathcal O(-2)^5
+ \xrightarrow{\ M\ }\mathcal O(-1)^5
+ \longrightarrow\mathcal F_M\longrightarrow0
+\end{equation}
+の余核による．行列式が定める次数五の閉部分スキームは
+\[
+ C_M=V(\operatorname{Fitt}_0\mathcal F_M)
+     =V(\det M)
+\]
+として層から復元される．同型類の集合について変数の線型変換も忘れる場合は，
+層の側をさらに $\operatorname{PGL}_3$ による射影座標変換で割る．
+特に第一関係の同型類は，この層の同型類から復元できる．
+\end{proposition}
+
+\begin{proof}
+$\det M\ne0$ なので $M$ は整域 $P$ 上で単射であり，
+式~\eqref{eq:determinantal-sheaf-resolution} は完全である．
+余核は支持上で局所射影次元一以下なので，深さの補題から Cohen--Macaulay
+である．特に零次元の部分層を持たない．完全列から
+\[
+ \chi(\mathcal F_M(t))
+ =5\left(\chi(\mathcal O(t-1))-\chi(\mathcal O(t-2))\right)=5t
+\]
+を得る．$\mathcal O(-1),\mathcal O(-2)$ の全コホモロジーの消滅から
+$\mathcal F_M$ も acyclic である．表示の最大小行列式による
+Fitting ideal の定義が $C_M$ の主張を与える．
+
+逆に式~\eqref{eq:determinantal-sheaf-conditions} を仮定する．
+$\mathcal F(1)$ は $0$-regular である．実際，必要な消滅は
+$H^1(\mathcal F)=0$ と，支持次元による $H^2(\mathcal F(-1))=0$ である．
+従って $H^1(\mathcal F(t))=0$ for $t\geq0$ で，
+正次数の大域切断は $H^0(\mathcal F(1))$ により生成される．
+一方，支持の各既約成分を含まない直線による乗法は純性から単射なので，
+$H^0(\mathcal F)=0$ は $H^0(\mathcal F(t))=0$ for $t\leq0$ を与える．
+従って
+\[
+ h^0(\mathcal F(t))=5t\quad(t\geq1),\qquad
+ \operatorname{Hilb}_{\Gamma_*\mathcal F}(q)=\frac{5q}{(1-q)^2}.
+\]
+
+正則曲面上の純一次元層は Cohen--Macaulay であり，
+その全次数切断加群 $\Gamma_*\mathcal F$ は次元二の Cohen--Macaulay
+$P$-加群である
+\cite[Proposition 1.2, Theorem A]{Beauville2000}．
+ゆえに長さ一の最小自由解消を持つ．次数一生成と $h^0(\mathcal F(1))=5$ から，
+その形は
+\[
+ 0\longrightarrow\bigoplus_jP(-b_j)
+ \longrightarrow P(-1)^5\longrightarrow\Gamma_*\mathcal F
+ \longrightarrow0
+\]
+である．Hilbert 級数の比較により $\sum_jq^{b_j}=5q^2$ となるので，
+すべての $b_j$ は二であり，その個数は五である．層化して
+式~\eqref{eq:determinantal-sheaf-resolution} を得る．
+余核が一次元なので $M$ は一般点で可逆であり，$\det M\ne0$ である．
+
+層同型は全次数切断加群の同型を与え，最小自由解消へ持ち上がる．
+持ち上げの二つの選択の差は $P(-1)^5\to P(-2)^5$ という
+次数零の写像を経由するが，そのような非零写像は存在しない．
+従って解消の同型は一意で，定数行列 $g,h$ により与えられる．
+これは射を含めた同値を証明する．変数変換との両立性は余核の構成から従う．
+\end{proof}
+
+\begin{remark}[第一 net の支持条件]
+\label{rem:determinantal-sheaf-support}
+$\det M\ne0$ ならば，関係包含
+$\kk^5\to V_0\otimes V_1$ の単射性と $V_0$ への全支持は自動的である．
+ただし $M$ が三変数すべてを本質的に使うとは限らない．
+$V_1$ の全支持は，$M$ の成分である一次式が $P_1$ 全体を張るという
+追加の開条件であり，最小表示の一意性から層の条件としても意味を持つ．
+また completion の overlap・contraction の条件は依然として別に課す．
+\end{remark}
+
+\begin{corollary}[滑らかな場合と転置]
+\label{cor:determinantal-sheaf-smooth-dual}
+$C_M$ が被約なら，$\mathcal F_M$ は $C_M$ 上の階数一の torsion-free 層である．
+$C_M=C$ が滑らかなら，これは
+\[
+ \mathcal L\in\operatorname{Pic}^5(C)\setminus\Theta_C,
+ \qquad \Theta_C=\{\mathcal L:h^0(C,\mathcal L)>0\}
+\]
+という線束であり，$C$ と $\mathcal L$ が第一 net の完全なデータである．
+一般の $\det M\ne0$ に対して転置は
+\begin{equation}\label{eq:determinantal-sheaf-transpose}
+ \mathcal F_{M^t}\simeq
+ \mathcal Ext^1_{\mathbb P^2}(\mathcal F_M,\mathcal O(-3))
+\end{equation}
+に対応する．滑らかな場合は
+$\mathcal L\mapsto K_C\otimes\mathcal L^{-1}$ となる．
+\end{corollary}
+
+\begin{proof}
+各被約既約成分の一般点で，正則局所環の離散付値を使うと
+$\det M$ の位数は一である．行列の基本因子から余核の一般階数は一になる．
+さらに adjugate の恒等式により $\det M$ は余核を消すので，
+$\mathcal F_M$ は $C_M$ 上の層である．純性が torsion-free 性を与える．
+滑らかな曲線では torsion-free な階数一層は線束である．
+平面五次曲線の種数は六なので，$\chi(\mathcal L)=0$ は
+$\deg\mathcal L=5$ を意味する．Acyclic 性は $h^0(\mathcal L)=0$ と同値である．
+この滑らかな場合の対応は
+\cite[Propositions 3.1, 3.3]{Beauville2000} と一致する．
+
+式~\eqref{eq:determinantal-sheaf-resolution} を $\mathcal O(-3)$ で双対化すると，
+転置行列を微分とする同じ形の完全列が得られる．
+局所射影次元一と torsion 性から他の層 Ext は零であり，
+式~\eqref{eq:determinantal-sheaf-transpose} が従う．
+滑らかな場合の式は Cartier 因子の双対性
+$\mathcal Ext^1_{\mathbb P^2}(i_*\mathcal L,K_{\mathbb P^2})
+ \simeq i_*(\mathcal L^{-1}\otimes K_C)$ による．
+\end{proof}
+
+\begin{example}[非被約行列式で階数一に限定できないこと]
+\label{ex:determinantal-sheaf-nonreduced}
+\[
+ M=\operatorname{diag}(z_0,z_0,z_1,z_2,z_0+z_1+z_2)
+\]
+は三変数の全支持を持ち，行列式は
+$z_0^2z_1z_2(z_0+z_1+z_2)$ である．余核層は対応する四直線上の
+$\mathcal O_{\mathbb P^1}(-1)$ の直和であり，$z_0=0$ の直線に対応する
+項だけが二重に現れる．その直線の一般点では，二重直線上の自由階数一加群
+$A/(z_0^2)$ ではなく $(A/(z_0))^{\oplus2}$ となる．
+従って全域を扱うには，滑らかな曲線の線束という記述を，
+命題~\ref{prop:determinantal-acyclic-sheaf} の純層へ広げる必要がある．
+この行列が AS completion を持つとは主張しない．
+\end{example}
+
+\begin{corollary}[層データ上の有限 completion 問題]
+\label{cor:spectral-sheaf-finite-completions}
+式~\eqref{eq:determinantal-sheaf-conditions} の層を一つ固定すると，
+それを第一関係の余核層とする標準 AS completion の同型類は有限個である．
+従って $\det M\ne0$ の AS 分類は，この純層の空間のどの点に
+AS completion が存在するかと，その有限個の completion を決める問題へ還元される．
+左右 Noetherian 性はさらに別に判定する．
+\end{corollary}
+
+\begin{proof}
+命題~\ref{prop:determinantal-acyclic-sheaf} が第一関係を基底変換を除いて復元し，
+定理~\ref{thm:fixed-net-finite-completions} を適用できる．
+\end{proof}
+
+\subsection{恒等的に零の行列式の六つの次数型}
+
+\begin{proposition}[階数四境界の原始核次数]
+\label{prop:rank-four-net-kernel-degrees}
+$M$ を一般点で階数四の $5\times5$ 線型行列とし，
+非零の定数ベクトルからなる右核も左核も持たないとする．
+このとき，各成分に共通因子を持たない同次数の多項式ベクトル $u,v$ と
+非零斉次多項式 $h$ が存在して
+\begin{equation}\label{eq:rank-four-adjugate-factorization}
+ Mu=0,\qquad v^tM=0,\qquad
+ \operatorname{adj}(M)=h\,uv^t
+\end{equation}
+となる．$a=\deg u$，$b=\deg v$，$c=\deg h$ と置くと
+\[
+ a,b\geq1,\qquad c\geq0,\qquad a+b+c=4.
+\]
+従って $(a,b)$ は
+\begin{equation}\label{eq:rank-four-kernel-six-types}
+ (1,1),\ (1,2),\ (2,1),\ (1,3),\ (3,1),\ (2,2)
+\end{equation}
+のいずれかである．次数四小行列式の ideal は正確に
+\[
+ I_4(M)=(h)I(u)I(v)
+\]
+であり，階数三以下の射影 locus の台は
+$V(h)\cup V(I(u))\cup V(I(v))$ である．
+特に正次元の階数落ちの因子部分は $h$ により決まる．
+\end{proposition}
+
+\begin{proof}
+$Q=\operatorname{Frac}(P)$ とする．$Q$ 上の右核と左核はいずれも一次元である．
+$\operatorname{adj}(M)$ の非零列を取り，成分の最大公約数を除くと
+同次数の原始ベクトル $u$ を得る．$q\in Q$ について $qu$ の全成分が
+$P$ に入るなら，分母の各既約因子による付値を調べると $q\in P$ である．
+ゆえに $P$ 上の右核は $Pu$ であり，左核も同様に $Pv^t$ である．
+
+Adjugate の各列は $Pu$ に属するので，$\operatorname{adj}(M)=uw^t$
+と書ける．$\operatorname{adj}(M)M=0$ から $w^tM=0$ であり，
+$w=hv$，$h\in P\setminus\{0\}$ となる．斉次性から
+$a+b+c=4$ を得る．$a=0$ または $b=0$ なら非零の定数核が存在するため，
+仮定に反する．これで六つの次数型を得る．
+Adjugate の成分が符号付き四次小行列式なので，ideal の等式も従う．
+$u,v$ の原始性からその共通零点集合は $\mathbb P^2$ の因子を含まず，
+従って階数落ちの因子部分は $h$ のみに由来する．
+\end{proof}
+
+標準 AS 対象の第一関係は関係包含の単射性と因子の全支持を持つので，
+一般階数が四なら上の定数核に関する仮定を満たす．
+古典第一 net は $(a,b,c)=(2,2,0)$ で，両方の原始核が射影共通零点を持たない場合である．
+第~\ref{sec:net-geometry} 節の $M_{\mathrm{drop}}$ は
+\[
+ u=(z_2,-z_2,z_1,-z_0,0)^t,\quad
+ v=(z_0z_1,z_0z_2,z_1z_2,z_2^2,z_0^2-z_1^2)^t,\quad h=z_2
+\]
+を持つので，$(a,b,c)=(1,2,1)$ の具体例である．
+ただし同じ次数型でも基点を持つ場合を排除してはならず，
+また一般階数三以下の第一 net はこの命題の対象外である．
+従って完全性のためには，非零行列式の純層 locus，六つの階数四境界，
+一般階数三以下の境界をすべて調べる必要がある．
+この有限な分岐は第一関係の整理であり，各分岐の AS 性や空性の証明ではない．

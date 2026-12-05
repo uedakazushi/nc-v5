@@ -107,7 +107,8 @@ def check_operators(nu, title):
     print(title, ": exp/log, action conjugacy, three-factor identity checked over Q.")
 
 
-def gates(r, relation):
+def finite_gate_ranks(r, relation):
+    """Exact Schur and relative-rigidity ranks for any rank-18 input pair."""
     quotient = s.Matrix.hstack(*relation.T.nullspace()).T
     matrices = [r[list(range(j, 15, 3)), :] for j in range(3)]
     n = [quotient[:, 5*j:5*j+5] for j in range(3)]
@@ -130,6 +131,11 @@ def gates(r, relation):
                 unit[a, b] = 1
                 psi.append(s.Matrix(list(left * s.kronecker_product(matrices[j], unit) * right)))
     ranks = (matrix_rank(s.Matrix.hstack(*theta)), matrix_rank(s.Matrix.hstack(*psi)))
+    return ranks
+
+
+def gates(r, relation):
+    ranks = finite_gate_ranks(r, relation)
     assert ranks == (49, 26)
     return ranks
 

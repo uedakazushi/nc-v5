@@ -1,0 +1,220 @@
+% !TeX root = ../nc-v5.tex
+% 現行内容：2026-12-05 / v0.7
+\section{全ての第一関係上の有限候補空間}
+\label{sec:finite-candidate-space}
+
+本節では，固定第一関係についての有限性を，第一関係全体の上の一つの
+有限型空間へまとめる．得られるのは全 AS 対象を含む\emph{候補}の空間であり，
+全候補の AS 性を主張するものではない．この区別によって，完全分類の問題を
+候補の幾何，AS・Noetherian 認識，残る基底変換軌道の三つへ分けられる．
+基礎体は $\mathbb C$ とする．商の存在と一般点近傍での有限化には
+\cite[Tags 06PH, 0ACZ, 06LU]{StacksProject} の一般結果を用いる．
+以下の有限化の標準型への適用について，新規性の最終確認は未了である．
+
+\subsection{準有限かつ非分岐な候補空間}
+
+$A=V_0$，$B=V_1$，$U=V_2$ と書き，
+\[
+ X=\operatorname{Gr}(5,A\otimes B),\qquad
+ Y=\{(R,S)\in X\times\operatorname{Gr}(10,B\otimes U):
+       \dim((R\otimes U)\cap(A\otimes S))=7\}
+\]
+と置く．$Y$ には exact-rank の局所閉 scheme 構造を入れる．
+第~\ref{sec:jordanian-completion} 節の $\mathcal W_R$ を相対化し，
+\begin{equation}\label{eq:universal-rigid-schur-locus}
+ \mathcal W=\{(R,S)\in Y:
+    \operatorname{rank}\Theta_N=49,\quad
+    \operatorname{rank}\Psi_{R,N}=26\}
+\end{equation}
+と定める．商 $W=(B\otimes U)/S$ の局所的な frame を用いて
+$\Theta_N,\Psi_{R,N}$ を書くが，条件は frame に依存しない．
+Schur locus では $\Psi_{R,N}$ の核は $49$ 次元の軌道方向を含むので，
+その階数は高々 $26$ である．従って $\mathcal W$ は $Y$ の開部分であり，
+幾何学的 fiber は正確に $\mathcal W_R$ である．
+
+\begin{theorem}[全第一関係上の有限候補]
+\label{thm:universal-finite-candidates}
+$\operatorname{PGL}(U)$ は $\mathcal W$ 上自由に作用し，fppf 商
+\[
+ \mathcal C=\mathcal W/\operatorname{PGL}(U)
+\]
+は有限型の準分離な代数空間である．自然な射
+\begin{equation}\label{eq:candidate-first-net-map}
+ p:\mathcal C\longrightarrow X
+\end{equation}
+は準有限かつ非分岐である．その各幾何学的 fiber は有限被約 scheme であり，
+固定第一関係の rigid Schur completion の同型類を表す．
+
+支持条件を課した開部分を
+$\mathcal C^{\mathrm{inc}}=(\mathcal W\cap\mathcal I)/\operatorname{PGL}(U)$
+とする．全ての標準 AS completion は $\mathcal C^{\mathrm{inc}}$ に入り，
+添字付き AS 代数の同型類は，その中の AS 点に対する
+$\operatorname{GL}(A)\times\operatorname{GL}(B)$ の軌道と自然に対応する．
+\end{theorem}
+\begin{proof}
+自由性は幾何学的点だけでなく任意の基底上で確認する．
+商 $W$ を局所的に自明化すると，$\Theta_N$ の核は階数一の直和因子であり，
+恒等写像の組 $(1_U,1_W)$ が生成する．実際，この組はどの fiber でも非零で，
+階数 $49$ の条件から核全体を生成する．従って Kronecker 表現 $N$ の
+自己同型群 scheme は正確に diagonal な $\mathbb G_m$ である．
+$U$ の基底変換が $S$ を保てば $W$ 上の基底変換が一意に誘導されるため，
+$\operatorname{PGL}(U)$ における安定化群 scheme は自明である．
+PGL の元を GL の元へ持ち上げる操作は fppf 局所的に可能なので，
+これは任意の基底に関する自由性を与える．
+
+\cite[Tag 06PH]{StacksProject} により商は代数空間であり，
+$\mathcal W\to\mathcal C$ は $\operatorname{PGL}(U)$-torsor である．
+特にこれは滑らかな全射である．有限型性はこの全射に沿って降下する．
+商の対角射の引戻しは作用の relation
+\[
+ \operatorname{PGL}(U)\times\mathcal W
+       \longrightarrow\mathcal W\times\mathcal W
+\]
+であり，これは有限型，従って準コンパクトである．よって $\mathcal C$ は
+準分離である．$X$ は分離的なので $p$ も準分離である．
+
+補題~\ref{lem:completion-finite-gates} によって，任意の代数閉拡大体上で
+$\mathcal W_R$ は有限個の自由な $\operatorname{PGL}(U)$ 開軌道の非交和である．
+各軌道は滑らかであり，fiber の接空間次元も $24$ だから，その fiber に
+余分な冪零構造はない．商と基底変換の可換性から
+$\mathcal C_R$ は有限個の被約点の非交和となる．従って $p$ は準有限である．
+また相対微分 $\Omega_{\mathcal C/X}$ の全幾何学的 fiber が零なので，
+有限型性と Nakayama の補題から $\Omega_{\mathcal C/X}=0$ である．
+これは $p$ の非分岐性を与える．
+
+$\mathcal I$ の支持条件は不変な開条件なので，その商も開部分となる．
+AS completion が $\mathcal W$ に入ることは
+命題~\ref{prop:completion-module-rigid} による．
+最後の軌道対応は定理~\ref{thm:global-pair-classification} で
+$\operatorname{GL}(U)$ の作用を先に割ったものである．
+\end{proof}
+
+この定理は $p$ の大域的な有限性や分離性を主張しない．
+また $\mathcal C$ は strict な AS 代数の自己同型まで記録する moduli stack ではない．
+商に普遍的な五次元ベクトル束や普遍 thread が降下することも仮定していない．
+必要な乗法と Serre 複体は torsor 上，またはその局所表示上で扱う．
+
+\subsection{全候補点における二十三方程式}
+
+古典・Jordanian 点で行った消去は，相対剛性を持つ全ての候補に適用できる．
+
+\begin{proposition}[一様な \'etale 局所表示]
+\label{prop:all-candidates-twenty-three-equations}
+$c\in\mathcal C(\mathbb C)$ とし，$R=p(c)$ とする．$X$ の $R$ を含む
+affine chart $X_0$ を取り，必要なら縮小すると，次を満たす diagram が存在する：
+\[
+ Z\lhook\joinrel\longrightarrow T\longrightarrow X_0,
+ \qquad Z\longrightarrow\mathcal C.
+\]
+ここで $T\to X_0$ は \'etale，$Z\to\mathcal C$ も $c$ の上に点を持つ
+\'etale 射であり，$Z\subset T$ は二十三個の正則関数の消滅で定まる．
+この表示は非被約 scheme 構造も保持する．二十三関数が正則列をなすとは主張しない．
+\end{proposition}
+\begin{proof}
+$X_0\simeq\mathbb A^{50}$ の座標で第一関係の包含行列 $M(R)$ を表示し，
+第二の商の frame を選んで $N$ を $75$ 個の係数で表す．
+第二 net の基底変換群は
+\[
+ H=(\operatorname{GL}(U)\times\operatorname{GL}_5)/\mathbb G_m
+\]
+であり，Schur 点における軌道次元は $49$ である．
+$N$ の frame を加えた $\mathcal W$ を $H$ で割ることは，先に
+$\operatorname{GL}_5$ で商 $W$ の frame を忘れ，次に
+$\operatorname{PGL}(U)$ で割ることと同じなので，その商は $\mathcal C$ である．
+代表 $N_*$ でこの軌道に横断する $26$ 次元の affine 線型 slice
+$L=N_*+L_0$ を取る．群作用
+$H\times L\to\operatorname{Hom}(B\otimes U,\mathbb C^5)$ は
+$(1,N_*)$ で微分が同型なので，その点の近傍で \'etale である．
+第一 net の座標を付け加えた同じ写像も \'etale である．
+
+$\Phi(M,N)$ の可逆な $18\times18$ minor を選び，Schur 補行列の
+$49$ 成分を $F_1,\ldots,F_{49}$ とする．
+これらは minor を可逆にした開集合上の正則関数である．
+式~\eqref{eq:universal-rigid-schur-locus} により，$N$ 方向の微分の
+核は正確に $49$ 次元の軌道方向である．従って $L_0$ 上の微分の階数は
+$26$ であり，$F_a$ のうち $26$ 個を選ぶとその $L$ 座標に関する
+Jacobian が可逆になる．添字を並べ替えてこれを $F_1,\ldots,F_{26}$ とする．
+
+$X_0\times L$ 内で $F_1=\cdots=F_{26}=0$ と置き，Jacobian が
+可逆な開部分を $T$ とする．Jacobian 判定から $T\to X_0$ は \'etale である．
+その上で残る $F_{27},\ldots,F_{49}$ を零とし，Schur・剛性の開条件を
+保つ近傍へ縮小したものを $Z$ とする．必要なら $T$ 自体を同じ開集合へ
+縮小すれば $Z\subset T$ は閉部分 scheme である．
+
+群作用による \'etale slice は full exact-rank locus への基底変換でも
+\'etale のままである．$H$-torsor を介して降下すると
+$Z\to\mathcal C$ が \'etale であることが従う．この操作は方程式の ideal を
+そのまま使い，radical を取らない．よって冪零情報を失わない．
+\end{proof}
+
+古典第一関係の基底変換軌道に横断する $21$ 次元 slice へさらに制限すれば，
+定理~\ref{thm:net-completion-elimination} の二十一変数・二十三方程式を回収する．
+古典点以外における第一 net の軌道次元は同じとは限らないので，
+一般点については $50$ 次元の Grassmannian chart を基底としている．
+
+\subsection{被約な基底の層別化と一様有限上界}
+
+\begin{corollary}[有限 \'etale な候補被覆による層別化]
+\label{cor:candidate-finite-etale-strata}
+$X$ は有限個の被約な局所閉部分 scheme $X_\alpha$ に層別化でき，
+各基底変換
+\[
+ \mathcal C\times_X X_\alpha\longrightarrow X_\alpha
+\]
+は有限 \'etale となる．必要なら層別化を細かくすることでその次数
+$n_\alpha$ は各層上一定となる．従って rigid Schur completion の個数は
+第一 net の構成可能関数であり，全第一 net 上で一様に有限である．
+特に，標準 AS completion の個数も一様な有限上界を持つ．
+
+同じ結論は $\mathcal C^{\mathrm{inc}}$ についても成立する．
+ただし層，次数，および一様上界の具体的な列挙は本稿では行っていない．
+\end{corollary}
+\begin{proof}
+任意の被約な既約閉部分 scheme $Z\subset X$ とその一般点 $\eta$ を取る．
+射 $\mathcal C_Z\to Z$ は準分離な有限型射で，$\eta$ 上の fiber は有限である．
+\cite[Tag 0ACZ]{StacksProject} により，ある空でない開部分
+$Z_0\subset Z$ 上でこの射は有限となる．これは大域的な有限性を
+仮定する操作ではない．有限射は scheme で表現可能なので，generic flatness により
+$Z_0$ をさらに縮小し，有限局所自由にできる．非分岐性は基底変換で保たれるから，
+有限型・平坦・非分岐の判定
+\cite[Tag 06LU]{StacksProject} によって有限 \'etale である．
+
+$X$ の各既約成分の一般点でこの操作を行い，交わりを除いて互いに交わらない
+開層を取る．補集合に被約構造を入れて繰り返すと，次元が真に減少するので
+有限回で終わる．有限 \'etale 射の次数は局所一定であり，各層は Noetherian
+かつ準コンパクトなので，さらに有限個の層へ分けて次数を一定にできる．
+その有限個の次数の最大値が求める上界である．
+$\mathcal C^{\mathrm{inc}}\to X$ も同じ性質を持つため，同じ証明を適用できる．
+\end{proof}
+
+この層別化は候補の\emph{幾何学的点}とその有限な動きを調べるためのものであり，
+非被約な大域空間を復元するものではない．例えば
+$\operatorname{Spec}\mathbb C[x]/(x^2)\to\mathbb A^1$ は非分岐な閉埋込みであり，
+被約な層 $\{0\}$ とその補集合へ制限すると有限 \'etale になるが，
+元の始域は非被約である．従って，この系から古典点の非被約な
+Jacobi hull を捨てたり，$\mathcal C$ 全体の被約性を結論したりしてはならない．
+同じ理由で，層ごとの有限 \'etale 性は，元の $p$ の平坦性や
+\'etale 性の主張ではない．
+
+\begin{proposition}[固定 fiber における Serre 判定の有限性]
+\label{prop:fixed-net-serre-termination}
+任意の固定第一 net $R$ に対し，ある整数 $m(R)$ が存在して，
+$\mathcal C_R^{\mathrm{inc}}$ の候補が AS であることは，
+最初の $m(R)$ 回の inverse Serre 判定を全て満たすことと同値である．
+これは $m(R)$ の実効的上界や，全第一 net に共通する有限回数を与えるものではない．
+左右 Noetherian 性もこの判定に含めない．
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:as-countable-open-tests} の $U_m$ は
+$\operatorname{PGL}(U)$ に不変なので，候補空間上の開条件として降下する．
+有限集合 $\mathcal C_R^{\mathrm{inc}}$ の各非 AS 点は，ある有限回の Serre 判定で
+除外される．非 AS 点がなければ $m(R)=1$ とし，そうでなければ各点を初めて
+除外する回数の最大値を取る．すると全ての非 AS 点を除外し，全 AS 点を残す．
+\end{proof}
+
+候補が $n$ 個なら厳密な減少の回数は高々 $n$ であるが，
+判定の第 $n$ 段階までに全ての減少が起こるとは限らない．
+従って「候補の個数に一様上界がある」ことを「Serre 判定が一様な有限段階で
+停止する」ことへ読み替えない．完全分類には，実際の候補被覆を決定し，
+AS 性を全次数で保証する構成または有効な伝播定理を得て，
+左右 Noetherian 性と残る第一 net の基底変換軌道を決める必要がある．

@@ -1,7 +1,9 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.6。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.7。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
+完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
+古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
 
 ## 1. 添字・双対・変形の規約
 
@@ -70,6 +72,22 @@ Jordanian側も相対逆twistにより同じ一意性を持つ。一般netの存
 SをGrassmannianの点として保持した軌道次元24と、Nの商基底を含む軌道次元49を区別する。
 一般第一関係で同じ二条件がAS性に十分かは証明していない。
 
+`finite_candidate_space.tex` はこの有限性を全第一net上の一つの候補空間にする。
+`X=Gr(5,15)`、rank18のincidence内のrigid Schur locusをWとすると、
+任意の基底上でもPGL5の安定化群schemeは自明であり、
+`C=W/PGL5→X` は有限型・準分離・準有限・非分岐の代数空間となる
+（`thm:universal-finite-candidates`）。支持条件を課した部分空間が全AS対象を含む。
+各候補は50次元第一net chartのétale近傍上の23正則関数で記述できる
+（`prop:all-candidates-twenty-three-equations`）。これは23式が独立な正則列であるという主張ではない。
+被約なXを有限個の局所閉層に分けると候補空間の制限は有限étaleとなり、
+候補数は構成可能かつ一様に有限である（`cor:candidate-finite-etale-strata`）。
+具体的な層と次数・上界は未列挙であり、C全体の有限性・平坦性・被約性は結論していない。
+
+固定Rでは有限候補の各非AS点があるSerre判定で脱落するため、ある有限段m(R)でAS候補が確定する
+（`prop:fixed-net-serre-termination`）。これは存在論的な停止であり、
+計算中に停止を認識する方法や、一様な段数上界は与えない。
+候補数の上界は厳密な減少の回数を抑えるだけで、最後の脱落までの待ち時間を抑えない。
+
 古典第一net自体にも有限認識がある（`net_geometry.tex`）。
 `det M=0` の21係数と、全四次minorの係数行列 `C4(M):15×25` のrank15が必要十分。
 これによりP2全体でrank4となり、核・余核直線束からArtin Gorenstein環の
@@ -79,6 +97,32 @@ Hilbert関数(1,3,1)の非退化な積と最小分解の一意性が古典netを
 `prop:constant-rank-four-net`, `cor:classical-net-finite-recognition` を参照。
 `check_net_geometry.py` のM_dropはdet恒等零・一般rank4だがrank≤3へ落ち、
 C4のrankは10である。det恒等零だけでは古典netとは認識できず、この例のAS completionは未確認。
+
+### 第一netの層別化に保持するデータ
+
+`determinantal_sheaves.tex` の `prop:determinantal-acyclic-sheaf` は、
+det M≠0の5次正方線型行列を、P2上の純1次元層Fで
+`χ(F(t))=5t, H0(F)=H1(F)=0` となるものに対応させる。
+左右の定数基底変換と層の同型を合わせるとgroupoidの同値であり、
+最小分解は `0→O(-2)^5→O(-1)^5→F→0`。
+これはBeauvilleの既知の線型行列式表示の理論の適用である。
+曲線はFitting idealで記録し、detの零集合を被約化しない。
+滑らかな五次曲線Cでは `F=i_*L, L∈Pic^5(C)∖Theta`、
+転置は `L↦K_C⊗L^{-1}` となる。特異・可約・非被約曲線も純層の記述に含む。
+非被約曲線では一般rank1とは限らず、
+`diag(z0,z0,z1,z2,z0+z1+z2)` の層は反復する直線上で一般rank2である。
+netの三変数全支持と残りのincidence条件を別に課す必要があり、
+この層条件だけでAS性は保証されない。
+
+det M=0で一般rank4の場合、定数の左右kernelがないという支持条件の下で
+`adj M=h u v^t`、原始kernelベクトルの次数a,bは正、`a+b+deg h=4` となる
+（`prop:rank-four-net-kernel-degrees`）。
+次数型は `(1,1),(1,2),(2,1),(1,3),(3,1),(2,2)` の六つである。
+hはrank≤3への因子的退化を記録し、u,vの基点も別に残る。
+古典一定rank4型は `(a,b,deg h)=(2,2,0)` で両kernelが基点を持たない場合であり、
+次数条件だけでは足りない。M_dropは型 `(1,2,1)` でh=z2である。
+一般rank≤3の層はこの議論に含まれず、全分類の独立した未処理部分となる。
+この分岐ごとに有限候補被覆の存在・次数・退化を求めることが次の具体的な入口である。
 
 ## 3. 形式分類と局所AS族・実際の複素繊維
 
@@ -127,11 +171,33 @@ affine quotient q:W→W//G_sの古典fiberについて、
 非定数斉次不変式の次数は中心作用から105の倍数なので、低次数の実装済み判定とは扱わない。
 具体的な一径数群による古典点への極限があれば、不変式の全計算を経ずに適用できる。
 
-F_clと113次元成分の交わりは古典点で局所次元104以上となる一方、
-F_cl内のJordanian閉包の部分は次元103以下である。
-従ってこの有限な代数的十分条件で認識される実際のAS点は、古典・Jordanian以外も含む
-（`cor:classical-git-fiber-grassmann`）。fiberの正確な次元・成分数・全軌道は未決。
-この存在をPoisson nullconeの三成分との同定から推論してはいない。
+古典GIT fiber全体は `equivariant_germ.tex` により非標準的なG_s同変scheme同型
+`F_cl≅G_s×^H N_J` を持つ（`thm:classical-git-fiber-algebraic`）。
+ここで `H=Stab_Gs(w_cl)=PGL2×mu5`、mu5は全tensor空間に自明に作用し、
+N_Jは自然Jacobi schemeの原点と同じ不変式値を持つscheme-theoretic nullconeである。
+Schlessingerのhull一意性に、線型簡約群作用の形式的共役、固定点での不変式と完備化、
+Lunaの強いétale sliceを加えて比較する。商が一点で固定点を持つ有限型代数は
+その完備環の群作用に関する局所有限部分として復元できるため、同変な形式比較がここでは代数化する。
+任意の形式AS族や任意の形式級数の代数化をこの補題から結論しない。
+
+被約fiberの既約成分は正確に四つで、次元は107,107,107,103
+（`thm:classical-git-fiber-four-components`）。
+最初の三つはGrassmann nullconeのvanishing型(1,6),(2,5),(3,4)に対応し、
+最後はJordanian103次元軌道の閉包である。全成分が古典101次元閉軌道を含む。
+さらにF_cl内のGL各因子の積による同値はG_s同値と一致する。
+古典商値を保つscalarはmu105で、G_sの中心に吸収できるためである。
+従ってこのfiberから得られるindexed AS同型類はN_JのPGL2軌道と全単射で対応する
+（`cor:classical-fiber-indexed-classification`）。strictな自己同型group全体の同定ではない。
+これは古典・Jordanian以外の実際のNoetherian AS族を含む分類であるが、全AS locusの分類ではない。
+
+さらに `thm:classical-fiber-normal-forms` が、このfiberの全indexed同型類を
+古典一型・非零Jordanian一型と、非零Grassmann側の九つの互いに交わらない族に分類する。
+九族は三つのA3、二つのA2/μ2（重み(0,1)と(1,1)）、二つのA1/μ3、二つの一点からなる。
+標準形は唯一の不安定点をy=0へ移し、多項式pencilをmonicにしてtranslationとscalarを正規化して得る。
+各行の係数と残余有限群の作用は本文の表を参照する。二つの一点は別々の同型類だが、
+孤立した連結成分という意味ではなく、異なる族の閉包は境界で交わり得る。
+これは一つの非標準的模型同型を固定した後の完全な軌道パラメーターであり、
+各係数から525個のtensor係数を出す明示公式やmoduli stack全体の同定ではない。
 
 Grassmann側の実際の量子化の存在は、形式解と関数体の段階を越えている。
 一方、一般の不変式値に対するAS性、全Koszul/noetherian locusの有限認識、
@@ -232,7 +298,8 @@ ELOのtails theoremにより無標識のqgr・導来圏も古典圏と非同値�
 横断曲面は `Spec C[x²,xy,y²]`、Jordanianの連結SL安定化群はGa。
 GL軌道閉包の半安定部分も古典・Jordanianの二軌道だけである
 （`thm:jordanian-semistable-boundary`）。残る境界問題は不安定AS点の有無。
-有限成分群の作用そのものは分類していない。
+古典点の全安定化群は `PGL2×mu5` と決定しており、mu5の作用は自明である
+（`lem:classical-full-stabilizer`）。これはJordanianの全安定化群そのものを同じ群とする主張ではない。
 
 同じV5数値型の有限incidenceにも、全支持を保つ非AS境界がある
 （`serre_obstruction.tex`, `prop:classical-incidence-non-as-boundary`）。
@@ -259,6 +326,9 @@ V5型の不安定AS境界を排除するには、全巡回の二次性とKoszul�
 
 証明の正本は主稿の `surface_ambient.tex`、`surface_poisson.tex`、`surface_quantization.tex`、`surface_section_ring.tex`。
 ここでは再開に必要な選択、比較、未解決の核心をまとめる。
+全AS対象が滑らかな古典切断を保つCartier変形を持つという必要性は未証明であり、
+非零Jordanian方向には滑らかな古典Poisson超平面がない。
+従ってこの構成は完全分類を支える補助経路とし、全netを覆う§2の候補空間の解析を優先する。
 
 ### 固定するデータと解決した範囲
 
@@ -307,7 +377,7 @@ S上ではD_eの制限は半分ではなく曲面のmodular場そのものであ
 これらの符号・Jacobi・中心性は `check_surface_extensions.py` が任意関数g,uに対する微分恒等式として検算する。
 二つのpencil切断を同時に全次数の量子中心元として持ち上げることは、上の一つのcentral商定理からはまだ従わない。
 
-### 次に取り出す有限データ
+### 補助経路で必要となる有限データ
 
 ambientのArtin変形は既存のhelix/thread比較から標準AS型に対応するが、
 曲面の商と可逆両側idealの作用を四頂点threadへ明示的に運ぶことが次の課題である。
@@ -355,9 +425,10 @@ Poisson拡張の一意性は固定したS⊂Xについての主張であり、am
 （`cor:three-derived-types`）。Grassmann成分の異なる一般点同士について、
 標識を忘れた圏の同値や導来同値をこれだけで分類できるわけではない。
 
-大きいGrassmann側の候補入力はF6内の二次元pencil。
-Beauvilleの行列式表示は平面五次曲線Cとdegree5のH0=0の線束Lを含むため、
-detだけから一般netを復元しない。AS条件がLと残りの関係を決めるかを調べる。
+大きいGrassmann側の半古典的入力はF6内の二次元pencil。
+実際の第一netのdet≠0域は§2の純層Fで扱い、滑らかな五次曲線上ではdegree5の線束を保持する。
+古典GIT fiber内では以下のnullconeと実際のAS軌道の対応があるが、
+任意のpencilと任意の商fiberを同じ方法で量子化できるとはまだ証明していない。
 古典netのqはprojected Veroneseを与え、IKTTの既知記述と比較できる。
 
 二つの二元六次形式のBezout写像Bは `∧²F6 ≃ Sym⁵F2` を与える。
@@ -386,7 +457,9 @@ pencilのpでのvanishing sequenceをa<bとすると、Wrの重複度はa+b−1�
 Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一般のvanishing sequenceは
 (1,6),(2,5),(3,4)。不安定性を与えるpは一意である。
 固定pのSchubert varietyは余次元6・次元4で、pを動かす射影的incidenceは次元5となる。
-これらはPoisson表現のSL2に対する主張であり、実際のtensorのG_s商fiberと同一視していない。
+これらの三成分は `equivariant_germ.tex` の代数的模型を通じて、
+古典tensorのG_s商fiberの107次元三成分に対応する。conic錐の二次元成分は103次元成分を与える。
+この対応は固定した古典商fiber内の主張であり、全tensorの商や全AS成分を同定するものではない。
 
 固定pで六重根を課すschemeのcycle multiplicityは、Schubert形(5,1),(4,2),(3,3)に対して5,9,5。
 一般の十次式ℓ⁶h4（h4はsquarefreeでℓと互いに素）には、各型1,3,2個、計6個のpencilがあり、
@@ -397,32 +470,41 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 
 ## 8. 次の着手と避けるべき飛躍
 
-1. **曲面からのcentral拡大の明示化。** §6の形式的存在を入力に、Cの有限な生成元・関係、
-   曲面の制限偏極と所与のquantum anticanonicalの一致、pencilの二つの量子中心元の同時持上げを調べる。
-   次に対を保つ代数化と、古典点から離れた曲面の実現へ進む。形式的存在を実複素繊維の構成と混同しない。
-2. **一般第一関係での有限AS認識。** 標準AS性は39次元threadの3-RI性と同値である。
-   `F=ν^{-1}[3]` の全反復を有限回の条件へ縮める問題は一般Rで残る。
+1. **全第一netの有限候補被覆を具体化する。** det≠0の純層、det=0・一般rank4の六次数型、
+   一般rank≤3に分ける。既知の古典一定rank4型と非零Jordanian型を先に確定し、
+   各残余層でrank18 incidenceとrank49/26を解いて候補の存在・個数・退化を求める。
+   被覆の層別化の存在定理を、実際の層と次数の列挙で置き換えることが第一目標である。
+   有理数の候補R,Sは `scripts/analyze_candidate.py` に渡し、
+   支持、巡回次数3–5の二次性と第一Serre条件を必要な範囲で厳密に確認する。
+   一般候補の有限条件通過をAS証明としない。
+2. **一般第一関係での全次数AS認識。** 標準AS性は39次元threadの3-RI性と同値である。
+   `F=ν^{-1}[3]` の全反復を有効な有限回の条件へ縮める問題は一般Rで残る。
+   各固定fiberには有限停止段m(R)が存在するが、一様・実効的上界は未証明である。
    最初の全双対Koszul複体は階数(179,1429,1801)、最終cokernel1097を要求する。
    その末端cornerは1→25→50→49で、Ext¹=End_C(M)/C、Ext²=Ext_C¹(M,M)である。
-   古典・Jordanian第一関係では、その階数1/24/26だけでASかつNoetherianと判定できる
-   （`cor:two-net-finite-serre-recognition`）。一般Rでは必要条件として使い、十分性は仮定しない。
-   `Π4(B)` のNoetherian性は一般には別条件であり、78次元双対は `Triv4(B!)`。
+   古典・Jordanian第一関係ではrank1/24/26がASかつNoetherian性と同値
+   （`cor:two-net-finite-serre-recognition`）だが、一般Rでは必要条件として使う。
+   `Π4(B)` のNoetherian性は別条件であり、78次元双対は `Triv4(B!)`。
    二次PBW表示は中央三矢に対する合計5・10の三つ組の内積を7にできないため不可能。
-   高次Gröbner基底・古典随伴次数付きfiltration・幾何学的復元は引き続き候補となる。
-   正のrankベクトル(1,2,3,1)により3-RFは排除できるが、Euler行列のunipotenceだけでは
-   cohomology次数間の相殺を排除できず、3-hereditaryも全反復条件である。
-3. **有限十分条件の具体化と不安定境界。** 古典GIT fiberでのAS/noetherian性は全点で成立する。
-   不変式生成元は未計算で、次数は105の倍数である。古典点への一径数群による退化と、
-   必要な不変式の部分系の計算を具体的な入口とする。
-   不安定境界の既知w_badは二次性を失うので、全巡回二次性を保つ境界の探索を続ける。
+   高次Gröbner基底、古典随伴次数付きfiltration、geometric helixの復元、
+   またはSerre完全性を全反復へ伝播する補題を具体的候補ごとに探す。
+   正のrankベクトル(1,2,3,1)は3-RFを排除するが、Euler行列のunipotenceは
+   cohomology次数間の相殺を排除せず、3-hereditaryも全反復条件である。
+3. **古典GIT fiberの模型を明示的な関係式へ運ぶ。** `G_s×^H N_J` によるscheme模型、
+   四成分、indexed同型類の九標準形族と古典・Jordanian二型による分類は確保された。
+   この非標準的同型を具体的tensor座標へ写す公式と、他の商fiberでのAS性を次に調べる。
+   不変式生成元は未計算で次数は105の倍数である。具体的な一径数群による古典点への退化も
+   十分条件の実用的な入口として保つ。全ASが古典商fiberに属するとは仮定しない。
+4. **未処理の境界と完全性。** 不安定境界の既知w_badは二次性を失うため、
+   全巡回二次性・Koszul完全性を保つ境界を別に扱う。
    もし別の不安定AS点があれば、その第一関係は古典型でもJordanian型でもない。
-4. **一般netと八次元の幾何。** det恒等零とC4のrank15で古典netを認識し、残る第一関係の
-   有限個のrigid completionを列挙する。detだけから一般netを復元しない。
-   半古典的な候補は逆Bezout補正と次数42のWronski写像で整理し、実際の関係式への構成を探す。
-   Poisson nullconeの三成分・六重根fiberを実際のテンソルの成分数や軌道へ直結させない。
-5. **全体の成分・標識忘却・先行性。** 古典点を通らないAS成分、Grassmann成分内の
-   無標識Abel圏・導来圏の同値は未分類。indexed同型、trace、Zhang twist、helix mutationを区別する。
-   全次数形式モデルと実際のtensorとの座標変換を具体化し、既知一般理論と本稿の帰結を分けて公表の中心を確定する。
+   古典点を通らない成分、一般rank≤3、rank4の基点・因子退化を覆う必要がある。
+   Wronskiの次数42と六重根の局所長5,9,5を全量子化空間の被覆次数やnullconeのscheme重複度としない。
+5. **補助構成・標識忘却・先行性。** §6の形式Cartier拡張は、全分類の必要性や候補の構成を
+   短縮できる場面で使う。quantum Serre偏極との一致、二つの量子中心元の同時持上げ、
+   対の代数化は残る。Grassmann成分内の無標識Abel圏・導来圏の全同値関係も未分類である。
+   indexed同型、trace、Zhang twist、helix mutationを区別し、
+   既知一般理論と本稿の具体的帰結の先行性を確認して公表の中心を確定する。
 
 ## 9. 定義・先行性・依存
 
@@ -436,7 +518,13 @@ Euler degree40の内在的minifoldとの比較は標準threadの存在を含む�
 Borel不動点定理、Artin近似、stable noetherian性、一定階数netの分類、Wronski写像の
 有限平坦性・次数・重根のSchubert幾何は既知。
 本稿の具体的な適用、全係数計算、有限不変量、局所det座標、全radical、成分・HH、
-固定第一関係の全分類と有限Serre認識、古典GIT fiberの正則性について、先行性の網羅的確認は未了である。
+固定第一関係の全分類と有限Serre認識、全第一関係上の有限候補空間、
+古典GIT fiberの同変代数的模型・四成分・全軌道の標準形について、先行性の網羅的確認は未了である。
+Beauvilleの層と線型表示の対応そのものを新結果とはしない。
 Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較したが、
 本稿の道順序に必要なgaugeを明示し、作用の持上げ・通常Schur性・相対剛性を自己完結に証明した。
 他研究の未公表定理を証明の入力にはしていない。[文献確認](literature.md) を参照。
+
+今回、新しい有限候補空間・純層対応・同変模型の論理を点検し、計算で扱える個別行列・係数は再現資産へ分けた。
+原稿の全証明を今回すべて独立に再検証したという意味ではなく、形式証明器による検証も行っていない。
+計算・組版・保存の実施状態は [再現手順](../docs/reproduction.md) と研究方針で区別する。
