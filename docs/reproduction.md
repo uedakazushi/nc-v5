@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.31。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.32。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.32 では `python scripts/check_smooth_image_family.py` を実行し、偏差の像を固定する族の境界六例で、交換子の像と接合写像の階数を有理数上で照合した。固有値の重なり、特異な二次元 block、商の非巡回性を含む。一般の全排除は主稿の定理 `thm:smooth-quotient-no-rigid-completion` による。
+LuaLaTeX/latexmk は終了コード0で、240頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.31 では `python scripts/check_smooth_two_nontangent_lines.py` を実行し、二次元・三次元の巡回 Jordan 型の組合せ六例で、Sylvester 方程式と接合写像の階数五を有理数上で確認した。全境界への階数上界と剛性による排除は主稿の定理 `thm:smooth-two-nontangent-lines-exclusion` で証明する。
 LuaLaTeX/latexmk は終了コード0で、238頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。

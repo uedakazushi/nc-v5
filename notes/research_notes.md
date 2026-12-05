@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.31。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.32。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -200,7 +200,7 @@ K部分表現は内在的に一意なので、拡大の全群作用による分�
 
 合計43個のパラメータを持たない型・3一変数族・1二変数族。
 連続族の有限同一視は本文に明記し、有限型が他の族の閉包で孤立するとは主張しない。
-scalar商2型と交差商6型は全排除され、核次数 (1,2) は全排除。二重直線商・分裂商の三型と非分裂二直線商の一型と全対角作用の八型も排除し、AS第一net候補は23型と上記連続族となる。
+scalar商2型と交差商6型は全排除され、核次数 (1,2) は全排除。二重直線商・分裂商の三型と非分裂二直線商の一型と全対角作用の八型も排除し、さらに滑らかな商の5型・1一変数族・1二変数族を全排除し、AS第一net候補は18型と2一変数族となる。
 核次数(1,2)はscalar2型と、非分裂商の
 `(0,u³),(0,u²w),(0,uw²),(0,uw(w−u)),(v²,0),(vw,0)` の6型だけ。
 残る(1,3)は35型と3一変数族・1二変数族である。転置で左線型核も尽くす。
@@ -297,7 +297,9 @@ smooth商では基点の dual conic 上・外の二軌道とも商 block の階�
 二次元間の可逆 block を縮約し、最高二変数の表示の全例外曲線を処理する。
 三次元重みは75支持で Euler 形式1。15支持は一般点で非Schur、60支持は開軌道代表の階数・剛性で排除する。
 
-定理 `thm:smooth-two-nontangent-lines-exclusion` は非接線因子が二本ある場合を重複度込みで全排除する。残る五直線配置では少なくとも四本が接線で、重複直線は接線に限る。非零固有空間で偏差の階数を使い切るときの分解と、二次元・三次元の巡回族上での接合階数上界の閉性を用いる。
+定理 `thm:smooth-quotient-no-rigid-completion` により滑らかな商は全排除。
+偏差の像二次元を不変として固定し、$[A,R]$ の像直線を巡回基底で正規化すると、固有値の重なりと商の非巡回性を許す22次元族になる。接合写像の階数上界を閉性で延長し、第一方向で剛なら第二方向に少なくとも二次元の変形を構成する。
+定理 `thm:smooth-two-nontangent-lines-exclusion` は非接線因子が二本ある場合を重複度込みで全排除する。その段階で残る五直線配置では少なくとも四本が接線で、重複直線は接線に限る。非零固有空間で偏差の階数を使い切るときの分解と、二次元・三次元の巡回族上での接合階数上界の閉性を用いる。
 定理 `thm:smooth-rank-one-product-full-exclusion` は第一・第二両方向の剛性を用い、Jordan 境界を含む積の偏差階数一の枝を全排除する。残る条件は交換子階数一・積の偏差階数二・接合写像零であり、第二行列式は五直線の積で少なくとも三本が接線となる（`cor:smooth-second-determinant-line-arrangement`）。
 smooth 商の rank 一摂動では `lem:smooth-rankone-primary-cyclic` により A は巡回的で、各 primary 部分で r または s が巡回的である。
 `prop:smooth-rankone-repeated-lines` は行列式の重複度を最大非零モーメントから求め、それ以外の残余因子が被約であることを示す。
@@ -938,7 +940,7 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 | det=0境界の排除と残る五型 | `cor:first-net-generic-rank-at-least-four`、`cor:first-net-five-kernel-types`。Atkinson–Lloyd/Atkinsonの分類を適用して一般rank≤3を排除し、直和分解により(1,1)も排除。残る核次数は `(1,2),(2,1),(1,3),(3,1),(2,2)`。線型右核は3+2 blockとなりhはquotient conicを割る。 |
 | 線型原始右核を持つ全Schur第一net | `thm:linear-kernel-first-net-classification`。商五型、Ext次元6と全群作用から43型・3つの一変数族・1つの二変数族に全分類。Jordan8、分裂10、非分裂二直線18＋2族、smooth conicは二元五次式。重複根も含む五点divisorがrank-drop schemeとなる。AS補完の分類とは区別する。 |
 | scalar商を持つ線型核型の全排除 | `prop:scalar-quotient-two-orbits`、`thm:scalar-quotient-no-rigid-completion`。Q=ell I2のSchur拡大は基点なし・共通一次因子付きの二軌道で、両軌道ともrigid Schur/AS completionを持たない。後者は追加導分v∂uで第二detを零へ限定し、前者の原始核分類に戻して全排除。 |
-| 核次数 (1,2) の全排除 | `thm:cross-five-no-rigid-completion`、`thm:cross-last-no-rigid-completion`、`cor:linear-kernel-as-candidate-list`。非分裂二直線商の六型と scalar 商の二型を排除し、後続の十二型の排除も合わせ、線型核候補は (1,3) の23型・3一変数族・1二変数族。 |
+| 核次数 (1,2) の全排除 | `thm:cross-five-no-rigid-completion`、`thm:cross-last-no-rigid-completion`、`cor:linear-kernel-as-candidate-list`。非分裂二直線商の六型と scalar 商の二型を排除し、後続の十七型と滑らかな商の連続族の排除も合わせ、線型核候補は (1,3) の18型・2一変数族。 |
 | 拡大方向の剛性とsmooth商の行列式制約 | `prop:linear-kernel-extension-tangent-obstruction`、`thm:smooth-rigid-determinant-nonreduced`。rank(dδ)=6−dimEnd(Q)が第一方向剛性に必要。smooth商は全ての単純非零スペクトルでΨ_N≤24となり、第二行列式が非零なら非被約であることが必要。全支持・Cauchy型・双対conic因子を処理した。恒等零と非被約の枝は未判定。 |
 | 基点付き交代netの全completion排除 | `thm:cycle-no-rigid-completion`。M_cycのrigid Schur/AS completionは不存在。非零detを排除後、primitive kernelとstabilizerから候補を転置・交換を除き四つに尽くし、Φ18/19/20/22・唯一18でΨ20から全排除。二次Frobenius completionは存在する。 |
 | M_dropの全rigid Schur completion排除 | `thm:mdrop-no-rigid-completion`。非零detを二直線の四重複度型へ限定後、250の重み付きJordan表示→32表示→204二重重み表示→40線型族で全候補を覆う。二段16族、三・四段24系の全56成分を、Φ・Ψの階数と全rank-drop境界の可換射影により排除。AS completionも不存在。 |
@@ -974,15 +976,10 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 線型核型は `[K3 C;0 Q2]` と五商型の拡大分類で全第一netを尽くした。
 Q2=ell I2の枝は基点なしpencilのM_dropと共通一次因子付きの二軌道をともに全排除済み。
 非分裂二直線商 `Q2=[[u,w],[0,v]]` の(1,2)六型も全排除した。
-次は(1,3)の23個のパラメータを持たない型、3つの一変数族、1つの二変数族を処理する。
-smooth商では二元五次式と `coker M=I_Z(3)` の表示を使い、重複を含む長さ5因子Zを保持する。
-一般のblock条件 `κ+β−rankδ=7` と、第一方向の剛性条件
+滑らかな商は特異・非特異の両枝を全排除した。
+次は (1,3) の18個のパラメータを持たない型と二つの一変数族について、非零行列式枝を処理する。
+一般の block 条件 `κ+β−rankδ=7` と、第一方向の剛性条件
 `rank(dδ)=6−dimEnd(Q2)` を先に課し、余分な拡大変形が残る枝を除く。
-smooth商では単純非零スペクトルの全r/s支持とrank(I+BA)=2のCauchy枝を処理済み。
-第二行列式が被約ならその表示を取れることも証明し、全被約枝を排除した。
-残るdetN=0と非被約行列式について、一次・二次の原始核、
-重複固有値のprimary分解、非半単純Jordan blockを保持して接合写像を調べる。
-交差商・smooth商のdetN=0は、普遍的なblock下界により左右とも二次核の五成分が独立な場合だけ。
 線型核と二次核span≤4を再探索せず、五次元核空間とその一次syzygyの行空間を扱う。
 五次元核空間の双対二次形式のrank3は古典型、rank2は左線型核であり、残るrank1は
 六次元syzygy空間の行超平面P5で表示できる。二つの異なるrank3基点を持つSchur例があるため、
