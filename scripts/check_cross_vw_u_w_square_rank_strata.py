@@ -797,8 +797,49 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
             return "bounded first independence"
     except ReductionLimit:
         pass
+    candidates = sorted(equations, key=lambda f: (sum(f.LM), len(f), str(f)))[100:160]
+    original_size = len(basis)
+    steps = 0
+
+    def add_bounded(polynomial):
+        value = bounded_reduce(polynomial)
+        if value and len(value) <= 32:
+            basis.append(value.monic())
+
+    try:
+        for f in candidates:
+            add_bounded(f)
+        for index in range(min(140, len(basis))):
+            if len(basis) >= original_size + 48:
+                break
+            f = basis[index]
+            for j, g in enumerate(basis[:index]):
+                if index < original_size and j < original_size:
+                    minimum_degree = 6
+                else:
+                    minimum_degree = 0
+                if not any(a and b for a, b in zip(f.LM, g.LM)):
+                    continue
+                common = tuple(max(a, b) for a, b in zip(f.LM, g.LM))
+                if minimum_degree <= sum(common) <= 6:
+                    add_bounded(f.mul_monom(tuple(a-b for a, b in zip(common, f.LM)))
+                                - g.mul_monom(tuple(a-b for a, b in zip(common, g.LM))))
+    except ReductionLimit:
+        pass
+
+    steps = 0
+    try:
+        if any(all(not bounded_reduce(f) for f in group) for group in families):
+            return "extended incidence basis"
+        if not nonzero_extension_pairings(
+            blocks, ranks, directions, columns, rows, ring, bounded_reduce, bounded=True,
+        ):
+            return "extended incidence basis"
+    except ReductionLimit:
+        pass
     if not open_products:
         return None
+    del basis[original_size:]
     steps = 0
 
     def vanishing_open_product(selection):
@@ -933,12 +974,13 @@ def main():
         }, {2: 8, 3: 15, 4: 7}, 21, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
-            "both deferred": 81,
+            "both deferred": 79,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
             "determinant": 111,
             "disconnected support": 986,
+            "extended incidence basis": 3,
             "extension support": 131,
             "factor localization determinant": 5,
             "factor localization extension support": 6,
@@ -951,9 +993,9 @@ def main():
             "reduced extension support": 15,
             "remaining": 7,
             "second pairings": 1,
-            "second pairings deferred": 21,
+            "second pairings deferred": 20,
             "second support": 14,
-        }, {1: 3, 2: 15, 3: 16, 4: 2}, 23, 68, 0, {}),
+        }, {1: 3, 2: 15, 3: 15, 4: 2}, 22, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,

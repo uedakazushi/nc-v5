@@ -3261,3 +3261,32 @@ v_{3j}v_{44},\qquad u_{44}^2v_{3j}v_{55}
 この評価の階数は高々一である。
 \nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
 \end{proof}
+
+\begin{proposition}[$(vw,uw^2)$ 型の次数六までの接合イデアル検査]
+\label{prop:cross-vw-u-w-square-extended-incidence}
+命題 \ref{prop:cross-vw-u-w-square-bounded-derivatives} の残余に対し、
+接合イデアルの帰結を追加すると、次の残数を得る。
+\[
+\begin{array}{c|r|r|r|r}
+r&\text{追加排除}&\text{残る配置}&\text{残る場合}&\text{階数候補}\\\hline
+3&0&21&30&63\\
+4&3&22&35&106
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+命題 \ref{prop:cross-vw-u-w-square-bounded-ideal} の順序で、
+百一番目から百六十番目までの上限階数の小行列式も調べる。
+既存の式による剰余が三十二項以下で非零なら、首係数一として式のリストに加える。
+次に首単項式が互いに素でなく、その最小公倍単項式の次数が六以下の
+組に対して $S$ 多項式を調べる。以前からリストにあった二式については
+次数六の組だけを追加検査する。外側の添字はこの段階を始めた時の
+リストの長さと百四十の小さい方までとし、式の追加数が
+四十八に達した後は次の外側の添字に進まない。
+有限除算が上限に達した場合はそこまでの帰結を用いる。
+
+拡張したリストで、行列式係数、全列挙した指定階数の小行列式、
+第一方向の余因子評価を改めて簡約する。
+必要な非消滅が成立しない場合のみ候補を除く。
+\nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
+\end{proof}

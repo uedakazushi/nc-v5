@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.249。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.250。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.250 の命題 `prop:cross-vw-u-w-square-extended-incidence` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。次数六までの接合イデアルの帰結を加え3候補を追加排除し、43配置・65正規化ケース・169階数候補に絞った。残余は $r=3$ が63候補、$r=4$ が106候補。
 
 v0.249 では命題 `prop:cross-vw-u-w-square-bounded-derivatives` の排除例に明示的な積の証明書を加えた。任意の追加検査 `python scripts/check_cross_vw_u_w_square_rank_strata.py --open-products` は、全列挙済みの高々四組の非消滅条件について積と平方を有限除算で検査する。既存候補からの再計算では追加排除0件。
 
