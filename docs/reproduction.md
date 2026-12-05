@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.160。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.161。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.161 の命題 `prop:split-nonmonomial-multiplicity-two-length-three-no-terminal` は両非単項式分裂商の重複度二・長さ三の鎖における順向き終端結合を、交換子と右核評価で排除する。外部計算は不要。
 
 v0.160 の定理 `thm:split-nonmonomial-multiplicity-three-excluded` は、両非単項式分裂商の重複度三を全排除する。`python scripts/check_split_two_way_adjacent_weights.py` により最後の十二表示の接合階数十八と第二方向の剛性階数二十一・二十二・二十三を有理関数体上で確認する。
 
