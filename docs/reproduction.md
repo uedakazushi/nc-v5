@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.3。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.4。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 1. 数学的な点検と厳密計算
@@ -15,12 +15,15 @@ nilradical、長さ4の成分交差、二つのnetの大域incidence、第一net
 非常に一般の複素AS繊維、古典点を通る代数的成分の次元113と104、
 大きい成分の一般軌道の余次元8とHH次元 `(1,0,8,13)` を証明している。
 古典型・非零Jordanian型・一般Grassmann型の導来非同値も扱う。
+固定第一関係の全AS completionの剛性・有限性、古典第一関係の大域一意性、
+JordanianのSL軌道閉包とGL半安定部分の二軌道分類、正規conic横断曲面、
+行列式微分とBezout写像の明示比較を追加し、論証を独立に点検した。
 これらの論理・添字・引用する仮定・groupoidの射を点検した。
 形式比較、Jacobiスキーム、有限incidence、局所AS性、安定noetherian性の適用、
 代数的成分と一般HHの論証は複数の独立した読み直しを行った。
 既知定理自体の独立再証明や形式証明器での検証ではない。新規性の網羅的確認は未了。
 
-Python 3.12.16、SymPy 1.14.0を用いる。有理数・整数による厳密計算であり、
+Python 3.12.16、SymPy 1.14.0、python-flint 0.9.0を用いる。有理数・整数による厳密計算であり、
 浮動小数点のrank判定を用いない。依存は [requirements.txt](../requirements.txt)。
 
 ```sh
@@ -33,9 +36,11 @@ python scripts/check_relation_net.py
 python scripts/check_jordanian.py
 python scripts/check_jacobi_scheme.py
 python scripts/check_global_recognition.py
+python scripts/check_completion_classification.py
+python scripts/check_determinant_geometry.py
 ```
 
-上記8本の現行コードは2026-12-05に全て終了コード0を確認した。
+既存8本と追加したcompletion・determinantの2本は2026-12-05に終了コード0を確認した。
 
 | スクリプト | 確認した内容 | 計算だけでは結論しない内容 |
 | --- | --- | --- |
@@ -47,6 +52,8 @@ python scripts/check_global_recognition.py
 | `check_jordanian.py` | 四隣接表現でtwistの多項式両側逆、合成/道順序flip、SL2自己双対、古典関係空間との一致、全net行列と因数分解det。有限49組のVandermonde恒等式も照合。 | 全次数の結合律、AS/noetherian性、HH次元の独立した全行列計算。これらは本文の証明による。 |
 | `check_jacobi_scheme.py` | GrassmannのBorel固定点でJacobi rank10とminor `−388800000`、conic代表点rank19、radicalの二次30個・追加三次3個、三次のrank483/585/588、98個のkernel三次式の包含、成分交差のHilbert関数 `(1,3)`、冪零元の二乗を加えたrank207→208。 | 射影全体への拡張とradical生成の全次数の証明は本文による。nilradicalの全長・正確な指数・頂点のprimary idealは未計算。 |
 | `check_global_recognition.py` | 古典点とJordanian点で25×25行列rank18、overlap7、復元tensorのrank `(5,10,5,10)`、Schur微分rank26/45、第一net固定の微分rank26、軌道rank103/105、縦軌道rank49、26次minor二つの厳密値。 | incidence全点のAS性、全軌道の分類、全点でのcompletion一意性。 |
+| `check_completion_classification.py` | 中心作用が自明な五次元SL2表現の全候補、同変全射の列挙、古典候補のΦ階数18、可約候補の階数15・核10。 | Ext剛性、作用の持ち上げ、有限性は本文の証明による。 |
+| `check_determinant_geometry.py` | Bezout降下、21×21のdet微分との恒等式、三既約成分の倍率 `(1,1/4,−1/6)`、逆作用素、補正なしの階数4反例。 | 高次量子化の明示公式、有限パラメーターでの全AS認識。 |
 
 二次radical30は既知の被約分類と制限行列を合わせた帰結。
 全radicalの三次までの生成はconic上の加群のpresentationと厳密線型計算を合わせて証明する。
@@ -75,7 +82,7 @@ latexmk -norc -r .latexmkrc papers/nc-v5.tex
 `build/nc-v5.pdf` と `build/nc-v5.synctex.gz` を出力する。
 VS Codeではrepoをフォルダとして開き、LaTeX Workshopの `latexmk-project` を使う。
 
-2026-12-05に上記コマンド相当の組版を終了コード0で完了し、63頁のPDFと
+追加節を含むv0.4の組版は確認中である。追加前の同日検証では63頁のPDFと
 SyncTeXを生成した。最終ログに未定義参照・引用、警告、overfull/underfull boxはない。
 全63頁の縮小一覧と、表題、radicalの生成元と成分交差、局所AS定理の証明、
 代数的成分と一般Grassmann型のHHを含む選択頁を拡大表示し、欠落やはみ出しがないことを確認した。

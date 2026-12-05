@@ -1,13 +1,15 @@
 # Noncommutative quintic del Pezzo threefolds
 
-2026-12-05 / v0.3。現行資料の正本は `main`。
+2026-12-05 / v0.4。現行資料の正本は `main`。
 
 **最初に [研究方針](00_research_plan.md) を読む。**
 最優先目標はAS-regular Z-algebraによる非可換quintic del Pezzo 3-foldの定義と分類である。
 現在、**古典点の全次数形式分類、古典点を通る二つの実際の代数的成分、
 その非常に一般の複素点におけるnoetherian AS代数の存在**を得ている。
 小さい成分はJordanian開軌道の閉包であり、大きい成分の一般軌道の余次元は8である。
-全点の有限なAS/noetherian認識、古典点を含まない成分、境界と無標識圏の完全分類は未完成である。
+さらに、**任意の第一関係のAS completionは有限個、古典第一関係のcompletionは一意**である。
+Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分類できた。
+全点の有限なAS/noetherian認識、古典点を含まない成分、不安定な境界と無標識圏の完全分類は未完成である。
 
 ## 現在の主要結果
 
@@ -31,6 +33,10 @@
 | 三変数五次式の局所座標 | 第一関係netのdet微分が21次元の一次商と同型。一般の行列式表示の大域分類には線束の情報も必要。 |
 | 二つのnetによる大域的還元 | 最初の関係空間 `R,S` と七次元overlapから四重テンソルを復元。二つの5×5 netの `Φ=ΣM_i⊗N_i` のrank18と支持条件で有限incidenceを記述。39次元の四頂点threadはAS対象のindexed同型類の完全不変量。 |
 | Completionの局所一意性 | 古典点とJordanian点で第一netを固定したcompletionは左右基底変換を除いて形式的に一意。古典点の21次元sliceのétale近傍上で、26補助変数を消去した23正則関数の表示を得る。 |
+| 任意の第一関係のcompletion | 接合加群の自己Ext次元は `(1,0,23)`。任意のAS点で固定した第一関係のcompletionは剛性を持ち、その同型類は有限個。Noetherian性は不要。 |
+| 古典第一関係の大域一意性 | 古典第一関係を持つ標準AS代数は古典型と添字付き同型。SL2作用の持ち上げと五次元表現の全候補から証明。 |
+| Jordanianの半安定境界 | SL軌道閉包はJordanianと古典の二軌道だけ。GL軌道閉包の半安定部分も二種類で、横断曲面は正規conic錐。不安定なAS境界の有無は未決。 |
+| 行列式からのpencil復元 | det微分とBezout写像の差は明示作用素 `1−ΔL/24`。逆補正後にbivectorの階数を調べて積分可能なGrassmann方向とpencilを認識する。 |
 
 形式分類の射は圏同値の自然同型類である。strict代数同型groupoidを同じものとはしない。
 Artin基底の相対AS条件を絶対大域次元4と取り違えない。
@@ -39,7 +45,7 @@ Artin基底の相対AS条件を絶対大域次元4と取り違えない。
 二つの代数的成分は古典点を通るものだけであり、全AS locusの成分数を決めたものではない。
 各具体的帰結の新規性は未確認。証明・計算・先行文献は現行原稿に区別して記載する。
 次は二つのnetの有限incidence上でAS/noetherian性の必要十分条件を求め、
-Jordanian軌道の境界と大きい成分の8次元の幾何を調べる。
+一般第一関係の有限completion、不安定なJordanian境界、大きい成分の8次元の幾何を調べる。
 
 ## 現行資料
 
@@ -51,7 +57,7 @@ Jordanian軌道の境界と大きい成分の8次元の幾何を調べる。
 
 ## 再生成
 
-Python 3とSymPyを用いる。主要な有限計算は外部データを取得しない。
+Python 3、SymPy、python-flintを用いる。主要な有限計算は外部データを取得しない。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -63,6 +69,8 @@ python scripts/check_relation_net.py
 python scripts/check_jordanian.py
 python scripts/check_global_recognition.py
 python scripts/check_jacobi_scheme.py
+python scripts/check_completion_classification.py
+python scripts/check_determinant_geometry.py
 ```
 
 LuaLaTeX、LuaTeX-ja、BibTeX、latexmkを備えたTeX環境では次で組版する。

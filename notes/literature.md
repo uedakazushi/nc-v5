@@ -1,6 +1,6 @@
 # nc-v5：文献と適用範囲
 
-2026-12-05 / v0.3。一次資料の確認日：2026-12-05。
+2026-12-05 / v0.4。一次資料の確認日：2026-12-05。
 
 本ノートは書誌、参照箇所、適用条件、実際の確認範囲を管理する。証明は `papers/nc-v5.tex` とその分割原稿、研究の優先順位は `00_research_plan.md` を正本とする。「本文確認済み」は使用する定理の記述と仮定を確認したことを意味し、原典の全証明を独立に再証明したことや形式証明器による検証を意味しない。
 
@@ -233,6 +233,12 @@ Arnaud Beauville, *Determinantal hypersurfaces*, Michigan Mathematical Journal *
 
 二つの `5×5` netを `M,N` と書くと、25次正方行列 `Φ=Σ M_j⊗N_j` のexact rank18がoverlap条件になる。150係数の有限incidence、支持の開条件、有限次数のquadraticity判定へ還元するが、任意のincidence点の全次数Koszul性やNoetherian性は残る。古典点とJordanian点ではcompletion方向のkernelが25次元のframe方向だけであることを厳密計算し、形式的なcompletionの一意性と、Jordanianの104次元開軌道を示す。この具体的な有限表示・消去の先行性は未確認である。
 
+### Vallès：Bezoutian と Poncelet 五次曲線
+
+Jean Vallès, *A vector bundle proof of Poncelet's closure theorem*, Expositiones Mathematicae **30** (2012), no. 4, 399–405. DOI [10.1016/j.exmath.2012.08.009](https://doi.org/10.1016/j.exmath.2012.08.009), [arXiv:1202.0002](https://arxiv.org/abs/1202.0002)。引用キー：`Valles2012Poncelet`。
+
+**一次本文確認済み**：§2のSchwarzenberger束とPoncelet曲線、Theorem 3.1のDarboux定理。二元六次形式のpencilのBezoutianは、一般の六点fiberで対応する六本の接線の交点を通る五次式になる。本稿ではこの既知対応を新規としない。`determinant_geometry.tex` はASのdet微分とBezout写像の差 `1−ΔL/24` を21×21の厳密行列で決める。同じ固定conicについて、補正しないdet五次式のB逆像が階数4になる例も与える。一般の曲線の大域分類や全次数量子化の公式をこの一次比較から推論しない。
+
 ## 7. Jordanian 族の既知公式と本稿での適用
 
 Anthony Giaquinto, James J. Zhang, *Bialgebra actions, twists, and universal deformation formulas*, Journal of Pure and Applied Algebra **128** (1998), no. 2, 133–151. DOI [10.1016/S0022-4049(97)00041-8](https://doi.org/10.1016/S0022-4049(97)00041-8). [arXiv:hep-th/9411140](https://arxiv.org/abs/hep-th/9411140), [PDF](https://arxiv.org/pdf/hep-th/9411140)。引用キー：`GiaquintoZhang1998`。
@@ -246,6 +252,16 @@ Anthony Giaquinto, James J. Zhang, *Bialgebra actions, twists, and universal def
 主稿 `jordanian_invariants.tex` は、Aff方向の一次微分階数 `(2,19)` を明示transvectantから直接証明し、有限自由relative Hochschild複体を単位を保って消去する。generic fiberの階数和によりHH次元 `(1,1,0,4)` が強制され、Cartan scalingにより実際の非零複素fiberへ移る。全形式quantization写像やその高次Poisson曲線の明示には依存しない。これとELOのtiltingを使って、無標識のqgrおよび導来圏も古典V5とは非同値と判定する。一般の無標識分類は未完成。この具体的な族とHH計算の先行性は未確認。
 
 非零Jordanian点でも、飽和性・通常のtails商・ELOのgeometric helixとcompact生成からDDLのTheorems4.5/5.15を再適用できる。`cor:jordanian-as-rigidity` は有限threadのHH2=0を、indexed AS変形とGrothendieck tails圏のAbel変形の形式剛性へ移す。HH1=1の自己同型は残る。
+
+### Luna と Kempf–Ness：半安定な軌道境界
+
+Domingo Luna, *Slices étales*, in *Sur les groupes algébriques*, Bulletin de la Société mathématique de France. Mémoire **33** (1973), 81–105. DOI [10.24033/msmf.110](https://doi.org/10.24033/msmf.110), [一次PDF](https://www.numdam.org/item/10.24033/msmf.110.pdf)。引用キー：`Luna1973Slices`。
+
+**一次本文確認済み**：§I.1のaffine quotientと唯一の閉軌道、§III.1 Corollaire 2（pp.98–99）。商が連結零次元の場合、全多様体を `G×^H Y` と書ける。本稿ではJordanianの特殊線型群軌道閉包の商が一点であることを証明して適用する。形式sliceだけを大域sliceへ無条件に置き換えない。
+
+Ivan V. Losev, *The Kempf–Ness theorem and invariant theory*, preprint (2006), [arXiv:math/0605756](https://arxiv.org/abs/math/0605756)。引用キー：`Losev2006KempfNess`。
+
+**一次本文確認済み**：Theorem 4（Kempf–Nessの閉軌道判定）と§2の証明、Theorem 1（Matsushima判定）。本稿は古典tensorの各部分contractionがscalarとなることからmoment map零を確認する。横断曲面の正規性・Hartogs延長と一次元SL2安定化群の分類からconic錐を同定する。原Kempf–Ness論文の本文を直接確認したとの主張はせず、ここでは証明があるLosevを引用する。GL閉包の不安定部分のAS性は未解決である。
 
 ## 8. 全 noetherian AS 型の tails と導来同値
 

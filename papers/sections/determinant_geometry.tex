@@ -1,0 +1,162 @@
+% !TeX root = ../nc-v5.tex
+\section{行列式座標と Bezoutian の変換}
+\label{sec:determinant-geometry}
+
+第~\ref{sec:relation-net} 節の行列式微分は，古典点の一次変形空間を
+三変数五次式の空間へ同定する．一方，Grassmann 成分は二元六次形式の
+pencil で記述される．本節では両者の間の線型写像を明示する．
+得られる係数は三つの既約成分で異なるため，行列式の先頭係数をそのまま
+同じ基準 conic に関する Poncelet 五次式と同一視することはできない．
+
+\subsection{二元六次形式から五次式へ}
+
+$E=F_6$ とし，$e_i=x^{6-i}y^i$ とする．
+$s=(s_0,s_1)$，$t=(t_0,t_1)$ に対して
+\[
+ z_0=s_1t_1,\qquad
+ z_1=-(s_0t_1+s_1t_0),\qquad z_2=s_0t_0
+\]
+と置く．これは $\Sym^2\mathbb P^1\simeq\mathbb P^2$ の座標であり，
+対角は $\Delta=4z_0z_2-z_1^2=0$ という滑らかな conic である．
+Bezoutian の線型写像
+\begin{equation}\label{eq:bezout-map}
+ \mathcal B:\wedge^2E\longrightarrow\kk[z_0,z_1,z_2]_5
+\end{equation}
+を
+\[
+ \mathcal B(f\wedge g)(z(s,t))
+ =\frac{f(s)g(t)-g(s)f(t)}{s_0t_1-s_1t_0}
+\]
+で定める．右辺は分子の交代性により多項式で，対称な bidegree $(5,5)$ の形式である．
+対称積への降下により一意の五次式となる．乗法で分母を戻せるので $\mathcal B$ は単射，
+両辺の次元は21であるから同型である．また分母は $\SL_2$ 不変なので同変である．
+
+基点を持たない pencil $\langle f,g\rangle$ に対し，写像
+$[f:g]:\mathbb P^1\to\mathbb P^1$ の一般繊維を $\{p_1,\ldots,p_6\}$ とする．
+各 $p_i$ に対応する直線，すなわち $p_i$ を含む二点集合の直線は
+$\Delta=0$ に接する．その六直線の十五個の交点はすべて
+$\mathcal B(f\wedge g)=0$ 上にある．従ってこの五次曲線は，基準 conic に
+外接する完全六角形の一変数族を持つ Poncelet 曲線である．
+この古典的な pencil と曲線の対応は Schwarzenberger 束を用いても記述できる
+\cite[Section 2, Theorem 3.1]{Valles2012Poncelet}．本稿ではその対応自体を新規としない．
+基点のある pencil も式~\eqref{eq:bezout-map} で扱えるが，六つの異なる接線を持つという
+記述は一般繊維が六点である場合に限定する．
+
+\subsection{行列式微分の正確な係数}
+
+\[
+ L=\frac{\partial^2}{\partial z_0\partial z_2}
+       -\frac{\partial^2}{\partial z_1^2},\qquad
+ \mathcal H_d=\ker\bigl(L:\kk[z_0,z_1,z_2]_d
+                             \to\kk[z_0,z_1,z_2]_{d-2}\bigr)
+\]
+と置く．$L$ は $\SL_2$ 不変で，$\mathcal H_d\simeq F_{2d}$ である．
+五次式の分解は
+\begin{equation}\label{eq:quintic-harmonic-decomposition}
+ \kk[z_0,z_1,z_2]_5
+ =\mathcal H_5\oplus\Delta\mathcal H_3\oplus\Delta^2\mathcal H_1
+ \simeq F_{10}\oplus F_6\oplus F_2
+\end{equation}
+となる．第~\ref{sec:local-classification} 節の基底規約で
+$\mathsf A\simeq\wedge^2E$ を同定する．具体的には同節の
+二元形式座標 $(f,g,h)$ に対し，外積側の最高ウェイト基底での成分を
+$(f,\frac83g,2h)$ とする同定である．
+第一関係 net の行列式微分をこの同定へ合成した写像を $\mathfrak d$ と書く．
+
+\begin{proposition}\label{prop:determinant-bezout-transform}
+行列式微分は，ある共通の非零 scalar $c$ に対して
+\begin{equation}\label{eq:determinant-bezout-transform}
+ \mathfrak d=c\,\mathcal T\mathcal B,
+ \qquad \mathcal T=1-\frac1{24}\Delta L
+\end{equation}
+である．コードの古典テンソルと pivot 列による関係空間の基底では
+$c=-1296000$ となる．$\mathcal T$ は
+式~\eqref{eq:quintic-harmonic-decomposition} の三成分にそれぞれ
+\[
+ 1,\qquad\frac14,\qquad-\frac16
+\]
+で作用する．その逆は
+\begin{equation}\label{eq:determinant-bezout-inverse}
+ \mathcal T^{-1}
+ =1+\frac16\Delta L-\frac1{24}\Delta^2L^2
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+行列式微分は $\SL_2$ 同変であり，各既約成分の重複度は1である．
+従って三つの最高ウェイトベクトルで係数を求めればよい．
+第~\ref{sec:relation-net} 節の adjugate と，第~\ref{sec:local-classification} 節の
+商接空間の基底を用いて計算すると，$\mathcal B$ を基準とした倍率は
+\[
+ -1296000,\quad-324000,\quad216000
+\]
+となる．この計算は \texttt{scripts/check\_determinant\_geometry.py} で
+全21列の有理係数行列としても検証する．
+同プログラムは $s_0=t_0=1$ と置いた式
+\[
+ \mathcal B(e_i\wedge e_j)(uv,-u-v,1)
+ =\frac{u^iv^j-u^jv^i}{v-u}
+\]
+から独立に Bezoutian 行列を生成する．
+
+Euler 作用素を $\mathcal E$ とすると
+$[L,\Delta]=4\mathcal E+6$ である．従って
+$L(\Delta h_3)=18h_3$，$L(\Delta^2h_1)=28\Delta h_1$，
+$L^2(\Delta^2h_1)=280h_1$ となる．これらを代入すると
+$\mathcal T$ の三つの固有値と逆写像の式を得る．
+\end{proof}
+
+\subsection{一次方向から pencil を復元する判定}
+
+$P$ を古典点における第一関係の行列式の一次係数とする．
+\begin{equation}\label{eq:corrected-quintic-wedge}
+ \beta=\mathcal B^{-1}\mathcal T^{-1}P\in\wedge^2E
+\end{equation}
+を計算する．共通の非零 scalar は以下の条件に影響しない．
+
+\begin{corollary}\label{cor:determinant-integrability-test}
+$P\ne0$ が全次数の形式 AS 変形へ延長可能な一次方向から来るための
+必要十分条件は，次のいずれかである．
+\begin{enumerate}
+ \item $\beta$ の交代行列の階数が2である．このとき Grassmann 方向であり，
+       pencil は $\im(\beta:E^*\to E)$ として一意に復元される．
+ \item $P=\Delta^2\ell$ であり，$\ell=0$ は $\Delta=0$ の接線である．
+       このとき conic 方向である．
+\end{enumerate}
+第一の場合，$\mathcal T^{-1}P$ はこの pencil の Bezoutian である．
+基点を持たない pencil ならば，基準 conic に関する Poncelet 五次式を得る．
+\end{corollary}
+\begin{proof}
+命題~\ref{prop:determinant-bezout-transform} により $\beta$ は
+Poisson 一次類の非零 scalar 倍である．
+系~\ref{cor:first-order-integrability} と被約 Poisson 分類を用いると，
+延長可能性は Grassmann 錐または conic 錐への所属と同値である．
+前者は外積の階数2という条件である．後者は $F_2$ 成分の最高ウェイト軌道で，
+$\mathcal B$ の下で $\Delta^2$ と接線の積となる．
+$\mathcal T$ はこの成分上で非零 scalar なので同じ条件を保つ．
+\end{proof}
+
+この系は複素数上の一次方向の判定であり，非被約 Artin 基底上で
+Jacobi ideal をその radical に置き換える主張ではない．
+また一般の有限変形の行列式に式~\eqref{eq:corrected-quintic-wedge} を適用して
+全 AS 代数を分類したという主張でもない．
+
+\begin{example}[補正を省けないこと]\label{ex:uncorrected-bezout}
+$\pi=e_0\wedge e_3$ とすると
+\[
+ \mathcal B(\pi)=z_2^3(z_1^2-z_0z_2),\qquad
+ \mathcal T\mathcal B(\pi)=\frac34z_1^2z_2^3.
+\]
+しかし
+\[
+ \mathcal B^{-1}\mathcal T\mathcal B(\pi)
+ =\frac34(e_0\wedge e_3+e_1\wedge e_2)
+\]
+の階数は4である．従って行列式微分の像そのものは，この基準 conic に対する
+pencil の Bezoutian 全体を保たない．式~\eqref{eq:determinant-bezout-inverse} の
+補正が必要である．
+\end{example}
+
+以上は八次元の一般変形を幾何データへ移すための一次の復元手順を与える．
+実際の有限変形に対する高次の座標変換と cokernel 線束の制約は，
+引き続き大域分類の課題である．

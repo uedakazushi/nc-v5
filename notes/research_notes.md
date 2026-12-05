@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.3。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.4。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 
 ## 1. 添字・双対・変形の規約
@@ -39,7 +39,7 @@
 `adj(M0)=64qq^t`、det微分の核54はnetのgauge像。
 tensor sliceからternary quinticsへの21×21写像も可逆。
 特殊繊維の列基底を変えるとdet微分は非零scalar倍される。
-この座標での23二次式の最も幾何学的な形は次の具体化課題である。
+この座標とBezout写像の差は下記の明示作用素で決定した。
 
 全体の有限表示は、二つのnetとrank18の条件へ還元される。
 標準AS条件を満たす対象では、四頂点の標識付き39次元threadが
@@ -47,8 +47,13 @@ indexed algebraの完全不変量となる（`thm:global-pair-classification`）
 有限incidenceで主稿の非退化条件を満たすthreadのKoszul性は
 `prop:incidence-thread-koszul`。
 第一netのcompletionは古典点の近傍で局所一意であり、残るデータを
-消去できる（`thm:net-completion-elimination`）。この局所一意性を、
-任意の第一netの大域completionの存在・一意性に一般化しない。
+消去できる（`thm:net-completion-elimination`）。さらに任意のAS点で、
+接合加群Mの自己Extは `(1,0,23)` となる（`prop:completion-module-rigid`）。
+有限型の `Rep_C(7,5,5)` 内で各AS completionの軌道が開になるため、
+固定した第一関係のAS completion同型類は有限個である。
+古典第一関係では、MへSL2作用を持ち上げると五次元頂点表現は
+`F4, F2+2F0, 5F0` に限られ、合成の全射性とoverlap7が古典候補だけを残す。
+従って古典netのcompletionは大域一意である。一般netの存在・個数は未決。
 また、有限threadの条件を満たす全候補について、無限代数のAS性と
 noetherian性が無条件に確定したわけではない。
 
@@ -148,7 +153,14 @@ ELOのtails theoremにより無標識のqgr・導来圏も古典圏と非同値�
 非零Jordanianの軌道は、小さい方の104次元テンソル成分の開軌道であり、
 この成分はその軌道閉包である（`thm:classical-algebraic-components`）。
 従ってJordanian族は孤立した明示例にとどまらず、その成分の一般点を記述する。
-境界の全軌道と、そこに含まれるAS正則点の分類は残る。
+特殊線型群 `G_s=SL5×SL3×SL5×SL7` のJordanian軌道閉包は二軌道だけである。
+古典軌道はKempf–Nessにより閉じ、Lunaの商一点に対する大域sliceは二次元になる。
+`H°=PGL2` の非固定一次元軌道はP1なのでaffine slice内に入らない。
+このことがJordanian103次元軌道と古典101次元閉軌道を尽くす。
+横断曲面は `Spec C[x²,xy,y²]`、Jordanianの連結SL安定化群はGa。
+GL軌道閉包の半安定部分も古典・Jordanianの二軌道だけである
+（`thm:jordanian-semistable-boundary`）。残る境界問題は不安定AS点の有無。
+有限成分群の作用そのものは分類していない。
 
 ## 6. Grassmann成分と八次元の分類問題
 
@@ -179,19 +191,27 @@ Beauvilleの行列式表示は平面五次曲線Cとdegree5のH0=0の線束Lを�
 detだけから一般netを復元しない。AS条件がLと残りの関係を決めるかを調べる。
 古典netのqはprojected Veroneseを与え、IKTTの既知記述と比較できる。
 
-補助的着想（未使用）：二つの二元六次形式f,gのBezoutian
-`(f(s)g(t)−f(t)g(s))/(s−t)` はs,tに対称なbidegree(5,5)形式で、
-`Sym²(P1)=P2` の五次式と対応する。`∧²F6 ≃ Sym²F5 ≃ Sym⁵F2` を明示する候補である。
-これと現行det座標が三つの既約成分でどのscalarにより対応するかは未計算。
+二つの二元六次形式のBezout写像Bは `∧²F6 ≃ Sym⁵F2` を与える。
+`z=(s1t1,−s0t1−s1t0,s0t0)`、`Δ=4z0z2−z1²`、
+`L=∂0∂2−∂1²` の規約でdet微分は `c T B`、`T=1−ΔL/24` である。
+`F10,F6,F2` 上の相対倍率は `(1,1/4,−1/6)`、既存pivot基底では `c=−1296000`。
+逆は `T^{-1}=1+ΔL/6−Δ²L²/24`。`check_determinant_geometry.py` が21×21全係数を照合する。
+`B^{-1}T^{-1}P` の階数2はGrassmann方向を認識し、その像が元のpencilである。
+conic方向は `P=Δ²ℓ`、ℓが対角conicの接線となる場合。
+これは古典点での一次の積分可能性であり、高次の明示量子化写像ではない。
+補正なしでは、`e0∧e3` のdet方向はB逆像で
+`3(e0∧e3+e1∧e2)/4` となり階数4である。従って同じconicに対する
+Poncelet条件を未補正のdet五次式へ直接課してはいけない。
 
 ## 7. 次の着手と避けるべき飛躍
 
 1. **有限なAS認識条件。** 二net/rank18の有限候補空間で、全次数のAS・Koszul・
    noetherian条件を有効な有限条件へまとめる。Very generalな存在を、全閉点に対する
    必要十分条件へ進める。既知の局所AS証明はそのまま一つの開集合を与えない。
-2. **二つの既知成分の幾何学的分類。** 小さい成分ではJordanian開軌道の境界と
-   AS性を調べる。大きい成分では八次元の商をpencil・平面五次曲線・cokernel線束等の
-   データで記述し、同型条件を具体化する。第一netの局所一意completionと
+2. **二つの既知成分の幾何学的分類。** 小さい成分では不安定な境界のAS性を調べる。
+   一般第一関係では有限個のrigid completionを列挙する。
+   大きい成分では八次元の商をpencil・平面五次曲線・cokernel線束等の
+   データで記述し、同型条件を具体化する。第一netの有限completionと
    detの局所座標を使うが、detだけを大域完全不変量にしない。
 3. **全体の成分と標識忘却。** 古典点を通らないAS成分の有無を調べる。
    indexed同型、traceの選択、Zhang twist、helix mutation、Abel圏同値、導来同値を

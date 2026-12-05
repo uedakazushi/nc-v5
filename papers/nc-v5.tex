@@ -1,4 +1,4 @@
-% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.3
+% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.4
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -41,9 +41,9 @@
 \DeclareMathOperator{\Qcoh}{Qcoh}
 \title{AS 正則 \texorpdfstring{$\mathbb Z$}{Z}-代数による\\
 非可換 quintic del Pezzo 三次元多様体\\
-\large 局所構造と代数的成分}
+\large 形式分類，completion と代数的成分}
 \author{}
-\date{2026年12月5日\quad v0.3\quad 研究草稿}
+\date{2026年12月5日\quad v0.4\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -58,16 +58,19 @@ $\Gr(2,7)$ と conic の非交和であり，nilradical は頂点にのみ支持
 Nilradical の二次・三次部分の次元は7と105であり，二乗零ではない．
 大域的には二つの $5\times5$ 行列の net と $25\times25$ 行列の階数18条件へ還元し，
 四頂点の有限 thread が AS 対象の添字付き同型類を決めることを示す．
+第一関係を固定した AS completion は常に剛性を持ち，その同型類は有限個である．
+古典第一関係の completion は大域的に一意である．
 古典点の任意の Noetherian 局所基底上で相対 AS 性と左右 noetherian 性を証明し，
 Artin 近似と安定 noetherian 性を用いて，全 Poisson 方向を有限 jet を保つ
 代数的曲線と非常に一般の複素 AS 繊維へ移す．
 古典点を通る代数的テンソル成分は次元113と104の二つである．
-小さい成分は明示的な Jordanian 軌道の閉包であり，大きい成分の一般軌道の
+小さい成分は明示的な Jordanian 軌道の閉包であり，その半安定部分は
+古典と非零 Jordanian の二軌道に限られる．大きい成分の一般軌道の
 余次元は8である．有限 thread の Hochschild 次元は一般の Grassmann 型で
 $(1,0,8,13)$，非零 Jordanian 型で $(1,1,0,4)$ となり，
 これらの導来圏は互いに，また古典 $V_5$ と非同値である．
 一般定理自体は既知であり，これらの具体的適用と計算の新規性は未確認である．
-全 AS locus の認識，境界，古典点を含まない成分，無標識圏の全分類は未完成である．
+全 AS locus の有限認識，不安定な境界，古典点を含まない成分，無標識圏の全分類は未完成である．
 \end{abstract}
 \tableofcontents
 
@@ -136,6 +139,22 @@ $\rank(\sum_{j=0}^2M_j\otimes N_j)=18$ という $25\times25$ 行列の条件に
 第一 net を固定した completion は古典点と Jordanian 点で形式的に一意であり，
 古典点では二十一変数の \'etale 近傍上の二十三正則関数へ消去できる
 （定理~\ref{thm:net-completion-elimination}）．
+さらに，任意の AS completion の接合加群 $M$ は
+自己拡大の次元 $(\dim\Ext_C^i(M,M))_{i=0}^2=(1,0,23)$ を持つ．
+この剛性により，固定した第一関係に対する AS completion の同型類は有限個になる
+（定理~\ref{thm:fixed-net-finite-completions}）．
+古典第一関係では剛性から $\SL_2$ 作用を持ち上げ，五次元表現の全候補を調べることで，
+古典代数が唯一の completion であることを大域的に証明する
+（定理~\ref{thm:classical-net-unique-completion}）．
+
+第一関係の行列式座標と binary sextic の pencil との対応も明示する．
+Bezout 写像を $\mathcal B$，対角 conic の方程式を $\Delta$，その双対の微分作用素を
+$L$ とすると，行列式の微分は非零 scalar を除いて
+$(1-\Delta L/24)\mathcal B$ である
+（命題~\ref{prop:determinant-bezout-transform}）．
+この補正を逆に施してから bivector の階数を調べれば，Grassmann 方向の
+積分可能性と元の pencil を判定できる．未補正の五次式は同じ conic に関する
+Bezoutian とは限らず，例~\ref{ex:uncorrected-bezout} が具体的な障害を示す．
 
 さらに定理~\ref{thm:local-noetherian-as} は，古典点に還元される任意の
 Noetherian 局所基底上で全次数の有限自由性，相対 AS 性，左右 noetherian 性を与える．
@@ -150,6 +169,11 @@ Rogalski の安定 noetherian 性と可算体への降下から，非常に一�
 $\HH$ 次元 $(1,0,8,13)$ と滑らかな8次元の miniversal base を持つ．
 標準 tails の tilting により，一般の Grassmann 型，非零 Jordanian 型，
 古典型の導来圏を区別できる（系~\ref{cor:three-derived-types}）．
+Jordanian tensor の $\prod_i\SL(V_i)$ 軌道閉包は，次元103の Jordanian 軌道と
+次元101の古典閉軌道からなる．横断曲面は正規な conic 錐である．
+一般線型群の閉包でも半安定部分は同じ二種類だけであり，その全点が
+左右 Noetherian AS 代数を与える
+（定理~\ref{thm:jordanian-sl-two-orbits}，\ref{thm:jordanian-semistable-boundary}）．
 
 大域分類の到達基準は，全ての許容テンソルの存在と AS 性の必要十分条件，
 同型対応，境界・成分，標識忘却を証明することであり，その完成は主張しない．
@@ -209,6 +233,14 @@ AS 性・noetherian 性と添字付き同型の分類である．
 \cite[Definition 3.1, Theorem 3.3]{ItoKanemitsuTakamatsuTanaka2025} にある．
 一般の行列式表示は曲線上の線束も保持する \cite{Beauville2000} ため，
 行列式だけを大域完全不変量として扱わない．
+Bezoutian と Poncelet 曲線の対応は既知の Darboux--Schwarzenberger 理論であり，
+\cite[\S2, Theorem 3.1]{Valles2012Poncelet} を参照する．
+本稿で計算するのは，この対応と AS 変形の行列式微分の間の三つの相対係数である．
+Completion の剛性は ELO の geometric helix から直接導き，
+Jordanian 境界には Luna の slice 定理
+\cite[\S III.1, Corollaire 2]{Luna1973Slices} と
+Kempf--Ness 判定の証明 \cite[Theorem 4, \S2]{Losev2006KempfNess} を用いる．
+これらの一般理論自体を新規としない．
 これらの具体的帰結・計算と同じ結果の先行性は未確認であり，公表完成稿ではない．
 
 \input{sections/helix}
@@ -224,11 +256,14 @@ AS 性・noetherian 性と添字付き同型の分類である．
 \input{sections/deformations}
 \input{sections/formal_as}
 \input{sections/formal_poisson}
+\input{sections/determinant_geometry}
 \input{sections/jordanian}
 \input{sections/jordanian_invariants}
 \input{sections/global_recognition}
+\input{sections/completion_classification}
 \input{sections/grassmann_construction}
 \input{sections/algebraic_components}
+\input{sections/jordanian_boundary}
 
 \section{残る大域分類問題}
 \label{sec:open}
@@ -239,11 +274,13 @@ AS 性・noetherian 性と添字付き同型の分類である．
 一つの開集合の全点や，境界における正則性は未決である．
 古典点を含まない正則成分も排除・分類していない．
 
-次に，小さい成分の Jordanian 軌道閉包の境界を調べ，
-そこに現れる AS 対象を分類する．大きい成分では，一般軌道の余次元8を
+小さい成分の半安定部分は古典型と非零 Jordanian 型に完全に分類した．
+残るのは不安定な境界に AS 対象が存在するかどうかである．
+大きい成分では，一般軌道の余次元8を
 幾何学的なパラメーターに翻訳する．第一関係の平面五次行列式と cokernel の線束，
 元の二つの半反標準切断の pencil が候補である．
-古典点での completion の局所一意性は，遠方での一意性・存在を意味しない．
+任意の第一関係に対する completion は有限個であり，古典第一関係では一意である．
+一般の第一関係について，その有限個の候補の存在条件と個数は未決である．
 Artin 近似による存在を，pencil から乗法を直接出す明示構成へ進める必要がある．
 
 Jacobi ideal の全 radical・nilradical の台・二成分の交差は決定した．

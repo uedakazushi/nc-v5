@@ -1,6 +1,6 @@
 # nc-v5：現行研究方針
 
-2026-12-05 / v0.3。正本：このリポジトリの `main`。
+2026-12-05 / v0.4。正本：このリポジトリの `main`。
 
 ## 1. 最優先目標
 
@@ -14,8 +14,12 @@
 現在は古典点の全次数形式分類、古典点を通る二つの実際の代数的成分、
 両成分の非常に一般の複素点における左右noetherian AS代数の存在を得た。
 小さい成分はJordanian開軌道の閉包で、大きい成分の一般軌道の余次元は8である。
+任意の第一関係に対するAS completionは剛性を持ち、同型類は有限個である。
+古典第一関係ではcompletionの大域一意性を証明した。
+Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分類できた。
 一般Grassmann方向の実際の存在が解決したため、最優先の核心は有限なAS/noetherian認識と
-成分内の全軌道・境界の分類へ移る。古典点を通らない成分も未分類であり、元の目標の全達成とはしない。
+一般第一関係の有限個のcompletion、不安定な境界の分類へ移る。
+古典点を通らない成分も未分類であり、元の目標の全達成とはしない。
 
 ## 2. 現在の到達点と証明の状態
 
@@ -40,6 +44,10 @@
 | 第一関係の行列式による局所座標 | `prop:net-determinant-coordinate`, `prop:tensor-net-tangent`。net変形75、軌道54、det微分21。tensor一次商から三変数五次式へ同型。一般のdet表現は線束も持つので大域完全不変量とはしない。 |
 | 二つのnetによる大域的還元 | `thm:global-pair-classification`。二つの関係空間と七次元overlapから四重テンソルを復元。二netの25×25行列 `Φ=ΣM_i⊗N_i` のrank18と支持条件で有限incidenceを記述。39次元threadはAS対象のindexed同型類の完全不変量。全incidence点のAS性は未証明。 |
 | Completionの局所一意性と代数的消去 | `thm:net-completion-elimination`, `cor:jordanian-open-tensor-orbit`。第一netを固定したcompletionは古典・Jordanian両点で形式的に一意。古典の21次元sliceのétale近傍上に23正則関数の表示を得る。Jordanianテンソル点の滑らかさと開軌道次元104を全行列検算。 |
+| 全AS completionの剛性と有限性 | `prop:completion-module-rigid`, `thm:fixed-net-finite-completions`。三対象代数Cに対する接合加群Mの自己Ext次元は `(1,0,23)`。固定した第一関係に対するAS completionの同型類は有限個、形式fiberはscalarを除き自明。Noetherian性は不要。 |
+| 古典第一関係の大域的認識 | `thm:classical-net-unique-completion`。剛性からSL2作用を持ち上げ、五次元表現の全候補を尽くして、古典第一関係のAS completionが古典型だけであると証明。 |
+| Jordanian境界の半安定部分 | `thm:jordanian-sl-two-orbits`, `thm:jordanian-semistable-boundary`。特殊線型群の103次元閉包はJordanian103次元軌道と古典101次元閉軌道の二つだけ。横断曲面は正規conic錐。GL閉包の半安定部分も古典・非零Jordanianの二種類で、全点が左右noetherian AS。不安定AS境界の有無は未解決。 |
+| 行列式とBezoutianの正確な比較 | `prop:determinant-bezout-transform`, `cor:determinant-integrability-test`。det微分は非零scalarを除き `(1−ΔL/24)B`。三既約成分の倍率は `(1,1/4,−1/6)`。逆補正後のbivectorの階数2からGrassmann方向とpencilを復元する。これは古典点の一次方向の認識で、大域構成ではない。 |
 
 一般理論自体は既知。具体的適用・係数表示・Jacobiスキームの構造・AS族と成分・圏の不変量の先行性は未確認。
 本文の証明を論理点検し、主要有限行列を有理数で検算した。形式証明器は使用していない。
@@ -61,14 +69,18 @@ PBW・filtration・幾何学的復元によって有限に認識できる開部�
 局所基底・一般繊維・非常に一般の複素点での存在は証明済みだが、
 一つのZariski開集合上の全点の正則性は別の課題として残す。
 
-### P2：Jordanian境界と大きい成分の8次元の幾何
+### P2：有限completion、不安定なJordanian境界と8次元の幾何
 
-Jordanian開軌道の閉包の境界を二net表示で求め、AS条件が残る軌道を分類する。
+第一関係を固定した全AS completionは剛性を持ち有限個である。古典netの一意性は解決済み。
+三対象代数Cの次元ベクトル `(7,5,5)` のrigid brickを列挙する方法と、
+それらが標準AS completionを与える条件を具体化する。
+Jordanian開軌道の閉包の半安定部分は二軌道に分類済みなので、
+不変式が消える不安定部分にAS点が存在するかを二net表示で調べる。
 大きい成分では、第一netの平面五次曲線とcokernel線束を保持し、
 一般軌道の余次元8を記述する幾何学的データとその同型条件を探す。
-古典・Jordanian近傍のcompletionの形式的一意性を、どの代数的開部分まで延長できるか調べる。
-`check_relation_net.py` のdet座標と `check_tensor_obstruction.py` のtransvectant座標を接続し、
-任意の具体的なpencilから関係式を出す明示構成も目指す。
+`determinant_geometry.tex` の逆作用素 `1+ΔL/6−Δ²L²/24` とBezout逆写像を使うと、
+古典点でのdet一次方向からGrassmann pencilを復元できる。
+この一次の認識を、任意の具体的なpencilから関係式を出す明示構成へ進める。
 一般の実際のGrassmann型の存在は解決済みだが、全形式級数の代数化・明示公式・
 全特殊繊維のAS性を同じものとはしない。行列式の零点集合とpoint module schemeの同定は未証明。
 

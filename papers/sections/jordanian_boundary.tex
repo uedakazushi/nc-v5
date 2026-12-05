@@ -1,0 +1,249 @@
+% !TeX root = ../nc-v5.tex
+\section{Jordanian 軌道閉包の半安定部分と二つの軌道}
+\label{sec:jordanian-boundary}
+
+本節では $\kk=\mathbb C$ とし，
+\[
+ W=V_0\otimes V_1\otimes V_2\otimes V_3,
+ \qquad G_{\mathrm s}=\SL(V_0)\times\SL(V_1)
+                   \times\SL(V_2)\times\SL(V_3)
+\]
+と置く．$\dim G_{\mathrm s}=104$ である．
+$G_{\mathrm s}$ に関する半安定性は affine cone の意味で用い，
+$w\ne0$ が半安定であるとは
+$0\notin\overline{G_{\mathrm s}w}$ であることをいう．
+同値に，ある正次数の斉次不変多項式が $w$ で非零となる．
+基底変換群 $\mathcal G=\prod_i\GL(V_i)$ との違いは，全体の scalar の一方向である．
+
+Jordanian tensor の $G_{\mathrm s}$ 軌道閉包には，Jordanian と古典の
+二つの軌道しか存在しないことを証明する．この結論を
+$\mathcal G$ 軌道閉包の半安定部分へ延長する．
+不安定部分に AS 点が存在するかどうかは，本節では決めない．
+
+\subsection{正規化したテンソル族と古典軌道の閉性}
+
+\begin{lemma}[trace と重み作用の両立]
+\label{lem:jordanian-sl-normalization}
+Jordanian 族の top tensor の多項式的な代表 $w(t)\in W\otimes\mathbb C[t]$ を
+\begin{equation}\label{eq:jordanian-sl-equivariance}
+ w(0)=w_{\mathrm{cl}},\qquad
+ \lambda(c)w(t)=w(ct),\qquad
+ \lambda(c)=\bigl(c^{H}|_{V_0},\ldots,c^{H}|_{V_3}\bigr)\in G_{\mathrm s}
+\end{equation}
+となるように選べる．従って $w_{\mathrm{cl}}$ は
+$w_{\mathrm J}:=w(1)$ の $G_{\mathrm s}$ 軌道閉包に属する．
+\end{lemma}
+\begin{proof}
+定理~\ref{thm:jordanian-as-family} により，族の二次双対の top は
+$\mathbb C[t]$ 上自由な階数一の加群であり，その双対は $W\otimes\mathbb C[t]$
+の直和因子 $L$ として実現される．定理~\ref{thm:jordanian-two-classes} の
+重み変換 $c^H:A_t\simeq A_{ct}$ は関係と全ての Koszul syzygy を保つため，
+$L_t\to L_{ct}$ も与える．
+
+$L$ の自由生成元 $u(t)$ を $u(0)=w_{\mathrm{cl}}$ となるように取る．
+二つの生成元 $\lambda(c)u(t)$ と $u(ct)$ の比は
+$\mathbb C[c,c^{-1},t]$ の単位なので，$c^m$ という形である．
+$c=1$ で恒等となることをここで使った．
+古典 tensor は $\SL_2$ 不変であるから，$t=0$ で比較すると $m=0$ となる．
+従って $w(t)=u(t)$ が要求された同変性を満たす．
+各 $V_i$ は偶数最高重みの $\SL_2$ 表現なので，$H=h/2$ の重みは整数で総和は零である．
+よって $c^H|_{V_i}$ の行列式は一であり，$\lambda(c)\in G_{\mathrm s}$ である．
+\end{proof}
+
+\begin{lemma}[古典 tensor の閉軌道]
+\label{lem:classical-sl-orbit-closed}
+$G_{\mathrm s}w_{\mathrm{cl}}$ は $W$ 内の閉軌道であり，その次元は $101$ である．
+安定化群 $H=(G_{\mathrm s})_{w_{\mathrm{cl}}}$ の連結成分は
+標準作用の $\operatorname{PGL}_2$ である．
+\end{lemma}
+\begin{proof}
+$V_i$ に $\operatorname{SU}_2$ 不変 Hermitian 内積を入れ，$W$ に tensor product 内積を入れる．
+これは $K=\prod_i\operatorname{SU}(V_i)$ 不変である．
+$w_{\mathrm{cl}}$ の第 $i$ 因子に関する部分 contraction
+$\rho_i\in\End(V_i)$ は，$w_{\mathrm{cl}}$ の対角 $\operatorname{SU}_2$ 不変性により
+$\operatorname{SU}_2$ と可換する．各 $V_i\simeq F_4,F_2,F_4,F_6$ は既約なので，
+Schur の補題から $\rho_i$ は scalar である．従って
+$X_i\in\mathfrak{su}(V_i)$ に対し
+\[
+ \langle X_iw_{\mathrm{cl}},w_{\mathrm{cl}}\rangle
+       =\operatorname{tr}(X_i\rho_i)=0.
+\]
+これは $K$ の moment map が $w_{\mathrm{cl}}$ で零であることを意味する．
+Kempf--Ness の閉軌道判定を適用すると閉性を得る．
+ここでは判定とその証明を明記する
+\cite[Theorem 4, \S2]{Losev2006KempfNess} を参照する．
+
+非零の閉軌道と原点は不変多項式によって分離されるから，
+ある正次数 $d$ の斉次 $G_{\mathrm s}$ 不変式 $f$ が存在し
+$f(w_{\mathrm{cl}})\ne0$ となる．不変式の存在と閉軌道による商 fiber の記述は
+\cite[\S I.1]{Luna1973Slices} のとおりである．
+Scalar 倍では $f(cw)=c^df(w)$ なので，$\mathcal G$ 軌道の radial 方向は
+$G_{\mathrm s}$ 軌道の接空間に含まれない．古典 $\mathcal G$ 軌道は
+$102$ 次元だから，$G_{\mathrm s}$ 軌道は $101$ 次元となる．
+従って $\dim H=104-101=3$ である．
+対角 $\SL_2$ の像は $H$ に含まれ，各因子の最高重みが偶数なので，
+その像は $\operatorname{PGL}_2$ である．次元が一致するため $H^\circ=\operatorname{PGL}_2$ となる．
+\end{proof}
+
+\subsection{特殊線型群の軌道閉包}
+
+\begin{theorem}[Jordanian の特殊線型軌道閉包]
+\label{thm:jordanian-sl-two-orbits}
+被約な affine 軌道閉包
+\[
+ X=\overline{G_{\mathrm s}w_{\mathrm J}}\subset W
+\]
+は正確に二つの $G_{\mathrm s}$ 軌道を持ち，
+\begin{equation}\label{eq:jordanian-sl-two-orbits}
+ X=G_{\mathrm s}w_{\mathrm J}\ \sqcup\ G_{\mathrm s}w_{\mathrm{cl}}.
+\end{equation}
+前者は次元 $103$ の開軌道，後者は次元 $101$ の閉軌道である．
+特に $X$ の全ての点は，各一因子で非退化な標準型の
+左右 Noetherian AS tensor を与える．
+\end{theorem}
+\begin{proof}
+補題~\ref{lem:jordanian-sl-normalization} と
+\ref{lem:classical-sl-orbit-closed} により，$X$ は閉軌道
+$G_{\mathrm s}w_{\mathrm{cl}}$ を含む．
+稠密な一軌道上では任意の正則不変関数が定数なので，
+$\mathbb C[X]^{G_{\mathrm s}}=\mathbb C$ である．
+従って $X$ の affine 商は一点であり，その唯一の閉軌道は古典軌道である．
+前補題の不変式 $f$ は $w(t)$ 上一定であるから
+$f(w_{\mathrm J})=f(w_{\mathrm{cl}})\ne0$ である．
+したがって Jordanian の $\mathcal G$ 軌道と $G_{\mathrm s}$ 軌道の次元の差も一であり，
+系~\ref{cor:jordanian-open-tensor-orbit} から $\dim X=103$ を得る．
+
+Luna の slice 定理の大域的な帰結
+\cite[\S III.1, Corollaire 2, pp.~98--99]{Luna1973Slices} は，
+affine 商が一点であることから
+\begin{equation}\label{eq:jordanian-luna-associated}
+ X\simeq G_{\mathrm s}\mathbin{\times^H}Y
+\end{equation}
+という $G_{\mathrm s}$ 同型を与える．ここで $Y$ は二次元の affine $H$ 多様体で，
+$H$ 固定点 $y_0$ を持ち，全ての $H$ 軌道の閉包が $y_0$ を含む．
+この帰結は形式近傍だけの主張ではない．閉軌道を含む不変開集合の補集合が
+非空ならば，その補集合も閉軌道を含むという事実によって，全 $X$ に及ぶ．
+
+$H^\circ=\operatorname{PGL}_2$ の $Y$ 上の軌道を考える．非固定の一次元軌道があれば，
+その安定化群は二次元なので Borel 群であり，軌道は
+$\operatorname{PGL}_2/B\simeq\mathbb P^1$ になる．完全な曲線から affine 多様体への射は
+定数になるため，これは不可能である．
+また $H^\circ$ 固定点の $H$ 軌道は有限で閉じているので，
+閉包が $y_0$ を含む条件からその点は $y_0$ 自身に限られる．
+
+従って $y_0$ 以外の全ての軌道は二次元である．
+二つの既約成分の交差は高々一次元なので，そのような軌道は交差には入らず，
+局所閉性から $Y$ の開部分となる．異なる $H$ 軌道があれば，
+式~\eqref{eq:jordanian-luna-associated} により $X$ に互いに交わらない
+二つの非空開 $G_{\mathrm s}$ 軌道が生じる．$X$ の既約性に反する．
+よって $Y$ は固定点と一つの非零軌道だけを持ち，
+式~\eqref{eq:jordanian-sl-two-orbits} が従う．
+両軌道の AS 性と左右 Noetherian 性は
+定理~\ref{thm:classical-as-regular} と
+\ref{thm:jordanian-as-family} による．
+\end{proof}
+
+\begin{corollary}[横断曲面と Jordanian の連結安定化群]
+\label{cor:jordanian-slice-conic}
+式~\eqref{eq:jordanian-luna-associated} の $Y$ は正規であり，
+$H^\circ\simeq\operatorname{PGL}_2$ 多様体として
+\[
+ \operatorname{Spec}\mathbb C[x^2,xy,y^2]
+\]
+と同型である．特に，非零 Jordanian tensor の
+$G_{\mathrm s}$ 安定化群の連結成分は $\mathbb G_a$ である．
+ここでは $H/H^\circ$ による有限成分群の作用を別に分類していない．
+\end{corollary}
+\begin{proof}
+ここでは $Z_{\mathrm{Jor}}$ に被約な既約成分の構造を入れる．
+命題~\ref{prop:classical-formal-product} により，$Z_{\mathrm{Jor}}$ の
+古典点での完備局所環は conic 錐の完備局所環と $102$ 次元形式円板の積である．
+前の不変式を $a=f(w_{\mathrm{cl}})$ とすると，$f-a$ の微分は
+radial 軌道方向で非零である．従って $f=a$ の完備局所環は
+conic 錐と $101$ 次元形式円板の積であり，これは正規整域である．
+$X$ はこの fiber に含まれる同じ次元の既約閉部分であるから，古典点での
+完備局所環はこの環に一致する．Luna の積表示から，$Y$ は $y_0$ で正規であり，
+その Zariski 接空間の次元は三である．
+正規でない locus は閉かつ $H$ 不変なので，非空ならば $y_0$ を含む．
+従って $Y$ 全体が正規である．全軌道の閉包が $y_0$ を含むため $Y$ は連結であり，
+正規性により既約でもある．
+
+$H^\circ$ の非零軌道を $O$ とする．前の証明から
+$Y\setminus O=\{y_0\}$ であり，その余次元は二である．
+$\SL_2\to\operatorname{PGL}_2$ による安定化群の逆像を $J$ と書くと，$\dim J=1$ である．
+$J^\circ$ が torus ならば $J$ は還元的であり，Matsushima の判定
+\cite[Theorem 1]{Losev2006KempfNess} により
+$O=\SL_2/J$ は affine になる．一方，正規性と余次元二から
+$\mathbb C[Y]=\Gamma(O,\mathcal O_O)$ なので，$Y=O$ となり矛盾する．
+従って $J^\circ$ は最大 unipotent 群 $U$ である．
+$J\subset N_{\SL_2}(U)$ なので，ある $n\ge1$ に対し
+$J=U\rtimes\mu_n$ となる．また $J$ は中心を含むので $n$ は偶数である．
+
+最初の列による写像は $\SL_2/U\simeq\mathbb A^2\setminus\{0\}$ を与え，
+$\mu_n$ は二座標を同じ scalar で掛ける．従って再び余次元二の延長により
+\[
+ \mathbb C[Y]=\Gamma(O,\mathcal O_O)=\mathbb C[x,y]^{\mu_n}.
+\]
+この Veronese 錐の頂点の接空間は $n+1$ 次元である．
+既に得た接空間次元三から $n=2$ となる．
+中心 $\{\pm I\}$ と $U$ の交差は自明なので，非零点の
+$H^\circ$ 安定化群は $\mathbb G_a$ である．
+式~\eqref{eq:jordanian-luna-associated} が連結安定化群の主張を与える．
+\end{proof}
+
+\subsection{一般線型群の軌道閉包の半安定部分}
+
+\begin{theorem}[半安定な Jordanian 境界の分類]
+\label{thm:jordanian-semistable-boundary}
+被約な affine 錐
+$\overline Z=\overline{\mathcal G w_{\mathrm J}}\subset W$ に対し，
+その $G_{\mathrm s}$ 半安定部分は
+\begin{equation}\label{eq:jordanian-semistable-two-orbits}
+ \overline Z^{\mathrm{ss}}
+   =\mathcal G w_{\mathrm J}\ \sqcup\ \mathcal G w_{\mathrm{cl}}.
+\end{equation}
+従って $Z_{\mathrm{Jor}}\subset\mathcal D^\circ$ の半安定部分もこの二軌道に等しく，
+その全点は左右 Noetherian AS 点である．
+この二つ以外の AS 境界点が存在するならば，それは $G_{\mathrm s}$ 不安定である．
+\end{theorem}
+\begin{proof}
+$f$ を補題~\ref{lem:classical-sl-orbit-closed} の次数 $d$ の斉次不変式，
+$a=f(w_{\mathrm{cl}})=f(w_{\mathrm J})\ne0$ とする．
+$\mathcal G w_{\mathrm J}=\mathbb C^*G_{\mathrm s}w_{\mathrm J}$ であるから，
+$\overline Z$ は $\mathbb C^*X$ の閉包でもある．
+
+別の次数 $e>0$ の斉次不変式 $g$ に対し $b=g(w_{\mathrm J})$ と置く．
+稠密軌道上，従って $\overline Z$ 上に恒等式
+\[
+ a^e g^d=b^d f^e
+\]
+が成り立つ．$b=0$ ならば $g$ は $\overline Z$ 上恒等的に零であり，
+$b\ne0$ ならば $g$ が非零となる点で $f$ も非零である．
+従って $\overline Z^{\mathrm{ss}}=\overline Z_f$ である．
+
+最後に $\mathbb C^*X$ が $\overline Z_f$ 内で閉じていることを示す．
+有限全射
+\[
+ \widetilde Z_f=\{(z,c)\in\overline Z_f\times\mathbb G_m:c^d=f(z)/a\}
+ \longrightarrow\overline Z_f
+\]
+を考える．$c^{-1}z\in X$ という条件は $\widetilde Z_f$ の閉条件である．
+その像は有限射により閉であり，正確に $\mathbb C^*X$ に等しい．
+この像は $\mathcal G w_{\mathrm J}$ を含むので，稠密性から
+$\overline Z_f=\mathbb C^*X$ となる．
+定理~\ref{thm:jordanian-sl-two-orbits} を適用すると
+式~\eqref{eq:jordanian-semistable-two-orbits} を得る．
+二軌道はともに $\mathcal D^\circ$ に属するため，その中の閉包
+$Z_{\mathrm{Jor}}$ についても同じ結論となる．
+\end{proof}
+
+\begin{remark}\label{rem:jordanian-unstable-boundary-open}
+定理~\ref{thm:jordanian-semistable-boundary} は半安定性を仮定した境界の完全な分類である．
+残る問題は $Z_{\mathrm{Jor}}\cap\{f=0\}$ に AS 点があるかどうかであり，
+その部分を空集合とは結論していない．
+定理~\ref{thm:classical-net-unique-completion} により，そこに AS 点があるならば，
+その第一 net は古典 net と同型ではない．
+Luna 理論と Kempf--Ness 判定は既知の一般理論である．
+この標準 tensor への適用，二軌道による境界の記述，および固定第一 net の
+認識定理との組合せの先行性は未確認である．
+\end{remark}

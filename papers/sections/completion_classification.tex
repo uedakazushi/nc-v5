@@ -1,0 +1,207 @@
+% !TeX root = ../nc-v5.tex
+\section{固定した第一関係の completion と古典型の大域一意性}
+\label{sec:completion-classification}
+
+第~\ref{sec:global-recognition} 節の局所消去を，任意の標準 AS 点に拡張する．
+中心となる事実は，第一の三対象に四番目の対象を接合する加群の剛性である．
+これにより任意の第一関係に対する AS completion の同型類は有限個となる．
+さらに，古典第一関係では $\SL_2$ の表現論を使って候補を尽くし，
+completion の大域的な一意性を証明する．ここでは Noetherian 性を追加仮定しない．
+一般の第一関係で有限個の候補が常に一個になる，とは主張しない．
+
+\subsection{接合加群の剛性}
+
+$A\in\mathfrak A_5$ の四対象の thread を
+$B=\End(E_0\oplus E_1\oplus E_2\oplus E_3)$ とし，
+$D^b(\operatorname{mod}\!\text{-}B)$ の標準 projective を同じ記号 $E_i$ で表す．
+\cite[Definition 8.5, Theorem 8.13, Proposition 8.21]{ELOIII} の geometric helix を用いる．
+この構成は左右 Noetherian 性を必要とせず，それを仮定する場合には
+定理~\ref{thm:as-tails-tilting} の標準 tails と一致する．
+\[
+ T'=E_0\oplus E_1\oplus E_2,\qquad
+ C=\End(T'),\qquad M=\Hom(T',E_3)
+\]
+と置く．$C$ は第一関係 $R\subset V_0\otimes V_1$ だけで決まり，
+$M$ は右 $C$ 加群である．三つの頂点における次元は
+\begin{equation}\label{eq:completion-module-dimension}
+ (\dim M_0,\dim M_1,\dim M_2)=(7,5,5).
+\end{equation}
+
+\begin{proposition}[全 AS completion に共通する自己拡大]
+\label{prop:completion-module-rigid}
+上の加群 $M$ は
+\begin{equation}\label{eq:completion-module-ext}
+ \End_C(M)=\kk,\qquad \Ext_C^1(M,M)=0,\qquad
+ \Ext_C^2(M,M)\simeq\Hom(E_{-1},E_3)
+\end{equation}
+を満たす．最後の空間の次元は $23$ であり，それ以外の正次数の自己拡大は零である．
+\end{proposition}
+\begin{proof}
+$\mathcal C=\langle E_0,E_1,E_2\rangle$ とし，$E_3$ の
+$\mathcal C$ への射影を $P$ と書く．Helix の周期公式と mutation の三角形は
+\begin{equation}\label{eq:completion-projection-triangle}
+ P\longrightarrow E_3\longrightarrow E_{-1}[3]\longrightarrow P[1]
+\end{equation}
+を与える．ここで $E_{-1}[3]=S_B(E_3)$ であり，第二の射は
+Serre 双対により恒等射に対応する非零の trace 射である．
+連続する四項 $(E_{-1},E_0,E_1,E_2)$ の exceptionality から
+\[
+ \mathbf R\Hom(P,E_{-1})=0
+\]
+となる．従って三角形に $\mathbf R\Hom(P,-)$ を適用すると
+$\mathbf R\Hom(P,P)\simeq\mathbf R\Hom(P,E_3)$ を得る．
+一方，$\mathbf R\Hom(-,E_3)$ を適用すると
+\[
+ \mathbf R\Hom(E_{-1}[3],E_3)\longrightarrow\kk
+ \longrightarrow\mathbf R\Hom(P,E_3)\longrightarrow
+ \mathbf R\Hom(E_{-1}[3],E_3)[1]
+\]
+を得る．Geometricity により
+$\mathbf R\Hom(E_{-1},E_3)=\Hom(E_{-1},E_3)$ は次数零だけにある．
+したがって $\mathbf R\Hom(P,P)$ のコホモロジーは次数零の $\kk$ と
+次数二の $\Hom(E_{-1},E_3)$ だけである．
+
+Tilting 同値 $\mathcal C\simeq D^b(\operatorname{mod}\!\text{-}C)$ は
+$P$ を $\mathbf R\Hom(T',E_3)=M$ に送る．よって上の計算は
+式~\eqref{eq:completion-module-ext} を与える．また数値型から
+$\dim A_{-1,3}=23$ である．これは加群の projective 解消
+\[
+ 0\longrightarrow P_0^{\oplus7}\longrightarrow P_1^{\oplus10}
+ \longrightarrow P_2^{\oplus5}\longrightarrow M\longrightarrow0
+\]
+からも確認できる．実際，自己 Euler 標数は
+$5\cdot5-10\cdot5+7\cdot7=24$ なので，
+$\dim\Ext_C^2(M,M)=24-1=23$ となる．
+\end{proof}
+
+\begin{theorem}[固定した第一関係に対する有限性]
+\label{thm:fixed-net-finite-completions}
+任意の第一関係 $R\subset V_0\otimes V_1$ に対し，$R$ を固定した
+標準 AS completion の同型類は有限個である．各 AS completion において，
+第一関係を固定した変形は基底変換を除いて形式的に自明である．
+すなわち，第一関係への写像は AS 点において，相対的な scalar 自己同型を
+除けば非分岐であり，その同型類の fiber は有限集合である．
+同じ結論は左右 Noetherian な completion に制限しても成り立つ．
+\end{theorem}
+\begin{proof}
+$R$ から決まる有限次元代数 $C$ を固定する．次元ベクトル $(7,5,5)$ の
+右加群を表す affine scheme $\operatorname{Rep}_C(7,5,5)$ は有限型である．
+標準的な接空間の計算を明記する．加群構造 $\rho$ の一次変形
+$\rho+\epsilon\delta$ は
+\[
+ \delta(ab)=\rho(a)\delta(b)+\delta(a)\rho(b),\qquad
+ \delta(e_i)=0
+\]
+を満たす写像であり，基底変換の一次方向は
+$\delta(a)=X\rho(a)-\rho(a)X$ である．この商が
+$\Ext_C^1(M,M)$ である．命題~\ref{prop:completion-module-rigid} により
+AS completion では接空間が基底変換軌道の接空間と等しい．
+軌道は滑らかで局所閉なので，その点で表現 scheme は滑らかであり，
+軌道自体が表現 scheme の開部分になる．
+
+有限型 scheme は有限個の既約成分しか持たず，互いに異なる開軌道は
+同じ既約成分に入れない．従ってこの次元ベクトルの剛性を持つ加群の同型類は
+有限個である．四対象の thread は $C$ と右 $C$ 加群 $M$ の一対象拡大であり，
+固定した $C$ の下での同型類は $M$ の同型類で決まる．
+定理~\ref{thm:global-pair-classification} によって，これは AS completion の
+添字付き同型類を決める．
+
+同じ接空間の計算を小さい Artin 拡大ごとに適用すると，固定した $C$ 上の
+任意の $M$ の変形は自明な変形と同型になる．相対自己同型は
+$\End_C M=\kk$ に由来する scalar だけである．従って scalar を除いた
+completion の形式 fiber は一点であり，主張の非分岐性を得る．
+これは各 AS 点での主張であって，有限 incidence の全点が AS であることは使わない．
+\end{proof}
+
+\subsection{古典第一関係における作用の持ち上げ}
+
+以下は $\kk=\mathbb C$ とする．古典第一関係は
+\[
+ V_0=F_4,\qquad V_1=F_2,\qquad R=F_4\subset F_4\otimes F_2
+\]
+である．従って三対象の代数 $C=C^{\mathrm{cl}}$ は自然な $\SL_2$ 作用を持ち，
+中心 $-I$ は $C$ 上自明に作用する．
+
+\begin{lemma}[剛性を持つ brick への $\SL_2$ 作用の持ち上げ]
+\label{lem:rigid-brick-sl2-lift}
+$\SL_2$ が有限次元代数 $C$ に作用し，頂点冪等元を保つとする．
+$\End_C M=\mathbb C$，$\Ext_C^1(M,M)=0$ を満たす有限次元加群 $M$ には，
+$C$ の作用と両立し各 $M_i$ を保つ代数的な $\SL_2$ 作用が存在する．
+\end{lemma}
+\begin{proof}
+$X\in\mathfrak{sl}_2$ が誘導する $C$ の導分を $d_X$ とする．
+一次変形 $\rho+\epsilon\rho\circ d_X$ は
+$\Ext_C^1(M,M)=0$ により内的である．従って頂点分解を保つ作用素 $T_X$ が存在して
+\[
+ [T_X,\rho(c)]=\rho(d_Xc)
+\]
+を満たす．二つの選択の差は $C$ 線型なので scalar である．
+従って $\operatorname{tr}_M T_X=0$ によって一意に正規化でき，
+$X\mapsto T_X$ は線型になる．
+
+$[T_X,T_Y]-T_{[X,Y]}$ は $C$ と可換なので scalar であり，その trace は零である．
+標数零よりこれは零である．よって $X\mapsto T_X$ は
+$\mathfrak{sl}_2$ の有限次元表現である．有限次元表現は $F_d$ の直和に分解し，
+それぞれ $\SL_2$ の多項式表現へ積分される．得られた群作用と
+$C$ の群作用の両立性は，上の微分の両立性と $\SL_2$ の連結性から従う．
+\end{proof}
+
+\subsection{五次元表現の全候補と一意性}
+
+\begin{theorem}[古典第一関係の大域的な認識]
+\label{thm:classical-net-unique-completion}
+標準型 $A\in\mathfrak A_5$ の第一関係 net が古典 net と同型ならば，
+$A$ は古典 $A^{\mathrm{cl}}$ と添字付き同型である．
+従って古典第一関係に対する AS completion は，大域的にもただ一つである．
+\end{theorem}
+\begin{proof}
+第一関係を基底変換で古典形にし，上の $C$ と $M$ を取る．
+命題~\ref{prop:completion-module-rigid} と
+補題~\ref{lem:rigid-brick-sl2-lift} により $M$ は $\SL_2$ 同変になる．
+中心 $-I$ は $C$ 上自明なので，$M$ 上では $C$ 線型な scalar として作用する．
+その scalar が $-1$ ならば，各 $M_i$ は奇数最高重みの既約表現の直和となり，
+すべての次元が偶数になる．$\dim M_2=5$ に反するので，中心は $M$ 上も自明である．
+
+$U=M_2$，$W=M_1$ と置く．両者は五次元で中心作用が自明だから，候補は
+\begin{equation}\label{eq:classical-completion-representation-types}
+ F_4,\qquad F_2\oplus2F_0,\qquad5F_0
+\end{equation}
+の三つだけである．一次生成から，合成は同変な全射
+$N:F_2\otimes U\twoheadrightarrow W$ を与える．Clebsch--Gordan 分解は
+\[
+\begin{array}{c|c|c}
+ U&F_2\otimes U&\text{五次元の全射先 }W\\\hline
+ F_4&F_6\oplus F_4\oplus F_2&F_4\\
+ F_2\oplus2F_0&F_4\oplus3F_2\oplus F_0&F_4\\
+ 5F_0&5F_2&\text{なし}
+\end{array}
+\]
+である．たとえば第二行から $F_2\oplus2F_0$ への全射が存在しないのは，
+始域の $F_0$ の重複度が一だからである．
+
+第二行の場合，同変写像 $N$ は $F_2\otimes2F_0$ 上で零になる．
+従って $S=\ker N$ は $F_2\otimes2F_0$ を含み，
+\[
+ R\otimes2F_0\subset
+ (R\otimes U)\cap(V_0\otimes S)=K.
+\]
+左辺は十次元なので，AS 型が要求する $\dim K=7$ に反する．
+残るのは $U=W=F_4$ である．この場合
+$\Hom_{\SL_2}(F_2\otimes F_4,F_4)$ は一次元であり，非零の $N$ は
+古典の合成と scalar を除いて同じである．よって $S=\ker N$ も古典と一致する．
+定理~\ref{thm:global-pair-classification} が $A\simeq A^{\mathrm{cl}}$ を与える．
+\end{proof}
+
+この証明は表の三候補を尽くしており，completion の古典点での接空間だけから
+大域一意性を推論していない．表と二つの残る同変写像は
+\texttt{scripts/check\_completion\_classification.py} で有理数上に生成できる．
+古典候補の $\Phi$ は階数十八，排除した可約候補では階数十五・核次元十になる．
+剛性と作用の持ち上げは上の証明によるものであり，この有限計算を証明の代用とはしない．
+
+\begin{remark}\label{rem:completion-global-limits}
+定理~\ref{thm:fixed-net-finite-completions} は任意の第一関係で有限性を与えるが，
+その有限個の候補の存在条件や一意性は一般には決めていない．
+古典型の一意性は $\SL_2$ 対称性と次元五の表現の列挙を追加して得たものである．
+また第一 net の行列式が恒等的に零であるという条件だけから，
+第一 net 自体が古典と同型であるとは主張していない．
+\end{remark}

@@ -1,6 +1,6 @@
 # nc-v5：形式分類・代数的実現・成分の出典
 
-2026-12-05 / v0.3。一次本文確認日：2026-12-05。
+2026-12-05 / v0.4。一次本文確認日：2026-12-05。
 
 主稿の形式比較は `papers/sections/formal_as.tex` と `papers/sections/formal_poisson.tex`、局所AS族と有限jet近似は `grassmann_construction.tex`、実際の複素繊維と代数成分は `algebraic_components.tex` を参照する。基本的なhelix・Poisson文献と新しい書誌は [literature.md](literature.md) にまとめる。本ノートは各段階の仮定と射の規約を保持し、形式分類、局所Noetherian AS族、Artin近似、stable Noetherian性とvery generalな複素繊維を区別する。一般理論は既知で、V5への具体的適用と帰結の新規性は未確認。全AS locusの大域分類の完成は主張しない。
 
