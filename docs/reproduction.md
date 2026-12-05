@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.41。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.42。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.42 では `python scripts/check_double_line_eighth.py` を実行した。第8型の重複度二・交換子階数一で、結合階数一の四表示の自己準同型次元、結合階数二の直和例二例と最終二表示の剛性階数を有理数上で照合した。一般の排除は命題 `prop:double-line-eighth-double-commutator-one` による。
+LuaLaTeX/latexmk は終了コード0で、259頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.41 では `python scripts/check_double_line_eighth.py` で、第8型の重複度二・非零固有値半単純の三例に対し、二方向結合での接写像の階数上界と、片方向結合の二つの重みでの直和分解を有理数上で照合した。一般の排除は命題 `prop:double-line-eighth-positive-defect-support` と系 `cor:double-line-eighth-double-eigenvalue-semisimple-exclusion` による。
 LuaLaTeX/latexmk は終了コード0で、256頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。

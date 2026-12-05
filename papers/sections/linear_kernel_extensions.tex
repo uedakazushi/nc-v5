@@ -3065,3 +3065,178 @@ $\langle b,b'\rangle$ は $X$ に不変で $Q_1$ により殺される．
 $\mathbb Cd'\oplus E_1$ も $A,D$ に不変であるから，
 再び非自明な直和分解を得る．
 \end{proof}
+
+\begin{proposition}[第八型の二重根における交換子階数一の排除]
+\label{prop:double-line-eighth-double-commutator-one}
+第八型の rigid Schur completion で $e=2$ なら，
+$N_v+tN_u+N_w=I$ の正規化において $\operatorname{rank}[N_u,N_w]=2$，
+$\dim\ker Q_N=4$ であり，接合写像は零となる．
+\end{proposition}
+\begin{proof}
+$D=N_w=B\oplus(I+J)$，$A=N_u=\left(\begin{smallmatrix}X&P\\Q_1&F\end{smallmatrix}\right)$
+と書く．$B,J$ は非零の階数一冪零行列である．
+系~\ref{cor:double-line-eighth-rankone-exclusion}で使った二次元の重み計算から
+$F=fJ$ である．従って $[A,D]$ の右下 block は零であり，
+非対角 block の一方が非零なら $c$ は両者の階数の和以上である．
+スペクトルが互いに素なので，各 block の Sylvester 作用の核は零である．
+命題~\ref{prop:double-line-eighth-positive-defect-support} により $Q_1\ne0$ なので
+$P=0$ である．
+
+$B$ の重み付き鎖を $b,b'$（$Bb'=b$，重み $0,1$）と $d$（重み $k$）とする．
+$X=(I-B)X_0$，$X_0$ は重み零である．
+一固有値側の低い重みの基底を $r$，高い重みを $s=Jr$ とできる．
+以下で $J_t(z)=(1-tz)^2-z^2$，$K=t^2-1$ とし，$t\ne\pm1$ を選ぶ．
+$\rho$ は $A$ の $\ker D\to\operatorname{coker}D$ の誘導階数とする．
+$c=1$ のため $\rho=0,1$，$\gamma=1-\rho$ である．
+左核と右核の表示，第二拡大成分の余核での二式 $pAy,pA^2y$ は前命題と同じである．
+
+\paragraph{$Q_1$ が階数一の場合．}
+$Q_1=r_0q$ と書く．$r_0,Jr_0$ は一次独立である．
+そうでなければ，$J$ は $r_0$ を殺し，$E_1$ 上の $J$ を $E_0$ に零拡張すると
+非 scalar 自己準同型となる．
+$Q_1 B-(I+J)Q_1$ は階数一なので，
+$r_0,(I+J)r_0$ の独立性から $qB=0$ である．
+$q$ は一つの重みに支持し，$qb=0$ である．
+
+$\rho=1$ で $k\ne0$ なら右核の $y$ は $b$ の倍数であり，
+$Ab$ は $b$ の倍数なので必要階数二に達しない．
+$k=0$ でも $q d\ne0$ なら，$[X,B]$ が $d$ を殺すことと $c=1$ から
+$[X,B]=0$ であり，$y$ は $b$ の倍数となる．
+従って $q$ は $b'$ だけに支持する．
+交換子像の $E_1$ 成分は非零なので，$\gamma=0$ と $(x,0)$，$x\in\ker B$ から
+$Z=X|_{\ker B}$ に対し $J_t(Z)=0$ となる．
+また $Zb$ が $b$ に比例すれば第二拡大成分が階数一以下になるので，
+$b$ は $Z$ の巡回ベクトルである．
+$Xb'=\alpha(b'-b)$ とする．
+右核から $x_0=b'$ の非零倍が得られ，
+接合条件の $b'$ 成分から $J_t(\alpha)=0$ である．
+$E_1$ 成分を $\mathbb C(I+J)r_0$ で割ると
+\[
+ K(\alpha-f)-2t=0
+\]
+となる．実際，$V_0^2-A^2$ の下左 block が $b'$ に及ぼす作用は
+$(K\alpha-t)r_0q b'+(K f+t)Jr_0q b'$ である．
+従って $f$ は $J_t$ の $\alpha$ 以外の根の符号を反転した値である．
+
+次に $\rho=0$ とする．$X(\ker B)\subset\mathbb Cb$ である．
+$q$ が $\ker B$ を殺す場合は $Ay\in\mathbb Cb$，$Ab\in\mathbb Cb$ となって
+二式が比例する．従って $q d\ne0$ であり，
+$[X,B]d=0$ と $c=1$ から $[X,B]=0$ である．
+$k=0$ なら $Xb=\alpha b$，$Xd=\xi b$ と書ける．
+$X(\ker B)=0$ なら二式は比例するので，
+右核の $x_0$ に $b'$ の非零倍が現れ，$b'$ 成分の比較から $J_t(\alpha)=0$ となる．
+（$(b,0),(d,0)$ の接合像のうち $(d,0)$ の像は $d$ 成分一を持ち，
+接合像は階数一なので $b'$ 成分を持たない．）
+$d$ を $d-(\xi/\alpha)b$ に替えれば，長い鎖は $X$ に不変で $Q_1$ に殺され，
+直和分解を与える．
+
+$k\ne0$ なら $Xd=0$，$Xb=\alpha b$，
+$Xb'=\alpha(b'-b)+\eta d$ と書ける．$\alpha=0$ なら
+$y=d$ だけが寄与し，$p_1(I+J)Q_1d=0$ と $F=fJ$ から二式が比例する．
+従って $\alpha\ne0$ であり，$x_0=b'$ の成分から $J_t(\alpha)=0$ である．
+$K=t^2-1$，$C=-2t-K f$ と置く．
+$(d,0)$ の接合像は $d$ 成分一，$E_1/\mathbb C(I+J)r_0$ 成分 $Cqd$ を持つ
+（この商では $r_0$ を $1$，$Jr_0$ を $-1$ と読む）．
+$x_0=b'$ の同じ二成分は $-\eta/\alpha$，
+$(K\alpha+C)qb'+K\eta qd$ である．
+接合像が直線なので
+\[
+ (K\alpha+C)(qb'+\eta qd/\alpha)=0 .
+\]
+第二因子が零なら $b'$ を $b'+(\eta/\alpha)d$ に替えて直和分解を得る．
+よって $K\alpha+C=0$ である．また $k\ne1$ なら
+$\eta=qb'=0$ となって同じ直和分解を得るので，$k=1$ である．
+$b'$ を取り直して $\eta=0$ にでき，この場合 $qb'$, $qd$ はともに非零である．
+
+階数一の二枝では $A$ の固有値は $J_t$ の根と零だけなので
+$I-tA=N_v+N_w$ は可逆である．
+ここでは $t=0$ での表示を列挙しておき，$\alpha=\pm1$ とする．
+$E_1$ の基底を $r_0,Jr_0$ とし，長い鎖と短い鎖を scalar 倍で調整する．
+$\rho=1$ ではさらに短い鎖を $Zb$ として取り直せば，
+長い鎖 $b,b'$ と短い鎖 $d$ に関する係数は次の二表示に帰着する：
+\[
+\begin{array}{c|ccc|cc}
+ \rho & Xb & Xb' & Xd & qb' & qd \\\hline
+ 0 & \alpha b & \alpha(b'-b)&0&1&1\\
+ 1 & d & \alpha(b'-b)&b&1&0 .
+\end{array}
+\qquad qb=0,\quad F=\alpha J .
+\]
+この四表示を厳密計算すると，第二 net の基底変換階数はすべて四十八であり，
+Schur 性に必要な四十九に達しない．
+再現には \nolinkurl{scripts/check_double_line_eighth.py} を用いる．
+
+\paragraph{$Q_1$ が階数二の場合の $\rho=1$．}
+一固有値側の重みを低い順に $r,s=Jr$ とする．
+$Q_1=(I+J)Q_0$ と書けば，$Q_0$ は重み一である．
+その低い行，高い行を $q_l,q_h$ とすれば，
+交換子の下左 block の二行は
+\[
+ q_lB-q_l,\qquad q_h B+q_l B-q_h-2q_l .
+\]
+$Q_1$ の階数二から $q_l,q_h$ はともに非零であり，重みの差は一である．
+二行が比例する条件を重み別に比較すると
+$q_h=-q_lB$，第二行は第一行の二倍，$q_l b\ne0$ となる．
+従って交換子の下左 block は $b$ 上で非零であり，
+$[X,B]b=0$ と $c=1$ から $[X,B]=0$ となる．
+交換子像は $E_1$ の直線 $\mathbb C(r+2s)$ である．
+
+$k\ne0$ のとき，$\rho=1$ なら $y$ は $b$ の倍数である．
+$k=0$ のときも，$[X,B]=0$ から $Xb=\alpha b$ なので同じである．
+$\gamma=0$ のため $(b,0)$ の接合像を比較すると，
+$J_t(\alpha)=0$ かつ $f=\alpha-2t/K$ となる．
+実際，この像の $E_1$ 成分は
+$q_l b\bigl((K\alpha-t)r+K(\alpha+f)s\bigr)$ であり，
+これが $\mathbb C(r+2s)$ に入る必要がある．
+
+$k\ne0$ では $Xd=\nu d$，$Q_1d=0$ と書ける．
+$(d,0)$ から $J_t(\nu)=0$ を得る．
+$Xb'=\alpha(b'-b)+\eta d$ であり，$\eta$ は $k=1$ のときだけ非零になりうる．
+$y=b$ に対する右核の $x_0$ は $-\alpha b'$ と取れるので，その接合の $d$ 成分から
+$\eta(K(\alpha+\nu)-2t)=0$ となる．
+$\eta=0$ なら $d$ は直和因子である．
+$\eta\ne0$ なら $\alpha,\nu$ は $J_t$ の異なる根で，
+$b'$ を $b'+\eta/(\alpha-\nu)d$ に替えると $d$ はやはり直和因子となる．
+
+$k=0$ では $Xd=\nu d+\xi b$ であり，$(d,0)$ から $J_t(\nu)=0$ を得る．
+この接合像の $E_1$ 成分を $\mathbb C(r+2s)$ で割れば，
+$f=\alpha-2t/K$ により $(\alpha-\nu)q_l d=\xi q_l b$ となる．
+また $\alpha=\nu$ なら $J_t$ の根が単純なので，$J_t(X)|_{\ker B}=0$ から $\xi=0$ となる．
+従って $d$ を $d-(q_l d/q_l b)b$ に替えると，この直線は $X$ に不変で $Q_1$ に殺される．
+$b,b',E_1$ の張る空間も $A,D$ に不変なので直和分解となる．
+どの場合も Schur 性に反する．従って $Q_1$ の階数二では $\rho=0$ だけが残る．
+\paragraph{$Q_1$ が階数二の場合の $\rho=0$．}
+下左 block の二行の比較は同じであり，
+$[X,B]=0$，交換子像 $\mathbb C(r+2s)$，$q_l b\ne0$ である．
+$\rho=0$ なので $X(\ker B)\subset\mathbb Cb$ であり，
+$Xb=\alpha b$ とする．
+
+$k\ne0$ では $Xd=Q_1d=0$ である．
+従って $(d,0)$ の接合像は $d$ そのものであり，
+$\gamma=1$ から $(b,0)$ の接合像は零となる．
+前段と同じ計算から $J_t(\alpha)=0$，$f=\alpha-2t/K$ である．
+特に $\alpha\ne0$ であり，$Xb'=\alpha(b'-b)+\eta d$ と書けば，
+$b'$ を $b'+(\eta/\alpha)d$ に替えることで $d$ を直和因子にできる．
+
+$k=0$ では $Xd=\xi b$ である．
+この場合も $(d,0)$ の接合像は $d$ 成分一を持ち，
+$\gamma=1$ から $(b,0)$ の接合像は零となる．
+よって $J_t(\alpha)=0$，$f=\alpha-2t/K$ である．
+$d$ を $d-(\xi/\alpha)b$ に替えると $Xd=0$ となる．
+この $d$ 上で $q_l d=0$ なら直和因子を得るので，$q_l d\ne0$ としてよい．
+ここでも $A$ の固有値は $J_t$ の根と零だけなので $N_v+N_w$ は可逆である．
+$t=0$ での表示は，鎖を scalar 倍して $q_l b=q_l d=1$ と正規化すれば
+\[
+\begin{gathered}
+ Xb=\alpha b,\quad Xb'=\alpha(b'-b),\quad Xd=0,\\
+ Q_1b=Q_1d=r+s,\quad Q_1b'=-s,\quad F=\alpha J
+ \qquad(\alpha=\pm1).
+\end{gathered}
+\]
+の二表示となる．厳密計算で両方向の剛性階数は十八，二十二であり，どちらも排除される．
+
+以上，仮定を満たす点は $N_v+N_w$ が可逆であるか，上の議論で既に排除された．
+可逆なら $t=0$ で再正規化し，交換子階数一の同じ分岐を適用できる．
+このチャートで残りうる六表示はすべて排除済みなので $c=1$ は起こらない．
+階数式 $c+\rho+\gamma=2$ から $c=2$，$\rho=\gamma=0$ が従う．
+\end{proof}

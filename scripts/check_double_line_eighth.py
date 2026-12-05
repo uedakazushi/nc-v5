@@ -240,6 +240,66 @@ def check_double_factor_semisimple():
     print('Double factor, semisimple, two directions: verified tangent bound')
 
 
+def check_double_factor_commutator_one():
+    from analyze_candidate import analyze
+    from check_linear_kernel_incidence import pair_from_nets
+
+    extension = jordan_lift(V**2-U**2, 0)
+    first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(JORDAN_Q))
+    D = s.diag(0, 0, 0, 1, 1)
+    D[0, 1] = D[4, 3] = 1
+    for rho in (0, 1):
+        for sign in (-1, 1):
+            A = s.zeros(5)
+            A[1, 1] = A[4, 3] = sign
+            A[0, 1] = -sign
+            A[3, 1] = 1
+            if rho:
+                A[2, 0] = A[0, 2] = 1
+            else:
+                A[0, 0] = sign
+                A[3, 2] = 1
+            assert (A*D-D*A).rank() == 1
+            result = analyze(*pair_from_nets(first, [A, s.eye(5)-D, D]))
+            assert result['incidence_rank'] == 18
+            assert result['bilateral_schur_rigidity_ranks']['second'][0] == 48
+            print(f'Double root, commutator one, coupling one, rho={rho}, sign={sign}: non-Schur')
+
+    basis = s.eye(5)
+    for weight in (0, 1):
+        A = s.diag(1, 1, -1, 0, 0)
+        A[0, 1] = -1
+        A[4, 3] = A[3, 0] = A[4, 0] = 1
+        A[4, 1] = -1
+        changed = basis.copy()
+        if weight == 0:
+            A[0, 2] = 2
+            A[3, 2] = A[4, 2] = 1
+            changed[:, 2] = basis[:, 2] - basis[:, 0]
+        else:
+            A[2, 1] = 2
+            changed[:, 1] = basis[:, 1] + basis[:, 2]
+        N = U*A + V*(s.eye(5)-D) + W*D
+        assert (A*D-D*A).rank() == 1 and A[3:, :3].rank() == 2
+        assert len(contract(JORDAN_Q, N).nullspace()) == 3
+        assert contract(first, N).rank() == 18
+        endomorphism = changed*s.diag(0, 0, 1, 0, 0)*changed.inv()
+        assert endomorphism*A == A*endomorphism and endomorphism*D == D*endomorphism
+        print(f'Double root, coupling two, rho=1, short weight {weight}: split')
+
+    for sign in (-1, 1):
+        A = s.zeros(5)
+        A[0, 0] = A[1, 1] = A[4, 3] = sign
+        A[0, 1] = -sign
+        A[3, 0] = A[4, 0] = A[3, 2] = A[4, 2] = 1
+        A[4, 1] = -1
+        assert (A*D-D*A).rank() == 1 and A[3:, :3].rank() == 2
+        result = analyze(*pair_from_nets(first, [A, s.eye(5)-D, D]))
+        assert result['incidence_rank'] == 18
+        assert result['bilateral_schur_rigidity_ranks'] == {'first': [49, 18], 'second': [49, 22]}
+        print(f'Double root, coupling two, rho=0, sign={sign}: verified rigidity obstruction')
+
+
 def main():
     print('Upper, zero X:', check_case(s.zeros(2), s.eye(3)[:2, :],
                                         s.zeros(3, 2), s.zeros(3), 2))
@@ -262,3 +322,4 @@ if __name__ == '__main__':
     check_binary_rank_two()
     check_binary_two_levels()
     check_double_factor_semisimple()
+    check_double_factor_commutator_one()
