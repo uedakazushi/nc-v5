@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.132。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.133。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.133 の命題 `prop:split-two-three-multiplicity-one-three-one-middle-reverse` の最後の二表示では、`python scripts/check_split_zero_three_chain.py` で接合階数十八と第二方向剛性階数十九を照合する。
 
 v0.132 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-middle-one-way` は、終端直線を法とする跡変形と右核評価により、短鎖が重み一の場合の一方向結合の支持を制約する。
 
