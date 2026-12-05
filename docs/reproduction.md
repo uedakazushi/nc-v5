@@ -1,8 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.201。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.202。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
+v0.202 の命題 `prop:split-nonmonomial-multiplicity-two-mixed-proportional-lower-short-weight` は、$J=tF$・一側重み $\{0,1\}$ で短鎖が始端と同じ重みの場合を、第一方向の剛性と右核上の第二成分の評価から排除する。続く系 `cor:split-nonmonomial-multiplicity-two-mixed-proportional-side-zero-one` は短鎖重み一も排除する。外部計算は不要。
 v0.201 の命題 `prop:split-nonmonomial-multiplicity-two-mixed-proportional-upper-p` は、$J=tF$・一側重み $\{0,1\}$・上段からの順向き結合を、右核での評価と、接合階数を保つ跡・比例比の変形で排除する。外部計算は不要。
 v0.200 の命題 `prop:split-nonmonomial-multiplicity-two-mixed-proportional-short-weight` は、$J=tF$ の残余で長鎖と異なる短鎖の重みを支持と二次評価により排除する。外部計算は不要。
 v0.199 の定理 `thm:split-nonmonomial-multiplicity-two-mixed-q-two-v` は、$q$ の階数が二で $J=tF$ の枝を、右核と交換子像を比較して全排除する。外部計算は不要。
