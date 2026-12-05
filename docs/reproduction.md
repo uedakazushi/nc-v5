@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.171。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.172。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.172 の命題 `prop:split-nonmonomial-multiplicity-two-short-weight-reverse-only` は、順向き結合が零の $(2,1)$ 型で短鎖の重みを交換子像と第二方向の評価で制約する。外部計算は不要。
 
 v0.171 の定理 `thm:split-one-three-multiplicity-two-semisimple-excluded` は {1,3} 型の重複度二・半単純枝を全排除する。`python scripts/check_split_one_three_semisimple.py` で最後の二表示の接合階数十八、第二方向剛性階数二十三を確認する。
 
