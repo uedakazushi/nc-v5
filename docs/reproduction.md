@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.228。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.229。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.229 の命題 `prop:cross-vw-u-square-w-multidegree` は `python scripts/check_cross_vw_u_square_w_ideals.py` で再現する。各接合小行列式を同じ行・列多重次数の積へ広げ、有理数上の行消去で消滅を検査する。216候補から67候補を排除し、63配置・149候補が残る。
 
 v0.228 の命題 `prop:cross-vw-u-square-w-overlap-derivatives` は `python scripts/check_cross_vw_u_square_w_ideals.py` で再現する。二項式の重なりを一巡し、追加関係で接合と両方向の剛性を再検査する。219候補から三候補を排除し、84配置の216候補が残る。
 

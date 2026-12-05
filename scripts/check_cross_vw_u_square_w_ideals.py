@@ -9,6 +9,7 @@ from math import comb, prod
 import sympy as s
 
 from check_coupled_cross_incidence import minor_evaluator, normal_forms
+from cross_multidegree import multidegree_normal_forms
 from check_coupled_cross_weight_supports import groebner
 from check_cross_vw_u_square_w import (
     candidates, first_coefficients, generic_decomposition, reflection_excludes_schur,
@@ -66,8 +67,9 @@ def small_ideal(equations, zero):
     return groebner(selected, zero.gens)
 
 
-def first_degree_zero_nonvanishing(blocks, ranks, ring, normal):
+def first_degree_zero_nonvanishing(blocks, ranks, ring, normal, final=None):
     """Test the independent first extension direction a1 at degree zero."""
+    final = normal if final is None else final
     for entries, rank in zip(blocks.values(), ranks):
         if rank >= matching_bound(entries):
             continue
@@ -95,7 +97,7 @@ def first_degree_zero_nonvanishing(blocks, ranks, ring, normal):
                                                     selected_cols[:j] + selected_cols[j+1:])
                                         if rank else ring.one)
                             derivative += (-1)**(i+j) * value * cofactor
-                if normal(derivative):
+                if final(derivative):
                     return True
     return False
 
@@ -126,8 +128,9 @@ def projected_kernel_generators(entries, columns, rank, active, ring, normal):
     return list(seen.values())
 
 
-def nonzero_extension_directions(source, target, blocks, ranks, variables, ring, normal):
+def nonzero_extension_directions(source, target, blocks, ranks, variables, ring, normal, final=None):
     """Test a0, a2, b0, b2 in the rectangular weight components."""
+    final = normal if final is None else final
     columns = {degree: [] for degree in blocks}
     rows = {degree: [] for degree in blocks}
     for i, j in product(range(5), repeat=2):
@@ -162,7 +165,7 @@ def nonzero_extension_directions(source, target, blocks, ranks, variables, ring,
                 value = sum((left_vector[row]*entry*right_vector[col]
                              for (row, col), entry in direction.items()
                              if row in left_vector and col in right_vector), ring.zero)
-                if normal(value):
+                if final(value):
                     return True
             return False
 
@@ -472,6 +475,23 @@ def census():
             if result is False:
                 counts["overlap second rigidity exclusions"] += 1
                 continue
+            positions = [divmod(variables.index(symbol), 5) for symbol in ideal.gens]
+            reduce_grade = multidegree_normal_forms(equations, forms_ring, normal, positions)
+            if all(not reduce_grade(forms_ring.from_expr(f)) for f in determinants):
+                counts["multidegree determinant exclusions"] += 1
+                continue
+            if any(rank and not any(reduce_grade(value) for value in
+                                   block_minors(entries, rank, forms_ring, normal))
+                   for entries, rank in zip(blocks.values(), ranks)):
+                counts["multidegree rank exclusions"] += 1
+                continue
+            if not first_degree_zero_nonvanishing(blocks, ranks, forms_ring, normal, reduce_grade):
+                counts["multidegree zero-weight exclusions"] += 1
+                continue
+            if not nonzero_extension_directions(source, target, blocks, ranks,
+                                                variables, forms_ring, normal, reduce_grade):
+                counts["multidegree other extension exclusions"] += 1
+                continue
             if result is None:
                 counts["remaining second rigidity deferred"] += 1
             survivors += 1
@@ -489,7 +509,9 @@ if __name__ == "__main__":
         "other extension exclusions": 115, "second rigidity exclusions": 17,
         "second rigidity deferred": 235, "binomial rank exclusions": 11,
         "binomial zero-weight exclusions": 27, "binomial other extension exclusions": 23,
-        "overlap zero-weight exclusions": 3, "remaining second rigidity deferred": 180,
-        "remaining layouts": 84, "remaining rank distributions": 216,
+        "overlap zero-weight exclusions": 3, "multidegree rank exclusions": 1,
+        "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
+        "remaining second rigidity deferred": 117,
+        "remaining layouts": 63, "remaining rank distributions": 149,
     }, counts
     print(dict(counts), flush=True)
