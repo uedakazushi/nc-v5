@@ -1,0 +1,287 @@
+% !TeX root = ../nc-v5.tex
+\section{局所基底上の AS 族と代数的曲線による近似}
+\label{sec:grassmann-construction}
+
+形式分類が与える乗法の係数をすべて明示しなくても，有限な
+Frobenius 側の表示を用いれば，古典点を含む成分の一般点における
+実際の AS 代数を得られる．本節ではまず可換 Noetherian 局所基底へ
+第~\ref{sec:formal-as} 節の議論を拡張する．
+その後で Artin 近似を用い，各 Poisson 方向を保つ代数的曲線を構成する．
+ここで一般点の剰余体は関数体であり，複素閉点の一つの開集合上で
+すべての性質が成立することは別の問題である．
+
+局所環と曲線近似の命題では，基礎体を任意の標数零体 $k$ としてよい．
+古典テンソルは第~\ref{sec:classical-tensor} 節の有理係数による表示を使い，
+rank locus もその有理モデルを $k$ へ基底変換したものとする．
+標準の古典 AS 代数を $A^{\mathrm{cl}}_k$ と書き，添字 $k$ は必要時以外省略する．
+古典の有限 Koszul 複体は有理数上で定義され，$\mathbb C$ 上の完全性から
+忠実平坦降下によって有理数上でも完全であり，任意の $k$ へ基底変換できる．
+古典モデルの Noetherian 性は，以下で用いる section ring 上の有限性により
+任意の $k$ で成立する．Poisson 方向の存在を述べる最後の系では
+$k=\mathbb C$ とする．
+
+\subsection{有限自由複体と Noetherian 局所基底}
+
+\begin{proposition}\label{prop:noetherian-local-koszul}
+$(R,\mathfrak m)$ を剰余体 $k$ を持つ可換 Noetherian 局所環とする．
+$C$ を各成分が有限自由な正の $R$ 線型 $\mathbb Z$-代数とし，
+$C_{ii}=R$ とする．特殊繊維 $C_0$ が Koszul ならば，
+補題~\ref{lem:artin-koszul-lift} の三つの結論はこの $R$ に対しても成り立つ．
+特に $C$ と $C^!$ は二次かつ相対 Koszul であり，
+$(C^!)_{ij}$ は有限自由，その階数は $(C_0^!)_{ij}$ の次元に等しい．
+\end{proposition}
+\begin{proof}
+二次近似から $C$ への写像は，各成分で有限生成加群の間の写像である．
+特殊繊維での全射性を Nakayama の補題で持ち上げる．
+標的が自由なので核は直和因子であり，Noetherian 性により有限生成である．
+特殊繊維で核が零となることを再び Nakayama の補題に適用する．
+これで二次性を得る．
+
+$n=j-i$ を固定する．内部次数 $n$ の reduced bar 複体は
+$1\leq p\leq n$ の有限自由複体であり，特殊繊維のホモロジーは $p=n$
+にしかない．補題~\ref{lem:split-free-complex} は任意の局所環について成立する．
+従って bar 複体を可縮部分と $p=n$ の有限自由部分へ分解できる．
+双対複体の最終コホモロジーは $(C^!)_{ij}$ なので，これも有限自由である．
+その後，左右の Koszul 複体を各内部次数で考えると，
+特殊繊維で完全な有限自由複体になる．同じ分裂補題により $R$ 上でも完全である．
+この手順は各 $n$ に対して同じ局所環 $R$ 上で行われる．
+$\mathfrak m$ の冪零性も，$R$ の完備性も必要としない．
+\end{proof}
+
+次の補題では，基底方向の完備性と，正の次数方向の直和を区別する．
+代数全体を $\mathfrak m$ 進完備化した無限積へ置き換えてはいない．
+
+\begin{lemma}[次数ごとの完備性による Noetherian 性]
+\label{lem:degreewise-complete-noetherian}
+$(R,\mathfrak m)$ を可換 Noetherian 完備局所環とし，
+$B=\bigoplus_{d\geq0}B_d$ を中心的な $R$ 作用を持つ次数付き代数とする．
+各 $B_d$ は有限自由 $R$-加群であると仮定する．
+$B/\mathfrak m B$ が左右 Noetherian ならば，$B$ も左右 Noetherian である．
+\end{lemma}
+\begin{proof}
+各次数の自由性により，基底方向の filtration について
+\[
+ \operatorname{gr}_{\mathfrak m}B
+ \simeq
+ (B/\mathfrak m B)\otimes_{k}
+ \operatorname{gr}_{\mathfrak m}R
+\]
+である．右辺の第二因子は有限生成可換 $k$-代数で，中心的に作用する．
+中心変数に関する Hilbert の基底定理と商を取る操作により，
+この環は左右 Noetherian である．
+
+$I\subset B$ を斉次右 ideal とし，誘導 filtration
+$F^nI=I\cap\mathfrak m^nB$ を入れる．
+$\operatorname{gr}I$ は $\operatorname{gr}_{\mathfrak m}B$ の右 ideal なので，
+二重斉次な有限個の生成元 $\bar x_1,\ldots,\bar x_s$ を取れる．
+それぞれを斉次元 $x_\ell\in I$ に持ち上げる．
+任意の $x\in I_d$ に対し，初期形を $\bar x_\ell$ の線型結合で表して
+$x$ から引くと，誤差の $\mathfrak m$ 進位数が上がる．
+これを繰り返す．$\ell$ 番目の係数は常に
+$B_{d-\deg x_\ell}$ に属し，その補正の $\mathfrak m$ 進位数は無限大へ向かう．
+この加群は有限自由かつ完備なので，係数列は極限 $a_\ell$ を持つ．
+$B_d$ の分離性から
+\[
+ x=\sum_{\ell=1}^s x_\ell a_\ell
+\]
+となる．従って $I$ は $x_1,\ldots,x_s$ で生成される．
+
+最後に通常の右 ideal $J$ には，正の次数による増大 filtration を入れる．
+最高次数の初期形からなる斉次 ideal は有限生成である．
+その生成元を $J$ に持ち上げ，最高次数を順次下げる有限回の除去を行えば，
+$J$ 自体もそれらの持ち上げで生成される．
+従って $B$ は通常の意味でも右 Noetherian である．
+左側の証明は同じである．
+\end{proof}
+
+\subsection{古典点の全一般化における正則性}
+
+$\mathcal D^\circ$ は第~\ref{sec:formal-as} 節の exact rank locus とする．
+補題~\ref{lem:relative-frobenius-tensor} による有限自由 Frobenius 族を $D(w)$ と書く．
+次数三，四，五の二次性判定を満たす開部分を $\mathcal U$ とする．
+古典点 $w_{\mathrm{cl}}$ は $\mathcal U$ に属する．
+
+\begin{theorem}[古典点を含む局所 AS 族]
+\label{thm:local-noetherian-as}
+$(R,\mathfrak m)$ を剰余体 $k$ の可換 Noetherian 局所環とし，
+$w\in\mathcal D^\circ(R)$ の特殊繊維を $w_{\mathrm{cl}}$ とする．
+このとき $w$ は $\mathcal U$ を経由し，
+\[
+ A_R=D(w)^!
+\]
+は以下を満たす．
+\begin{enumerate}
+ \item 各 $(A_R)_{ij}$ は有限自由で，階数は
+       $\dim_k A^{\mathrm{cl}}_{ij}$ に等しい．
+ \item 左右の相対 Koszul 複体は頂点単純加群 $R$ を解消し，
+       相対 AS 条件 $(4,4)$ が成り立つ．
+ \item $A_R$ は左右 Noetherian である．
+\end{enumerate}
+特に
+\[
+ R=\mathcal O_{\mathcal D^\circ,w_{\mathrm{cl}}}
+\]
+と取ると，古典点のすべての一般化 $p\in\Spec R$ に対して，
+$A_R\otimes_R\kappa(p)$ はその剰余体上の実際の
+左右 Noetherian，Koszul，AS 正則 $\mathbb Z$-代数である．
+\end{theorem}
+\begin{proof}
+局所スキームの閉点が $\mathcal U$ に写るので，
+$\Spec R\to\mathcal D^\circ$ 全体が $\mathcal U$ を経由する．
+$D(w)$ は有限自由 Frobenius 族であり，特殊繊維は古典 Koszul 双対である．
+命題~\ref{prop:noetherian-local-koszul} により $A_R$ の各成分は有限自由，
+左右の Koszul 複体は各内部次数で分裂完全である．
+長さ四の Frobenius pairing により解消を双対化すると相対 AS 条件を得る．
+これは定理~\ref{thm:formal-rank-as} の有限解消と同じ議論であり，
+基底を Artin 環に限る必要はない．
+
+Noetherian 性のため，選んだ四周期同型によって $A_R$ を四頂点の通常の
+正次数付き代数
+\[
+ \widetilde A_R
+ =\bigoplus_{d\geq0}\ \bigoplus_{i=0}^3 (A_R)_{i,i+d}
+\]
+へ折り畳む．積では周期同型を使って始点と終点を合わせる．
+各次数成分は有限自由である．
+古典の折り畳みは，$T=\bigoplus_{i=0}^3E_i$ として，
+次数を付け替えれば
+\[
+ \widetilde A^{\mathrm{cl}}
+ \simeq \bigoplus_{n\geq0}\Hom_X(T,T(2nH))
+\]
+である．この環は中心的な section ring
+$\bigoplus_{n\geq0}H^0(X,\mathcal O_X(2nH))$ 上の有限加群である．
+実際，$\mathcal E nd(T)$ は coherent であり，十分正の twist の section module
+は有限生成で，残る有限次数も有限次元である．
+従って $\widetilde A^{\mathrm{cl}}$ は左右 Noetherian である．
+
+$R$ を $\widehat R$ に基底変換する．各次数の有限自由性により
+\[
+ \widetilde A_{\widehat R}
+ =\widetilde A_R\otimes_R\widehat R
+\]
+は補題~\ref{lem:degreewise-complete-noetherian} の仮定を満たし，
+左右 Noetherian である．
+$R\to\widehat R$ は忠実平坦であり，その中心的基底変換による
+$\widetilde A_R\to\widetilde A_{\widehat R}$ も左右忠実平坦である．
+右 ideal の増大列を基底変換すると安定し，忠実平坦性により元の列も安定する．
+左 ideal も同様なので，$\widetilde A_R$ は左右 Noetherian である．
+各頂点 projective に対する次数付き部分加群に戻せば，
+元の $\mathbb Z$-代数の左右 Noetherian 性を得る．
+
+$p\in\Spec R$ における繊維について，各内部次数の分裂完全性は
+任意の基底変換で保存される．Frobenius pairing も保存されるので，
+繊維は体 $\kappa(p)$ 上で Koszul--AS 正則である．
+Noetherian 性は中心的局所化と中心的 ideal による商で保存されるため，
+$\widetilde A_R\otimes_R\kappa(p)$，従って $A_R\otimes_R\kappa(p)$ も
+左右 Noetherian である．
+\end{proof}
+
+\begin{corollary}\label{cor:component-generic-as}
+$\mathcal D^\circ$ の既約成分 $Z$ が $w_{\mathrm{cl}}$ を含むならば，
+その一般点 $\eta_Z$ のテンソルは $k(Z)$ 上の左右 Noetherian
+AS 正則代数を与える．この結論は，$Z$ が古典点で非被約な構造を伴う場合にも，
+その既約被約部分の一般点について成立する．
+\end{corollary}
+\begin{proof}
+$\eta_Z$ は $w_{\mathrm{cl}}$ の一般化であるから，
+定理~\ref{thm:local-noetherian-as} を適用する．
+\end{proof}
+
+\begin{remark}[局所化と開近傍の区別]
+局所環 $\mathcal O_{\mathcal D^\circ,w_{\mathrm{cl}}}$ の点は，
+古典点の一般化である．古典点の近くの任意の複素閉点を含むわけではない．
+本定理はすべての内部次数について同じ局所環上で成立するが，
+それぞれの有限自由複体の分裂を有限型スキームの同じ一つの開集合へ
+延長したとは述べていない．従って全 Koszul locus や
+Noetherian locus の Zariski 開性を結論しない．
+また関数体上の Noetherian 性から任意の体拡大後の Noetherian 性を
+無条件に推論することも避ける．
+\end{remark}
+
+\subsection{有限 jet を保つ代数的曲線}
+
+\begin{theorem}[形式変形の代数的曲線による近似]
+\label{thm:algebraic-curve-approximation}
+$\widehat A$ を $k[[t]]$ 上の古典 AS 代数の成分ごとに flat な形式変形とし，
+各 Artin 商で本稿の標準型を持つものとする．
+任意の整数 $N\geq1$ に対して，以下のデータが存在する．
+\begin{enumerate}
+ \item 滑らかな既約代数曲線 $C$，点 $c\in C(k)$，および
+       $c$ で \'etale な射 $t:C\to\mathbb A^1$ で $t(c)=0$ となるもの．
+ \item $w(c)=w_{\mathrm{cl}}$ を満たす代数的なテンソル族
+       $w_C:C\to\mathcal U$．
+ \item $S=\mathcal O_{C,c}$ 上の $A_S=D(w_C|_{\Spec S})^!$．
+\end{enumerate}
+$A_S$ は定理~\ref{thm:local-noetherian-as} の性質を満たし，
+$\widehat S\simeq k[[t]]$ の下で
+\[
+ A_S\otimes_S k[t]/(t^{N+1})
+ \simeq
+ \widehat A\otimes_{k[[t]]}k[t]/(t^{N+1})
+\]
+となる．特に一般繊維 $A_{k(C)}$ は，代数関数を係数とする有限二次表示を持つ
+実際の左右 Noetherian AS 正則代数である．
+\end{theorem}
+\begin{proof}
+各 Artin 商で trace と各隣接空間の基底を整合的に選ぶ．
+基底変換群と単位群の Artin 全射に沿う全射性により，これらの選択は
+逆極限で整合させられる．
+定理~\ref{thm:formal-tensor-equivalence} の構成から
+\[
+ \widehat w(t)\in\mathcal D^\circ(k[[t]]),\qquad
+ \widehat w(0)=w_{\mathrm{cl}}
+\]
+を得る．その二次双対は各 Artin 商で $\widehat A$ と同型である．
+
+テンソル座標は525個であり，階数の上限は有限個の minor の消滅で表される．
+古典点で非零の階数 minor と二次性判定の minor を固定し，その積を $g$ とする．
+逆元を表す変数 $u$ を一つ加え，$ug-1=0$ を方程式に加える．
+従って問題は有限個の多項式方程式の形式解の近似に帰着する．
+Artin 近似定理 \cite[Theorem 1.10]{Artin1969Approximation} を
+$k[t]_{(t)}$ の henselization に適用すると，
+$\widehat w(t)$ と modulo $t^{N+1}$ で一致する厳密解を
+henselization 内に取れる．有限個の座標はある pointed \'etale 近傍へ降下する．
+その $c$ を含む連結成分を取り，必要なら縮めれば，滑らかな既約曲線 $C$ と
+$w_C:C\to\mathcal U$ を得る．
+
+$S=\mathcal O_{C,c}$ に定理~\ref{thm:local-noetherian-as} を適用する．
+二次関係空間は固定した可逆 minor を使って核・像として求められるため，
+テンソルの jet の一致は二次表示の jet の一致を与える．
+元の trace と基底の選択を忘れると，主張した添字付き同型を得る．
+一般繊維の主張は $S$ の一般点への基底変換である．
+\end{proof}
+
+\begin{corollary}[全 Poisson 方向の代数関数による実現]
+\label{cor:all-poisson-directions-algebraic}
+$k=\mathbb C$ とし，$v\in H^0(X,\wedge^2T_X)$ が $[v,v]=0$ を満たすならば，
+Kodaira--Spencer 類が $v$ である代数的曲線上の局所 AS 族が存在する．
+従って Grassmann 型の任意の pencil 方向も，
+関数体上の実際の左右 Noetherian AS 代数に実現できる．
+$v\ne0$ なら，その有限 thread の一般繊維は，
+代数閉包へ拡大した後も古典 thread と同型ではない．
+\end{corollary}
+\begin{proof}
+系~\ref{cor:first-order-integrability} で $\pi(t)=tv$ を量子化し，
+定理~\ref{thm:algebraic-curve-approximation} を $N=1$ で適用する．
+
+最後の主張を示す．有限 thread の有限個の成分は $c$ の近くで局所自由なので，
+曲線を縮めてそれらの基底を選ぶ．これにより固定した39次元空間上の
+単位的結合的乗法のアフィンスキームへの射として表せる．
+古典乗法の基底変換軌道 $O$ は
+標数零における滑らかな局所閉部分多様体である．
+一般繊維が幾何学的に古典と同型ならば，曲線の像は
+$\overline O$ に含まれる．古典点はその中の開部分 $O$ に属するため，
+$c$ の近くで曲線は $O$ を経由する．
+従ってその接ベクトルは基底変換の軌道接空間に入り，
+Hochschild の Kodaira--Spencer 類は零になる．これは $v\ne0$ に矛盾する．
+\end{proof}
+
+この結果は，指定した形式量子化と全次数で同一の代数化を与えるという
+主張ではない．任意に指定した有限 jet を保つ別の代数的曲線を構成するもので，
+一般繊維の係数体は $k(C)$ である．
+次節の定理~\ref{thm:very-general-as} では，体拡大に関する安定性を用いて
+非常に一般の複素閉繊維も実際の AS 代数であることを示す．
+一つの Zariski 開集合の全閉繊維を同時に保証すること，pencil と線束から
+乗法を直接求める幾何学的公式，および大域同型分類は引き続き必要である．
+

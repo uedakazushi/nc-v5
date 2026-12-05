@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.2。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.3。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 
 ## 1. 添字・双対・変形の規約
@@ -31,7 +31,7 @@
 `compute_obstruction` がSchur補元の二次項を計算し、23×231行列を返す。
 `compute_sl2`、`transvectant_normal_form`、`compare_plucker` が全係数を比較する。
 `F10⊕F6⊕F2` の座標で主稿の三つの明示式を得る。
-これは線型tensor slice上の一次障害の計算であり、実際の全次数量子化写像ではない。
+これは線型tensor slice上の二次障害の計算であり、実際の全次数量子化写像ではない。
 全次数の同値は別のbar/Frobenius論証と大域formalityによって証明する。
 
 `check_relation_net.py` は古典交代netと
@@ -41,13 +41,28 @@ tensor sliceからternary quinticsへの21×21写像も可逆。
 特殊繊維の列基底を変えるとdet微分は非零scalar倍される。
 この座標での23二次式の最も幾何学的な形は次の具体化課題である。
 
-## 3. 形式分類で解決した点と残る障害
+全体の有限表示は、二つのnetとrank18の条件へ還元される。
+標準AS条件を満たす対象では、四頂点の標識付き39次元threadが
+indexed algebraの完全不変量となる（`thm:global-pair-classification`）。
+有限incidenceで主稿の非退化条件を満たすthreadのKoszul性は
+`prop:incidence-thread-koszul`。
+第一netのcompletionは古典点の近傍で局所一意であり、残るデータを
+消去できる（`thm:net-completion-elimination`）。この局所一意性を、
+任意の第一netの大域completionの存在・一意性に一般化しない。
+また、有限threadの条件を満たす全候補について、無限代数のAS性と
+noetherian性が無条件に確定したわけではない。
+
+## 3. 形式分類と局所AS族・実際の複素繊維
 
 古典点を持つ全Artin rank変形は有限自由Frobenius商を与え、quadraticityの
 次数3/4/5の開条件へ入る。各内部次数の有限自由bar複体のunit eliminationから
-全次数flatness/Koszul性を得る。m進filtrationはArtinなので有限で、左右noetherian性が従う。
-この証明を完全局所環上の通常の代数のnoetherian性へそのまま延ばさない。
-一般の点で全Koszul locusが一つのZariski開集合になるとは証明していない。
+全次数flatness/Koszul性を得る。Artin基底のnoetherian性には有限m進filtrationを使う。
+この議論は、古典点を閉点に持つ一般の可換Noetherian局所基底へ拡張できた
+（`thm:local-noetherian-as`）。各内部次数のbar複体は有限自由かつ有界なので、
+Koszul性と全次数flatnessには基底のArtin性・完備性を要しない。
+Noetherian性は四周期で折り畳み、完備基底上の各次数の有限自由性を使って
+associated gradedのideal生成元を持ち上げ、忠実平坦性で元の局所環へ降下する。
+基底方向の完備化と正次数方向の無限積を取り違えない。
 
 有限threadは39次元、矢 `(5,3,5)`、関係 `(5,10)`、三次overlap7。
 DDLの既知比較から、無限helixの圏論的Artin変形はthreadで回復する。
@@ -60,17 +75,51 @@ miniversal baseは21変数・23二次式、HH1=3なので普遍表現環と断�
 既に選んだ任意の高次truncationが延長できるという意味ではない。
 actual tensorのSchur補元の高次項を線型sliceのままで捨ててはいけない。
 
-## 4. 非被約構造
+Artin近似により、任意の有限jetを保つ代数的曲線上のテンソルを作れる
+（`thm:algebraic-curve-approximation`）。局所AS定理からその関数体上で
+実際のAS代数が得られる。これは指定した形式解全体の代数化と同じ主張ではない。
+さらにRogalskiのstable noetherian定理と可算体への降下を用い、
+very generalな複素点、すなわち可算個の真閉集合を除いた点でも
+実際のAS/Koszul/左右noetherian代数を得る（`thm:very-general-as`）。
+任意のPoisson方向を保った代数的曲線にもこの結果を適用できる
+（`cor:poisson-algebraic-complex`）。
 
-被約射影空間は `Gr(2,7) ⊔ conic`、アフィン錐は原点で交わる。
-自然なJacobi ideal Iはdegree2で次元23、radicalのdegree2は30、差7。
-具体的元 `alpha_2348` と証明は主稿Poisson節。
+したがってGrassmann側の実際の量子化の存在は、形式解と関数体の段階を越えた。
+一方、除外すべき可算個の集合を有限個へ減らして、全AS locusを有限条件で
+判定する問題は残る。全Koszul/noetherian locusが一つのZariski開集合になるとは
+証明していない。pencilから乗法を直接計算する一様な幾何学的公式も未構成である。
+
+## 4. Jacobiスキームの全radicalと頂点の冪零構造
+
+自然な射影Jacobiスキーム自体が滑らかな `Gr(2,7) ⊔ conic` である
+（`thm:projective-jacobi-reduced`）。Grassmann側のJacobian rankは全非零点で10、
+conic側は19。Grassmannian上の閉SL2不変な階数低下集合は、非空ならBorel固定点を持つ。
+唯一の固定pencil `〈x^6,x^5y〉` で階数10となるため、その集合は空である。
+この議論により標本点の確認を全点へ進めた。
+
+`J=sqrt(I)=I^sat`、`N=J/I=H_m^0(S/I)`。Nilradicalは頂点だけに台を持つ有限長加群で、
+associated primesは二つの被約成分と頂点の三つだけである
+（`cor:jacobi-associated-primes`）。
+二つの被約アフィン錐のscheme-theoretic交差は
+`Spec C[U,V,W]/(U,V,W)^2`、長さ4、Hilbert関数 `(1,3)` である
+（`prop:jacobi-cones-intersection`）。集合としての交点を被約な一点に置き換えない。
+
+全radicalの最小生成元は30個の二次式と3個の三次式であり、
+明示表示は `thm:jacobi-full-radical`。23個のJacobi式に対して、
+nilradicalは7個の二次類と3個の三次類で最小生成される。
+全次数の生成はconic上の `m_C^2` のpresentationから証明し、
+98個のkernel cubicの有限線形代数を `check_jacobi_scheme.py` で照合する。
+単にdegree2・degree3の数値から全idealの生成を推測したものではない。
+`dim N_2=7`、`dim N_3=105`、さらに `N^2≠0` であり、冪零指数は少なくとも3
+（`prop:jacobi-nilradical-degree-three`）。
+
 形式miniversal baseも非被約。m³=0の普遍Artin点で二次nil類の値は
 identity gaugeに不変なので、categorical商後もその情報を削除できない。
 
-未解決：nilradical全体、台、冪零指数、射影スキームの被約性、二成分の
-scheme-theoretic交差。現行コードは全radical/saturationを計算していない。
-二つという成分数は古典点のminiversal被約形式成分に限る。
+残るscheme構造の問題は、頂点のnilradicalの全長、正確な冪零指数、
+頂点primary componentの具体的idealである。全radical・台・射影化の被約性・
+二成分の交差は解決済み。Saturationの等式は幾何学的証明によるもので、
+計算機で全Groebner基底やprimary decompositionを求めたという意味ではない。
 
 ## 5. 実際のJordanian族と次の幾何データ
 
@@ -96,6 +145,34 @@ HH2=0から有限threadは形式剛性を持つ。非零点の標準tailsへDDL�
 indexed AS変形とGrothendieck tails圏のAbel変形も形式剛である。HH1=1の自己同型は残る。
 ELOのtails theoremにより無標識のqgr・導来圏も古典圏と非同値となる。
 
+非零Jordanianの軌道は、小さい方の104次元テンソル成分の開軌道であり、
+この成分はその軌道閉包である（`thm:classical-algebraic-components`）。
+従ってJordanian族は孤立した明示例にとどまらず、その成分の一般点を記述する。
+境界の全軌道と、そこに含まれるAS正則点の分類は残る。
+
+## 6. Grassmann成分と八次元の分類問題
+
+古典点の完備局所環は、102次元の滑らかな軌道方向とJacobi完備錐の積となる
+（`prop:classical-formal-product`）。古典点を通る代数的テンソル成分は
+正確に二つで、次元は113と104である（`thm:classical-algebraic-components`）。
+この二つという主張は古典点を通る成分についてであり、全rank locusや
+全AS locusに他の大域成分がないと結論していない。
+
+大きい成分の一般軌道の余次元は8である。Poisson側では、非零Grassmann点の
+軌道微分の階数をsとするとcohomology次元は `(1,3−s,11−s,13)`、
+一般点ではs=3（`cor:grassmann-poisson-cohomology`）。
+実際の量子化側でも一般の有限threadのHH次元は `(1,0,8,13)` となる
+（`prop:generic-grassmann-hh`）。
+
+| 圏の型 | 有限threadのHH次元（次数0,1,2,3） |
+| --- | --- |
+| 古典V5 | `(1,3,21,23)` |
+| 非零Jordanian | `(1,1,0,4)` |
+| Grassmann成分の一般の実際の量子化 | `(1,0,8,13)` |
+
+標準tailsのtiltingを介して三つの型は導来圏として区別できる
+（`cor:three-derived-types`）。Grassmann成分の異なる一般点同士について、
+標識を忘れた圏の同値や導来同値をこれだけで分類できるわけではない。
 
 大きいGrassmann側の候補入力はF6内の二次元pencil。
 Beauvilleの行列式表示は平面五次曲線Cとdegree5のH0=0の線束Lを含むため、
@@ -107,7 +184,22 @@ detだけから一般netを復元しない。AS条件がLと残りの関係を�
 `Sym²(P1)=P2` の五次式と対応する。`∧²F6 ≃ Sym²F5 ≃ Sym⁵F2` を明示する候補である。
 これと現行det座標が三つの既約成分でどのscalarにより対応するかは未計算。
 
-## 6. 定義・先行性・依存
+## 7. 次の着手と避けるべき飛躍
+
+1. **有限なAS認識条件。** 二net/rank18の有限候補空間で、全次数のAS・Koszul・
+   noetherian条件を有効な有限条件へまとめる。Very generalな存在を、全閉点に対する
+   必要十分条件へ進める。既知の局所AS証明はそのまま一つの開集合を与えない。
+2. **二つの既知成分の幾何学的分類。** 小さい成分ではJordanian開軌道の境界と
+   AS性を調べる。大きい成分では八次元の商をpencil・平面五次曲線・cokernel線束等の
+   データで記述し、同型条件を具体化する。第一netの局所一意completionと
+   detの局所座標を使うが、detだけを大域完全不変量にしない。
+3. **全体の成分と標識忘却。** 古典点を通らないAS成分の有無を調べる。
+   indexed同型、traceの選択、Zhang twist、helix mutation、Abel圏同値、導来同値を
+   区別し、39次元の標識付きthreadの完全不変性から無標識の完全分類へ飛躍しない。
+4. **頂点の有限長構造と先行性。** Nilradicalの全長・指数・primary idealを求める。
+   既知一般理論と今回の具体的帰結の先行性を照合し、公表の中心を確定する。
+
+## 8. 定義・先行性・依存
 
 `A_5` は標準二次Koszul AS型。一般のnoetherian性は未決なので三様体には
 `A_5^noeth` を用いる。全標準tailsを保つqgr同値からは、AS Ext^0,1消滅による
@@ -115,6 +207,8 @@ detだけから一般netを復元しない。AS条件がLと残りの関係を�
 Euler degree40の内在的minifoldとの比較は標準threadの存在を含む。
 一周期graded表示は現行矢次元と一致しないが、別偏極・Veroneseによる表示を排除しない。
 
-基礎helix/AS/qgr、HH、Poisson被約分類、一般formality・変形比較・Jordanian公式は既知。
-本稿の具体的な適用、全係数計算、局所det座標と非被約性の先行性は未確認。
+基礎helix/AS/qgr、古典HH、Poisson被約分類、一般formality・変形比較・Jordanian公式、
+Borel不動点定理、Artin近似、stable noetherian性の一般定理は既知。
+本稿の具体的な適用、全係数計算、有限不変量、局所det座標、全radicalと成分・HHの
+具体的帰結について、先行性の網羅的確認は未了である。
 他研究の未公表結果への証明上の依存はない。[文献確認](literature.md) を参照。

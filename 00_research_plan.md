@@ -1,6 +1,6 @@
 # nc-v5：現行研究方針
 
-2026-12-05 / v0.2。正本：このリポジトリの `main`。
+2026-12-05 / v0.3。正本：このリポジトリの `main`。
 
 ## 1. 最優先目標
 
@@ -11,7 +11,11 @@
 `qgr A` と標準tailsを非可換三様体とする。Euler degree40だけによる一般のminifoldとの同値は認識問題として残す。
 
 **到達基準：** 構成データによる全対象の存在・AS性の必要十分条件、同型対応、成分と境界、分類の完全性を証明する。
-現在は古典点の全次数形式分類とJordanian代数的族を得た。次の優先課題は大きい形式成分の代数化と大域分類であり、元の目標の全達成とはしない。
+現在は古典点の全次数形式分類、古典点を通る二つの実際の代数的成分、
+両成分の非常に一般の複素点における左右noetherian AS代数の存在を得た。
+小さい成分はJordanian開軌道の閉包で、大きい成分の一般軌道の余次元は8である。
+一般Grassmann方向の実際の存在が解決したため、最優先の核心は有限なAS/noetherian認識と
+成分内の全軌道・境界の分類へ移る。古典点を通らない成分も未分類であり、元の目標の全達成とはしない。
 
 ## 2. 現在の到達点と証明の状態
 
@@ -24,56 +28,81 @@
 | 古典点の全次数形式分類 | `thm:formal-poisson-classification`。既知の大域formalityを適用し `Def ≃ [Jacobi_hat/exp(m sl2)]`。特殊繊維を固定した可換局所Artin基底、圏同値の自然同型類が射。選択に依存する同値。 |
 | 明示的な形式分類方程式 | `prop:obstruction-transvectants`, `cor:explicit-formal-model`。`F10⊕F6⊕F2` の21変数に `F12⊕F8⊕F0` の23二次式。Schur障害とPlücker射影の全係数を有理数で照合。実際のtensorへの全次数座標変換は未明示。 |
 | 非被約miniversal base | `cor:formal-hull-nonreduced`, `cor:formal-components`。二次nilradical7、被約形式成分は次元11のGrassmann錐と次元2のconic錐。gauge後もArtin冪零情報は必要。universal baseとはしない。 |
+| Jacobi idealの全radicalと射影スキーム | `thm:projective-jacobi-reduced`, `thm:jacobi-full-radical`。射影化は滑らかな `Gr(2,7)` とconicの非交和。全radicalの最小生成元は二次30個・三次3個で、四次以上の最小生成元はない。 |
+| 二成分の交差と頂点のnilradical | `prop:jacobi-cones-intersection`, `prop:jacobi-nilradical-degree-three`。被約アフィン錐の交差は長さ4。nilradical `N` は頂点にのみ支持される有限長加群、`dim N_2=7, dim N_3=105`、`N^2≠0`。全長と正確な冪零指数は未決定。 |
 | Jordanian代数的AS族 | `thm:jordanian-as-family`, `thm:jordanian-two-classes`。有限和の積、正の重みfiltrationで全複素fiberのAS/Koszul/左右noetherianを証明。添字付き同型類は古典と非零Jordanianの二つ。第一関係netとその行列式を明示。 |
+| 局所基底と代数的曲線上の実際のAS構成 | `thm:local-noetherian-as`, `cor:component-generic-as`, `thm:algebraic-curve-approximation`。Noetherian局所基底上のdegreewise flatness・Koszul性・noetherian性、古典点に接する成分の一般繊維を証明。任意の形式Poisson方向の指定有限jetを代数的曲線で近似できる。 |
+| 非常に一般の複素AS対象 | `thm:very-general-as`, `cor:poisson-algebraic-complex`。Rogalskiのstable noetherian定理と可算体への降下を用い、両成分と近似曲線の非常に一般の複素繊維に左右noetherian AS代数を得る。一つのZariski開集合上の全閉点とは主張しない。 |
+| 古典点を通る二つの代数的成分 | `prop:classical-formal-product`, `thm:classical-algebraic-components`。四重テンソル空間の被約成分は正確に二つ、次元113と104。小さい成分は非零Jordanianの104次元開軌道の閉包。大きい成分の一般軌道は105次元、余次元8。 |
 | 全noetherian型のtailsと標識復元 | `thm:as-tails-tilting`, `cor:marked-as-reconstruction`。既知ELO理論により四tailsはfull strong、Endは有限thread。全Aijの飽和性から標識を保つ圏同値とindexed同型の存在は同値。 |
 | Jordanian圏の非古典性と剛性 | `thm:jordanian-hochschild`：非零threadのHH次元 `(1,1,0,4)`。有限複体の収縮と階数により証明。HH2=0とDDL比較からthread・indexed AS・Grothendieck tails圏の形式剛性、tiltingとHH不変性から無標識qgr・導来圏も古典V5と非同値。 |
+| 一般Grassmann型の変形と無標識圏 | `prop:generic-grassmann-hh`, `cor:three-derived-types`。非常に一般の複素点でHH次元 `(1,0,8,13)`、miniversal baseは滑らかな8次元形式円板。古典型・Jordanian型の両方と無標識の導来圏・Abel圏が同値でない。 |
 | 第一関係の行列式による局所座標 | `prop:net-determinant-coordinate`, `prop:tensor-net-tangent`。net変形75、軌道54、det微分21。tensor一次商から三変数五次式へ同型。一般のdet表現は線束も持つので大域完全不変量とはしない。 |
+| 二つのnetによる大域的還元 | `thm:global-pair-classification`。二つの関係空間と七次元overlapから四重テンソルを復元。二netの25×25行列 `Φ=ΣM_i⊗N_i` のrank18と支持条件で有限incidenceを記述。39次元threadはAS対象のindexed同型類の完全不変量。全incidence点のAS性は未証明。 |
+| Completionの局所一意性と代数的消去 | `thm:net-completion-elimination`, `cor:jordanian-open-tensor-orbit`。第一netを固定したcompletionは古典・Jordanian両点で形式的に一意。古典の21次元sliceのétale近傍上に23正則関数の表示を得る。Jordanianテンソル点の滑らかさと開軌道次元104を全行列検算。 |
 
-一般理論自体は既知。具体的適用・係数表示・非被約性・Jordanian族の先行性は未確認。
+一般理論自体は既知。具体的適用・係数表示・Jacobiスキームの構造・AS族と成分・圏の不変量の先行性は未確認。
 本文の証明を論理点検し、主要有限行列を有理数で検算した。形式証明器は使用していない。
 実際の計算・組版・保存の確認範囲は [再現手順](docs/reproduction.md) に分けて記す。
+「非常に一般」は可算個の真の閉部分集合を除いた点を意味し、有限な開条件とは区別する。
+成分113・104は古典点を通る実際のテンソル成分であり、形式横断錐の次元11・2や、
+大きい成分の一般軌道の余次元8とは異なる数値である。
 
 ## 3. 優先順位と次の具体的な着手
 
-### P1：Grassmann側を実際のAS代数的族にする
+### P1：有限incidence上で全AS/noetherian locusを認識する
 
-全形式分類で `cone Gr(2,7)` の方向は量子化できるが、全てを代数化する構成は未了。
-二つの `H0(O(H))=F6` の切断のpencilを入力とし、第一関係netの変形を構成する。
-`scripts/check_relation_net.py` の21次元det座標と
-`check_tensor_obstruction.py` の `F10⊕F6⊕F2` 座標を接続する。
-平面五次曲線とcokernel線束を保持し、残りの関係・Frobenius条件を復元する。
-まず明示的な一般pencilに対して有限二次表示を作り、PBW/filtrationまたは幾何学で
-全次数Koszul性とnoetherian性を証明する。形式解だけで止めない。
+`sec:global-recognition` の二net表示を入力とし、rank18と支持条件、
+次数3/4/5のquadraticity条件を満たす全候補に対し、Koszul・左右noetherian性の
+有効な必要十分条件を求める。39次元thread自体のKoszul性はincidence全体で自動なので、
+無限helixまたはFrobenius双対の全次数を制御する条件が必要である。
+`scripts/check_global_recognition.py` の26変数消去と23残式を出発点とし、
+PBW・filtration・幾何学的復元によって有限に認識できる開部分をまず記述する。
+局所基底・一般繊維・非常に一般の複素点での存在は証明済みだが、
+一つのZariski開集合上の全点の正則性は別の課題として残す。
 
-### P2：局所モデルの幾何とJordanian表示を整理する
+### P2：Jordanian境界と大きい成分の8次元の幾何
 
-23二次式のnilradicalの台・冪零指数・全ideal、二成分のscheme-theoreticな交差を求める。
-既存コードはdegree2と指定点のJacobianを計算するだけで、radical/saturation全体は未計算。
-形式モデルから実際のtensorへの量子化写像をできるだけ具体化する。
-Jordanianの無標識圏の非古典性はHHで判定できた。次はそのpoint/line moduleと、
-第一関係の行列式が定める直線・二つのconicの幾何を比較する。行列式の零点集合を
-point module schemeと未証明に同定しない。
+Jordanian開軌道の閉包の境界を二net表示で求め、AS条件が残る軌道を分類する。
+大きい成分では、第一netの平面五次曲線とcokernel線束を保持し、
+一般軌道の余次元8を記述する幾何学的データとその同型条件を探す。
+古典・Jordanian近傍のcompletionの形式的一意性を、どの代数的開部分まで延長できるか調べる。
+`check_relation_net.py` のdet座標と `check_tensor_obstruction.py` のtransvectant座標を接続し、
+任意の具体的なpencilから関係式を出す明示構成も目指す。
+一般の実際のGrassmann型の存在は解決済みだが、全形式級数の代数化・明示公式・
+全特殊繊維のAS性を同じものとはしない。行列式の零点集合とpoint module schemeの同定は未証明。
 
-### P3：全AS locusと標識忘却の分類
+### P3：古典点を含まない成分と無標識圏の全同値関係
 
-一般のrank条件の下で次数3/4/5のquadraticity判定に加え、Koszul/noetherian性の
-有効な必要十分条件を求める。古典点を含まない正則成分と退化を調べる。
-Artin近傍の証明は一つのZariski開集合上の全Koszul性を与えない。
+古典点を通る二成分だけでは全AS locusを尽くすと証明していない。
+有限incidence内の他成分を探索し、そのgenericなAS/noetherian性を検証する。
+古典・非零Jordanian・非常に一般のGrassmann型の三者はHHによって導来非同値と分かったが、
+大きい成分内の異なるパラメーター間の無標識Abel圏・導来圏の同値は未分類である。
 indexed同型、trace、Zhang twist、thread/helix mutation、Abel圏同値、導来同値を区別して比較する。
+Euler degree40から標準AS表示を認識する内在的問題も残す。
 
-### P4：先行性と公表価値の確定
+### P4：頂点に残る有限長nilradicalを決定する
+
+Jacobi idealの全radical・最小生成元・nilradicalの台・被約二成分の交差は証明済み。
+残るのは有限長加群 `N=radical(I)/I` の全Hilbert関数・全長・正確な冪零指数と、
+頂点のembedded primary componentである。`scripts/check_jacobi_scheme.py` の
+次数3と4の厳密な証明書から、高次の乗法と消滅次数の有限な上界を求める。
+`N^2≠0` が既に分かっているので、二乗零厚化として扱わない。
+
+### P5：先行性と公表価値の確定
 
 Loginov–Orlov `arXiv:2609.39766` の一次本文は未確認。
 degree40の具体的な構成・分類の範囲を照合する。abstractは証明の入力にしない。
-既知formalityの適用による形式分類自体、三つのtransvectant表示、二次nilradical7、
-Jordanian標準helix族、netのdet座標の先行性を調べ、公表の中心を確定する。
+既知formalityの適用による形式分類自体、三つのtransvectant表示、Jacobiスキームのradicalと頂点の冪零構造、
+実際のAS成分・一般Grassmann型のHH、Jordanian標準helix族、二netの復元と消去の
+先行性を調べ、公表の中心を確定する。
 
 ## 4. 正本と他研究との関係
 
 - [主原稿](papers/nc-v5.tex)：日本語LuaLaTeX、本文を `papers/sections/` に分割、著者欄空白。
 - [研究ノート](notes/research_notes.md)：論文外の着想・障害・具体的再開手順。
 - [文献確認](notes/literature.md)、[formalityの出典](notes/formality_sources.md)、[BibTeX](papers/references.bib)：定理・仮定・確認範囲。
-- [再現手順](docs/reproduction.md)、`scripts/`：外部データなしで主要有限計算を生成。
+- [再現手順](docs/reproduction.md)、`scripts/`：外部データなしで主要有限計算を生成。既存六本に加え、`check_global_recognition.py` が二net・completionを、`check_jacobi_scheme.py` がradicalとnilradicalの有限証明書を検算する。
 - 全体入口は [research-hub](https://github.com/uedakazushi/research-hub)。この研究の保存後に要約を更新する。
 - `nc-mukai-umemura` はdegree22、`nc-p3` はdegree64の別の型。方法は比較できるが、他repoの未公表定理を現行証明の入力にしない。次数1・2の `nc-del-pezzo`、次数3・4の研究とは対象・正本を分ける。
 

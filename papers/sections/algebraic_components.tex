@@ -1,0 +1,241 @@
+% !TeX root = ../nc-v5.tex
+\section{実際の複素繊維と古典点を通る代数的成分}
+\label{sec:algebraic-components}
+
+本節では局所基底上の構成を，複素数上の実際の対象と，有限型テンソル空間の
+既約成分へ結び付ける．``非常に一般''とは，可算個の真の閉部分集合を除いた
+複素点についての主張である．一つの Zariski 開集合上の全点という意味には
+用いない．分類対象の同型は添字を保存するものとする．
+
+\subsection{体拡大と非常に一般の複素点}
+
+\begin{lemma}[標準型の安定 Noetherian 性]
+\label{lem:stable-noetherian-standard}
+$k$ を標数零の体とし，$w$ の与える $A=D(w)^!$ が左右 Noetherian な
+標準型 AS 代数であるとする．任意の体拡大 $K/k$ に対して
+$A\otimes_kK$ も左右 Noetherian な標準型 AS 代数である．
+\end{lemma}
+\begin{proof}
+四周期の表示を用いて $A$ を通常の正次数付き代数 $\widetilde A$ へ
+折り畳む．次数零部分は $S=k^4$ であり，各次数は有限次元である．
+周期的な頂点 projective の斉次部分加群を元の $\mathbb Z$-加群へ戻すと，
+$A$ の Noetherian 性から $\widetilde A$ の graded Noetherian 性が従う．
+正の次数による最高項の帰納法により，通常の Noetherian 性も得られる．
+Koszul 双対の折り畳みを $\widetilde D$ とする．通常の両側 Koszul 複体
+\[
+ 0\longrightarrow \widetilde A\otimes_S\widetilde D_4^*
+       \otimes_S\widetilde A\longrightarrow\cdots\longrightarrow
+ \widetilde A\otimes_S\widetilde D_0^*\otimes_S\widetilde A
+ \longrightarrow\widetilde A\longrightarrow0
+\]
+は完全である．片側 Koszul 複体の完全性から得られる標準の両側解消であり，
+$S=k^4$ は分離的なので各項は有限生成 $\widetilde A^e$ 射影加群である．
+従って $\widetilde A$ は homologically smooth である．
+Rogalski の定理 \cite[Theorem 6.3]{Rogalski2021Stable} は
+locally finite な正次数付き右 Noetherian homologically smooth 代数が
+任意の体拡大で右 Noetherian に保たれることを述べる．
+次数零部分が体であるという仮定はないため，$S=k^4$ の本例に適用できる．
+左側には反対代数へ同じ定理を適用する．
+Koszul 複体の完全性，Frobenius pairing と数値型は体拡大で保存される．
+折り畳みをほどけば結論を得る．
+\end{proof}
+
+\begin{theorem}[古典点につながる成分の非常に一般の複素繊維]
+\label{thm:very-general-as}
+$\mathcal D^\circ_{\mathbb C}$ の既約成分 $Z$ が $w_{\mathrm{cl}}$ を含むとする．
+$Z$ の非常に一般の複素点 $w$ は，左右 Noetherian な標準型 AS 代数を与える．
+特にそのような複素点は Zariski 稠密に存在する．
+\end{theorem}
+\begin{proof}
+テンソル空間と古典点は有理数上で定義される．$Z$ とその包含を定義する
+有限個の係数を含む可算な代数閉部分体 $k\subset\mathbb C$ を取り，
+幾何学的既約なモデル $Z_k$ を取る．その一般点の剰余体を $F=k(Z_k)$ とする．
+系~\ref{cor:component-generic-as} より $A_F$ は左右 Noetherian AS 正則である．
+
+$Z_k$ の真の閉部分集合は可算個しかない．それらを全て除いた
+$w\in Z_k(\mathbb C)$ では，$\Spec\mathbb C\to Z_k$ の像は一般点である．
+従って $w$ はある $k$-埋込み $F\hookrightarrow\mathbb C$ を定め，
+その繊維は $A_F\otimes_F\mathbb C$ である．
+補題~\ref{lem:stable-noetherian-standard} により結論する．
+可算な有限生成体 $F/k$ は $\mathbb C$ へ埋め込め，任意の非空開集合でも
+同じ議論ができるため，この集合は稠密である．
+\end{proof}
+
+\begin{corollary}[全 Poisson 方向と複素数上の代数的近似]
+\label{cor:poisson-algebraic-complex}
+任意の $v\in H^0(X,\wedge^2T_X)$，$[v,v]=0$，および有限 jet の長さに対し，
+その方向の形式量子化を指定した長さまで保つ代数的曲線を取れて，
+その非常に一般の複素繊維は左右 Noetherian AS 正則である．
+$v\ne0$ のとき，これらの繊維の有限 thread は古典 thread と同型でない．
+\end{corollary}
+\begin{proof}
+形式テンソル $\widehat w(t)$ の全係数は可算個である．それらと古典データを
+含む可算な代数閉部分体 $k\subset\mathbb C$ を取る．
+定理~\ref{thm:algebraic-curve-approximation} は与えられた形式解に適用する
+定理なので，formality 自体が $k$ 上で選べることを別に仮定する必要はない．
+この定理を $k$ 上で適用し，$k$-有理点を持つ滑らかな既約曲線 $C_k$ を得る．
+その一般繊維は $k(C_k)$ 上で左右 Noetherian AS 正則である．
+定理~\ref{thm:very-general-as} の証明と同じ体拡大の議論により，
+$C_k\times_k\mathbb C$ の非常に一般の複素繊維も同じ性質を持つ．
+非自明性は系~\ref{cor:all-poisson-directions-algebraic} の軌道接空間による
+証明を用いる．幾何学的一般繊維が古典軌道に入らないので，
+$k$ 上一般的な点も古典軌道に入らない．
+\end{proof}
+
+以上は存在定理であり，任意の pencil を入力すると有限個の演算だけで
+関係式を出す明示公式ではない．また，近似曲線は指定した有限 jet に依存して
+変わり得る．全形式級数そのものの代数化や，全特殊繊維の正則性も含まない．
+
+\subsection{二つの代数的成分}
+
+$\mathcal G=\GL_5\times\GL_3\times\GL_5\times\GL_7$ とし，
+$\dim\mathcal G=108$ とする．テンソルへの作用の中心的な核は
+\[
+ K=\{(s_0I_5,s_1I_3,s_2I_5,s_3I_7):s_0s_1s_2s_3=1\}
+ \simeq\mathbb G_m^3
+\]
+である．$\widehat R_{\mathcal J}$ は自然な Jacobi 錐の原点での完備局所環を表す．
+
+\begin{proposition}[古典テンソルの完備局所環]
+\label{prop:classical-formal-product}
+非標準的な完備局所環同型
+\[
+ \widehat{\mathcal O}_{\mathcal D^\circ,w_{\mathrm{cl}}}
+ \simeq \widehat R_{\mathcal J}[[u_1,\ldots,u_{102}]]
+\]
+がある．従って，古典点を通る被約な代数的既約成分はちょうど二つであり，
+その次元は $113$ と $104$ である．
+\end{proposition}
+\begin{proof}
+古典点の軌道接空間は102次元である．525次元のテンソル空間内に，
+この軌道接空間に横断する affine 線型空間 $L$ を取る．
+群の恒等元の近くで軌道方向を与える102個の局所座標を選ぶと，
+作用写像と形式的逆写像定理により，ambient 空間の完備化は
+102次元の形式円板と $L$ の完備化の積に分かれる．
+$\mathcal D^\circ$ は群不変なので，その逆像も
+形式円板と $L\cap\mathcal D^\circ$ の完備化の積である．
+
+この横断部分から変形同型類関手への射は形式的に滑らかであり，
+接空間は21次元の同型を与える．従ってこれは hull である．
+系~\ref{cor:formal-hull-nonreduced} の hull と，hull の一意性
+\cite[Proposition 2.9]{Schlessinger1968} を用いれば，その環は
+$\widehat R_{\mathcal J}$ と非標準的に同型である．
+
+二つの被約完備成分の次元は，系~\ref{cor:formal-components} により
+$102+11=113$ と $102+2=104$ である．有限型 $\mathbb C$-代数の局所環は
+excellent であり，各既約成分の完備化は同じ次元の形式的な枝を持つ．
+二つの次元が異なるため，これらが同じ代数的既約成分の二つの枝になることはない．
+また他の代数的成分があれば完備化にも別の最小素idealが生じる．
+従って代数的成分も正確に二つである．
+\end{proof}
+
+大きい成分を $Z_{\mathrm{Gr}}$，小さい成分を $Z_{\mathrm{Jor}}$ と書く．
+これは古典点を通る成分だけの記号であり，テンソル空間の全ての成分を
+列挙したという意味ではない．
+
+\begin{theorem}[古典点を通る成分の一般部分]
+\label{thm:classical-algebraic-components}
+次が成り立つ．
+\begin{enumerate}
+ \item $Z_{\mathrm{Jor}}$ は非零 Jordanian テンソルの $\mathcal G$ 軌道の
+       $\mathcal D^\circ$ 内での閉包である．その軌道は104次元であり，
+       $Z_{\mathrm{Jor}}$ の稠密開部分をなす．
+ \item $Z_{\mathrm{Gr}}$ の次元は113で，一般の $\mathcal G$ 軌道の次元は105である．
+       従って一般の軌道の余次元は8である．
+ \item 両成分の非常に一般の複素点は左右 Noetherian AS 正則である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+非零 Jordanian 点では，系~\ref{cor:jordanian-open-tensor-orbit} の二つの net による
+計算から，テンソルの軌道次元と接空間次元はともに104である．
+従ってその点は104次元成分の滑らかな点であり，軌道はその成分で開である．
+Jordanian 族の特殊繊維は古典点であるから，その軌道閉包は古典点を含む．
+命題~\ref{prop:classical-formal-product} の二つの成分のうち次元104のものに
+一致し，第一の主張を得る．
+
+一般の Grassmann 型 bivector の $\mathfrak{sl}_2$ 安定化代数は零である．
+例えば $e_i=x^{6-i}y^i$ として
+\[
+ \pi=(e_0+e_6)\wedge(e_1+e_5)
+\]
+を取る．$h\pi,e\pi,f\pi$ の三つは線型独立である．実際，
+$h\pi$ は $e_0\wedge e_1,e_0\wedge e_5,e_1\wedge e_6,e_5\wedge e_6$
+で支持され，$e\pi$ と $f\pi$ はそれ以外で支持される．
+$e\pi$ の $e_0\wedge e_4$ 係数と $f\pi$ の $e_2\wedge e_6$ 係数は
+それぞれ非零であり，他方には現れない．
+従って三つの元は独立である．
+
+ここで形式分類を $t\pi$ に沿って捻るとは，制御する filtered
+$L_\infty$ quasi-isomorphism を $\mathbb C[[t]]$ 上で twist し，
+その後で $t$ を反転することである．分母を持つ無限小自己同型は $t$ の冪を
+掛ければ整係数になるので，Artin 商での比較からこの自己同型 Lie cohomology
+も比較できる．従って generic formal fiber の
+自己同型 Lie 代数はこの安定化代数に一致する．
+trace の中心核 $K$ を戻すと，形式テンソルの安定化代数は3次元である．
+これは群作用の微分の105次 minor がこの形式曲線上で非零であることを意味する．
+その minor は代数的関数なので，$Z_{\mathrm{Gr}}$ 上で恒等的には零でない．
+一方 $K$ は常に作用の核に入るため，軌道次元は105を超えない．
+従って一般軌道は105次元である．
+最後の主張は定理~\ref{thm:very-general-as} による．
+\end{proof}
+
+\subsection{Grassmann 成分の一般点の変形と圏}
+
+\begin{proposition}[一般の Grassmann 型の Hochschild cohomology]
+\label{prop:generic-grassmann-hh}
+$Z_{\mathrm{Gr}}$ の非常に一般の複素点 $w$ の有限 thread を $B_w$ とする．
+このとき
+\[
+\begin{gathered}
+ (\dim\HH^0(B_w),\dim\HH^1(B_w),\dim\HH^2(B_w),\dim\HH^3(B_w))
+ =(1,0,8,13),\\
+ \HH^n(B_w)=0\quad(n\geq4).
+\end{gathered}
+\]
+さらにその圏論的形式変形の miniversal base は滑らかな8次元形式円板である．
+\end{proposition}
+\begin{proof}
+左右 Noetherian AS 点 $w$ において，第~\ref{sec:formal-as} 節の Artin 比較は
+同じ証明で成立する．古典点に固有な仮定として使ったのは特殊繊維の
+Koszul 性と Noetherian 性であり，ここでも成立する．
+有限 Frobenius 商の二次性は開条件であり，Artin 上の bar 複体の分裂，
+有限 $\mathfrak m$ 進 filtration，trace の正規化をそのまま用いる．
+標準 tails の geometric helix と Noetherian 性による $\mathbb Z$-generating 条件から
+De Deken--Lowen の比較 \cite[Theorems 4.5, 5.15]{DeDekenLowen2011} も適用できる．
+従って
+\[
+ \HH^1(B_w)\simeq\operatorname{Lie}(\operatorname{Stab}_{\mathcal G}(w))/\operatorname{Lie}K,
+ \qquad
+ \HH^2(B_w)\simeq T_w\mathcal D^\circ/T_w(\mathcal G\cdot w).
+\]
+
+命題~\ref{prop:classical-formal-product} と定理~\ref{thm:projective-jacobi-reduced} により，
+$Z_{\mathrm{Gr}}$ は一般点で $\mathcal D^\circ$ の被約な成分である．
+標数零なのでその稠密開部分で $\mathcal D^\circ$ は滑らかである．
+そこで前定理の軌道次元を用いると，$\HH^1=0$，$\dim\HH^2=113-105=8$ を得る．
+滑らかなテンソル空間に軌道方向を除く形式横断面を取ることで，
+miniversal base も滑らかな8次元形式円板になる．
+
+四頂点の directed thread は連結なので中心は $\mathbb C$ である．
+命題~\ref{prop:incidence-thread-koszul} の相対正規化 Hochschild 複体は長さ三であり，その各項の次元は
+$(4,233,750,525)$，Euler 標数は $-4$ である．
+従って $1-0+8-\dim\HH^3=-4$ から $\dim\HH^3=13$ を得る．
+ここでは一次微分の階数だけから $\HH^2=8$ と結論していない．
+実際の成分の滑らかさと，AS 点における変形関手の比較を用いている．
+\end{proof}
+
+\begin{corollary}\label{cor:three-derived-types}
+非常に一般の Grassmann 型の $D^b(\qgr A_w)$ は，古典 $V_5$ の導来圏とも
+非零 Jordanian 型の導来圏とも $\mathbb C$ 線型三角圏として同値でない．
+従って Abel 圏についても同値でない．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:as-tails-tilting} によって有限 thread の導来圏へ移す．
+上の Hochschild 次元は，古典点の $(1,3,21,23)$ および
+定理~\ref{thm:jordanian-hochschild} の $(1,1,0,4)$ と異なる．
+有限大域次元代数の導来同値に対する Hochschild cohomology の不変性を使う．
+\end{proof}
+
+この結果は，大きい成分内の異なる八つのパラメーターを持つ圏の全同値関係を
+決定したものではない．小さい成分の軌道閉包の境界，古典点を含まない成分，
+一般の第一関係 net からの明示的復元も，完全分類の残る課題である．

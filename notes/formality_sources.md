@@ -1,8 +1,8 @@
-# nc-v5：大域 formality と形式分類の出典
+# nc-v5：形式分類・代数的実現・成分の出典
 
-2026-12-05 / v0.2。一次本文確認日：2026-12-05。
+2026-12-05 / v0.3。一次本文確認日：2026-12-05。
 
-主稿の証明は `papers/sections/formal_as.tex` と `papers/sections/formal_poisson.tex`、基本的な helix・Poisson 文献は `notes/literature.md` を参照する。本ノートは古典点の全 Artin tensor/AS/Poisson 比較に使う一次資料、適用範囲、射の規約を保持する。大域 formality 自体は既知の一般定理であり、V5 への適用と具体的な比較の既出性は未確認である。全次数の形式局所分類を、大域 AS 分類の完成とはしない。
+主稿の形式比較は `papers/sections/formal_as.tex` と `papers/sections/formal_poisson.tex`、局所AS族と有限jet近似は `grassmann_construction.tex`、実際の複素繊維と代数成分は `algebraic_components.tex` を参照する。基本的なhelix・Poisson文献と新しい書誌は [literature.md](literature.md) にまとめる。本ノートは各段階の仮定と射の規約を保持し、形式分類、局所Noetherian AS族、Artin近似、stable Noetherian性とvery generalな複素繊維を区別する。一般理論は既知で、V5への具体的適用と帰結の新規性は未確認。全AS locusの大域分類の完成は主張しない。
 
 ## 1. 証明に必要な比較
 
@@ -16,6 +16,16 @@
 | quasi-isomorphism から groupoid 同値 | Yekutieli 2012, Definition 2.12, Theorem 4.2 | characteristic 0 と可換局所 Artin C-algebra。reduced Deligne groupoid を用いる。|
 | 有限 thread から helix・Abel 圏 | De Deken–Lowen 2011, Theorems 4.5, 5.13, 5.15 | `deformations.tex` で既に照合した仮定。厳密な代数同型を射とする groupoid とは別。|
 | tensor の行列式条件から全 Artin AS 変形 | Bondal–Polishchuk §5; Polishchuk–Positselski Chapter 2; `formal_as.tex` の直接証明 | 古典点を特殊繊維とする可換局所 Artin 基底。有限自由 Frobenius 商、各内部次数の bar 複体、trace の調整を使う。|
+
+形式比較から実際の対象へ進む段階では、次を別に用いる。
+
+| 段階 | 入力と参照先 | 得られる範囲 |
+| --- | --- | --- |
+| Noetherian局所基底上への拡張 | `grassmann_construction.tex`, `thm:local-noetherian-as`。有限自由bar複体、次数ごとの完備性、忠実平坦降下 | 古典点を特殊繊維とする任意のNoetherian局所基底上のAS族と、全一般化のNoetherian AS繊維。 |
+| 有限jetの代数的近似 | Artin 1969, Theorem 1.10 | 指定有限jetを保つpointed étale代数曲線。元の形式級数全体との同型な代数化ではない。 |
+| 任意の体拡大 | Rogalski 2021, Theorem 6.3 | 局所有限N-graded、right Noetherian、homologically smoothな折り畳みのstable Noetherian性。左側は反対代数。 |
+| 非常に一般の複素繊維 | 可算体への降下と上記stable Noetherian性 | 古典を通る各成分、または近似曲線上で、可算個の真の閉集合を除いた実際の複素AS点。 |
+| 形式近傍から代数成分へ | Schlessinger 1968, Proposition 2.9 と有限型局所環のexcellent性 | 古典軌道方向102次元との形式積、古典を通る代数成分113/104。 |
 
 この鎖は `C(B^cl)[1] ≃ Γ(∧^{•+1}T_X)` を dg Lie のホモトピー圏で与える。後者は次数 `−1,0,1,2` に `(C, sl_2, C^21, C^23)` を持ち、微分零、括弧は Schouten 括弧である。詳細な証明を本ノートに重複させない。
 
@@ -71,6 +81,16 @@ Bondal–Polishchuk 1994 の §5 と Proposition 5.6、および Polishchuk–Po
 
 `formal_as.tex` の Lemmas `lem:relative-frobenius-tensor`, `lem:artin-koszul-lift` は、exact rank の Frobenius 商が全成分で有限自由であることを先に確保し、各内部次数の有限自由 bar 複体から双対の flatness と Koszul 性を証明する。Theorem `thm:formal-rank-as` は相対 AS 条件と Artin の有限 filtration による noetherian 性を加える。この部分は本稿に直接の証明を置き、論理点検を行った。一般の二次代数に対して低次数の flatness だけを仮定する結果ではない。
 
+### Artin・Rogalski・Schlessinger：形式比較の後で使う結果
+
+完全な書誌、DOI、一次本文リンクと確認箇所は [literature.md](literature.md) §§9–10 を参照する。
+
+- **Artin, Theorem 1.10**（1969、印刷pp.25–26）：henselization内で有限多項式方程式の形式解を任意の有限jetまで近似する。本稿ではrank minorsと可逆minorの逆元を含む有限系に適用し、有限個の解座標をpointed étale近傍へ降下する。既知定理の用途は近似である。
+- **Rogalski, Theorem 6.3**（arXiv:1810.05769、印刷pp.22–23）：locally finite N-graded right Noetherian homologically smooth代数はstably right Noetherian。次数零が体である仮定はなく、四頂点 `S=k^4` に適用できる。有限長の両側Koszul解消がhomological smoothnessを与える。strongly Noetherianと同じ概念にはしない。
+- **Schlessinger, Definition 2.7・Proposition 2.9**（1968、印刷pp.211–212）：形式的に滑らかで接空間同型を与える二つのhullの非標準的同型。tensorの軌道横断部分がhullであることを証明してから適用する。群作用の同型や全次数の座標変換を具体的に与える定理ではない。
+
+三つとも今回、使用する一次本文の定理と仮定を確認した。Borel不動点定理による自然Jacobi射影スキームの滑らかさは `jacobi_scheme.tex` と [literature.md](literature.md) §4を参照する。
+
 ## 3. 分類関手の意味
 
 基底は可換局所 Artin C-algebra `(Λ,m)`、特殊繊維への同定を固定する。有限 thread の四つの対象または直交冪等元の標識を保つ。
@@ -99,9 +119,33 @@ Corollary `cor:formal-hull-nonreduced` では、自然 Jacobi ring の原点の�
 
 Corollary `cor:first-order-integrability` は、一次類が二次の延長を持つことと、Poisson であることと、ある全次数形式変形を持つこととの同値を述べる。任意の既存高次 truncation が延長可能という強い主張ではない。
 
-未解決として分けるものは、一般の形式クラスの有限型基底上への代数化、一般の Poisson クラスに対応する明示的乗法、可換点を通らない成分、標識を忘れた大域分類である。一方、個別の Jordanian 族は `jordanian.tex` で有限和の積として構成し、全複素繊維の AS/Koszul/noetherian 性を別に直接証明している。これは大域 formality だけから得た結論ではない。同族の添字付き同型類は第一関係のdetで判定する。無標識の `qgr`・導来圏も、別証明 `jordanian_invariants.tex` の実際のHH次元 `(1,1,0,4)` と `tails.tex` のtiltingにより古典V5と非同値と判定した。
+自然Jacobi schemeの全radicalとnilradicalの台については `jacobi_scheme.tex` で決定した。射影化はスキームとして滑らかな `Gr(2,7) ⊔ C`、`I^sat=sqrt(I)`、nilradicalは頂点に台を持つ有限長加群である。radicalの最小生成元は二次30個・三次3個、二つの被約錐の交差は長さ4である。nilradicalは二次7次元・三次105次元、二乗は非零であり、その全長と正確な冪零指数は未決である。これらは形式baseの非被約情報を保持するための結果である。
 
-## 5. 第一関係 net の局所座標との関係
+個別のJordanian族は `jordanian.tex` で有限和の積として構成し、**全複素繊維**のAS/Koszul/noetherian性を別に直接証明している。これは大域formalityだけから得た結論ではない。同族の添字付き同型類は第一関係のdetで判定する。実際のHH次元 `(1,1,0,4)`、AS点・Grothendieck tails圏の形式剛性、無標識qgr・導来圏の古典V5との非同値は `jordanian_invariants.tex` と `tails.tex` による。一般Grassmann側の実際の複素繊維は次節の別の議論で扱う。
+
+## 5. 局所AS・有限jet近似・実際の複素成分
+
+### 局所基底上の全次数の正則性
+
+`thm:local-noetherian-as` は、古典を特殊繊維とする可換Noetherian局所環 `(R,m)` 上のexact rank tensorについて、相対Koszul・AS性と左右Noetherian性を得る。有限自由bar複体の単位除去にはArtin nilpotenceが不要である。Noetherian性には、完備化後の `gr_m A=A_cl⊗gr_m R` と固定した正次数内での逐次持上げを用い、忠実平坦性で元の局所環へ降下する。従って `Spec O_(D,wcl)` の全一般化で実際のAS代数を得る。これは局所環上の結論であり、共通の一つの有限型開近傍の全複素閉点を含む主張ではない。
+
+### 有限jetを保つ曲線とvery generalな複素AS
+
+`thm:algebraic-curve-approximation` はArtin近似により、任意の指定有限jetを保つ代数的曲線と、その局所環上のAS族を与える。形式テンソルの全係数を含む可算代数閉部分体 `k⊂C` を取れば、この近似をk上で行える。これは既に得た形式解を小さい体へ降下する操作であり、formalityを最初からk上で構成したとは主張しない。
+
+曲線の一般繊維は `k(C)` 上の実際のNoetherian AS代数である。Rogalskiの定理を適用すると任意の体拡大でNoetherian性が保たれる。k上の真の閉集合を全て除いた複素点は関数体のCへの埋込みを与えるため、非常に一般の複素繊維が実際のNoetherian ASとなる。同じ議論は古典点を通るテンソル成分の一般点にも適用する。全Poisson方向についてこの有限jet近似とvery generalな実現が得られたが、任意のpencilから有限演算で関係式を出す公式は未完成である。
+
+### 二つの代数成分と一般Grassmann型の変形
+
+`prop:classical-formal-product` はSchlessingerのhull一意性と102次元の軌道方向を使い、`Ohat_(D,wcl)≃Rhat_J[[102 variables]]` を与える。Excellent性と形式成分の異なる次元から、古典点を通る被約代数成分は次元113と104の二つである。小さい成分は非零Jordanianの104次元開軌道の閉包であり、大きい成分の一般軌道は105次元である。この記述は古典点を通らない成分を排除していない。
+
+大きい成分のvery generalな実際の複素AS点では、`HH=(1,0,8,13)`、miniversal baseは滑らかな8次元形式円板となる。ここでは自然Jacobiスキームが非零点で被約・滑らかであること、実際のテンソル成分の滑らかさ、任意のnoetherian標準AS点へのArtin・DDL比較の再適用を使う。形式分類を `tπ` に沿ってtwistする段階ではfiltered L∞ quasi-isomorphismをtwistし、tを反転した後の自己同型Lie cohomologyを取る。単に一次Poisson数値から実際のHHを推定するものではない。
+
+四標準tailsのtiltingとHHの導来不変性により、非常に一般のGrassmann型は古典V5とも非零Jordanian型とも無標識導来圏として同値でない。ただし8次元の一般変形内の全同値関係を分類したとは述べていない。
+
+**未解決の範囲**：指定した全形式級数そのものの代数化、共通の有限型Zariski開集合上の全繊維のAS性、一般pencilからの明示的乗法、古典点外の成分、全軌道・境界・無標識分類。一般理論の上記の適用と具体的帰結の新規性は未確認である。
+
+## 6. 第一関係 net の局所座標と大域還元
 
 `relation_net.tex` の Propositions `prop:net-determinant-coordinate`, `prop:tensor-net-tangent` は、古典点の接空間商を三変数五次形式に同定する。`adj(M_0)=64qq^t` と四次式の積写像の同型により determinant 微分は全射であり、その核は54次元の net gauge の軌道接空間である。21次元の線型横断 slice 上では determinant は形式座標となる。tensor 側の21次元一次商への適用は `scripts/check_relation_net.py` で厳密に計算し、独立実行を確認した。
 
@@ -109,9 +153,12 @@ Corollary `cor:first-order-integrability` は、一次類が二次の延長を�
 
 formality による Jacobi miniversal base の同定は存在定理である。任意に選んだ determinant 座標で全次数の定義式がそのまま公開された23 Jacobi 式になる、という具体的な座標同一性までは主張しない。
 
-## 6. 今後の一次資料・先行性確認
+二つのnetへの大域還元は `global_recognition.tex` の `thm:global-pair-classification` が与える。五次元Rと十次元Sの七次元overlapから第四因子を復元し、標準AS代数の添字付き同型類を有限threadの同型類で決定する。二つの5次正方netの150係数と `rank(ΣM_j⊗N_j)=18` による有限incidenceで表せるが、全incidence点がASであるとは証明していない。古典・Jordanian点でのcompletionの局所一意性は有限行列のkernel計算と形式的陰関数定理による。
 
-1. 上の V5 への formality 適用、具体的 Jacobi miniversal base、および非被約性の帰結が既に明記された文献の有無。
-2. Loginov–Orlov の minifold 論文本文との重複。現行の `notes/literature.md` と同じく abstract のみ確認済みで、本文未確認を維持する。
-3. 今回証明した全 Artin tensor/AS 比較、trace と `K_1` の処理、第一関係 net の quintic 局所座標の既出性。具体的な座標における formality 同値の記述も別に調べる。
-4. 一般の形式変形の代数化と具体的 quantum determinant の構成。既に構成した Jordanian 族だけで全 Poisson 成分や全 AS locus を尽くすとは扱わず、その V5 への適用とHH計算の先行性、他の量子化との標識を忘れた同値を調べる。
+## 7. 今後の一次資料・先行性確認
+
+1. V5へのformality適用、自然Jacobi miniversal base、全radicalと頂点の有限長nilradicalが既に明記された文献の有無。
+2. Loginov–Orlovのminifold論文本文との重複。2026-12-05の再確認でも本文を取得できていないため、[literature.md](literature.md) と同じくabstract-onlyを維持し、本文の未確認定理を証明の入力にしない。
+3. 全Artin tensor/AS比較、traceとKの処理、第一関係netの局所座標、二つのnetによる大域還元とcompletionの局所一意性の既出性。
+4. 局所Noetherian AS族、任意有限jetの近似、very generalな実際の複素AS、113/104次元成分、一般Grassmann型HH=(1,0,8,13)の先行性。
+5. 全形式変形の代数化や明示的quantum determinantの構成、古典点外の成分、標識を忘れた全同値関係。今回得た一般点の構成を全AS locusの完全分類とは扱わない。

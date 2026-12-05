@@ -1,11 +1,13 @@
 # Noncommutative quintic del Pezzo threefolds
 
-2026-12-05 / v0.2。現行資料の正本は `main`。
+2026-12-05 / v0.3。現行資料の正本は `main`。
 
 **最初に [研究方針](00_research_plan.md) を読む。**
 最優先目標はAS-regular Z-algebraによる非可換quintic del Pezzo 3-foldの定義と分類である。
-現在、**古典点の全次数形式分類と、実際のJordanian代数的AS族**を得ている。
-全AS locusの大域分類、古典点を含まない成分、無標識圏の分類は未完成である。
+現在、**古典点の全次数形式分類、古典点を通る二つの実際の代数的成分、
+その非常に一般の複素点におけるnoetherian AS代数の存在**を得ている。
+小さい成分はJordanian開軌道の閉包であり、大きい成分の一般軌道の余次元は8である。
+全点の有限なAS/noetherian認識、古典点を含まない成分、境界と無標識圏の完全分類は未完成である。
 
 ## 現在の主要結果
 
@@ -19,15 +21,25 @@
 | Artin上のAS比較 | 古典テンソルの二つのflatteningのrank条件から全次数のflatness、相対AS、Koszul、左右noetherianを証明。 |
 | 全形式分類 | 特殊繊維を固定した圏論的変形は、21変数・23二次式のJacobi完備錐の `exp(m sl2)` 商。既知formalityとDDL比較の適用。 |
 | 明示方程式 | 二元形式 `f∈F10, g∈F6, h∈F2` に対する `q12=q8=q0=0`。係数は主稿、全行列照合はコードに収録。 |
-| 非被約構造 | miniversal baseの二次nilradicalは7次元。被約形式成分はGrassmann錐の11次元とconic錐の2次元。 |
+| Jacobiスキームの全radical | 射影化は滑らかな `Gr(2,7)` とconicの非交和。全radicalの最小生成元は二次30個・三次3個。二つの被約アフィン錐のスキームとしての交差は長さ4。 |
+| 頂点の冪零構造 | nilradicalは頂点にのみ支持される有限長加群 `N`。`dim N_2=7, dim N_3=105`、`N^2≠0`。全長・正確な冪零指数は未決定。 |
 | Jordanian族 | 有限和の積を持つ多項式族。全複素fiberがAS/Koszul/左右noetherian。添字付き同型類は古典と非零の二つ。第一関係のnetと行列式を明示。 |
+| 実際の代数的成分 | 四重テンソル空間で古典点を通る被約既約成分は正確に二つ、次元113と104。小さい成分は非零Jordanianの104次元開軌道の閉包。大きい成分の一般軌道は105次元、余次元8。 |
+| Grassmann側の実際のAS対象 | 両成分の非常に一般の複素点は左右noetherian AS正則。任意のPoisson方向の形式解を指定した有限jetまで近似する代数的曲線も得られ、その非常に一般の複素繊維は同じ性質を持つ。 |
+| 一般Grassmann型の圏 | 有限threadのHHは `(1,0,8,13)`、miniversal baseは滑らかな8次元形式円板。古典型・Jordanian型のどちらとも無標識の導来圏・Abel圏が同値でない。 |
 | 無標識圏と剛性 | 全noetherian標準AS型の四tailsはtilting。非零Jordanian threadのHHは `(1,1,0,4)`、HH2=0とDDL比較からAS点・Grothendieck tails圏の形式剛性。無標識のqgr・導来圏も古典V5と非同値。 |
 | 三変数五次式の局所座標 | 第一関係netのdet微分が21次元の一次商と同型。一般の行列式表示の大域分類には線束の情報も必要。 |
+| 二つのnetによる大域的還元 | 最初の関係空間 `R,S` と七次元overlapから四重テンソルを復元。二つの5×5 netの `Φ=ΣM_i⊗N_i` のrank18と支持条件で有限incidenceを記述。39次元の四頂点threadはAS対象のindexed同型類の完全不変量。 |
+| Completionの局所一意性 | 古典点とJordanian点で第一netを固定したcompletionは左右基底変換を除いて形式的に一意。古典点の21次元sliceのétale近傍上で、26補助変数を消去した23正則関数の表示を得る。 |
 
-射は圏同値の自然同型類である。strict代数同型groupoidを同じものとはしない。
+形式分類の射は圏同値の自然同型類である。strict代数同型groupoidを同じものとはしない。
 Artin基底の相対AS条件を絶対大域次元4と取り違えない。
+「非常に一般」は可算個の真の閉部分集合を除いた複素点についての主張であり、
+一つのZariski開集合上の全点に対するAS/noetherian判定ではない。
+二つの代数的成分は古典点を通るものだけであり、全AS locusの成分数を決めたものではない。
 各具体的帰結の新規性は未確認。証明・計算・先行文献は現行原稿に区別して記載する。
-次はGrassmann側の一般pencilを実際の有限表示AS代数へ量子化する。
+次は二つのnetの有限incidence上でAS/noetherian性の必要十分条件を求め、
+Jordanian軌道の境界と大きい成分の8次元の幾何を調べる。
 
 ## 現行資料
 
@@ -49,6 +61,8 @@ python scripts/check_poisson.py
 python scripts/check_tensor_obstruction.py
 python scripts/check_relation_net.py
 python scripts/check_jordanian.py
+python scripts/check_global_recognition.py
+python scripts/check_jacobi_scheme.py
 ```
 
 LuaLaTeX、LuaTeX-ja、BibTeX、latexmkを備えたTeX環境では次で組版する。

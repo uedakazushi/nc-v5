@@ -1,0 +1,300 @@
+% !TeX root = ../nc-v5.tex
+\section{二つの net による大域的還元と completion の局所一意性}
+\label{sec:global-recognition}
+
+本節は全 AS locus を扱うための有限な構成データを与える．
+四重テンソルの $525$ 係数を保持する代わりに，最初の二つの関係空間と
+その三次 overlap を用いる．この還元は古典点の形式近傍に限らない．
+復元の一般原理は既知の Frobenius・helix 理論の適用であり，以下の
+行列サイズと completion の消去がこの標準型での具体化である．
+ただし，有限 incidence に属することだけから全点の Koszul 性・noetherian 性を
+結論するものではなく，残る認識条件を明示して分離する．
+
+\subsection{二つの関係空間と四重テンソルの復元}
+
+$\dim V_0=\dim V_2=5$，$\dim V_1=3$ を固定する．
+\[
+ R\in\operatorname{Gr}(5,V_0\otimes V_1),\qquad
+ S\in\operatorname{Gr}(10,V_1\otimes V_2),\qquad
+ K=(R\otimes V_2)\cap(V_0\otimes S)
+\]
+と置く．次の条件を満たす pair の locally closed locus を $\mathcal I$ とする：
+\begin{enumerate}
+\item $\dim K=7$．
+\item contraction $K\otimes V_2^*\to R$ と $V_0^*\otimes K\to S$ は全射．
+\item $K\subset V_0\otimes V_1\otimes V_2$ の各因子における支持は
+      $V_0,V_1,V_2$ 全体である．
+\end{enumerate}
+ここで因子 $V_i$ における支持とは，残り二因子と $K^*$ による全 contraction
+の像が張る $V_i$ の部分空間をいう．第二，第三条件は有限な行列の最大階数条件である．
+
+$V_3=K^*$ とし，包含 $K\hookrightarrow V_0\otimes V_1\otimes V_2$ に
+coevaluation を合成して
+\begin{equation}\label{eq:overlap-coevaluation}
+ w_{R,S}\in V_0\otimes V_1\otimes V_2\otimes K^*
+\end{equation}
+を定める．これは $K$ の基底を選ばずに定まる．
+
+\begin{proposition}\label{prop:global-overlap-tensor}
+$\mathcal I$ 上の $w_{R,S}$ は各一因子で非退化であり，隣接する
+二因子 flattening の階数は $(5,10,5,10)$ である．
+最初の二つの contraction の像は正確に $R,S$ となる．
+逆に，これらの階数を持つ各一因子非退化なテンソル $w$ に対し，
+その最初の二つの像を $R,S$ とする．$\dim K=7$ ならば，
+$V_3^*\xrightarrow{\sim}K$ という唯一の自然な同型の下で
+$w=w_{R,S}$ となる．
+従って $\operatorname{GL}(V_3)$ の自由な基底変換を忘れたこのテンソル locus は
+$\mathcal I$ で記述される．
+\end{proposition}
+\begin{proof}
+式~\eqref{eq:overlap-coevaluation} の最初の三因子の flattening は
+$K$ の包含であるから，第四因子では非退化である．最初の二因子の像は
+$K\otimes V_2^*$ の像であり，第二条件により $R$ に等しい．
+中央の二因子についても同じ議論で像は $S$ である．
+反対側の flattening は転置なので，その階数もそれぞれ $5,10$ となる．
+残りの一因子での非退化性は第三条件である．
+
+逆に $w$ の $V_3^*$ からの contraction の像は，二つの関係空間の定義から
+$K$ に含まれる．一因子非退化性と $\dim V_3=\dim K=7$ により，これは同型である．
+この同型を使えば $w$ は $K$ の包含に対応する coevaluation そのものとなる．
+族についても exact rank のもとでは $K$ は階数七の部分束なので，同じ構成は
+基底変換と可換であり，$V_3^*\simeq K$ の frame bundle が得られる．
+\end{proof}
+
+命題~\ref{prop:quadratic-finite-test} の全ての有限条件を
+$D(w_{R,S})$ が満たす locus を $\mathcal I^{\mathrm{quad}}$ と書く．
+さらに $D(w_{R,S})$ が Koszul となる部分集合を
+$\mathcal I^{\mathrm{AS}}$，その双対が左右 noetherian となる部分集合を
+$\mathcal I^{\mathrm{noeth}}$ と書く．後二者の Zariski 開性はここでは仮定しない．
+
+\begin{theorem}[大域的な有限データへの還元]
+\label{thm:global-pair-classification}
+標準型 $\mathfrak A_5$ の添字付き同型類の集合は
+\[
+ \mathcal I^{\mathrm{AS}}/
+ \bigl(\operatorname{GL}(V_0)\times\operatorname{GL}(V_1)
+                         \times\operatorname{GL}(V_2)\bigr)
+\]
+と自然に全単射である．左右 noetherian な対象については
+$\mathcal I^{\mathrm{AS}}$ を $\mathcal I^{\mathrm{noeth}}$ に置き換える．
+従って，標準型の二つの AS 代数は，四頂点の有限 thread が頂点を保って同型である
+とき，かつそのときに限り，添字付き同型である．
+\end{theorem}
+\begin{proof}
+$A\in\mathfrak A_5$ に対し $R=R_0,S=R_1$ を取る．
+Koszul 双対の三次成分の双対は
+$(R_0\otimes V_2)\cap(V_0\otimes R_1)$ であり，Frobenius 条件からその次元は
+$a_3=7$ である．最上テンソルの一因子と二因子の非退化条件が $\mathcal I$ の
+残りの条件を与える．命題~\ref{prop:global-overlap-tensor} により，
+最上テンソルはこの pair から第四因子の基底変換を除いて復元される．
+命題~\ref{prop:tensor-reduction} の Frobenius 対応によって全ての二次関係と
+周期を復元すれば $A$ を得る．Trace の scalar の変更は第四因子の基底変換に
+吸収されるため，ここでの同型類には余分な選択を残さない．
+
+逆に $\mathcal I^{\mathrm{AS}}$ の pair から作った $D(w_{R,S})^!$ は
+命題~\ref{prop:tensor-reduction} により要求された標準型に属する．
+両構成の合成はそれぞれ同型を除いて恒等である．最初の三つの矢空間の基底変換は
+表示した群の作用であり，残る基底変換は coevaluation により既に吸収されている．
+
+四頂点の thread は矢空間 $V_0,V_1,V_2$ と二次関係 $R,S$ で表示される．
+頂点を保つ代数同型は添字差による次数を保ち，三つの矢空間の線型同型を誘導する．
+従ってその同型条件は上の pair の軌道条件に一致する．
+
+有限 thread からの復元は helix によっても確認できる．
+\cite[Definition 8.5, Theorem 8.13]{ELOIII} により，任意のこの型の AS 代数の
+全標準対象は，四つの対象から左右 mutation によって生成される geometric helix
+であり，その全 Hom の代数は元の $A$ である．頂点を保つ $B$ の同型は
+四つの標準 projective を保つ導来同値を与える．この同値は evaluation と
+coevaluation，従って左右 mutation を保つので，全 helix とその合成を保つ．
+これも添字付き同型 $A\simeq A'$ を与え，追加の noetherian 仮定を必要としない．
+\end{proof}
+
+この定理は同型類の集合について述べている．無限個の頂点における scalar の選択が
+あるため，strict な自己同型群まで有限 thread と同一視する主張にはしない．
+また，全ての pair が $\mathcal I^{\mathrm{AS}}$ に入ることは証明していない．
+完全分類の残る問題は，この有限 incidence 内で認識条件と全軌道を決めることである．
+
+\subsection[二つの5×5 netと一つの階数条件]{二つの $5\times5$ net と一つの階数条件}
+
+$R$ の基底と $W=(V_1\otimes V_2)/S$ の基底を選ぶ．$\dim W=5$ である．
+包含と商写像を
+\[
+ M:\kk^5\hookrightarrow V_0\otimes V_1,
+ \qquad N:V_1\otimes V_2\twoheadrightarrow\kk^5
+\]
+と書き，$V_1$ の基底に関して $M=(M_0,M_1,M_2)$，
+$N=(N_0,N_1,N_2)$ と表示する．各 $M_j,N_j$ は $5\times5$ 行列である．
+すると
+\begin{equation}\label{eq:two-net-incidence}
+ \Phi(M,N)=\sum_{j=0}^2M_j\otimes N_j:
+                 \kk^5\otimes V_2\longrightarrow V_0\otimes\kk^5
+\end{equation}
+は $25\times25$ 行列であり，$M\otimes1$ を通じて
+\[
+ \ker\Phi(M,N)\simeq K.
+\]
+従って overlap 条件は正確に $\operatorname{rank}\Phi=18$ である．
+これは全ての $19\times19$ minor の消滅と，少なくとも一つの
+$18\times18$ minor の可逆性で表される．$M$ の単射性，$N$ の全射性，
+命題~\ref{prop:global-overlap-tensor} の支持条件も有限な開条件である．
+
+五つの群の元を $(h,g_0,g_1,g_2,k)$ とすると，基底変換は
+\begin{equation}\label{eq:two-net-gauge}
+ M\longmapsto(g_0\otimes g_1)Mh^{-1},\qquad
+ N\longmapsto kN(g_1^{-1}\otimes g_2^{-1})
+\end{equation}
+である．このとき
+\[
+ \Phi\longmapsto(g_0\otimes k)\Phi(h^{-1}\otimes g_2^{-1})
+\]
+となる．$h,k$ による frame の選択を忘れると $\mathcal I$ に戻る．
+この記述は $150$ 変数の行列対と一つの determinantal 条件からなり，
+任意の候補を有限線型代数で四重テンソルへ戻せる．
+
+\begin{proposition}[有限 thread の共通性質]
+\label{prop:incidence-thread-koszul}
+$\mathcal I$ の任意の pair の四頂点 quadratic thread $B_{R,S}$ は
+次元 $39$，大域次元 $3$ の Koszul 代数である．
+その normalized relative Hochschild cochain の項の次元は
+\begin{equation}\label{eq:thread-cochain-dimensions}
+ (\dim C^0,\dim C^1,\dim C^2,\dim C^3)=(4,233,750,525)
+\end{equation}
+であり，$C^n=0$ for $n\geq4$ である．従って
+\[
+ \dim\HH^0(B_{R,S})=1,\qquad
+ 1-\dim\HH^1(B_{R,S})+\dim\HH^2(B_{R,S})
+       -\dim\HH^3(B_{R,S})=-4.
+\]
+\end{proposition}
+\begin{proof}
+二次の射空間の次元は $15-5=10$ と $15-10=5$ である．三次では
+\[
+ \dim B_{03}=75-\dim(R\otimes V_2+V_0\otimes S)
+ =75-25-50+7=7.
+\]
+従って次元の総和は $4+5+3+5+10+5+7=39$ となる．
+半単純部分 $S_0=\kk^4$ に関する normalized bar 複体を使う．
+非恒等射を三つより多く合成できないので，Tor の次数は三以下である．
+一次生成と二次関係から $\operatorname{Tor}_1$ は内部次数一，
+$\operatorname{Tor}_2$ は内部次数二にある．$\operatorname{Tor}_3$ が現れる
+bar 項は隣接する三つの矢だけからなるため内部次数三にあり，
+その核は上の七次元 overlap $K$ である．従って Koszul 性と大域次元三を得る．
+
+Hochschild 複体を
+$C^n=\operatorname{Hom}_{S_0\text{-}S_0}(J^{\otimes_{S_0}n},B)$ と取る．
+$J$ は radical である．$C^1$ の次元は
+$5^2+3^2+5^2+10^2+5^2+7^2=233$，
+$C^2$ の次元は
+$5\cdot3\cdot10+3\cdot5\cdot5+5\cdot5\cdot7+10\cdot5\cdot7=750$，
+$C^3$ の次元は $5\cdot3\cdot5\cdot7=525$ である．
+中心元は四つの頂点冪等元と可換なので対角 scalar であり，各隣接空間が非零なので
+その四 scalar は等しい．これで中心と交代和の主張を得る．
+\end{proof}
+
+有限 thread の Koszul 性はこの incidence 全体で自動的である．
+全 AS 認識では，そこから生成される無限 helix，または
+$D(w_{R,S})$ 全体の Koszul 性と双対の noetherian 性を別に扱う必要がある．
+
+\subsection{第一 net を固定した completion と代数的消去}
+
+古典点と Jordanian $t=1$ の点を，それぞれ $(M^{\mathrm{cl}},N^{\mathrm{cl}})$ と
+$(M^{\mathrm J},N^{\mathrm J})$ と書く．この二点では次の有限計算を行える．
+
+\begin{proposition}[有理数上の全行列検算]
+\label{prop:two-net-tangent-ranks}
+$\Phi$ の可逆な $18\times18$ block を選び，行と列を並べ替えて
+$\Phi=\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)$ とする．
+階数条件は七次正方行列 $F=D-CA^{-1}B$ の $49$ 成分の消滅と同値である．
+二点における階数は次の通りである：
+\[
+\begin{array}{c|cc}
+ &\text{古典点}&\text{Jordanian 点}\\\hline
+ \operatorname{rank}(dF:\kk^{150}\to\kk^{49})&26&45\\
+ \operatorname{rank}(dF|_{\delta M=0}:\kk^{75}\to\kk^{49})&26&26\\
+ \text{五群の軌道次元}&103&105\\
+ \text{$N$ の左右基底変換の軌道次元}&49&49
+\end{array}
+\]
+従って両点で，第一 net を固定した接空間は $N$ の左右基底変換だけからなる．
+\end{proposition}
+\begin{proof}[再現可能な有限計算]
+\texttt{scripts/check\_global\_recognition.py} は古典テンソルから $R,S$ を生成し，
+Jordanian 点では道順序の inverse twist をそれぞれに適用する．
+$S$ の annihilator を $N$ とし，$\Phi$ の核を $M\otimes1$ で送ると，
+七次元の $K$ と要求された全ての flattening rank が復元される．
+
+階数十八の minor から
+\[
+ L=(-CA^{-1},I_7),\qquad R'=\binom{-A^{-1}B}{I_7}
+\]
+を元の行列の順序に戻して作る．全ての $150$ 行列単位について
+$L\,\delta\Phi\,R'$ を列とする $49\times150$ 行列を作り，
+式~\eqref{eq:two-net-gauge} の全 $109$ 行列単位による微分も作る．
+二つの行列の積が零であることと表の全階数を有理数上で確認する．
+$N$ の軌道への標準基底による補空間を選び，その上の微分の pivot 行が選ぶ
+$26\times26$ minor は，このコードの基底ではそれぞれ
+\[
+ -2^{73}3^{31}5^{20},\qquad 2^{35}3^{10}5^{23}/7^4
+\]
+である．従って completion の横断方向に関する微分は単射である．
+\end{proof}
+
+\begin{theorem}[completion の局所一意性と二十三方程式への消去]
+\label{thm:net-completion-elimination}
+古典点および上の Jordanian 点において，第一 net $M$ を固定した
+階数十八の completion は，$N$ の左右基底変換を除いて形式的に一意である．
+古典点では，第一 net の二十一変数の線型横断 slice に関し，
+その $\acute{e}$tale 近傍上の二十三個の正則関数によって，全ての completion を
+記述する代数的局所モデルを作れる．このモデルは最小 versal な形式 AS base の
+一つの代数的表示を与えるが，この段階ではその全ての閉点の AS 性を主張しない．
+\end{theorem}
+\begin{proof}
+$N$ の左右基底変換の Lie 代数の像は四十九次元である．
+従って $N$ の七十五次元空間において，その軌道への二十六次元の線型補空間
+$N_0+L_N$ を選べる．群の単位元の近傍で scalar の安定化を除く四十九個の
+座標を選べば，群の作用と $N_0+L_N$ の積から $N$ の空間への写像は
+基点で $\acute{e}$tale になる．よって completion の形式問題をこの slice 上で扱える．
+
+命題~\ref{prop:two-net-tangent-ranks} により，Schur 補行列の四十九式のうち
+二十六式を選ぶと，$L_N$ の二十六座標に関する Jacobian が可逆である．
+この二十六式の零点を $Y$ とすれば，$Y\to\{M\}$ は基点で $\acute{e}$tale である．
+任意の Artin 基底で与えられた $M$ の持ち上げに対して，選んだ基点へ還元される
+$Y$ への持ち上げは一意である．残りの二十三式がこの持ち上げ上で消えることが，
+階数十八の completion の存在の必要十分条件となる．
+
+古典第一 net では命題~\ref{prop:net-determinant-coordinate} によって
+基底変換軌道が五十四次元，線型横断 slice が二十一次元である．
+この slice を $Y\to\{M\}$ に基底変換すれば，二十一変数の affine 空間への
+$\acute{e}$tale 写像と，その上の二十三式を得る．四十九個の $N$ の gauge 方向と
+五十四個の $M$ の gauge 方向を戻すと元の二つの net の形式近傍を回収する．
+古典点の接空間商は二十一として既に全て保持されているので，これは最小 versal
+な表示である．全形式 AS 比較は定理~\ref{thm:formal-rank-as} を使う．
+
+第一 net を二つの completion で同一に固定した場合，$\acute{e}$tale な二十六式の
+持ち上げの一意性により，それらは $N$ の左右基底変換を除いて一致する．
+この議論は表の第二の点にもそのまま適用できる．
+\end{proof}
+
+この代数的消去の二十三式は Schur 補行列から得られる正則関数であり，
+第~\ref{sec:local-classification} 節の三つの transvectant の係数と文字通り
+同じ多項式であるとは主張しない．全形式分類によって両者の完備局所モデルが
+同型になることと，その全次数の座標変換を明示することを区別する．
+また，第一 net が滑らかな平面五次曲線を定める遠方の全点について completion が
+一意であることや，第一 net の全同型類が completion を持つことは未解決である．
+
+\begin{corollary}[Jordanian 軌道の開性]
+\label{cor:jordanian-open-tensor-orbit}
+Jordanian 点において二つの net の incidence は滑らかであり，五群の軌道は
+その点を含む開部分である．元の四重テンソル locus においても同じ結論が成り立ち，
+その局所次元と基底変換軌道の次元はともに $104$ である．
+\end{corollary}
+\begin{proof}
+二つの net の接空間次元は $150-45=105$ であり，軌道次元も $105$ である．
+軌道の局所閉性から局所次元は少なくとも $105$ なので，接空間次元と一致する．
+従ってその点は滑らかであり，軌道はその唯一の局所成分の開部分となる．
+$R$ と $W$ の二つの frame は合計五十次元なので，$\mathcal I$ の局所次元は
+$105-50=55$ となる．一方，四重テンソルを戻すには $K^*$ の frame の
+四十九次元を加えるので，元のテンソル locus の局所次元は $55+49=104$ である．
+この点では $\dim K=7$ の条件が開であり，命題~\ref{prop:global-overlap-tensor}
+の対応は基底変換と両立するため，軌道についても同じ結論を得る．
+\end{proof}

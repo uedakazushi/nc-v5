@@ -1,0 +1,277 @@
+% !TeX root = ../nc-v5.tex
+% 2026-12-05 / v0.3
+\section{Jacobi スキームの射影化と頂点の冪零構造}
+\label{sec:jacobi-scheme}
+
+本節では自然な Jacobi ideal の二次部分の比較を，全 radical の
+生成元，射影スキームの被約性，冪零構造の台へ進める．
+$S=\Sym(V^*)$，$I=(q)$，$J=\sqrt I$，$\mathfrak m=S_{>0}$ と置き，
+Grassmannian と conic の錐の斉次素 ideal をそれぞれ $J_G,J_C$ と書く．
+定理~\ref{thm:known-poisson-v5} により $J=J_G\cap J_C$ である．
+以下の具体的帰結の先行性は未確認である．
+
+\subsection{射影スキームは滑らかである}
+
+\begin{theorem}\label{thm:projective-jacobi-reduced}
+自然な Jacobi スキームの射影化は，スキームとして
+\[
+ \Proj(S/I)=\Gr(2,7)\sqcup C
+\]
+であり，滑らかかつ被約である．非零 Grassmann 錐上で Jacobi 写像の
+微分の階数は常に $10$，非零 conic 錐上では常に $19$ である．
+従って
+\begin{equation}\label{eq:jacobi-saturation}
+ I^{\mathrm{sat}}=J=J_G\cap J_C,
+ \qquad
+ J/I=H^0_{\mathfrak m}(S/I)
+\end{equation}
+であり，nilradical は頂点だけに台を持つ有限長加群である．
+\end{theorem}
+
+\begin{proof}
+$E=F_6$，$e_i=x^{6-i}y^i$ とし，
+$G=\Gr(2,E)$ 上で Jacobi 微分の階数が $10$ より小さい点の集合を $Z$ とする．
+$G$ のアフィン錐の接空間は常にその微分の核に含まれるので，階数は高々 $10$ である．
+また $Z$ は小行列式で定義される閉集合であり，$\SL_2$ 不変である．
+もし空でなければ Borel の不動点定理
+\cite[Theorem~6.2.6]{Springer1998} により，$Z$ は標準 Borel 部分群の不動点を持つ．
+
+この Borel に不変な $E$ の二次元部分空間は
+$L_0=\langle e_0,e_1\rangle$ だけである．実際，対角トーラスの重みは
+すべて異なるので，不変部分空間は monomial の部分集合で張られる．
+上昇作用 $e(e_i)=i e_{i-1}$ に閉じた二元の部分集合は $\{e_0,e_1\}$ だけである．
+従って一つの点 $[e_0\wedge e_1]$ の階数が $10$ であることを示せばよい．
+
+二元形式の座標ではこの点は，非零 scalar を除いて $(f,g,h)=(x^{10},0,0)$ である．
+式~\eqref{eq:obstruction-12}--\eqref{eq:obstruction-0} の微分を考える．
+\[
+ \delta f=\sum_{i=0}^{10} f_i x^{10-i}y^i,
+ \quad \delta g=\sum_{j=0}^{6}g_jx^{6-j}y^j,
+ \quad \delta h=\sum_{k=0}^{2}h_kx^{2-k}y^k
+\]
+と書くと，非零の重みブロックは次の七つである．
+\[
+\begin{array}{c|ccccccc}
+\text{入力}&(f_4,g_2,h_0)&(f_5,g_3,h_1)&(f_6,g_4,h_2)&
+ (f_7,g_5)&(f_8,g_6)&f_9&f_{10}\\ \hline
+\text{階数}&1&1&2&2&2&1&1
+\end{array}
+\]
+例えば中央の三ブロックから，それぞれ列 $(g_4,h_2)$，$(f_7,g_5)$，
+$(f_8,g_6)$ を取ると，二行の小行列は
+\[
+ \begin{pmatrix}-48&60\\2&-30\end{pmatrix},\qquad
+ \begin{pmatrix}25&-80\\1&10\end{pmatrix},\qquad
+ \begin{pmatrix}50&-120\\4&30\end{pmatrix}
+\]
+となり，行列式は $1320,330,1980$ である．残りの四ブロックにも
+非零成分がある．従って階数は $10$ であり，$Z=\varnothing$ となる．
+
+独立な有限検算として，$\wedge^4F_6$ を $(12,8,6,4,0)$ の順に既約分解し，
+$F_{12}\oplus F_8\oplus F_0$ への射影を
+$(e_0\wedge e_1)\wedge\wedge^2\langle e_2,\ldots,e_6\rangle$ に制限した行列も調べた．
+\texttt{check\_jacobi\_scheme.py} の正規化では，その $10\times10$ 小行列の
+行列式は $-388800000$ である．この検算は上の Borel の議論を代替せず，
+一つの点での階数を別の座標で確認する．
+
+conic は $\SL_2$ の一軌道である．その代表 $(f,g,h)=(0,0,x^2)$ では
+\[
+ dq_{12}=60x^2\delta f,\qquad
+ dq_8=-30\langle\delta f,x^2\rangle_2-44x^2\delta g,
+ \qquad dq_0=560\langle x^2,\delta h\rangle_2.
+\]
+順に $11,7,1$ 個の独立な条件を与えるので階数は $19$ である．
+したがって各非零点の接空間次元は，その既知の被約成分の次元と一致する．
+局所環は正則であり，射影化は滑らかな被約スキーム $G\sqcup C$ となる．
+両 prime ideal は saturated なので，式~\eqref{eq:jacobi-saturation} の第一式が従う．
+第二式は $I^{\mathrm{sat}}/I=H^0_{\mathfrak m}(S/I)$ という定義から従う．
+これは有限生成かつ $\mathfrak m$-torsion なので有限長である．
+\end{proof}
+
+\begin{corollary}[Grassmann 側の Poisson cohomology]
+\label{cor:grassmann-poisson-cohomology}
+非零 $\pi\in\operatorname{cone}\Gr(2,F_6)$ に対し，
+$s=\rank(\mathfrak{sl}_2\to V,\ \xi\mapsto[\xi,\pi])$ と置く．
+このとき Poisson cohomology の次元は次数 $0,1,2,3$ の順に
+\[
+ \bigl(1,\ 3-s,\ 11-s,\ 13\bigr)
+\]
+であり，それ以外の次数では零である．一般の Grassmann 点では $s=3$ なので
+次元は $(1,0,8,13)$ である．
+\end{corollary}
+\begin{proof}
+式~\eqref{eq:v5-polyvectors} の高次コホモロジー消滅により，Poisson
+cohomology は大域切断の複体
+\[
+ \kk\xrightarrow{0}\mathfrak{sl}_2
+ \xrightarrow{[\pi,-]}V\xrightarrow{[\pi,-]}D
+\]
+の cohomology である．最後の微分の階数が $10$ であることを
+定理~\ref{thm:projective-jacobi-reduced} で証明したので，次元の式を得る．
+一般点で $s=3$ であることは一つの例で確かめればよい．
+$\pi=(e_0+e_6)\wedge e_3$ を取ると，$H\pi,E\pi,F\pi$ の非零な wedge
+座標の集合はそれぞれ
+$\{03,36\}$，$\{35,02,26\}$，$\{13,04,46\}$ であり，互いに素である．
+従ってこの三つのベクトルは独立で，階数の半連続性から一般点でも階数は $3$ である．
+\end{proof}
+
+\begin{corollary}\label{cor:jacobi-associated-primes}
+$S/I$ の associated prime は正確に $J_G,J_C,\mathfrak m$ の三つである．
+特に二つの被約成分の一般点には重複度はなく，embedded component は頂点にのみ現れる．
+\end{corollary}
+\begin{proof}
+$S/J$ は reduced であり，その associated prime は二つの最小 prime である．
+短完全列 $0\to J/I\to S/I\to S/J\to0$ と
+定理~\ref{thm:projective-jacobi-reduced} から，他の associated prime は
+$\mathfrak m$ に限られる．$J/I\ne0$ であることは
+命題~\ref{prop:poisson-explicit} により，非零有限長加群の associated prime は
+$\mathfrak m$ なので，これも実際に現れる．
+\end{proof}
+
+\subsection{二つの錐のスキームとしての交差}
+
+\begin{proposition}\label{prop:jacobi-cones-intersection}
+二つの被約アフィン錐の交差は長さ $4$ のスキームであり，その座標環は
+\[
+ S/(J_G+J_C)\simeq\kk[U,V,W]/(U,V,W)^2
+\]
+である．従って Hilbert 関数は $(1,3)$ で，接空間は conic の張る平面の
+アフィン錐である．
+\end{proposition}
+\begin{proof}
+節~\ref{sec:poisson} の公開座標を使い，conic の平面上の座標を
+\[
+ U=a_{28}/3,\qquad V=a_{23}/4,\qquad W=a_{35}/6
+\]
+とする．conic は $V^2=UW$ であり，その parametrization は
+$(U,V,W)=(u^2,uv,v^2)$ である．$J_G$ の二次式を conic に制限すると，
+$U^2,UV,UW,VW,W^2$ の全空間を張ることは
+式~\eqref{eq:radical-degree-two} の前の五式から分かる．
+従って $S/J_C$ における $J_G$ の像は，正次数 ideal の二乗である．
+これをさらに割れば主張の環を得る．
+\end{proof}
+
+特に被約なアフィン零点集合が原点でのみ交わることから，その交差を
+被約な一点と見なしてはならない．短完全列
+\begin{equation}\label{eq:jacobi-reduced-fiber-product}
+0\longrightarrow S/J\longrightarrow S/J_G\oplus S/J_C
+\longrightarrow S/(J_G+J_C)\longrightarrow0
+\end{equation}
+は，二つの成分の貼合せの一次の情報も保持する．
+
+\subsection{Radical の全次数の生成元}
+
+以下は再び Mayanskiy の添字集合 $\{0,1,2,3,4,5,8\}$ を使い，
+Pl\"ucker 二次式を $\alpha_{ijkl}$ と書く．
+\begin{theorem}\label{thm:jacobi-full-radical}
+次の七つの二次式を $k_1,\ldots,k_7$ とする：
+\begin{align*}
+k_1&=\alpha_{0145},&k_2&=\alpha_{0148},\\
+k_3&=\alpha_{0234}-2\alpha_{0135},&
+k_4&=\alpha_{0134}+5\alpha_{0238},\\
+k_5&=\alpha_{0123}+\alpha_{0248},&
+k_6&=3\alpha_{0124}+5\alpha_{0345},\\
+k_7&=\alpha_{0358}-3\alpha_{0128}.&&
+\end{align*}
+さらに $\ell=2a_{01}-5a_{23}$ と置くと，
+\begin{equation}\label{eq:full-radical-generators}
+ J=I+(k_1,\ldots,k_7,
+       \ell\alpha_{0128},\ell\alpha_{0123},\ell\alpha_{0135}).
+\end{equation}
+$J$ の最小斉次生成元は二次 $30$ 個と三次 $3$ 個であり，四次以上の
+最小生成元はない．従って nilradical $J/I$ は，ideal として上記の七つの
+二次類と三つの三次類により最小生成される．
+\end{theorem}
+
+\begin{proof}
+すべての表示式は Grassmann 錐と conic 錐の両方で消える．
+公開 $23$ 式に $k_1,\ldots,k_7$ を加えた二次係数行列の階数は $30$ であり，
+命題~\ref{prop:poisson-explicit} と合わせると，これらは $J_2$ の基底である．
+この有限階数計算と以下の三次の計算は
+\texttt{scripts/check\_jacobi\_scheme.py} に有理数上の再現手順を与えた．
+
+全次数での生成を示すため，$J_G$ から $T=S/J_C$ への制限を考える．
+$T=\kk[U,V,W]/(V^2-UW)$ と書くと，像は $\mathfrak n_T^2$ であり，
+\[
+ b=(U^2,UV,UW,VW,W^2)
+\]
+を生成元に取れる．$P=\kk[U,V,W]$-加群として，この五つの生成元の間の関係は
+次の八つの一次関係で生成される：
+\begin{align*}
+ Vb_0-Ub_1,&\quad Wb_0-Ub_2,&\quad Vb_1-Ub_2,&\quad Wb_1-Ub_3,\\
+ Vb_2-Ub_3,&\quad Wb_2-Ub_4,&\quad Vb_3-Ub_4,&\quad Wb_3-Vb_4.
+\end{align*}
+この presentation は monomial の書換えから直接確認できる．
+係数の次数を $n$ とすると，任意の元は
+\[
+ U^n b_i\ (0\leq i\leq4),\qquad
+ U^{n-r}W^r b_4,\quad U^{n-r}VW^{r-1}b_4\ (1\leq r\leq n)
+\]
+の線型結合に書き換わる．さらに $V^2b_4=UWb_4$ も上記関係から従う．
+表示した $2n+5$ 個の元の $\kk[u,v]$ における像は異なる monomial なので
+線型独立であり，他の関係はない．
+
+$S\to P$ の核は conic の平面の $18$ 個の一次式で生成される．
+従って $S^5(-2)\to\mathfrak n_T^2$ の核は，その一次式を五つの基底元に掛けた
+$90$ 個と，上記の八つの三次関係で生成される．$J_G$ の $35$ 個の二次生成元を，
+制限の核 $J_2$ の基底 $30$ 個と，次の五つの lift に取り替える：
+\[
+ p=\left(\frac{\alpha_{0134}}{75},
+ \frac{\alpha_{0128}}{30},\frac{\alpha_{0123}}{90},
+ \frac{\alpha_{0135}}{60},-\frac{\alpha_{0345}}{180}\right).
+\]
+これらの制限は順に $b$ である．自由加群から $J_G$ への全射の下で
+上記の核を写すと，$J_G\cap J_C$ は $J_2$ と $98$ 個の三次式で生成される．
+これによって四次以上の新しい生成元が不要であることが分かる．
+
+残る有限線形代数は次の通りである．$S_1J_2$ の係数行列の階数は $585$ であり，
+$\ell\alpha_{0128},\ell\alpha_{0123},\ell\alpha_{0135}$ を加えると $588$ になる．
+さらに $98$ 個の三次式はすべてこの拡大した空間で表される．
+従って式~\eqref{eq:full-radical-generators} が従う．
+追加した三つの類は $S_1J_2$ を法として独立であり，$J_1=0$ なので，
+二次 $30$ 個，三次 $3$ 個は最小生成元である．
+\end{proof}
+
+\subsection{Nilradical は二乗零ではない}
+
+\begin{proposition}\label{prop:jacobi-nilradical-degree-three}
+$N=J/I$ とすると
+\[
+ \dim N_2=7,\qquad \dim N_3=105,
+ \qquad N^2\ne0.
+\]
+特に nilradical は二次の七次元空間だけからなるものではなく，
+その冪零指数は少なくとも $3$ である．
+\end{proposition}
+
+\begin{proof}
+二次の主張は命題~\ref{prop:poisson-explicit} による．
+$23$ 個の Jacobi 二次式に $21$ 個の変数を掛けた $483$ 個の三次式は
+有理数上で線型独立である．従って $\dim I_3=483$ であり，
+定理~\ref{thm:jacobi-full-radical} の三次の計算から
+$\dim N_3=588-483=105$ となる．
+
+二乗が非零であることを，独立な重みブロックの計算で確認する．
+ここだけは $E=F_6$ の monomial 基底 $e_0,\ldots,e_6$ を使い，
+$\pi=\sum_{i<j}p_{ij}e_i\wedge e_j$，
+$\beta_{ijkl}=p_{ij}p_{kl}-p_{ik}p_{jl}+p_{il}p_{jk}$ と書く．
+Mayanskiy 座標の添字とは区別する．二次式
+\[
+ \nu=20\beta_{0126}-5\beta_{0135}+2\beta_{0234}
+\]
+は，$\wedge^4F_6\simeq F_{12}\oplus F_8\oplus F_6\oplus F_4\oplus F_0$ の
+$F_6$ 成分の最高ウェイト座標の非零倍である．これは Grassmannian 上で消え，
+conic への制限でも消えるので $\nu\in J_2$ である．
+
+変数 $p_{ij}$ に重み $12-2(i+j)$ を与える．$\nu^2$ は重み $12$ の四次式である．
+この重みの四次単項式は $433$ 個あり，Jacobi 二次式と二次単項式の積から
+得られる $I_4$ の同じ重みの表示行列は $217\times433$ で，階数は $207$ である．
+$\nu^2$ の係数行を加えると階数は $208$ になる．
+コードは $\nu$ の上記表示を既約分解の座標と照合し，両階数を有理数上で検証する．
+従って $\nu^2\notin I$，すなわち $N^2\ne0$ である．
+\end{proof}
+
+本節では全 radical，その最小生成元，nilradical の台，二つの被約成分の
+交差を決定した．一方，nilradical の全長・正確な冪零指数・頂点に対応する
+primary component の具体的な ideal はまだ決定していない．
+式~\eqref{eq:jacobi-saturation} により，これらの残問は頂点の有限長加群に限られる．

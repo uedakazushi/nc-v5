@@ -1,17 +1,23 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.2。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.3。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 1. 数学的な点検と厳密計算
 
 主稿には、古典ASモデルと再構成、有限テンソル還元、Artin rank変形の
 相対AS/Koszul/左右noetherian性、traceと自然同型のgroupoid比較、
-全次数形式Poisson分類、非被約miniversal base、Jordanian代数的族、全noetherian標準型のtailsのtilting、非零Jordanian圏の
-HH次元 `(1,1,0,4)`、有限thread・添字付きAS代数・Grothendieck圏の形式剛性、
-古典圏との導来非同値の証明がある。
-これらの論理・添字・引用する仮定・groupoidの射を今回点検した。
-新しい形式比較とJordanian構成は複数の独立した読み直しを行った。
+全次数形式Poisson分類、Jordanian代数的族、全noetherian標準型のtailsのtilting、
+非零Jordanian圏のHH次元 `(1,1,0,4)` と形式剛性の証明がある。
+さらに、射影Jacobiスキームの滑らかさ、全radicalの生成、頂点に支持される有限長の
+nilradical、長さ4の成分交差、二つのnetの大域incidence、第一netのcompletionの
+局所一意性、Noetherian局所基底上のAS定理、有限jetのArtin近似、
+非常に一般の複素AS繊維、古典点を通る代数的成分の次元113と104、
+大きい成分の一般軌道の余次元8とHH次元 `(1,0,8,13)` を証明している。
+古典型・非零Jordanian型・一般Grassmann型の導来非同値も扱う。
+これらの論理・添字・引用する仮定・groupoidの射を点検した。
+形式比較、Jacobiスキーム、有限incidence、局所AS性、安定noetherian性の適用、
+代数的成分と一般HHの論証は複数の独立した読み直しを行った。
 既知定理自体の独立再証明や形式証明器での検証ではない。新規性の網羅的確認は未了。
 
 Python 3.12.16、SymPy 1.14.0を用いる。有理数・整数による厳密計算であり、
@@ -25,9 +31,11 @@ python scripts/check_poisson.py
 python scripts/check_tensor_obstruction.py
 python scripts/check_relation_net.py
 python scripts/check_jordanian.py
+python scripts/check_jacobi_scheme.py
+python scripts/check_global_recognition.py
 ```
 
-上記6本は2026-12-05に全て終了コード0を確認した。
+上記8本の現行コードは2026-12-05に全て終了コード0を確認した。
 
 | スクリプト | 確認した内容 | 計算だけでは結論しない内容 |
 | --- | --- | --- |
@@ -37,12 +45,22 @@ python scripts/check_jordanian.py
 | `check_tensor_obstruction.py` | 21次元slice、23次元余核、23×231二次係数行列のrank23、sl2三生成元と同変性、整数transvectant表示、Plücker射影との全係数恒等式。 | 線型tensor slice上の高次項消去。全形式比較は本文の別証明による。 |
 | `check_relation_net.py` | 古典交代net、`adj(M0)=64qq^t`、quartic積rank15、det微分rank21、軌道rank54とminor `−2^90`、tensor一次商への誘導同型。 | 一般netをdetだけで分類すること、全AS locusの分類。 |
 | `check_jordanian.py` | 四隣接表現でtwistの多項式両側逆、合成/道順序flip、SL2自己双対、古典関係空間との一致、全net行列と因数分解det。有限49組のVandermonde恒等式も照合。 | 全次数の結合律、AS/noetherian性、HH次元の独立した全行列計算。これらは本文の証明による。 |
+| `check_jacobi_scheme.py` | GrassmannのBorel固定点でJacobi rank10とminor `−388800000`、conic代表点rank19、radicalの二次30個・追加三次3個、三次のrank483/585/588、98個のkernel三次式の包含、成分交差のHilbert関数 `(1,3)`、冪零元の二乗を加えたrank207→208。 | 射影全体への拡張とradical生成の全次数の証明は本文による。nilradicalの全長・正確な指数・頂点のprimary idealは未計算。 |
+| `check_global_recognition.py` | 古典点とJordanian点で25×25行列rank18、overlap7、復元tensorのrank `(5,10,5,10)`、Schur微分rank26/45、第一net固定の微分rank26、軌道rank103/105、縦軌道rank49、26次minor二つの厳密値。 | incidence全点のAS性、全軌道の分類、全点でのcompletion一意性。 |
 
 二次radical30は既知の被約分類と制限行列を合わせた帰結。
+全radicalの三次までの生成はconic上の加群のpresentationと厳密線型計算を合わせて証明する。
+Jacobiスキームの射影全体の滑らかさにはBorel不動点定理を用い、
+有限個の標本だけを根拠にはしていない。
 自然なJacobi錐とテンソル変形の全形式比較は、計算のrank一致だけに依存しない。
 主稿のbar/Frobenius論証と一次文献のformalityによる。
 JordanianのHH次元は有限複体の収縮と一次微分の階数から理論的に証明した。
 元の全Hochschild行列を直接生成・消去したという意味ではない。
+一般Grassmann型のHHは、実際のAS点での変形比較、成分の一般の滑らかさ、
+安定化群、有限Hochschild複体のEuler標数から求めている。
+形式Poisson cohomologyの値だけから実際の複素繊維のHHへ推測していない。
+局所AS定理・Artin近似・stable noetherian性・可算体への降下は数学的論証であり、
+プログラムによる全次数の証明でも形式証明器による認証でもない。
 
 ## 2. 組版と表示
 
@@ -57,11 +75,11 @@ latexmk -norc -r .latexmkrc papers/nc-v5.tex
 `build/nc-v5.pdf` と `build/nc-v5.synctex.gz` を出力する。
 VS Codeではrepoをフォルダとして開き、LaTeX Workshopの `latexmk-project` を使う。
 
-2026-12-05に上記コマンド相当の組版を終了コード0で完了し、46頁のPDFと
+2026-12-05に上記コマンド相当の組版を終了コード0で完了し、63頁のPDFと
 SyncTeXを生成した。最終ログに未定義参照・引用、警告、overfull/underfull boxはない。
-全46頁の縮小一覧と、表題・二次形式の同定・Jordanian関係行列と行列式・
-形式剛性の証明を含む選択頁を拡大表示し、欠落やはみ出しがないことを確認した。
-115個のTeXラベル、22件の文献、分割原稿のinput、Markdownの相対参照について、
+全63頁の縮小一覧と、表題、radicalの生成元と成分交差、局所AS定理の証明、
+代数的成分と一般Grassmann型のHHを含む選択頁を拡大表示し、欠落やはみ出しがないことを確認した。
+151個のTeXラベル、26件の文献、分割原稿のinput、Markdownの相対参照について、
 重複・参照切れ・欠落がないことを確認した。
 
 確認に使う環境はLuaHBTeX 1.18.0、LaTeX2e 2024-11-01 patch level2、
@@ -74,5 +92,7 @@ VS Code UIとeditor内のforward/inverse searchは未実施。
 
 正本はGitHub `main`。PDF、SyncTeX、中間ファイル、キャッシュ、外部文献PDFはGit追跡しない。
 計算はネット接続なしで再実行できる。文献取得には接続を、GitHubへの書込みには権限を要する。
-一般の代数化・大域Koszul/noetherian判定・無標識圏の分類は未解決。
-Jordanian族は別の明示構成によって実際の代数化を証明した範囲である。
+指定した形式族の全次数を保つ代数化、共通のZariski開集合上の全繊維の
+AS/noetherian判定、古典点を通らない大域成分、無標識圏の全分類は未解決。
+有限jetを保つ代数曲線、関数体上および非常に一般の複素AS繊維の存在は証明済み。
+Jordanian族は別の明示構成によって全複素パラメーターでAS/noetherian性を保証する。

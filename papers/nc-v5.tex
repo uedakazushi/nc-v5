@@ -1,4 +1,4 @@
-% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.2
+% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.3
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -41,31 +41,33 @@
 \DeclareMathOperator{\Qcoh}{Qcoh}
 \title{AS 正則 \texorpdfstring{$\mathbb Z$}{Z}-代数による\\
 非可換 quintic del Pezzo 三次元多様体\\
-\large 形式分類と Jordanian 族}
+\large 局所構造と代数的成分}
 \author{}
-\date{2026年12月5日\quad v0.2\quad 研究草稿}
+\date{2026年12月5日\quad v0.3\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
 Quintic del Pezzo 三次元多様体 $V_5$ の標準 geometric helix に付随する
 AS 正則 $\mathbb Z$-代数の数値型を固定し，その非可換変形を分類する．
 隣接生成数は $(5,3,5,7)$，二次関係数は $(5,10,5,10)$ である．
-古典テンソルを transvectant で明示し，可換局所 Artin 基底上では，
-二つの flattening の exact rank 条件が相対 Koszul・AS 条件と
-左右 noetherian 性を保証することを示す．Trace と自然同型の商を明示して，
-このテンソル変形を線型圏の変形 groupoid と同定する．大域 formality と
-既知の変形比較を適用すると，古典点の全次数形式分類は，21変数・23二次式の
-自然な Jacobi 完備錐を $\exp(\mathfrak m\otimes\mathfrak{sl}_2)$ で割った
-作用 groupoid となる．その方程式を二元十次・六次・二次形式の
-transvectant によって明示する．Miniversal base は非被約で，二次 nilradical
-は7次元，被約な二つの形式成分は次元11と2を持つ．さらに Jordanian 公式により，
-実際の左右 noetherian AS 正則代数の代数的1パラメーター族を構成する．
-この族では零と非零の二つの添字付き同型類が生じる．
-非零繊維の有限 thread の Hochschild 次元は $(1,1,0,4)$ であり，
-標準 tails の tilting を通じて，無標識の導来圏も古典 $V_5$ と非同値であることを示す．
-第一関係の行列式の微分が与える三変数五次式の局所座標も計算する．
+古典点の全次数形式分類を，21変数・23二次式の自然な Jacobi 完備錐の
+$\exp(\mathfrak m\otimes\mathfrak{sl}_2)$ 商として記述し，方程式を
+二元形式の transvectant で明示する．この錐の射影化は滑らかな
+$\Gr(2,7)$ と conic の非交和であり，nilradical は頂点にのみ支持される．
+全 radical の最小生成元は二次30個と三次3個で，二つの被約錐の交差は長さ4である．
+Nilradical の二次・三次部分の次元は7と105であり，二乗零ではない．
+大域的には二つの $5\times5$ 行列の net と $25\times25$ 行列の階数18条件へ還元し，
+四頂点の有限 thread が AS 対象の添字付き同型類を決めることを示す．
+古典点の任意の Noetherian 局所基底上で相対 AS 性と左右 noetherian 性を証明し，
+Artin 近似と安定 noetherian 性を用いて，全 Poisson 方向を有限 jet を保つ
+代数的曲線と非常に一般の複素 AS 繊維へ移す．
+古典点を通る代数的テンソル成分は次元113と104の二つである．
+小さい成分は明示的な Jordanian 軌道の閉包であり，大きい成分の一般軌道の
+余次元は8である．有限 thread の Hochschild 次元は一般の Grassmann 型で
+$(1,0,8,13)$，非零 Jordanian 型で $(1,1,0,4)$ となり，
+これらの導来圏は互いに，また古典 $V_5$ と非同値である．
 一般定理自体は既知であり，これらの具体的適用と計算の新規性は未確認である．
-全 AS locus，古典点を含まない成分，無標識圏の大域的分類は未完成である．
+全 AS locus の認識，境界，古典点を含まない成分，無標識圏の全分類は未完成である．
 \end{abstract}
 \tableofcontents
 
@@ -119,7 +121,36 @@ $(1,1,0,4)$ と形式剛性を証明する．既知の tails の tilting 理論�
 第一関係の行列式を用いる21次元の局所座標は
 第~\ref{sec:relation-net} 節で与える．
 
-以上は古典点の形式分類と一つの実際の代数的族の分類である．
+第三に，形式モデルの scheme 構造を決める．
+定理~\ref{thm:projective-jacobi-reduced} は射影化の滑らかさを証明し，
+冪零構造の台を頂点に限定する．定理~\ref{thm:jacobi-full-radical} は全 radical を
+二次30個・三次3個で生成し，命題~\ref{prop:jacobi-cones-intersection} は
+被約二成分の scheme-theoretic な交差が長さ4であることを示す．
+Nilradical の三次部分は105次元で，二乗も非零である．
+
+第四に，大域的な有限構成データへ移る．
+定理~\ref{thm:global-pair-classification} は最初の二つの関係空間の pair から
+全 AS 代数を復元し，その同型類が四頂点の有限 thread で決まることを示す．
+二つの net を $M,N$ とすると，有限 incidence は
+$\rank(\sum_{j=0}^2M_j\otimes N_j)=18$ という $25\times25$ 行列の条件になる．
+第一 net を固定した completion は古典点と Jordanian 点で形式的に一意であり，
+古典点では二十一変数の \'etale 近傍上の二十三正則関数へ消去できる
+（定理~\ref{thm:net-completion-elimination}）．
+
+さらに定理~\ref{thm:local-noetherian-as} は，古典点に還元される任意の
+Noetherian 局所基底上で全次数の有限自由性，相対 AS 性，左右 noetherian 性を与える．
+Artin 近似によって指定した任意の有限 jet を保つ代数的曲線を構成し，
+Rogalski の安定 noetherian 性と可算体への降下から，非常に一般の複素繊維も
+実際の AS 正則代数になることを示す．一つの Zariski 開集合上の全点の
+正則性を結論してはいない．
+
+最後に，古典点を通る二つの\emph{代数的}テンソル成分を得る．
+その次元は113と104で，小さい成分は非零 Jordanian 軌道の閉包である．
+大きい成分の一般軌道の余次元は8で，その非常に一般の複素点の有限 thread は
+$\HH$ 次元 $(1,0,8,13)$ と滑らかな8次元の miniversal base を持つ．
+標準 tails の tilting により，一般の Grassmann 型，非零 Jordanian 型，
+古典型の導来圏を区別できる（系~\ref{cor:three-derived-types}）．
+
 大域分類の到達基準は，全ての許容テンソルの存在と AS 性の必要十分条件，
 同型対応，境界・成分，標識忘却を証明することであり，その完成は主張しない．
 ただし標準 tails を全て保つ圏同値については，飽和性による復元
@@ -146,7 +177,10 @@ $V_5$ の Poisson 構造について Loray--Pereira--Touzet と Mayanskiy
 $\Gr(2,7)$ と滑らかな conic の非交叉和として記述する．
 Mayanskiy の bracket と polyvector cohomology の計算，および
 \cite{BelmansFatighentiTanturri2023} の表を用いる．
-本稿は被約幾何と23個の Jacobi 二次式を比較し，二次 nilradical の次元7を導く．
+本稿はこの被約分類から出発し，自然な射影 Jacobi スキームの滑らかさ，
+全 radical，頂点に支持された冪零構造，二成分の交差を調べる．
+Borel の不動点定理 \cite[Theorem 6.2.6]{Springer1998} により，
+Grassmann 成分全体の接空間の計算を一つの固定点へ帰着する．
 
 形式分類は Van den Bergh の大域 formality
 \cite{VandenBergh2007Global}，Lowen--Van den Bergh と Keller の Hochschild
@@ -158,6 +192,14 @@ $V_5$ では polyvector の高次コホモロジーが消えることが決定�
 具体的な全形式モデルとその明示方程式を与える．
 一般の noetherian 標準 AS 型の tails の tilting は
 Efimov--Lunts--Orlov \cite[Proposition 8.21, Remark 8.23]{ELOIII} による．
+
+形式 hull の一意性には \cite[Proposition 2.9]{Schlessinger1968}，
+有限 jet を保つ代数的近似には \cite[Theorem 1.10]{Artin1969Approximation} を用いる．
+体拡大での noetherian 性には \cite[Theorem 6.3]{Rogalski2021Stable} を適用する．
+同定理は次数零部分が体でない locally finite な正次数付き代数にも適用できる．
+本稿では四頂点への折り畳みと有限両側 Koszul 解消によって仮定を確認する．
+新しい近似定理や安定性定理を主張するものではなく，有限テンソル表示の
+局所環上での全次数の議論とこれらの既知定理を組み合わせて実際の AS 繊維を得る．
 
 Jordanian の積の公式は Giaquinto--Zhang
 \cite[Theorem 2.6 とその直後]{GiaquintoZhang1998} の既知の universal deformation
@@ -178,35 +220,41 @@ AS 性・noetherian 性と添字付き同型の分類である．
 \input{sections/relation_net}
 \input{sections/local_classification}
 \input{sections/poisson}
+\input{sections/jacobi_scheme}
 \input{sections/deformations}
 \input{sections/formal_as}
 \input{sections/formal_poisson}
 \input{sections/jordanian}
 \input{sections/jordanian_invariants}
+\input{sections/global_recognition}
+\input{sections/grassmann_construction}
+\input{sections/algebraic_components}
 
 \section{残る大域分類問題}
 \label{sec:open}
 
-古典点の形式分類を踏まえ，次の課題は次元11の Grassmann 錐の方向を
-実際の AS 正則代数の代数的族として構成することである．
-その点は二つの反標準半次数切断の pencil を表すが，形式的に存在する量子化の
-乗法を有限幾何データから復元するには追加の構成が必要である．
-第一関係の $5\times5$ 線型行列，その平面五次行列式と cokernel の線束，
-残りの関係との整合が候補となる．Jordanian 族は小さい成分の一方向を
-代数化するが，全ての量子化の代数化を意味しない．
+最優先は，第~\ref{sec:global-recognition} 節の二つの net の incidence 内で，
+全 AS locus と noetherian locus を有効な有限条件または幾何データで認識することである．
+古典点を通る成分の一般点と非常に一般の複素点は扱えたが，
+一つの開集合の全点や，境界における正則性は未決である．
+古典点を含まない正則成分も排除・分類していない．
 
-第二に，一般の量子行列式に対する Koszul 性と noetherian 性の有効な判定，
-古典点を含まない正則成分，境界と退化を決める必要がある．
-Artin 近傍での証明を一つの Zariski 開近傍の全ての点へ無条件に拡張しない．
-自然な Jacobi ideal の nilradical の全構造・台・冪零指数も未決である．
+次に，小さい成分の Jordanian 軌道閉包の境界を調べ，
+そこに現れる AS 対象を分類する．大きい成分では，一般軌道の余次元8を
+幾何学的なパラメーターに翻訳する．第一関係の平面五次行列式と cokernel の線束，
+元の二つの半反標準切断の pencil が候補である．
+古典点での completion の局所一意性は，遠方での一意性・存在を意味しない．
+Artin 近似による存在を，pencil から乗法を直接出す明示構成へ進める必要がある．
 
-第三に，添字付き同型から trace，thread，helix 標識を順に忘れ，
-Abel 圏同値と導来同値による分類を得る必要がある．
-形式比較で扱った自然同型の商と，異なる特殊繊維の同一視は別である．
+Jacobi ideal の全 radical・nilradical の台・二成分の交差は決定した．
+残る局所 scheme 構造は，頂点の有限長 nilradical の全長，正確な冪零指数，
+primary component の具体的な ideal に限られる．
+
+最後に，有限 thread の同型分類から，標識を忘れた Abel 圏・導来圏の
+全同値類の分類へ進む必要がある．三つの一般的な型は Hochschild cohomology で
+区別できたが，大きい成分内の異なるパラメーターの同一視は未決である．
 任意の Euler degree40 の非可換 minifold が本稿の標準型を持つかという
-認識問題も残る．Jordanian 圏と古典圏は Hochschild cohomology によって区別できたが，
-他の量子化同士の無標識同値類の分類は残る．既知の数値的 mutation 結果や古典点の形式比較を，
-これらの大域的主張の代用にはしない．
+内在的認識問題も残る．
 
 \bibliographystyle{alpha}
 \bibliography{references}
