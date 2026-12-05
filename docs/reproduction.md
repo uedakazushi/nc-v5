@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.126。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.127。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.127 の系 `cor:split-nonmonomial-multiplicity-one-three-one-low-equal-terminal` は、終端の固有値が $a$ で中間が異なる枝を、両方向それぞれの右核評価により排除する。
 
 v0.126 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-low-terminal-values` は、終端直線または終端と中間の平面を法として接合階数が保存される跡変形から、終端固有値を制約する。
 
