@@ -14,7 +14,7 @@ from check_jordanian_completion import net_schur_rank
 from check_coupled_cross_weight_supports import groebner
 from check_cross_vw_u_square_w_graded import matching_bound, required_ranks
 from check_cross_vw_u_square_w_ideals import (
-    binomial_normal_forms, block_minors, generic_rank_test, projected_kernel_generators, rank_equations, small_ideal,
+    binomial_normal_forms, binomial_rules, block_minors, generic_rank_test, projected_kernel_generators, rank_equations, rule_reducer, small_ideal,
 )
 from check_cross_vw_u_w_square_degree_two import (
     ARROW_WEIGHTS, arrow_matrix, first_coefficients, graded_layouts, rank_charts,
@@ -52,7 +52,7 @@ def reduced_support(blocks, ranks, directions, ring, reduce):
 
 
 
-def nonzero_extension_pairings(blocks, ranks, directions, columns, rows, ring, reduce):
+def nonzero_extension_pairings(blocks, ranks, directions, columns, rows, ring, reduce, bounded=False):
     transposes = tuple({(col, row): value for (row, col), value in block.items()}
                        for block in blocks)
 
@@ -69,8 +69,17 @@ def nonzero_extension_pairings(blocks, ranks, directions, columns, rows, ring, r
             if coefficient:
                 pieces[k, l][r, c] = coefficient
         for (k, l), entries in pieces.items():
+            if bounded:
+                if ranks[k] == len(columns[k]) or ranks[l] == len(rows[l]):
+                    continue
+                count = comb(len(columns[k]), ranks[k]+1)*comb(len(rows[k]), ranks[k])
+                count += comb(len(rows[l]), ranks[l]+1)*comb(len(columns[l]), ranks[l])
+                if count > 350:
+                    break
             right = projected(k, frozenset(c for _, c in entries), False)
             left = projected(l, frozenset(r for r, _ in entries), True)
+            if bounded and len(right)*len(left) > 500:
+                break
             if any(reduce(sum(
                 (L[r]*value*R[c] for (r, c), value in entries.items() if r in L and c in R),
                 ring.zero,
@@ -550,6 +559,77 @@ def low_degree_ideal_obstruction(determinant_degree, blocks, ranks, determinant,
     return None
 
 
+
+def expanded_binomial_obstruction(blocks, ranks, determinant, directions, columns, rows):
+    """Use compressed rank minors and factors forced to be nonzero."""
+    variables = sorted(set().union(*(f.free_symbols for block in blocks for f in block.values())),
+                       key=str)
+    ring, identity = normal_forms(groebner([], variables))
+    reduced = [remove_constant_pivots(block, rank, ring) for block, rank in zip(blocks, ranks)]
+    equations = {
+        minor.as_expr()
+        for block, rank in reduced if rank < matching_bound(block)
+        for minor in block_minors(block, rank+1, ring, identity)
+        if len(minor) <= 2
+    }
+    rules = binomial_rules((ring.from_expr(f) for f in equations), ring, squarefree=True)
+    base = rule_reducer(rules, ring, identity)
+    reduce = binomial_normal_forms(equations, ring, base, complete=True)
+    if any(rank and next(block_minors(block, rank, ring, reduce), None) is None
+           for block, rank in reduced):
+        return "expanded rank"
+
+    def power_vanishes(f):
+        v = reduce(ring.from_expr(f))
+        return not v or len(v) <= 100 and not reduce(v**2)
+    if all(power_vanishes(f) for f in determinant):
+        return "expanded determinant"
+    if not reduced_support(blocks, ranks, directions, ring, reduce):
+        return "expanded extension support"
+    coefficients = [reduce(ring.from_expr(f)) for f in determinant]
+    known = ring.from_expr(s.gcd_list([f.as_expr() for f in coefficients]))
+    for block, rank in reduced:
+        if rank == 0:
+            continue
+        common = ring.zero
+        for index, minor in enumerate(block_minors(block, rank, ring, reduce)):
+            if index == 48:
+                break
+            common = common.gcd(minor)
+            if common.is_ground:
+                break
+        else:
+            if common:
+                known *= common
+    if known.is_ground:
+        if not nonzero_extension_pairings(
+            blocks, ranks, directions, columns, rows, ring, reduce, bounded=True,
+        ):
+            return "expanded first rigidity"
+        return None
+    normalized = []
+    for f in equations:
+        polynomial = ring.from_expr(f)
+        while (factor := polynomial.gcd(known)) and not factor.is_ground:
+            polynomial = polynomial.exquo(factor)
+        normalized.append(polynomial)
+    extra = binomial_rules(normalized, ring, squarefree=True)
+    old = reduce
+    reduce = rule_reducer(extra, ring, old)
+    if any(rank and next(block_minors(block, rank, ring, reduce), None) is None
+           for block, rank in reduced):
+        return "factor localization rank"
+    if all(power_vanishes(f) for f in determinant):
+        return "factor localization determinant"
+    if not reduced_support(blocks, ranks, directions, ring, reduce):
+        return "factor localization extension support"
+    if not nonzero_extension_pairings(
+        blocks, ranks, directions, columns, rows, ring, reduce, bounded=True,
+    ):
+        return "factor localization first rigidity"
+    return None
+
+
 def census(determinant_degree):
     statuses = Counter()
     charts = Counter()
@@ -602,6 +682,8 @@ def census(determinant_degree):
                     obstruction = low_degree_ideal_obstruction(
                         determinant_degree, entries, profile, det, directions,
                     )
+                    if not obstruction:
+                        obstruction = expanded_binomial_obstruction(entries, profile, det, directions, columns, rows)
                     if obstruction:
                         status = obstruction
                 outcomes[status] += 1
@@ -618,22 +700,26 @@ def census(determinant_degree):
 def main():
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
-            "both deferred": 54, "cofactor pairings": 7,
+            "both deferred": 50, "cofactor pairings": 7,
             "determinant": 20, "disconnected support": 100,
-            "extension support": 45, "incidence support": 24,
+            "extension support": 45, "factor localization determinant": 1,
+            "factor localization extension support": 5, "factor localization first rigidity": 1,
+            "factor localization rank": 1, "incidence support": 24,
             "low-degree determinant": 1, "low-degree extension support": 10,
             "low-degree rank": 7, "lower rank": 10,
-            "reduced extension support": 13, "remaining": 5,
-            "second pairings deferred": 19, "second support": 8,
-        }, {3: 16, 2: 8, 4: 7}, 22, 23, 0, {}),
+            "reduced extension support": 13, "remaining": 4,
+            "second pairings deferred": 16, "second support": 8,
+        }, {3: 15, 2: 8, 4: 7}, 21, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
-            "both deferred": 94, "cofactor pairings": 17,
+            "both deferred": 88, "cofactor pairings": 17,
             "determinant": 111, "disconnected support": 986,
-            "extension support": 131, "incidence support": 85,
-            "low-degree determinant": 28, "low-degree rank": 11,
-            "lower rank": 2, "reduced extension support": 15,
-            "remaining": 21, "second pairings": 1,
-            "second pairings deferred": 44, "second support": 14,
+            "extension support": 131, "factor localization determinant": 5,
+            "factor localization extension support": 6, "factor localization first rigidity": 2,
+            "incidence support": 85, "low-degree determinant": 28,
+            "low-degree rank": 11, "lower rank": 2,
+            "reduced extension support": 15, "remaining": 19,
+            "second pairings": 1, "second pairings deferred": 39,
+            "second support": 14,
         }, {3: 18, 2: 15, 1: 3, 4: 5}, 26, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
