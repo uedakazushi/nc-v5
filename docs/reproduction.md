@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.43。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.44。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.44 では `python scripts/check_double_line_eighth.py` で、第8型の単根・階数二の最後の四つの変形族につき、各二点で接合階数十八と trace の変化を有理数上で照合した。全パラメータの排除は命題 `prop:double-line-eighth-simple-ranktwo-restrictions` と定理 `thm:double-line-eighth-simple-ranktwo-exclusion` の証明による。
+LuaLaTeX/latexmk は終了コード0で、263頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.43 では `python scripts/check_double_line_eighth.py` で、第8型の重複度二の最後の四族につき、接合階数十八と第二方向の剛性階数二十二を有理関数体 QQ(t) 上で確認した。階数十八の全特殊点への上界の延長と残余族の被覆は定理 `thm:double-line-eighth-double-factor-exclusion` による。
 LuaLaTeX/latexmk は終了コード0で、260頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。

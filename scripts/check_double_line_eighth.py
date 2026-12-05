@@ -340,6 +340,37 @@ def check_double_factor_commutator_two():
             print(f'Double root, commutator two, weight {weight}, sign {sign}: rigidity rank 22 over QQ(t)')
 
 
+def check_simple_factor_rank_two_families():
+    extension = jordan_lift(V**2-U**2, 0)
+    first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(JORDAN_Q))
+    D = s.diag(0, 0, 0, 0, 1)
+    D[0, 1] = 1
+    for two_short_low in (False, True):
+        for nu in (0, 1):
+            traces = set()
+            for alpha in (2, 3):
+                A = s.zeros(5)
+                A[0, 0] = A[1, 1] = alpha
+                A[0, 1] = -alpha
+                A[0, 2] = 1
+                A[0, 4], A[1, 4] = -1, 1
+                A[4, 0] = 1-alpha**2
+                if two_short_low:
+                    A[2, 2] = nu
+                    A[4, 2] = -alpha-nu if nu else 0
+                    A[4, 3] = 1
+                else:
+                    A[3, 3] = nu
+                    A[3, 4] = 1
+                    A[3, 1] = alpha-nu if nu else 0
+                    A[4, 2] = 1
+                N = U*A + V*(s.eye(5)-D) + W*D
+                assert contract(first, N).rank() == 18
+                traces.add(s.trace(A))
+            assert len(traces) == 2
+            print(f'Simple factor, rank two, two short low={two_short_low}, nu={nu}: verified trace family')
+
+
 def main():
     print('Upper, zero X:', check_case(s.zeros(2), s.eye(3)[:2, :],
                                         s.zeros(3, 2), s.zeros(3), 2))
@@ -364,3 +395,4 @@ if __name__ == '__main__':
     check_double_factor_semisimple()
     check_double_factor_commutator_one()
     check_double_factor_commutator_two()
+    check_simple_factor_rank_two_families()
