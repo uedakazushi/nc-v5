@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.180。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.181。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1328,3 +1328,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-nonmonomial-multiplicity-two-short-zero-terminal-nonzero` で、両型の重複度二・$(2,1)$ 型・逆向きのみ・短鎖重み零において、$J-tF\ne0$ なら長鎖終端で $q$ は非零となる。終端で零の場合、$\{2,3\}$ 型は $uw$ の評価、$\{1,3\}$ 型は接合階数を保つ跡変形で排除する。
 
 定理 `thm:split-nonmonomial-multiplicity-two-reverse-short-zero-v` により、両型の重複度二・$(2,1)$ 型で逆方向のみなら $J=tF$ である。前の命題で得た終端結合の非零性のもと、重み零の右核次元を分け、交換子階数・右核評価・Schur 性で $J-tF\ne0$ を全排除した。
+
+定理 `thm:split-one-three-multiplicity-two-two-one-no-reverse-only` で $\{1,3\}$ 型の重複度二・$(2,1)$ 型・逆方向のみを全排除した。$J=tF$ の残余枝では、右核の $u^2$ または $w^2$ 評価が接合余核で消えるか、接合階数を保つ跡変形がある。
