@@ -2125,3 +2125,121 @@ $I$ の有理数上の Gr\"obner 基底で剰余零となる．
 \]
 ideal への所属で検証しており，各変数の非零性や点の一般性を仮定しない．
 \end{proof}
+
+\subsection{二重直線商第八型の第二行列式}
+
+\begin{proposition}[第八型の $w$ の重複度の上界]
+\label{prop:double-line-eighth-w-multiplicity}
+二重直線商の第八型 $(f,g)=(v^2-u^2,0)$ の rigid Schur completion の第二行列式は
+\[
+ d_N(u,v,w)=w^e H(u,v),\qquad
+ e\in\{0,1,2\},\qquad 0\ne H\in\mathbb C[u,v]_{5-e}
+\]
+に限られる．また $1\le\operatorname{rank}N_w\le3$ である．
+\end{proposition}
+\begin{proof}
+系~\ref{cor:linear-kernel-partner-nonsingular} により $d_N\ne0$ である．
+有限作用式~\eqref{eq:jordan-quotient-finite-action} から
+第一 net は $(u,v)$ の同時 dilation を保つ．
+第二方向の剛性により対角作用が $N$ に持ち上がり，
+行列式の半不変性から $d_N=w^e H(u,v)$ となる．
+$N_w=0$ なら可逆係数を含む二矢だけとなり，Schur 性に反する．
+一方 $\operatorname{rank}N_w\ge4$ なら
+$Q_N=\left(\begin{smallmatrix}N_w&N_u\\0&N_w\end{smallmatrix}\right)$ の階数は八以上である．
+$K_N$ の階数が十以上であることと合わせて，階数十八には $\operatorname{rank}K_N=10$ が必要となる．
+可逆係数チャートではこれは残り二係数の可換性と同値なので，やはり Schur 性に反する．
+
+$H(t,1)\ne0$ となる $t$ を取り，$N_v+t N_u+N_w=I$ と正規化する．
+$A=N_u$，$V_0=N_v$，$D=N_w$ と書くと
+$V_0+tA+D=I$ である．
+$D$ の固有値は零と一に限られ，それぞれの代数的重複度は $5-e,e$ である．
+実際 $\det(\lambda (N_v+tN_u)+N_w)$ は定数倍を除き $\lambda^{5-e}$ であり，
+二変数の同次式としては $\lambda^{5-e}\mu^e$ となる．
+従って $e\le\operatorname{rank}D\le3$ であり，$e=3$ だけを除けばよい．
+
+\paragraph{指数三のときの接合写像．}
+$E_0,E_1$ を $D$ の一般化零固有空間，一固有空間とする．
+$\dim E_0=2$，$\dim E_1=3$ で，$D$ の階数三から
+$D=0\oplus D_1$，$D_1$ は可逆である．
+$A$ の block を
+\[
+ A=\begin{pmatrix}X&P\\Q_1&F\end{pmatrix}
+\]
+とし，$r_X=\operatorname{rank}X$，
+$c=\operatorname{rank}[A,D]$ と置く．
+$\operatorname{rank}Q_N=6+r_X$ なので，
+$\beta=4-r_X$，$\kappa=5-c$，$\gamma=2-c-r_X$ である．
+ここで $c\ge1$ は Schur 性による．従って $r_X$ は零または一である．
+$[A,D]$ の非対角 block の階数はそれぞれ $\operatorname{rank}P,\operatorname{rank}Q_1$ であり，
+左上 block は零であるから $c\ge\operatorname{rank}P+\operatorname{rank}Q_1$ となる．
+
+$K_N$ の左核は $(p A,p V_0,p D)$，$p[A,D]=0$ で表せる．
+実際，$V_0+tA+D=I$ による Koszul block の消去で
+可逆係数の座標に移して得られる表示であり，
+三つの交換子は $[A,D]$ の定数倍である．
+$\ker Q_N$ は $D y=0$，$D x=-A y$ で表され，
+特に全ての $x\in E_0$ に対して $(x,0)$ はこの核に属する．
+第八型の上右 block は
+$\left(\begin{smallmatrix}-u&0\\v&0\\0&0\end{smallmatrix}\right)$ なので，
+接合写像は $p(V_0^2-A^2)x$ となる．
+
+\paragraph{二つの階数の排除．}
+$r_X=1$ なら $c=1$，$\gamma=0$ であり，
+$P$ または $Q_1$ の一方は零である．
+$P=0$ なら $E_0$ に支持する任意の行 $p$ が左核を与える．
+$E_0$ 上の $V_0^2-A^2$ の $E_0$ 成分は
+$J(X)=(I-tX)^2-X^2$ である．
+$J(X)$ は $\ker X$ 上で単位行列なので，接合写像は零にならない．
+$Q_1=0$，$P\ne0$ なら，$E_0$ に支持し $\operatorname{im}P$ を殺す行 $p$ も左核を与える．
+従って $\gamma=0$ から $\operatorname{im}J(X)\subset\operatorname{im}P$ となる．
+$\ker X$ は一次元であり，$J(X)$ はその上で単位行列なので
+$\operatorname{im}P=\ker X$ を得る．
+すると $X\oplus0$ は $A,D,V_0$ に可換な非 scalar 自己準同型となる．
+
+$r_X=0$ なら $X=0$ である．$P,Q_1$ の階数がともに二未満なら，
+$\operatorname{im}P$ を殺し $\ker Q_1$ に像を持つ階数一作用を
+$E_0$ に取り，$E_1$ 上で零とすると非 scalar 自己準同型になる．
+よって一方の階数は二である．$c\le2$ から他方は零であり，$c=2$，$\gamma=0$ となる．
+$P=0$ の場合は上と同じ左核で $J(0)=I$ が接合写像に現れ，矛盾する．
+$Q_1=0$ の場合は $p[A,D]=0$ なら $p|_{E_0}=0$ である．
+また $A,D$ は $E_0$ を殺し，$V_0|_{E_0}=I$ で，$\ker Q_N=E_0\oplus E_0$ となる．
+従って $(pA,pV_0,pD)$ と $\ker Q_N$ の間の接合写像は
+任意の上右 block に対して零である．
+第一方向の剛性に必要な接合写像の微分の階数四に届かない．
+\end{proof}
+
+\begin{proposition}[第八型の $e=2$，$\operatorname{rank}N_w=2$ の境界条件]
+\label{prop:double-line-eighth-ranktwo-bound}
+命題~\ref{prop:double-line-eighth-w-multiplicity} と同じ可逆チャートで
+$e=2$，$\operatorname{rank}D=2$ とする．
+$D=0\oplus D_1$ の分解における $A=N_u$ の左上 block $X$ は階数一または二であり，
+$\operatorname{rank}Q_1\le1$ である．
+\end{proposition}
+\begin{proof}
+前命題と同じ記号で，今度は $\dim E_0=3$，$\dim E_1=2$ である．
+$\beta=6-r_X$，$\gamma=4-c-r_X$ を得る．
+左核を $E_0$ に支持し $\operatorname{im}P$ を殺す行に制限し，
+右核を $(x,0)$，$x\in E_0$ に制限すると，
+接合写像は $J(X)=(I-tX)^2-X^2$ と $E_0/\operatorname{im}P$ への射影の合成になる．
+$J(X)$ は $\ker X$ 上で単位行列なので，
+$4-c-r_X=\gamma\ge3-r_X-\operatorname{rank}P$ である．
+よって $c\le1+\operatorname{rank}P$ となり，
+$c\ge\operatorname{rank}P+\operatorname{rank}Q_1$ から $\operatorname{rank}Q_1\le1$ を得る．
+
+$X=0$ なら $\dim E_0=3$ に対し $\operatorname{im}P$ の次元と $\ker Q_1$ の余次元は
+高々二なので，$\operatorname{im}P$ を殺し $\ker Q_1$ に像を持つ非零作用を選べる．
+それを $E_1$ 上で零とすれば非 scalar 自己準同型となる．
+
+$r_X=3$ と仮定すると $c=1$，$\gamma=0$ で，
+$\operatorname{im}J(X)\subset\operatorname{im}P$ かつ
+$\operatorname{rank}P+\operatorname{rank}Q_1\le1$ である．
+$J(X)\ne0$ なら $\operatorname{im}P=\operatorname{im}J(X)$ は $X$ 不変な直線で，
+$Q_1=0$ である．この直線を殺す非零の $X$ と可換な行列が存在する．
+実際，直線上での固有値を $\lambda$ として，$X$ が scalar でなければ $X-\lambda I$ を取り，
+scalar なら直線を殺す任意の非零作用を取ればよい．
+これを $E_1$ 上で零とすれば非 scalar 自己準同型となる．
+$J(X)=0$ なら $J$ の根が単純で高々二つなので，
+$X$ は対角化可能で次元二以上の固有空間を持つ．
+その固有空間上で，$P$ の像の射影を殺し $Q_1$ の核に像を持つ非零作用が存在する．
+他の固有空間と $E_1$ 上で零とすれば，やはり非 scalar 自己準同型となる．
+\end{proof}

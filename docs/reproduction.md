@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.35。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.36。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.36 では `python scripts/check_double_line_eighth.py` で第8型の四つのブロック例につき、左右核と接合写像の圧縮式を元の縮約行列と有理数上で照合した。一般の重複度の上界と境界条件は命題 `prop:double-line-eighth-w-multiplicity`、`prop:double-line-eighth-ranktwo-bound` による。
+LuaLaTeX/latexmk は終了コード0で、245頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.35 では `python scripts/check_double_line_mixed_completions.py` で二重直線商の第5・第7型を検証した。Jordan 鎖の四型から連結な485重み配置を再帰生成し、接合階数の ideal で自己準同型の小行列式が消えることを有理数上で確認した。各鎖型・第一 net 型の一例では、縮約階数を元の縮約行列の階数と直接照合した。全境界の被覆は主稿の定理 `thm:double-line-fifth-seventh-exclusion` にある。
 LuaLaTeX/latexmk は終了コード0で、244頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
