@@ -641,6 +641,23 @@ def main():
         assert s.trace(A) == 2*half+short_value
     print('Verified the bottom-weight reverse (3,1) deformation over QQ')
 
+    for common_root in (root_1, root_2):
+        X = s.diag(a, common_root, common_root, a)
+        X[3, 0] = 1
+        A = s.diag(top_reverse_J*X, 0)
+        A[3, 4] = 1
+        B = identity-top_reverse_D-t*A
+        incidence = over_field(contract(mixed_first, U*top_reverse_D+V*B+W*A))
+        left = incidence.transpose().nullspace()
+        right = incidence.nullspace().transpose()
+        assert left.shape == (7, 25) and right.shape == (25, 7)
+        columns = [
+            over_field(s.Matrix(list((left*variation*right).to_Matrix())))
+            for variation in mixed_variations
+        ]
+        assert DomainMatrix.hstack(*columns).rank() == 21
+    print('Verified rigidity rank 21 for both bottom-weight common-root (3,1) forms')
+
     reverse_L = s.zeros(4)
     reverse_L[2, 0] = reverse_L[3, 0] = 1
     reverse_D = s.diag(reverse_L, 1)

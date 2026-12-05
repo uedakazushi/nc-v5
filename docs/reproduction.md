@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.128。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.129。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.129 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-low-common-a` の最後の二表示は、`python scripts/check_split_zero_three_chain.py` で接合階数十八、第二方向剛性階数二十一を照合する。
 
 v0.128 の定理 `thm:split-nonmonomial-multiplicity-one-three-one-low-no-reverse` は、右核評価と接合階数を保つ跡変形から短鎖が重み零の逆向き結合を全排除する。最後の跡変形の有理数例を `python scripts/check_split_zero_three_chain.py` で照合する。
 
