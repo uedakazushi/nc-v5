@@ -67,6 +67,17 @@ def main():
         lower_A[:4, 4] = short_S[:, 0]
         lower_cases.append((short_D, lower_A, 21))
 
+    mixed_cases = []
+    for alpha in (a, root_1, root_2):
+        for mu in (root_1, root_2):
+            x, y = (root_1, root_2) if alpha == a else (a, alpha)
+            X = s.diag(alpha, 0, mu, x+y)
+            X[1, 3], X[3, 1], X[2, 0] = -x*y, 1, 1
+            mixed_A = s.diag(short_S*X, 0)
+            mixed_A[:4, 4] = short_S[:, 0]
+            expected = 23 if alpha == a else (20 if alpha == mu else 19)
+            mixed_cases.append((short_D, mixed_A, expected))
+
     extension = split_lift(W**2-V**2, U**2)
     first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(SPLIT_Q))
     field = s.QQ.frac_field(t)
@@ -82,7 +93,7 @@ def main():
     for D, A, expected in ((outgoing_D, outgoing_A, 20),
                            (incoming_D, incoming_A, 16),
                            (aligned_D, aligned_A, 21),
-                           (top_D, top_A, 19), *upper_cases, *lower_cases):
+                           (top_D, top_A, 19), *upper_cases, *lower_cases, *mixed_cases):
         incidence = over_field(contract(first, U*D + V*(identity-t*A-D) + W*A))
         left = incidence.transpose().nullspace()
         right = incidence.nullspace().transpose()
@@ -189,6 +200,19 @@ def main():
             assert contract(first, U*short_D+V*B+W*A).rank() == 18
             assert s.trace(A) == half+first_root+second_root+mu
     print('Verified deformations with P in the short weight-zero chain over QQ')
+
+    for d, epsilon in ((0, 0), (1, 0), (1, 1)):
+        for alpha in (s.Integer(0), s.Rational(1, 4)):
+            terminal_value = half if d else second_root
+            X = s.diag(alpha, alpha, first_root, terminal_value)
+            X[2, 0], X[3, 1] = 1, epsilon
+            A = s.diag(short_S*X, 0)
+            A[:4, 4] = short_S[:, 0]
+            A[4, 1] = (alpha**2-(1-2*alpha)**2)/3
+            B = identity-short_D-2*A
+            assert contract(first, U*short_D+V*B+W*A).rank() == 18
+            assert s.trace(A) == 2*alpha+first_root+terminal_value
+    print('Verified the three two-way deformations at weights (0,1) over QQ')
 
 
 if __name__ == '__main__':

@@ -6745,3 +6745,81 @@ $q=0$ なら接合階数十八に必要な $\gamma=1$ は $(v,\mu-a)\ne(0,0)$ �
 従ってどちらの場合も $\mu$ を動かして接合階数十八を保てる。
 この変形は跡を変えるので第二方向の剛性に反する。
 \end{proof}
+
+\begin{theorem}[分裂商 $\{0,3\}$ 型の重複度一における $(2,1,1)$ 型の全排除]
+\label{thm:split-zero-three-multiplicity-one-two-one-one-exclusion}
+分裂商 $\{0,3\}$ 型の重複度一の rigid Schur completion で、
+零側の Jordan 型は $(3,1)$ に限られる。
+\end{theorem}
+\begin{proof}
+定理~\ref{thm:split-zero-three-multiplicity-one-two-two-exclusion} と
+前の重み別の排除により、$(2,1,1)$ 型の重み $(0,1)$ で
+$P\in T_0$、$\ell(P)\ne0$ の場合だけを扱えばよい。
+一側の基底を調整して $\ell(P)=1$ とする。
+$b_1$ が交換子余核で非零なので $\ell M=\alpha\ell$ が必要である。
+実際、$\ker\ell$ からの交換子の上成分は $-b_1\ell M|_{\ker\ell}$ であり、
+$q\ne0$ の場合は $q$ が $T_1$ に支持して交換子像は $E_1$ を含む。
+基底 $P,d_0$ ($d_0\in\ker\ell$) で $M=\left(\begin{smallmatrix}\alpha&0\\v&\mu\end{smallmatrix}\right)$ とする。
+$v=0$ なら $\mathbb Cd_0$ が直和因子となり Schur 性に反する。従って $v\ne0$ である。
+
+$w_*=(N-\alpha I)b_1$、$E=\ker(N-aI)\cap\ker q$ とし、
+$d=\dim E$、$\epsilon=\dim\mathbb Cw_*$ とする。
+右核の重み零成分と一側変数は
+$y=(a-\alpha)x_0$、$v x_0+(\mu-a)x_{d_0}=0$ を満たすので、
+$\beta_v=1+d$ である。$uw$ の評価には $x_0\ne0$ が必要である。
+交換子像は $S^2P,w_*$ と、$q\ne0$ のときに限って $E_1$ からなる。
+第一成分の接合余核での評価は $d_0$ 上で $f_t(\mu)d_0$、
+$T_1$ 上で
+\[
+ F=f_t(N)+(1-t^2)b_1q
+\]
+である。ここで $SP$ は交換子余核で $b_1$ に等しい。
+
+\paragraph{両方向結合の場合．}
+$c=2+\epsilon$ なので $\gamma=d-\epsilon$ である。
+$q\ne0$ から $d\le1$ であり、$F|_E=a^2 I_E$ である。
+$\epsilon=1$ なら $d=1$、$\gamma=0$ であり $E=\mathbb Cw_*$ となる。
+$\epsilon=0$ なら $F|_E$ で既に $\gamma=d$ の全体を得る。
+どちらの場合も $f_t(\mu)=0$、$F(T_1)\subset E$、$w_*\in E$ である。
+$b_1$ が接合余核で非零なので $b_1\notin E$ である。
+
+$E$ を殺し $b_1$ を固定する $\mathbb Cb_1$ への射影 $R$ を取り、
+$N_s=N+sR$、$\alpha_s=\alpha+s$ とする。
+すると $w_*$ と $T_1/(E+\mathbb Cb_1)$ 上の作用は固定される。
+もとの $F(T_1)\subset E$ により、この後者の商上で $f_t$ の評価は零である。
+従って $T_1/E$ 上の作用 $\bar N_s$ に対して
+$f_t(\bar N_s)=-(1-t^2)\bar b_1\bar q_s$ を満たす $\bar q_s$ が一意に定まる。
+これを $T_1$ に引き戻せば $F_s(T_1)\subset E$ かつ $F_s|_E=a^2 I_E$ となる。
+$q_s\ne0$ と $\ker(N_s-aI)\cap\ker q_s=E$ は近傍で保たれる。
+$c,\beta_v,\gamma$ が変わらず接合階数は十八のままだが、
+$\operatorname{tr} A$ は $2s$ だけ変わる。第二方向の剛性に反する。
+
+\paragraph{順向き結合だけの場合．}
+$b_1$ は $N$ の巡回ベクトルでなければならない。
+そうでなければ $N$ と可換で $b_1$ を殺す非零の作用を $T_1$ に取り、
+他の空間で零とすれば、三作用と可換な非 scalar 自己準同型を得る。
+ここでは $T_1$ が二次元なので、$b_1$ が固有ベクトルなら、
+$N$ が scalar のときは $b_1$ を殺す任意の非零作用を、
+$N$ が非 scalar のときは $N$ からその固有値を引いた作用を取れる。
+従って $\epsilon=1$、$c=2$、$\gamma=d$、$d\le1$ である。
+$\alpha=a$ なら $w_*=(N-aI)b_1$ なので、前命題の二次元の議論により
+$f_t(N)=0$ である。従って $d=0$、$\gamma=0$、$f_t(\mu)=0$ であり、
+$N$ の固有値は $f_t$ の相異なる二根である。
+
+$\alpha\ne a$ なら、右核の $x_0\ne0$ に対して $y\ne0$ であり、
+第二成分の評価は一側に一次元である。
+従って $d=\gamma=1$、$f_t(\mu)=0$、$f_t(N)T_1\subset\mathbb Cw_*$ となる。
+$a$ の固有直線は $f_t(N)$ の像に入るので $\mathbb Cw_*$ に等しい。
+商 $T_1/\mathbb Cw_*$ では $N$ は $\alpha$ で作用し、$f_t(\alpha)=0$ である。
+従って $N$ の固有値は $a,\alpha$ である。
+
+$v$ を一に正規化し、$T_1$ の基底を $b_1,Nb_1$ に取る。
+$r_1,r_2$ を $f_t$ の二根とすると、
+$\alpha=a$ で $\mu\in\{r_1,r_2\}$ の二表示と、
+$\alpha,\mu\in\{r_1,r_2\}$ の四表示を得る。
+接合階数はすべて十八、第二方向の剛性階数は $\mathbb Q(t)$ 上で
+それぞれ $23,23,20,19,19,20$ である。
+剛性階数の上界は接合階数十八の全特殊点に延びる。
+計算は \nolinkurl{scripts/check_split_zero_three_chain.py} で再現でき、
+すべて第二方向の剛性に反する。
+\end{proof}
