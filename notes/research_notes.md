@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.10。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.11。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -174,7 +174,7 @@ block恒等式・正規化後のrank=10+rank[A,B]の普遍多項式恒等式を�
 N0=IにするとN2はrank2/3の冪零行列で、Jordan型は(3,1,1),(2,2,1),(4,1),(3,2)。
 detN恒等零・generic rank4の枝は `thm:mdrop-no-singular-completion` で全排除した。
 非零det枝も `thm:mdrop-no-rigid-completion` の全重み付き表示の排除により閉じた。
-この二つの軌道を除き、残る五型とdet≠0の純層に対し、有限候補被覆の存在・次数・退化を求める。
+これらの全排除を用い、下記の線型核候補、一般の(2,2)型、det≠0の純層に対し、有限候補被覆の存在・次数・退化を求める。
 
 scalar商 `Q=ell I2` の線型核型は第一netとして二軌道に分類できる
 （`prop:scalar-quotient-two-orbits`）。`Ext1(Pell,K3)=P2/ell P1` は二変数二次式の空間であり、
@@ -182,8 +182,71 @@ scalar商 `Q=ell I2` の線型核型は第一netとして二軌道に分類で�
 GL2商で二次式のpencilとなり、基点なしの `⟨z0²,z1²⟩` と
 共通因子を持つ `⟨z0²,z0z1⟩` が二軌道を尽くす。M_dropは前者で、全AS completionを排除した。
 後者も、追加導分v∂uを用いる `thm:scalar-quotient-no-rigid-completion` により全排除した。
-次は非scalarなJordan商・可約商のExt空間とstabilizerを優先する。
-これは商のdetが二重直線となる全場合の分類ではなく、Jordan商は別に残る。
+
+### 線型核第一netの全分類と補完の残り
+
+`linear_kernel_extensions.tex` の `thm:linear-kernel-first-net-classification` は、
+定数の左右・矢基底変換の下で、線型原始右核を持つ全Schur第一netを尽くす。
+商Qは以下の五型であり、両方向Hom(K,Q)=Hom(Q,K)=0、Ext¹(Q,K)は常に六次元である。
+K部分表現は内在的に一意なので、拡大の全群作用による分類はnet自体の分類となる。
+
+| 商 | 拡大の記述と全軌道 |
+| --- | --- |
+| scalar `wI2` | 二元二次式のpencil。基点なし・共通一次因子の2軌道。両方のAS補完を全排除済み。 |
+| Jordan `wI2+uJ` | 二元二次式の組(f,g)、Schurはf≠0。Borel作用とgの平行移動により8軌道。 |
+| 分裂 `diag(u,v)` | 二直線上の非零二次式の独立な射影類。各4型の順序なし対で10軌道。 |
+| 非分裂 `[[u,w],[0,v]]` | f(v,w)二次・g(u,w)三次、g(0,w)=−wf(0,w)。18型と2つの一変数族。 |
+| smooth `[[u,v],[w,−u]]` | 二元五次式F。全非零射影形式をPGL2で割る。5型・1つの一変数族・1つの二変数族。 |
+
+合計43個のパラメータを持たない型・3一変数族・1二変数族。
+連続族の有限同一視は本文に明記し、有限型が他の族の閉包で孤立するとは主張しない。
+scalar商2型の全排除後、AS第一net候補は41型と上記連続族となる。
+核次数(1,2)はscalar2型と、非分裂商の
+`(0,u³),(0,u²w),(0,uw²),(0,uw(w−u)),(v²,0),(vw,0)` の6型だけ。
+残る(1,3)は35型と3一変数族・1二変数族である。転置で左線型核も尽くす。
+これは第一netの全分類であり、残余型のAS completionの存在判定ではない。
+全商のHom/End/Ext、有限作用式、全標準形とadjugateは
+`check_linear_kernel_extensions.py` で記号的・有理数上に検算する。
+
+任意の商について、第二netで評価したKoszul blockと商blockのcorankをκ,β、
+接合写像 `δ_C:ker Q_N→coker K_N` のrankをγとすると、rankΦ18は `κ+β−γ=7` と同値。
+detN≠0でN=(I,A,B)とすればκ=5−rank[A,B]≤4、rank Q_N+γ≤7となる。
+拡大接空間への制限は `26−rankΨ_M≥6−rank(dδ_C)−dimEnd(Q)` を与える。
+従って第一方向の剛性には `rank(dδ_C)=6−dimEnd(Q)` が必要であり、
+`(7−κ)(7−β)≥6−dimEnd(Q)` も必要である。第二方向だけの剛性からこの式を主張しない。
+証明は `prop:linear-kernel-extension-tangent-obstruction` にある。
+
+smooth商では `rank(I+BA)+γ=3−rank[A,B]`。
+Aが相異なる五つの非零固有値を持ち、`B=(−I+rsᵗ)A⁻¹` で全r/s成分が非零なら、
+rankΦ18は拡大classを零にするためMが分裂する。
+`prop:smooth-quotient-rankone-open-exclusion` はこの開枝の全係数を排除する。
+Laurent六係数への同型、重み付き双線型式、四添字差を使う証明であり標本による推測ではない。
+固有値重複、A特異、r/sの零成分、rank(I+BA)=2、detN=0は別に残る。
+
+単純なrank条件で全線型核型を除くことには明示的な障害がある。
+`ex:linear-kernel-full-incidence-nonquadratic` のCauchy例は
+A=diag(1,2,3,4,5)、R_ij=1/(a_i−a_j) (i=1,2; j=3,4,5)、B=(−I+R)A⁻¹で与えられる。
+full support・rankΦ18・両Θ49を満たし、第一netの五次式は
+`F(s,t)=∏_{j=1}^5(s−jt)/120` なので五点は全て相異なる。
+しかし両Ψは第一18・第二24、巡回次数3は(7,5,4,5)で非二次・非ASとなる。
+二次性と両剛性を加えた十分性の反例ではない。
+入力生成・全支持・非二次性まで `check_linear_kernel_incidence.py` で再現する。
+
+### 五点の層表示とHom/Extによる次の入口
+
+smooth商では、長さ5の因子Zに対してcoker M=I_Z(3)となり、
+`0→O(−2)→O(−1)^5→O^5→I_Z(3)→0` を得る。
+証明は `prop:smooth-conic-five-point-sheaf` に置く。
+商coker Qはq_*O_P1(1)であり、ambientの超平面束とは次数が異なる。
+重複因子もこの表示に含まれる。この層表示だけで相対剛性の不存在は従わない。
+
+第二netの全射N:E⊗U→Wの核Sと三つの射影S→Uから、次元(10,5)のKronecker表現N^rを作る。
+すると `ker Φ(M,N)=Hom_Kr3(Mᵗ,N^r)`、`coker Φ(M,N)=Ext¹_Kr3(Mᵗ,N^r)` となる。
+実際、射の条件はp_j f=gM_jᵗであり、fを消去するとΣN_j gM_jᵗ=0。
+二項Hom複体でもS→E⊗Uの単射に対応する50次元部分を消去すれば、残りがΦの25×25複体となる。
+このHom/Ext表示とI_Z(3)の層表示を同じ導来関手で比較し、相対変形を制約するのが一つの次の手である。
+一般のZまたは重複Zに対してΨ_N<26を証明したわけではない。
+
 
 M_cycにはより強いcompletionの必要条件がある
 （`prop:cycle-rigid-completion-singular-net`）。rigid Schur completionの第二detは恒等零である。
@@ -620,7 +683,8 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 1. **全第一netの有限候補被覆を具体化する。** det≠0の純層とdet=0・一般rank4の五次数型を調べる。
    一般rank≤3と(1,1)は排除済み。既知の古典一定rank4型と非零Jordanian型を先に確定し、
    各残余層でrank18 incidenceと両方向rank49/26を解いて候補の存在・個数・退化を求める。
-   線型核型は3+2 blockと商のconicから始め、scalar商の二軌道のcompletionを解く。
+   線型核第一netの全分類43型・3一変数族・1二変数族を使い、scalar商を除く(1,2)六型の全completionから着手する。
+   次いで(1,3)の35型と連続族で、block条件・拡大接空間・両方向剛性を課す。
    M_cycの全排除は完了しており、primitive kernelとstabilizerの手法を他の残余netへ適用する。
    被覆の層別化の存在定理を、実際の層と次数の列挙で置き換えることが第一目標である。
    有理数の候補R,Sは `scripts/analyze_candidate.py` に渡し、

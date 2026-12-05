@@ -1,0 +1,1175 @@
+% !TeX root = ../nc-v5.tex
+\section{線型原始核を持つ第一 net の全分類と補完制約}
+\label{sec:linear-kernel-extensions}
+
+本節では三変数を $z=(u,v,w)^t$ とし，線型原始右核を持つ Schur net を扱う．
+命題~\ref{prop:linear-kernel-net-block} により，内在的な部分表現と商を使って
+\[
+ M=\begin{pmatrix}K&C\\0&Q\end{pmatrix},\qquad
+ K=\begin{pmatrix}0&-w&v\\w&0&-u\\-v&u&0\end{pmatrix},\qquad
+ \det Q\ne0
+\]
+と書ける．まず商 $Q$ の全型を尽くし，六次元の拡大空間とその群作用を具体化する．
+ここで分類するのは第一 net であり，各代表が AS completion を持つかどうかは別問題である．
+scalar 商の二軌道は次節で全排除される．
+
+\subsection{二次元商の五型と共通の拡大空間}
+
+\begin{proposition}[正則な二次元三矢商の五型]
+\label{prop:linear-kernel-five-quotients}
+$2\times2$ の線型行列 $Q(u,v,w)$ が $\det Q\ne0$ を満たすとする．
+定数の左右基底変換と三変数の基底変換の下で，$Q$ は次のいずれか一つと同型である．
+表の $r$ は三つの係数行列の張る空間の次元であり，$J=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ とする．
+\[
+\begin{array}{c|c|c|c|c}
+ \text{型}&Q&\det Q&r&\dim\End(Q)\\\hline
+ \text{scalar}&wI_2&w^2&1&4\\
+ \text{Jordan}&wI_2+uJ&w^2&2&2\\
+ \text{分裂する二直線}&\operatorname{diag}(u,v)&uv&2&2\\
+ \text{非分裂の二直線}&\left(\begin{smallmatrix}u&w\\0&v\end{smallmatrix}\right)&uv&3&1\\
+ \text{滑らかな conic}&\left(\begin{smallmatrix}u&v\\w&-u\end{smallmatrix}\right)&-u^2-vw&3&1
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+$r=1$ なら，唯一の係数行列は可逆なので scalar 型に戻る．
+$r=2$ では可逆な線型結合を一つ選んで $I_2$ に戻す．
+残る係数を Jordan 標準形に置き，二つの変数も取り替えると，
+異なる固有値の場合は $\operatorname{diag}(u,v)$，一固有値の場合は $wI_2+uJ$ となる．
+後者で冪零部分が零なら $r=1$ となるので，ここでは非零である．
+
+$r=3$ では係数空間は $\operatorname{Mat}_2$ の超平面であり，
+ある非零行列 $D$ による $\operatorname{tr}(DX)=0$ と書ける．
+$D$ が可逆なら左から $D$ を掛けることで trace 零の空間に戻り，滑らかな conic 型を得る．
+$D$ の階数が一なら，左右基底変換で一つの成分を零にする条件へ戻せるので，
+上三角行列全体，すなわち非分裂の二直線型となる．
+三つの係数から超平面への全射の選び方は，矢の基底変換に吸収される．
+
+これで全ての場合を尽くす．表の $r$ と determinant の二次式の階数により五型は相異なる．
+自己準同型は，可逆な係数を $I_2$ に戻した後の残りの係数の共通中心化代数である．
+scalar 型では $\operatorname{Mat}_2$，Jordan 型では $\mathbb C[J]$，
+分裂型では対角行列全体となる．残る二型では diagonal と非対角の係数を可換にする条件から
+scalar だけが残る．従って最後の列も得られる．
+\end{proof}
+
+\begin{lemma}[六次元拡大商と Schur 条件]
+\label{lem:linear-kernel-extension-space}
+上の任意の $Q$ について
+\[
+ \Hom(K,Q)=\Hom(Q,K)=0,\qquad \End(K)=\mathbb C,
+ \qquad \dim\Ext^1(Q,K)=6.
+\]
+$P=\mathbb C[u,v,w]$ と書くと，拡大空間は自然に
+\begin{equation}\label{eq:linear-kernel-extension-polynomial-pair}
+ \Ext^1(Q,K)
+ =\frac{\operatorname{Mat}_{3\times2}(P_1)}{\{KX+YQ:X,Y\in\operatorname{Mat}_{3\times2}(\mathbb C)\}}
+ \simeq\frac{P_2^{\oplus2}}{P_1^{\oplus2}Q}
+\end{equation}
+と表され，後者への写像は $C\mapsto z^tC$ である．
+class $e$ に対応する拡大 $M_e$ に対し
+\begin{equation}\label{eq:linear-kernel-extension-end}
+ \End(M_e)=\{(\lambda,d)\in\mathbb C\oplus\End(Q):\lambda e=e d\}.
+\end{equation}
+さらに $\Hom(K,M_e)=\mathbb C$ なので，$K$ の部分表現は scalar を除いて一意である．
+従って全矢基底変換も許す第一 net の同型類は，式~\eqref{eq:linear-kernel-extension-end} の
+Schur 条件を満たす拡大 class を，$\operatorname{Aut}(K)$，$\operatorname{Aut}(Q)$ と $Q$ の矢安定化群で割った集合に等しい．
+\end{lemma}
+\begin{proof}
+射 $K\to Q$ の source，target の行列を $A,B$ とすると，$BK=QA$ である．
+右から $z$ を掛ければ $QAz=0$ となる．$Q$ は関数体上で可逆なので $Az=0$ であり，
+$z$ の係数が三次元空間全体を張ることから $A=0$ である．
+$K$ の全係数の像も target 全体を張るので $B=0$ となる．
+転置し $K^t=-K$ を用いれば $\Hom(Q,K)=0$ も従う．
+$\End(K)=\mathbb C$ は，核の各直線 $\mathbb Cz$ を保つ定数行列が scalar であることによる．
+
+上右 block $C$ による拡大の同値は，source と target の定数 shear による
+$C\mapsto C+KX+YQ$ である．この十二次元の写像の核は $\Hom(Q,K)=0$ なので，
+十八次元の block 空間の商は六次元となる．
+$C\mapsto z^tC$ は $P_2^{\oplus2}$ への全射で，線型 Koszul syzygy によりその核は $KX$ 全体である．
+$z^tY$ は任意の一次式の組となるから，残る商も式~\eqref{eq:linear-kernel-extension-polynomial-pair} の通りである．
+
+$\Hom(K,Q)=0$ から $\Hom(K,M_e)=\Hom(K,K)=\mathbb C$ となり，全ての自己準同型は $K$ を保つ．
+部分表現と商への自己準同型が一つの拡大の自己準同型へ持ち上がる条件は $\lambda e=e d$ であり，
+持上げの差は $\Hom(Q,K)=0$ に属するので一意である．これで式~\eqref{eq:linear-kernel-extension-end} を得る．
+矢変換 $z\mapsto Az$ の下でも
+$K(Az)=\det(A)A^{-t}K(z)A^{-1}$ により $K$ は同型なため，最後の分類の主張も従う．
+\end{proof}
+
+
+\subsection{scalar 商の二軌道}
+
+\begin{proposition}[scalar 商を持つ線型核境界の二軌道]
+\label{prop:scalar-quotient-two-orbits}
+命題~\ref{prop:linear-kernel-net-block} の商が
+$Q(z)=\ell(z)I_2$，$\ell\ne0$ と同型になる場合を考える．
+この条件を満たす Schur net は，定数の左右基底変換と三変数の基底変換の下で
+正確に二つの軌道からなる．$\ell=z_2$ として，代表を
+\begin{equation}\label{eq:scalar-quotient-two-orbits}
+ M_\epsilon=
+ \begin{pmatrix}K&C_\epsilon\\0&z_2I_2\end{pmatrix},\qquad
+ C_{\mathrm f}=\begin{pmatrix}z_0&0\\0&z_1\\0&0\end{pmatrix},\qquad
+ C_{\mathrm t}=\begin{pmatrix}z_0&z_1\\0&0\\0&0\end{pmatrix}
+\end{equation}
+と取れる．どちらも原始核次数型は $(a,b,c)=(1,2,1)$ である．
+$M_{\mathrm{drop}}$ は $M_{\mathrm f}$ の軌道に属する．
+これは第一 net の分類であり，いずれかが AS completion を持つことは主張しない．
+また $\det Q$ が二重直線であるだけでは $Q=\ell I_2$ と同型とは限らず，
+そのより広い場合の分類を含めない．
+\end{proposition}
+\begin{proof}
+$P_\ell$ を次元 $(1,1)$，三つの矢が $\ell$ の係数で与えられる
+Kronecker 表現とする．まず
+\[
+ \End(K)=\mathbb C,\qquad
+ \Hom(K,P_\ell)=\Hom(P_\ell,K)=0
+\]
+である．第一式では，$YK(z)=K(z)X$ の核を取ると
+$Xz\in\mathbb Cz$ が全ての非零 $z$ で成立するので $X$ は scalar，
+像が全 target を張ることから $Y$ も同じ scalar となる．
+後二式は $\ell=z_2$ として直接分かる．射 $P_\ell\to K$ の source ベクトルは
+$K_0$ と $K_1$ の共通核に属するが，この共通核は零である．
+逆向きの射についても，target の行ベクトルが同じ二行列の共通左核に属するため零となる．
+
+拡大 $0\to K\to M\to P_\ell\to0$ の上右 block は三成分の一次式列 $C$ であり，
+拡大の同値は定数列 $x,y$ による
+$C\mapsto C+Kx+\ell y$ で与えられる．写像 $C\mapsto z^tC$ は
+一次式三成分の空間から $P_2$ への全射で，その核は $Kx$ 全体である．
+従って自然な同型
+\begin{equation}\label{eq:scalar-quotient-extension-binary-quadrics}
+ \Ext^1(P_\ell,K)\simeq P_2/\ell P_1
+ \simeq\operatorname{Sym}^2(\mathbb C^2)^*
+\end{equation}
+を得る．これは三次元である．$Q=P_\ell\otimes\mathbb C^2$ への拡大は
+線型写像 $e:\mathbb C^2\to\Ext^1(P_\ell,K)$ に対応する．
+
+$\Hom(K,Q)=0$ なので，全ての自己準同型は $K$ を保つ．
+$\Hom(Q,K)=0$ も使えば，拡大の射の標準の完全列，または block 行列の直接比較により
+\[
+ \End(M)=\{(\lambda,d)\in\mathbb C\oplus\operatorname{Mat}_2:
+                   \lambda e=e d\}
+\]
+となる．従って $e$ が単射なら自己準同型は scalar だけである．
+単射でなければ，像が $\ker e$ に含まれる非零行列 $d$ を取り，
+$(0,d)$ という非 scalar 自己準同型を得る．よって Schur 性は $\operatorname{rank}e=2$ と同値である．
+
+商の基底変換で $e$ を割ると，残るデータは二変数二次式空間の二次元部分空間
+\[
+ U=\operatorname{im}e\in
+ \operatorname{Gr}\bigl(2,\operatorname{Sym}^2(\mathbb C^2)^*\bigr)
+ \simeq\mathbb P^2
+\]
+となる．$\ell$ を保つ変数変換は，商 $P_1/\mathbb C\ell$ に任意の
+$\GL_2$ 変換を誘導し，式~\eqref{eq:scalar-quotient-extension-binary-quadrics} 上では
+scalar 因子を除いて通常の二次対称冪作用となる．ここで
+$K(Az)=\det(A)A^{-t}K(z)A^{-1}$ を用いて $K$ の表示を戻せる．
+また $\Hom(K,M)=\mathbb C$ なので $K$ の部分表現は scalar を除いて一意であり，
+この拡大の軌道分類は net 自体の軌道分類と一致する．
+
+複素数体上の二変数二次形式は非零なら階数一または二であるから，
+双対射影平面の作用には二つの軌道がある．二次式の pencil では，
+共通一次因子を持つもの $\langle z_0^2,z_0z_1\rangle$ と，
+基点を持たないもの $\langle z_0^2,z_1^2\rangle$ がその代表である．
+これを $z^tC$ として持ち上げると式~\eqref{eq:scalar-quotient-two-orbits} を得る．
+二つの代表の adjugate は
+\[
+ \operatorname{adj}M_\epsilon
+ =z_2\binom{z}{0}
+     \begin{pmatrix}z_2z^t&-z^tC_\epsilon\end{pmatrix}
+\]
+であり，最後の行ベクトルの成分の最大公約数は一である．
+従って両方とも核次数は $(1,2,1)$ となる．
+
+式~\eqref{eq:rank-drop-explicit-block} の $Q=\operatorname{diag}(-z_2,z_2)$ は
+下側 target の定数変換で $z_2I_2$ に戻せる．その拡大 pencil は
+$\langle z_0z_1,-z_0^2+z_1^2\rangle$ で，共通零点を持たない．
+従って $M_{\mathrm{drop}}$ は $M_{\mathrm f}$ の軌道に属する．
+\end{proof}
+
+
+
+\subsection{非 scalar 二重直線商の八つの Schur 拡大}
+\label{subsec:jordan-quotient-eight-orbits}
+
+$z=(u,v,w)^t$ と置き，
+\[
+ K=\begin{pmatrix}0&-w&v\\w&0&-u\\-v&u&0\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad Q=wI_2+uJ
+\]
+を固定する．この節の同値関係では，source，target および三つの矢の
+定数基底変換を許す．scalar 商に続く非 scalar 二重直線商も，Schur 第一 net の
+段階では有限個の軌道に還元できる．この分類のみから各軌道の completion の
+存在または不存在は結論しない．
+
+\begin{proposition}[二重直線商の八軌道]
+\label{prop:jordan-quotient-eight-orbits}
+線型原始右核を持つ Schur net の標準ブロック表示
+\[
+ M=\begin{pmatrix}K&C\\0&Q\end{pmatrix}
+\]
+において，商が $Q=wI_2+uJ$ と同型であるとする．
+このような net はちょうど次の八つの軌道を持つ：
+\[
+\begin{array}{c|c|c}
+ \text{番号}&f&g\\\hline
+ 1&u^2&0\\
+ 2&u^2&uv\\
+ 3&u^2&v^2\\
+ 4&uv&0\\
+ 5&uv&v^2\\
+ 6&v^2&0\\
+ 7&v^2&u^2\\
+ 8&v^2-u^2&0
+\end{array}
+\]
+ここで $f=a_0u^2+a_1uv+a_2v^2$，$g=b_0u^2+b_1uv+b_2v^2$ に対する代表は
+\begin{equation}\label{eq:jordan-quotient-extension-representative}
+ C(f,g)=\begin{pmatrix}a_0u+a_1v&b_0u+b_1v\\a_2v&b_2v\\0&0\end{pmatrix}
+\end{equation}
+である．全て一般階数四，原始核次数 $(1,3)$，adjugate の共通因子次数零を持つ．
+\end{proposition}
+\begin{proof}
+\paragraph{六次元拡大空間と Schur 条件．}
+命題~\ref{prop:scalar-quotient-two-orbits} の証明と同様に，
+$C\mapsto z^tC=(F,G)$ の核は $KX$ 全体である．
+残る拡大の同値 $C\mapsto C+YQ$ は，二つの任意の一次形式 $\ell_1,\ell_2$ を用いて
+\[
+ (F,G)\longmapsto(F+w\ell_1,\ G+u\ell_1+w\ell_2)
+\]
+と書ける．$F=f+w\ell$，$f=F|_{w=0}$ と一意に書けば，拡大の class は
+\begin{equation}\label{eq:jordan-extension-binary-pair}
+ (f,g)=\bigl(F|_{w=0},\ (G-u\ell)|_{w=0}\bigr)
+ \in\operatorname{Sym}^2\langle u,v\rangle\oplus
+       \operatorname{Sym}^2\langle u,v\rangle
+\end{equation}
+で一意に定まる．これにより $\Ext^1(Q,K)$ は六次元で，
+式~\eqref{eq:jordan-quotient-extension-representative} が線型な切断を与える．
+
+$P_w$ を三つの矢が一次形式 $w$ の係数である次元 $(1,1)$ の表現とする．
+$Q$ は $P_w$ による $P_w$ の非分裂拡大である．既に示した
+$\Hom(K,P_w)=\Hom(P_w,K)=0$ と Hom の完全列から
+\[
+ \Hom(K,Q)=\Hom(Q,K)=0
+\]
+を得る．また $Q_w=I_2$，$Q_u=J$ だから
+$\End(Q)=\mathbb C I_2\oplus\mathbb C J$ である．
+右からの $J$ の作用は式~\eqref{eq:jordan-extension-binary-pair} において
+\[
+ T(f,g)=(0,f)
+\]
+となる．$\End(K)=\mathbb C$ と両方向の Hom 消滅により
+\[
+ \End(M)=\{(\lambda,a,b):
+        (\lambda-a)(f,g)=b(0,f)\}.
+\]
+従って $M$ が Schur であることは $f\ne0$ と同値である．
+$\operatorname{Aut}(K)$ と $\operatorname{Aut}(Q)$ による拡大の同値は
+\begin{equation}\label{eq:jordan-extension-aut-action}
+ (f,g)\sim\lambda(f,g+t f),\qquad
+ \lambda\in\mathbb C^*,\quad t\in\mathbb C
+\end{equation}
+で与えられる．
+
+\paragraph{商を保つ矢群と有限の作用式．}
+$Q$ の determinant の支持は $w=0$，その上で $Q$ 自体が零になる点は
+$[u:v:w]=[0:1:0]$ である．従って商の同型類を保つ矢変換は，この旗を保つ
+\begin{equation}\label{eq:jordan-quotient-arrow-borel}
+ A z=(a u+b w,\ c u+d v+e w,\ h w)^t,
+ \qquad a d h\ne0
+\end{equation}
+に限られる．逆にこの全てが商を保つ．実際，
+\[
+ X_Q=\operatorname{diag}(a/h,1),\qquad
+ Y_Q=\begin{pmatrix}a&b\\0&h\end{pmatrix}
+\]
+とすれば $Q(Az)=Y_QQ(z)X_Q^{-1}$ である．また
+$K(Az)=\det(A)A^{-t}K(z)A^{-1}$ だから，両対角 block を元の表示に戻した
+上右 block は $\det(A)^{-1}A^tC(Az)X_Q$ となる．
+共通の scalar $\det(A)^{-1}$ を式~\eqref{eq:jordan-extension-aut-action} で除くと，
+式~\eqref{eq:jordan-extension-binary-pair} 上の作用は
+\begin{align}
+ f'&=\frac ah f(a u,c u+d v),\label{eq:jordan-quotient-finite-action}\\
+ g'&=g(a u,c u+d v)-\frac ah u
+  \bigl(b f_u(a u,c u+d v)+e f_v(a u,c u+d v)\bigr).\notag
+\end{align}
+これは無限小作用だけでなく全群の作用式である．
+
+\paragraph{八軌道の完全性と相異性．}
+$f$ の line に対する作用は，$u=0$ を保つ二変数の Borel 群の作用である．
+零因子がこの指定点を重複度二で含む，重複度一で含む，指定点以外の二重点である，
+指定点を含まない相異なる二点である，という四つの場合により，
+\[
+ f=u^2,\quad uv,\quad v^2,\quad v^2-u^2
+\]
+が全軌道を尽くし，互いに同値でない．最後の場合には affine 座標 $v/u$ の
+二つの相異なる根を affine 変換で $1,-1$ へ移せばよい．
+
+$f$ を固定すると，$b,e,t$ によって $g$ は
+\[
+ W_f=\langle f,\ u f_u,\ u f_v\rangle
+\]
+の任意の元だけ移動できる．四型の $W_f$ と残余代表は次の通りである：
+\[
+\begin{array}{c|c|c}
+ f&W_f&g\text{ の代表}\\\hline
+ u^2&\langle u^2\rangle&0,uv,v^2\\
+ uv&\langle u^2,uv\rangle&0,v^2\\
+ v^2&\langle uv,v^2\rangle&0,u^2\\
+ v^2-u^2&\operatorname{Sym}^2\langle u,v\rangle&0
+\end{array}
+\]
+第一行では $g\bmod u^2=\alpha uv+\beta v^2$ と書く．$\beta\ne0$ なら
+$v\mapsto v+c u$ によって $uv$ 項を除き，対角変換で $v^2$ に正規化できる．
+$\beta=0$，$\alpha\ne0$ なら $uv$ に，両方零なら零になる．
+この三条件は残余群で不変だから三軌道は異なる．
+第二・第三行はそれぞれ一次元商の零と非零であり，非零元は $h$ の変更と
+共通 scalar によって全て同値になる．最後の行では $g$ を全て消せる．
+
+$\Hom(K,Q)=0$ により，全ての net の同型は $K$ の部分表現を保つ．
+実際 $\Hom(K,M)\simeq\Hom(K,K)=\mathbb C$ なので，この部分表現は
+scalar を除いて一意である．任意の矢変換後も $K$ は同型なため，net 自体の同値は
+以上で使った商の安定化群と拡大の同値に尽くされる．従って上の八軌道は，
+拡大の表示だけでなく第一 net 自体の全 Schur 軌道である．
+
+\paragraph{原始核次数．}
+全代表について $z^tC=(f,g)$ であり，直接計算すると
+\begin{equation}\label{eq:jordan-extension-adjugate}
+ \operatorname{adj}M
+ =\begin{pmatrix}u\\v\\w\\0\\0\end{pmatrix}
+   \begin{pmatrix}w^2u&w^2v&w^3&-wf&uf-wg\end{pmatrix}.
+\end{equation}
+これは非零なので一般階数は四である．左側の行ベクトルの最初の三成分の
+最大公約数は $w^2$ だが，最後の成分の $w=0$ での値は $uf\ne0$ である．
+従って五成分の最大公約数は一であり，原始核次数は $(1,3)$，共通因子次数は零となる．
+\end{proof}
+
+\begin{remark}[検証範囲と残る問題]
+上の分類は拡大商と全群作用の直接計算による証明であり，有限個の数値サンプルから
+全軌道を推定したものではない．\nolinkurl{scripts/check_linear_kernel_extensions.py} は拡大商の階数十二，六次元座標，
+式~\eqref{eq:jordan-quotient-finite-action} の有理関数恒等式，八代表の
+$\operatorname{rank}\Theta=49$ と adjugate 恒等式を厳密に照合する．
+全 gauge 安定化 Lie 代数の次元は，表の順に
+$7,6,5,5,4,5,4,3$ である．この最後の次元表は直接計算による補助情報であり，
+上の軌道分類の完全性には使っていない．各代表の rigid Schur completion，
+AS completion の存在・不存在は，この命題ではまだ判定していない．
+形式証明器による検証および先行研究に対する新規性の最終確認は行っていない．
+\end{remark}
+
+
+\subsection{分裂した可約商の十軌道}
+\label{subsec:split-quotient-ten-orbits}
+
+\begin{proposition}[分裂商の十軌道]
+\label{prop:split-quotient-ten-orbits}
+$K=K(u,v,w)$ を本節の $3\times3$ 交代 block とし，商 $Q=\operatorname{diag}(u,v)$ を持つ
+\[
+ M=\begin{pmatrix}K&C\\0&Q\end{pmatrix}
+\]
+を考える．source，target，三つの矢の定数基底変換による Schur net の軌道は十個である．
+それらは四つの型からの重複を許す順序なし対 $\{i,j\}$，$0\le i\le j\le3$ で添字付けられる．
+具体的には
+\[
+ (f_0,f_1,f_2,f_3)=(v^2,vw,w^2,w^2-v^2),\qquad
+ (g_0,g_1,g_2,g_3)=(u^2,uw,w^2,w^2-u^2)
+\]
+とし，$z^tC=(f_i,g_j)$ となる binary な持上げを取ればよい．
+全代表は一般階数四，原始核次数 $(1,3)$，adjugate の共通因子次数零を持つ．
+\end{proposition}
+\begin{proof}
+$P_u,P_v$ をそれぞれ一次形式 $u,v$ の次元 $(1,1)$ の表現とする．
+$Q=P_u\oplus P_v$ であり，両者は非同型，両方向の Hom は零である．
+また $\Hom(K,P_u)=\Hom(P_u,K)=0$ および $v$ に対する同じ消滅が成立する．
+従って
+\[
+ \End(Q)=\mathbb C\oplus\mathbb C,\qquad
+ \Hom(K,Q)=\Hom(Q,K)=0.
+\]
+拡大の上右 block を $C$ とし，$z^tC=(F,G)$ と置く．
+$C\mapsto C+KX+YQ$ による同値を取ると，
+\begin{equation}\label{eq:split-quotient-extension-pair}
+ \Ext^1(Q,K)\simeq
+ \operatorname{Sym}^2\langle v,w\rangle\oplus
+ \operatorname{Sym}^2\langle u,w\rangle,
+ \qquad [C]\longmapsto(f,g)=(F|_{u=0},G|_{v=0})
+\end{equation}
+を得る．$\End(K)=\mathbb C$ と Hom 消滅から
+\[
+ \End(M)=\{(\lambda,a,b):\lambda f=a f,\ \lambda g=b g\}.
+\]
+従って Schur 条件は $f\ne0$ かつ $g\ne0$ と同値である．
+商の自己同型を取ると二つの拡大 class を独立に scalar 倍できるため，
+固定商に対する Schur 拡大の同型類は $\mathbb P^2\times\mathbb P^2$ となる．
+
+商の determinant の支持は二直線 $u=0$，$v=0$ である．両直線を個別に保つ矢変換は
+\[
+ (u,v,w)\longmapsto(a u,b v,c w+\alpha u+\beta v),\qquad abc\ne0.
+\]
+$K$ の表示を戻した後の作用は，共通 scalar を除いて
+\begin{equation}\label{eq:split-quotient-affine-action}
+ f(v,w)\longmapsto f(bv,\beta v+cw),\qquad
+ g(u,w)\longmapsto g(au,\alpha u+cw)
+\end{equation}
+となる．実際 $K(Az)=\det(A)A^{-t}K(z)A^{-1}$，
+$Q(Az)=\operatorname{diag}(a,b)Q(z)$ を代入すればよい．
+第一の直線の節点以外の座標を $w/v$，第二のそれを $w/u$ と取ると，
+二つの affine 変換の slope と translation は
+\[
+ (c/b,\beta/b),\qquad(c/a,\alpha/a)
+\]
+である．この四つは独立に任意の値を取る：$c=1$ とした後に $a,b,\alpha,\beta$ を選べばよい．
+従って共通の変数 $w$ を用いていても，誘導作用は
+$\operatorname{Aff}_1\times\operatorname{Aff}_1$ 全体である．
+
+指定点を固定する $\operatorname{Aff}_1$ による非零 binary quadratic の射影軌道は四つである．
+零因子が指定点を重複度二で含む，重複度一で含む，指定点以外の二重点である，
+指定点を含まない相異なる二点である，という四つの場合で尽くされる．
+第一の直線では上記の $f_0,f_1,f_2,f_3$，第二では $g_0,g_1,g_2,g_3$ を代表に取れる．
+従って両直線を個別に保つ群では十六軌道である．
+残る矢変換は二直線の交換であり，$u\leftrightarrow v$ と商の二つの直和因子の交換が
+型の対 $(i,j)$ を $(j,i)$ へ移す．これ以外の同一視はないので，
+全群による軌道数は $4\cdot5/2=10$ となる．
+
+$\Hom(K,M)=\mathbb C$ なので $K$ の部分表現は内在的に一意であり，
+上の分類は拡大の表示だけでなく net 自体の分類に一致する．
+最後に，binary な持上げ $z^tC=(f,g)$ に対して
+\begin{equation}\label{eq:split-extension-adjugate}
+ \operatorname{adj}M
+ =\begin{pmatrix}u\\v\\w\\0\\0\end{pmatrix}
+  \begin{pmatrix}u^2v&uv^2&uvw&-vf&-ug\end{pmatrix}.
+\end{equation}
+これは非零で，最初の三成分の最大公約数は $uv$ である．
+$f\ne0$ は $u$ を含まないため $u\nmid vf$，
+$g\ne0$ は $v$ を含まないため $v\nmid ug$ である．
+従って五成分の最大公約数は一であり，核次数と共通因子次数の主張が従う．
+\end{proof}
+
+\begin{remark}[明示代表と検算]
+$f=a_0v^2+a_1vw+a_2w^2$，$g=b_0u^2+b_1uw+b_2w^2$ のとき
+\[
+ C(f,g)=\begin{pmatrix}0&b_0u+b_1w\\a_0v+a_1w&0\\a_2w&b_2w\end{pmatrix}
+\]
+を取れる．\nolinkurl{scripts/check_linear_kernel_extensions.py} は六次元拡大座標，
+式~\eqref{eq:split-quotient-affine-action} の全群に関する恒等式，
+$\operatorname{Aff}_1\times\operatorname{Aff}_1$ への全射，十六代表の
+$\operatorname{rank}\Theta=49$，十代表の式~\eqref{eq:split-extension-adjugate} と
+原始性を有理数上で照合する．この命題では各軌道の rigid Schur completion，
+AS completion の存在・不存在はまだ判定していない．
+\end{remark}
+
+
+\subsection{非分裂な交差二直線商と貼り合わされた二次式・三次式}
+\label{subsec:cross-conic-extension}
+
+この節でも第一 net 自体の軌道を扱い，completion の存在や AS 条件の十分性は主張しない．
+\[
+ Q=\begin{pmatrix}u&w\\0&v\end{pmatrix},\qquad
+ M_C=\begin{pmatrix}K&C\\0&Q\end{pmatrix},\qquad z=(u,v,w)^{\mathsf t}
+\]
+とする．$Q$ は射影平面の全点で零でなく，$uv=0$ 上の全点で階数一である．
+$\operatorname{End}(Q)=\mathbb C$ であり，一般の正則商に対する両向きの Hom の消滅から
+$\operatorname{Ext}^1(Q,K)$ は六次元である．
+
+\begin{proposition}[交差二直線上の明示的な拡大座標]
+\label{prop:cross-conic-glued-extension}
+$r=z^{\mathsf t}C=(r_1,r_2)$ と書き，
+\[
+ f(v,w)=r_1(0,v,w),\qquad
+ g(u,w)=\bigl(ur_2-wr_1\bigr)(u,0,w)
+\]
+と置く．これにより
+\begin{equation}\label{eq:cross-conic-extension-space}
+ \operatorname{Ext}^1(Q,K)\simeq
+ \{(f,g)\in\mathbb C[v,w]_2\oplus\mathbb C[u,w]_3:
+                         g(0,w)=-wf(0,w)\}
+\end{equation}
+という同型を得る．非零の組 $(f,g)$ は全て Schur な $M_C$ を与える．
+\end{proposition}
+\begin{proof}
+$C\mapsto r=z^{\mathsf t}C$ の核は $C=KX$ という六次元の空間である．
+残る gauge $YQ$ は，$z^{\mathsf t}Y=(a,b)$ として
+\[
+ (r_1,r_2)\longmapsto(r_1+ua,\ r_2+wa+vb),
+ \qquad a,b\in\mathbb C[u,v,w]_1
+\]
+を与える．従って $f,g$ は gauge 不変であり，表示した貼合せ条件を満たす．
+逆に $f=g=0$ なら $r_1=ua$ と書け，$u(r_2-wa)$ が $v$ で割れるから
+$r_2=wa+vb$ となる．よって核はちょうど gauge である．
+
+全射性は六係数の代表
+\begin{equation}\label{eq:cross-conic-canonical-extension}
+ C=\begin{pmatrix}
+ 0&b_0u+b_1w\\a_0v+a_1w&0\\a_2w&b_2w
+ \end{pmatrix}
+\end{equation}
+からも分かる．このとき
+\[
+ f=a_0v^2+a_1vw+a_2w^2,\qquad
+ g=b_0u^3+b_1u^2w+b_2uw^2-a_2w^3.
+\]
+$Q$ の三つの係数 $E_{00},E_{11},E_{01}$ の自己準同型方程式から
+$\operatorname{End}(Q)=\mathbb C$ である．従って両向きの Hom の消滅と一般の拡大の
+自己準同型の式により，$M_C$ が Schur であることは拡大 class が非零であることと同値になる．
+\end{proof}
+
+\begin{proposition}[全安定化群と projective 拡大への作用]
+\label{prop:cross-conic-stabilizer-action}
+$Q$ の arrow 安定化群は，
+\[
+ A(u,v,w)=(\alpha u,\beta v,\gamma u+\delta v+\varepsilon w),
+ \qquad\alpha\beta\varepsilon\ne0
+\]
+で尽くされる．非零拡大の projective 座標には
+\begin{equation}\label{eq:cross-conic-pair-action}
+ (f,g)\longmapsto
+ \bigl(\varepsilon f(\beta v,\delta v+\varepsilon w),
+          g(\alpha u,\gamma u+\varepsilon w)\bigr)
+\end{equation}
+として作用する．従ってこの商型を持つ全 Schur 第一 net の軌道は，
+式~\eqref{eq:cross-conic-extension-space} の非零 projective 空間に対する
+上の明示作用の軌道で尽くされる．scalar な $A$ は projective 空間に自明に作用する．
+\end{proposition}
+\begin{proof}
+$u=0$ は，制限された $Q$ が定数の共通右核を持つ唯一の直線であり，
+$v=0$ は定数の共通左核を持つ唯一の直線である．従って安定化群は両直線を
+それぞれ保ち，arrow 変換は表示した形でなければならない．
+逆に，任意の表示された $A$ に対し
+\[
+ X=\begin{pmatrix}\varepsilon/\alpha&-\gamma/\alpha\\0&1\end{pmatrix},
+ \qquad Y=\begin{pmatrix}\varepsilon&\delta\\0&\beta\end{pmatrix}
+\]
+と置けば $Q(Az)=YQ(z)X^{-1}$ である．また
+$A^{\mathsf t}K(Az)A=(\det A)K(z)$ である．
+$K$ 側の scalar を調整した projective 拡大作用は
+\[
+ C(z)\longmapsto\alpha A^{\mathsf t}C(Az)X
+\]
+としてよい．対応する二次式の行は
+$r'(z)=\alpha r(Az)X$ なので，その第一成分は
+$\varepsilon r_1(Az)$，第二成分は
+$-\gamma r_1(Az)+\alpha r_2(Az)$ となる．
+定義へ代入して式~\eqref{eq:cross-conic-pair-action} を得る．
+一般の Hom 消滅により $K$ 部分表現は同型で保たれるので，これ以外の同型同一視はない．
+\end{proof}
+
+\begin{proposition}[核の次数と交差二直線上の階数低下]
+\label{prop:cross-conic-rank-drop}
+非零の拡大 $(f,g)$ に対し，$f,g$ がともに非零なら原始核型は $(1,3,0)$ であり，
+四次 minor の階数低下スキームは $uv=0$ 上の長さ五の Cartier 因子である．
+二つの成分への次数はそれぞれ二，三であり，node における貼合せも保持される．
+$f=0$ なら共通 adjugate 因子は $u$，$g=0$ なら共通因子は $v$ であり，
+どちらも原始核型は $(1,2,1)$ となる．全ての場合で階数二以下の射影点は存在しない．
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:linear-kernel-net-block} と同じ block 余因子計算により
+\[
+ \operatorname{adj}M_C=
+ (u,v,w,0,0)^{\mathsf t}
+ \bigl(uvz^{\mathsf t},-vr_1,wr_1-ur_2\bigr).
+\]
+従って projective な階数低下 ideal sheaf は
+\[
+ (uv,vr_1,ur_2-wr_1)
+\]
+である．$u=0$ の上では最後の二成分が $f(v,w)(-v,w)$，$v=0$ の上では $(0,-g)$ になる．
+node の近くでは $w$ が可逆であり，
+$wvr_1=uvr_2-v(ur_2-wr_1)$ によりこの ideal は
+$(uv,ur_2-wr_1)$ に等しい．両制限が非零なら，この局所方程式は
+二直線の環で零因子ではないため Cartier 因子となる．
+二つの制限の次数は二と三なので，その長さは五である．
+node を通る場合も，貼り合わせた局所方程式を保つため重複構造を落としていない．
+
+adjugate の共通因子は $uv$ を割る．$f=0$ は $r_1$ が $u$ で割れることと同値であり，
+上の三次行全体が $u$ で割れる．非零拡大では同時に $g=0$ とはならないので，
+共通因子はちょうど $u$ である．$g=0$ の場合は同様にちょうど $v$ である．
+両制限が非零なら共通因子は定数である．これから核の次数を得る．
+$K$ の階数は二，$Q$ の階数は射影平面の全点で少なくとも一なので，
+$M_C$ の階数は三以上である．
+\end{proof}
+
+\begin{corollary}[交差二直線商の全軌道]
+\label{cor:cross-conic-all-orbit-strata}
+非分裂な交差二直線商の全 Schur 第一 net は，十八のパラメータを持たない軌道と
+二つの一変数族で尽くされる．具体的な代表は以下の通りである．
+
+$a_2\ne0$ の部分では，次の二つと三つの選択の全ての組を取る：
+\[
+ f\in\{w^2,\ w(w-v)\},\qquad
+ g\in\{-w^3,\ -w^2(w-u),\ -w(w-u)(w-\lambda u)\}.
+\]
+第三の選択では $\lambda\notin\{0,1\}$ とし，
+$\lambda\mapsto1-\lambda$，$\lambda\mapsto1/\lambda$ が生成する $S_3$ 作用で同一視する．
+この部分は四つのパラメータを持たない軌道と二つの一変数族を与える．
+
+$a_2=0$ の部分では
+\[
+ f\in\{0,v^2,vw\},\qquad
+ g\in\{0,u^3,u^2w,uw^2,uw(w-u)\}
+\]
+の全ての組から $(0,0)$ を除く．これら十四組は互いに異なる軌道である．
+\end{corollary}
+\begin{proof}
+$f$ の $w^2$ 係数と $g$ の $w^3$ 係数は互いに符号が逆であり，
+式~\eqref{eq:cross-conic-pair-action} では共に $\varepsilon^3$ 倍される．
+従ってその係数が零であるか否かは軌道不変である．
+
+非零の場合には projective scalar で係数を $(1,-1)$ に正規化する．
+$x=w/v$，$y=w/u$ を用いると，残る作用は二つの変数の独立な affine 変換と，
+最高係数を保つ正規化である．二次式の根は一点または二点であり，それぞれ零または
+零，一へ移せる．三次式では三重根，二重根と単純根，三つの異なる根の三型を考える．
+最初の二型には自由な係数は残らず，第三の型は零，一，$\lambda$ という三点配置となる．
+三点の順序を忘れることが表示した $S_3$ 同一視を与える．
+
+係数が零の場合には $f=v\ell(v,w)$，$g=up(u,w)$ であり，
+$\deg\ell=1$，$\deg p=2$ である．$x$ に関する多項式 $f(1,x)$ は零，非零定数，一次式の
+三型であり，$y$ に関する $g(1,y)$ は零，非零定数，一次式，重根を持つ二次式，
+異なる二根を持つ二次式の五型となる．独立な affine 変換で表示した形に移せる．
+両方が非零の場合の相対振幅も残らない．実際，$\beta$ の変更は $g$ に作用せず，
+$f=v^2$ ではその振幅を $\beta^2$ 倍し，$f=vw$ では $\beta$ 倍する．
+複素数上では任意の非零振幅を消せる．片方が零の場合は全体の projective scalar でよい．
+各表示の次数と根の重複度は affine 変換で保たれるので，異なる表示は同一視されない．
+ここでパラメータを持たない軌道とは，位相的に孤立した点という意味ではない．
+\end{proof}
+
+この結果は非分裂な交差二直線商の第一 net を明示された六次元空間と群作用へ帰着する．
+各第一 net の全 completion と AS/noetherian 性の認識は，依然として別の問題である．
+
+
+\subsection{滑らかな二次曲線を商に持つ第一 net と二元五次式}
+\label{subsec:smooth-conic-first-net}
+
+ここでは第一 net 自体を分類する．第二 net の completion の存在や
+AS/Koszul 条件の十分性は，この節の結論には含めない．
+$z=(u,v,w)^{\mathsf t}$ とし，
+\[
+ K(z)=\begin{pmatrix}0&-w&v\\w&0&-u\\-v&u&0\end{pmatrix},
+ \qquad Q(z)=\begin{pmatrix}u&v\\w&-u\end{pmatrix},
+ \qquad \Delta(z)=\det Q=-u^2-vw
+\]
+と置く．$\Delta=0$ は滑らかな二次曲線である．
+
+補題~\ref{lem:linear-kernel-extension-space} の六次元拡大商を用いる．
+
+\begin{theorem}[滑らかな二次曲線商の拡大と二元五次式]
+\label{thm:smooth-conic-binary-quintic}
+上の滑らかな二次曲線の代表 $Q$ に対し，
+\[
+ q(s,t)=(st,s^2,-t^2)^{\mathsf t},\qquad k(s,t)=(s,-t)^{\mathsf t}
+\]
+と置く．写像
+\begin{equation}\label{eq:smooth-conic-quintic-map}
+ C\longmapsto F_C(s,t)=q(s,t)^{\mathsf t}C(q(s,t))k(s,t)
+\end{equation}
+は同型
+\[
+ \operatorname{Ext}^1(Q,K)\simeq\mathbb C[s,t]_5
+\]
+を誘導する．この同型は，座標変更を右作用として書いた二次曲線の安定化群 $\SL_2$ の作用と整合し，右辺の作用は
+$F(s,t)\mapsto F(g(s,t)^{\mathsf t})$ である．特に拡大空間は二元五次式の既約六次元表現である．
+
+また $M_C$ が Schur であるための必要十分条件は $F_C\ne0$ である．
+線型原始右核を持ち，二次元商の determinant が滑らかな二次曲線である
+全ての Schur 第一 net の基底変換による同型類は
+\[
+ \mathbb P(\mathbb C[s,t]_5)/\operatorname{PGL}_2
+\]
+の幾何学的軌道で尽くされる．これは全ての非零五次式を含む軌道集合の記述であり，
+GIT 半安定部分だけに制限した商ではない．
+\end{theorem}
+\begin{proof}
+$K(q)q=0$，$q^{\mathsf t}K(q)=0$ であり，
+\[
+ Q(q)=\begin{pmatrix}s\\-t\end{pmatrix}\begin{pmatrix}t&s\end{pmatrix}
+\]
+なので $Q(q)k=0$ である．従って式~\eqref{eq:smooth-conic-quintic-map} は gauge
+$KX+YQ$ を零にする．任意の係数 $b_0,\ldots,b_5$ に対し
+\begin{equation}\label{eq:smooth-conic-six-coefficient-normal-form}
+ C_b=\begin{pmatrix}
+ b_1v+b_2u&0\\b_0v&0\\-b_3u+b_4w&-b_5w
+ \end{pmatrix}
+\end{equation}
+を取ると
+\[
+ F_{C_b}=\sum_{j=0}^5 b_j s^{5-j}t^j
+\]
+となる．よって全射であり，両辺が六次元なので同型である．
+
+作用を具体的に確認する．$g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\SL_2$ とし，
+\[
+ A_g=\begin{pmatrix}ad+bc&ac&-bd\\2ab&a^2&-b^2\\-2cd&-c^2&d^2\end{pmatrix},
+ \qquad R_g=\begin{pmatrix}a&-b\\-c&d\end{pmatrix}
+\]
+と置く．$q(g(s,t)^{\mathsf t})=A_gq(s,t)$，$k(g(s,t)^{\mathsf t})=R_gk(s,t)$ であり，
+\[
+ A_g^{\mathsf t}K(A_gz)A_g=K(z),\qquad
+ R_g^{-1}Q(A_gz)R_g=Q(z).
+\]
+従って第一 net の基底変換で誘導される拡大への作用は
+$C(z)\mapsto A_g^{\mathsf t}C(A_gz)R_g$ であり，その五次式は $F_C(g(s,t)^{\mathsf t})$ となる．
+対角 $g=\operatorname{diag}(\lambda,\lambda^{-1})$ の重みは
+$5,3,1,-1,-3,-5$ であり，二つの冪零生成元は $t\partial_s,s\partial_t$ として作用する．
+従ってこれが二元五次式の標準表現であることも直接分かる．
+
+$\operatorname{End}(K)=\operatorname{End}(Q)=\mathbb C$ である．
+前者は三つの交代係数行列の自己準同型方程式，後者は
+$Q_u=\operatorname{diag}(1,-1),Q_v=E_{01},Q_w=E_{10}$ の方程式から直接従う．
+両向きの Hom の消滅により，拡大の自己準同型は $K$ を保ち，
+\[
+ \operatorname{End}(M_C)
+ \simeq\{(\alpha,\beta)\in\mathbb C^2:
+                     \alpha[C]=\beta[C]\}
+\]
+となる．従って $[C]\ne0$ なら Schur，$[C]=0$ なら分裂射影が非 scalar である．
+
+最後に全第一 net の軌道を確認する．滑らかな determinant を持つ $Q$ の三つの係数は
+一次独立であり，$\operatorname{Mat}_2$ の三次元部分空間を張る．
+determinant の非退化な極化に関し，この部分空間の直交補は非等方的な一次元空間である．
+その生成元は可逆なので，左右の基底変換により直交補を $\mathbb CI_2$ へ移せる．
+従って係数空間は trace 零行列の空間となり，arrow の基底変換で表示された $Q$ に一致する．
+原始線型核から定まる $K$ 部分表現は内在的なので，第一 net の同型はこの部分表現を保つ．
+$K,Q$ を固定した残余同型は gauge と二つの scalar であり，非零拡大を projectivize する．
+arrow 側の残余射影群は滑らかな二次曲線の全自己同型群 $\operatorname{PGL}_2$ である．
+その作用は上で計算したものであり，$g=-I$ の作用も拡大の scalar 倍に吸収される．
+よって表示された全軌道集合を得る．
+\end{proof}
+
+\begin{proposition}[原始核の次数と階数低下因子]
+\label{prop:smooth-conic-quintic-rank-drop}
+$F_C\ne0$ とする．$M_C$ の原始左右核の次数は $(1,3)$，adjugate の共通因子は定数である．
+また $\mathbb P^2$ 上の四次 minor が定める階数三以下の部分スキームは，
+二次曲線 $\Delta=0\simeq\mathbb P^1$ 上の有効因子 $\operatorname{div}(F_C)$ に等しい．
+その長さは五であり，重複根の重複度も保持する．この因子の外では階数四，
+その台上では階数三であって，階数二以下の点は存在しない．
+\end{proposition}
+\begin{proof}
+$r=(u,v,w,0,0)^{\mathsf t}$ および三次式の行
+\[
+ \ell=\bigl(\Delta z^{\mathsf t},-z^{\mathsf t}C\operatorname{adj}Q\bigr)
+\]
+について，block 行列の余因子を計算すると
+\begin{equation}\label{eq:smooth-conic-adjugate-factorization}
+ \operatorname{adj}M_C=r\ell
+\end{equation}
+となる．$\ell$ の共通因子は $\Delta$ を割る．$\Delta$ は既約なので，
+非定数の共通因子があれば $\Delta$ 自身であるが，二次曲線上では
+\[
+ \bigl(-z^{\mathsf t}C\operatorname{adj}Q\bigr)\big|_{q(s,t)}
+ =F_C(s,t)(t,s)
+\]
+となり，これは $F_C\ne0$ に反する．よって $\ell$ は原始的であり，核の次数と共通因子を得る．
+
+射影平面では $u,v,w$ に共通零点がないため，式~\eqref{eq:smooth-conic-adjugate-factorization} の
+全成分が生成する ideal sheaf は $\ell$ の成分の ideal sheaf に等しい．
+その最初の三成分 $\Delta u,\Delta v,\Delta w$ は $\Delta$ の ideal sheaf を生成する．
+従って階数低下スキームは二次曲線内にあり，その上では $(t,s)$ に共通零点がないので
+残る二成分が定める ideal は $F_C$ の principal ideal である．
+これは長さ五の因子である．$K$ は全射影点で階数二，二次曲線上の $Q$ は階数一なので，
+$M_C$ の階数は常に三以上である．残る階数の主張も従う．
+\end{proof}
+
+\begin{corollary}[五次式の全重複型による第一 net の標準形]
+\label{cor:smooth-conic-quintic-orbit-strata}
+滑らかな二次曲線商の全 Schur 第一 net は，次の五つのパラメータを持たない軌道，
+一つの一変数族，および一つの二変数族によって尽くされる：
+\[
+\begin{array}{c|l}
+\text{根の重複度}&F(s,t)\\\hline
+(5)&s^5\\
+(4,1)&s^4t\\
+(3,2)&s^3t^2\\
+(3,1,1)&s^3t(s-t)\\
+(2,2,1)&s^2t^2(s-t)\\
+(2,1,1,1)&s^2t(t-s)(t-\lambda s)\\
+(1,1,1,1,1)&st(t-s)(t-\lambda s)(t-\mu s).
+\end{array}
+\]
+射影直線の affine 座標を $t/s$ とする．一変数族では $\lambda\notin\{0,1\}$ を，生成元
+$\lambda\mapsto1-\lambda$，$\lambda\mapsto1/\lambda$ が与える $S_3$ 作用で同一視する．
+二変数族では $\lambda,\mu\notin\{0,1\}$，$\lambda\ne\mu$ とし，
+五点集合 $\{\infty,0,1,\lambda,\mu\}$ が $\operatorname{PGL}_2$ で同値となる場合に同一視する．
+後者は順序付き五点を正規化した二変数空間上の有限な $S_5$ 同一視である．
+\end{corollary}
+\begin{proof}
+五次式の重複度の分割は表の七つである．三点以下の異なる根は $\operatorname{PGL}_2$ の
+三重推移性により正規化できる．四点の型では重複根を無限遠へ送り，残る三点のうち
+二点を零，一に送る．三つの単純根の置換が表示した $S_3$ 作用を与える．
+五点の型では三点を無限遠，零，一に送る．順序を忘れる有限同一視を課せばよい．
+これは第一 net の軌道の全列挙であり，いずれの軌道にも AS 性を付与する主張ではない．
+また，パラメータを持たない軌道が他の族の閉包に入る可能性も排除しない．
+\end{proof}
+
+以上により，この第一 net の枝は五点因子の幾何へ完全に帰着する．
+未解決なのは各非零 $F_C$ に対する第二 net の全 rigid Schur completion と，
+その AS/noetherian 認識である．この帰着の新規性の文献上の最終確認は未了である．
+
+
+\begin{proposition}[五点因子の ideal sheaf による表示]
+\label{prop:smooth-conic-five-point-sheaf}
+滑らかな conic 商と非零拡大 $F_C$ に対し，$Z=\operatorname{div}(F_C)$ と置く．
+このとき射影平面上で
+\[
+ \operatorname{coker}\bigl(M_C:\mathcal O(-1)^5\to\mathcal O^5\bigr)
+ \simeq\mathcal I_Z(3)
+\]
+であり，完全列
+\[
+ 0\longrightarrow\mathcal O(-2)\longrightarrow\mathcal O(-1)^5
+  \xrightarrow{M_C}\mathcal O^5\longrightarrow\mathcal I_Z(3)\longrightarrow0
+\]
+を持つ．$q:\mathbb P^1\xrightarrow{\sim}\{\Delta=0\}\hookrightarrow\mathbb P^2$ とすれば，
+これに対応する拡大は
+\[
+ 0\longrightarrow\mathcal O(1)\longrightarrow\mathcal I_Z(3)
+  \longrightarrow q_*\mathcal O_{\mathbb P^1}(1)\longrightarrow0
+\]
+である．右端の次数一は $\mathbb P^1$ 上の次数であり，
+$q^*\mathcal O_{\mathbb P^2}(1)=\mathcal O_{\mathbb P^1}(2)$ と区別する．
+\end{proposition}
+\begin{proof}
+$K$ の Koszul 完全列の余核は $\mathcal O(1)$ であり，
+$Q:\mathcal O(-1)^2\to\mathcal O^2$ は単射である．後者の余核は
+滑らかな conic 上の線束で，Hilbert 多項式 $2t+2$ から
+$q_*\mathcal O_{\mathbb P^1}(1)$ となる．block 表示に蛇の補題を適用すると，
+$\mathcal F=\operatorname{coker}M_C$ はこの二つの層の拡大となる．
+商の二項表示に $\operatorname{Hom}(-,\mathcal O(1))$ を適用すれば，その拡大空間は
+$P_2^{\oplus2}/P_1^{\oplus2}Q$ であり，補題~\ref{lem:linear-kernel-extension-space} と同じ商である．
+局所的に conic を $d=0$，拡大 class を $g\bmod d$ とすれば，
+$\mathcal F$ の表示は一関係 $d e_2=g e_1$ となる．
+$F_C\ne0$ により $g\bmod d$ は曲線上で恒等零でないので，
+$(e_1,e_2)\mapsto(d,g)$ はこの加群を ideal $(d,g)$ と同型にする．
+従って $\mathcal F$ は階数一の torsion-free 層で，その非自由部分の scheme は
+命題~\ref{prop:smooth-conic-quintic-rank-drop} の $Z$ である．
+また block 表示から $c_1(\mathcal F)=3H$ なので，
+$\mathcal F^{**}=\mathcal O(3)$，$\mathcal F=\mathcal I_Z(3)$ を得る．
+元の kernel は $\mathcal O(-2)$ なので表示された四項完全列も従う．
+\end{proof}
+
+\subsection{線型核層の全分類と残る completion 問題}
+
+\begin{theorem}[線型原始右核を持つ全 Schur 第一 net]
+\label{thm:linear-kernel-first-net-classification}
+複素数上の三矢 $5\times5$ Schur net で，一般階数四，原始右核の次数が一であるものを，
+source，target，三つの矢の定数基底変換で割る．その全同型類は，
+四十三個のパラメータを持たない型，三つの一変数族，一つの二変数族によって尽くされる．
+各族の有限同一視は上記の標準形に記載した通りである．内訳は
+\[
+\begin{array}{c|r|r|r|c}
+ Q\text{ の型}&\text{パラメータなし}&\text{一変数族}&\text{二変数族}
+ & (a,b,c)\\\hline
+ \text{scalar}&2&0&0&(1,2,1)\\
+ \text{Jordan}&8&0&0&(1,3,0)\\
+ \text{分裂する二直線}&10&0&0&(1,3,0)\\
+ \text{非分裂の二直線}&18&2&0&(1,2,1)\text{ または }(1,3,0)\\
+ \text{滑らかな conic}&5&1&1&(1,3,0)\\\hline
+ \text{計}&43&3&1&
+\end{array}
+\]
+である．特に $(1,2,1)$ は八軌道に限られ，残る $(1,3,0)$ は三十五個の
+パラメータを持たない型，三つの一変数族，一つの二変数族からなる．
+転置によって，原始左核の次数が一である場合も同じ標準形から得られる．
+\end{theorem}
+\begin{proof}
+命題~\ref{prop:linear-kernel-net-block} の内在的な $3+2$ block と
+命題~\ref{prop:linear-kernel-five-quotients} の五商型が全対象を覆い，
+補題~\ref{lem:linear-kernel-extension-space} によって異なる商型は同一視されない．
+各型の軌道数と有限同一視は，命題~\ref{prop:scalar-quotient-two-orbits}，
+命題~\ref{prop:jordan-quotient-eight-orbits}，命題~\ref{prop:split-quotient-ten-orbits}，
+系~\ref{cor:cross-conic-all-orbit-strata}，系~\ref{cor:smooth-conic-quintic-orbit-strata} の通りである．
+核次数 $(1,2,1)$ は scalar 商の二型と，非分裂の二直線商のうち
+\[
+ (f,g)=(0,u^3),(0,u^2w),(0,uw^2),(0,uw(w-u)),
+       (v^2,0),(vw,0)
+\]
+の六型だけである．それ以外の核次数は全て $(1,3,0)$ なので，表と合計を得る．
+転置は Schur 性と同型を保ち，左右の核次数を交換する．
+\end{proof}
+
+\begin{corollary}[線型核を持つ AS 第一 net の候補]
+\label{cor:linear-kernel-as-candidate-list}
+線型原始右核を持つ AS 第一 net は，scalar 商の二型を除いた
+四十一個のパラメータを持たない型，三つの一変数族，一つの二変数族のいずれかである．
+特に $(1,2,1)$ の候補は，上の非分裂二直線商の六型に限られる．
+これは候補の完全な被覆であり，残る全型に AS completion が存在するという意味ではない．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:scalar-quotient-no-rigid-completion} により，scalar 商の二型には
+rigid Schur completion が存在しない．AS completion はこの必要条件を満たすので，
+それらを前の定理の一覧から除けばよい．
+\end{proof}
+
+ここで有限個の型とは軌道の代表が自由パラメータを持たないという意味であり，
+他の族の閉包から位相的に孤立しているとは限らない．また本定理は第一 net の軌道集合の分類である．
+第二 net の全 completion，AS/noetherian 性，各代数の添字付き同型類までの完全分類は残る．
+まず六つの $(1,2,1)$ 型で安定化導分の持上げを用い，次いで $(1,3,0)$ の有限型と
+一・二変数族で，以下の block 条件および両方向の剛性を課す．
+
+
+\subsection{任意の二次元商に対する block 条件と拡大接空間}
+
+$K(z)$ を三次元の標準交代 net とし，
+\[
+ M(z)=\begin{pmatrix}K(z)&C(z)\\0&Q(z)\end{pmatrix},
+ \qquad C\in\operatorname{Mat}_{3,2}(\mathbb C[z]_1),
+ \qquad Q\in\operatorname{Mat}_{2,2}(\mathbb C[z]_1),\quad\det Q\ne0
+\]
+と置く．第二 net $N=(N_0,N_1,N_2)$ による係数の評価を
+$K_N=\sum K_j\otimes N_j$，$Q_N=\sum Q_j\otimes N_j$，
+$C_N=\sum C_j\otimes N_j$ と書く．ここでは未知の $Q$ に追加の安定化群を仮定しない．
+
+\begin{lemma}[block incidence の正確な階数式]
+\label{lem:linear-kernel-incidence-block-ranks}
+\[
+ \kappa=\dim\ker K_N,\qquad \beta=\dim\ker Q_N,
+ \qquad
+ \delta_C:\ker Q_N\longrightarrow\operatorname{coker}K_N,
+ \quad x\longmapsto[C_Nx]
+\]
+とし，$\gamma=\operatorname{rank}\delta_C$ と置く．このとき
+\[
+ \operatorname{rank}\Phi(M,N)
+     =\operatorname{rank}K_N+\operatorname{rank}Q_N+\gamma.
+\]
+従って $\operatorname{rank}\Phi=18$ は
+\begin{equation}\label{eq:linear-kernel-incidence-coranks}
+ \kappa+\beta-\gamma=7
+\end{equation}
+と同値である．さらに $\det N\ne0$ かつ $N$ が Schur なら，
+可逆な係数を単位行列にした表示 $N=(I,A,B)$ に対して
+\[
+ \kappa=5-\operatorname{rank}[A,B]\le4,
+ \qquad
+ \operatorname{rank}Q_N+\gamma=8-\operatorname{rank}[A,B].
+\]
+特に $\operatorname{rank}Q_N\le7$ が必要である．
+\end{lemma}
+\begin{proof}
+block 三角行列の核と余核の間に完全列
+\[
+\begin{split}
+0\longrightarrow\ker K_N\longrightarrow\ker\Phi
+ \longrightarrow\ker Q_N\xrightarrow{\delta_C}\operatorname{coker}K_N
+ \longrightarrow\operatorname{coker}\Phi
+ \longrightarrow\operatorname{coker}Q_N\longrightarrow0
+\end{split}
+\]
+がある．次元を数えれば最初の二式を得る．可逆な線型結合が存在する場合，
+矢空間と二頂点の基底変換によって $N=(I,A,B)$ としてよい．
+$K_N$ は Koszul flattening なのでその階数はこの操作で保たれ，
+\[
+ K_N(x,y,z)^t=0
+ \quad\Longleftrightarrow\quad
+ y=Ax,\ z=Bx,\ [A,B]x=0.
+\]
+よって $\operatorname{rank}K_N=10+\operatorname{rank}[A,B]$ である．
+$[A,B]=0$ は $N$ の Schur 性に反する．
+\end{proof}
+
+\begin{proposition}[拡大の接空間が測る第一 net 方向の剛性]
+\label{prop:linear-kernel-extension-tangent-obstruction}
+$M$ が Schur で $\operatorname{rank}\Phi(M,N)=18$ とする．
+$e=\dim\operatorname{End}_{\operatorname{Kr}_3}(Q)$ と置くと，$e\in\{1,2,4\}$ である．
+拡大空間
+\[
+ \mathcal E=\operatorname{Ext}^1_{\operatorname{Kr}_3}(Q,K)
+  =\operatorname{Mat}_{3,2}(\mathbb C[z]_1)\big/
+      \{KU+VQ:U,V\in\operatorname{Mat}_{3,2}(\mathbb C)\}
+\]
+は六次元である．$K,Q,N$ を固定したときの normal map を
+\[
+ d\delta_C:\mathcal E\longrightarrow
+     \operatorname{Hom}(\ker\delta_C,\operatorname{coker}\delta_C)
+\]
+とすると，第一 net 方向の有限変形空間に自然な単射
+\[
+ \ker(d\delta_C)\big/
+ T_{[C]}\bigl((\operatorname{Aut}K\times\operatorname{Aut}Q)\cdot[C]\bigr)
+ \lhook\joinrel\longrightarrow\ker\Psi_M/\operatorname{im}\Theta_M
+\]
+がある．分母の軌道接空間は $e$ 次元である．従って
+\begin{equation}\label{eq:linear-kernel-extension-tangent-bound}
+ 26-\operatorname{rank}\Psi_M
+       \ge6-\operatorname{rank}(d\delta_C)-e.
+\end{equation}
+特に $M$ 方向でも相対剛性 $\operatorname{rank}\Psi_M=26$ を課すなら
+\[
+ \operatorname{rank}(d\delta_C)=6-e,
+ \qquad (7-\kappa)(7-\beta)\ge6-e.
+\]
+この条件は第二 net 方向だけの $\operatorname{rank}\Psi_N=26$ からは主張しない．
+\end{proposition}
+\begin{proof}
+まず $\operatorname{Hom}(K,Q)=\operatorname{Hom}(Q,K)=0$ である．
+前者について $YK=QX$ に右から $z$ を掛けると $QXz=0$ であり，
+$\det Q\ne0$ から定数行列 $X=0$，さらに $Y=0$ となる．
+後者は $YQ=KX$ に左から $z^t$ を掛けて同様に従う．
+従って $KU+VQ=0$ を満たす定数 $U,V$ は零であり，
+拡大商の次元は $18-12=6$ である．$\operatorname{End}K=\mathbb C$ と
+$\operatorname{End}M=\mathbb C$ から，拡大 class の軌道次元は
+$(1+e)-1=e$ となる．$Q$ の可逆係数を単位行列にすると，その自己準同型は
+二つの $2\times2$ 行列の共通中心化代数であるから $e\in\{1,2,4\}$ である．
+
+$K_N,Q_N$ は固定されているので，incidence の階数一定条件の微分は，
+接合写像 $\delta_C$ の階数一定条件の微分に等しい．その normal map は表示した
+$d\delta_C$ であり，基底変換 $C\mapsto C+KU+VQ$ 上では零になる．
+全 $M$ の基底変換によって自明になる拡大の一次変形は，上記の拡大軌道に限られる．
+実際，無限小基底変換を $\dot M=LM-MR$ と書き，$L,R$ を $3+2$ の block に分ける．
+下左 block が零であることは $L_{21}K=QR_{21}$ であり，
+$\operatorname{Hom}(K,Q)=0$ から $L_{21}=R_{21}=0$ となる．
+上左 block の比較から $L_{11}=R_{11}=\lambda I_3$，下右 block の比較から
+$(R_{22},L_{22})\in\operatorname{End}(Q)$ を得る．上右 block の変形は
+$\lambda C-CR_{22}+L_{12}Q-KR_{12}$ だから，gauge を除くと拡大 class の軌道接空間そのものである．
+従って表示された単射を得る．
+
+$M$ が Schur なので，$\Theta_M$ の階数は $49$ であり，右辺の変形空間の次元は
+$75-\operatorname{rank}\Psi_M-49=26-\operatorname{rank}\Psi_M$ である．
+これが式~\eqref{eq:linear-kernel-extension-tangent-bound} を与える．
+最後に式~\eqref{eq:linear-kernel-incidence-coranks} から
+\[
+ \dim\ker\delta_C=\beta-\gamma=7-\kappa,
+ \qquad\dim\operatorname{coker}\delta_C=\kappa-\gamma=7-\beta
+\]
+となる．
+\end{proof}
+
+例えば $\kappa=0$ または $\beta=7$ ならば，第一 net 方向の剛性は成立しない．
+また $\gamma=0$ の場合には $d\delta_C$ は六変数の線型写像そのものであり，
+その核が $e$ 次元より大きければ，その枝の全ての Schur 拡大で第一方向の剛性を失う．
+これは任意の $Q$ の不存在を主張するものではなく，両方向の判定を短くする有限条件である．
+
+\subsection{滑らかな商と rank 一摂動の開枝}
+
+以下では $z=(u,v,w)$ とし，
+\[
+ K=\begin{pmatrix}0&-w&v\\w&0&-u\\-v&u&0\end{pmatrix},
+ \qquad Q=\begin{pmatrix}u&v\\w&-u\end{pmatrix}
+\]
+とする．$N=(I,A,B)$ に対して
+\[
+ Q_N=\begin{pmatrix}I&A\\B&-I\end{pmatrix},
+ \qquad\operatorname{rank}Q_N=5+\operatorname{rank}(I+BA).
+\]
+従って $c=\operatorname{rank}[A,B]$ と書けば，rank 十八の必要十分条件は
+\[
+ \operatorname{rank}(I+BA)+\gamma=3-c
+\]
+となる．次の補題は，この式を満たす有力な rank 一摂動の開枝を全て除く．
+
+\begin{proposition}[相異なる五固有値を持つ rank 一摂動の排除]
+\label{prop:smooth-quotient-rankone-open-exclusion}
+$A=\operatorname{diag}(a_1,\ldots,a_5)$ とし，$a_i$ は相異なる非零複素数とする．
+$r,s\in\mathbb C^5$ の全成分が非零であるとき
+\[
+ B=(-I+rs^t)A^{-1},\qquad N=(I,A,B)
+\]
+と置く．この $N$ は Schur である．しかし
+$\operatorname{rank}\Phi(\left(\begin{smallmatrix}K&C\\0&Q\end{smallmatrix}\right),N)=18$
+を満たす $C$ は全て $C=KU+VQ$ と書ける．従ってこの枝では
+第一 net は $K\oplus Q$ に分裂し，Schur completion は存在しない．
+この結論には相対剛性を仮定しない．
+\end{proposition}
+\begin{proof}
+第二 net の二頂点で同じ対角基底変換を施すことにより，$r=\mathbf1=(1,\ldots,1)^t$
+とできる．この操作で $A$ は変わらず，$s_i$ は $r_i s_i$ に置き換わるので全て非零のままである．
+$A$ と可換な行列は対角であり，$B$ の全ての非対角成分が非零だから，
+両方と可換な対角行列は scalar である．これで $N$ の Schur 性を得る．
+\[
+ [A,B]=A\mathbf1s^tA^{-1}-\mathbf1s^t
+\]
+の階数は二であり，$\operatorname{rank}(I+BA)=1$ である．従って
+$\operatorname{rank}K_N=12$，$\operatorname{rank}Q_N=6$ であり，rank 十八は
+$\delta_C=0$ と同値になる．
+
+$\mathbf a=(a_1,\ldots,a_5)^t$ と置く．$K_N$ の左核は
+\[
+ (p,pA,pB)=(p,pA,-pA^{-1}),
+ \qquad p\mathbf1=p\mathbf a=0
+\]
+であり，$Q_N$ の右核は $(-Ay,y)^t$，$s^ty=0$ である．
+$C$ の成分を
+\[
+ C_{i0}=\alpha_i u+\beta_i v+\gamma_iw,
+ \quad C_{i1}=\eta_i u+\epsilon_i v+\zeta_iw\quad(0\le i\le2)
+\]
+と書き，$d_0(x)=1,d_1(x)=x,d_2(x)=-x^{-1}$ および
+\[
+ F(x)=\sum_{i=0}^2d_i(x)
+  \bigl((\gamma_i+\eta_i)+(\epsilon_i-\alpha_i)x-\beta_i x^2-\zeta_i x^{-1}\bigr),
+ \qquad t=\zeta_2
+\]
+を定める．$F$ は $x^{-2},x^{-1},1,x,x^2,x^3$ の線型結合であり，
+$x^{-2}$ の係数は $t$ である．直接代入すると
+\[
+ (p,pA,pB)C_N\binom{-Ay}{y}
+   =p\bigl(F(A)-tA^{-1}\mathbf1s^tA^{-1}\bigr)y.
+\]
+また $C\mapsto F$ は六次元の Laurent 多項式空間への全射で，
+$KU+VQ$ 上では零となる．例えば $-vE_{10},-vE_{00},vE_{01},wE_{00},-wE_{01},wE_{21}$
+の像は順に $x^3,x^2,x,1,x^{-1},x^{-2}$ である．gauge 空間は十二次元なので，
+その核は正確にこの gauge 空間である．
+
+ここで全ての $s_i\ne0$ を使い，$z_i=s_i y_i$，
+$g_i=F(a_i)/s_i$，$\mathbf w=(a_1^{-1},\ldots,a_5^{-1})^t$ と置く．
+rank 条件は
+\begin{equation}\label{eq:smooth-rankone-weighted-bilinear}
+ p\bigl(\operatorname{diag}(g)-t\mathbf w\mathbf w^t\bigr)z=0
+ \quad\text{for all }p\mathbf1=p\mathbf a=0,\quad\mathbf1^tz=0
+\end{equation}
+となる．この可逆な係数変換によって対称双線型形式を得ており，
+最初から $s=\mathbf1$ と仮定してはいない．
+
+対称性により，式~\eqref{eq:smooth-rankone-weighted-bilinear} の行列は
+ある $c\in\mathbb C$，$b\in\mathbb C^5$ を使って
+\[
+ \operatorname{diag}(g)-t\mathbf w\mathbf w^t
+      =c\mathbf a\mathbf a^t+\mathbf1b^t+b\mathbf1^t
+\]
+と書ける．実際，$\mathbf1^\perp$ 上の制限は
+$\langle\mathbf1,\mathbf a\rangle^\perp$ を radical に持つので，一次元の商上の形式である．
+従って非対角成分は
+\[
+ -\frac{t}{a_i a_j}=c a_i a_j+b_i+b_j\qquad(i\ne j)
+\]
+を満たす．四つの相異なる添字について交差差を取ると
+\[
+ c=-\frac{t}{a_i a_j a_k a_l}
+\]
+を得る．五つの $a_i$ は相異なるので，四つ組を二通り選ぶと $t=c=0$ となる．
+すると $b_i+b_j=0$ ($i\ne j$) から $b=0$，従って $g=0$ を得る．
+$F(a_i)=0$ が五点で成立し，さらに $x^2F(x)$ は次数五以下で定数項も零である．
+五点は非零だから $F=0$ であり，$C$ は gauge 空間に属する．
+\end{proof}
+
+この命題が扱わないものには，$A$ が特異または非半単純の場合，固有値が重複する場合，
+$r,s$ の零成分を含む場合，$\operatorname{rank}(I+BA)=2$ の場合，および $\det N=0$ の枝がある．
+特に，線型原始核を持つ全第一 net の AS completion 不存在を主張する結果ではない．
+
+\begin{example}[rank 十八と両 Schur 条件を満たす非二次点]
+\label{ex:linear-kernel-full-incidence-nonquadratic}
+上の限界を示すため，$A=\operatorname{diag}(1,2,3,4,5)$ とし，
+$R_{ij}=(a_i-a_j)^{-1}$ を $i=1,2$，$j=3,4,5$ で定め，その他の成分を零とする．
+$B=(-I+R)A^{-1}$，$N=(I,A,B)$ と置き，
+\[
+ C=\begin{pmatrix}
+ \frac{17}{24}u-\frac18v+\frac{15}{8}w&\frac{137}{60}w\\
+ \frac1{120}v&0\\0&w
+ \end{pmatrix}
+\]
+を取る．このとき有理数上の正確な階数は
+\[
+\begin{aligned}
+ \operatorname{rank}[A,B]=1,\quad\operatorname{rank}(I+BA)=2,
+ &\quad\operatorname{rank}\Phi=18,\\
+ \operatorname{rank}\Theta_M=\operatorname{rank}\Theta_N=49,
+ &\quad\operatorname{rank}\Psi_N=24,\quad\operatorname{rank}\Psi_M=18.
+\end{aligned}
+\]
+である．従って rank 十八と両 Schur 条件だけによる普遍排除は成り立たない．
+この例の一因子支持は $(5,3,5,7)$，隣接支持は $(5,10,5,10)$ であり，
+full incidence に属する．第一 net の原始核次数型は $(1,3,0)$ である．
+対応する二元五次式は
+\[
+ F_C(s,t)=\frac1{120}\prod_{j=1}^5(s-jt)
+\]
+である．従って五点が相異なる部分にも，rank 十八と両 Schur 条件を満たす点は存在する．
+一方，巡回次数三の交差次元は $(7,5,4,5)$ となり，二次 Frobenius 条件を失う．
+従ってこの例は，二次性に両剛性を加えた条件への反例ではない．
+以上の有限恒等式と階数は \nolinkurl{scripts/check_linear_kernel_incidence.py} で再現する．
+\end{example}

@@ -1,6 +1,6 @@
 # nc-v5：文献と適用範囲
 
-2026-12-05 / v0.10。一次資料の確認日：2026-12-05。
+2026-12-05 / v0.11。一次資料の確認日：2026-12-05。
 
 本ノートは書誌、参照箇所、適用条件、実際の確認範囲を管理する。証明は `papers/nc-v5.tex` とその分割原稿、研究の優先順位は `00_research_plan.md` を正本とする。「本文確認済み」は使用する定理の記述と仮定を確認したことを意味し、原典の全証明を独立に再証明したことや形式証明器による検証を意味しない。
 
@@ -266,6 +266,10 @@ M. D. Atkinson, *Primitive spaces of matrices of bounded rank. II*, 同誌 **34*
 
 `prop:scalar-quotient-two-orbits` は、商Q=ell I2の拡大を二変数二次式のpencilに同定する直接証明で、この枝のSchur第一netを二軌道に分類する。`prop:mdrop-rigid-determinant-four-types` はM_dropの明示stabilizerと相対剛性の微分から、非零detNを二直線の四重複度型へ絞る。いずれも既存文献から全completion分類を引用したものではない。
 
+`linear_kernel_extensions.tex` は正則な2×2商の五型を左右・矢基底変換で尽くし、六次元のExt商と全安定化群作用を直接計算する。Jordan商の8軌道、分裂商の10軌道、非分裂二直線商の18型と2一変数族、smooth商の二元五次式表示を証明し、線型右核を持つSchur第一net全体を43型・3一変数族・1二変数族に分類する。smooth商のrank-drop schemeは五点divisorであり、cokerはI_Z(3)。二元形式・P1点配置・Kronecker拡大の一般理論は既知で、この具体的な5×5第一netへの全分類とAS候補への適用の先行性は未確認である。一般のnetのAS補完を分類したとはしない。
+
+同節のblock階数式と拡大接空間の単射は直接の線型代数で証明する。smooth商のrank一摂動の開枝の排除は、全r/s成分非零・五つの単純非零固有値という仮定を保持した全係数の論証であり、境界までの普遍排除ではない。full support・rankΦ18・両Schurを満たす非二次Cauchy例も本文で明示した。これらの具体的結果の新規性も最終確認していない。
+
 `boundary_completions.tex` の `thm:mdrop-no-rigid-completion` はM_dropの全rigid Schur/AS completion不存在を示す。detN=0は原始核・一次syzygy・不変拡大の全分類、detN≠0はLie持上げ・Schur性からの可換半単純作用素・全重み付きJordan表示による。全成分を覆うGröbner包含と、rank18開集合でのΨの階数上界、rank19成分の全rank低下境界での定数可換射影を組み合わせる。有限計算は `check_rank_drop_completion.py` と `check_rank_drop_nonsingular.py`、後者の共有生成は `rank_drop_models.py` で再現する。これらの全点被覆は本文で証明し、数値標本を完全性の根拠にしない。この具体的境界定理の先行性は未確認であり、他の(1,2)型全体の排除を主張しない。
 
 `thm:tangent-no-rigid-completion` は共通一次因子付きの第二軌道も、追加導分v∂uを用いて全排除する。第一netのLie恒等式から第二detをcv⁵へ限定して非零の場合を除き、零の場合はM_dropの原始核分類へ追加不変性を課す。一次核の二商型、二次核span4の自己準同型、span5の二超平面で尽くす。`thm:scalar-quotient-no-rigid-completion` はこれとM_dropの結果を合わせ、scalar商を持つ線型核型の全AS completionを排除する。有限恒等式は `check_scalar_quotient_completion.py`。一般の線型核型または非scalarな商まで排除したものではなく、この具体的結果の先行性は未確認である。
@@ -493,7 +497,7 @@ Konstantin Loginov, Dmitri Orlov, *Non-commutative Fano varieties and three-dime
 
 **一次 arXiv の abstract のみ確認**。抄録は geometric helices の Euler 行列を Euler degree `22,40,54,64,72` の5 mutation classes に分類し、40を V5 に対応させる。2026-12-05の再確認でもPDF/HTMLの直接取得に成功しなかったため、本文の定理・仮定や V5 の非可換族の構成は未確認である。二次サイトの内容要約を数学的根拠に採用しない。本文を取得し、数値型の分類と AS-regular algebra の乗法の分類との重複を最優先で照合する。
 
-先行性の確認では、V5型AS-regular Z-algebraの大域分類、二netによる復元と全completionの有限性・古典netの一意性、自然Jacobi idealの全radical・射影化・長さ385のnilradicalとprimary分解、全Artin tensor/AS/Poisson比較、det/Bezout補正、Jordanian族・剛性・半安定境界、局所AS族と実際の複素AS、113/104次元成分と一般HH、具体的なAS/3-RI認識を対象とする。全rigid Schur completionの相対untwist、二つの既知fiberの有限AS判定、full incidenceの非AS境界に加え、全第一net上の候補商と23式・有限étale層別、純層表示のAS completionへの適用、generic rank4の五残余次数型・低階数排除・M_dropのcompletion特異性・両brickとSerre八cornerへの縮約、同変形式模型の自動代数化、古典GIT fiberのscheme表示・四成分・全添字付き同型類の九族表示を照合する。一般理論自体は既知であり、これら具体的帰結の新規性は未確認である。
+先行性の確認では、V5型AS-regular Z-algebraの大域分類、二netによる復元と全completionの有限性・古典netの一意性、自然Jacobi idealの全radical・射影化・長さ385のnilradicalとprimary分解、全Artin tensor/AS/Poisson比較、det/Bezout補正、Jordanian族・剛性・半安定境界、局所AS族と実際の複素AS、113/104次元成分と一般HH、具体的なAS/3-RI認識を対象とする。全rigid Schur completionの相対untwist、二つの既知fiberの有限AS判定、full incidenceの非AS境界に加え、全第一net上の候補商と23式・有限étale層別、純層表示のAS completionへの適用、generic rank4の五残余次数型・低階数排除・線型核第一netの全拡大分類・M_dropのcompletion排除・両brickとSerre八cornerへの縮約、同変形式模型の自動代数化、古典GIT fiberのscheme表示・四成分・全添字付き同型類の九族表示を照合する。一般理論自体は既知であり、これら具体的帰結の新規性は未確認である。
 
 固定第一netごとのSerre有限停止の存在と、商が一点の同変形式同型の代数化は証明済みである。一方、一般の第一netでの**有効な**AS判定、候補の具体的な有限被覆と次数、Noetherian性の有限認識、古典商fiber外の成分・同型類、無標識の全分類は未解決である。指定したambient形式族の全係数を保つ代数化も、今回の商fiberに限った代数化とは別に残る。
 

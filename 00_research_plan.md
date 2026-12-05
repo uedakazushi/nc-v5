@@ -1,6 +1,6 @@
 # nc-v5：完全分類の研究方針
 
-2026-12-05 / v0.10。正本は本リポジトリの `main`。この文書を最初に読み、[AGENTS.md](AGENTS.md)、必要な本文・ノートへ進む。
+2026-12-05 / v0.11。正本は本リポジトリの `main`。この文書を最初に読み、[AGENTS.md](AGENTS.md)、必要な本文・ノートへ進む。
 
 ## 1. 最優先目標と完了条件
 
@@ -24,6 +24,10 @@ Euler degree 40 だけを仮定した全 minifold の分類とは区別する。
 全巡回の二次Frobenius条件を満たす非Koszulな有理数例を構成したため、
 二次性だけを十分条件にする経路は閉じた。両方向の剛性を必須の選別にし、
 その後の四次分配条件・上三角Serre条件・全反復の順に認識を進める。
+線型核層では第一net自体の分類を終えたため、商と拡大の分類を繰り返さず、
+得られた43型・3つの一変数族・1つの二変数族の全completionを調べる。
+scalar商2型は全排除済みであり、まず残る核次数(1,2)の6型を閉じる。
+rank18・両Schur・全支持を満たす非AS例も得たので、両方向剛性を省く排除は期待しない。
 
 曲面からのambient構成は有効な補助構成として維持する。
 固定した滑らかな切断へのPoisson制限同型、形式Cartier対、中心商の成果は本文に保持する。
@@ -52,7 +56,9 @@ Euler degree 40 だけを仮定した全 minifold の分類とは区別する。
 | 第一netの幾何データ | `prop:determinantal-acyclic-sheaf`。det≠0全域はP2上の純1次元acyclic層、χ(F(t))=5tで記述。smooth quinticではPic^5(C)\Theta。Beauvilleの既知対応の適用。 |
 | 二次性からの両brick・半安定性 | `prop:quadratic-frobenius-two-bricks`、`lem:five-five-brick-semistable`。二次Frobenius locus全体で両netのEnd=C。次元(5,5)のEuler形式から縮小部分空間を排除。arrow群も含む半安定性とは区別。 |
 | det=0境界の排除と残る五型 | `cor:first-net-generic-rank-at-least-four`、`cor:first-net-five-kernel-types`。Atkinson–Lloyd/Atkinsonの分類を適用して一般rank≤3を排除し、直和分解により(1,1)も排除。残る核次数は `(1,2),(2,1),(1,3),(3,1),(2,2)`。線型右核は3+2 blockとなりhはquotient conicを割る。 |
+| 線型原始右核を持つ全Schur第一net | `thm:linear-kernel-first-net-classification`。商五型、Ext次元6と全群作用から43型・3つの一変数族・1つの二変数族に全分類。Jordan8、分裂10、非分裂二直線18＋2族、smooth conicは二元五次式。重複根も含む五点divisorがrank-drop schemeとなる。AS補完の分類とは区別する。 |
 | scalar商を持つ線型核型の全排除 | `prop:scalar-quotient-two-orbits`、`thm:scalar-quotient-no-rigid-completion`。Q=ell I2のSchur拡大は基点なし・共通一次因子付きの二軌道で、両軌道ともrigid Schur/AS completionを持たない。後者は追加導分v∂uで第二detを零へ限定し、前者の原始核分類に戻して全排除。 |
+| 線型核AS候補と拡大方向の剛性 | `cor:linear-kernel-as-candidate-list`、`prop:linear-kernel-extension-tangent-obstruction`。残り41型・3一変数族・1二変数族、特に(1,2)は6軌道。接合写像δの微分にはrank(dδ)=6−dimEnd(Q)が必要。smooth商の単純非零固有値・全r/s成分非零のrank一摂動枝を全排除したが、一般のsmooth商は未判定。 |
 | 基点付き交代netの全completion排除 | `thm:cycle-no-rigid-completion`。M_cycのrigid Schur/AS completionは不存在。非零detを排除後、primitive kernelとstabilizerから候補を転置・交換を除き四つに尽くし、Φ18/19/20/22・唯一18でΨ20から全排除。二次Frobenius completionは存在する。 |
 | M_dropの全rigid Schur completion排除 | `thm:mdrop-no-rigid-completion`。非零detを二直線の四重複度型へ限定後、250の重み付きJordan表示→32表示→204二重重み表示→40線型族で全候補を覆う。二段16族、三・四段24系の全56成分を、Φ・Ψの階数と全rank-drop境界の可換射影により排除。AS completionも不存在。 |
 | M_dropのdetN=0枝の全排除 | `thm:mdrop-no-singular-completion`。一次核は商四型と全拡大、二次核は成分spanで尽くす。span5のP1族は二つの20次minorからt=1だけを残し、その両転置でΨ15となるため全排除。 |
@@ -77,15 +83,22 @@ Euler degree 40 だけを仮定した全 minifold の分類とは区別する。
 ### P1：候補被覆を実際に決める
 
 読む順は `global_recognition.tex` → `jordanian_completion.tex` →
-`finite_candidate_space.tex` → `determinantal_sheaves.tex` → `first_net_stability.tex` → `boundary_completions.tex`。
+`finite_candidate_space.tex` → `determinantal_sheaves.tex` → `first_net_stability.tex` →
+`linear_kernel_extensions.tex` → `boundary_completions.tex`。
 第一netはdet≠0の純層locusと、det=0・一般rank4の五次数型に絞る。
 一般rank≤3と(1,1)は二次Frobenius条件に反するため除外済みである。
 古典の一定rank4と非零Jordanianは既知の一意性で先に確定する。
 残る各層でrank18 incidence、両netのrank49、二方向のrank26、支持条件を解き、候補被覆の存在・次数・退化を求める。
-線型核型では `[K3 C;0 Q2]` を使い、(1,2)ではdet Q2が可約・非被約conicとなる条件から着手する。
-Q2=ell I2の枝は、基点なしpencilのM_dropと共通一次因子付きの二軌道をともに全排除した。
-次は非scalarなJordan商・可約商の拡大を優先する。まず商Q2を固定し、Ext1(Q2,K3)とその安定化作用を求める。
-quotient conicの支持と冪零構造を保ってSchur拡大を層別化し、各層で持ち上がる導分を求める。
+線型核型は `[K3 C;0 Q2]` と五商型の拡大分類で全第一netを尽くした。
+Q2=ell I2の枝は基点なしpencilのM_dropと共通一次因子付きの二軌道をともに全排除済み。
+まず非分裂二直線商 `Q2=[[u,w],[0,v]]` の(1,2)六型、
+`(f,g)=(0,u³),(0,u²w),(0,uw²),(0,uw(w−u)),(v²,0),(vw,0)` の全completionを決める。
+各型の矢安定化Lie代数を求め、その持上げから第二detと原始核を制約する。
+次に(1,3)の35個のパラメータを持たない型、3つの一変数族、1つの二変数族を処理する。
+smooth商では二元五次式と `coker M=I_Z(3)` の表示を使い、重複を含む長さ5因子Zを保持する。
+一般のblock条件 `κ+β−rankδ=7` と、第一方向の剛性条件
+`rank(dδ)=6−dimEnd(Q2)` を先に課し、余分な拡大変形が残る枝を除く。
+rank一摂動の開枝の排除を、固有値の重複・r/sの零成分・detN=0へ無条件に延長しない。
 M_cycの(2,2,0)・基点付き軌道も全排除済みである。これらを他の同次数型へ一般化したとはせず、未処理の各軌道を尽くす。
 境界netでは、primitive kernelとstabilizerのLie持上げから全候補を覆う不変部分空間または重み付き表示を先に求める。
 一般rank計算だけではrank-drop境界が残るので、minorと非scalar Endの恒等式で特殊点まで閉じる。

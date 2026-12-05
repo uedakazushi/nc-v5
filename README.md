@@ -1,6 +1,6 @@
 # Noncommutative quintic del Pezzo threefolds
 
-2026-12-05 / v0.10。日本語研究草稿。正本は `main`。
+2026-12-05 / v0.11。日本語研究草稿。正本は `main`。
 
 **最優先目標は、標準V5型AS-regular Z-algebraの完全分類です。**
 再開は [研究方針](00_research_plan.md) から。分類対象は隣接生成数 `(5,3,5,7)`、
@@ -19,7 +19,10 @@
 | 全第一net上の候補 | rigid Schur locusのPGL5商はGr(5,15)上で準有限・非分岐。全ASを含み、各点で23方程式のétale局所表示を持ちます。 |
 | 候補の有限性 | 被約基底を有限層別化すると候補被覆は有限étale。候補数に一様有限上界がありますが、その値・層・被覆は未列挙です。 |
 | 第一netの幾何と排除 | 二次Frobenius条件から両netがbrick。この次元ではKronecker半安定となり、一般rank≤3と両側線型核型(1,1)を排除。det≠0のacyclic純層と、rank4の五型 `(1,2),(2,1),(1,3),(3,1),(2,2)` が残ります。 |
+| 線型原始右核を持つ第一netの全分類 | 五つの商型の六次元拡大空間を解き、**43個のパラメータを持たない型・3つの一変数族・1つの二変数族**に分類。Jordan商8軌道、分裂商10軌道、非分裂二直線商18型と2族、滑らかなconic商は二元五次式の全軌道です。これは第一netの分類です。 |
 | scalar商を持つ線型核型の全排除 | 商が `Q=ell I2` となるSchur第一netは正確に二軌道。二変数二次式のpencilの基点なし・共通一次因子ありに対応し、**両軌道ともrigid Schur/AS completionは不存在**です。非scalarな商は別に残ります。 |
+| 線型核の残るAS候補 | scalar商を除き41型・3つの一変数族・1つの二変数族。核次数 `(1,2)` は非分裂二直線商の6軌道だけです。各候補の補完の存在とAS性は未判定です。 |
+| 線型核completionの追加制約 | blockの接合写像からrank18と第一方向剛性の必要条件を得ました。滑らかな商のrank一摂動の開枝は全排除。一方、rank18・両Schur・全支持を満たしても両Ψ18/24・次数3 `(7,5,4,5)` となる非二次例があり、単純なrank条件だけでの全排除はできません。 |
 | M_dropの全completion排除 | **rigid Schur/AS completionは不存在。** detN=0は原始核と不変拡大で全排除。detN≠0は250の重み付きJordan表示から全候補族を尽くし、相対剛性と、階数が下がる全境界上の非自明な可換射影で排除しました。 |
 | 基点を持つ交代netの全排除 | **M_cycのrigid Schur completionは不存在。** 必要な対称性を持つ候補を転置・変数交換を除き四つに尽くし、Φ階数18/19/20/22と唯一18候補のΨ階数20から全て排除。二次Frobenius completionは存在します。 |
 | 二次性だけの十分性 | **否定。** 全支持と巡回次数3–5の二次性を満たす78次元Frobenius代数で、非Koszulな有理数例を構成。両Θは49ですがΨは15/20、第一SerreのExt総次元は `(0,19,288,1366)` です。 |
@@ -54,6 +57,8 @@ Python 3と [requirements.txt](requirements.txt) の依存を使います。
 ```sh
 python -m pip install -r requirements.txt
 python scripts/check_first_net_stability.py
+python scripts/check_linear_kernel_extensions.py
+python scripts/check_linear_kernel_incidence.py
 python scripts/check_serre_corners.py
 python scripts/check_quadratic_boundary.py
 python scripts/check_cycle_completion.py

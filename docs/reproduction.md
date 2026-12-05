@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.10。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.11。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 1. 数学的な点検と厳密計算
@@ -25,6 +25,12 @@ M_dropではdetN=0の全核次数と拡大、detN≠0のLie持上げ・半単純
 generic Φ19の八成分の境界は、minorの恒等式と全境界上の定数非scalar射影で検証した。
 共通一次因子付きのscalar商軌道は、独立に求めたstabilizerと追加導分のsyzygy作用、
 一次核の二商型・二次核span4/5の全場合、両転置の階数を点検した。
+線型核第一netの全分類では、二次元商の五型、Hom/Ext/End、全群作用と有限同一視を直接点検した。
+Jordan8・分裂10・非分裂二直線18型と2族・smooth五次式の全重複型を合わせた43/3/1の集約は、
+別の担当による証明読解と独立実行でも照合した。五点ideal sheafの表示、block階数式、
+拡大接空間から第一方向の剛性への単射、rank一摂動の開枝の全係数排除を点検した。
+開枝の全排除は重み付き双線型式の論証による。二つの有理数例は証明の代用ではない。
+Cauchy例の全支持・両Schur・Φ18・両Ψ18/24・非二次性・相異なる五点因子を厳密に検算した。
 形式証明器による検証ではない。
 既存の候補商・23方程式・有限étale層別、同変形式比較・自動代数化、
 古典GIT fiberの四成分・九標準形族、曲面構成には本文に証明がある。
@@ -59,6 +65,8 @@ python scripts/check_wronski_geometry.py
 python scripts/check_serre_obstruction.py
 python scripts/check_serre_corners.py
 python scripts/check_first_net_stability.py
+python scripts/check_linear_kernel_extensions.py
+python scripts/check_linear_kernel_incidence.py
 python scripts/check_quadratic_boundary.py
 python scripts/check_cycle_completion.py
 python scripts/check_rank_drop_completion.py
@@ -67,8 +75,8 @@ python scripts/check_scalar_quotient_completion.py
 python scripts/analyze_candidate.py --self-check
 ```
 
-現行のPython資産は26ファイル（実行入口25本と共有モジュール1本）である。
-今回の研究継続で実行し、終了コード0を確認した9本は次のとおり。
+現行のPython資産は28ファイル（実行入口27本と共有モジュール1本）である。
+今回の研究継続で実行し、終了コード0を確認した11本は次のとおり。
 他の既存16本は今回再実行していない。
 
 | 実行 | 実際に確認した結果 |
@@ -82,6 +90,8 @@ python scripts/analyze_candidate.py --self-check
 | `python scripts/check_rank_drop_completion.py` | M_dropのdetN=0枝。一次核・二次核span4の拡大商と全候補、7代表の転置・変数交換を含む28階数、span5の全P1族の20次minorとt=1のΨ15を厳密に検証。 |
 | `python scripts/check_rank_drop_nonsingular.py` | M_dropのdetN≠0枝。250→32→204→40の全生成、二段の独立D/S像一致、24二次系の全56成分被覆、generic Ψの全値、8成分の19次minorと各因子零超平面の可換射影を検証。 |
 | `python scripts/check_scalar_quotient_completion.py` | 共通一次因子付きのscalar商代表。stabilizer、追加導分の作用、一次核の二商型、span5の全不変超平面、両転置のΦ/Ψを検証。全二軌道の不存在には本文のM_drop定理も用いる。 |
+| `python scripts/check_linear_kernel_extensions.py` | 五商型のdet/End/両Hom/Ext、Jordan全群作用と8代表、分裂の独立Affine作用と16→10代表、crossの貼合せと18型・2族・S3恒等式、smoothのSL2作用・六係数五次式・普遍adjugateを検証。 |
+| `python scripts/check_linear_kernel_incidence.py` | Laurent六係数と全gauge恒等式、異なる非零r/sを含む2つの開枝の正確な階数、Cauchy例のΦ18・全支持・両Θ49・両Ψ18/24・非二次性・五次式の全因数分解を検証。 |
 
 nilpotentsと全Serre複体はpython-flintを用いて数分程度を要する。
 
@@ -106,6 +116,8 @@ nilpotentsと全Serre複体はpython-flintを用いて数分程度を要する�
 | `check_serre_obstruction.py` | 古典・Jordanianのterminal複体rank `(1,24,26)`。34項の非AS境界で支持・pair rank、overlap `(7,6,3,5)`、第一Rの一致、SL不安定weights、End次元5、completion自己Ext `(5,10,29)`、terminal rank `(1,20,20)`、全Serre rank `(179,1357,1363)` とExt総次元 `(0,72,510,1535)`。 | この反例は二次Frobenius条件を満たさない。二つの既知fiber外で第一Serre条件の十分性は未証明。正のGIT認識証明書の不変式生成系は未計算。 |
 | `check_serre_corners.py` | 両方向gate、End作用、両末端・下三角・四対角、三関係配置の分配欠損と四次Hilbert、上隣接Hom。古典/Jordanian/基底変換/非二次境界/二次境界の5入力。 | 一般恒等式は本文の証明による。内部対角二条件と上三角6cornerの自動性、U1から全反復への伝播は未解決。 |
 | `check_first_net_stability.py` | Euler表、境界、scalar商の二軌道、普遍block恒等式、両境界のstabilizerとdet制約、arrow群不安定例。 | 一般排除・軌道の完全性は文献と本文による。各completion不存在の証明書は対応する別入口に置く。 |
+| `check_linear_kernel_extensions.py` | 五商型の六次元拡大座標、全群作用、第一netの全標準形・adjugateと核次数。 | 全軌道の完全性・相異性は本文の証明と合わせる。第一netの分類をAS補完の存在判定とはしない。 |
+| `check_linear_kernel_incidence.py` | 一般block式の具体的照合、Laurent拡大商、開枝の重み付き恒等式、full-incidence非二次例。 | 接空間の一般単射と開枝全係数の排除は本文による。全非scalar商の補完排除を主張しない。 |
 | `check_cycle_completion.py` | 不変kernelとsyzygyの全有限一覧、Jordan拡大の商・作用、最終四候補の階数。 | M_cyc全排除の網羅論証は本文にある。他の基点付きnetの全排除を意味しない。 |
 | `check_rank_drop_completion.py` | M_dropの第二det恒等零の全候補、拡大空間、P1族のminor・両転置の例外点。 | 原始核の全被覆とSchur性による排除の論証は本文による。 |
 | `check_rank_drop_nonsingular.py` | M_dropの第二det非零の全重み付き表示・全二次系・全退化境界。 | Lie持上げ、半単純性、全域木の網羅性、rank一定開集合でのΨの全点上界は本文で証明する。 |
@@ -211,15 +223,15 @@ latexmk -norc -r .latexmkrc papers/nc-v5.tex
 `build/nc-v5.pdf` と `build/nc-v5.synctex.gz` を出力する。
 VS Codeではrepoをフォルダとして開き、LaTeX Workshopの `latexmk-project` を使う。
 
-現行v0.10では37個のTeXファイル・36個のinput節・391個のラベル・47件の文献を点検し、
+現行v0.11では38個のTeXファイル・37個のinput節・434個のラベル・47件の文献を点検し、
 全47件が引用され、input・参照・引用に欠落や重複がないことを確認した。
 README・方針・ノート・再現手順のローカルリンクも点検した。
-LuaLaTeX・BibTeX・latexmkは終了コード0で、170頁のPDFとSyncTeXを生成した。
+LuaLaTeX・BibTeX・latexmkは終了コード0で、187頁のPDFとSyncTeXを生成した。
 最終ログにWarning、Overfull/Underfull box、Missing character、未定義参照・引用、
-重複定義の報告はない。現行PDFの表紙、M_dropのdet零・非零の排除、
-全24二次系と全成分の表、tangent軌道・scalar商全排除の計7頁を表示点検し、
+重複定義の報告はない。現行PDFの表紙、五商型、Jordan八軌道、交差商、
+五次式の重複型、五点層と43/3/1の集約、Cauchy例の計7頁を表示点検し、
 確認した頁に欠落・文字化け・重なりは認めなかった。
-全170頁を目視確認したとはしない。`git diff --check` も成功した。
+全187頁を目視確認したとはしない。`git diff --check` も成功した。
 
 標準ホストではLuaLaTeX formatが不足していたため、整合したTeX runtimeで組版した。
 再現にはLuaTeX-jaとHaranoAji明朝・ゴシックを含む整合したTeX Live環境を使う。
