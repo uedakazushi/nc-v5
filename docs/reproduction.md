@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.30。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.31。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.31 では `python scripts/check_smooth_two_nontangent_lines.py` を実行し、二次元・三次元の巡回 Jordan 型の組合せ六例で、Sylvester 方程式と接合写像の階数五を有理数上で確認した。全境界への階数上界と剛性による排除は主稿の定理 `thm:smooth-two-nontangent-lines-exclusion` で証明する。
+LuaLaTeX/latexmk は終了コード0で、238頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.30 では `python scripts/check_smooth_rankone_jets.py` を実行し、交換子階数二の25個の巡回 Jordan 例で、接合写像の直接計算と Laurent 圧縮公式の六係数を有理数上で照合した。階数は3が9例、6が16例。全排除の一般証明は主稿の定理 `thm:smooth-rank-one-product-full-exclusion` にある。
 LuaLaTeX/latexmk は終了コード0で、237頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
