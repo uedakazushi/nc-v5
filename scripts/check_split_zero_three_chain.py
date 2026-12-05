@@ -258,6 +258,21 @@ def main():
             assert s.trace(A) == 1+nu+mu
     print('Verified the four deformations for (3,1) with a weight-zero short chain over QQ')
 
+    lam = s.Symbol('lam')
+    rank_one_D = s.zeros(5)
+    rank_one_D[1, 0] = 1
+    for shift in (s.Rational(1, 4), s.Rational(3, 4)):
+        characteristic = s.Poly(lam*(lam-shift)*(lam-first_root)*(lam-second_root), lam)
+        cyclic = s.zeros(4)
+        for index in range(3):
+            cyclic[index+1, index] = 1
+        cyclic[:, 3] = s.Matrix([-characteristic.nth(index) for index in range(4)])
+        A = s.diag(half, cyclic)
+        B = identity-2*A
+        assert contract(first, U*rank_one_D+V*B+W*A).rank() == 18
+        assert s.trace(A) == half+first_root+second_root+shift
+    print('Verified the multiplicity-zero rank-one deformation over QQ')
+
 
 if __name__ == '__main__':
     main()
