@@ -2210,3 +2210,29 @@ $V_d-G_d+\mathbf 1_{d=0}$ に届かない場合に排除する。
 候補を排除するのは、少なくとも一つの重みで必要な階数に届かないことを厳密に示した場合だけである。
 \nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py} により集計を再現できる。
 \end{proof}
+
+\begin{proposition}[$(vw,u^2w)$ 型の接合小行列式から得る二項式検査]
+\label{prop:cross-vw-u-square-w-binomial-derivatives}
+前命題の九十八配置・二百八十階数候補について、接合小行列式から選んだ二項式を用いると、
+八十五配置・二百十九階数候補に絞ることができる。
+\end{proposition}
+\begin{proof}
+階数候補 $r$ を固定する。各接合 block の $(r_a+1)$ 次小行列式を
+命題 \ref{prop:cross-vw-u-square-w-rank-ideals} のイデアル $J$ で簡約し、
+残った単項式と二項式を取る。指定階数の全点でこれらは零である。
+二項式 $c m+c'n$ について、単項式順序で $m>n$ なら、
+任意の単項式の中の $m$ の倍数を $-c'n/c$ の対応する倍数へ置き換える。
+単項式の関係の倍数は零にする。各置換は対象の全点で値を保つ。
+順序を固定して先頭単項式を常に下げるため、各単項式の簡約は停止する。
+簡約規則の合流性は仮定しない。
+用いる規則と規則の選択順序を固定すれば、各単項式の簡約を保存して再使用できる。
+
+この計算により、第二行列式の三評価、指定階数の小行列式、
+および第一方向の各拡大方向の評価多項式を簡約する。
+それぞれ命題 \ref{prop:cross-vw-u-square-w-rank-ideals} と
+\ref{prop:cross-vw-u-square-w-rectangular-derivatives} の検査と同様に、
+必要な非零性を担う全多項式が零に簡約された場合だけ排除する。
+階数下限で十一候補、第一方向の重み零の拡大で二十七候補、
+非零重みの拡大で二十三候補を追加で排除する。
+\nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py} で集計を再現できる。
+\end{proof}

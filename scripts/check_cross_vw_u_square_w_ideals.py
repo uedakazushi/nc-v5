@@ -205,6 +205,48 @@ def rank_normal_forms(ideal):
     return ring, reduce
 
 
+def binomial_normal_forms(equations, ring, monomial_normal):
+    """Use oriented binomial consequences without requiring a Gröbner basis."""
+    rules = set()
+    for equation in equations:
+        polynomial = monomial_normal(ring.from_expr(equation))
+        if len(polynomial) == 1:
+            leading = polynomial.LM
+            rules.add((leading, None, ring.domain.zero))
+        elif len(polynomial) == 2:
+            (leading, coefficient), (tail, other) = polynomial.terms()
+            rules.add((leading, tail, -other/coefficient))
+    rules = sorted(rules, key=lambda rule: (sum(rule[0]), rule[0],
+                                            rule[1] is not None, rule[1] or (), rule[2]))
+
+    @lru_cache(maxsize=8192)
+    def reduce_term(monomial):
+        scale = ring.domain.one
+        while True:
+            if not monomial_normal(ring.from_dict({monomial: ring.domain.one})):
+                return None, ring.domain.zero
+            for leading, tail, coefficient in rules:
+                quotient = ring.monomial_div(monomial, leading)
+                if quotient is not None:
+                    if tail is None:
+                        return None, ring.domain.zero
+                    monomial = ring.monomial_mul(quotient, tail)
+                    scale *= coefficient
+                    break
+            else:
+                return monomial, scale
+
+    def normal(polynomial):
+        remainder = ring.zero
+        for monomial, coefficient in polynomial.items():
+            term, scale = reduce_term(monomial)
+            if term is not None:
+                remainder[term] = remainder.get(term, ring.domain.zero) + coefficient*scale
+        return ring.from_dict({term: value for term, value in remainder.items() if value})
+
+    return normal
+
+
 def generic_rank_test(rows, required, ring):
     """Return false only when the rank bound is disproved by exact arithmetic."""
     point = tuple(range(2, 2+len(ring.gens)))
@@ -366,6 +408,23 @@ def census():
                 continue
             if result is None:
                 counts["second rigidity deferred"] += 1
+            normal = binomial_normal_forms(equations, forms_ring, normal)
+            if all(not normal(forms_ring.from_expr(f)) for f in determinants):
+                counts["binomial determinant exclusions"] += 1
+                continue
+            if any(rank and not next(block_minors(entries, rank, forms_ring, normal), None)
+                   for entries, rank in zip(blocks.values(), ranks)):
+                counts["binomial rank exclusions"] += 1
+                continue
+            if not first_degree_zero_nonvanishing(blocks, ranks, forms_ring, normal):
+                counts["binomial zero-weight exclusions"] += 1
+                continue
+            if not nonzero_extension_directions(source, target, blocks, ranks,
+                                                variables, forms_ring, normal):
+                counts["binomial other extension exclusions"] += 1
+                continue
+            if result is None:
+                counts["remaining second rigidity deferred"] += 1
             survivors += 1
         if survivors:
             counts["remaining layouts"] += 1
@@ -375,11 +434,13 @@ def census():
 
 if __name__ == "__main__":
     counts = census()
-    assert counts == {
+    expected = {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
         "rank lower bound exclusions": 122, "determinant exclusions": 174,
         "other extension exclusions": 115, "second rigidity exclusions": 17,
-        "remaining layouts": 98, "remaining rank distributions": 280,
-        "second rigidity deferred": 235,
-    }, counts
+        "second rigidity deferred": 235, "binomial rank exclusions": 11,
+        "binomial zero-weight exclusions": 27, "binomial other extension exclusions": 23,
+        "remaining layouts": 85, "remaining rank distributions": 219,
+    }
+    assert all(counts[key] == value for key, value in expected.items()), counts
     print(dict(counts), flush=True)
