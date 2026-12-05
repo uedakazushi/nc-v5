@@ -702,7 +702,8 @@ def joint_support_obstruction(blocks, ranks, determinant, normal, directions, la
 
 
 def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, rows, variations,
-                              open_products=False, split_factors=False, graded_arrows=None, schur_products=False):
+                              open_products=False, split_factors=False, graded_arrows=None, schur_products=False,
+                              determinant_tangent=False):
     """Use a bounded list of ideal consequences over the rationals."""
     variables = sorted(set().union(*(f.free_symbols for block in blocks for f in block.values())),
                        key=str)
@@ -1072,6 +1073,50 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                     return "Schur joint open products"
         except ReductionLimit:
             continue
+    if determinant_tangent and graded_arrows is not None:
+        source, target, _ = graded_arrows
+        column_blocks = {slot: k for k, slots in enumerate(columns) for slot in slots}
+        row_blocks = {slot: k for k, slots in enumerate(rows) for slot in slots}
+        directions_by_symbol = {
+            s.Symbol(f"n{arrow}_{5*r+c}"): tuple(
+                (column_blocks[5*j+c], 5*j+c, row_blocks[5*i+r], 5*i+r, value)
+                for i, j, value in coefficients
+            )
+            for arrow, coefficients in enumerate(first_coefficients()[:2])
+            for r, c in product(range(5), repeat=2) if target[r]-source[c] == ARROW_WEIGHTS[arrow]
+        }
+        start = len(basis)
+        determinant_polynomials = [ring.from_expr(f) for f in determinant]
+        for symbol in variables:
+            direction = directions_by_symbol.get(symbol)
+            if direction is None:
+                continue
+            derivatives = [f.diff(ring.from_expr(symbol)) for f in determinant_polynomials]
+            if not any(derivatives):
+                continue
+            steps = 0
+            try:
+                evaluation = next(extension_evaluations(
+                    blocks, ranks, direction, columns, rows, ring, bounded_reduce,
+                ), ring.zero)
+                if evaluation is None or evaluation:
+                    continue
+                for i, j in combinations(range(len(determinant_polynomials)), 2):
+                    a, b = determinant_polynomials[i], determinant_polynomials[j]
+                    da, db = derivatives[i], derivatives[j]
+                    if len(a)*len(db) + len(b)*len(da) <= 400:
+                        add_bounded(a*db - b*da)
+            except ReductionLimit:
+                continue
+        if len(basis) > start:
+            steps = 0
+            try:
+                if any(all(not bounded_reduce(f) for f in group)
+                       for group in (*families, *derivative_families, *differential_families,
+                                     *schur_open_families)):
+                    return "determinant tangent obstruction"
+            except ReductionLimit:
+                pass
     del basis[before_a1:]
 
     def split_monomial(depth, units):
@@ -1304,7 +1349,8 @@ def schur_support_bounds(matrix, ring, reduce):
     return families, upper
 
 
-def census(determinant_degree, open_products=False, split_factors=False, schur_products=False):
+def census(determinant_degree, open_products=False, split_factors=False, schur_products=False,
+           determinant_tangent=False):
     statuses = Counter()
     charts = Counter()
     disconnected_charts = 0
@@ -1369,6 +1415,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             entries, profile, det, directions, columns, rows, variations,
                             open_products=open_products, split_factors=split_factors,
                             graded_arrows=(source, target, normal), schur_products=schur_products,
+                            determinant_tangent=determinant_tangent,
                         )
                         if obstruction:
                             status = obstruction
@@ -1452,6 +1499,8 @@ def main():
                         help="also test three levels of incidence monomial factor branches")
     parser.add_argument("--schur-products", action="store_true",
                         help="also test products and squares involving Schur open conditions")
+    parser.add_argument("--determinant-tangent", action="store_true",
+                        help="also test determinant variations of coordinate tangent directions")
     args = parser.parse_args()
     check_nonrigid_schur_example()
     check_nonrigid_schur_family()
@@ -1527,7 +1576,8 @@ def main():
     }
     for determinant_degree, reference in sorted(expected.items()):
         result = census(determinant_degree, open_products=args.open_products,
-                        split_factors=args.split_factors, schur_products=args.schur_products)
+                        split_factors=args.split_factors, schur_products=args.schur_products,
+                        determinant_tangent=args.determinant_tangent)
         assert result == reference, (determinant_degree, result)
         print(determinant_degree, result, flush=True)
 

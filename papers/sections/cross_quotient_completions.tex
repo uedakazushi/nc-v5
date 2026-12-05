@@ -3569,6 +3569,8 @@ $N_w$ の重み別階数が $(2,1)$、接合階数が $(1,5,7,5,0)$ の候補で
 係数を $t$ に置き換える。すべての $t$ で接合階数は十八であり、
 第二 net が Schur であるための必要十分条件は $t\ne0$ である。
 この族のどの点も第二方向の剛性を持たない。
+第一 net を固定し、両頂点の基底変換と第一 net の安定化群から来る
+共通の矢の変換を許した同値でも、パラメータの異なる二点は同値でない。
 \end{proposition}
 \begin{proof}
 第二行列式は
@@ -3588,5 +3590,33 @@ $N_w$ の重み別階数が $(2,1)$、接合階数が $(1,5,7,5,0)$ の候補で
 一方この族の変分は $u^3vw$ であり、$u^2v^2w$ の係数が一である
 行列式の定数倍にはならない。従ってこの接ベクトルは基底変換から生じず、
 第二方向の剛性が破れる。
+
+さらに、命題 \ref{prop:cross-conic-stabilizer-action} により、第一 net の
+矢の安定化群の元は
+$(u,v,w)\mapsto(\alpha u,\beta v,\gamma u+\delta v+\varepsilon w)$
+と書ける。貼合せ座標 $(vw,uw^2)$ を projective に保つ条件は
+\[
+ \bigl(\varepsilon\beta v(\delta v+\varepsilon w),
+       \alpha u(\gamma u+\varepsilon w)^2\bigr)
+ \ \sim\ (vw,uw^2)
+\]
+である。係数を比較すると $\gamma=\delta=0$、$\alpha=\beta$ となる。
+従って第二側に誘導される双対の矢の変換でも $u,v$ は同じ倍率で変わり、
+$w$ は独立に拡大縮小される。
+第二行列式の係数比 $[u^3vw]:[u^2v^2w]=t:1$ はこの作用と
+第二 net の両頂点の基底変換で不変である。よって $t$ はこの族上の軌道を識別する。
 \nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が行列式と不変因子を検算する。
+\end{proof}
+
+\begin{corollary}[$(vw,uw^2)$ 型の標識付き第二行列式の不変量]
+\label{cor:cross-vw-u-w-square-fixed-first-determinant}
+第一 net を上記の標準形に固定した二 net の組では、第二行列式が
+$w^{5-r}H_r(u,v)\ne0$ のとき、$r$ と $[H_r]\in\mathbb P(\mathbb C[u,v]_r)$ は
+両頂点の基底変換および第一 net の矢の安定化群に対して不変である。
+\end{corollary}
+\begin{proof}
+命題 \ref{prop:cross-vw-u-w-square-nonrigid-family} の証明で求めた安定化群は
+$u,v$ を同じ倍率で、$w$ を独立な倍率で変える。
+$H_r$ は斉次なので第二行列式全体がスカラー倍され、
+頂点の基底変換も行列式をスカラー倍する。
 \end{proof}

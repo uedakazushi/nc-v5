@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.260。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.261。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.261 では、命題 `prop:cross-vw-u-w-square-nonrigid-family`と系 `cor:cross-vw-u-w-square-fixed-first-determinant`に第一 net の安定化群から得る行列式の projective 不変量を記した。追加の `python scripts/check_cross_vw_u_w_square_rank_strata.py --determinant-tangent` は、余因子評価が全て消える座標方向について、行列式係数とその微分の二次小行列式を消滅式として加え、接合・剛性・Schur の開条件を再検査する。
 
 v0.260 の命題 `prop:cross-vw-u-w-square-nonrigid-family` の Smith 標準形と行列式は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で検算する。追加の `--schur-products` は、Schur 開条件と接合・剛性の開条件から一式ずつ選ぶ積と平方を、四十八通り以下の場合に簡約する。既存候補からの再計算では追加排除0件。
 
