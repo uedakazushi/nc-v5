@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.197。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.198。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1368,3 +1368,5 @@ v0.196 の二系により、$\{1,3\}$ 型で $q|_{\ker L}$ が全射となる残
 続く系 `cor:split-nonmonomial-multiplicity-two-mixed-distinct-side-weights` で、両型の単一重みの一側を全排除した。両結合が階数一なら一側作用が非零で、二重みが隣接することも Schur 性から従う。
 
 命題 `prop:split-nonmonomial-multiplicity-two-mixed-side-action` で、両型の残余の一側作用 $J,F$ は同時に零にならず、二重みが隣接すると示した。$J=tF$・結合階数和三では、交換子の一側入力または一側射影が階数低下を起こし、その条件を二つの支持配置に限定した。
+
+定理 `thm:split-nonmonomial-multiplicity-two-mixed-p-two-v` により、両分裂商で $P$ が階数二なら $J-tF\ne0$ である。比例枝の交換子階数低下条件から $\gamma=0$ を得て、上下段への $q$ の支持を分け、第一成分または右核での第二成分の評価が交換子像に入らないことを示す。

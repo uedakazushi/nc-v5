@@ -13961,3 +13961,78 @@ $LPz\ne0$ なら下段は重み零、上段は重み一で、$LPe=0$ となる�
 この列は重み一で、下段列は重み零の非零成分を持つため、
 階数が落ちるのは $Pe=jLPz$ の場合に限る。これが第一の条件である。
 \end{proof}
+
+\begin{theorem}[比例する一側作用と階数二の順向き結合の排除]
+\label{thm:split-nonmonomial-multiplicity-two-mixed-p-two-v}
+分裂商 $\{1,3\},\{2,3\}$ 型の重複度二・$(2,1)$ 型の rigid Schur
+completion で $\operatorname{rank}P=2$ なら $J-tF\ne0$ である。
+\end{theorem}
+\begin{proof}
+$J=tF$ と仮定する。前命題により、$q$ は階数一で、一側の重みは零と一である。
+上段 $e$ と下段 $z$ を取り、$Fe=mz$、$Je=jz$（$j=tm\ne0$）とする。
+$p=Pz$、$b=Lp\ne0$ と置けば $Pe=jb$ であり、
+交換子の一側入力は $h=p-2b$ の直線を張る。
+分離表示で $B_0=I-tX$、$M=\operatorname{im}P$ と置く。
+右核方程式は $B_0x=tPy$、$qx=0$ なので
+\[
+ \operatorname{rank}N_v=1+\dim(M+B_0\ker q)\ge3 .
+\]
+交換子の一側への射影は非零である。実際、$q$ が $\ker L$ を殺さないなら
+その入力の一側射影は $-q$ であり、殺すなら $qL=0$ なので同じである。
+従って交換子階数は少なくとも二である。接合条件により
+$c=2$、$\operatorname{rank}N_v=3$、$\gamma=0$、$B_0\ker q\subset M$ である。
+
+$q$ の像が上段なら、その入力は重み二の短鎖である。
+$q b_s=e$ と取る。交換子像は一側を $D_1^{-2}$ 倍した座標で
+$H=\langle h,e\rangle$ である。
+$Xb_s=\lambda b_s$、$B=1-t\lambda$ と書くと、
+$f=w^2-v^2$ の $b_s$ での値は法 $H$ で
+\[
+ (\lambda^2-B^2)b_s+m(1+t\lambda+t^2B)z
+\]
+となる。実際、$A^2$ と $N_v^2$ の一側成分を $D_1^{-2}$ 倍すると
+それぞれ $\lambda(e+Je)+Fe$ と $-tB(e+Je)$ である。
+零側に戻る補正は $(I-L)P D_1 e$ の倍数で、これは
+$(I-L)(jb-jp)=-jh$ である。
+$\lambda^2=B^2$ なら $B=\epsilon\lambda$（$\epsilon=\pm1$）、
+$\lambda=1/(t+\epsilon)$ より $1+t\lambda+t^2B=\epsilon(t+\epsilon)\ne0$ である。
+従って $f(b_s)$ は法 $H$ で非零となり、$\gamma=0$ に反する。
+
+従って $q$ の像は下段で、重み一の零側からのみ結合する。
+一側を $D_1^{-2}$ 倍した座標で、重み一の入力 $x$ の交換子列は
+純粋な一側の $-qx$ である。従って $H=\langle h,z\rangle$ である。
+短鎖の重みが零、一のどちらでもなければ、短鎖に $P,q$ が届かず、
+その重みは長鎖とも異なるので直和因子となる。
+
+短鎖の重みが零の場合、$U_0=\langle p,b_s\rangle=\ker q$ である。
+$B_0\ker q\subset M$ より $B_0U_0\subset\mathbb Cp$ となる。
+一方、$Lx=\ell(x)b$（$\ell(p)=1$）、$Xb=sb$ とすれば、
+零側入力の交換子の零側成分 $(s\ell-\ell X)(x)b$ は、
+純粋な $b$ を含まない $H$ に属するため零である。
+従って $X$ は $\mathbb Cb_s$ を保ち、$B_0U_0\subset\mathbb Cp$ より
+$Xb_s=t^{-1}b_s$ となる。そのとき $f(b_s)=t^{-2}b_s$ は
+$H$ に入らず矛盾する。
+
+短鎖の重みが一の場合、$W_1=\ker L$、$X_1=X|_{W_1}$、
+$q|_{W_1}=\psi z$ とする。法 $H$ で $f$ の $W_1$ 上の値は
+\[
+ f_t(X_1)+(1-t^2)b\psi ,\qquad f_t(d)=d^2-(1-td)^2
+\]
+である。実際、$q$ から $P$ を経由する零側補正は
+$(1-t^2)(I-L)p\psi$ であり、法 $h$ で $(I-L)p=b$ となる。
+一側成分は下段に入る。従って $f_t(X_1)=-(1-t^2)b\psi$ であり、
+その像 $\mathbb Cb$ は $X_1$ 不変である。商 $W_1/\mathbb Cb$ 上の
+固有値 $\lambda$ は $f_t(\lambda)=0$ を満たす。
+$B_0\ker q\subset M$ から $(I-tX_1)\ker\psi\subset\mathbb Cb$ であり、
+$1-t\lambda\ne0$ なので $\ker\psi=\mathbb Cb$ である。
+従って $X_1b=sb$ と書けば $f_t(s)=0$ となる。
+また $p$ 入力の交換子の零側成分 $(s-s_0)b$ は $H$ に属するので
+$Xp=s_0p$ において $s_0=s$ である。
+
+この場合、右核元 $((t/(1-ts))p,z)$ での $uw$ 評価は
+法 $H$ で $b/(1-ts)\ne0$ となる。よって $\{1,3\}$ 型では $\gamma=0$ に反する。
+$\{2,3\}$ 型では右核元 $((tj/(1-ts))b,e)$ を取る。
+この元での $w^2$ 評価の零側成分は
+$jsb/(1-ts)+m(I-L)p$ である。
+法 $H$ でこれは $mb/(1-ts)$ となり、やはり $\gamma=0$ に反する。
+\end{proof}

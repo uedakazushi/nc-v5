@@ -1,8 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.197。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.198。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
+v0.198 の定理 `thm:split-nonmonomial-multiplicity-two-mixed-p-two-v` は、$P$ の階数が二で $J=tF$ の枝を接合評価と右核方程式で全排除する。外部計算は不要。
 v0.197 の命題 `prop:split-nonmonomial-multiplicity-two-mixed-side-action` は、一側作用が非零であることと、$J=tF$・結合階数和三の場合に必要な交換子列の階数低下を示す。外部計算は不要。
 v0.196 の二系 `cor:split-one-three-multiplicity-two-mixed-q-kernel` と `cor:split-nonmonomial-multiplicity-two-mixed-p-two-weights` は、右核列の比例関係と交換子像から逆向き結合の全射枝と階数二の順向き結合の単一重み枝を排除する。続く系 `cor:split-nonmonomial-multiplicity-two-mixed-distinct-side-weights` は一側の単一重みの残余を Schur 性と接合階数で排除する。外部計算は不要。
 v0.195 の命題 `prop:split-nonmonomial-multiplicity-two-mixed-ranks` は、結合の重み支持、交換子の独立列、右核行列の射影から両結合階数の和を三以下に制限する。外部計算は不要。
