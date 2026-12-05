@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.218。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.219。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.219 の定理 `thm:cross-coupled-alpha-two-exclusion` は `python scripts/check_coupled_cross_incidence.py 2` で再現する。残余一配置のイデアルを因子で分岐し、全終端の排除を有理数上で照合する。
 
 v0.218 の系 `cor:cross-coupled-alpha-two-one-layout` は `python scripts/check_coupled_cross_incidence.py 1 --extreme` と同スクリプトの引数 `2` で再現する。後者は接合条件後の64配置を第一方向の剛性で一配置に絞り、残余の重みも出力する。
 

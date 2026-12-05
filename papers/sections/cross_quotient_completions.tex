@@ -1814,3 +1814,38 @@ $(0,-2,-1,1,-1)$ に取れる。
 集計と残余配置は \nolinkurl{scripts/check_coupled_cross_incidence.py} の
 引数 \texttt{1 --extreme} および \texttt{2} で再現できる。
 \end{proof}
+
+\begin{theorem}[$(v^2,uw^2)$ 型の全排除]
+\label{thm:cross-coupled-alpha-two-exclusion}
+貼合せ座標 $(v^2,uw^2)$ を持つ第一 net には rigid Schur completion が存在しない。
+\end{theorem}
+\begin{proof}
+第二行列式が恒等的に零となる枝は、線型原始核を持つ第一 net の
+特異補完の排除（系 \ref{cor:linear-kernel-partner-nonsingular}）で処理済みである。
+非零の場合、系
+\ref{cor:cross-coupled-alpha-two-one-layout} の一配置だけを考える。
+その斉次基底における $B$ は
+\[
+\begin{pmatrix}
+0&0&0&b_0&0\\
+0&0&b_1&-b_0&b_2\\
+0&b_3&0&0&0\\
+b_4&-b_3&0&0&0\\
+b_5&0&0&0&0
+\end{pmatrix}
+\]
+である。$\mathcal L$ の階数条件と加法作用の方程式のイデアルには
+$b_3(b_2+s_2)$ が含まれる。ここで $s_2$ は行列 $S$ の第二行第五列の成分である。
+従ってすべての点は $b_3=0$ または $b_2+s_2=0$ に属する。
+同様に、ある枝の Gr\"obner 基底に非定数因子の積が現れたときは、
+各因子を零とする閉部分の和集合でその枝を覆う。
+冪が現れた場合はその因子を一度だけ加えればよい。
+最初のイデアルと各枝は命題
+\ref{prop:cross-coupled-one-ga-compressed-rigidity} と同じ剰余検査を受ける。
+特に接合行列と微分の評価は固定し、因子の方程式自体は微分しない。
+\nolinkurl{scripts/check_coupled_cross_incidence.py} の引数 \texttt{2} で
+この有限分岐を全て検査する。同じ基底を持つ枝を一度だけ数えると、
+七回の分岐の後に八つの終端があり、そのうち六つでは自己準同型次元が一を超え、
+残り二つでは第一方向の微分の階数が五未満である。
+従って非零行列式の枝も排除される。
+\end{proof}

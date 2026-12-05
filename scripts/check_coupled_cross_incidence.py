@@ -123,6 +123,40 @@ def first_tangent_bound(matrix, directions, ideal):
     return len(basis)
 
 
+def factor_branches(P, B, matrix, directions, ideal):
+    """Cover the incidence locus by splitting factorizable equations."""
+    counts = Counter()
+    seen = set()
+    centralizer = centralizer_basis(P)
+    pending = [ideal]
+    while pending:
+        branch = pending.pop()
+        equations = tuple(branch)
+        if equations in seen:
+            continue
+        seen.add(equations)
+
+        def normal(A):
+            return A.applyfunc(lambda x: branch.reduce(x)[1])
+
+        if common_end_dimension(P, normal(B), centralizer) != 1:
+            counts["Schur exclusions"] += 1
+            continue
+        if first_tangent_bound(normal(matrix), [normal(E) for E in directions], branch) < 5:
+            counts["rigidity exclusions"] += 1
+            continue
+        for equation in sorted(equations, key=lambda f: (s.count_ops(f), str(f))):
+            factors = s.factor_list(equation)[1]
+            if len(factors) > 1 or any(exponent > 1 for _, exponent in factors):
+                pending.extend(groebner([*equations, factor], branch.gens)
+                               for factor, _ in factors)
+                counts["splits"] += 1
+                break
+        else:
+            counts["unresolved branches"] += 1
+    return counts
+
+
 def census(alpha, extreme=False):
     counts = Counter()
     survivors = []
@@ -160,6 +194,10 @@ def census(alpha, extreme=False):
         if first_tangent_bound(normal(small), [normal(E) for E in directions], ideal) == 5:
             counts["first rigidity remaining"] += 1
             survivors.append(layout)
+            if alpha == 2:
+                branches = factor_branches(P, B, small, directions, ideal)
+                assert not branches["unresolved branches"], (layout, branches)
+                counts.update(branches)
     return counts, survivors
 
 
@@ -179,10 +217,11 @@ def main():
             assert actual == expected[value, args.extreme], (value, actual)
         if value == 2 and not args.extreme:
             assert survivors == [(2, 2, 0, (0, -2, -1, 1, -1))], survivors
+            counts.setdefault("unresolved branches", 0)
         counts.setdefault("first rigidity remaining", 0)
         print(value, dict(counts), flush=True)
         for layout in survivors:
-            print("  remaining layout:", layout, flush=True)
+            print("  layout before factoring:", layout, flush=True)
 
 
 if __name__ == "__main__":
