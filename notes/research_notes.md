@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.153。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.154。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1274,3 +1274,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-multiplicity-three-semisimple-no-forward-constraints` で重複度三・半単純の逆方向のみの枝を制約した。逆向き結合の階数一なら、零側は同一重み、一側は三つの連続する重み直線で $J-tF$ は階数一である。階数二なら $[J,F]$ の像は逆向き結合の像に入る。
 
 定理 `thm:split-multiplicity-three-semisimple-reverse-only-rank-two` で逆方向のみで階数一の枝を両型で排除した。第一成分の中段評価が二固有直線で逆符号の条件を課し、一側の生成と矛盾する。逆向き結合が階数二の場合も、$\{1,3\}$ 型では零側が同一重みの枝を第二方向の接写像で排除した。
+
+定理 `thm:split-multiplicity-three-semisimple-reverse-only-distinct` で $\{2,3\}$ 型でも逆方向のみの等重みを排除した。$V=0$ では第一または第二方向の評価が不足し、$V\ne0$ では残る一表示の接合階数十八、第二方向の剛性階数二十三を $\mathbb Q(t)$ 上で得る。

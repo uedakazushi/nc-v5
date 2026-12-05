@@ -11170,3 +11170,45 @@ $q$ の単射性により右核は $(0,\ker V)$ となる。
 $g=uw$ の場合、もとの $uw$ と $w^2$ の方向が接写像を零にし、
 第二方向の階数が二に届かない。従ってこの型では零側の重みは相異なる。
 \end{proof}
+
+\begin{theorem}[重複度三の半単純枝における階数二の逆向き結合と等重みの排除]
+\label{thm:split-multiplicity-three-semisimple-reverse-only-distinct}
+命題~\ref{prop:split-multiplicity-three-semisimple-no-forward-constraints} の仮定のもと、
+零側の二重みは両分裂商で相異なる。
+\end{theorem}
+\begin{proof}
+定理~\ref{thm:split-multiplicity-three-semisimple-reverse-only-rank-two}
+により $g=w^2$、$q$ は階数二とする。零側が同一重みなら、一側は
+最上段 $Q=\operatorname{im}q$ と直下の直線 $T$ からなる。
+前定理の証明と同じく右核は $(0,\ker V)$ であり、交換子像は $Q$、
+$g$ の右核上の評価は零である。従って $f$ の評価の $Q$ を法とした
+階数は $\gamma=1-\operatorname{rank}V$ に等しい。
+
+$V=0$ なら $J=tF$ で、$f$ の評価の階数は一である。
+$f(X)=X^2-B_0^2=0$ ならこの評価像は $T$ であり、右核での $u^2,uw$
+の評価はともに接合余核で消えるので第二方向の剛性に反する。
+$f(X)\ne0$ なら階数一であり、接合写像の核の第一成分への射影は
+$\ker f(X)$ に等しい。この直線は $X$ 不変で、その固有値を
+$a_\epsilon=1/(t+\epsilon)$、$\epsilon=\pm1$ と書ける。
+前定理の中段評価の式から、この直線の元 $x$ に対し
+$(1+\epsilon t)Fqx=0$ となる。よって $Fqx=Jqx=0$ となり、
+第一成分の三つの変形の評価は、交換子像を法として同一直線の
+評価の倍数である。従ってこの場合も第一方向の剛性に反する。
+
+$V\ne0$ なら $\gamma=0$ で $f(X)=0$ である。
+固有値 $a_\epsilon$ の固有ベクトル $x$ 上で、前定理の中段評価の式は
+$Fqx=-\epsilon Vqx$ を与える。
+もし $F$ と $V$ が比例すれば右核上で $uw$ の評価が零となり、
+第二方向の剛性に反する。従って $X$ の両固有値が現れ、
+$Vq$ は両固有直線上で非零である。
+$T$ の基底元 $r$ を取り、$Vqx_+=Vqx_-=r$ となるよう固有ベクトルを
+規格化する。基底 $(x_+,x_-,qx_+,qx_-,r)$ で分離表示は
+$X=\operatorname{diag}(a_+,a_-)$、一側の $F,J$ は最下行にそれぞれ
+$(-1,1,0)$、$(1-t,1+t,0)$ を持ち、他の行は零である。
+
+この表示を $N_u+N_v+tN_w=I$ に正規化して
+$f=w^2-v^2,g=w^2$ の標準持上げと組み合わせると、
+接合階数は十八、第二方向の剛性行列の階数は $\mathbb Q(t)$ 上で二十三である。
+計算は \nolinkurl{scripts/check_split_equal_weight_reverse.py} で再現できる。
+$t$ は一般に選べるので、この階数は剛性に必要な階数に届かない。
+\end{proof}
