@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.26。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.27。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.27 では `python scripts/check_diagonal_rank_one_blocks.py` で重複重みを持つ階数一 block の全表示を生成した。非零行列式の固定2544表示と一変数165表示について、階数・特殊化・第二方向の剛性を厳密に照合した。
+LuaLaTeX/latexmk は終了コード0で、232頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.26 では `python scripts/check_diagonal_thin_completions.py` で全対角矢作用がある8型を処理した。3732の完全マッチングを持つ木、300の一閉路支持、3の二閉路支持について、階数と係数の特殊化を厳密に照合した。
 LuaLaTeX/latexmk は終了コード0で、231頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。

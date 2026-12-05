@@ -30,10 +30,10 @@ def translation_class(edges):
     return tuple(sorted((x-min_x, y-min_y, arrow) for x, y, arrow in edges))
 
 
-def support_trees():
+def support_trees(edge_count=9):
     level = {((0, 0, arrow),) for arrow in range(3)}
     counts = [len(level)]
-    for _ in range(8):
+    for _ in range(edge_count-1):
         following = set()
         for edges in level:
             source, target = endpoints(edges)
@@ -49,7 +49,7 @@ def support_trees():
                             following.add(translation_class((*edges, (x-dx, y-dy, arrow))))
         level = following
         counts.append(len(level))
-    assert tuple(counts) == EXPECTED_LEVELS
+    assert tuple(counts) == EXPECTED_LEVELS[:edge_count]
     return sorted(level)
 
 
