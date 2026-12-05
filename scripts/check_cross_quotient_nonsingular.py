@@ -201,7 +201,7 @@ def main():
     parser.add_argument('--stop',type=int,default=88)
     parser.add_argument('--verbose',action='store_true')
     parser.add_argument('--residual-models', action='store_true',
-                        help='regenerate the 24 necessary, still unsolved systems for the fourth first net')
+                        help='regenerate the weighted systems and count the remaining three- and four-level models')
     parser.add_argument('--residual-rankone-check', action='store_true',
                         help='check the rank-one formula on rational companion blocks')
     args=parser.parse_args()
@@ -210,11 +210,13 @@ def main():
         check_residual_rankone()
         return
     if args.residual_models:
-        remaining = residual_models()
-        print('Unresolved fourth first net: 24 necessary models; level counts',
-              dict(sorted(Counter(len(m['dimensions']) for m in remaining).items())))
-        print('At most', max(len(m['z_parameters']) for m in remaining),
-              'Z parameters; six normalization charts c=1,...,6. Equations remain unsolved.')
+        models = residual_models()
+        counts = Counter(len(model['dimensions']) for model in models)
+        print('Fourth first net: 24 necessary models; level counts', dict(sorted(counts.items())))
+        # The manuscript excludes the two- and five-level cases.
+        remaining = [model for model in models if len(model['dimensions']) in (3, 4)]
+        assert len(remaining) == 17
+        print('Unresolved: 17 models in three or four levels; six normalization charts c=1,...,6.')
         return
     models=joint_models()
     print('Regenerated 538 -> 64 -> 328 -> 88 weighted models.',flush=True)

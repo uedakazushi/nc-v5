@@ -870,7 +870,96 @@ $A(t)$ は固有値零を持つため階数は正確に二である．
 $\operatorname{tr}P$ の微分が非零となるので，第二方向の剛性に反する．
 \end{proof}
 
-残余は $\det N\ne0$，$N_u$ 非可逆かつ $\operatorname{rank}N_v\ge2$ の枝であり，二段の場合は $\operatorname{rank}(BP)\le1$ に限る．
+\begin{theorem}[最後の交差商の二段表示の全排除]
+\label{thm:cross-last-two-level-exclusion}
+最後の交差商の非零行列式枝で $T$ の重みが二段であるとき，
+rigid Schur completion は存在しない．
+\end{theorem}
+\begin{proof}
+前二命題により $B:U\to V$ は階数二で，$k=\operatorname{rank}(BA)\le1$ としてよい．
+同じ記法 $P=A\oplus D$，$L=DB-BA$，$G(x)=x(1-x)(1-(c+1)x)$ を使う．
+両スペクトルは互いに素であり，Sylvester 写像は可逆である．
+従って $1\le\operatorname{rank}L\le2$ である．
+階数十八の条件は
+\[
+  \operatorname{rank}L+k+
+  \operatorname{rank}(G(A)|_{\ker(BA)})+
+  \dim((G(D)V+\operatorname{im}L)/\operatorname{im}L)=3
+\]
+である．以下の変形ではこの式と正規化を保ったまま $\operatorname{tr}P$ を動かす．
+持上げ方程式を変形先に課す必要はなく，固定した第一 net の incidence の接方向が得られればよい．
+
+\paragraph{$\dim U=3$．}
+$\operatorname{rank}L=2$ なら $\operatorname{im}L=V$ なので，接合の最後の項は零である．
+$A,B$ を固定して $D(t)=D+tI$ とすれば，$L(t)$ の全射性は開条件であり，他の項も変わらない．
+
+$\operatorname{rank}L=1$ とし $L=rs$ と書くと，前命題と同じ Sylvester 写像の議論により
+$r,s$ はそれぞれ $D,A$ に対して巡回的である．
+$D$ の特性多項式を $h(x)=x^2-\tau x+\delta$ とすれば，
+\[
+  -Bh(A)=(D-\tau I)rs+rsA .
+\]
+$h(A)$ は可逆で，$r,Dr$ は独立なので，
+$B$ の行空間は $s\langle I,A\rangle h(A)^{-1}$ である．
+この行空間で $A$ の右乗法により零になる元は零だけである．実際，
+$s(aI+bA)h(A)^{-1}A=0$ なら $asA+bsA^2=0$ であり，
+巡回性から $a=b=0$ である．従って $BA$ の階数は二となり，仮定に反する．
+
+\paragraph{$\dim U=2$．}
+$B$ は単射であり，$\ker(BA)=\ker A$ なので $G(A)$ の制限階数は零である．
+また $k\le1$ から $A$ は固有値零を持ち，$D$ は零固有値を持たない．
+
+まず $G(D)\ne0$ とする．$D$ を Jordan 表示に取り，次のように
+$\operatorname{rank}G(D(t))$ を一定にして trace を動かす．
+指定根以外に固有値を持つ block があれば，その block を $tI$ で移動する．
+そうでなければ $G(D)\ne0$ から指定根に属する大きさ二以上の block があるので，
+その対角成分を一つだけ $t$ で動かす．この block は超対角成分が一の上二重対角行列で
+巡回的であり，残りの対角成分に元の指定根が残る．
+$G$ は平方因子を持たないので，原点の開近傍で $G(D(t))$ の階数は一定である．
+
+階数が一定な行列族の像は局所的に自明化できる．
+具体的には $G(D)$ の独立な列を選び，残りを固定列で補って基底とし，
+同じ列番号を $G(D(t))$ に適用する．
+こうして $E(0)=I$，$E(t)G(D)V=G(D(t))V$ となる可逆行列族 $E(t)$ を取る．
+$L(t)=E(t)L$ と置けば，$G(D(t))V$ と $\operatorname{im}L(t)$ の和の次元は保たれる．
+$B(t)$ は可逆な Sylvester 写像 $X\mapsto D(t)X-XA$ の $L(t)$ の逆像とする．
+$B(t)$ は開近傍で単射なので $k$ も変わらず，所望の変形を得る．
+
+最後に $G(D)=0$ とする．階数式から $\operatorname{rank}L=2$，$k=1$ である．
+$D$ は半単純で許される固有値は $1,1/(c+1)$ の二つだけである．
+$D$ が scalar なら，$V$ 上で $\operatorname{im}B$ を殺す非零自己準同型が
+$D$ と可換して Schur 性に反する．従って $D$ は二次元固有空間 $F$ を持つ．
+$\dim V=3$ なので $F\cap\operatorname{im}L$ に直線 $\ell$ を取れる．
+$F$ の補直線と他方の固有空間を固定し，$\ell$ の固有値のみを $t$ で動かす．
+すると $G(D(t))V\subset\ell\subset\operatorname{im}L$ である．
+$L$ を固定して Sylvester 逆像 $B(t)$ を取り直せば，単射性と階数式が保たれる．
+以上いずれの場合も第二方向の剛性に反する．
+\end{proof}
+
+\begin{proposition}[最後の交差商の五段表示の全排除]
+\label{prop:cross-last-five-level-exclusion}
+最後の交差商の非零行列式枝で $T$ の重みが五段であるとき，
+rigid Schur completion は存在しない．
+\end{proposition}
+\begin{proof}
+各重み空間は一次元であり，$P$ の各係数を $p_i$，$B,S$ の隣接係数を
+$b_i,s_i$ と書く ($0\le i\le4$，隣接係数は $i<4$)．
+$b_i$ は全て非零である．零の隣接係数があれば $P,B$ が直和分解するからである．
+持上げ式 $[S,P]=BP$ から $(p_i-p_{i+1})s_i=b_i p_i$ なので，
+等しい隣接係数は零に限る．
+従って接合写像の階数は零である．実際，$i<4$ で重み $i$ の直線が
+$\ker(BP)$ に入るのは $p_i=0$ のときで，その直線を $G(P)$ は殺す．
+最後の直線については，$p_4=0$ なら $G(P)$ が殺し，
+$p_4\ne0$ なら $p_3\ne p_4$ のため $[P,B]$ の像に入る．
+
+$P(t)=(1+t)P$，$B(t)=B$ と置くと，原点の開近傍でこれらの零と等号の条件が保たれ，
+$[P,B],BP$ の階数と接合階数は一定である．よって階数十八が保たれる．
+$P=0$ は Schur 性に反する．$P$ は対角行列だから，特性多項式に次数五未満の非零係数があり，
+そのうち次数 $5-j$ の係数は $(1+t)^j$ 倍になる．その微分が非零なので
+同時共役に由来しない接方向があり，第二方向の剛性に反する．
+\end{proof}
+
+残余は $\det N\ne0$，$N_u$ 非可逆かつ $T$ の重みが三段または四段の枝である．
 $N_v=0$ は正規化後に一行列の中心化代数が残り Schur 性に反する．
 
 \subsection{全対角作用を持つ特異 net の補助候補表}
