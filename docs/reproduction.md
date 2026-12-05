@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.140。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.141。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.141 の命題 `prop:split-one-three-multiplicity-three-no-start` は、重複度三・零側が長さ二の鎖を持つ場合に、重み零の右核元での $uw$ 評価が交換子像に入らないことを示す。
 
 v0.140 の定理 `thm:split-nonmonomial-multiplicity-one-excluded` は、最後の終端固有値 $a$ の枝の跡変形により両非単項式分裂商の重複度一を全排除する。最後の変形の有理数例を `python scripts/check_split_zero_three_chain.py` で照合する。
 
