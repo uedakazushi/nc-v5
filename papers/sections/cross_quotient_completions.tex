@@ -1231,7 +1231,113 @@ $G(A)|_W$ の階数は高々一であり，$sA=ds$ も保たれる．
 第二方向の剛性に反する．
 \end{proof}
 
-残余は $\det N\ne0$，$N_u$ 非可逆かつ三段の次元列が $(1,2,2)$ または $(2,2,1)$ の枝である．
+\begin{lemma}[二次元空間上の二つの階数一行列の和]
+\label{lem:cross-last-two-rank-one-summands}
+$D=A+L$ とし，$A,L$ の階数は一，$D\ne0$ とする．
+$D$ を固定し $A,L$ の階数を保ちながら $\operatorname{tr}A$ を動かす変形が存在する．
+ただし $D$ が可逆で，$A,L$ が $D$ の二つの固有直線上に分かれて作用する場合を除く．
+\end{lemma}
+\begin{proof}
+$A=uv$ と書く．$D$ が可逆なら $L$ の階数一の条件は $vD^{-1}u=1$ である．
+$u$ と $D^{-1}u$ が独立なら，$u$ を固定してこの条件を保ちながら $vu$ を動かせる．
+$v$ と $vD^{-1}$ が独立なら，$v$ を固定する双対の変形が使える．
+両方とも従属なら，$u,v$ は同じ非零固有値に属して $vu\ne0$ である．
+$D$ は $\mathbb Cu\oplus\ker v$ を保ち，$A,L$ はこの二直線の一方ずつに作用する．
+$D$ が非可逆なら $A,L$ は像または行空間を共有する．
+両者の像も行空間も異なれば，和は可逆になるからである．
+共通の非零列因子を固定して $A$ の行因子を動かすか，
+共通の非零行因子を固定して列因子を動かせば，$L=D-A$ も階数一のまま
+$\operatorname{tr}A$ を動かせる．
+\end{proof}
+
+\begin{proposition}[二つの二次元空間を結ぶ $B$ block が可逆な枝の排除]
+\label{prop:cross-last-three-level-invertible-edge}
+三段の次元列が $(1,2,2)$ または $(2,2,1)$ であるとする．
+二つの二次元重み空間を結ぶ $B$ block が可逆なら，
+最後の交差商に対する rigid Schur completion は存在しない．
+\end{proposition}
+\begin{proof}
+可逆な $B$ block を恒等写像として，二つの二次元空間を同一視する．
+共通の二次元空間を $V$，それぞれの $P$ block を $A,D$ とし，$L=D-A$ と書く．
+$G(P)$ は $\ker P$ を殺すので，この $B$ block の始点からの接合寄与は零である．
+以下の係数変形はいずれも階数十八を保ち，$\operatorname{tr}P$ を一次で動かす．
+
+\paragraph{次元列 $(1,2,2)$．}
+$P=(a,A,D)$，始点からの $B$ を $r$ とする．$R=(A-aI)r$ とおくと階数式は
+\[
+  \operatorname{rank}L+\operatorname{rank}R+\mathbf 1_{a\ne0}
+   +\operatorname{rank}A+
+   \dim\bigl((G(D)V+\operatorname{im}L)/\operatorname{im}L\bigr)=3 .
+\]
+$L=0$ なら持上げ式 $[S_1,A]=A$ より，$A$ と $A^2$ の trace は零で，$A$ は冪零である．
+$G(A)$ の階数は $A$ と同じなので，階数式から $\operatorname{rank}A=1$ かつ
+$\operatorname{rank}R+\mathbf 1_{a\ne0}=1$ である．
+$a\ne0$ なら $A-aI$ が可逆で矛盾する．$a=0$ なら，始点から中央への $Ar$ と
+中央から終点への $A$ を持つ自己準同型が $P,B$ と可換し，Schur 性に反する．
+
+$L$ が可逆なら階数式から $a=0$，$\operatorname{rank}A=1$，$Ar=0$ である．
+実際，$a\ne0$ の場合には $\operatorname{rank}A=0$ と $R=0$ が同時に必要になるが，
+$A=0$ なら $R=-ar$ である．$a=0$ の場合は $\operatorname{rank}A+\operatorname{rank}(Ar)=1$ を使う．
+$D$ だけを scalar 移動すれば $L$ の可逆性は保たれ，階数式も保たれる．
+
+残る $\operatorname{rank}L=1$ の場合，$a\ne0$ なら $\operatorname{rank}A+\operatorname{rank}R\le1$ である．
+$A=0$ の場合は $a$ を動かせる．$A$ の階数が一なら $R=0$ で $Ar=ar$ となる．
+$A$ の固有値は相異なる $0,a$ だから，持上げ式 $(aI-A)S_0=ar$ は成立しない．
+従って $a=0$ としてよい．階数式から $\operatorname{rank}A=1$ である
+（$A=0$ では終点の商の次元は高々一，$A$ が可逆なら $Ar\ne0$ となる）．
+$Ar=0$ なら終点の接合階数は一である．$L$ を固定したまま $A$ の階数一を保ち，
+$r$ を殺す $A(t)$ で trace を動かせる．実際，$A=uv$ と書き $v$ を固定して
+$u$ を動かせばよい．$D(t)=A(t)+L$ の終点の接合階数一は開条件で保たれる．
+この変形で $\operatorname{tr}P$ の微分は $\operatorname{tr}A(t)$ の微分の二倍である．
+
+$Ar\ne0$ なら終点の接合階数は零である．$J=\operatorname{im}L$ とすると
+$G(D)V\subset J$ である．$J$ が $D$ 不変なら，像が $J$ にある trace 一の行列を
+$D$ に加える一次変形で，$L$ の階数一と商上で $G(D)=0$ であることが保たれる．
+そうでなければ $G(D)V$ は $D$ 不変なので $G(D)=0$ である．
+この場合 $D\ne0$ であり，前補題で $D$ を固定して $A$ を動かせる．
+補題の例外では $J$ が $D$ 不変になるので，ここでは起こらない．
+
+\paragraph{次元列 $(2,2,1)$．}
+$P=(A,D,a)$，終点へ出る $B$ を $s$ とする．$as-sD\ne0$ なら
+終点は可換子の像に含まれ，$a$ を動かしても階数式は保たれる．
+従って $sD=as$ とする．階数式は
+\[
+ \operatorname{rank}L+\operatorname{rank}A+\mathbf 1_{a\ne0}
+ +\operatorname{rank}\bigl(G(D)|_{\ker(sD)\to V/\operatorname{im}L}\bigr)
+ +\mathbf 1_{G(a)\ne0}=3 .
+\]
+$L=0$ なら前の場合と同様に $A=D$ は冪零である．
+このとき $a=0$ で左辺は $2\operatorname{rank}A$ となり，三にはならない．
+$L$ が可逆なら $sD$ を固定して $D$ を動かすだけでよい．
+例えば像が $\ker s$ にある trace 一の行列を加えれば，$L$ の可逆性も開条件として保たれる．
+
+残る $\operatorname{rank}L=1$ の場合，$J=\operatorname{im}L$ と置く．
+$a=0$ なら $DV\subset\ker s$ であり，階数式から $\operatorname{rank}A\ge1$ である．
+$\operatorname{rank}A=2$ なら $G(D)V\subset J$ が必要である．
+$G(D)V\ne0$ なら $J=\ker s$ となり，$AV\subset\ker s$ と矛盾する．
+従って $G(D)=0$ である．$D$ を固定し，$L$ を像が $J$ にある trace 一の行列で動かせばよい．
+$\operatorname{rank}A=1$ なら接合階数が一なので $G(D)\ne0$，特に $D\ne0$ であり，
+$D$ を固定して前補題を使える．接合階数一は開条件として保たれる．
+
+$a\ne0$ なら階数式から $\operatorname{rank}A\le1$ である．
+$A=0$ なら $D=L$ は階数一で，$D$ の固有値は $0,a$ である．
+従って中央の接合階数は零，$G(a)\ne0$ であり，$D,a$ を同時に scalar 倍できる．
+このとき $\operatorname{tr}P=2a$ が動く．
+$\operatorname{rank}A=1$ なら $G(a)=0$ で，$G(D)\ker s\subset J$ である．
+$J=\ker s$ なら，像が $J$ にある trace 一の行列で $D$ を動かせる．
+同じ $sD=as$ を保つので $\ker s$ の不変性も保たれる．
+$J\ne\ker s$ なら $G(D)\ker s=0$ が必要である．
+$D$ を固定して前補題で $A$ を動かせる．
+補題の例外では $V=\operatorname{im}A\oplus J$ が $D$ 不変で，
+$A$ と $D$ は $\operatorname{im}A$ 上で同じ非零固有値を持つ．
+可逆な $B$ block の持上げ式 $S_0 A-D S_0=A$ をこの直線からこの直線への成分に
+適用すると，左辺は零で右辺が非零になるため，この例外も起こらない．
+
+従って両次元列で第二方向の剛性に反する．
+\end{proof}
+
+残余は $\det N\ne0$，$N_u$ 非可逆かつ三段の次元列が $(1,2,2)$ または $(2,2,1)$ で，
+二つの二次元空間を結ぶ $B$ block が階数一の枝である．
 $N_v=0$ は正規化後に一行列の中心化代数が残り Schur 性に反する．
 
 \subsection{全対角作用を持つ特異 net の補助候補表}

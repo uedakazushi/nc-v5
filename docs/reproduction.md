@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.18。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.19。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.19 では二次元空間を結ぶ B block が可逆な二表示を排除した。
+`check_cross_quotient_nonsingular.py --residual-models` で残余4表示の内訳を確認した。
+LuaLaTeX/latexmk は終了コード0で、222頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.18 では三段の次元列 (1,3,1) を排除した。
 `check_cross_quotient_nonsingular.py --residual-models` で残余6表示の内訳を確認した。

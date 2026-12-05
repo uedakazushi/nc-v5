@@ -1,6 +1,6 @@
 # nc-v5：完全分類の研究方針
 
-2026-12-05 / 数学的内容 v0.18。正本は main。再開時は本書と [AGENTS.md](AGENTS.md) を読み、着手課題の資料だけを開く。全ノート・全原稿の通読は不要。
+2026-12-05 / 数学的内容 v0.19。正本は main。再開時は本書と [AGENTS.md](AGENTS.md) を読み、着手課題の資料だけを開く。全ノート・全原稿の通読は不要。
 
 ## 目標と完了条件
 
@@ -21,7 +21,7 @@
 
 | 優先課題 | 着手 |
 | --- | --- |
-| P1：候補の全分類 | 最初に (1,2) の最後の型 (f,g)=(0,uw(w−u))。detN≠0・N_u非可逆・重み三段のうち次元列 (1,2,2)・(2,2,1) が残る。`python scripts/check_cross_quotient_nonsingular.py --residual-models` の六 chart と残る6斉次 Jordan 表示を用い全境界を閉じる。その後 (1,3)・(2,2)・非零 det 純層へ。 |
+| P1：候補の全分類 | 最初に (1,2) の最後の型 (f,g)=(0,uw(w−u))。detN≠0・N_u非可逆・重み三段の次元列 (1,2,2)・(2,2,1) で二次元間の B block が階数一の枝が残る。`python scripts/check_cross_quotient_nonsingular.py --residual-models` の六 chart と残る4斉次 Jordan 表示を用い全境界を閉じる。その後 (1,3)・(2,2)・非零 det 純層へ。 |
 | P2：構造的短縮 | P1 と並行して四次商次元83/183・上三角6corner・全 Serre 反復の伝播を研究。全次数 AS 性と Noetherian 性を別々に証明する。二次性・両剛性や第一反復の十分性は未証明。 |
 | P3：大域的被覆 | 純層・GIT 閉軌道による短縮、全 AS 半安定性・閉軌道への AS 特殊化、Grassmann 型の明示関係式、古典点外の成分を研究する。 |
 

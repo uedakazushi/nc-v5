@@ -216,9 +216,9 @@ def main():
         # Only these weight dimensions survive the manuscript's exclusions.
         unresolved_dimensions = {(1, 2, 2), (2, 2, 1)}
         remaining = Counter(model['dimensions'] for model in models
-                            if model['dimensions'] in unresolved_dimensions)
-        assert remaining == {(1, 2, 2): 3, (2, 2, 1): 3}
-        print('Unresolved: six three-level models; six charts c=1,...,6.',
+                            if model['dimensions'] in unresolved_dimensions and model['B'].rank() == 2)
+        assert remaining == {(1, 2, 2): 2, (2, 2, 1): 2}
+        print('Unresolved: four three-level models; six charts c=1,...,6.',
               dict(sorted(remaining.items())))
         return
     models=joint_models()
