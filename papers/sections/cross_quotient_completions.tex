@@ -3562,3 +3562,31 @@ $N_w$ の重み別階数が $(2,1)$、接合階数が $(1,5,7,5,0)$ の候補で
 第二方向の重み $-2$ の微分に必要な階数一が再計算で失われる。
 \nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
 \end{proof}
+
+\begin{proposition}[接合階数十八の Schur 一変数族とその境界点]
+\label{prop:cross-vw-u-w-square-nonrigid-family}
+例 \ref{ex:cross-vw-u-w-square-nonrigid-schur} の $N_u$ の $E_{22}$ の
+係数を $t$ に置き換える。すべての $t$ で接合階数は十八であり、
+第二 net が Schur であるための必要十分条件は $t\ne0$ である。
+この族のどの点も第二方向の剛性を持たない。
+\end{proposition}
+\begin{proof}
+第二行列式は
+\[
+  u^2vw(tu+v)
+\]
+である。接合行列の $\mathbb Q[t]$ 上の Smith 標準形は非零不変因子を
+十八個持ち、いずれも単元である。従ってどの特殊化でも階数は十八となる。
+自己準同型方程式ではまず $N_w$ との可換条件を有理数上で解く。
+残る各重みの行列に Smith 標準形を適用すると、非零不変因子は共通 scalar
+以外の次元をすべて占める。そのうち唯一の非単元は単元倍を除いて $t$ である。
+従って $t=0$ でのみ自己準同型空間の次元が増加する。
+
+接合階数が一定なので、$N_u$ の $t$ による微分は第二方向の接合微分の核に入る。
+固定した矢の座標で source・target の基底変換を微分すると、
+行列式の変分は行列式自身の定数倍になる。
+一方この族の変分は $u^3vw$ であり、$u^2v^2w$ の係数が一である
+行列式の定数倍にはならない。従ってこの接ベクトルは基底変換から生じず、
+第二方向の剛性が破れる。
+\nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が行列式と不変因子を検算する。
+\end{proof}

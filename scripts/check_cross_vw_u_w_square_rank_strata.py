@@ -9,6 +9,7 @@ from itertools import combinations, islice, product
 from math import comb, prod
 
 import sympy as s
+from sympy.matrices.normalforms import smith_normal_form
 from sympy.polys.matrices import DomainMatrix
 
 from check_coupled_cross_incidence import minor_evaluator, normal_forms
@@ -701,7 +702,7 @@ def joint_support_obstruction(blocks, ranks, determinant, normal, directions, la
 
 
 def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, rows, variations,
-                              open_products=False, split_factors=False, graded_arrows=None):
+                              open_products=False, split_factors=False, graded_arrows=None, schur_products=False):
     """Use a bounded list of ideal consequences over the rationals."""
     variables = sorted(set().union(*(f.free_symbols for block in blocks for f in block.values())),
                        key=str)
@@ -991,6 +992,7 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                 return "localized differential rank"
         except ReductionLimit:
             pass
+    schur_open_families = []
     before_schur = len(basis)
     if graded_arrows is not None:
         source, target, normal = graded_arrows
@@ -1014,6 +1016,7 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                 if upper < required:
                     return "graded Schur support blocks"
                 if upper == required:
+                    schur_open_families.extend(local_groups)
                     previous_size = len(basis)
                     for group in local_groups:
                         localize_at_common_factor(group)
@@ -1052,6 +1055,23 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                 return "Schur localized incidence"
         except ReductionLimit:
             pass
+    def schur_open_product_vanishes(f, g):
+        if len(f)*len(g) > 400:
+            return False
+        value = bounded_reduce(f*g)
+        return not value or len(value) <= 20 and not bounded_reduce(value**2)
+
+    nonzero_families = [*families, *derivative_families, *differential_families]
+    for index, group in enumerate(schur_open_families if schur_products else ()):
+        steps = 0
+        try:
+            for other in (*nonzero_families, *schur_open_families[:index]):
+                if len(group)*len(other) <= 48 and all(
+                    schur_open_product_vanishes(f, g) for f, g in product(group, other)
+                ):
+                    return "Schur joint open products"
+        except ReductionLimit:
+            continue
     del basis[before_a1:]
 
     def split_monomial(depth, units):
@@ -1284,7 +1304,7 @@ def schur_support_bounds(matrix, ring, reduce):
     return families, upper
 
 
-def census(determinant_degree, open_products=False, split_factors=False):
+def census(determinant_degree, open_products=False, split_factors=False, schur_products=False):
     statuses = Counter()
     charts = Counter()
     disconnected_charts = 0
@@ -1348,7 +1368,7 @@ def census(determinant_degree, open_products=False, split_factors=False):
                         obstruction = bounded_ideal_obstruction(
                             entries, profile, det, directions, columns, rows, variations,
                             open_products=open_products, split_factors=split_factors,
-                            graded_arrows=(source, target, normal),
+                            graded_arrows=(source, target, normal), schur_products=schur_products,
                         )
                         if obstruction:
                             status = obstruction
@@ -1392,14 +1412,49 @@ def check_nonrigid_schur_example():
     assert second_rigidity_rank(second, DomainMatrix.from_Matrix(swapped)) == 15
 
 
+def check_nonrigid_schur_family():
+    t, u, v, w = s.symbols("t u v w")
+    source, target = (0, 0, 0, 1, 2), (0, 1, 1, 2, 3)
+    net = [
+        s.SparseMatrix(5, 5, {(1, 1): t, (1, 2): 1, (2, 0): -1, (2, 2): 1, (3, 3): 1}),
+        s.SparseMatrix(5, 5, {(2, 1): -1, (4, 4): 1}),
+        s.SparseMatrix(5, 5, {(0, 0): 1, (1, 3): 1, (3, 4): 1}),
+    ]
+    determinant = (u*net[0] + v*net[1] + w*net[2]).det()
+    assert s.expand(determinant - u**2*v*w*(t*u + v)) == 0
+    first = [s.SparseMatrix(5, 5, {(i, j): c for i, j, c in group})
+             for group in first_coefficients()]
+    tensor = sum((s.kronecker_product(M, N) for M, N in zip(first, net)), s.zeros(25))
+    domain = s.QQ.poly_ring(t)
+
+    def invariants(matrix):
+        normal = smith_normal_form(matrix, domain=domain)
+        return [normal[i, i] for i in range(min(normal.shape)) if normal[i, i]]
+
+    diagonal = invariants(tensor)
+    assert len(diagonal) == 18 and all(f.is_number for f in diagonal)
+    values = {s.Symbol(f"n{a}_{5*i+j}"): value for a, matrix in enumerate(net[:2])
+              for (i, j), value in matrix.todok().items()}
+    nonconstant = []
+    for required, equations in graded_endomorphism_equations(source, target, net[2]):
+        matrix = s.Matrix(equations)
+        diagonal = invariants(matrix.xreplace({z: values.get(z, 0) for z in matrix.free_symbols}))
+        assert len(diagonal) == required
+        nonconstant.extend(s.Poly(f, t).monic().as_expr() for f in diagonal if not f.is_number)
+    assert nonconstant == [t]
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--open-products", action="store_true",
                         help="also test bounded products and squares of open conditions")
     parser.add_argument("--split-factors", action="store_true",
                         help="also test three levels of incidence monomial factor branches")
+    parser.add_argument("--schur-products", action="store_true",
+                        help="also test products and squares involving Schur open conditions")
     args = parser.parse_args()
     check_nonrigid_schur_example()
+    check_nonrigid_schur_family()
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
             "Laurent joint support": 1,
@@ -1472,7 +1527,7 @@ def main():
     }
     for determinant_degree, reference in sorted(expected.items()):
         result = census(determinant_degree, open_products=args.open_products,
-                        split_factors=args.split_factors)
+                        split_factors=args.split_factors, schur_products=args.schur_products)
         assert result == reference, (determinant_degree, result)
         print(determinant_degree, result, flush=True)
 

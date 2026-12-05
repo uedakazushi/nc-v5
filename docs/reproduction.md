@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.259。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.260。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.260 の命題 `prop:cross-vw-u-w-square-nonrigid-family` の Smith 標準形と行列式は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で検算する。追加の `--schur-products` は、Schur 開条件と接合・剛性の開条件から一式ずつ選ぶ積と平方を、四十八通り以下の場合に簡約する。既存候補からの再計算では追加排除0件。
 
 v0.259 の命題 `prop:cross-vw-u-w-square-schur-localized-incidence` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。Schur 開条件上で接合と剛性を再検査し6候補を追加排除し、32配置・48正規化ケース・99階数候補に絞った。残余は $r=3$ が28候補、$r=4$ が71候補。
 
