@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.221。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.222。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.222 の命題 `prop:cross-vw-u-square-w-torus` と `prop:cross-vw-u-square-w-euler-one` の配置列挙と検査は `python scripts/check_cross_vw_u_square_w.py` で再現する。Euler 値一の627配置を全排除し、Euler 値零以下のうち597配置を残す。整数代表は階数を厳密に検算し、代表を発見できなかったことからは排除しない。
 
 v0.221 の命題 `prop:cross-vw-u-cube-normalization` と `prop:cross-vw-u-cube-weight-cover` に対応する線型集計は `python scripts/check_cross_vw_u_cube.py --linear-only` で再現する。重複を許す12,900配置から170配置を残す。引数なしでは定理 `thm:cross-vw-u-cube-exclusion` を検証し、接合条件後の162配置を第一方向の剛性で全排除する。
 
