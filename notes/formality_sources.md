@@ -1,6 +1,6 @@
 # nc-v5：形式分類・代数的実現・成分の出典
 
-2026-12-05 / v0.5。一次本文確認日：2026-12-05。
+2026-12-05 / v0.6。一次本文確認日：2026-12-05。
 
 主稿の形式比較は `papers/sections/formal_as.tex` と `papers/sections/formal_poisson.tex`、局所AS族と有限jet近似は `grassmann_construction.tex`、実際の複素繊維と代数成分は `algebraic_components.tex` を参照する。基本的なhelix・Poisson文献と新しい書誌は [literature.md](literature.md) にまとめる。本ノートは各段階の仮定と射の規約を保持し、形式分類、局所Noetherian AS族、Artin近似、stable Noetherian性とvery generalな複素繊維を区別する。古典GIT fiberの正のAS証明書は `serre_obstruction.tex`、半古典pencilの有限写像と不安定成分は `wronski_geometry.tex` にあり、両者の範囲も区別する。一般理論は既知で、V5への具体的適用と帰結の新規性は未確認。全AS locusの大域分類の完成は主張しない。
 
@@ -45,7 +45,7 @@ Theorem 1.1 は層の dg Lie 代数のホモトピー圏での同型。導来大
 
 Damien Calaque, Michel Van den Bergh, *Hochschild cohomology and Atiyah classes*, Advances in Mathematics **224** (2010), no. 5, 1839–1889. DOI [10.1016/j.aim.2010.01.012](https://doi.org/10.1016/j.aim.2010.01.012). [arXiv:0708.2725](https://arxiv.org/abs/0708.2725), [PDF](https://arxiv.org/pdf/0708.2725)。引用キー：`CalaqueVandenBergh2010`。
 
-**確認済み**：Theorems 1.3, 1.8 と Corollaries 1.4, 1.5（arXiv pp. 2–3）、§7.4 の Theorem 7.4.1。一般の局所自由 Lie algebroid を扱うが、本稿では `L=T_X` のみを用いる。
+**確認済み**：Theorems 1.3, 1.8 と Corollaries 1.4, 1.5（arXiv pp. 2–3）、arXiv v4 §7.4 の Theorem 7.4.1。一般の局所自由 Lie algebroid を扱う。本稿では `L=T_X` と、曲面の切断を保つ `L=T_X(-log S)` を用いる。
 
 `HKR ∘ (sqrt(td(T_X)) ⌟ −)` は cohomology の Gerstenhaber 同型を与え、その Lie 部分は層の dg Lie のホモトピー圏の同型に持ち上がる。V5 で Todd 補正が作用として消える理由は、正次数 `r` の成分の像が `H^r(X,∧^{q−r}T_X)=0` に入るためである。Todd class そのものが零という意味ではない。また cochain 上の通常の HKR が厳密な Lie 準同型になるわけではなく、量子化の `L_∞` 高次 Taylor 成分を捨ててはならない。
 
@@ -175,7 +175,22 @@ formality による Jacobi miniversal base の同定は存在定理である。�
 
 既存のSchlessingerによるhull同型はpointedかつ非標準的であり、古典安定化群全体の代数的作用に関する同変同型を与えてはいない。従ってPoisson表現の上の三成分から、実際のtensor GIT fiberの成分数や次元107を推論できない。同変な形式比較と適切な代数化を追加して初めてこの比較が可能となる。古典GIT fiberの全点AS性とその非Jordanian点の存在は、前節の独立した証明で確保されている。
 
-## 7. 今後の一次資料・先行性確認
+## 7. 滑らかな曲面を保持する対数formality
+
+Damien Calaque, Gilles Halbout, *Weak quantization of Poisson structures*, Journal of Geometry and Physics **61** (2011), no. 8, 1401–1414. DOI [10.1016/j.geomphys.2011.03.004](https://doi.org/10.1016/j.geomphys.2011.03.004), [arXiv:0707.1978](https://arxiv.org/abs/0707.1978)。引用キー：`CalaqueHalbout2011`。参照番号はarXiv v3に合わせる。
+
+一次本文で§1.2.2の一般pronilpotent可換基底、§2.3のweak Maurer–Cartan descent、Proposition 2.4のacyclicな場合、Theorems 3.3・3.5の局所自由Lie algebroid formalityと弱量子化、Remark 3.4の正規化cochain、§3.4のPropositions 3.15・3.17とRemark 3.18を確認した。
+
+| 本稿の段階 | 必要な仮定と既知結果 | 本稿で追加する確認 |
+| --- | --- | --- |
+| smooth Cartier対のweak量子化 | `L=T_X(-log S)` は局所自由、O_Xはaffine coverでacyclic。Theorems 3.3・3.5。 | U(L)の各作用素がI_Sを保つので、積・gauge・内部同型が商へ降りる。 |
+| 実際の層代数へのstrictification | H²(O_X)=0。Proposition 3.15の証明とRemark 3.18。 | m進各段階のČech 2-cocycleを消し、idealを失わずに対を貼り合わせる。一般のsurjectivity仮定だけの場合と異なり、ここでは任意weak classがactual classへ移る。 |
+| 曲面の同型類関手 | H^{>0}(∧^qT_S)=0、H0(T_S)=0。Proposition 2.4とformality。H¹(O_S)=H²(O_S)=0によるProposition 3.17。 | weak classとactual sheaf-algebra同型類を比較し、六変数形式円板を得る。次数−1の定数は2-automorphismで、追加のパラメーターではない。 |
+| 指定した形式曲面のambient実現 | B_SからH0(-K_S)への制限同型と、上記六次元基底。 | universal log量子化の商の座標F(t)はt+O(t²)であり、形式逆写像により任意の同型類を実現する。formalityの閉埋め込み自然性は不要。 |
+
+証明の正本は `surface_quantization.tex`。一般のsmooth因子への量子化存在と、その量子化の一意性を混同しない。局所左右積のfiltered同型からidealの可逆両側加群性を証明する。固定した特殊繊維の標識を外したS5商や、任意の非形式的nc曲面の構成は含めない。ambientの標準AS型への移行は既存のhelix比較を各Artin商に適用する。
+
+## 8. 今後の一次資料・先行性確認
 
 1. V5へのformality適用、自然Jacobi miniversal base、全radicalと頂点の有限長nilradicalが既に明記された文献の有無。
 2. Loginov–Orlovのminifold論文本文との重複。2026-12-05の再確認でも本文を取得できていないため、[literature.md](literature.md) と同じくabstract-onlyを維持し、本文の未確認定理を証明の入力にしない。

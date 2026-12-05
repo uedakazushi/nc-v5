@@ -1,6 +1,6 @@
 # nc-v5：文献と適用範囲
 
-2026-12-05 / v0.5。一次資料の確認日：2026-12-05。
+2026-12-05 / v0.6。一次資料の確認日：2026-12-05。
 
 本ノートは書誌、参照箇所、適用条件、実際の確認範囲を管理する。証明は `papers/nc-v5.tex` とその分割原稿、研究の優先順位は `00_research_plan.md` を正本とする。「本文確認済み」は使用する定理の記述と仮定を確認したことを意味し、原典の全証明を独立に再証明したことや形式証明器による検証を意味しない。
 
@@ -8,6 +8,10 @@
 
 | 論点 | 主な一次資料 | 本稿での参照先・範囲 |
 |---|---|---|
+| 曲面からの古典ambient拡大 | Xie 2021・2023; Bauer–Catanese | `surface_ambient.tex`, `surface_poisson.tex`。固定Plücker表示のP3から五超平面を除く拡大族、曲面の有限自己同型群。 |
+| 曲面を保持する全次数量子化 | Calaque–Halbout; Calaque–Van den Bergh | `surface_quantization.tex`。対数接束のformality・strictification・六変数普遍族。一般定理は既知。 |
+| centralな半古典pencil | Evens–Lu–Weinstein | `surface_poisson.tex`, `prop:surface-homogeneous-poisson`。modular接続の平方根を用いた切断環のPoisson持上げ。局所計算を本文に置く。 |
+| nc曲面のelliptic algebra表示 | Rogalski–Sierra–Stafford; Rains | `surface_ambient.tex`。既存の曲面から楕円曲線へのcentral商と、曲面から三様体への拡大を区別する。 |
 | 標準 collection と fullness | Orlov; Faenzi | `papers/sections/helix.tex`。原典 Orlov の本文は未確認、Faenzi の対角解消を確認した。|
 | geometric helix と AS 性 | Bondal–Polishchuk; Bridgeland | 同上。長さ4・次元3を照合する。|
 | noetherian 性と qgr 再構成 | Bridgeland–Stern; Polishchuk | 同上。rolled-up から unrolled への議論、ample sequence の条件を別々に確認する。|
@@ -75,6 +79,8 @@ Tom Bridgeland, David Stern, *Helices on del Pezzo surfaces and tilting Calabi�
 Alexander Polishchuk, *Noncommutative Proj and coherent algebras*, Mathematical Research Letters **12** (2005), 63–74. [arXiv:math/0212182v4](https://arxiv.org/abs/math/0212182)。引用キー：`Polishchuk2005`。
 
 **本文確認済み**：Lemma 2.1(ii), Proposition 2.3, Theorem 2.4。ample sequence から Abel 圏を cohproj として再構成する。noetherian モデルでは qgr に一致する。本稿では `E_{4m}=O(2m-1)` の部分列による十分負の添字からの全射と、Serre 消滅による projective-sequence 条件を照合する。これにより古典モデルで `qgr A ≃ coh(V5)` を得る。有限個の residue に Serre 消滅と Riemann–Roch を適用する多項式成長の証明は `papers/sections/numerics.tex` を参照する。
+
+形式的Cartier対の切断環については、`surface_section_ring.tex` で各Artin基底上のqgr再構成にも適用する。原論文の§2冒頭ではEnd(E_i)をkと仮定せず、付随Z代数の対角をkと定義している。従って次数零がΛのC_Λへ直接適用したとはせず、C'_Λ=k⊕(C_Λ)_{>0}に適用する。有限次元の次数零の差C_Λ/C'_Λは、制限・係数拡大のTorによる証明からqgrを変えない。この規約合わせを原稿に含めた。
 
 Alexander Polishchuk, *Simple helices on Fano threefolds*, [arXiv:0710.4195](https://arxiv.org/abs/0710.4195)。**本文確認済み**：§1、式(1.1)、Theorem 1.1。full collection of bundles から反標準 twist で simple helix を得ることと、固定した古典 Fano 上の collection の braid 推移性を確認した。これは乗法を変形した非可換代数の分類ではない。
 
@@ -371,13 +377,51 @@ Proposition `prop:generic-grassmann-hh` は、very generalな実際のGrassmann�
 
 Artin近似、Rogalskiの定理、Schlessingerのhull一意性、ELO・DDL・Kellerの一般理論は既知である。本稿の局所Noetherian論証、標準V5型への適用、成分・HH・具体的netとJacobi構造の帰結の先行性は未確認である。
 
-## 11. 文献間で合わせる規約
+## 11. Quintic del Pezzo曲面とambient拡大
+
+### Xie：Grassmann表示と双対の滑らかさ判定
+
+Fei Xie, *Derived categories of quintic del Pezzo fibrations*, Selecta Mathematica (N.S.) **27** (2021), article 4, 32 pp. DOI [10.1007/s00029-020-00615-0](https://doi.org/10.1007/s00029-020-00615-0)。引用キー：`Xie2021`。
+
+出版社本文のLemma 4.4(i)（p.13）、§7.2.1（p.21）、Theorem 7.12（p.26）を確認した。標準rank2束の一意性、大域生成・det=-K・h0=5によるGrassmann表示、normal bundleによる表示との一致を使う。固定表示の拡大のP3と抽象的pairのモジュライを同一視する定理としては使わない。
+
+Fei Xie, *Nodal quintic del Pezzo threefolds and their derived categories*, Mathematische Zeitschrift **304** (2023), article 48, 28 pp. DOI [10.1007/s00209-023-03311-9](https://doi.org/10.1007/s00209-023-03311-9)。引用キー：`Xie2023`。
+
+出版社本文§3、Definition 3.1直後の項目(1)（p.14）を確認した。smoothなV5であることは双対の平面がGr(2,V*)を避けることと同値。本稿では固定した滑らかなSの双対切断が横断的五点となることと合わせ、P3の五超平面の補集合を得る。接空間と次元による直接証明を主稿に置いた。
+
+### Bauer–Catanese：次数五曲面の有限自己同型群
+
+Ingrid Bauer, Fabrizio Catanese, *S5-equivariant syzygies for the Del Pezzo surface of degree 5*, Rendiconti del Circolo Matematico di Palermo Series 2 **70** (2021), 97–120. DOI [10.1007/s12215-020-00483-9](https://doi.org/10.1007/s12215-020-00483-9)。引用キー：`BauerCatanese2021`。
+
+§2で一般位置四点のblowupとAut(S)=S5を確認した。本文のPoisson制限同型ではH0(T_S)=0だけを必要とし、四つの例外曲線の収縮による直接証明も付けた。H0(Ω_X¹(H))の消滅、log双ベクトル場の制限同型、Jacobi locusの線型性は本稿の直接証明であり、これら具体的主張の先行性は未確認。
+
+### Calaque–Halbout：対数的な量子化の根拠
+
+書誌と定理・仮定の照合は [formality_sources.md](formality_sources.md) §7を正本とする。一般Lie algebroidのformality、weak descent、H²(O)=0のstrictificationを既知定理として使い、I_Sの保存・可逆性と六変数普遍商の形式逆写像を主稿で証明する。
+
+### Evens–Lu–Weinstein：modular接続とその平方根
+
+Sam Evens, Jiang-Hua Lu, Alan Weinstein, *Transverse measures, the modular class and a cohomology pairing for Lie algebroids*, The Quarterly Journal of Mathematics **50** (1999), no. 200, 417–436. DOI [10.1093/qjmath/50.200.417](https://doi.org/10.1093/qjmath/50.200.417), [arXiv:dg-ga/9610008](https://arxiv.org/abs/dg-ga/9610008)。引用キー：`EvensLuWeinstein1999`。
+
+arXiv本文§4のProposition 4.3とTheorem 4.4を確認した。標準束のPoisson表現と平方根に対する既知の構成を使う。本稿では発散の導分性・Poisson性・基底変更を直接計算し、H²=-K_Xの半modular接続でpencilの両切断がcentralとなることを示す。これは切断環のPoisson括弧の結果であり、中心的量子切断の全次数持上げをこの一般文献から結論しない。
+
+### Rogalski–Sierra–Stafford、Rains：曲面のcentral extensionとの比較
+
+Daniel Rogalski, Susan J. Sierra, J. Toby Stafford, *Noncommutative blowups of elliptic algebras*, Algebras and Representation Theory **18** (2015), no. 2, 491–529. DOI [10.1007/s10468-014-9506-7](https://doi.org/10.1007/s10468-014-9506-7), [arXiv:1308.2216](https://arxiv.org/abs/1308.2216)。引用キー：`RSS2015`。
+
+arXiv v2 Theorem 1.1（p.2）=Theorem 5.3（p.17）を確認した。次数μのelliptic algebraと、楕円曲線上の有効因子d、deg d<μから次数μ−deg dのblowupを得る。regular central gの次数は1、T/gTは楕円曲線のtwisted homogeneous coordinate ring、自己同型τは無限位数という仮定を保つ。Sklyanin第三Veroneseのμ=9とdeg d=4からdegree5例を得るが、この中央元商は曲線であり、三様体から曲面への切断ではない。
+
+Eric M. Rains, *Filtered deformations of elliptic algebras*, [arXiv:2107.13540](https://arxiv.org/abs/2107.13540), v2 (17 February 2022)。引用キー：`Rains2021`。v2 Proposition 5.1（p.36）を確認した。nc elliptic del Pezzo (X,Q)、torsion-free M、Ext¹(M,M)=Ext²(M,M)=0、Q上の傾きが長さQ²の半開区間という仮定の下で、homogeneous endomorphism algebraにregular central元を得る。ここでも商はQ上の代数であり、任意のdegree5曲面のFano三様体ambientを直接保証しない。
+
+Etingof–Ginzburg [arXiv:0709.3593](https://arxiv.org/abs/0709.3593) のaffine elliptic del PezzoとCY3代数のcentral商は、主にdegree3・2・1の別の問題である。今回のdegree5から指数二三様体への一般拡大定理として引用しない。主稿では同論文を証明の入力に用いていない。
+
+## 12. 文献間で合わせる規約
 
 本稿は `A_ij=Hom(E_i,E_j)`、合成 `A_jk ⊗ A_ij -> A_ik`、右加群の作用 `M_j ⊗ A_ij -> M_i` を採る。`P_j=A(-,j)`、tail は負の添字側であり、AS 条件は `Ext_A^q(S_j,P_i)=k` が `q=4, i=j-4` の場合にのみ非零となる。積と右加群の向きが異なる文献から、射影分解の添字だけを転記しない。
 
 比較の際に区別する対象は、有限次元 thread algebra、無限頂点 helix Z-algebra、4頂点 rolled-up algebra、およびそれぞれの derived category と Abel 圏 qgr である。geometric helix による AS 性、成長、noetherian 性を別条件として照合し、top line の trace を固定した tensor groupoid と trace を忘れた代数・圏の groupoid も分ける。
 
-## 12. 未確認の先行研究と新規性の確認点
+## 13. 未確認の先行研究と新規性の確認点
 
 Konstantin Loginov, Dmitri Orlov, *Non-commutative Fano varieties and three-dimensional minifolds*, [arXiv:2609.39766](https://arxiv.org/abs/2609.39766), 2026-09-30。引用キー：`LoginovOrlov2026`。
 

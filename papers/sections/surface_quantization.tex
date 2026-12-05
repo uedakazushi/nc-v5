@@ -1,0 +1,337 @@
+% !TeX root = ../nc-v5.tex
+% 2026-12-05 / v0.6
+\section{曲面変形の全次数形式的 ambient 化}
+\label{sec:surface-quantization}
+
+本節では，滑らかな $X=V_5$ と滑らかな $S\in|H|$ を固定する．
+定理~\ref{thm:surface-poisson-restriction} の Poisson 延長を，
+曲面を定義する ideal も保つ全次数の形式量子化へ進める．
+用いる一般定理は Lie algebroid の formality と
+Calaque--Halbout の weak quantization の strictification
+\cite[Theorems 3.3, 3.5, Proposition 3.15, Remark 3.18]{CalaqueHalbout2011}
+である．通常の多様体の formality が閉埋め込みに関して自然であるとは仮定しない．
+この適用による ambient 構成の新規性は未確認である．
+
+\subsection{量子化と同値の規約}
+
+以下で $\Lambda$ は剰余体 $\kk$ を持つ可換局所 Artin $\kk$-代数である．
+$Y$ の\emph{標識付き微分的量子化}とは，$Y$ の Zariski 位相上の
+単位的結合的 $\Lambda$-代数の層 $\mathcal A_\Lambda$ であって，
+特殊繊維の同定
+$\mathcal A_\Lambda\otimes_\Lambda\kk\simeq\mathcal O_Y$ を持ち，
+局所的には $\mathcal O_Y\otimes_\kk\Lambda$ 上の flat な star product
+として表示されるものをいう．乗法の各補正項は各変数について微分作用素であり，
+局所表示の貼り合わせも恒等 modulo $\mathfrak m_\Lambda$ の
+形式微分作用素で与える．同値は標識を保つこの型の層代数同型である．
+その\emph{同型類集合}を $\Def_{\mathrm{diff}}(Y)(\Lambda)$ と書く．
+高次の自然同型まで含む変形 2-groupoid そのものとは区別する．
+
+完備 Noetherian 局所 $\kk$-代数 $R$ は剰余体 $R/\mathfrak m_R=\kk$ を持つものとし，
+その上では，各 $R/\mathfrak m_R^{n+1}$ 上の
+量子化の整合系を意味する．以下の形式 flatness も各 Artin 商での flatness
+を意味する．有限型基底への代数化や非零の複素パラメーターでの特殊化は，
+この定義に含めない．
+
+\subsection{対数的量子化は Cartier ideal を保つ}
+
+\begin{proposition}[滑らかな Poisson 因子の形式量子化]
+\label{prop:log-poisson-quantization}
+$Y$ を滑らかな分離有限型 $\kk$-スキーム，$i:D\hookrightarrow Y$ を滑らかな有効 Cartier
+因子とし，$H^2(Y,\mathcal O_Y)=0$ と仮定する．
+$\mathcal L=T_Y(-\log D)$，$\mathcal I=\mathcal O_Y(-D)$ と置く．
+完備 Noetherian 局所環 $(R,\mathfrak m)$ 上の元
+\[
+ \Pi\in\mathfrak m\widehat\otimes_\kk
+          H^0(Y,\wedge^2\mathcal L),\qquad [\Pi,\Pi]=0
+\]
+に対し，形式 flat な層代数と両側 ideal の対
+\begin{equation}\label{eq:formal-cartier-quantization}
+ 0\longrightarrow\mathcal J_R
+  \longrightarrow\mathcal A_R
+  \longrightarrow i_*\mathcal B_R\longrightarrow0
+\end{equation}
+で，特殊繊維が
+$0\to\mathcal I\to\mathcal O_Y\to i_*\mathcal O_D\to0$
+となるものが存在する．局所的には
+$\mathcal J_R=\mathcal I\widehat\otimes_\kk R$ であり，
+$\mathcal B_R$ は $D$ 上の微分的量子化である．
+一次 commutator はそれぞれ $\Pi$ の一次項とその $D$ への制限である．
+さらに $\mathcal J_R$ は可逆な $\mathcal A_R$-両側加群である．
+\end{proposition}
+\begin{proof}
+局所方程式を $z$ とすれば，$\mathcal L$ は
+$z\partial_z,\partial_{x_2},\ldots,\partial_{x_d}$ で生成される局所自由
+Lie algebroid である．その anchor による
+$\wedge^q\mathcal L\to\wedge^qT_Y$ は層として単射である．
+Poisson ideal 条件 $\{\mathcal I,\mathcal O_Y\}\subset\mathcal I$ は，
+対応する bivector が $\wedge^2\mathcal L$ の切断であることと同値である．
+
+$U(\mathcal L)$ を Lie algebroid の普遍包絡代数とする．
+$\mathcal L$ の各切断は $\mathcal I$ を保ち，関数の乗法も $\mathcal I$ を
+保つので，$U(\mathcal L)$ の全ての作用素が $\mathcal I$ を保つ．
+従って $U(\mathcal L)^{\otimes_{\mathcal O_Y}(q+1)}$ で表される
+多重微分作用素は，任意の一つの入力が $\mathcal I$ に属するとき，
+その出力も $\mathcal I$ に属する．
+
+有限 affine cover を用い，$\mathcal L$-polyvector と
+$\mathcal L$-polydifferential operator の cosimplicial \v{C}ech dg Lie
+代数を取る．その導来大域切断は homotopy totalization，例えば
+Thom--Sullivan totalization で扱う．
+Lie algebroid formality
+\cite[Theorem 1.8]{CalaqueVandenBergh2010}，
+\cite[Theorem 3.3]{CalaqueHalbout2011}
+を適用すると，$\Pi$ は局所積，重なりでの同型，三重の重なりでの
+内部同型からなる weak quantization $(\mu_i,g_{ij},a_{ijk})$ を与える．
+単位を保つ正規化 cochain を使えることは
+\cite[Remark 3.4]{CalaqueHalbout2011} による．
+同論文の変形理論は一般の pronilpotent 可換代数に対して定式化されている
+\cite[\S1.2.2, \S2.3]{CalaqueHalbout2011}．
+従って一変数 $\hbar$ に限らず，ここでの $\mathfrak m$-進完備化にも使える．
+
+各 $\mu_i$ に対して $\mathcal I\widehat\otimes R$ は両側 ideal である．
+$g_{ij}$ は $U(\mathcal L)$ に属する作用素の指数で与えられるので，
+この ideal を保つ．弱い descent を strict にする過程でも，ideal は失われない．
+実際，$a_{ijk}=1$ が $\mathfrak m^n$ まで成立しているとき，次の差は
+\[
+ \check Z^2(\mathcal O_Y)\otimes_\kk
+            (\mathfrak m^n/\mathfrak m^{n+1})
+\]
+の元である．$H^2(Y,\mathcal O_Y)=0$ によりこれを \v{C}ech coboundary
+として消せる．補正は局所的な $1+\mathfrak m^n\mathcal O_Y$ の元による
+内部 gauge であり，両側 ideal を保つ．この操作を帰納的に行うと
+$a_{ijk}=1$ の descent data を得る．これは
+\cite[Proposition 3.15, Remark 3.18]{CalaqueHalbout2011}
+の $H^2(\mathcal O_Y)=0$ の場合の証明である．
+各段階の変更は既に構成した低次の data を保つので，Artin 商の整合系として
+実行できる．
+
+従って局所積と局所 ideal は $\mathcal A_R$ と $\mathcal J_R$ に貼り合う．
+商は局所的に $\mathcal O_D\widehat\otimes R$ であるから形式 flat である．
+$\mathcal L$ の作用素を $D$ 上へ還元すると通常の微分作用素を得るので，
+商は微分的量子化になる．一次 commutator の主張は formality の一次項である
+HKR 写像と，この商の構成から従う．
+
+最後に可逆性を示す．$D=(z)$ である局所表示で，
+\[
+ \ell_z:\mathcal A_R\longrightarrow\mathcal J_R,
+       \quad a\longmapsto a\star z,
+ \qquad
+ r_z:\mathcal A_R\longrightarrow\mathcal J_R,
+       \quad a\longmapsto z\star a
+\]
+を考える．特殊繊維ではいずれも
+$\mathcal O_Y\xrightarrow{\,z\,}\mathcal I$ という同型である．
+各 Artin 商の $\mathfrak m$-進随伴次数付き加群でもこの同型の scalar extension
+になるので，$\ell_z$ と $r_z$ は同型である．前者は左加群同型，後者は
+右加群同型であり，完備基底上の主張はその逆極限から従う．
+特に $z$ は左右の非零因子である．
+
+$\nu=\ell_z^{-1}\circ r_z$ と置くと
+\begin{equation}\label{eq:quantum-normal-divisor}
+ z\star a=\nu(a)\star z,\qquad \nu\equiv\mathrm{id}\pmod{\mathfrak m}.
+\end{equation}
+結合律と $\ell_z$ の単射性から $\nu(ab)=\nu(a)\nu(b)$ が従い，
+$\ell_z,r_z$ が同型なので $\nu$ は代数自己同型である．
+従って $\mathcal J_R$ は局所的に右作用を $\nu$ で twist した
+自由階数一の両側加群である．その両側加群としての逆は局所双対から貼り合い，
+評価射は局所的に同型なので大域的にも同型になる．
+\end{proof}
+
+\begin{remark}[normal と central の区別]
+\label{rem:normal-not-central}
+式~\eqref{eq:quantum-normal-divisor} は normal generator を与える．
+central generator を主張してはいない．一変数の場合，
+\[
+ \nu(a)=a+\hbar\,\frac{\{z,a\}}{z}+O(\hbar^2).
+\]
+局所体積形式を $dz\wedge du\wedge dv$ とし，
+対数的 bivector に対応する一形式が $g\,dz-z\,dg$ である場合は
+\[
+ \{z,u\}=-z g_v,\qquad \{z,v\}=z g_u.
+\]
+一般にはこれらは零でなく，局所関数 $z$ 自身を central に量子化することは
+既に一次で妨げられる．一方，可逆両側加群 $\mathcal J_R^{-1}$ は
+$\mathcal O_Y(D)$ の持ち上げを与える．これは固定された層代数上の
+通常の可換 line bundle，または大域的な central homogeneous element
+を指定することとは別の data である．特に，局所関数 $z$ の非中心性から
+偏極の frame を含めた大域的な次数付き切断の非中心性を結論してはならない．
+本研究の pencil の次数付き Poisson lift については
+命題~\ref{prop:surface-homogeneous-poisson} を参照されたい．
+\end{remark}
+
+\subsection{次数五 del Pezzo 曲面の形式変形基底}
+
+\begin{lemma}\label{lem:quintic-surface-polyvectors}
+滑らかな次数五 del Pezzo 曲面 $S$ に対して
+\[
+ H^i(S,\wedge^qT_S)=0\quad(i>0,\ 0\leq q\leq2),
+ \qquad H^0(S,T_S)=0,
+ \qquad \dim H^0(S,-K_S)=6.
+\]
+従って $\HH^1(S)=\HH^3(S)=0$，$\HH^2(S)=H^0(S,-K_S)$ である．
+\end{lemma}
+\begin{proof}
+$S$ は一般位置の四点 $p_1,\ldots,p_4$ における
+$\beta:S\to\mathbb P^2$ の吹き上げである．有理性から
+$H^{>0}(S,\mathcal O_S)=0$．また $-K_S$ は ample なので，
+Kodaira 消滅と Riemann--Roch から
+$H^{>0}(S,-K_S)=0$ および $h^0(-K_S)=1+K_S^2=6$ を得る．
+
+接束については，$E_i=\mathbb P(T_{p_i}\mathbb P^2)$ 上の tautological
+quotient line bundle を $\mathcal Q_i$ とすると
+\[
+ 0\longrightarrow T_S\longrightarrow\beta^*T_{\mathbb P^2}
+ \longrightarrow\bigoplus_i(j_i)_*\mathcal Q_i\longrightarrow0,
+ \qquad\mathcal Q_i\simeq\mathcal O_{E_i}(1)
+\]
+がある．例えば吹き上げの座標 $x=u,y=uv$ で微分を計算すればこの列を得る．
+大域切断の右向きの写像は
+\[
+ H^0(\mathbb P^2,T_{\mathbb P^2})
+       \longrightarrow\bigoplus_iT_{p_i}\mathbb P^2
+\]
+という評価写像である．両辺は八次元で，核は四つの順序付き一般位置の点を
+固定する射影変換の無限小自己同型である．この四点は射影 frame をなすため，
+核は零である．$T_{\mathbb P^2}$ と各 $\mathcal Q_i$ の正次数コホモロジーは
+零なので，長完全列から $H^i(S,T_S)=0$ が全ての $i$ で従う．
+最後の Hochschild の主張は HKR の加法的同型による．
+\end{proof}
+
+\begin{proposition}[標識付き曲面量子化の六次元形式基底]
+\label{prop:surface-formal-classification}
+$W_S=H^0(S,-K_S)$ と置く．Formality の選択後に，同型類集合の関手として
+\begin{equation}\label{eq:surface-quantization-base}
+ \Def_{\mathrm{diff}}(S)(\Lambda)
+       \simeq\mathfrak m_\Lambda\otimes_\kk W_S
+\end{equation}
+という基底変換に整合する同定がある．一次接空間の同定は通常の HKR と取れる．
+従ってこの同型類関手は
+$\widehat{\Sym}(W_S^\vee)\simeq\kk[[x_1,\ldots,x_6]]$ で prorepresent
+される．これは特殊繊維の標識を固定した問題であり，$\operatorname{Aut}(S)$
+による商を取った主張ではない．
+\end{proposition}
+\begin{proof}
+補題~\ref{lem:quintic-surface-polyvectors} により，導来大域 polyvector
+dg Lie 代数は，次数 $-1,0,1$ にそれぞれ
+\[
+ \kk,\quad0,\quad W_S
+\]
+を置く大域切断の dg Lie 代数と quasi-isomorphic である．
+微分は零であり，$\wedge^3T_S=0$ と定数関数の中心性から括弧も零である．
+Lie algebroid を $T_S$ とする formality と
+\cite[Proposition 2.4, Theorem 3.5]{CalaqueHalbout2011}
+により，weak quantization の弱同値類は
+$\mathfrak m_\Lambda\otimes W_S$ と同定される．
+次数零が零なので gauge による更なる商はない．次数 $-1$ の定数は
+2-automorphism に関わるが，ここで扱う同型類集合には変数を追加しない．
+
+ここで weak quantization の分類だけから厳密な層代数の分類を
+結論してはならない．本例では $H^1(S,\mathcal O_S)=H^2(S,\mathcal O_S)=0$
+なので，\cite[Proposition 3.17]{CalaqueHalbout2011} により，
+actual quantization の actual equivalence 類から weak quantization の
+weak equivalence 類への写像が全単射である．同命題の証明は
+$\mathfrak m^n/\mathfrak m^{n+1}$ ごとの同じ消滅を使うため，
+一般の Artin 基底に対しても成立する．これにより
+式~\eqref{eq:surface-quantization-base} を得る．
+HKR の大域的 Todd 補正の正次数項は補題の消滅により零になるので，
+一次の同定を通常の HKR と取れる．
+\end{proof}
+
+\subsection{任意の形式曲面量子化を持ち上げる}
+
+\begin{theorem}[形式的な ambient 拡張の存在]
+\label{thm:surface-formal-ambient}
+$X=V_5$ と滑らかな $i:S\hookrightarrow X$，$S\in|H|$ を固定する．任意の完備 Noetherian
+局所 $\kk$-代数 $R$ 上の $S$ の標識付き微分的量子化 $\mathcal B_R$ に対し，
+$X$ の標識付き形式微分的量子化 $\mathcal A_R$ と可逆な両側 ideal
+$\mathcal J_R\subset\mathcal A_R$ で
+\[
+ (\mathcal A_R,\mathcal J_R)\otimes_R\kk
+       \simeq(\mathcal O_X,\mathcal O_X(-H)),
+ \qquad \mathcal A_R/\mathcal J_R\simeq i_*\mathcal B_R
+\]
+を満たすものが存在する．商の同型は特殊繊維の標識を保つ．
+同じ主張は任意の可換局所 Artin 基底に対して成立する．
+この構成は量子化・strictification・形式座標の選択に依存し，
+ambient の一意性を主張しない．
+\end{theorem}
+\begin{proof}
+$\mathcal L=T_X(-\log S)$ と置く．
+定理~\ref{thm:surface-poisson-restriction} により
+\[
+ B_S=H^0(X,\wedge^2\mathcal L)
+       \xrightarrow{\ \sim\ }W_S
+\]
+は六次元空間の同型で，$B_S$ 内の二つの元の Schouten 括弧は零である．
+$W_S$ の基底 $\sigma_1,\ldots,\sigma_6$ とその逆像
+$\pi_1,\ldots,\pi_6$ を取り，
+\[
+ R_0=\kk[[t_1,\ldots,t_6]],\qquad
+ \Pi_{\mathrm{univ}}=\sum_{i=1}^6t_i\pi_i
+\]
+と置く．括弧が全て零なので，この元は全次数で Maurer--Cartan 方程式を
+満たす．$X$ は Fano なので $H^2(X,\mathcal O_X)=0$ である．
+命題~\ref{prop:log-poisson-quantization} により，$R_0$ 上の対
+$(\mathcal A_0,\mathcal J_0)$ とその商 $\mathcal B_0$ を得る．
+
+命題~\ref{prop:surface-formal-classification} の同定を一つ固定する．
+$\mathcal B_0$ の同型類はこの同定の下で
+\[
+ F(t)=\sum_{i=1}^6F_i(t)\sigma_i,
+ \qquad F_i(t)\in(t_1,\ldots,t_6)R_0
+\]
+と書ける．一次 commutator は $\Pi_{\mathrm{univ}}$ の $S$ への制限なので
+\begin{equation}\label{eq:surface-formal-coordinate-change}
+ F_i(t)=t_i\pmod{(t_1,\ldots,t_6)^2}.
+\end{equation}
+従って $t\mapsto F(t)$ は形式逆関数定理により形式座標変換である．
+この一段で formality の閉埋め込みに関する自然性を仮定する必要を避けている．
+必要なのは一次 commutator の制限と，曲面側の形式基底の滑らかさだけである．
+
+与えられた $\mathcal B_R$ のパラメーターを
+$b=\sum_i b_i\sigma_i\in\mathfrak m_R\widehat\otimes W_S$ とする．
+$t_i\mapsto(F^{-1}(b))_i$ が定める連続な基底写像 $R_0\to R$ で
+$(\mathcal A_0,\mathcal J_0)$ を引き戻せば，商の同型類は $b$ となる．
+Artin 基底の場合はこれで結論する．
+
+完備基底の場合には，各 Artin 商での同型を整合させる必要がある．
+ここでは標識を保つ曲面量子化の層代数自己同型は自明である．
+実際，自己同型が $\mathfrak m^n$ まで恒等なら次の差は
+\[
+ H^0(S,T_S)\otimes_\kk(\mathfrak m^n/\mathfrak m^{n+1})=0
+\]
+に属する導分であるから，帰納的に恒等となる．従って各 Artin 商で存在する
+商と $\mathcal B_R$ の標識付き同型は一意であり，自動的に整合する．
+その逆極限を取ればよい．
+\end{proof}
+
+\begin{corollary}[標準 AS 型の形式的 ambient]
+\label{cor:surface-ambient-formal-as}
+定理~\ref{thm:surface-formal-ambient} の ambient 量子化は，各
+Artin 商において，本稿の標準 helix に付随する型 $(4,4)$ の相対 AS 正則
+$\mathbb Z$-代数の変形に対応する．これらを整合的に選ぶと，全次数の形式的な
+非可換 $V_5$ が得られる．この対応の下で曲面はまず
+式~\eqref{eq:formal-cartier-quantization} の層代数の商として実現される．
+標準 $\mathbb Z$-代数自体の単一の central 元による商表示は主張しない．
+\end{corollary}
+\begin{proof}
+$\mathcal A_\Lambda$ の微分的 deformation class を，
+命題~\ref{prop:global-formality-v5} の証明で用いた
+多重微分作用素，Abel 圏，有限 thread の変形の比較に移す．
+命題~\ref{prop:deformation-comparison} と
+定理~\ref{thm:formal-tensor-equivalence} によって標準型の線型変形を得る．
+定理~\ref{thm:formal-rank-as} により各 Artin 商で相対 AS 正則であり，
+左右 noetherian である．比較は基底変換に整合するので，各段階で代表を同型により移し，
+有限自由な Hom 空間の基底を順次持ち上げることで，整合する代数の
+truncation とその逆極限を選べる．これは形式的な主張であって，この対の
+有限型基底への代数化や非零複素繊維の存在は含まない．
+\end{proof}
+
+本節の到達点は，古典曲面の形式近傍で，\emph{任意に指定した曲面の微分的
+量子化同型類}を ambient の quotient として実現できることである．
+既に固定した ambient 量子化の全てに同じ曲面を埋め込めるという主張でも，
+古典点から離れた全ての非可換 del Pezzo 曲面の分類でもない．
+また $\mathcal J_R^{-1}$ の存在から，その二乗が指定済みの quantum Serre
+twist と一致することはここでは結論しない．逆イデアルによる次数付き切断環は
+次節で構成する．その偏極と quantum Serre twist の同定，生成元・関係の明示化，
+および対を保つ代数化は，追加して解くべき問題である．

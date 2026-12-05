@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.5。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.6。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 1. 数学的な点検と厳密計算
@@ -32,9 +32,17 @@ terminal cornerの添字、相対untwistの非制限Artin持上げを確認し�
 これらの論理・添字・引用する仮定・groupoidの射を点検した。
 形式比較、Jacobiスキーム、有限incidence、局所AS性、安定noetherian性の適用、
 代数的成分と一般HHの論証は複数の独立した読み直しを行った。
+曲面からの構成については、固定Plücker表示のP3と五超平面の判別、
+log留数による消滅と六次元Poisson制限同型、対数formalityのideal保存・strictification、
+曲面の六変数変形基底と形式逆写像、可逆idealの逆からのcentral切断環を主稿に証明した。
+これらの追加証明は今回、担当の異なるAIによる独立の論理点検も実施した。
+weak/actualの同値類、剰余体の標識、完備化の整合系、normal/centralの区別、
+central商の次数零の消滅を確認した。半modular接続による二つの半古典中心切断の
+局所符号・Jacobi恒等式は下記の記号計算でも確認した。
 既知定理自体の独立再証明や形式証明器での検証ではない。新規性の網羅的確認は未了。
 
-Python 3.12.16、SymPy 1.14.0、python-flint 0.9.0を用いる。
+今回の二本はPython 3.12.16、SymPy 1.14.0で実行した。
+既存の大規模線型計算の再現にはpython-flint 0.9.0も用いるが、今回の二本には不要である。
 有理数・整数による厳密計算が中心で、Serre複体だけは有限体での階数下限と
 整数上の複体恒等式から有理数上の階数を確定する。浮動小数点のrank判定は用いない。
 依存は [requirements.txt](../requirements.txt)。
@@ -44,6 +52,7 @@ python -m pip install -r requirements.txt
 python scripts/check_numerics.py
 python scripts/check_classical_tensor.py
 python scripts/check_poisson.py
+python scripts/check_surface_extensions.py
 python scripts/check_tensor_obstruction.py
 python scripts/check_relation_net.py
 python scripts/check_jordanian.py
@@ -59,15 +68,18 @@ python scripts/check_wronski_geometry.py
 python scripts/check_serre_obstruction.py
 ```
 
-上記16本は2026-12-05に全実行の終了コード0を確認した。既存12本の有効な検証に加え、
-新しい4本（Jordanian completion、net geometry、Wronski geometry、Serre obstruction）
-を全実行した。nilpotentsと全Serre複体はpython-flintを用いて数分程度を要する。
+17本のうち、今回の変更範囲では `check_surface_extensions.py` と
+既存の `check_poisson.py` を実行し、終了コード0を確認した。
+他の既存15本は変更しておらず、同日の従前の終了コード0という確認を保持する。
+今回それらを全件再実行したとはしない。
+nilpotentsと全Serre複体はpython-flintを用いて数分程度を要する。
 
 | スクリプト | 確認した内容 | 計算だけでは結論しない内容 |
 | --- | --- | --- |
 | `check_numerics.py` | RR、Betti、Hilbert行列の両側逆、次数40までの漸化式、Euler degree40。 | 任意の関係空間のKoszul/AS性。 |
 | `check_classical_tensor.py` | 525係数中48非零、SL2不変、一因子rank、二因子rank `(5,10,5,10)`、overlap7、接空間123、軌道102。 | 一般点のAS性、全形式比較。 |
 | `check_poisson.py` | Jacobi23式、Plücker35式、conic制限rank5、二次radical30と差7、具体的nil類、A3局所bracketによる独立照合。 | 全radical/saturation、冪零指数・台、被約零点集合の大域分類の独立証明。 |
+| `check_surface_extensions.py` | 任意の関数g(t,y,z)と可逆な体積密度uに対して、ambient Jacobi一成分、次数付き持上げのJacobi四成分、二つのpencil切断と四座標の八つの括弧、半modular係数と曲面制限を厳密記号計算。 | 大域コホモロジー、formality、全次数の量子積、代数化は本文と一次文献による。 |
 | `check_tensor_obstruction.py` | 21次元slice、23次元余核、23×231二次係数行列のrank23、sl2三生成元と同変性、整数transvectant表示、Plücker射影との全係数恒等式。 | 線型tensor slice上の高次項消去。全形式比較は本文の別証明による。 |
 | `check_relation_net.py` | 古典交代net、`adj(M0)=64qq^t`、quartic積rank15、det微分rank21、軌道rank54とminor `−2^90`、tensor一次商への誘導同型。 | 一般netをdetだけで分類すること、全AS locusの分類。 |
 | `check_jordanian.py` | 四隣接表現でtwistの多項式両側逆、合成/道順序flip、SL2自己双対、古典関係空間との一致、全net行列と因数分解det。有限49組のVandermonde恒等式も照合。 | 全次数の結合律、AS/noetherian性、HH次元の独立した全行列計算。これらは本文の証明による。 |
@@ -121,12 +133,14 @@ latexmk -norc -r .latexmkrc papers/nc-v5.tex
 `build/nc-v5.pdf` と `build/nc-v5.synctex.gz` を出力する。
 VS Codeではrepoをフォルダとして開き、LaTeX Workshopの `latexmk-project` を使う。
 
-v0.5の新規4節を含むTeX参照点検では、27個のTeXファイル・233個のラベル・
-35件の文献について未定義参照・引用と重複ラベルがないことを確認した。
-LuaLaTeX・BibTeX・latexmkの終了コード0を確認し、現行v0.5の97頁のPDFとSyncTeXを生成した。
+v0.6の曲面からの構成を含むTeX参照点検では、31個のTeXファイル・280個のラベル・
+42件の文献について未定義参照・引用と重複ラベルがないことを確認した。
+README・方針・ノート・再現手順のローカルリンクとTeXのinputにも欠落はない。
+LuaLaTeX・BibTeX・latexmkの終了コード0を確認し、現行v0.6の116頁のPDFとSyncTeXを生成した。
 最終ログに警告・overfull/underfull boxはなく、PDFは全TeXソースより新しい。
-全97頁の縮小一覧と、表紙、Wronski表示、Jordanianの逆twist・一意性・量子化直線、
-末端Serre判定、古典GIT fiber、非AS境界の主要頁を目視した。欠落・文字化け・重なりは認めなかった。
+全116頁の縮小一覧と、表紙、古典ambientの判別、Poisson制限同型、形式的なambient存在、
+central切断環・Hilbert級数・Artin qgr比較、文献末尾の主要頁を目視した。
+確認した表示に欠落・文字化け・重なりは認めなかった。
 
 確認に使う環境はLuaHBTeX 1.18.0、LaTeX2e 2024-11-01 patch level2、
 LuaTeX-ja 2025-02-08、HaranoAji明朝・ゴシック。

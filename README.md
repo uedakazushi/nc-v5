@@ -1,9 +1,15 @@
 # Noncommutative quintic del Pezzo threefolds
 
-2026-12-05 / v0.5。現行資料の正本は `main`。
+2026-12-05 / v0.6。現行資料の正本は `main`。
 
 **最初に [研究方針](00_research_plan.md) を読む。**
 最優先目標はAS-regular Z-algebraによる非可換quintic del Pezzo 3-foldの定義と分類である。
+現在は**quintic del Pezzo曲面からambient三様体を構成する経路**を優先する。
+固定した滑らかな切断 `S⊂V5` について、任意のPoisson構造の一意的拡張と、
+**任意の標識付き形式的微分量子化を可逆両側イデアルの商として実現する定理**を得た。
+その逆イデアルを偏極に選ぶと、**次数付き切断環の正則な中心的な次数一の元による商**も構成できる。
+これらは全次数の形式的構成であり、実際の複素nc曲面全体への代数化は残る。
+
 現在、標準数値型では**任意の第一関係のAS completionは有限個であり、古典・非零Jordanianの
 両第一関係では、同変性を仮定せず一同型類と完全分類**している。
 この二つのfiberでは、末端Serre複体の階数 `(1,24,26)` がAS性の必要十分条件となる。
@@ -25,6 +31,11 @@
 
 | 結果 | 内容と範囲 |
 | --- | --- |
+| 曲面の古典ambient | 固定したPlücker表示の拡大はP3で、滑らかなV5を与える部分は双対の五点に対応する五超平面の補集合。Pfaffian表示はM(x)+zN。抽象pairのモジュライ商とは区別する。 |
+| Poisson構造の一意的拡張 | 滑らかなS⊂V5を固定すると `H0(∧²T_X(-log S)) ≅ H0(-K_S) ≅ C6`。全元がPoissonで互いに両立し、接するJacobi locusはschemeとしてA6。射影化はGr(2,7)内のP5。非零Jordanian型は滑らかなPoisson超平面を持たない。 |
+| 全次数の形式的ambient構成 | 任意の標識付き形式的微分量子化B_Rに対し、Xの量子化A_Rと可逆両側ideal J_Rを構成し `A_R/J_R≅B_R`。対数formality、H²(O_X)=0、六次元の曲面変形基底と形式逆写像による。各Artin商のambientは標準AS型。量子化の一意性・非形式的全対象の実現は未証明。 |
+| 次数付き環のcentral商 | P_R=J_R^{-1}の切断環C_Rは次数ごとに有限自由で、包含J_R→A_Rが定める正則な中心的な次数一の元z_Rを持つ。`C_R/(z_R)=D_R` は曲面の制限偏極の切断環。次数一生成で自由階数は7と6、Hilbert級数は分子1+3t+t²・分母(1−t)^4と(1−t)^3。完備Noetherian局所基底上で左右noetherian、各Artin商のqgrは元の層代数のcohと同値。座標環とAS正則Z代数は別の表示。 |
+| 半古典的な二つの中心元 | 半反標準束の半modular接続でR(V5,H)にPoisson括弧を持ち上げると、pencilのs0とs1がともにcentralになる。二つの量子中心元の同時持上げは未証明。 |
 | Artin上のAS比較 | 古典テンソルの二つのflatteningのrank条件から全次数のflatness、相対AS、Koszul、左右noetherianを証明。 |
 | 全形式分類 | 特殊繊維を固定した圏論的変形は、21変数・23二次式のJacobi完備錐の `exp(m sl2)` 商。既知formalityとDDL比較の適用。 |
 | 明示方程式 | 二元形式 `f∈F10, g∈F6, h∈F2` に対する `q12=q8=q0=0`。係数は主稿、全行列照合はコードに収録。 |
@@ -60,7 +71,8 @@ Artin基底の相対AS条件を絶対大域次元4と取り違えない。
 Wronski写像の42点という値はGrassmann型Poissonデータの有限fiberの長さであり、
 固定第一関係のAS completion数やJacobi nilradicalの長さ385とは異なる。
 各具体的帰結の新規性は未確認。証明・計算・先行文献は現行原稿に区別して記載する。
-次は二つのnetの有限incidence上で、二つのfiberに得られた有限Serre判定を
+次は曲面とnormalな切断のデータを有限threadへ移し、elliptic algebra表示と比較して
+対を保つ明示構成・代数化へ進む。併せて二つのnetの有限incidence上で、二つのfiberに得られた有限Serre判定を
 どの第一関係まで拡張できるかを調べる。一般第一関係の有限completion、
 古典GIT fiberの具体的な不変式・軌道、不安定なAS境界、大きい成分の8次元の幾何が残る。
 Wronski表示と三つの半古典的な不安定成分は、その幾何学的復元の入力として用いる。
@@ -70,10 +82,11 @@ Wronski表示と三つの半古典的な不安定成分は、その幾何学的�
 - [研究方針](00_research_plan.md)：目標、達成基準、確実性、次の着手、一般原則と保存許可。
 - [主原稿](papers/nc-v5.tex)：日本語LuaLaTeXの研究草稿。著者欄空白。
 - [研究ノート](notes/research_notes.md)：論文外の着想・障害・入力。
+- 曲面からの構成：[古典ambient](papers/sections/surface_ambient.tex)、[Poisson制限と切断環](papers/sections/surface_poisson.tex)、[全次数の形式量子化](papers/sections/surface_quantization.tex)、[中心的な次数付き拡大](papers/sections/surface_section_ring.tex)。
 - [文献確認](notes/literature.md)、[formalityの出典](notes/formality_sources.md)、[BibTeX](papers/references.bib)。
 - [再現手順・検証範囲](docs/reproduction.md)、[AGENTS.md](AGENTS.md)。
 
-新しい有限認識と幾何は、主稿の
+有限認識と幾何は、主稿の
 [Jordanian completion](papers/sections/jordanian_completion.tex)、
 [一定階数net](papers/sections/net_geometry.tex)、
 [Serre判定とGIT fiber](papers/sections/serre_obstruction.tex)、
@@ -89,6 +102,7 @@ python -m pip install -r requirements.txt
 python scripts/check_numerics.py
 python scripts/check_classical_tensor.py
 python scripts/check_poisson.py
+python scripts/check_surface_extensions.py
 python scripts/check_tensor_obstruction.py
 python scripts/check_relation_net.py
 python scripts/check_jordanian.py

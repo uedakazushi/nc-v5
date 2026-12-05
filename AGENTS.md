@@ -1,6 +1,6 @@
 # nc-v5 の作業指示
 
-2026-12-05 / v0.5
+2026-12-05 / v0.6
 
 ## 入口と正本
 
@@ -39,6 +39,7 @@
 ## この研究固有の優先順位
 
 - 最優先は AS-regular Z-algebra による非可換 quintic del Pezzo 3-fold の定義と分類。数値型の分類、Poisson 構造の分類、形式量子化を、乗法を持つ代数・qgr 圏の大域分類の代わりにしない。
+- 現在の優先経路はdegree5曲面からambient三様体を構成すること。`surface_ambient.tex`、`surface_poisson.tex`、`surface_quantization.tex`、`surface_section_ring.tex` の形式Cartier対と中心的な切断環を入口に、有限乗法データ・代数化を進める。固定した滑らかな切断へのPoisson拡張の一意性を、ambientの選択や量子化の一意性と混同しない。形式的微分量子化の全次数の実現と、任意の非形式的nc曲面の実現を区別する。局所関数のnormal性、逆idealを偏極に選んだ一つの量子中心切断、半古典pencilの二切断のcentral性は別の主張であり、二つの量子中心元を同時に得たとはしない。
 - 標準 helix (O(-1), U, Q^*, O) の標識を保った分類を先に扱い、その後に標識忘却・mutation・圏同値を扱う。noetherian 性、AS 性、Koszul 性、成長、形式変形、代数化を混同しない。
 - papers/nc-v5.tex が本文のある主原稿。notes/literature.md は一次文献と参照箇所、docs/reproduction.md は現在の再現方法・実際の検証範囲を管理する。
 - 既知の Poisson 多様体の二成分と自然な Jacobi 方程式のスキーム構造を区別する。形式 AS 比較で証明済みの範囲と大域分類を区別し、未確認の新規性を断言しない。

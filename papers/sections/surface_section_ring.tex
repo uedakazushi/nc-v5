@@ -1,0 +1,346 @@
+% !TeX root = ../nc-v5.tex
+% 2026-12-05 / v0.6
+\section{可逆な Cartier ideal から得られる形式的 central 拡大}
+\label{sec:surface-section-ring}
+
+前節の可逆な両側 ideal を使うと，層代数の商を次数付き切断環の
+central 商としても実現できる．ここでは量子偏極を
+$\mathcal O_X(H)$ の所与の持ち上げとして先に固定せず，
+構成した Cartier ideal の逆両側加群から選ぶ．
+以下の構成は可逆両側加群のテンソル冪とその切断環という一般的な方法に基づく．
+本例における適用の新規性は未確認であり，必要な性質は直接証明する．
+
+\subsection{可逆 ideal と central な次数一切断}
+
+\begin{lemma}\label{lem:invertible-ideal-central-section}
+$\mathcal A$ を環の層，$\mathcal J\subset\mathcal A$ を可逆な両側 ideal とし，
+$\mathcal B=\mathcal A/\mathcal J$ と置く．局所的に
+$\mathcal J=\mathcal A f=f\mathcal A$ と書け，$f$ は左右の非零因子であるとする．
+逆両側加群を
+\[
+ \mathcal P=\mathcal J^{-1}
+ =\mathcal Hom_{\mathcal A\text{-}\mathrm{mod}}(\mathcal J,\mathcal A)
+\]
+とする．包含 $\mathcal J\hookrightarrow\mathcal A$ は
+$z\in\Gamma(\mathcal P)$ を定め，これはテンソル代数の層
+\[
+ \mathcal T=\bigoplus_{n\geq0}\mathcal P^{\otimes_{\mathcal A}n}
+\]
+において次数一の central 切断である．
+$\mathcal P_{\mathcal B}=\mathcal B\otimes_{\mathcal A}\mathcal P
+                          \otimes_{\mathcal A}\mathcal B$
+は可逆な $\mathcal B$-両側加群である．
+$\mathcal P^0=\mathcal A$，$\mathcal P^{-1}=\mathcal J$ とおくと，
+各 $n\geq0$ に対して完全列
+\begin{equation}\label{eq:central-section-sheaf-sequence}
+ 0\longrightarrow\mathcal P^{n-1}
+  \xrightarrow{\ z\ }\mathcal P^n
+  \longrightarrow\mathcal P_{\mathcal B}^{\otimes_{\mathcal B}n}
+  \longrightarrow0
+\end{equation}
+がある．$n=0$ の列は元の $0\to\mathcal J\to\mathcal A\to\mathcal B\to0$ である．
+\end{lemma}
+
+\begin{proof}
+局所生成元 $f$ に対して
+\[
+ fa=\nu(a)f
+\]
+を満たす代数自己同型 $\nu$ がある．$a=f$ を代入し右の $f$ を消去すると
+$\nu(f)=f$ となる．$\mathcal P$ の左自由基底を $\tau$ と書けば，
+両側作用は
+\begin{equation}\label{eq:central-section-local-normal}
+ \tau a=\nu^{-1}(a)\tau,
+ \qquad z=f\tau
+\end{equation}
+である．実際，$\tau$ を $f\mapsto1$ という左加群準同型とすると，
+$\mathcal P$ の両側作用は
+$(a\varphi b)(j)=\varphi(ja)b$ で与えられ，この式を得る．
+包含 $\mathcal J\hookrightarrow\mathcal A$ は $f\mapsto f$ を送るので
+$z=f\tau$ である．
+
+この局所表示において $\mathcal T$ は skew polynomial ring
+$\mathcal A[\tau;\nu^{-1}]$ であり，
+\[
+ za=f\nu^{-1}(a)\tau=af\tau=az,
+ \qquad \tau z=\nu^{-1}(f)\tau^2=f\tau^2=z\tau.
+\]
+従って $z$ は central である．$z$ は包含射から定めた切断なので，
+この性質は局所生成元の選択に依存しない．
+
+$\nu(f)=f$ より $\nu$ は両側 ideal $(f)$ を保つ．
+従って $\mathcal B$ に自己同型 $\bar\nu$ を誘導し，
+$\mathcal P_{\mathcal B}$ は局所的に
+$\mathcal B\tau$，$\tau b=\bar\nu^{-1}(b)\tau$ と書ける．
+これは可逆両側加群である．さらに
+$\mathcal J\mathcal P^n=\mathcal P^n\mathcal J$ であり，
+\[
+ \mathcal P^n/\mathcal J\mathcal P^n
+ \simeq\mathcal P_{\mathcal B}^{\otimes_{\mathcal B}n}.
+\]
+$n\geq1$ に対して $z$ 倍は局所的に
+$a\tau^{n-1}\mapsto af\tau^n$ となるので，$f$ の正則性から単射であり，
+その像は $\mathcal J\mathcal P^n$ である．
+これで式~\eqref{eq:central-section-sheaf-sequence} が得られる．
+\end{proof}
+
+一次の Poisson 括弧との整合性も局所式から読める．
+一変数で $f\bmod\hbar=t$ とすれば
+$\nu(a)=a+\hbar\{t,a\}/t+O(\hbar^2)$ なので，逆両側加群の基底 $\tau$ は
+\[
+ \{\tau,a\}=-\tau\frac{\{t,a\}}{t}
+\]
+を満たす．本稿の pencil に対しては
+式~\eqref{eq:surface-half-modular-field} より
+$-\{t,a\}/t=M_\vartheta(a)/2$ である．
+従って得られる次数付き環の一次括弧は
+命題~\ref{prop:surface-homogeneous-poisson} の括弧と一致する．
+
+\subsection{指定された曲面量子化を central 商として持つ切断環}
+
+\begin{theorem}[次数ごとに flat な形式的 central ambient 拡大]
+\label{thm:surface-formal-central-extension}
+$X=V_5$ と滑らかな $S\in|H|$ を固定する．
+剰余体 $\kk$ を持つ完備 Noetherian 局所 $\kk$-代数 $R$ 上の任意の標識付き微分的曲面量子化
+$\mathcal B_R$ に対し，定理~\ref{thm:surface-formal-ambient} の
+$(\mathcal A_R,\mathcal J_R)$ を選ぶ．
+以下，$\mathcal A_R$ 上でテンソル積をとるときは
+$\mathcal B_R$ を $i_*\mathcal B_R$ と見なす．
+完備基底上の両側加群のテンソル冪は，各 Artin 商でのテンソル冪の
+整合系として解釈する．
+$\mathcal P_R=\mathcal J_R^{-1}$，
+$\mathcal Q_R=\mathcal B_R\otimes_{\mathcal A_R}\mathcal P_R
+                         \otimes_{\mathcal A_R}\mathcal B_R$
+と置く．このとき
+\begin{equation}\label{eq:formal-central-section-rings}
+ \begin{split}
+ C_R&=\bigoplus_{n\geq0}\Gamma(X,\mathcal P_R^n),\\
+ D_R&=\bigoplus_{n\geq0}\Gamma(S,\mathcal Q_R^n)
+ \end{split}
+\end{equation}
+は $R$ 上の左右 Noetherian な次数付き結合的代数であり，
+各次数の成分は有限自由である．
+特殊繊維はそれぞれ
+\[
+ C_R\otimes_R\kk\simeq R(X,H),\qquad
+ D_R\otimes_R\kk\simeq R(S,-K_S)
+\]
+である．包含 $\mathcal J_R\hookrightarrow\mathcal A_R$ が定める
+$z_R\in(C_R)_1$ は central な非零因子であり，
+\begin{equation}\label{eq:formal-central-section-quotient}
+ C_R/(z_R)\simeq D_R
+\end{equation}
+が次数付き $R$-代数として成り立つ．特に $(C_R)_0=(D_R)_0=R$，
+次数一の自由階数はそれぞれ $7$ と $6$ である．
+同じ主張は任意の可換局所 Artin 基底に対して成立する．
+\end{theorem}
+
+\begin{proof}
+テンソル冪の標準的な結合同型により
+$\Gamma(\mathcal P_R^m)\otimes_R\Gamma(\mathcal P_R^n)
+ \to\Gamma(\mathcal P_R^{m+n})$ を得るので，
+$C_R$ の積は結合的である．$D_R$ も同様である．
+両側加群の局所自由性と補題~\ref{lem:invertible-ideal-central-section} から，
+特殊繊維は
+\[
+ \mathcal P_R^n\otimes_R\kk\simeq H^{\otimes n},\qquad
+ \mathcal Q_R^n\otimes_R\kk\simeq(H|_S)^{\otimes n}=K_S^{-n}
+\]
+であり，これらの層は各 Artin 商で flat である．
+
+大域切断と基底変換を調べる．$n\geq-1$ なら
+$H^{\otimes n}=K_X\otimes H^{\otimes(n+2)}$ で，$n+2>0$ であるから，
+Kodaira 消滅により
+\begin{equation}\label{eq:section-ring-cohomology-vanishing}
+ H^i(X,H^{\otimes n})=0\quad(i>0,\ n\geq-1),
+ \qquad H^0(X,H^{-1})=0.
+\end{equation}
+また $n\geq0$ について
+$H^i(S,K_S^{-n})=0$ ($i>0$) である．
+
+まず Artin 基底 $\Lambda$ を考える．極大 ideal の filtration の各商で
+\[
+ \operatorname{gr}_{\mathfrak m}^j\mathcal P_\Lambda^n
+ \simeq H^{\otimes n}\otimes_\kk
+                   (\mathfrak m^j/\mathfrak m^{j+1})
+\]
+となる．式~\eqref{eq:section-ring-cohomology-vanishing} と長完全列により，
+$n\geq-1$ について $H^{>0}(X,\mathcal P_\Lambda^n)=0$ であり，
+大域切断は Artin 商への基底変換と可換である．
+特殊繊維の大域切断の基底を持ち上げると，各 filtration の商で同型となるため，
+$\Gamma(X,\mathcal P_\Lambda^n)$ は対応する階数の有限自由
+$\Lambda$-加群になる．特に
+\[
+ \Gamma(X,\mathcal J_\Lambda)=0,
+ \qquad H^1(X,\mathcal J_\Lambda)=0.
+\]
+$\mathcal Q_\Lambda^n$ についても同様の議論が成り立つ．
+
+補題~\ref{lem:invertible-ideal-central-section} の完全列に大域切断を適用すると，
+各 $n\geq1$ に対して
+\[
+ 0\longrightarrow(C_\Lambda)_{n-1}
+ \xrightarrow{\,z_\Lambda\,}(C_\Lambda)_n
+ \longrightarrow(D_\Lambda)_n\longrightarrow0
+\]
+を得る．$n=0$ では
+$\Gamma(\mathcal J_\Lambda)=H^1(\mathcal J_\Lambda)=0$ を使い，
+$\Gamma(X,\mathcal A_\Lambda)\simeq\Gamma(S,\mathcal B_\Lambda)$ を得る．
+これらの加群は特殊繊維が $\kk$ である階数一の自由加群であり，
+単位射によって $\Lambda$ と同定される．
+従ってすべての次数を合わせると式~\eqref{eq:formal-central-section-quotient} になる．
+積との整合性は両側加群の還元とテンソル積の自然性による．
+$z_\Lambda$ の central 性は補題，正則性は各次数での単射性による．
+
+完備基底 $R$ では各 Artin 商 $R/\mathfrak m^{j+1}$ に上の議論を適用する．
+大域切断の遷移写像は全射であり，特殊繊維の基底を整合的に持ち上げることで，
+各次数の逆極限は有限自由 $R$-加群となる．
+完全列の核にも同じ全射性があるので，逆極限で完全性が保たれる．
+従って同じ central 商の表示を得る．
+最後に $h^0(X,H)=7$ と $h^0(S,-K_S)=6$ から次数一の階数を得る．
+
+$R$ の作用は逆両側加群 $\mathcal P_R$ およびその商 $\mathcal Q_R$ 上で
+左右から一致するので，$C_R,D_R$ 上で中心的である．
+既に各次数の有限自由性を示し，特殊繊維
+$R(X,H)$ と $R(S,-K_S)$ は可換 Noetherian 環である．
+従って補題~\ref{lem:degreewise-complete-noetherian} を適用でき，
+$C_R,D_R$ は通常の環として左右 Noetherian である．
+ここで代数全体を $\mathfrak m$-進完備化した環へ置き換える必要はない．
+\end{proof}
+
+\begin{corollary}[Hilbert 級数と次数一生成]
+\label{cor:surface-section-ring-hilbert}
+各次数の自由階数を係数とする Hilbert 級数は
+\[
+ h_{C_R}(t)=\frac{1+3t+t^2}{(1-t)^4},\qquad
+ h_{D_R}(t)=\frac{1+3t+t^2}{(1-t)^3}
+\]
+である．$C_R,D_R$ はそれぞれ七個，六個の次数一元で $R$-代数として生成される．
+\end{corollary}
+\begin{proof}
+曲面の Riemann--Roch と Kodaira 消滅から
+$h^0(S,-nK_S)=1+5n(n+1)/2$ を得る．その母関数が $h_{D_R}$ の表示である．
+central な非零因子による完全列から
+$h_{D_R}(t)=(1-t)h_{C_R}(t)$ となる．
+古典的な Grassmann 線型切断の座標環は projectively normal であり，
+$R(X,H)$ と $R(S,-K_S)$ は次数一で生成される．
+各次数での積写像は有限自由 $R$-加群間の写像で，特殊繊維上で全射なので，
+Nakayama の補題により全射である．
+\end{proof}
+
+\subsection{Artin 基底における射影圏の再構成}
+
+\begin{corollary}\label{cor:surface-section-ring-qgr}
+局所 Artin 基底 $\Lambda$ 上では $C_\Lambda,D_\Lambda$ は左右 noetherian
+であり，coherent な右加群の Abel 圏について
+\begin{equation}\label{eq:surface-section-ring-qgr}
+ \qgr C_\Lambda\simeq\operatorname{coh}\mathcal A_\Lambda,
+ \qquad
+ \qgr D_\Lambda\simeq\operatorname{coh}\mathcal B_\Lambda
+\end{equation}
+が成り立つ．これらの同値は次数の shift をそれぞれ
+$-\otimes_{\mathcal A_\Lambda}\mathcal P_\Lambda$ と
+$-\otimes_{\mathcal B_\Lambda}\mathcal Q_\Lambda$ に対応させ，
+central 商 $C_\Lambda\twoheadrightarrow D_\Lambda$ は層代数の商
+$\mathcal A_\Lambda\twoheadrightarrow i_*\mathcal B_\Lambda$ と整合する．
+\end{corollary}
+
+\begin{proof}
+切断環の左右 Noetherian 性は
+定理~\ref{thm:surface-formal-central-extension} による．
+また $\mathcal A_\Lambda$ は局所的に有限な $\mathfrak m_\Lambda$-進
+filtration を持ち，
+随伴次数付き環が $\mathcal O_X\otimes\operatorname{gr}_{\mathfrak m}\Lambda$
+であるため，coherent 加群の圏は noetherian な Abel 圏となる．
+
+$s(M)=M\otimes_{\mathcal A_\Lambda}\mathcal P_\Lambda$ は完全な自己同値である．
+任意の coherent な $M$ に対して，有限 filtration の各商
+$F_j=\mathfrak m^jM/\mathfrak m^{j+1}M$ は coherent な
+$\mathcal O_X$-加群であり，
+\[
+ \operatorname{gr}_{\mathfrak m}^j(s^nM)
+ \simeq F_j\otimes H^{\otimes n}.
+\]
+通常の Serre 消滅から，十分大きい $n$ について
+$H^{>0}(X,s^nM)=0$ である．同時に
+$(M/\mathfrak mM)\otimes H^{\otimes n}$ を大域生成にできる．
+$H^1(X,s^n(\mathfrak mM))=0$ により，その有限個の生成切断は
+$\Gamma(X,s^nM)$ へ持ち上がる．評価写像の余核は modulo $\mathfrak m$ で零となり，
+$\mathfrak m$ は冪零なので，評価写像は全射である．
+従って $s^nM$ は大域生成される．
+
+列 $E_i=s^i(\mathcal A_\Lambda)$，$i\in\mathbb Z$ を考える．
+全射 $M\twoheadrightarrow N$ の核に上の消滅を適用すれば，
+$i\ll0$ で $\Hom(E_i,M)\to\Hom(E_i,N)$ は全射となる．
+また大域生成性は，任意の添字上限より小さい $i$ について
+$E_i$ の有限直和から $M$ への全射を与える．
+従ってこれは \cite[Lemma~2.1]{Polishchuk2005} の ample sequence である．
+必要な $\Hom(E_i,M)$ の有限次元性も，有限 filtration と $X$ の固有性から従う．
+
+次数零の規約を明示する．同論文では次数零を $\kk$ としているので，
+この列に対応する通常の次数付き代数は
+\[
+ C'_\Lambda=\kk\oplus(C_\Lambda)_{\geq1}
+\]
+である．\cite[Proposition~2.3, Theorem~2.4]{Polishchuk2005} より
+$\operatorname{coh}\mathcal A_\Lambda\simeq\operatorname{cohproj}C'_\Lambda$
+を得る．$C'_\Lambda$ と $C_\Lambda$ の違いは有限次元の次数零のみであり，
+この違いは射影圏を変えないことを確認する．
+交わり $C'_\Lambda\cap\mathfrak m^jC_\Lambda$ による有限 filtration の
+随伴次数付き環は
+\[
+ \kk\oplus\bigl(R(X,H)_{\geq1}
+                  \otimes_\kk\operatorname{gr}_{\mathfrak m}\Lambda\bigr).
+\]
+これは有限個の元で生成される可換環なので，$C'_\Lambda$ も noetherian である．
+$F=C_\Lambda/C'_\Lambda$ は有限次元の次数零の $C'_\Lambda$-両側加群であり，
+$C_\Lambda$ は $C'_\Lambda$ 上で左右有限生成である．
+従って制限と $-\otimes_{C'_\Lambda}C_\Lambda$ は有限生成加群を保つ．
+有限生成 $C'_\Lambda$-加群 $M$ に対し，noetherian 性から
+有限階数の自由加群による表示の最初の二項を取れるため，
+$M\otimes_{C'_\Lambda}F$ と
+$\Tor^{C'_\Lambda}_1(M,F)$ は有限次元である．
+よって adjunction の単位射の核と余核は有限次元であり，
+余単位射も同様である．同じ長完全列から
+$\Tor^{C'_\Lambda}_1(M,C_\Lambda)$ も有限次元となるので，
+係数拡大は有限次元加群を除いた商圏で完全になる．従って
+$\qgr C'_\Lambda\simeq\qgr C_\Lambda$ となり，第一の同値を得る．
+第二の同値は $S$ と $\mathcal Q_\Lambda$ に同じ議論を適用すればよい．
+
+この同値を与える切断関手は
+$M\mapsto\bigoplus_{n\geq0}\Gamma(X,M\otimes\mathcal P_\Lambda^n)$
+である．従って shift との整合性は定義から従う．
+さらに $\mathcal B_\Lambda$-加群 $N$ に対して
+\[
+ N\otimes_{\mathcal A_\Lambda}\mathcal P_\Lambda^n
+ \simeq N\otimes_{\mathcal B_\Lambda}\mathcal Q_\Lambda^n
+\]
+となるので，商とその制限関手についても整合する．
+\end{proof}
+
+\begin{remark}[次数零と形式性の範囲]
+\label{rem:central-section-ring-scope}
+非負次数の層代数 $\bigoplus_{n\geq0}\mathcal P_R^n$ を $z_R$ で割ると，
+その次数零はなお $\mathcal A_R$ であって $\mathcal B_R$ ではない．
+定理の大域切断環の商表示では，次数零において
+$\Gamma(\mathcal J_R)=H^1(\mathcal J_R)=0$ を用いている．
+この点を省いて層の次数付き代数の商を同一視してはならない．
+
+完備基底上の $C_R,D_R$ は各次数について完備な有限自由加群を持つ
+次数付き代数であり，全次数の直和自体を $\mathfrak m$-進完備化した環とは区別する．
+ここで得た偏極は $\mathcal P_R=\mathcal J_R^{-1}$ である．
+$\mathcal P_R^{\otimes2}$ があらかじめ指定された quantum Serre twist と
+一致すること，完備基底上の単一の $\qgr C_R$ に関する比較，有限型基底への代数化，
+非零複素繊維の存在は本定理では証明していない．
+主定理の左右 Noetherian 性は，完備基底上の通常の次数付き環 $C_R,D_R$
+について成立する．系~\ref{cor:surface-section-ring-qgr} の射影圏の同値は
+各 Artin 商での主張である．
+また $C_R$ は座標環であり，本稿の標準型の AS 正則
+$\mathbb Z$-代数そのものではない．これらを区別した上で，
+定理~\ref{thm:surface-formal-central-extension} は
+指定した曲面の層量子化から，実際の central 元とその商を備えた
+全次数の形式的な次数付き ambient 拡大を与える．
+ここで量子化後の central 性を証明したのは切断を定義する $z_R$ である．
+命題~\ref{prop:surface-homogeneous-poisson} の二つの切断を同時に
+central に持ち上げることは，まだ結論していない．
+\end{remark}

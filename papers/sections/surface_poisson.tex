@@ -1,0 +1,414 @@
+% !TeX root = ../nc-v5.tex
+% 2026-12-05 / v0.6
+\section{滑らかな quintic del Pezzo 切断への Poisson 構造の制限}
+\label{sec:surface-poisson}
+
+この節では複素数体上で $X=V_5$ とし，
+$H=\mathcal O_X(1)$，$K_X^{-1}\simeq H^{\otimes2}$ と書く．
+滑らかな超平面切断 $i\colon S\hookrightarrow X$ を一つ固定する．
+随伴公式より $K_S^{-1}\simeq H|_S$ であり，$S$ は次数 $5$ の
+del Pezzo 曲面である．曲面では $\wedge^3T_S=0$ なので，
+$H^0(S,\wedge^2T_S)=H^0(S,K_S^{-1})$ のすべての元が Poisson 構造となる．
+問題は，これらを $S$ のイデアルを保つ $X$ 上の Poisson 構造へ
+持ち上げられるか，また持ち上げの自由度があるかという点である．
+以下では制限写像が同型であることを証明する．
+これは固定した埋め込み $S\subset X$ に関する結果であり，
+ambient な $X$ の選択や量子化代数の分類とは区別する．
+この制限同型を独立した主張として扱う先行文献の有無は未確認である．
+
+\subsection{対数接束と一つの消滅補題}
+
+対数接束を
+\[
+ T_X(-\log S)
+ =\{v\in T_X:v(\mathcal I_S)\subset\mathcal I_S\}
+\]
+と定める．$S=(t=0)$ となる局所座標 $(t,y,z)$ では，これは
+$t\partial_t,\partial_y,\partial_z$ を基底とする局所自由層である．
+従って $\pi\in H^0(X,\wedge^2T_X)$ に対して
+\begin{equation}\label{eq:surface-poisson-tangency}
+ \{\mathcal I_S,\mathcal O_X\}_\pi\subset\mathcal I_S
+ \quad\Longleftrightarrow\quad
+ \pi\in H^0(X,\wedge^2T_X(-\log S)).
+\end{equation}
+左辺は Jacobi 恒等式を仮定しない双ベクトル場に対しても定義される
+線型条件である．以下の $\wedge^2T_X(-\log S)$ は
+$\wedge^2\bigl(T_X(-\log S)\bigr)$ を意味する．
+
+\begin{lemma}\label{lem:surface-poisson-cotangent-vanishing}
+滑らかな $S\in|H|$ に対して
+\[
+ H^0(S,T_S)=0,\qquad H^0(X,\Omega_X^1(H))=0
+\]
+が成り立つ．
+\end{lemma}
+
+\begin{proof}
+次数 $5$ の滑らかな del Pezzo 曲面は，射影平面の一般位置の
+四点の blow-up であり，自己同型群は有限群 $\mathfrak S_5$ である
+\cite[\S\,2]{BauerCatanese2021}．必要な有限性は次のようにも分かる．
+自己同型群の単位成分は十本の $(-1)$-曲線をそれぞれ保ち，
+四本の例外曲線の収縮を通して，四つの射影基底点を各点ごとに固定する
+$\mathbb P^2$ の自己同型へ降りる．この自己同型は恒等写像である．
+したがって $H^0(S,T_S)=0$ である．
+
+$0\neq s_0\in H^0(X,H)$ を $S$ の定義切断とする．
+余法完全列を $H|_S$ で捻ると
+\[
+ 0\longrightarrow\mathcal O_S
+ \longrightarrow\Omega_X^1(H)|_S
+ \longrightarrow\Omega_S^1(H|_S)\longrightarrow0
+\]
+を得る．曲面の階数二の恒等式と随伴公式により
+\[
+ \Omega_S^1(H|_S)
+ \simeq\Omega_S^1\otimes K_S^{-1}\simeq T_S.
+\]
+従って $\beta\in H^0(X,\Omega_X^1(H))$ をとると，
+$\beta|_S$ の接方向の成分は消える．局所的に $s_0=te$ と書けば，
+$e$ は $H$ の局所基底であり，
+\[
+ \beta=(a\,dt+t b\,dy+t c\,dz)e
+\]
+という形になる．従って $\beta/s_0$ は
+$H^0(X,\Omega_X^1(\log S))$ の元である．
+
+一方，留数完全列
+\[
+ 0\longrightarrow\Omega_X^1
+ \longrightarrow\Omega_X^1(\log S)
+ \xrightarrow{\operatorname{res}}i_*\mathcal O_S
+ \longrightarrow0
+\]
+の連結写像は $1\in H^0(S,\mathcal O_S)=\mathbb C$ を
+$c_1(\mathcal O_X(S))=c_1(H)$ へ送る．この類は非零である．
+実際，$H^3=5>0$ である．また $X$ は Fano なので
+$H^0(X,\Omega_X^1)=0$ である．従って
+$H^0(X,\Omega_X^1(\log S))=0$ となり，$\beta=0$ を得る．
+\end{proof}
+
+\subsection{制限の同型と明示的な逆写像}
+
+\begin{theorem}[固定した切断上の Poisson 構造の一意的拡張]
+\label{thm:surface-poisson-restriction}
+$S\subset X=V_5$ を滑らかな超平面切断とする．自然な制限写像
+\begin{equation}\label{eq:surface-poisson-restriction}
+ r_S\colon H^0(X,\wedge^2T_X(-\log S))
+ \xrightarrow{\ \sim\ }H^0(S,\wedge^2T_S)
+\end{equation}
+は六次元ベクトル空間の同型である．左辺のすべての元は Poisson
+双ベクトル場であり，任意の二元 $\pi_1,\pi_2$ は
+$[\pi_1,\pi_2]=0$ を満たす．従って $S$ 上の任意の Poisson 構造は，
+$\mathcal I_S$ を Poisson イデアルとする $X$ 上の Poisson 構造へ
+ただ一通り拡張する．
+\end{theorem}
+
+\begin{proof}
+上の局所基底から，層の完全列
+\begin{equation}\label{eq:surface-log-bivector-sequence}
+ 0\longrightarrow\wedge^2T_X(-S)
+ \longrightarrow\wedge^2T_X(-\log S)
+ \longrightarrow i_*\wedge^2T_S\longrightarrow0
+\end{equation}
+を得る．実際，局所切断は
+\[
+ t a\,\partial_t\wedge\partial_y
+ +t b\,\partial_t\wedge\partial_z
+ +c\,\partial_y\wedge\partial_z
+\]
+と書け，最後の写像は $c|_S\,\partial_y\wedge\partial_z$ をとる．
+その核では $c$ も $t$ で割り切れる．三次元での自然な同型
+$\wedge^2T_X\simeq\Omega_X^1\otimes K_X^{-1}$ により
+\[
+ \wedge^2T_X(-S)\simeq\Omega_X^1(H).
+\]
+補題~\ref{lem:surface-poisson-cotangent-vanishing} から
+$r_S$ は単射である．
+
+全射性と Poisson 条件を同時に示す．
+$K_X^{-1}\simeq H^{\otimes2}$ の同型と $S$ の定義切断 $s_0$ を選び，
+これらから得られる随伴同型 $H|_S\simeq K_S^{-1}$ を使う．
+$\sigma\in H^0(S,\wedge^2T_S)$ に対応する切断を
+$\bar s_1\in H^0(S,H|_S)$ とする．完全列
+\begin{equation}\label{eq:surface-hyperplane-sections}
+ 0\longrightarrow\mathcal O_X
+ \xrightarrow{\,s_0\,}H
+ \longrightarrow i_*(H|_S)\longrightarrow0
+\end{equation}
+と $H^1(X,\mathcal O_X)=0$ より，$\bar s_1$ は
+$s_1\in W=H^0(X,H)$ に持ち上がる．
+局所表示によって
+\begin{equation}\label{eq:surface-explicit-extension}
+ \alpha=s_1\,ds_0-s_0\,ds_1
+ \in H^0(X,\Omega_X^1\otimes H^{\otimes2})
+\end{equation}
+を定める．直線束の局所基底の変更に由来する項は相殺するので，
+これは大域切断である．これに対応する双ベクトル場を $\pi$ とする．
+式~\eqref{eq:gaussian-v5} の Gaussian 写像を $\gamma$ と書けば，
+ここでの符号規約では $\pi=-\gamma(s_0\wedge s_1)$ である．
+
+制限と符号を局所的に確かめる．$s_0=te$，$s_1=ge$ とし，
+$e^{\otimes2}$ に対応する $K_X^{-1}$ の双対体積形式を
+$\vartheta=u\,dt\wedge dy\wedge dz$，$u\neq0$ と書く．
+縮約の規約を
+$\iota_{v\wedge w}=\iota_w\iota_v$ とすると
+\[
+ \iota_\pi\vartheta=g\,dt-t\,dg.
+\]
+従って
+\begin{equation}\label{eq:surface-extension-local}
+ \pi=\frac1u\left(
+   (g-tg_t)\,\partial_y\wedge\partial_z
+   -t g_y\,\partial_z\wedge\partial_t
+   -t g_z\,\partial_t\wedge\partial_y\right).
+\end{equation}
+これは対数接束の二次外積に属し，制限は
+$(g/u)|_S\,\partial_y\wedge\partial_z$ である．
+随伴同型を
+\[
+ \operatorname{res}_S\!\left(
+    \frac{u\,dt\wedge dy\wedge dz}{t}\right)
+ =u|_S\,dy\wedge dz
+\]
+で正規化すれば，この制限はちょうど $\sigma$ となる．
+これで全射性が示された．
+
+さらに局所一形式 $\alpha_e=g\,dt-t\,dg$ に対して
+\[
+ d\alpha_e=-2\,dt\wedge dg,
+ \qquad \alpha_e\wedge d\alpha_e=0.
+\]
+三次元の双ベクトル場の Jacobi 条件は，対応する一形式の
+$\alpha_e\wedge d\alpha_e=0$ と同値なので
+\cite[Proposition~1]{Mayanskiy2015}，$\pi$ は Poisson である．
+この条件は一形式を局所的な可逆関数倍しても変わらない．
+単射性と全射性により，左辺のすべての元はこの構成から得られる．
+二元の和も Poisson であることから，Schouten 括弧を偏極すると
+$[\pi_1,\pi_2]=0$ を得る．最後に
+式~\eqref{eq:surface-hyperplane-sections} と $\dim W=7$ から
+$h^0(S,H|_S)=6$ である．
+\end{proof}
+
+\begin{remark}\label{rem:surface-extension-choices}
+明示式には $s_0$ と $K_X^{-1}\simeq H^{\otimes2}$ の選択があるが，
+制限写像~\eqref{eq:surface-poisson-restriction} とその逆写像は内在的である．
+$s_1$ を $s_1+c s_0$ に替えても式~\eqref{eq:surface-explicit-extension} は変わらない．
+また $s_0$ や反標準束の同型を変えると，
+$\sigma$ を $\bar s_1$ として表す随伴同型も同時に変わる．
+これらを整合させれば，得られる $\pi$ は一意性により同じである．
+零構造もこの定理に含まれ，その唯一の拡張は零構造である．
+\end{remark}
+
+\subsection{線型な Poisson locus と Grassmann 成分}
+
+\begin{corollary}\label{cor:surface-poisson-linear-locus}
+$0\neq s_0\in W$ が滑らかな $S$ を定義するとする．
+$V=H^0(X,\wedge^2T_X)$ 内の線型部分空間
+\[
+ B_S=H^0(X,\wedge^2T_X(-\log S))
+\]
+は Gaussian 同型~\eqref{eq:gaussian-v5} の下で
+\begin{equation}\label{eq:surface-poisson-linear-space}
+ B_S=\gamma(s_0\wedge W)\simeq\mathbb A^6
+\end{equation}
+であり，その射影化は
+\[
+ \mathbb P(B_S)
+ =\{P\in\Gr(2,W):\mathbb C s_0\subset P\}
+ \simeq\mathbb P(W/\mathbb C s_0)\simeq\mathbb P^5.
+\]
+特にすべての非零元は $\wedge^2W$ の元として階数 $2$ を持ち，
+$X$ 上の双ベクトル場としては一般点で階数 $2$ を持つ．
+自然な Jacobi スキーム $\mathfrak P\subset V$ に対し，
+scheme-theoretic に
+\begin{equation}\label{eq:surface-poisson-scheme}
+ B_S\times_V\mathfrak P=B_S
+\end{equation}
+が成り立つ．従って固定した滑らかな $S$ のイデアルを保つという
+条件を課した Poisson スキームは，被約で滑らかな六次元アフィン空間である．
+\end{corollary}
+
+\begin{proof}
+定理~\ref{thm:surface-poisson-restriction} の証明より
+$B_S=\gamma(s_0\wedge W)$ である．
+Gaussian 同型からその非零元はすべて非零な分解可能二ベクトルに対応し，
+射影化の表示が従う．非零な三次元の交代双ベクトル場は一般点で階数 $2$ である．
+また $B_S$ の基底を $\pi_1,\ldots,\pi_6$ とすると，定理の両立性から
+\[
+ \left[\sum_j x_j\pi_j,\sum_j x_j\pi_j\right]=0
+ \quad\text{in }\mathbb C[x_1,\ldots,x_6]\otimes H^0(X,\wedge^3T_X).
+\]
+従って Jacobi イデアルの $B_S$ への引き戻しは零であり，
+式~\eqref{eq:surface-poisson-scheme} が従う．
+\end{proof}
+
+式~\eqref{eq:surface-poisson-scheme} は，周囲の自然な Jacobi
+スキームが原点で非被約であることと両立する．
+接する超平面 $S$ を固定した線型条件の下では Jacobi 方程式が
+恒等的に消えるのであり，周囲の形式変形スキーム全体が
+六次元になるという主張ではない．
+
+\begin{corollary}\label{cor:surface-poisson-pencil-jordanian}
+非零な Grassmann 型 Poisson 構造
+$\pi=\gamma(s_0\wedge s_1)$ の張る二次元部分空間を
+$P=\langle s_0,s_1\rangle\subset W$ とする．
+$\pi$ に対する滑らかな Poisson 超平面切断は，ちょうど pencil
+$\mathbb P(P)$ の滑らかな元である．
+非零な Jordanian 型 Poisson 構造は，滑らかな Poisson 超平面切断を持たない．
+\end{corollary}
+
+\begin{proof}
+$0\neq s\in W$ が滑らかな Poisson 超平面切断を定義するとする．
+系~\ref{cor:surface-poisson-linear-locus} より
+$\gamma^{-1}(\pi)\in s\wedge W$ であり，
+$s_0\wedge s_1\neq0$ なので $s\in\langle s_0,s_1\rangle$ である．
+逆にこの pencil の元 $s$ に対して $\pi\in\gamma(s\wedge W)$ であるから，
+その零因子が滑らかなら Poisson 切断になる．
+最後に定理~\ref{thm:known-poisson-v5} により Jordanian 型の射影二次曲線は
+$\Gr(2,W)$ と交わらない．従って非零 Jordanian 型の双ベクトル場は
+どの滑らかな $S$ に対する $B_S$ にも属さない．
+\end{proof}
+
+この系は任意の Grassmann pencil が滑らかな元を持つと主張するものではない．
+最初に滑らかな $S$ を固定する場合には，対応する pencil の滑らかな元の集合は
+$S$ を含む非空な Zariski 開集合である．
+
+$0\neq\sigma\in H^0(S,K_S^{-1})$ とその一意的拡張に戻る．
+式~\eqref{eq:surface-explicit-extension} で得られる pencil の基底曲線は
+\begin{equation}\label{eq:surface-poisson-base-curve}
+ E=(s_0=s_1=0)\subset X,
+ \qquad E=(\sigma=0)\subset S,
+ \qquad E\in|-K_S|.
+\end{equation}
+従って $E$ は $H$ に関して次数 $5$，算術種数 $1$ の Cartier 曲線である．
+一般の $\sigma$ では $E$ は滑らかな楕円曲線となるが，
+上の拡張定理は $E$ の滑らかさを仮定しない．
+また $\alpha=s_1ds_0-s_0ds_1$ は $E$ 上で消えるので，
+ambient な $\pi$ も $E$ 上で消える．
+これは $X$ 上の $\pi$ の零点集合全体を決定する主張ではない．
+以上により，曲面からの Poisson 拡張は Grassmann 型の研究に適し，
+Jordanian 型を滑らかな Poisson 超平面切断から復元する方針には
+一次の段階ですでに障害がある．
+
+\subsection{次数付き切断環上の central な二つの切断}
+
+局所定義関数 $t$ が $\{t,-\}\neq0$ を満たすことから，
+次数付き環の定義切断 $s_0$ も central にできないとは結論できない．
+次数付き環では直線束の Poisson 接続が加わるからである．
+以下は標準束の modular 接続とその平方根の既知の構成
+\cite[Proposition~4.3, Theorem~4.4]{EvensLuWeinstein1999}
+をこの pencil に適用したものである．符号と central 性のために
+必要な局所計算を示す．この具体的な適用の新規性は未確認である．
+
+\begin{proposition}\label{prop:surface-homogeneous-poisson}
+定理~\ref{thm:surface-poisson-restriction} の $\pi$ に対して，切断環
+\[
+ R_X=\bigoplus_{m\geq0}H^0(X,H^{\otimes m})
+\]
+は，$\operatorname{Proj}(R_X)=X$ 上に $\pi$ を誘導する自然な次数零の
+Poisson 括弧を持つ．すなわち $\{(R_X)_m,(R_X)_n\}\subset(R_X)_{m+n}$
+である．式~\eqref{eq:surface-explicit-extension} の二つの次数一切断
+$s_0,s_1$ は，この括弧についてともに central である．さらに
+\begin{equation}\label{eq:surface-central-poisson-quotient}
+ R_X/(s_0)\simeq
+ R_S:=\bigoplus_{m\geq0}H^0(S,K_S^{-m})
+\end{equation}
+は次数付き Poisson 環の同型である．右辺の括弧は，$\sigma=r_S(\pi)$
+と反標準束の modular 接続から得られる自然な括弧であり，
+$s_1|_S\in H^0(S,K_S^{-1})$ は central である．
+\end{proposition}
+
+\begin{proof}
+$H$ の局所基底 $e$ を取り，$e^{\otimes2}$ に双対な体積形式を
+$\vartheta$ とする．Hamilton ベクトル場の符号を
+$X_f(h)=\{f,h\}_\pi$ と定め，modular ベクトル場を
+\[
+ M_\vartheta(f)=\operatorname{div}_\vartheta(X_f),
+ \qquad D_e=\tfrac12 M_\vartheta
+\]
+と定める．$M_\vartheta$ は関数に関する導分である．実際，
+$X_{fh}=fX_h+hX_f$ の発散をとると，交差項
+$X_h(f)+X_f(h)$ は相殺する．また
+$[X_f,X_h]=X_{\{f,h\}}$ と発散の交換子公式から
+\begin{align*}
+ M_\vartheta(\{f,h\})
+ &=X_f(M_\vartheta(h))-X_h(M_\vartheta(f))\\
+ &=\{f,M_\vartheta(h)\}+\{M_\vartheta(f),h\}.
+\end{align*}
+従って $[M_\vartheta,\pi]=0$ である．
+
+局所的な次数付き代数 $\bigoplus_{m\geq0}\mathcal O_X e^m$ に
+\begin{equation}\label{eq:surface-homogeneous-bracket}
+ \{f e^m,h e^n\}
+ =e^{m+n}\bigl(
+   \{f,h\}_\pi+m fD_e(h)-n hD_e(f)\bigr)
+\end{equation}
+と定める．これは $\{e,f\}=eD_e(f)$ を Leibniz 則で延長したものである．
+局所的に $e$ を形式変数と見れば対応する双ベクトル場は
+$\pi+(e\partial_e)\wedge D_e$ であり，
+$[D_e,\pi]=0$ と $[e\partial_e,D_e]=0$ から Jacobi 恒等式が従う．
+
+基底を $e'=a e$ に変えると，$\vartheta'=a^{-2}\vartheta$ である．
+発散の変換公式から
+\[
+ M_{\vartheta'}(f)
+ =M_\vartheta(f)-2a^{-1}\{f,a\}_\pi
+ =M_\vartheta(f)+2a^{-1}\{a,f\}_\pi,
+ \qquad
+ D_{e'}=D_e+a^{-1}X_a.
+\]
+これは式~\eqref{eq:surface-homogeneous-bracket} から直接得られる
+$\{e',f\}=e'(D_e(f)+a^{-1}\{a,f\})$ と一致する．
+従って括弧は貼り合わさり，大域切断をとることで $R_X$ 上の括弧を得る．
+$K_X^{-1}\simeq H^{\otimes2}$ の同型の定数倍は発散を変えない．
+次数零の局所関数上では括弧は $\pi$ に等しい．
+
+central 性を調べるため，式~\eqref{eq:surface-extension-local} の
+$s_0=te$，$s_1=ge$，$\vartheta=u\,dt\wedge dy\wedge dz$ を使う．
+発散を直接計算すると
+\begin{equation}\label{eq:surface-half-modular-field}
+ M_\vartheta=\frac2u(g_z\partial_y-g_y\partial_z),
+ \quad D_e(t)=D_e(g)=0,
+ \quad X_t=-tD_e,\quad X_g=-gD_e.
+\end{equation}
+従って任意の局所切断 $f e^m$ に対して
+\[
+ \{te,f e^m\}
+ =e^{m+1}\bigl(\{t,f\}+tD_e(f)-m fD_e(t)\bigr)=0,
+\]
+同様に $\{ge,f e^m\}=0$ である．
+この計算は $S$ の近傍で成り立つので，正則な大域括弧の等式として
+$X$ 全体で $s_0,s_1$ の central 性を得る．
+
+各 $m\geq1$ について
+\[
+ 0\longrightarrow H^{\otimes(m-1)}
+ \xrightarrow{\,s_0\,}H^{\otimes m}
+ \longrightarrow i_*(H|_S)^{\otimes m}\longrightarrow0
+\]
+を用いる．Kodaira 消滅から
+$H^1(X,H^{\otimes(m-1)})=0$ なので，随伴同型と合わせて
+式~\eqref{eq:surface-central-poisson-quotient} の次数付き環の同型を得る．
+central 性により商にも Poisson 括弧が降りる．
+その正規化を確かめるため，$S$ 上の体積形式を
+$\eta=u|_S\,dy\wedge dz$ とする．
+$\sigma=(g/u)|_S\,\partial_y\wedge\partial_z$ に対する modular ベクトル場は
+\[
+ M^S_\eta=\left.\frac1u(g_z\partial_y-g_y\partial_z)\right|_S
+ =D_e|_S.
+\]
+$K_S^{-1}$ 上では平方根をとらず modular 接続自体を使うので，
+この等式が商の括弧と反標準切断環の自然な括弧の一致を示す．
+\end{proof}
+
+\begin{remark}\label{rem:surface-central-lift-scope}
+命題~\ref{prop:surface-homogeneous-poisson} は可換な次数付き環に
+Poisson 括弧を入れた厳密な半古典的結果である．
+とくに一次の段階では二つの pencil 切断を同時に central にできる．
+この事実だけから，特異点を持つ affine cone の全次数量子化，
+central な量子切断の持ち上げ，あるいは目的の AS 正則代数の存在は従わない．
+定理~\ref{thm:surface-formal-central-extension} では，対数的な層量子化と
+可逆な Cartier ideal を別に構成することで，一つの切断の central な
+全次数持ち上げを証明する．二つの pencil 切断を同時に central に保つことと，
+この形式的な対の代数化は引き続き別の問題である．
+\end{remark}

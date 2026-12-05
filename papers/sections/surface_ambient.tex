@@ -1,0 +1,164 @@
+% !TeX root = ../nc-v5.tex
+% 現行内容：2026-12-05
+\section{Quintic del Pezzo 曲面の古典的 ambient 拡大}
+\label{sec:surface-ambient}
+
+滑らかな quintic del Pezzo 曲面 $S$ は，反標準埋め込みについて
+$\Gr(2,5)$ の余次元四の線型切断として表される．
+この表示は，大域生成で $\det F=\mathcal O_S(-K_S)$，
+$h^0(S,F)=5$ を満たす標準的な階数二束 $F$ から構成できる．
+Hilbert 多項式 $5(t+1)^2$ を持つ半安定層としての一意性と，
+normal bundle から得られる表示との一致は
+\cite[Lemma~4.4(i), \S7.2, Theorem~7.12]{Xie2021} による．
+本節では一つの Pl\"ucker 表示を固定し，それを含む三次元の線型切断を記述する．
+以下の幾何は古典的 Grassmann 多様体の接空間計算に基づくものであり，
+非可換曲面の ambient 拡大を自動的に与える主張ではない．
+
+\subsection{五つの超平面で表される特異拡大}
+
+$V$ を五次元複素ベクトル空間，$E=\wedge^2V$ とし，
+$\mathbb P$ は一次元部分空間を表すものとする．
+\[
+ G=\Gr(2,V)\subset\mathbb P(E),\qquad
+ S=G\cap\mathbb P(U),\qquad \dim U=6
+\]
+を滑らかな quintic del Pezzo 曲面の固定した表示とする．
+$K=U^\perp\subset E^*$ と置き，対応する双対線型切断を
+\[
+ Z=\mathbb P(K)\cap\Gr(2,V^*)
+ \subset\mathbb P(E^*)
+\]
+と定義する．
+
+\begin{proposition}[固定 Pl\"ucker 表示の滑らかな拡大]
+\label{prop:classical-surface-ambient}
+$Z$ は被約な五点 $z_1,\ldots,z_5$ からなる．
+$U$ を含む七次元部分空間 $W\subset E$ は
+\[
+ \{W\in\Gr(7,E):U\subset W\}
+ \simeq\mathbb P(E/U)=\mathbb P(K^*)\simeq\mathbb P^3
+\]
+によりパラメーター付けられる．
+$z_i=[\omega_i]$ に対して
+\[
+ H_i=\{[a]\in\mathbb P(K^*):a(\omega_i)=0\}
+\]
+と置く．$W$ に対応する点を $[a]$ とすると，
+$X_W=G\cap\mathbb P(W)$ が滑らかであることは
+\[
+ [a]\in\mathcal E_S:=
+ \mathbb P(K^*)\setminus\bigcup_{i=1}^5H_i
+\]
+と同値である．従って $\mathcal E_S$ は非空な三次元開集合であり，
+各 $X_W$ は $S$ を滑らかな超平面切断として持つ $V_5$ である．
+\end{proposition}
+
+\begin{proof}
+まず $[\omega]\in Z$ を取る．$\omega$ は階数二の交代形式なので，
+$L_\omega=\ker\omega\subset V$ は三次元である．
+$\widehat G^*\subset E^*$ を $\Gr(2,V^*)$ の affine cone とすると，
+$\omega=\alpha\wedge\beta$ における接空間は
+\[
+ T_\omega\widehat G^*
+ =\alpha\wedge V^*+V^*\wedge\beta,
+ \qquad
+ (T_\omega\widehat G^*)^\perp=\wedge^2L_\omega.
+\]
+従って $\mathbb P(K)$ と $\Gr(2,V^*)$ が $[\omega]$ で横断的に交わる条件は
+\begin{equation}\label{eq:dual-surface-transversality}
+ U\cap\wedge^2L_\omega=0
+\end{equation}
+である．もし非零の $x$ がこの交わりに属すれば，
+$\dim L_\omega=3$ なので $x$ は decomposable である．
+$x=u\wedge v$ と書けば $[x]\in S$ であり，
+\[
+ T_x\widehat G=u\wedge V+v\wedge V
+\]
+を $\omega$ が消す．一方 $\omega\in K$ は $S$ を定義する
+四つの線型方程式の非零線型結合である．従ってそれらの微分の階数が
+$[x]$ で四未満となり，$S$ の滑らかさに反する．
+これで \eqref{eq:dual-surface-transversality} が従う．
+ゆえに双対線型切断は全点で横断的な零次元切断であり，
+$\deg\Gr(2,5)=5$ から被約な五点を得る．
+
+次に $W\supset U$ を固定する．$X_W$ は三つの線型方程式で切られるので，
+各既約成分の次元は三以上である．各成分は超平面 $\mathbb P(U)$ と交わり，
+その交わりは二次元の $S$ に含まれるから，成分の次元はすべて三である．
+また $S$ 上では四つの線型方程式の微分が独立なので，
+その三つからなる $X_W$ の定義方程式の微分も独立である．
+従って $X_W$ は $S$ に沿って滑らかである．
+
+$[x]\in X_W$ が特異点ならば，
+ある非零 $\omega\in W^\perp$ が $T_x\widehat G$ を消す．
+$x$ に対応する二次元部分空間は $\ker\omega$ に含まれるので，
+五次元空間上の非零交代形式 $\omega$ の階数は二である．
+従って $[\omega]\in\mathbb P(W^\perp)\cap Z$ である．
+逆に $[\omega]\in\mathbb P(W^\perp)\cap Z$ とする．
+$W$ と $\wedge^2L_\omega$ はともに九次元空間
+$\ker(\omega:E\to\mathbb C)$ に含まれ，それぞれの次元は七と三である．
+従って両者の交わりに非零 $x$ が存在する．
+再び $x$ は decomposable であり，$[x]\in X_W$ において
+$\omega$ が $T_x\widehat G$ を消すから，$[x]$ は特異点となる．
+以上により
+\[
+ X_W\text{ が滑らか}
+ \quad\Longleftrightarrow\quad
+ \mathbb P(W^\perp)\cap Z=\varnothing
+\]
+を得る．これは \cite[\S3, Definition~3.1 の直後]{Xie2023} に現れる
+滑らかさの判定とも一致する．
+
+自然な同型 $E/U\simeq K^*$ の下で $W/U=\mathbb Ca$ とすれば，
+$W^\perp=\ker(a:K\to\mathbb C)$ である．
+従って上の条件は五つの相異なる超平面 $H_i$ を避ける条件に等しい．
+有限個の超平面は $\mathbb P^3$ 全体を覆わないため，$\mathcal E_S$ は非空である．
+滑らかな $X_W$ について，Grassmann 多様体の標準束と随伴公式から
+$-K_{X_W}=2H$，$H^3=5$ を得る．また全成分が連結な $S$ と交わるので
+$X_W$ は連結であり，滑らかな quintic del Pezzo 三次元多様体である．
+\end{proof}
+
+\begin{remark}[パラメーター空間の意味]
+$\mathcal E_S$ は固定した $G$ と $U$ の中の部分空間 $W$ の空間である．
+$S$ だけのモジュライ，$X_W$ だけのモジュライ，
+および対 $(X_W,S)$ の同型類を区別する．
+特に命題~\ref{prop:classical-surface-ambient} は，
+有限群による商を対のモジュライと同定する主張を含まない．
+\end{remark}
+
+\subsection{Pfaffian による具体式と非可換拡大の相違}
+
+$V$ と $U$ の基底を取り，$U\hookrightarrow\wedge^2V$ を
+六変数の交代行列
+\[
+ M(x)=\sum_{j=0}^5x_jM_j
+\]
+で表す．$S$ の反標準 ideal は $M(x)$ の五つの $4\times4$ 小 Pfaffian，
+すなわち二次形式で生成される．
+$v\in E\setminus U$ の交代行列を $N$ とすれば，
+\begin{equation}\label{eq:surface-pfaffian-extension}
+ \widetilde M(x,z)=M(x)+zN
+\end{equation}
+の五つの $4\times4$ 小 Pfaffian は $X_{U+\mathbb Cv}\subset\mathbb P^6$ を定義する．
+$z=0$ で元の $S$ を回復し，$[v\bmod U]\in\mathcal E_S$ が
+滑らかな ambient を得るための必要十分条件である．
+ここで数えているのは $N$ の全係数ではなく，命題で固定した七次元部分空間である．
+
+非可換 del Pezzo 曲面に関する既存の central extension の結果は，
+上の三次元 ambient の問題と区別する必要がある．
+例えば Rogalski--Sierra--Stafford の elliptic algebra は，
+次数一の regular central 元 $g$ による商が楕円曲線の
+twisted homogeneous coordinate ring となる曲面の代数である．
+対応する楕円曲線上の自己同型が無限位数の quadratic Sklyanin algebra の
+第三 Veronese は elliptic algebra として次数九である．
+これに次数四の有効因子で彼らの blowup 定理を適用すれば，次数五の例を得る
+\cite[Theorems~1.1, 5.3]{RSS2015}．
+Rains の構成も，反標準楕円曲線 $Q$ を持つ非可換 del Pezzo 曲面と，
+$Q$ 上の制限の傾きが長さ $Q^2$ の半開区間に入る
+rigid，unobstructed な torsion-free 層から，
+$Q$ 上の homogeneous endomorphism algebra を商に持つ
+regular central extension を得るものである
+\cite[Proposition~5.1]{Rains2021}．
+これらは曲面から楕円曲線への切断を制御する．
+所与の非可換 quintic del Pezzo 曲面を三次元 Fano 対象の
+Cartier 商として実現するには，さらに ambient と切断を同時に変形し，
+積との両立性を検証する必要がある．

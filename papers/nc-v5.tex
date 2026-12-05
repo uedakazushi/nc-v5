@@ -1,4 +1,4 @@
-% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.5
+% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.6
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -41,9 +41,9 @@
 \DeclareMathOperator{\Qcoh}{Qcoh}
 \title{AS 正則 \texorpdfstring{$\mathbb Z$}{Z}-代数による\\
 非可換 quintic del Pezzo 三次元多様体\\
-\large 形式分類，有限認識と代数的成分}
+\large 形式分類，曲面からの拡張と有限認識}
 \author{}
-\date{2026年12月5日\quad v0.5\quad 研究草稿}
+\date{2026年12月5日\quad v0.6\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -80,6 +80,15 @@ Grassmann 型の Poisson データは二元十次形式上の次数42の有限�
 有限 thread の Hochschild 次元は一般の Grassmann 型で
 $(1,0,8,13)$，非零 Jordanian 型で $(1,1,0,4)$ となり，
 これらの導来圏は互いに，また古典 $V_5$ と非同値である．
+曲面からの構成について，固定した滑らかな超平面切断 $S\subset V_5$ に対し，
+$S$ を保つ双ベクトル場の制限が $H^0(S,-K_S)$ への六次元の同型であり，
+その全元が Poisson 構造となることを示す．
+対数 Lie algebroid の既知の formality を適用すると，$S$ の任意の標識付き形式的微分量子化が，
+$V_5$ の形式的量子化の可逆両側イデアルによる商として得られる．
+その逆両側加群を偏極とする切断環は，各次数で平坦な次数付き代数となり，
+曲面の切断環を正則な中心的な次数一の元による商として持つ．
+これは全次数の形式的な曲面と三様体の対を構成する定理であり，
+指定した形式級数の代数化や任意の複素非可換曲面の ambient 構成は含まない．
 一般定理自体は既知であり，これらの具体的適用と計算の新規性は未確認である．
 全 AS locus の有効な有限認識，不安定境界における AS 点の全分類，
 古典点を含まない成分，無標識圏の全分類は未完成である．
@@ -100,6 +109,44 @@ $E_{i+4}=E_i(2H)$ と延長する．隣接空間の次元が一定でないた�
 とは異なる．本稿ではこの標準型の添字付き代数から分類を始める．
 
 \subsection{主結果と分類の範囲}
+
+曲面からの構成をまず述べる．滑らかな quintic del Pezzo 曲面
+$S\subset\mathbb P^5$ の Grassmann 表示を固定すると，これを超平面切断として含む
+滑らかな線型切断 $X=V_5$ は，$\mathbb P^3$ から五つの超平面を除いた開集合で
+パラメーター付けられる（第~\ref{sec:surface-ambient} 節）．
+これは固定した表示の拡大のパラメーターであり，抽象的な pair のモジュライ商と
+同定するには別途同型の議論を要する．
+一つの $S\subset X$ を選ぶと，定理~\ref{thm:surface-poisson-restriction} は
+\[
+ H^0\bigl(X,\wedge^2(T_X(-\log S))\bigr)
+ \xrightarrow{\ \sim\ }H^0(S,-K_S)\simeq\mathbb C^6
+\]
+を与える．逆写像は，$S=(s_0=0)$ と曲面の反標準切断の持上げ $s_1$ に対する
+$s_1ds_0-s_0ds_1$ である．この六次元部分空間では Schouten 括弧が恒等的に消え，
+その射影化は $\Gr(2,7)$ 内の $\mathbb P^5$ である．
+非零 Jordanian 型は滑らかな Poisson 超平面切断を持たない．
+
+定理~\ref{thm:surface-formal-ambient} はこの構成を全次数の形式変形へ持ち上げる．
+曲面の標識付き微分量子化の同値類は，formality を選んだ後では
+六次元形式円板でパラメーター付けられる．対数接束の enveloping algebra に属する
+微分作用素は $\mathcal I_S$ を保つため，対数 formality から作った量子化は
+商の曲面を持つ．$H^2(X,\mathcal O_X)=0$ により弱い descent を実際の層の descent に直し，
+六変数の普遍族の商が接空間で同型となることから，任意の形式的な曲面量子化を得る．
+曲面を定める両側イデアルは左右局所自由階数一で，局所生成元は正則かつ normal である．
+古典 helix の持上げにより ambient 圏は各 Artin 商上で標準 AS 型 $(4,4)$ を持つ．
+さらに定理~\ref{thm:surface-formal-central-extension} は，逆イデアルを偏極として
+次数付き切断環 $C_R$ を構成し，曲面の切断環 $D_R$ を
+正則な中心的な次数一の元 $z_R$ による商 $C_R/(z_R)\simeq D_R$ として実現する．
+両環は各次数で有限自由で，古典の Hilbert 級数を保つ．
+この座標環 $C_R$ と標準 AS 正則 $\mathbb Z$-代数は，異なる表示である．
+量子化の一意性，所与の quantum Serre twist との偏極の一致，
+任意の非形式的な非可換曲面の実現は主張しない．
+
+半古典的には，半反標準束の modular 接続の平方根を使うと，
+切断環 $R(X,H)$ において pencil の両切断 $s_0,s_1$ が同時に central になる
+（命題~\ref{prop:surface-homogeneous-poisson}）．
+これは上の量子化された一つの central 商とは別の確認であり，
+二つの central 元を同時に全次数へ量子化できるとは結論していない．
 
 第一の主結果は，古典点の\emph{全次数形式分類}である．
 $\mathcal D$ を $5\times3\times5\times7$ テンソルの二つの flattening に
@@ -275,6 +322,20 @@ De Deken--Lowen の helix 変形比較 \cite{DeDekenLowen2011} を合成した�
 $V_5$ では polyvector の高次コホモロジーが消えることが決定的である．
 本稿は新しい formality 定理を主張せず，非被約基底・自然同型・trace を含む
 具体的な全形式モデルとその明示方程式を与える．
+曲面を同時に保持する構成には，Calaque--Halbout
+\cite[Theorem 3.5, Propositions 3.15, 3.17]{CalaqueHalbout2011} の
+局所自由 Lie algebroid に対する弱い量子化と実際の量子化の比較を用いる．
+ここでは $T_X$ を $T_X(-\log S)$ に替え，イデアルの保存を構成に組み込む．
+通常の大域 formality が閉埋め込みに自然であると仮定する必要はない．
+古典の Grassmann 表示とその判別条件については Xie
+\cite{Xie2021,Xie2023} を参照する．
+既存の elliptic algebra の blow-up \cite{RSS2015} に現れる
+中心元の商は楕円曲線であり，曲面を指数二の三様体の divisor として実現する本稿の問題と
+次元・偏極を区別する．これら既知の一般構成と，本稿の一意的 Poisson 制限および
+形式的 ambient 拡張への具体的適用を区別する．
+半反標準束の Poisson 持上げには，modular 表現と平方根に関する
+\cite[Proposition 4.3, Theorem 4.4]{EvensLuWeinstein1999} の既知の構成を用い，
+切断環での中心性を局所計算で確かめる．
 一般の noetherian 標準 AS 型の tails の tilting は
 Efimov--Lunts--Orlov \cite[Proposition 8.21, Remark 8.23]{ELOIII} による．
 
@@ -332,6 +393,10 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 \input{sections/deformations}
 \input{sections/formal_as}
 \input{sections/formal_poisson}
+\input{sections/surface_ambient}
+\input{sections/surface_poisson}
+\input{sections/surface_quantization}
+\input{sections/surface_section_ring}
 \input{sections/determinant_geometry}
 \input{sections/wronski_geometry}
 \input{sections/jordanian}
@@ -349,8 +414,18 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 \section{残る大域分類問題}
 \label{sec:open}
 
-最優先は，第~\ref{sec:global-recognition} 節の二つの net の incidence 内で，
-全 AS locus と noetherian locus を有効な有限条件または幾何データで認識することである．
+曲面からの構成については，形式的な Cartier 対の存在を得た後に，
+その有限な乗法データと divisor のデータを同時に代数化する問題が残る．
+とくに，曲面の elliptic algebra 表示と対数量子化の商を比較し，
+normal な切断を四周期 AS 表示へ明示的に移すことが優先課題である．
+Cartier ideal の逆を偏極に選んだ切断環では，中心的な次数一元とその商を
+全次数で構成した．残るのはこの偏極と指定された quantum Serre twist の比較，
+有限な生成元・関係の明示，および一つの Zariski 開集合上の全繊維の正則性である．
+古典の ambient 拡大の三次元の選択も残り，Poisson 拡張の一意性を
+ambient 対や量子化の一意性へ拡大してはならない．
+
+大域分類では，第~\ref{sec:global-recognition} 節の二つの net の incidence 内で，
+全 AS locus と noetherian locus を有効な有限条件または幾何データで認識する課題を保つ．
 第~\ref{sec:as-recognition} 節の $3$-representation-infinite 判定と
 可算個の開条件 $U_m$ は必要十分条件を与えるが，$U_m$ の有限段階での
 安定化や，有限段階を指定する一様な上界は未証明である．

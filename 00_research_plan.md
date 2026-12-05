@@ -1,6 +1,6 @@
 # nc-v5：現行研究方針
 
-2026-12-05 / v0.5。正本：このリポジトリの `main`。
+2026-12-05 / v0.6。正本：このリポジトリの `main`。
 
 ## 1. 最優先目標
 
@@ -9,6 +9,15 @@
 標識は `E=(O(-1),U,Q^*,O)`、`E_(i+4)=E_i(2H)`。
 同じ数値型の二次Koszul AS代数のgroupoid `A_5` を定め、左右noetherianな部分の
 `qgr A` と標準tailsを非可換三様体とする。Euler degree40だけによる一般のminifoldとの同値は認識問題として残す。
+
+**現在の優先経路は、quintic del Pezzo曲面からambient三様体を構成することである。**
+固定した滑らかな `S⊂V5` に対して、Sを保つPoisson構造の制限が六次元の同型であることを証明した。
+対数Lie algebroidのformalityを使い、Sの任意の標識付き形式的微分量子化を、
+ambientな形式量子化の可逆両側イデアルによる商として実現する。
+その逆イデアルを偏極とする切断環では、正則な中心的な次数一の元による商も全次数で構成した。
+これにより切断を持つGrassmann型の構成を進める。全分類の既存成果は保持し、
+一般第一netの有限認識と全成分分類は未解決の目標として残す。
+形式的Cartier対の存在と、有限な乗法表示・複素繊維への代数化を区別することが方針の要点である。
 
 **到達基準：** 構成データによる全対象の存在・AS性の必要十分条件、同型対応、成分と境界、分類の完全性を証明する。
 現在は古典点の全次数形式分類、古典点を通る二つの実際の代数的成分、
@@ -25,13 +34,19 @@ Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分�
 その中にJordanian成分外の点も存在する。一方、有限不変式生成元の実際の列挙は未了である。
 Grassmann型Poissonデータは既知のWronski写像によりF10上の次数42の有限自由被覆で扱えるが、
 これを実際の量子化モジュライや古典GIT fiberと同一視していない。
-最優先の核心は一般の第一関係での有限AS/noetherian認識、有限completionの選別、
-不安定境界と古典点を通らない成分の分類であり、元の全分類目標は未達である。
+次の核心は、曲面とnormalな切断を保持した有限乗法データの構成・代数化である。
+一般の第一関係での有限AS/noetherian認識、有限completionの選別、
+不安定境界と古典点を通らない成分の分類も残り、元の全分類目標は未達である。
 
 ## 2. 現在の到達点と証明の状態
 
 | 内容 | 状態・証明の所在 |
 | --- | --- |
+| 曲面の古典ambient拡大 | `prop:classical-surface-ambient`。固定したPlücker表示の双対切断は横断的五点。滑らかな拡大の空間はP3から五超平面を除いた開集合。抽象pairのS5商という同定は主張しない。 |
+| 固定した滑らかな切断のPoisson拡張 | `thm:surface-poisson-restriction`。`H0(∧²T_X(-log S)) → H0(-K_S)` は六次元の同型で全元がPoisson、互いのSchouten括弧も零。制限の核はlog留数列から消滅。接するJacobi locusはschemeとしてA6、射影化はGr(2,7)内のP5。非零Jordanian型は滑らかなPoisson超平面を持たない。 |
+| 任意の形式的曲面量子化のambient実現 | `thm:surface-formal-ambient`。標識付き微分量子化の同値類を対象とし、Calaque–Halboutの対数Lie algebroid formalityとH²(O_X)=0により実際の層の対を構成。六変数普遍族と形式逆写像により任意の形式変形を商として得る。イデアルは可逆両側、局所生成元は正則normal。各Artin商のambient圏は標準AS型。量子化の一意性・非形式的全対象の実現は主張しない。 |
+| 形式的な次数付きcentral拡大 | `thm:surface-formal-central-extension`, `cor:surface-section-ring-hilbert`, `cor:surface-section-ring-qgr`。P=J^{-1}の切断環Cと曲面への制限Qの切断環Dは各次数で有限自由、包含J→Aから正則な中心的な次数一の元zを得てC/(z)=D。次数零はH0(J)=H1(J)=0を別に使用。次数一生成、自由階数7/6、古典Hilbert級数を保持し、完備Noetherian局所基底上の左右noetherian性と各Artin商のqgrによるcoh再構成を証明。偏極とquantum Serreの一致や有限型への代数化は未証明。 |
+| 切断環の半古典的central pencil | `prop:surface-homogeneous-poisson`。modular接続の平方根によりR(X,H)へ次数零Poisson括弧を持ち上げ、s0,s1を同時にcentralにする。一般構成は既知、具体的central性は直接証明。二つの量子中心元の同時持上げは未証明。 |
 | 古典helixはfull very strong、Koszul・AS型 `(4,4)`・左右noetherian、`qgr A^cl ≃ coh V5` | 既知定理の適用。`sec:helix`。生成数 `(5,3,5,7)`、関係数 `(5,10,5,10)`、Euler degree40は `sec:numerics`。 |
 | 古典四重テンソル `w=((f0,f1)_1,(f2,f3)_3)_4` | `thm:classical-tensor`。SL2不変rank5 channelで同定。係数・階数・overlapを厳密検算。 |
 | Artin近傍でrank条件と相対AS変形の同値 | `thm:formal-rank-as`。exact rank→有限自由Frobenius商→二次性→各内部次数のbar複体→flat/Koszul/相対AS。左右noetherianは有限m進filtration。非体上の絶対大域次元4は主張しない。 |
@@ -75,7 +90,28 @@ Grassmann型Poissonデータは既知のWronski写像によりF10上の次数42�
 
 ## 3. 優先順位と次の具体的な着手
 
-### P1：一般第一関係で有限AS/noetherian認識へ進む
+### P1：曲面とnormalな切断を保持したambient構成の明示化・代数化
+
+まず `surface_ambient.tex`、`surface_poisson.tex`、`surface_quantization.tex`、`surface_section_ring.tex` を読む。
+古典の選択は固定したPlücker表示上のP3から五超平面を除いた空間にあり、
+一つの滑らかな `S⊂X` を選ぶとPoisson拡張は一意である。
+曲面の標識付き形式変形は六次元形式円板で、対数量子化によるambient拡張は全次数で存在する。
+次はこの存在証明から有限threadの乗法とCartierイデアルの作用を同時に取り出す。
+既存のelliptic algebraによるdegree5曲面の表示と商の形式分類を照合し、
+normalな局所生成元を標識付きAS表示へ移す際に必要なbimoduleデータを明示する。
+その後、pairを保つ有限方程式を用意して代数化・有限jet近似を検討する。
+
+通常のformalityの閉埋め込みに関する自然性は仮定しない。
+`T_X(-log S)` のenveloping algebraを使ってイデアルの保存を確保し、
+商の六次元形式円板への写像が接空間で同型であることを使う。
+S5で割らない特殊繊維の標識、層の同値、ASの標識、ambientの選択を区別する。
+可逆両側イデアルの逆を偏極に選んだ切断環では中心的な次数一元を得る。
+局所関数のnormal性と、この次数付き切断のcentral性は両立する。
+半古典的にはpencilの二切断を同時にcentralにできるが、二つの量子中心元の同時持上げは別の問題である。
+非零Jordanian方向は滑らかな古典Poisson切断を持たないため、この方法の直接の対象はGrassmann側である。
+この一次障害を、任意の非形式的Jordanian対象にあらゆるnc divisorが存在しないという主張へ拡大しない。
+
+### P2：一般第一関係で有限AS/noetherian認識へ進む
 
 古典・非零Jordanian第一関係のfiberでは有限認識が解決した。
 `jordanian_completion.tex` の階数49/26、または `serre_obstruction.tex` の
@@ -100,7 +136,7 @@ Grassmann型Poissonデータは既知のWronski写像によりF10上の次数42�
 Serre複体、三次以上のGröbner基底、古典代数を随伴次数付きに持つfiltration、
 幾何学的復元を使う。左右noetherian性は一般にはΠ4(B)の別条件として保つ。
 
-### P2：第一netの型、不安定境界、八次元の幾何
+### P3：第一netの型、不安定境界、八次元の幾何
 
 固定第一関係の全AS completionは有限個であり、古典・Jordanianは各一個と解決した。
 `net_geometry.tex` のdet恒等零・四次minorのrank15という有限判定で古典第一netを先に除く。
@@ -125,7 +161,7 @@ Jordanian閉包の半安定部分は二軌道に分類済み。
 pencilから関係式を出す一様な明示構成、指定した全形式級数の代数化、
 全特殊繊維のAS性、point module schemeとの同定は引き続き未解決である。
 
-### P3：古典点を含まない成分と無標識圏の全同値関係
+### P4：古典点を含まない成分と無標識圏の全同値関係
 
 古典点を通る二成分だけでは全AS locusを尽くすと証明していない。
 有限incidence内の他成分を探索し、そのgenericなAS/noetherian性を検証する。
@@ -134,7 +170,7 @@ pencilから関係式を出す一様な明示構成、指定した全形式級�
 indexed同型、trace、Zhang twist、thread/helix mutation、Abel圏同値、導来同値を区別して比較する。
 Euler degree40から標準AS表示を認識する内在的問題も残す。
 
-### P4：先行性と公表価値の確定
+### P5：先行性と公表価値の確定
 
 Loginov–Orlov `arXiv:2609.39766` の一次本文は未確認。
 degree40の具体的な構成・分類の範囲を照合する。abstractは証明の入力にしない。
@@ -144,11 +180,16 @@ degree40の具体的な構成・分類の範囲を照合する。abstractは証�
 正則性、二netの復元と消去の先行性を調べ、公表の中心を確定する。
 一定階数netの分類とWronski写像の有限性・次数・重根のSchubert幾何は既知結果として扱い、
 本研究のAS認識への適用と区別する。
+曲面からの一意的Poisson拡張と対数formalityによる形式ambient定理の先行性も確認する。
+XieのGrassmann表示、Calaque–Halboutの量子化定理、RSS/Rainsのelliptic algebraは一次本文を照合した。
+一般理論の適用と新しい具体的帰結を区別し、degree1–3のaffine del Pezzoの中央元商を
+degree5曲面から指数二のFano三様体への拡大定理として引用しない。
 
 ## 4. 正本と他研究との関係
 
 - [主原稿](papers/nc-v5.tex)：日本語LuaLaTeX、本文を `papers/sections/` に分割、著者欄空白。
 - [研究ノート](notes/research_notes.md)：論文外の着想・障害・具体的再開手順。
+- 曲面からの構成：[古典ambient](papers/sections/surface_ambient.tex)、[Poisson制限](papers/sections/surface_poisson.tex)、[形式量子化とCartier対](papers/sections/surface_quantization.tex)、[中心的な次数付き拡大](papers/sections/surface_section_ring.tex)。
 - 有限認識の本文：[固定第一関係](papers/sections/jordanian_completion.tex)、[一定階数net](papers/sections/net_geometry.tex)、[Serre判定・GIT fiber・非AS境界](papers/sections/serre_obstruction.tex)。半古典的な有限データは [Wronski幾何](papers/sections/wronski_geometry.tex)。
 - [文献確認](notes/literature.md)、[formalityの出典](notes/formality_sources.md)、[BibTeX](papers/references.bib)：定理・仮定・確認範囲。
 - [再現手順](docs/reproduction.md)、`scripts/`：外部データなしで主要有限計算を生成。二net、古典・Jordanianのcompletionと相対逆twist、一定階数net、det/Bezout・Wronski比較、第一Serre反復と非AS境界、Jacobiのradicalと全nilradicalの証明書を含む。各スクリプトの役割と限界は再現手順の表を参照する。
