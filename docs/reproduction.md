@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.150。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.151。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.151 の定理 `thm:split-multiplicity-three-semisimple-no-upper-only` は、重み次元 $(1,2)$ の枝で右核の次元と二次評価を比較する。外部計算は不要。
 
 v0.150 の定理 `thm:split-multiplicity-three-semisimple-rank-one-upper-no-three-weights` は、右核の二次評価、重みを保つ同型の係数比、および第二方向の接写像による。外部計算は不要。
 

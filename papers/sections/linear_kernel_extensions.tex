@@ -11015,3 +11015,46 @@ $y\in T_0\oplus T_1$ である。このとき $uw$ 評価は $T_0$ に入る。
 従って $uw$ ともとの $w^2$ がともに接写像を零にし、
 第二方向の階数は再び高々一である。
 \end{proof}
+
+\begin{theorem}[重複度三の半単純枝における順方向のみの結合の排除]
+\label{thm:split-multiplicity-three-semisimple-no-upper-only}
+分裂商 $\{1,3\},\{2,3\}$ 型で第二行列式の $u$ の重複度が三であり、
+零側が半単純な rigid Schur completion では $q\ne0$ である。
+\end{theorem}
+\begin{proof}
+$q=0$ と仮定する。$P=0$ なら零側が直和因子となり Schur 性に反する。
+定理~\ref{thm:split-multiplicity-three-semisimple-rank-two-exclusion} と
+定理~\ref{thm:split-multiplicity-three-semisimple-rank-one-upper-no-three-weights}
+により $P$ は階数一で、一側は重み零の直線 $T_0$ と
+重み一の二次元空間 $T_1$ からなる。
+$M=\operatorname{im}P$、$B_0=I-tX$、$V=J-tF$ と置く。
+$J,F$ の像は $T_0$ にあり、両者は $T_0$ を殺すので交換子は零である。
+$N_u+Z=I$ に再正規化した交換子像は $M$ だけであり、$c=1$ である。
+
+右核方程式は $B_0 x=tPy$、$Vy=0$ である。
+$\operatorname{im}B_0+M=E_0$ である。そうでなければ
+$\operatorname{im}B_0\subset M$ となり、$M$ が $X$ 不変になるが、
+命題~\ref{prop:split-multiplicity-three-semisimple-rank-one-upper} の巡回性に反する。
+従って第一式は $(x,y_0)\in E_0\oplus T_0$ に階数二の条件を課す。
+第二式は $y_1\in T_1$ にのみ作用するので
+$\beta_v=3-\operatorname{rank}V\ge2$ である。
+$\beta_u=2$ より $\gamma=\beta_v-1\ge1$ が必要である。
+
+$g=w^2$ の場合、右核での $A^2$ の値は零側にある。
+実際、その一側の値は $D_1 F D_1 F y=0$ である。
+第一成分の評価も零側にあるため、接合像は $E_0/M$ に入り、
+正の階数を持つにはこの直線を尽くす必要がある。
+従って第一成分の変形の二次評価は接合余核ですべて消え、
+第一方向の剛性に反する。
+
+$g=uw$ の場合、命題~\ref{prop:split-multiplicity-three-semisimple-rank-one-upper}
+より $f(X)=0$ である。一側を $D_1^{-2}$ 倍した表示で
+$g$ の右核での値は $Fy\in T_0$ であり、$\gamma\ge1$ により
+この像が $T_0$ を尽くす。従って $\gamma=1$ で、$\operatorname{rank}V=1$ である。
+また $F$ は $\ker(V|_{T_1})$ 上で非零である。
+接合写像の核から右核への射影に属する元 $(x,y)$ は $Fy=0$ を満たす。
+$Vy=0$ と合わせると $y\in T_0$ である。
+このとき第二成分の $u^2$ の評価は、一側を $D_1^{-2}$ 倍すると $y$ であり、
+$g$ の像 $T_0$ に入る。従って $u^2$ ともとの $uw$ の方向は
+接写像を零にし、第二方向に必要な階数二を得られない。
+\end{proof}
