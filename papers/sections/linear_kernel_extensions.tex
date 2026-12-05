@@ -9021,3 +9021,46 @@ $f_t(N)T_1$ が非零なら、この直線に等しく、従って $N$ 不変で
 $b_1$ の非零像は固有値 $a$ を持つ。$f_t(a)=a^2\ne0$ に反する。
 従って $f_t(N)=0$ である。
 \end{proof}
+
+\begin{theorem}[重複度一の $(2,1,1)$ 型における逆向き結合の全排除]
+\label{thm:split-nonmonomial-multiplicity-one-two-one-one-no-reverse}
+分裂商 $\{1,3\},\{2,3\}$ 型の重複度一で零側が $(2,1,1)$ である
+rigid Schur completion では、逆向き結合は零である。
+\end{theorem}
+\begin{proof}
+前命題により、$g=w^2$、重み $(0,1)$、$P=0$、$q\ne0$、
+$f_t(N)=0$ の場合を考えればよい。同じ記号を用いる。
+$K_0$ から $\ell(x)=1$ となる $x$ を取り、$H=\ker\ell\subset T_0$ の生成元を $h$ とする。
+$T_0=\mathbb Cx\oplus H$ であり、$q(x)=0$ だから $q(h)\ne0$ である。
+$Mh=p x+m h$ と書く。
+
+$N-aI$ は可逆であり、$K_0=\mathbb Cx$ なので $\beta_v=2$、
+接合階数十八から $\dim S=3$ である。
+交換子列は $(N-aI)b_1$ と $-p b_1-q(h)e_1$ を含み、これらは
+$T_1\oplus E_1$ の独立な二方向である。
+さらに $x$ における $g$ の評価の重み零成分は $a^2 x$ である。
+従って $S$ の重み零への射影は $\mathbb C x$ である。
+$h$ における第一成分の評価を重み零へ射影すると $f_t(M)h$ となる。
+実際 $P=0$ なので、$A,B$ は重み零への射影を通じてそれぞれ $M,I-tM$ を誘導する。
+ゆえに $f_t(m)=0$ である。
+
+$b_1$ が $N$ の固有ベクトルなら $(N-aI)b_1$ が $b_1$ を消すため、
+$b_1$ は $N$ の相異なる二固有方向に非零の成分を持つ。
+それらの成分を基底 $b_+,b_-$ とし、$b_1=b_++b_-$ とする。
+$Lx=b_1$、$Lh=0$ である。
+$p=0$ なら $\langle h,e_1\rangle$ と $\langle x,b_+,b_-\rangle$ が直和因子となり
+Schur 性に反する。
+$p\ne0$ なら $h$ と $e_1$ を再スケールして $p=q(h)=1$ とできる。
+従って基底 $(x,h,b_+,b_-,e_1)$ における行列は
+\[
+ D=L\oplus1,\qquad
+ X=\operatorname{diag}(a,m,r_+,r_-)+E_{12},\qquad
+ A=((I-L)X)\oplus0+E_{52},\qquad B=I-D-tA,
+\]
+である。ここで $r_\pm=1/(t\pm1)$、$m\in\{r_+,r_-\}$ であり、
+$E_{ij}$ は行 $i$、列 $j$ の行列単位である。
+両表示の接合階数は十八、第二方向の剛性階数は $\mathbb Q(t)$ 上で二十三である
+（\texttt{scripts/check\_split\_zero\_three\_chain.py}）。
+行列の係数には $t=0,\pm1$ でしか極がなく、許容される特殊化で接合階数が十八なら
+剛性階数は二十三以下である。よって第二方向の剛性に反する。
+\end{proof}

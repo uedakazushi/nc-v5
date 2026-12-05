@@ -525,6 +525,26 @@ def main():
         assert DomainMatrix.hstack(*columns).rank() == 23
     print('Verified second rigidity rank 23 for the two staggered split (2,3) forms over QQ(t)')
 
+    reverse_L = s.zeros(4)
+    reverse_L[2, 0] = reverse_L[3, 0] = 1
+    reverse_D = s.diag(reverse_L, 1)
+    for short_root in (root_1, root_2):
+        X = s.diag(a, short_root, root_1, root_2)
+        X[0, 1] = 1
+        A = s.diag((s.eye(4)-reverse_L)*X, 0)
+        A[4, 1] = 1
+        B = identity-reverse_D-t*A
+        incidence = over_field(contract(square_first, U*reverse_D+V*B+W*A))
+        left = incidence.transpose().nullspace()
+        right = incidence.nullspace().transpose()
+        assert left.shape == (7, 25) and right.shape == (25, 7)
+        columns = [
+            over_field(s.Matrix(list((left*variation*right).to_Matrix())))
+            for variation in square_variations
+        ]
+        assert DomainMatrix.hstack(*columns).rank() == 23
+    print('Verified second rigidity rank 23 for both reverse (2,1,1) forms over QQ(t)')
+
     lowest_L = s.zeros(4)
     lowest_L[1, 0] = 1
     lowest_D = s.diag(lowest_L, 1)

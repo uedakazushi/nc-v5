@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.108。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.109。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.109 の定理 `thm:split-nonmonomial-multiplicity-one-two-one-one-no-reverse` の残る逆向き結合二表示は、`python scripts/check_split_zero_three_chain.py` で接合階数十八と第二方向剛性階数二十三を $\mathbb Q(t)$ 上で照合する。
 
 v0.108 の命題 `prop:split-nonmonomial-multiplicity-one-two-one-one-reverse` は交換子列と右核上の二次評価から両方向結合を排除し、逆向き結合の必要条件を得る。
 
