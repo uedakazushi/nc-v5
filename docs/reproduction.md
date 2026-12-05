@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.134。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.135。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.135 の定理 `thm:split-nonmonomial-multiplicity-one-three-one-middle-no-reverse` は始端固有値の跡変形で逆向き結合を全排除する。有理数例は `python scripts/check_split_zero_three_chain.py` で照合する。
 
 v0.134 の命題 `prop:split-one-three-multiplicity-one-three-one-middle-reverse` は、右核の次元別に重み一作用と逆向き結合を同時に動かし、第一成分の評価像を固定して排除する。有理数例を `python scripts/check_split_zero_three_chain.py` で照合する。
 

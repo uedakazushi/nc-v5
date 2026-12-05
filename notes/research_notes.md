@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.134。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.135。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1240,3 +1240,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-two-three-multiplicity-one-three-one-middle-reverse` で、分裂商 $\{2,3\}$ の短鎖と逆向き結合がともに重み一の枝を全排除した。短鎖が右核に入らない場合は直和因子となり、入る場合の二表示は第二方向剛性階数十九である。
 
 命題 `prop:split-one-three-multiplicity-one-three-one-middle-reverse` で分裂商 $\{1,3\}$ の重み一支持の逆向き結合も全排除した。逆向き結合を交換子の混合直線が固定されるよう動かすと、右核と両評価の階数を保って跡を変えられる。
+
+定理 `thm:split-nonmonomial-multiplicity-one-three-one-middle-no-reverse` で残る重み一の短鎖でも逆向き結合を全排除した。最後の始端支持では右核と評価像は始端固有値に依らず、交換子像の始端列だけが一側の成分を持つ。
