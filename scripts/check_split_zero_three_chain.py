@@ -320,6 +320,27 @@ def main():
             assert s.trace(A) == expected_trace
     print('Verified both terminal-aligned (3,2) deformations over QQ')
 
+    for shift in (s.Integer(0), s.Rational(1, 4)):
+        initial = s.diag(shift, half, 0, first_root, first_root+second_root)
+        initial[3, 1] = initial[4, 2] = 1
+        initial[2, 4] = -first_root*second_root
+        terminal = s.diag(half, 0, shift, first_root+second_root, first_root)
+        terminal[1, 3], terminal[3, 1] = -first_root*second_root, 1
+        middle = s.diag(half, shift, half, 0, s.Rational(4, 3))
+        middle[3, 1] = half-shift
+        middle[4, 1] = 1
+        middle[1, 3], middle[3, 3] = 1, -1
+        middle[4, 3], middle[3, 4] = -s.Rational(5, 6), 1
+        for A, base_trace in (
+            (initial, half+2*first_root+second_root),
+            (terminal, half+2*first_root+second_root),
+            (middle, 2*half+s.Rational(1, 3)),
+        ):
+            B = identity-2*A
+            assert contract(first, U*extreme_D+V*B+W*A).rank() == 18
+            assert s.trace(A) == base_trace+shift
+    print('Verified three mixed and middle (3,1,1) deformations over QQ')
+
 
 if __name__ == '__main__':
     main()

@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.92。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.93。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.93 の定理 `thm:split-zero-three-multiplicity-zero-three-one-one` は $(3,1,1)$ 型を全排除する。最後の重み $(1,1)$ の枝は、接合余核を固定する階数一の跡変形により排除する。`python scripts/check_split_zero_three_chain.py` で重み $(1,2)$ と $(1,1)$ の三つの跡変形を各二点で照合する。
 
 v0.92 の命題 `prop:split-zero-three-multiplicity-zero-three-one-one-extreme` は $(3,1,1)$ 型で短い鎖の少なくとも一本が重み一にあることを示す。`python scripts/check_split_zero_three_chain.py` で重み $(0,2)$ の最後の表示の剛性階数二十三を有理関数体上で確認する。
 
