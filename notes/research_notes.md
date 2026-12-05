@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.187。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.188。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1342,3 +1342,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-nonmonomial-multiplicity-two-forward-nonzero-side` で、両分裂商の重複度二・$(2,1)$ 型で $q=J=F=0$ の枝を排除した。交換子平面と右核での平方評価を合わせると共通左固有行が得られ、第一方向の二次変形評価は階数一以下となる。
 
 命題 `prop:split-nonmonomial-multiplicity-two-forward-short-weight` により、両分裂商の重複度二・$(2,1)$ 型で $q=0$ なら、短鎖の重みは零か一に限られる。異なる重みでは短鎖が交換子像に入り、第一変形評価の階数が高々一となる。さらに $\{2,3\}$ 型では接合像が純粋に零側にあるため $\operatorname{rank}N_v\ge3$ を得る。
+
+定理 `thm:split-two-three-multiplicity-two-forward-short-zero-v` で、$\{2,3\}$ 型の重複度二・$(2,1)$ 型で順方向のみかつ短鎖重み零なら $J=tF$ であることを示した。非零 $J-tF$ の場合は $uw$ 評価から終端が接合余核に残り、$w^2$ 評価から短鎖が直和因子となる。
