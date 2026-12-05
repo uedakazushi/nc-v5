@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.203。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.204。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1384,3 +1384,7 @@ v0.196 の二系により、$\{1,3\}$ 型で $q|_{\ker L}$ が全射となる残
 定理 `thm:split-nonmonomial-multiplicity-two-mixed-proportional-upper-q` で、比例枝の逆向き結合の像は下段に限られると示した。上段を仮定すると、終端での逆向き結合が非零の場合は交換子階数が三となり、零の場合も右核と第一成分評価の寸法が両立しない。
 
 系 `cor:split-nonmonomial-multiplicity-two-mixed-proportional-short-one` で比例枝の短鎖を重み零に限定した。短鎖重み一では右核の一側射影が下段に入り、零側成分は重み一の固有値 $1/t$ の部分空間に限られる。このため第二方向の評価が消えるか、第一成分の評価が接合次元と矛盾する。
+
+命題 `prop:split-nonmonomial-multiplicity-two-mixed-proportional-right-kernel` で比例枝の $\beta_v=c=2$、$\gamma=0$、終端固有値の二根条件を得た。続く定理 `thm:split-two-three-multiplicity-two-mixed-proportional-excluded` で $\{2,3\}$ 型の比例枝を全排除した。平方評価から右核の重み零直線と順向き結合像が一致し、跡または二写像の共役不変な比例係数が変わる。
+
+定理 `thm:split-one-three-multiplicity-two-mixed-proportional-excluded` で $\{1,3\}$ 型の比例枝も排除した。接合評価を交換子像に入れる条件から、短鎖の対角係数を動かし非対角結合を更新する跡変形を得る。これで両型の残余はいずれも $J-tF\ne0$ である。

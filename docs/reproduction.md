@@ -1,8 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.203。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.204。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
+v0.204 では比例枝を接合階数条件で $\beta_v=c=2$ に限定し、定理 `thm:split-two-three-multiplicity-two-mixed-proportional-excluded` で $\{2,3\}$ 型を右核上の平方と共役不変量を変える変形により排除する。定理 `thm:split-one-three-multiplicity-two-mixed-proportional-excluded` では $\{1,3\}$ 型も跡変形で排除する。外部計算は不要。
 v0.203 の定理 `thm:split-nonmonomial-multiplicity-two-mixed-proportional-upper-q` は、$J=tF$ で上段に入る逆向き結合を、右核階数と二次評価で排除する。続く系 `cor:split-nonmonomial-multiplicity-two-mixed-proportional-short-one` は短鎖重み一を排除する。外部計算は不要。
 v0.202 の命題 `prop:split-nonmonomial-multiplicity-two-mixed-proportional-lower-short-weight` は、$J=tF$・一側重み $\{0,1\}$ で短鎖が始端と同じ重みの場合を、第一方向の剛性と右核上の第二成分の評価から排除する。続く系 `cor:split-nonmonomial-multiplicity-two-mixed-proportional-side-zero-one` は短鎖重み一も排除する。外部計算は不要。
 v0.201 の命題 `prop:split-nonmonomial-multiplicity-two-mixed-proportional-upper-p` は、$J=tF$・一側重み $\{0,1\}$・上段からの順向き結合を、右核での評価と、接合階数を保つ跡・比例比の変形で排除する。外部計算は不要。
