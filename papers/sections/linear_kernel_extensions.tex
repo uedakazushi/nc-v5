@@ -5932,3 +5932,89 @@ Schur 性により $P,q$ は互いに異なる鎖に結合する．
 共通固有ベクトルであり，$b_1$ は $P$ に由来する交換子列の像に入る．
 従って第一成分の評価は $d_1$ 上の一方向に限られ，剛性に反する．
 \end{proof}
+
+\begin{proposition}[重複度一の $(2,2)$ 型における同じ開始重みの排除]
+\label{prop:split-zero-three-multiplicity-one-aligned-exclusion}
+定理~\ref{thm:split-zero-three-multiplicity-one-two-two-coupling} の設定で，
+二本の鎖の開始重みの差は一である．
+\end{proposition}
+\begin{proof}
+開始重みが等しいと仮定する．
+始端と終端の二次元空間を $L$ により同一視し，その上での $X$ をそれぞれ $S,M$ と書く．
+重みを零と一とすれば，$P,q$ がともに非零であることから，
+$P$ の値 $p$ は始端にあり，$q$ は終端の行である．
+一側の重みは零で，$N_u+Z=I$ に正規化した係数は
+\[
+ D=\begin{pmatrix}0&0&0\\ I&0&0\\0&0&1\end{pmatrix},\qquad
+ A=\begin{pmatrix}S&0&p\\-S&M&-p\\0&q&0\end{pmatrix}.
+\]
+ここで $D=N_u$，$A=N_w$ とし，$t\ne0,\pm1$，$H(1,t)\ne0$ とする．
+交換子像は一側全体，$(p,-2p,0)$ と終端の
+$W_*=\operatorname{im}(M-S)$ で張られる．
+$r_* = \dim W_*$ とすれば $c=2+r_*$ である．
+
+$a=1/t$，$K_M=\ker(M-aI)\cap\ker q$ と置く．
+右核は $ (I-tS)x=tpy$，$z\in K_M$ によって与えられ，
+その次元は $\beta_v=d+\eta+k$ である．
+ここで $d=\dim\ker(S-aI)$，$k=\dim K_M\le1$ とし，
+$\eta$ は $p\in\operatorname{im}(I-tS)$ のとき一，それ以外で零である．
+第二成分 $u^2$ の評価は交換子余核で零となる．
+第一成分 $f=w^2-v^2$ の終端への評価は，
+交換子余核では
+\[
+ G=f_t(M)+(1-t^2)pq,\qquad f_t(z)=z^2-(1-tz)^2
+\]
+である．実際，$A^2-N_v^2$ の終端からの列の始端成分は $(1-t^2)pq$，
+終端成分は $f_t(M)-(1-t^2)pq$ であり，$(p,-2p,0)$ により上の式を得る．
+従って $\gamma=\dim(W_*+\operatorname{im}G)-r_*$ である．
+また右核上の $uw$ の評価は交換子余核で終端に入る．
+その接写像が非零であるためには終端が接合余核に残らなければならない．
+$\gamma=\beta_v-c$ を使うと
+\[
+ 2+r_*\le\beta_v\le3 .
+\]
+従って $r_*=0$ または一である．
+
+\paragraph{$r_*=0$ の場合．}
+$S=M$ である．$d=0$ なら $k=0$ なので $\beta_v\le1$ となり不可能である．
+$d=2$ なら $M=aI$，$\eta=0$，$k=1$ で，$G$ は階数一でなければならない．
+$G=a^2I+(1-t^2)pq$ より $qp\ne0$ が必要であり，
+すると $\mathbb Cp\oplus\ker q$ に沿って直和分解する．
+実際，両鎖段で $S,M,L$ はこの分解を保ち，$P,q$ は $\mathbb Cp$ にだけ結合する．
+
+$d=1$ とする．$k=0$ なら $\eta=1$，$\gamma=0$ である．
+$G=0$ を $M$ の固有値 $a$ の直線に適用すると，$p$ はその直線に属する．
+一方，$p\in\operatorname{im}(I-tM)$ なので $M$ は固有値 $a$ だけを持つ非半単純行列となる．
+このとき $f_t(M)$ は可逆であり，階数一の摂動で零とはならない．
+$k=1$ なら $G$ は $K_M$ 上で $a^2$ 倍なので $\gamma\ge1$，
+従って $\eta=1$，$\gamma=1$，$\operatorname{im}G=K_M$ である．
+$M$ のもう一つの固有値が $a$ なら
+$p\in\operatorname{im}(I-tM)=K_M$ であり，$G$ の商への作用は $a^2$ 倍となって矛盾する．
+従ってもう一つの固有値は $a$ と異なり，$p$ はその固有直線を張る．
+再び $\mathbb Cp\oplus K_M$ による直和分解が生じる．
+
+\paragraph{$r_*=1$ の場合．}
+$\beta_v=3$，$\gamma=0$ である．$d+\eta\le2$ より $k=1$ であり，
+$G(K_M)=K_M$ と $\operatorname{im}G\subset W_*$ から $W_*=K_M$ である．
+従って $M,S$ は $K_M$ を保ち，商で同じ固有値 $\mu$ を持つ．
+また $q$ は $K_M$ を殺し，商上の式は
+$f_t(\mu)+(1-t^2)qp=0$ となる．
+
+$d=1$ なら $\eta=1$ なので $p\in\operatorname{im}(I-tS)$ である．
+$\mu=a$ ならこの像は $K_M$ となり，商上の式に反する．
+従って $\mu\ne a$ であり，$p$ は $S$ の固有値 $\mu$ の直線を張る．
+$K_M$ の基底と $p$ を取ると $S=\operatorname{diag}(a,\mu)$ で，
+$M-S$ は $p$ を $K_M$ の非零ベクトルへ送る．
+この列を固定しながら $\mu$ を動かし，
+$q$ を $f_t(\mu)+(1-t^2)qp=0$ に従って変える．
+すると $\beta_v=3$ と $\operatorname{im}G\subset W_*$ が保たれ，
+接合階数十八のまま $A$ の跡が変わる．第二方向の剛性に反する．
+
+$d=2$ なら $S=aI$，$\mu=a$ である．$M-aI$ は $K_M$ に像を持つ非零冪零行列で，
+$qp=-a^2/(1-t^2)$ なので $p\notin K_M$ である．
+$(M-aI)p,p$ を共通基底に取ると $M=aI+E_{12}$，$p=(0,1)^t$，
+$q=(0,-a^2/(1-t^2))$ となる．
+この表示の接合階数は十八，第二方向の剛性階数は $\mathbb Q(t)$ 上で二十一である．
+接合階数十八の全特殊点でこの上界が成り立つ．計算は
+\nolinkurl{scripts/check_split_zero_three_chain.py} で再現できる．
+\end{proof}

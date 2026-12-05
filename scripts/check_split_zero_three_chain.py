@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the final one-way forms of the split (0,3) chain."""
+"""Check rigidity ranks for the split (0,3) chain forms."""
 import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
@@ -24,6 +24,15 @@ def main():
     incoming_A = s.diag(X_normalized, D1*F)
     incoming_A[:3, 4] = (X-s.eye(3)/t)*L[:, 0]
 
+    aligned_L = s.zeros(4)
+    aligned_L[2:, :2] = s.eye(2)
+    aligned_D = s.diag(aligned_L, 1)
+    aligned_A = s.diag(s.eye(4)/t, 0)
+    aligned_A[:4, :4] = (s.eye(4)-aligned_L)/t
+    aligned_A[2, 3] = 1
+    aligned_A[:, 4] = s.Matrix([0, 1, 0, -1, 0])
+    aligned_A[4, 3] = -1/(t**2*(1-t**2))
+
     extension = split_lift(W**2-V**2, U**2)
     first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(SPLIT_Q))
     field = s.QQ.frac_field(t)
@@ -37,7 +46,8 @@ def main():
     ]
 
     for D, A, expected in ((outgoing_D, outgoing_A, 20),
-                           (incoming_D, incoming_A, 16)):
+                           (incoming_D, incoming_A, 16),
+                           (aligned_D, aligned_A, 21)):
         incidence = over_field(contract(first, U*D + V*(identity-t*A-D) + W*A))
         left = incidence.transpose().nullspace()
         right = incidence.nullspace().transpose()
