@@ -579,6 +579,16 @@ def main():
             assert DomainMatrix.hstack(*columns).rank() == expected_rank
     print('Verified ranks 22 and 23 for the four mixed top-forward (3,1) forms over QQ(t)')
 
+    for terminal_value in (s.Integer(0), s.Rational(1, 4)):
+        X = s.diag(0, 0, terminal_value, first_root)
+        A = s.diag(top_reverse_J*X, 0)
+        A[2, 4] = 1
+        B = identity-top_reverse_D-2*A
+        for first_net in (mixed_first, square_first):
+            assert contract(first_net, U*top_reverse_D+V*B+W*A).rank() == 18
+        assert s.trace(A) == terminal_value+first_root
+    print('Verified the low-weight terminal forward (3,1) deformation over QQ')
+
     reverse_L = s.zeros(4)
     reverse_L[2, 0] = reverse_L[3, 0] = 1
     reverse_D = s.diag(reverse_L, 1)

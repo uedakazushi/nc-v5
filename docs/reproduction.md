@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.122。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.123。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.123 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-low-forward-terminal` は、終端直線を法とした作用と右核評価を固定して終端固有値を変え、順向き結合の終端支持を排除する。両分裂商の有理数例を `python scripts/check_split_zero_three_chain.py` で照合する。
 
 v0.122 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-low-reverse-support` は、右核上の評価と交換子列により短い鎖が直和因子となることを示し、重み一に支持する逆向き結合を排除する。
 
