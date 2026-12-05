@@ -11,7 +11,7 @@ from math import comb, prod
 import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
-from check_coupled_cross_incidence import normal_forms
+from check_coupled_cross_incidence import minor_evaluator, normal_forms
 from cross_support import compatible_support, minimal_supports
 from cross_torus_support import torus_test
 from check_jordanian_completion import net_schur_rank
@@ -909,6 +909,39 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                     return "first direction open conditions"
     except ReductionLimit:
         pass
+    evaluations = compressed_extension_rows(blocks, ranks, columns, rows, ring, bounded_reduce)
+
+    def deficient(group, required):
+        result = list(islice(evaluations(group), 65))
+        if len(result) > 64 or any(row is None for row in result):
+            return False
+        if generic_rank_test(iter(result), required, ring, compress=True) is False:
+            return True
+        if required > 3:
+            return False
+        unique = tuple(dict.fromkeys(result))
+        live = tuple(i for i in range(len(group)) if any(row[i] for row in unique))
+        if comb(len(unique), required)*comb(len(live), required) > 600:
+            return False
+        matrix = {i: {j: row[j] for j in live} for i, row in enumerate(unique)}
+        determinant = minor_evaluator(matrix, ring.zero, bounded_reduce)
+        return all(not determinant(I, J)
+                   for I in combinations(range(len(unique)), required)
+                   for J in combinations(live, required))
+
+    for required, group in sorted(variations, key=lambda item: item[0]):
+        steps = 0
+        try:
+            if deficient(group, required):
+                return "compressed second rigidity"
+        except ReductionLimit:
+            continue
+    steps = 0
+    try:
+        if deficient((directions[0], directions[3]), 2):
+            return "compressed first independence"
+    except ReductionLimit:
+        pass
     del basis[before_a1:]
 
     def split_monomial(depth, units):
@@ -985,8 +1018,8 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
     return None
 
 
-def extension_evaluations(blocks, ranks, direction, columns, rows, ring, reduce):
-    """Enumerate cofactor evaluations for one direction or yield a limit marker."""
+def compressed_extension_rows(blocks, ranks, columns, rows, ring, reduce):
+    """Transport differential columns to the compressed kernels."""
     @lru_cache(None)
     def compress(index, transpose):
         block = blocks[index]
@@ -1022,39 +1055,54 @@ def extension_evaluations(blocks, ranks, direction, columns, rows, ring, reduce)
             rank -= 1
         return ({key: f.as_expr() for key, f in matrix.items()}, active, other, rank, lifted)
 
-    pieces = defaultdict(dict)
-    for k, c, l, r, value in direction:
-        coefficient = reduce(ring.from_expr(value))
-        if coefficient:
-            pieces[k, l][r, c] = coefficient
-    for (k, l), entries in pieces.items():
-        kb, kc, kr, rk, K = compress(k, False)
-        lb, lc, lr, rl, L = compress(l, True)
-        if rk == len(kc) or rl == len(lc):
-            continue
-        projected = defaultdict(lambda: ring.zero)
-        for (r, c), value in entries.items():
-            for (i, a), (j, b) in product(L[r].items(), K[c].items()):
-                projected[i, j] += a*value*b
-        entries = {key: value for key, f in projected.items() if (value := reduce(f))}
-        count = comb(len(kc), rk+1)*comb(len(kr), rk)
-        count += comb(len(lc), rl+1)*comb(len(lr), rl)
-        if count > 350:
-            yield None
-            return
-        right = projected_kernel_generators(kb, kc, rk, {c for _, c in entries}, ring, reduce)
-        left = projected_kernel_generators(lb, lc, rl, {r for r, _ in entries}, ring, reduce)
-        if len(left)*len(right) > 500:
-            yield None
-            return
-        for L, R in product(left, right):
-            terms = [(L[r], value, R[c]) for (r, c), value in entries.items() if r in L and c in R]
-            if sum(len(a)*len(b)*len(c) for a, b, c in terms) > 2000:
+    def evaluation_rows(directions):
+        pieces = defaultdict(dict)
+        for index, direction in enumerate(directions):
+            for k, c, l, r, value in direction:
+                coefficient = reduce(ring.from_expr(value))
+                if coefficient:
+                    pieces[k, l][r, c, index] = coefficient
+        for (k, l), entries in pieces.items():
+            kb, kc, kr, rk, right_lift = compress(k, False)
+            lb, lc, lr, rl, left_lift = compress(l, True)
+            if rk == len(kc) or rl == len(lc):
+                continue
+            projected = defaultdict(lambda: ring.zero)
+            for (r, c, index), value in entries.items():
+                for (i, a), (j, b) in product(left_lift[r].items(), right_lift[c].items()):
+                    projected[i, j, index] += a*value*b
+            entries = {key: value for key, f in projected.items() if (value := reduce(f))}
+            count = comb(len(kc), rk+1)*comb(len(kr), rk)
+            count += comb(len(lc), rl+1)*comb(len(lr), rl)
+            if count > 350:
                 yield None
                 return
-            value = reduce(sum((a*b*c for a, b, c in terms), ring.zero))
-            if value:
-                yield value
+            right = projected_kernel_generators(kb, kc, rk, {c for _, c, _ in entries}, ring, reduce)
+            left = projected_kernel_generators(lb, lc, rl, {r for r, _, _ in entries}, ring, reduce)
+            if len(left)*len(right) > 500:
+                yield None
+                return
+            for left_vector, right_vector in product(left, right):
+                terms = [(index, left_vector[r], value, right_vector[c])
+                         for (r, c, index), value in entries.items()
+                         if r in left_vector and c in right_vector]
+                if sum(len(a)*len(b)*len(c) for _, a, b, c in terms) > 2000:
+                    yield None
+                    return
+                values = [ring.zero for _ in directions]
+                for index, a, b, c in terms:
+                    values[index] += a*b*c
+                values = tuple(map(reduce, values))
+                if any(values):
+                    yield values
+
+    return evaluation_rows
+
+
+def extension_evaluations(blocks, ranks, direction, columns, rows, ring, reduce):
+    rows_of = compressed_extension_rows(blocks, ranks, columns, rows, ring, reduce)
+    for row in rows_of((direction,)):
+        yield None if row is None else row[0]
 
 
 def census(determinant_degree, open_products=False, split_factors=False):
@@ -1146,9 +1194,10 @@ def main():
         3: ({2: 27, 3: 29, 4: 7}, {
             "Laurent joint support": 1,
             "a1 open condition": 4,
-            "both deferred": 37,
+            "both deferred": 36,
             "bounded ideal": 5,
             "cofactor pairings": 7,
+            "compressed second rigidity": 2,
             "determinant": 20,
             "disconnected support": 100,
             "extension support": 45,
@@ -1164,16 +1213,18 @@ def main():
             "low-degree rank": 7,
             "lower rank": 10,
             "reduced extension support": 13,
-            "second pairings deferred": 8,
+            "second pairings deferred": 7,
             "second support": 8,
-        }, {2: 7, 3: 12, 4: 4}, 16, 23, 0, {}),
+        }, {2: 7, 3: 11, 4: 4}, 15, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
             "a1 open condition": 8,
-            "both deferred": 73,
+            "both deferred": 71,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
+            "compressed first independence": 1,
+            "compressed second rigidity": 3,
             "determinant": 111,
             "disconnected support": 986,
             "extended incidence basis": 3,
@@ -1188,9 +1239,9 @@ def main():
             "low-degree rank": 11,
             "lower rank": 2,
             "reduced extension support": 15,
-            "remaining": 3,
+            "remaining": 2,
             "second pairings": 1,
-            "second pairings deferred": 12,
+            "second pairings deferred": 11,
             "second support": 14,
         }, {1: 3, 2: 14, 3: 14, 4: 1}, 21, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {

@@ -3355,3 +3355,32 @@ r&\text{追加排除}&\text{残る配置}&\text{残る場合}&\text{階数候補
 すべて消える場合に候補を除く。
 \nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
 \end{proof}
+
+\begin{proposition}[$(vw,uw^2)$ 型の圧縮した接合微分の階数]
+\label{prop:cross-vw-u-w-square-compressed-rigidity}
+命題 \ref{prop:cross-vw-u-w-square-first-direction-open} の残余に対し、
+圧縮した核と左核で第二方向、および同重みの第一方向二列の階数を
+検査すると、次の残数を得る。
+\[
+\begin{array}{c|r|r|r|r}
+r&\text{追加排除}&\text{残る配置}&\text{残る場合}&\text{階数候補}\\\hline
+3&2&15&22&43\\
+4&4&21&32&84
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+命題 \ref{prop:cross-vw-u-w-square-a1-open} の持ち上げ写像を、
+同じ重みの全微分列に共通に用いる。
+各列を圧縮した後、全列で使う座標の和集合に左右の余因子ベクトルを射影し、
+同じ左右一対のベクトルを全列に評価して一行とする。
+指定階数では、この行列の階数は核から余核への微分の階数に等しい。
+行の成分を接合イデアルの帰結で簡約し、有理関数体上の階数で
+必要な階数を上から抑える。行の共通因子を除く操作は、各点での階数の
+上界を保つ。全評価行を六十四行以内で列挙でき、指定階数が三以下で
+該当小行列式を六百個以内で全列挙できる場合は、その小行列式を
+接合イデアルの帰結で簡約する。すべて零になる場合にも階数不足となる。
+第二方向では各重みの必要階数を、同重みの第一方向二列
+では階数二を課す。計算上限に達した場合はその検査で候補を除かない。
+\nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
+\end{proof}

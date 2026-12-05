@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.253。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.254。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.254 の命題 `prop:cross-vw-u-w-square-compressed-rigidity` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。圧縮した接合微分の階数を検査し6候補を追加排除し、36配置・54正規化ケース・127階数候補に絞った。残余は $r=3$ が43候補、$r=4$ が84候補。
 
 v0.253 の命題 `prop:cross-vw-u-w-square-first-direction-open` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。第一方向の残り四つにも非消滅条件を課し24候補を追加排除し、37配置・55正規化ケース・133階数候補に絞った。残余は $r=3$ が45候補、$r=4$ が88候補。
 
