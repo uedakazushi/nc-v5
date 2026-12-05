@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.158。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.159。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1284,3 +1284,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-multiplicity-three-semisimple-two-way-support` により、重複度三・半単純枝の両方向結合では、順向き結合は零側の低い重みに、逆向き結合は高い重みにだけ支持する。両方とも階数一で、零側の重み差は一または二である。
 
 定理 `thm:split-multiplicity-three-semisimple-two-way-adjacent` で重み差二を全排除した。重みが重複する枝と順向き結合が最下段にある三段は接合条件または跡変形で排除する。順向き結合が中段にある三段で残る四表示は、接合階数十八、第二方向剛性階数二十三または二十二である。
+
+命題 `prop:split-multiplicity-three-semisimple-two-way-side-weights` で隣接重みの両方向結合を一側の重み $0,-1,-2$ の各一直線に絞った。非負の重み配置と最下段が二次元の配置は第一方向の評価の階数不足で排除される。

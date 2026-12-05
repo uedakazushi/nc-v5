@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.158。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.159。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.159 の命題 `prop:split-multiplicity-three-semisimple-two-way-side-weights` は、隣接重みで一側の重み次元を三直線に制限する。重み別生成と右核の二次評価による証明で、外部計算は不要。
 
 v0.158 の定理 `thm:split-multiplicity-three-semisimple-two-way-adjacent` は重み差二を排除する。`python scripts/check_split_two_way_weight_gap.py` で四つの正規形の接合階数十八と第二方向の剛性階数二十三（分裂商 {1,3}）または二十二（同 {2,3}）を有理関数体上で確認する。
 
