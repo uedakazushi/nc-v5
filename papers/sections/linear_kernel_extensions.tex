@@ -5211,3 +5211,75 @@ $\ker L$ の短い鎖の基底の像はこの商で非零であり，
 この成分は $H'$ と第二成分の接合像の和に含まれないので矛盾する．
 以上より $h=1$ は不可能である．
 \end{proof}
+
+\begin{theorem}[分裂商の $\{0,3\}$ 型の重複度二における結合階数]
+\label{thm:split-zero-three-multiplicity-two-rank-one}
+分裂商の $\{0,3\}$ 型の rigid Schur completion で第二行列式の $u$ の重複度が二なら，
+結合 $P,q$ の階数はともに一である．
+\end{theorem}
+\begin{proof}
+定理~\ref{thm:split-zero-three-multiplicity-two-both-directions} と
+命題~\ref{prop:split-zero-three-multiplicity-two-rank-q} により，
+零側は $(2,1)$ で $P\ne0$，$\operatorname{rank}q=1$ である．
+以下 $P$ の階数が二と仮定する．
+$t\ne0,\pm1$，$H(1,t)\ne0$ とし，前命題の記法 $B=I-tX$，$V_*=J-tF$，
+$H',H_0,h,d$ を用いる．
+前命題により $h=d=2$ となるので，$K_0=\ker q$ は $B$ に殺される．
+従って
+\[
+ X=aI+r\ell,\qquad q=e\ell,\qquad a=1/t
+\]
+と書ける．ここで $\ell$ は非零の重み付き汎関数で，$r$ は零側，$e\ne0$ は一側のベクトルである．
+$r$ は $\ell$ の支持重みを持ち，$e$ はその一段下にある．
+
+右核の条件は $Bx=tPy$，$V_*y=tqx$ である．
+$P$ が単射なので $\ker N_v$ は零側への射影で単射となり，
+$d=2$ から $\beta_v=2$ または $3$ である．
+$Y$ をその一側への射影とすると，
+第二成分 $u^2$ の接合像の階数下界 $\beta_v-d-c+h$ は $\gamma$ に等しい．
+従って $H'\cap E_1\subset Y$ である．
+交換子の零側からの列の二成分は
+\[
+ [X,L]x,\qquad (I+J)qLx-qx
+\]
+であり，一側からの列は純粋な零側にあり，その像を $I+L$ で送ると
+$P'=P-LP(I+J)$ の像となる．
+後者で $P'$ の階数が一なら，前命題の計算により，
+$e_1\in\ker P'$ を非零に選び，$e_0=Je_1$ と置くと
+$LPe_0=Pe_1$ となる．従って一側の重みは零と一で，
+$Pe_1$ は長い鎖の終端を張り，$\operatorname{im}P$ は長さ二の鎖である．
+$P'=0$ は $L^2=0$ により不可能である．
+
+\paragraph{$\beta_v=2$ の場合．}
+$Y=0$ なので $H'\cap E_1=0$ である．
+右核は純粋な零側の $K_0$ であり，$uw$ の正規化後の評価は
+$x\in K_0$ に対して $(aLx,0)$ となる．
+この方向は剛性のため非零の接写像を持つ必要があるので
+$K_0\ne\ker L$ である．従って $\ell|_{\ker L}\ne0$ である．
+$z\in\ker L$ を $\ell(z)\ne0$ となるように取ると，
+交換子列は $(-Lr,-e)\ell(z)$ である．
+$H'\cap E_1=0$ により $Lr\ne0$ であり，従って $r$ と $\ell$ の支持重みは零，
+$e$ の重みは $-1$ である．
+また $H'$ は零側への射影で単射で $h=2$ だが，一側への射影が非零なので，
+その純粋な零側の部分は高々一次元である．
+従って一側からの交換子列に由来する $P'$ は階数一である．
+しかしこの場合，一側の重みは零と一であって $e$ の重み $-1$ を持たず，矛盾する．
+
+\paragraph{$\beta_v=3$ の場合．}
+右核は零側への射影で同型となる．
+$q\ne0$ なので $V_*P^{-1}Bx=t^2qx$ から，
+$B$ は階数一で $\operatorname{im}B=P(Y)$，$V_*Y=\operatorname{im}q$ となる．
+$V_*$ は非零で階数一だから，一側の二段のうち $Y$ は上段，$\operatorname{im}q$ は下段である．
+ここで $Y=P^{-1}(\operatorname{im}B)$ は斉次な直線である．
+また $J$ は下段を殺すので，$H'$ の一側への射影は $\operatorname{im}q$ に含まれる．
+この射影は非零である．実際 $qL-q=0$ なら $L^2=0$ から $q=0$ となる．
+$H'\cap E_1\subset Y$ であり，$Y$ は下段と交わらないので
+再び $H'\cap E_1=0$ である．
+従って純粋な零側の部分は高々一次元で，$P'$ は階数一となる．
+
+よって一側の重みは零と一，$Y=\mathbb Ce_1$，$\operatorname{im}q=\mathbb Ce_0$ である．
+$\operatorname{im}B=P(Y)=\operatorname{im}L$ なので $Lr=0$ である．
+$q$ の支持重みは一であり，零側のその重み空間は $\ker L$ に含まれる．
+従って $z\in\ker L$ を $qz\ne0$ となるように取れる．
+すると交換子列は $(0,-qz)$ となり，$H'\cap E_1=0$ に反する．
+\end{proof}
