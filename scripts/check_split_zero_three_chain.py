@@ -434,6 +434,22 @@ def main():
                     A = s.diag(a, beta, 0, m, x+y)
                     A[3, 1], A[4, 2], A[2, 4] = 1, 1, -x*y
                     cases.append((extreme_D, A, 22 if beta == m and beta != a else 20))
+        short_start_D = extreme_D.copy()
+        short_start_D[1, 3] = 1
+        for nu in (root_1, root_2):
+            if g == W**2:
+                for m in (root_1, root_2):
+                    A = s.diag(a, nu, nu, m, a)
+                    A[4, 1] = 1
+                    cases.append((short_start_D, A, 22 if nu == m else 21))
+            pairs = ((root_1, root_2),) if g == U*W else (
+                (root_1, root_2), (a, root_1), (a, root_2)
+            )
+            for m, n in pairs:
+                A = s.diag(a, nu, nu, m, n)
+                A[3, 1] = A[4, 1] = 1
+                rank = 23 if m != a else (22 if n == nu else 20)
+                cases.append((extreme_D, A, rank))
         for D, A, expected in cases:
             incidence = over_field(contract(other_first, U*D+V*(identity-t*A)+W*A))
             left = incidence.transpose().nullspace()
@@ -444,7 +460,17 @@ def main():
                 for variation in other_variations
             ]
             assert DomainMatrix.hstack(*columns).rank() == expected
-    print('Verified the extreme- and mixed-weight (3,1,1) forms over QQ(t)')
+    print('Verified the (3,1,1) forms for both split types over QQ(t)')
+
+    initial_short_D = extreme_D.copy()
+    initial_short_D[1, 3] = 1
+    for mu in (s.Integer(0), s.Rational(1, 4)):
+        A = s.diag(half, first_root, first_root, mu, half)
+        A[4, 1] = 1
+        B = identity-2*A
+        assert contract(mixed_first, U*initial_short_D+V*B+W*A).rank() == 18
+        assert s.trace(A) == 2*half+2*first_root+mu
+    print('Verified the last split (1,3) weight-(0,1) deformation over QQ')
 
     mixed_start_D = extreme_D.copy()
     mixed_start_D[1, 3] = 1
