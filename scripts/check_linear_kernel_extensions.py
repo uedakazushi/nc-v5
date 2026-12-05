@@ -127,6 +127,15 @@ def check_jordan_finite_arrow_action():
     print('Finite Borel arrow action verified as a rational-function identity.', flush=True)
 
 
+def check_partner_rank_bound(matrix, quotient_zero, expected_rank):
+    koszul_incidence = sum(
+        (s.kronecker_product(matrix.diff(z), K.diff(z)) for z in VARIABLES),
+        s.zeros(15),
+    )
+    assert matrix_rank(koszul_incidence) == 13
+    assert matrix_rank(matrix.subs(quotient_zero)) == expected_rank
+
+
 def check_jordan_eight_representatives():
     cases = [(U**2, 0), (U**2, U*V), (U**2, V**2),
              (U*V, 0), (U*V, V**2), (V**2, 0),
@@ -143,6 +152,7 @@ def check_jordan_eight_representatives():
         assert (m.adjugate()-right*left).applyfunc(s.expand) == s.zeros(5)
         assert s.gcd_list(list(left)) == 1
         assert matrix_rank(m) == 4
+        check_partner_rank_bound(m, {U: 0, V: 1, W: 0}, 3 if number in (3, 5, 6, 7, 8) else 2)
         stabilizer_dim = 59-matrix_rank(net_gauge(matrices))
         print(number, 'f,g=', (f, g), 'Theta=49, kernel degrees=(1,3), stabilizer=',
               stabilizer_dim, flush=True)
@@ -225,6 +235,7 @@ def check_split_sixteen_and_ten():
         assert (m.adjugate()-right*left).applyfunc(s.expand) == s.zeros(5)
         assert s.gcd_list(list(left)) == 1
         assert matrix_rank(m) == 4
+        check_partner_rank_bound(m, {U: 0, V: 0, W: 1}, 3 if max(i, j) >= 2 else 2)
         print('unordered type', (i, j), 'primitive kernel degrees (1,3), h=1.', flush=True)
 
 

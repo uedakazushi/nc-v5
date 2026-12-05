@@ -1179,3 +1179,72 @@ $\det N=0$ の Kronecker brick $N$ が $\operatorname{rank}\Phi(M,N)=18$ を満�
 四成分の場合も前補題で incidence 階数二十以上または二十一以上となる．
 従って両側で五成分が独立な二次核だけが残る．
 \end{proof}
+
+\begin{proposition}[二重直線商・分裂商の階数下界]
+\label{prop:jordan-split-partner-rank-bound}
+$M$ を二重直線商 $wI_2+uJ$ または分裂商 $\operatorname{diag}(u,v)$ を持つ
+線型原始右核型の Schur 第一 net とする．
+このとき $r_M=\operatorname{rank}\Phi(M,K)=13$ である．
+さらに $m_M=3$ となるのは，二重直線商の八代表では $3,5,6,7,8$，
+分裂商の十代表では添字対 $\{i,j\}$ の少なくとも一方が $2$ または $3$ の場合である．
+残る代表では $m_M=2$ であり，階数二の点は商が零となる一点に限る．
+
+第二 net $N$ が線型原始核を持つ Kronecker brick なら，
+$\operatorname{rank}\Phi(M,N)\ge13+2m_M$ である．
+その正則二次商が滑らかな conic 型なら，全十八代表で $\operatorname{rank}\Phi(M,N)\ge19$ である．
+$m_M=2$ の六代表で階数十八を与える線型原始核の相手があるなら，
+その商の行列式は可約であり，少なくとも一つの一次因子の係数ベクトルは
+$M$ の唯一の階数二の点を表す．
+従って $m_M=3$ の十二代表では，階数十八を与える特異な相手は
+両側とも五成分の独立な二次原始核を持たなければならない．
+\end{proposition}
+\begin{proof}
+$\Phi(K,K)$ は可逆なので
+$r_M=9+\operatorname{rank}\Phi(Q,K)$ である．
+分裂商のとき $\Phi(Q,K)=\operatorname{diag}(K_u,K_v)$ の階数は四である．
+二重直線商の場合にも
+$\Phi(Q,K)=\left(\begin{smallmatrix}K_w&K_u\\0&K_w\end{smallmatrix}\right)$ の階数は四である．
+実際 $K_w$ は階数二で，$K_u$ の三番目の対角成分は零なので，
+$K_u$ は $\ker K_w$ を $\operatorname{im}K_w$ に移す．
+
+$Q(z)\ne0$ なら $\operatorname{rank}M(z)\ge3$ である．
+両商において $Q(z)=0$ となる点は一つだけで，そこでの階数は
+$2+\operatorname{rank}(C(z)\to\operatorname{coker}K(z))$ であり，二または三となる．
+拡大行列を $\operatorname{coker}K(z)$ に射影すると，
+二重直線商では $[0:1:0]$ で $C$ の第二行が $(a_2,b_2)$，
+分裂商では $[0:0:1]$ で第三行が $(a_2,b_2)$ なので，標準形から表の結果を得る．
+
+第二 net の線型原始核からも $3+2$ block が得られる．
+正則二次商が可約なら三角表示の対角を $\ell_1,\ell_2$ として，
+$\Phi(M,N)$ の階数は $r_M+\operatorname{rank}M(\ell_1)+\operatorname{rank}M(\ell_2)$ 以上である．
+既約なら $\Phi(K,Q_N)$ の階数が六なので，階数は $r_M+6$ 以上である．
+左核の場合も，転置による下三角表示で同じ下界が得られる．
+特異な相手から線型核が排除された場合には，原始核の五型により両側とも二次である．
+三成分以下は補題~\ref{lem:primitive-quadratic-small-span}，
+四成分は補題~\ref{lem:quadratic-four-double-scalar-block} と $r_M+2m_M\ge19$ により排除される．
+\end{proof}
+
+\begin{proposition}[分裂商の二成分ごとの接空間条件]
+\label{prop:split-quotient-separate-tangent-obstruction}
+$Q=\operatorname{diag}(u,v)$ とし，$M$ は Schur，$\operatorname{rank}\Phi(M,N)=18$ とする．
+$\ker Q_N=U_1\oplus U_2$ と分け，$\beta_i=\dim U_i$，
+$\delta_i=\delta_C|_{U_i}$，$\gamma_i=\operatorname{rank}\delta_i$ と置く．
+第一方向の剛性を課すなら，$\{i,j\}=\{1,2\}$ の各順序に対し
+\[
+  2\le (7-\beta)(\beta_i-\gamma+\gamma_j)
+\]
+が必要である．特に $N_u,N_v$ はともに非可逆である．
+また $\beta=6$ なら $\beta_1,\beta_2\ge2$ が必要である．
+\end{proposition}
+\begin{proof}
+分裂商では拡大空間は二つの三次元空間の直和であり，
+第一成分だけの変形は $U_1$ からの写像だけを変える．
+$\ker\delta_C$ 上での normal map は従って $\ker\delta_C\to U_1$ の像を経由する．
+この射影の核は $\ker\delta_2$ なので，像次元は $\beta_1-\gamma+\gamma_2$ である．
+normal map の値域は $\operatorname{coker}\delta_C$ で，その次元は $7-\beta$ である．
+第一成分の三次元の変形空間のうち，自明な変形は第一成分の scalar 倍の一次元だけである．
+実際，命題~\ref{prop:linear-kernel-extension-tangent-obstruction} の単射が適用でき，
+分裂商の自己同型は二成分を独立に scalar 倍するためである．
+従って第一方向の剛性のためには，この制限された normal map の階数は二でなければならない．
+第二成分にも同じ議論を適用する．射影の像次元は $\beta_i$ 以下だから，最後の主張も従う．
+\end{proof}

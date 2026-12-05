@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.20。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.21。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -260,6 +260,13 @@ Sylvester 逆写像で B を動かして接合条件を保つ。rankB=0 は Schu
 命題 `prop:cross-last-three-level-invertible-edge` は二次元間の B block が可逆な枝を排除する。
 命題 `prop:cross-last-three-level-rank-one-edges` が次元列 (1,2,2)・(2,2,1) の階数一の隣接 block を排除する。
 定理 `thm:cross-last-no-rigid-completion` により M4 の全枝が閉じる。
+
+二重直線商と分裂商については `prop:jordan-split-partner-rank-bound` を使う。
+全18型で rankΦ(M,K)=13。最小階数3の12型では、階数十八の特異相手は両側とも五成分独立な二次核を持つ。
+最小階数2の6型では階数二の点が一意で、線型核を持つ相手の商は可約であり、
+少なくとも一方の対角一次形式がその点を表す。
+分裂商に対する `prop:split-quotient-separate-tangent-obstruction` は、二つの拡大成分に
+それぞれ第一方向の剛性を課す。N_u, N_v はともに非可逆で、β=6 なら両係数の核次元は二以上となる。
 
 任意の商について、第二netで評価したKoszul blockと商blockのcorankをκ,β、
 接合写像 `δ_C:ker Q_N→coker K_N` のrankをγとすると、rankΦ18は `κ+β−γ=7` と同値。

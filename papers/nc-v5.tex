@@ -1,4 +1,4 @@
-% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.20
+% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.21
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -43,7 +43,7 @@
 非可換 quintic del Pezzo 三次元多様体\\
 \large 大域的な有限還元，古典 GIT fiber と形式構成}
 \author{}
-\date{2026年12月5日\quad v0.20\quad 研究草稿}
+\date{2026年12月5日\quad v0.21\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -170,6 +170,13 @@ scalar 商は二軌道，非 scalar 二重直線商は八軌道，分裂する�
 非零枝は導分の持上げ，重み付き表示，階数低下境界の解析で排除する．
 従って残る線型核型は $(1,3,0)$ の三十五型と上記の連続族である．
 残る各型の AS completion の存在判定は今後の課題である．
+
+二重直線商と分裂商では十八型のうち十二型について，特異な第二 net の
+左右原始核が五成分独立な二次核に限られる
+（命題~\ref{prop:jordan-split-partner-rank-bound}）．
+分裂商の第一方向の剛性は二成分別の接空間条件を課し，
+第二 net の二つの対角評価がともに非可逆となる
+（命題~\ref{prop:split-quotient-separate-tangent-obstruction}）．
 
 滑らかな商では，拡大空間の接写像と第二 net の変形を併用する．
 単純な非零固有値を持つ表示 $N=(I,A,B)$ の全ての rank 一摂動支持と Cauchy 型を処理し，

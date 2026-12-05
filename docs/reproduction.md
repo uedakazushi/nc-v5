@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.20。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.21。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.21 では二重直線商の八代表と分裂商の十代表について，Koszul block の incidence 階数13と商が零となる点の階数2/3を `check_linear_kernel_extensions.py` で検算した。
+LuaLaTeX/latexmk は終了コード0で、224頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.20 では最後の交差商の全排除を証明した。
 `check_cross_quotient_nonsingular.py --residual-models` で主稿が覆う24表示を再生成した。
