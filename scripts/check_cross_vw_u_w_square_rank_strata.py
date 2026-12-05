@@ -722,6 +722,14 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
         if value and len(value) <= 40:
             basis.append(value.monic())
 
+    def add_pair(f, g, minimum, maximum, add_remainder):
+        if not any(a and b for a, b in zip(f.LM, g.LM)):
+            return
+        common = tuple(max(a, b) for a, b in zip(f.LM, g.LM))
+        if minimum <= sum(common) <= maximum:
+            add_remainder(f.mul_monom(tuple(a-b for a, b in zip(common, f.LM)))
+                          - g.mul_monom(tuple(a-b for a, b in zip(common, g.LM))))
+
     for f in sorted(equations, key=lambda f: (sum(f.LM), len(f), str(f)))[:100]:
         add(f)
 
@@ -730,12 +738,7 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
             break
         f = basis[index]
         for g in basis[:index]:
-            if not any(a and b for a, b in zip(f.LM, g.LM)):
-                continue
-            common = tuple(max(a, b) for a, b in zip(f.LM, g.LM))
-            if sum(common) <= 5:
-                add(f.mul_monom(tuple(a-b for a, b in zip(common, f.LM)))
-                    - g.mul_monom(tuple(a-b for a, b in zip(common, g.LM))))
+            add_pair(f, g, 0, 5, add)
 
     if any(f.is_ground for f in basis):
         return "bounded ideal"
@@ -818,12 +821,7 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                     minimum_degree = 6
                 else:
                     minimum_degree = 0
-                if not any(a and b for a, b in zip(f.LM, g.LM)):
-                    continue
-                common = tuple(max(a, b) for a, b in zip(f.LM, g.LM))
-                if minimum_degree <= sum(common) <= 6:
-                    add_bounded(f.mul_monom(tuple(a-b for a, b in zip(common, f.LM)))
-                                - g.mul_monom(tuple(a-b for a, b in zip(common, g.LM))))
+                add_pair(f, g, minimum_degree, 6, add_bounded)
     except ReductionLimit:
         pass
 
@@ -950,6 +948,7 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
             return "compressed first independence"
     except ReductionLimit:
         pass
+    before_differential_localization = len(basis)
     steps = 0
     try:
         for group in differential_families:
@@ -969,6 +968,28 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                     return "joint differential open conditions"
     except ReductionLimit:
         pass
+    if len(basis) > before_differential_localization:
+        steps = 0
+        try:
+            for index in range(before_differential_localization, len(basis)):
+                f = basis[index]
+                for g in basis[:index]:
+                    add_pair(f, g, 0, 6, add_bounded)
+        except ReductionLimit:
+            pass
+        for required, group in sorted(variations, key=lambda item: item[0]):
+            steps = 0
+            try:
+                if deficient(group, required):
+                    return "localized differential rank"
+            except ReductionLimit:
+                continue
+        steps = 0
+        try:
+            if deficient((directions[0], directions[3]), 2):
+                return "localized differential rank"
+        except ReductionLimit:
+            pass
     del basis[before_a1:]
 
     def split_monomial(depth, units):
@@ -1247,7 +1268,7 @@ def main():
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
             "a1 open condition": 8,
-            "both deferred": 69,
+            "both deferred": 68,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1264,6 +1285,7 @@ def main():
             "incidence support": 85,
             "joint differential open conditions": 3,
             "joint support": 20,
+            "localized differential rank": 1,
             "low-degree determinant": 28,
             "low-degree rank": 11,
             "lower rank": 2,

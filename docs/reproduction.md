@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.255。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.256。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.256 の命題 `prop:cross-vw-u-w-square-localized-differential-rank` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。局所化後に接合微分の階数を再検査し1候補を追加排除し、34配置・52正規化ケース・122階数候補に絞った。残余は $r=3$ が42候補、$r=4$ が80候補。
 
 v0.255 の命題 `prop:cross-vw-u-w-square-joint-differential-open` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。接合微分の開条件を行列式・指定階数と組み合わせ4候補を追加排除し、34配置・52正規化ケース・123階数候補に絞った。残余は $r=3$ が42候補、$r=4$ が81候補。
 
