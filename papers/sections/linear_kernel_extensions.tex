@@ -5139,3 +5139,75 @@ $J=tF$ を用いた．この列は非零の重み $-1$ の成分を持つため 
 第一成分の値が $H'+Y=K_0\oplus Y$ に入る条件に反する．
 $q|_{U_0}=0$ では $q$ の階数は高々一なので，以上で尽くした．
 \end{proof}
+
+\begin{proposition}[重複度二における階数二の逆向き結合の制約]
+\label{prop:split-zero-three-multiplicity-two-rank-p}
+定理~\ref{thm:split-zero-three-multiplicity-two-both-directions} の設定で
+$\operatorname{rank}P=2$ とする．rigid Schur completion では
+交換子像の零側への射影と，$\ker N_v\cap E_0$ はともに二次元である．
+\end{proposition}
+\begin{proof}
+$t\ne0,\pm1$，$H(1,t)\ne0$ とし，分離した pencil の正規化の記法を用いる．
+$B=I-tX$，$V_*=J-tF$ と書く．
+$N_u+Z=I$ に再正規化した係数を $D=N_u$，$A=N_w$ とし，
+交換子像 $H$ の一側の値を $(I+J)^2$ 倍した像を $H'$ とする．
+その零側への射影を $H_0$，次元を $h$ とし，$d=\dim(\ker N_v\cap E_0)$ とする．
+前命題と同じく，第二成分 $u^2$ の接合階数下界は $\beta_v-d-c+h$ で，
+$\gamma=\beta_v-c$ であるから $d\ge h$ である．
+また $q\ne0$ より $d\le2$ である．
+従って $h=d=2$ を示すには $h=1$ を排除すればよい．
+
+交換子の上右 block の像を $I+L$ で送ると
+$P'=P-LP(I+J)$ の像となる．
+$P$ は単射で $h=1$ なので，$P'$ は非零の階数一を持つ．
+実際 $P'=0$ なら $L^2=0$ から $P=0$ となる．
+$0\ne e_1\in\ker P'$ を取ると $Pe_1\ne0$ が $\operatorname{im}L$ に属する．
+$LPe_1=0$ なので $Pe_1=LPJe_1$ となり，
+$e_0=Je_1$ と置けば $LP e_0=P e_1$，$J e_0=0$ である．
+従って $e_0,e_1$ は一側の重み零と一の基底であり，
+$b_0=Pe_0$，$b_1=Pe_1$ とすれば $Lb_0=b_1$ となる．
+$(I+L)H_0=\mathbb C(b_0-b_1)$，すなわち $H_0=\mathbb C(b_0-2b_1)$ である．
+$[X,L]$ の像は重み分解と両立する．一方この直線は非零な斉次ベクトルを含まないので，
+$[X,L]=0$ である．特に $Xb_1=\alpha b_1$ となる（$b_1$ は $\operatorname{im}L$ を張る）．
+
+$qb_0=0$ であり，$qb_1$ は重み零の $e_0$ の倍数だから $Jqb_1=0$ である．
+従って交換子の零側からの列の一側成分 $(I+J)qL-q$ の像は $\operatorname{im}q$ に等しい．
+実際，$qL$ の像が非零なら $qb_1$ そのものが $b_1$ からの列で得られる．
+上側成分は $[X,L]=0$ であり，また一側からの交換子の列は純粋に零側にある．
+ゆえに $H'=H_0\oplus\operatorname{im}q$，$c=2$ となる
+（命題~\ref{prop:split-zero-three-multiplicity-two-rank-q} により $q$ は階数一）．
+
+右核の条件は $Bx=tPy$，$V_*y=tqx$ であり，
+$P$ は単射なので右核は零側への射影で単射となる．
+従って $\beta_v\le3$ であり，$\gamma=\beta_v-2\ge0$ より
+$\beta_v=2$ または $3$ である．
+
+\paragraph{$\beta_v=2$ の場合．}
+$\gamma=0$ なので右核の一側への射影 $Y$ は $\operatorname{im}q$ に含まれる．
+$Y=0$ なら $d=2$，従って $K=\ker N_v\cap E_0$ は $\ker L$ と非零に交わる．
+この交わりの上で第一成分の評価は $t^{-2}$ 倍であるが，
+$H_0$ は $\ker L$ と交わらないので矛盾する．
+従って $Y=\operatorname{im}q$，$d=1$ である．
+同じ理由で $K$ は $\ker L$ の外にあり，$X$ は $K$ 上で $1/t$ 倍である．
+$[X,L]=0$ により $Xb_1=t^{-1}b_1$ となる．
+また $X$ は $E_0/\ker L$ 上でも $1/t$ 倍なので $\operatorname{im}B\subset\ker L$ である．
+$Y$ が $\mathbb Ce_0$ なら $Bx=tPy$ はこれに反する．
+従って $Y=\mathbb Ce_1$ であり，$qb_1=0$ となる．
+この場合の第一成分の $b_1$ における評価は $t^{-2}b_1$ であり，
+$H_0$ に入らないので再び矛盾する．
+
+\paragraph{$\beta_v=3$ の場合．}
+右核は零側への射影で同型となる．従って $B(E_0)\subset\operatorname{im}P$ で，
+$V_*P^{-1}Bx=t^2qx$ がすべての $x$ について成り立つ
+（$P^{-1}$ は $\operatorname{im}P$ からの逆写像）．
+$q\ne0$ なので $\operatorname{im}q=\operatorname{im}V_*=\mathbb Ce_0$ で，
+$Y$ は重み一の成分を持つ．
+従って第二成分の接合像は非零で，$\gamma=1$ のすべてを占める．
+一方 $\operatorname{im}P=\langle b_0,b_1\rangle$ は $X,L$ に不変である．
+実際，$B(E_0)\subset\operatorname{im}P$ から $X$ の不変性が従う．
+その商では $X$ は $1/t$ 倍，$L$ は零である．
+$\ker L$ の短い鎖の基底の像はこの商で非零であり，
+第一成分はそこに $t^{-2}$ 倍の非零成分を持つ．
+この成分は $H'$ と第二成分の接合像の和に含まれないので矛盾する．
+以上より $h=1$ は不可能である．
+\end{proof}
