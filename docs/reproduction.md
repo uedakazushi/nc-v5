@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.118。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.119。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.119 の定理 `thm:split-two-three-multiplicity-one-three-one-top` は終端結合を排除する。右核の二次評価で結合直線が不変となり、商を固定して終端作用の跡を動かす。有理数例を `python scripts/check_split_zero_three_chain.py` で照合する。
 
 v0.118 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-top-forward-support` は右核次元と交換子列の比較で最高重み枝の順向き結合の値を終端に限定する。
 
