@@ -1,8 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.211。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.212。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
+v0.212 の定理 `thm:split-nonmonomial-multiplicity-two-mixed-upper-q-excluded` は、上段への逆向き結合を右核次元と第一成分の下段係数から排除する。続く系 `cor:split-nonmonomial-multiplicity-two-mixed-lower-q-nullity` は下段の残余の右核次元と終端固有値を制限する。定理 `thm:split-two-three-multiplicity-two-mixed-excluded` で $\{2,3\}$ 型の重複度二の残余を跡変形により排除する。外部計算は不要。
 v0.211 の命題 `prop:split-nonmonomial-multiplicity-two-mixed-terminal-lower-q` は、短鎖重み一で逆向き結合が下段に入る場合を、接合階数十八を保つ跡変形で排除する。続く定理 `thm:split-nonmonomial-multiplicity-two-mixed-terminal-excluded` は上段の残余も排除する。最後の二表示の接合階数18と第二方向の剛性階数21は `python scripts/check_split_one_three_terminal_upper.py` で再現できる。
 v0.210 の定理 `thm:split-nonmonomial-multiplicity-two-mixed-initial-q-two` は、短鎖重み零で逆向き結合が階数二の枝を、右核行列の階数と二次評価、跡変形から排除する。外部計算は不要。
 v0.209 の定理 `thm:split-nonmonomial-multiplicity-two-mixed-terminal-q-two` は、短鎖が終端と同重みの場合の階数二の逆向き結合を、右核方程式と接合評価の係数から排除する。外部計算は不要。

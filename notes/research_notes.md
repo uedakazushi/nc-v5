@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.211。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.212。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1407,3 +1407,9 @@ v0.196 の二系により、$\{1,3\}$ 型で $q|_{\ker L}$ が全射となる残
 命題 `prop:split-nonmonomial-multiplicity-two-mixed-terminal-lower-q` により、短鎖重み一では逆向き結合は上段に限られる。下段を仮定すると終端側の $I-tX_1$ は可逆で $f_t(X_1)=0$ が必要となり、始端の固有値を動かしても接合階数十八が保たれる。
 
 定理 `thm:split-nonmonomial-multiplicity-two-mixed-terminal-excluded` で短鎖重み一を両型で全排除した。上段への逆向き結合は終端を殺す必要があり、${2,3}$ 型は $uw$ 評価から排除、${1,3}$ 型の二表示は第二方向の剛性階数21で排除する。
+
+定理 `thm:split-nonmonomial-multiplicity-two-mixed-upper-q-excluded` で、両型に残る逆向き結合の像を下段に限定した。上段への結合では右核の零側成分が重み零に限られ、接合評価の和から $J=0$ が強制される一方、第一成分に非零の下段成分が現れる。
+
+系 `cor:split-nonmonomial-multiplicity-two-mixed-lower-q-nullity` で残余を $\beta_v=c=2$、$\gamma=0$、$f_t(s)=0$ に制限した。終端が接合像に入ると第一変形の階数が不足し、右核を決める重み零の二次元行列が零の場合も短鎖評価が消えるため排除される。
+
+定理 `thm:split-two-three-multiplicity-two-mixed-excluded` で $\{2,3\}$ 型の重複度二を全排除した。右核上の平方評価から重み零の右核直線と順向き結合の像が一致する。そこにおける固有値を動かし、逆向き結合と $X$ の非対角成分を更新すると接合階数十八を保つ跡変形になる。

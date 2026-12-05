@@ -15224,3 +15224,141 @@ $\mathbb Q(t)$ 上で二十一である。
 \nolinkurl{scripts/check_split_one_three_terminal_upper.py} で再現できる。
 $t$ は一般に選べるので、どちらも第二方向の剛性に反する。
 \end{proof}
+
+\begin{theorem}[両分裂商における上段への逆向き結合の排除]
+\label{thm:split-nonmonomial-multiplicity-two-mixed-upper-q-excluded}
+分裂商 $\{1,3\},\{2,3\}$ 型の重複度二・$(2,1)$ 型の rigid Schur
+completion では、逆向き結合の像は一側の下段直線である。
+\end{theorem}
+\begin{proof}
+既に短鎖の重みは始端と同じ零、一側の重みは $-1,0$ に限られ、
+両結合は階数一である。$q$ の像が上段であると仮定し、
+上段を $e=qb_1$、下段を $z$ と取る。$Lb_0=b_1$、
+$U_0=\langle b_0,b_s\rangle$、$Xb_1=sb_1$、$X_0=X|_{U_0}$、
+$Lx=\ell(x)b_1$ とする。$Pe=p\in U_0$、$Pz=0$ である。
+$Je=jz$、$Fe=mz$、$Ve=\nu z$（$\nu=j-tm\ne0$）、$a=1/t$ と置く。
+
+右核方程式では、$q$ と $V$ の像が異なる重みにあるので $qx=Vy=0$ である。
+従って $y\in\mathbb Cz$、$x\in K=\ker(I-tX_0)$ となり、
+$\beta_v=1+\dim K$ である。
+一側を $D_1^{-2}$ 倍した座標で、交換子像 $H$ は $e$、$h=(I-2L)p$、
+$x\in U_0$ に対する列
+\[
+ \ell(s-X_0)x\,b_1+j\ell(x)z
+\]
+で張られる。$e,h$ は独立なので $\dim K\ge1$ である。
+$S$ を交換子像と両接合評価の和とすると $\dim S=\beta_v$ である。
+なお $j=0$ の場合、第一成分 $f=w^2-v^2$ の $b_1$ での評価の
+下段成分は $(1-t^2)m z\ne0$ である。
+実際 $D_1=I$、$V=-tF$ であり、二つの平方の下段成分は
+それぞれ $mz$ と $t^2mz$ となる。
+
+$\dim K=1$ なら $S=H=\langle e,h\rangle$ となり、交換子列から $j=0$ を得る。
+すると $f(b_1)$ の下段成分が $S$ に入らないので矛盾する。
+従って $\dim K=2$、$X_0=aI$、$\dim S=3$ である。
+第一成分の $b_s$ での値が $a^2b_s$ なので $b_s\in S$ である。
+
+$\{1,3\}$ 型なら、右核元 $(b_0,0)$ における $uw$ 評価から
+$b_1\in S$ となる。従って $S=\langle e,b_s,b_1\rangle$ であり、
+交換子列から $j=0$ を得る。再び $f(b_1)$ の下段成分が矛盾を与える。
+
+$\{2,3\}$ 型では $p\notin\mathbb Cb_s$ のとき、
+$e,b_s,h$ が $S$ を張り、$S$ に下段成分がない。
+従って $j=0$ となり、同じ矛盾を得る。
+$p\in\mathbb Cb_s$ のときは $(b_0,0)$ の平方評価に
+非零の $b_0$ 成分 $a^2b_0$ があるため、その評価と $e,b_s$ が $S$ を張る。
+従って $S\cap\langle b_1,z\rangle=0$ であり、
+始端の交換子列 $(s-a)b_1+jz$ から $s=a$、$j=0$ となる。
+この場合 $f(b_1)$ は法 $\langle e,b_s\rangle$ で非零の $b_1$ 成分を持ち、
+しかも $b_0$ 成分を持たないため $S$ に入らない。
+以上により、逆向き結合の像は下段に限られる。
+\end{proof}
+
+\begin{corollary}[残る下段への逆向き結合の右核次元]
+\label{cor:split-nonmonomial-multiplicity-two-mixed-lower-q-nullity}
+両分裂商の残る rigid Schur completion では、
+$\beta_v=c=2$、$\gamma=0$ で、終端の固有値は $f_t(d)=d^2-(1-td)^2$ の根である。
+\end{corollary}
+\begin{proof}
+前定理の記号で一側上段を $e$、下段を $z$ とし、
+$Pe=p$、$q|_{U_0}=\psi z$、$Ve=\nu z$（$\nu\ne0$）と書く。
+$qb_1=Pz=0$ である。$s$ を $Xb_1=sb_1$ により取り、$a=1/t$ とする。
+右核は下段、$s=a$ のときの終端、および
+\[
+ T=I-tX_0-(t^2/\nu)p\psi
+\]
+の核から得られる。交換子像は、一側を $D_1^{-2}$ 倍した座標で
+$h=p-2Lp$ と列 $\ell(s-X_0)x\,b_1-\psi(x)z$ で張られるので $c\ge2$ である。
+
+$b_1$ が $S$ に入れば、$h$ と下段成分を持つ交換子列から $p,z$ も $S$ に入る。
+このとき第一方向の評価は $b_1$ で消え、$b_s$ 上では法 $S$ で
+$U_0/\mathbb Cp$ の像に入るので階数は高々一である。
+従って $b_1\notin S$ である。第一成分の $b_1$ での値が
+$f_t(s)b_1$ なので $f_t(s)=0$、特に $s\ne a$ である。
+さらに交換子像に純粋な $b_1$ が含まれないことから、
+$\ell(s-X_0)$ は $\psi$ に比例する。
+
+$T=0$ なら $X_0=aI-(t/\nu)p\psi$ であり、
+$s\ne a$ と上の比例性から $\ell$ は $\psi$ に比例する。
+短鎖 $\mathbb Cb_s=\ker\ell=\ker\psi$ は $X_0$ の固有値 $a$ の直線となり、
+第一成分の評価 $a^2b_s$ から $b_s\in S$ となる。
+この直線での第一方向の全評価はそこで消え、終端での値は終端の倍数なので、
+第一方向に必要な階数二に届かない。従って $T\ne0$ である。
+$c\ge2$ と $\beta_v=1+\dim\ker T$、$c+\gamma=\beta_v$ を合わせると、
+$\beta_v=c=2$、$\gamma=0$ となる。
+\end{proof}
+
+\begin{theorem}[分裂商 $\{2,3\}$ 型の重複度二の排除]
+\label{thm:split-two-three-multiplicity-two-mixed-excluded}
+分裂商 $\{2,3\}$ 型の重複度二・$(2,1)$ 型の rigid Schur completion
+は存在しない。
+\end{theorem}
+\begin{proof}
+前系の記号を用いる。$\ell(s-X_0)=\theta\psi$ と書けば
+$H=S=\langle h,\theta b_1-z\rangle$ である。
+$v$ を $\ker T$ の基底元とする。右核元 $(v,(t\psi(v)/\nu)e)$ での平方評価の
+$U_0$ 成分は $aX_0v$ である。これは、右核上で $A$ の零側成分が
+$a(I-L)v$、一側成分が下段にあり、その下段を $P$ が殺すことによる。
+従って $X_0v\in\mathbb Cp$ であり、$Tv=0$ と合わせて
+$v\in\mathbb Cp$、$X_0p\in\mathbb Cp$ である。
+
+もし $Lp=0$ なら、$\theta\psi(p)=\ell(s-X_0)p=0$ である。
+$\psi(p)=0$ なら右核上で $uw$ 評価は零であり、
+$\psi(p)\ne0$ なら $\theta=0$ なので $z\in H$ となり、同じ評価は $H$ に入る。
+実際、右核の零側成分は $\mathbb Cp$ に限られ、$Lp=0$ だからである。
+従って第二方向の剛性から $Lp\ne0$ である。
+
+$b_0=p$、$b_1=Lp$ と取り、$X_0p=rp$、$X_0b_s=u p+\lambda b_s$、
+$\rho=\psi(p)$、$\sigma=\psi(b_s)$ と書く。
+$Tp=0$ と交換子条件は
+\[
+ r=a-t\rho/\nu,\qquad s-r=\theta\rho,\qquad -u=\theta\sigma
+\]
+を与える。$s\ne a$ なので $\rho\ne0$ である。
+また $f(b_s)$ の $b_s$ 成分から $f_t(\lambda)=0$ を得る。
+そこで $r$ を動かし、上の三式に従って $\rho,\theta,u$ を更新する。
+$\lambda,s,\sigma,\nu,J,F,P$ は固定する。
+
+この変形では $\ker T=\mathbb Cp$ を保つ。
+実際 $Tp=0$ は恒等的に満たされ、商 $U_0/\mathbb Cp$ での $T$ の固有値
+$1-t\lambda$ は非零である。また交換子像は引き続き
+$h=p-2b_1$ と $\theta b_1-z$ で張られる。
+第一成分の $b_1$ での値は零である。
+$b_s$ での値は、$B_\lambda=1-t\lambda$ と書くと、法 $h$ で
+\[
+ u\bigl((1-t^2)(r-s)+\lambda+tB_\lambda\bigr)b_1+
+ \bigl((1-t^2)\rho u+\sigma(\lambda+tB_\lambda)\bigr)z
+\]
+となる。これは二つの平方を展開し、$p$ 成分を $2b_1$ に置換して得られる。
+上の三式により $b_1$ の係数に $z$ の係数の $\theta$ 倍を加えると零なので、
+第一成分の評価は交換子像に入る。
+右核元 $(p,(t\rho/\nu)e)$ における平方評価は
+$h$ を法として $a(r-s)b_1+a\rho z$ であり、
+$s-r=\theta\rho$ によってこれも交換子像に入る。
+下段だけの入力での平方評価は零である。
+従って交換子像の次元と右核次元は二で、接合階数十八が保たれる。
+しかし $A$ の跡 $r+s+\lambda$ が変わるため、第二方向の剛性に反する。
+
+重複度二について、長さ三の鎖と半単純枝は既に排除されている。
+従ってこの定理は $\{2,3\}$ 型の重複度二を全排除する。
+\end{proof}
