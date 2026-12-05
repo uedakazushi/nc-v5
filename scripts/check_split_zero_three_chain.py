@@ -525,6 +525,31 @@ def main():
         assert DomainMatrix.hstack(*columns).rank() == 23
     print('Verified second rigidity rank 23 for the two staggered split (2,3) forms over QQ(t)')
 
+    top_reverse_L = s.zeros(4)
+    top_reverse_L[1, 0] = top_reverse_L[2, 1] = 1
+    top_reverse_J = (s.eye(4)+top_reverse_L).inv()
+    top_reverse_D = s.diag(top_reverse_J*top_reverse_L, 1)
+    top_reverse_terminal = s.Matrix([[0, -root_1*root_2], [1, root_1+root_2]])
+    top_reverse_A = s.diag(top_reverse_J*s.diag(a, a, top_reverse_terminal), 0)
+    top_reverse_A[4, 1] = 1
+    top_reverse_B = identity-top_reverse_D-t*top_reverse_A
+    for first_net, derivatives, expected_rank in (
+        (mixed_first, mixed_variations, 21),
+        (square_first, square_variations, 20),
+    ):
+        incidence = over_field(contract(
+            first_net, U*top_reverse_D+V*top_reverse_B+W*top_reverse_A
+        ))
+        left = incidence.transpose().nullspace()
+        right = incidence.nullspace().transpose()
+        assert left.shape == (7, 25) and right.shape == (25, 7)
+        columns = [
+            over_field(s.Matrix(list((left*variation*right).to_Matrix())))
+            for variation in derivatives
+        ]
+        assert DomainMatrix.hstack(*columns).rank() == expected_rank
+    print('Verified ranks 21 and 20 for the top reverse (3,1) forms over QQ(t)')
+
     reverse_L = s.zeros(4)
     reverse_L[2, 0] = reverse_L[3, 0] = 1
     reverse_D = s.diag(reverse_L, 1)
