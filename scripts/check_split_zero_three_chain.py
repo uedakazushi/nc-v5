@@ -405,6 +405,34 @@ def main():
         assert DomainMatrix.hstack(*columns).rank() == expected
     print('Verified the six (4,1) forms for split (1,3) over QQ(t)')
 
+    three_one_one_start_D = extreme_D.copy()
+    three_one_one_start_D[1, 3] = three_one_one_start_D[1, 4] = 1
+    for g in (U*W, W**2):
+        other_first = K.row_join(split_lift(W**2-V**2, g)).col_join(
+            s.zeros(2, 3).row_join(SPLIT_Q)
+        )
+        other_variations = [
+            over_field(contract(other_first, arrow*identity[:, i]*identity[j, :]))
+            for arrow in (U, V, W) for i in range(5) for j in range(5)
+        ]
+        cases = [
+            (three_one_one_start_D, s.diag(a, beta, beta, root_1, root_2), 22)
+            for beta in (root_1, root_2)
+        ]
+        if g == W**2:
+            cases.append((extreme_D, s.diag(a, a, cubic), 17))
+        for D, A, expected in cases:
+            incidence = over_field(contract(other_first, U*D+V*(identity-t*A)+W*A))
+            left = incidence.transpose().nullspace()
+            right = incidence.nullspace().transpose()
+            assert left.shape == (7, 25) and right.shape == (25, 7)
+            columns = [
+                over_field(s.Matrix(list((left*variation*right).to_Matrix())))
+                for variation in other_variations
+            ]
+            assert DomainMatrix.hstack(*columns).rank() == expected
+    print('Verified the five extreme-weight (3,1,1) forms over QQ(t)')
+
 
 if __name__ == '__main__':
     main()
