@@ -421,6 +421,19 @@ def main():
         ]
         if g == W**2:
             cases.append((extreme_D, s.diag(a, a, cubic), 17))
+            mixed_start_D = extreme_D.copy()
+            mixed_start_D[1, 3] = 1
+            for beta in (a, root_1, root_2):
+                x, y = (root_1, root_2) if beta == a else (a, beta)
+                for m in (root_1, root_2):
+                    A = s.diag(a, beta, 0, m, x+y)
+                    A[4, 2], A[2, 4] = 1, -x*y
+                    rank = 23 if beta == a else (22 if beta == m else 21)
+                    cases.append((mixed_start_D, A, rank))
+                for m in ((a,) if beta == a else (a, root_1, root_2)):
+                    A = s.diag(a, beta, 0, m, x+y)
+                    A[3, 1], A[4, 2], A[2, 4] = 1, 1, -x*y
+                    cases.append((extreme_D, A, 22 if beta == m and beta != a else 20))
         for D, A, expected in cases:
             incidence = over_field(contract(other_first, U*D+V*(identity-t*A)+W*A))
             left = incidence.transpose().nullspace()
@@ -431,7 +444,23 @@ def main():
                 for variation in other_variations
             ]
             assert DomainMatrix.hstack(*columns).rank() == expected
-    print('Verified the five extreme-weight (3,1,1) forms over QQ(t)')
+    print('Verified the extreme- and mixed-weight (3,1,1) forms over QQ(t)')
+
+    mixed_start_D = extreme_D.copy()
+    mixed_start_D[1, 3] = 1
+    for shift in (s.Integer(0), s.Rational(1, 4)):
+        start_A = s.diag(half, first_root, 0, shift, half+first_root)
+        start_A[4, 2], start_A[2, 4] = 1, -half*first_root
+        end_A = s.diag(half, shift, 0, half, first_root+second_root)
+        end_A[3, 1], end_A[4, 2], end_A[2, 4] = 1, 1, -first_root*second_root
+        for D, A, base_trace in (
+            (mixed_start_D, start_A, 2*half+2*first_root),
+            (extreme_D, end_A, 2*half+first_root+second_root),
+        ):
+            B = identity-2*A
+            assert contract(mixed_first, U*D+V*B+W*A).rank() == 18
+            assert s.trace(A) == base_trace+shift
+    print('Verified both split (1,3) mixed-weight (3,1,1) deformations over QQ')
 
 
 if __name__ == '__main__':
