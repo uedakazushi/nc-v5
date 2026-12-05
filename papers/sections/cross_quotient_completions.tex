@@ -1,0 +1,866 @@
+% !TeX root = ../nc-v5.tex
+\section{非分裂二直線商の completion の排除}
+\label{sec:cross-quotient-completions}
+
+\subsection{交差商の六つの \texorpdfstring{$(1,2)$}{(1,2)} 型に対する特異 completion の全排除}
+\label{subsec:cross-singular-completion-exclusion}
+
+交差商 $Q=\left(\begin{smallmatrix}u&w\\0&v\end{smallmatrix}\right)$ と貼合せ座標 $(f,g)$ を用い，
+六つの第一 net を次の順に記す：
+\begin{equation}\label{eq:cross-six-linear-quadratic-nets}
+ (f_i,g_i)=
+ (0,u^3),\ (0,u^2w),\ (0,uw^2),\ (0,uw(w-u)),\ (v^2,0),\ (vw,0),
+ \qquad M_i=M_{(f_i,g_i)}.
+\end{equation}
+これらは全て第一 net の原始核型 $(1,2,1)$ を持つが，商は scalar でない．
+
+\begin{lemma}[六つの安定化 Lie 代数]
+\label{lem:cross-six-arrow-stabilizers}
+$H_u=u\partial_u,H_v=v\partial_v,H_w=w\partial_w$ とする．
+$M_i$ の安定化 Lie 代数の矢像から第二 net に誘導される導分空間は次の通りである：
+\[
+\begin{array}{c|c|c}
+ i&\text{第二側の導分空間}&\text{全安定化 Lie 代数の次元}\\\hline
+ 1,5&\langle H_u,H_v,H_w,w\partial_u,w\partial_v\rangle&6\\
+ 2,3&\langle H_u,H_v,H_w,w\partial_v\rangle&5\\
+ 4&\langle H_v,H_u+H_w,w\partial_v\rangle&4\\
+ 6&\langle H_u,H_v,H_w,w\partial_u\rangle&5.
+\end{array}
+\]
+$\operatorname{rank}\Phi(M_i,N)=18$，$\operatorname{rank}\Theta_N=49$，
+$\operatorname{rank}\Psi_N=26$ なら，各表示導分に対し定数行列による
+\begin{equation}\label{eq:cross-completion-lie-lift}
+ DN=Y_DN-NX_D
+\end{equation}
+が成立する．
+\end{lemma}
+\begin{proof}
+交差商の全矢安定化群と projective 拡大作用は
+\[
+ A(u,v,w)=(a u,b v,\alpha u+\beta v+c w),\qquad
+ (f,g)\longmapsto\bigl(c f(bv,\beta v+cw),\ g(au,\alpha u+cw)\bigr)
+\]
+である．第一・第五の class は全群で scalar 倍となる．第二・第三では $\alpha=0$，
+第六では $\beta=0$ が必要十分である．第四の連結安定化群では，二つの有限根を個別に保つため
+$\alpha=0,c=a$ が必要十分である．これらを微分し，第一矢変換 $A$ から第二側には
+$A^t$ が作用することを用いれば表を得る．各第一 net は Schur なので，矢像の核は
+一次元の scalar 自己準同型である．従って最後の列も従う．
+
+第一 net の安定化方向を第二側へ移した接ベクトルは $\ker\Psi_N$ に属する．
+仮定した階数から $\dim\ker\Psi_N=49=\dim\operatorname{im}\Theta_N$ であり，
+後者は常に前者に含まれるから等しい．従って各接方向は第二 net の定数基底変換として持ち上がる．
+この議論は Lie 代数の各元だけを用い，completion 上での群作用の積分を仮定しない．
+\end{proof}
+
+\begin{lemma}[三成分以下の原始二次核は縮小を生む]
+\label{lem:primitive-quadratic-small-span}
+$5\times5$ Kronecker brick の原始二次右核の成分空間は四次元以上である．
+左核についても同じである．
+\end{lemma}
+\begin{proof}
+成分空間の基底を $q_1,\ldots,q_k$ とする．その一次 syzygy の次元が $k$ より小さければ，
+この $k$ 次元 source 空間の像はより小さい target 空間に含まれ，半安定性に反する．
+原始性から $k=1$ は不可能であり，$k=2$ なら互いに素な二次式の一次 syzygy は零である．
+
+$k=3$ とする．共通因子がないので，基底を選び直して $q_1,q_2$ を互いに素にできる．
+実際，$q_1$ の各既約因子で割れる部分空間を避けて $q_2$ を取ればよい．
+一次 syzygy から $q_3$ の係数を取る写像は $S_1$ への単射である．
+もし syzygy が三次元なら，$\mathfrak m q_3\subset(q_1,q_2)$ となる．
+二次式の完全交差 $Z=V(q_1,q_2)\subset\mathbb P^2$ の Koszul 列を二次で twist すると
+\[
+ 0\longrightarrow\mathcal O_{\mathbb P^2}(-2)
+ \longrightarrow\mathcal O_{\mathbb P^2}^{\oplus2}
+ \longrightarrow\mathcal I_Z(2)\longrightarrow0
+\]
+である．$H^1(\mathcal O_{\mathbb P^2}(-2))=0$ より
+$H^0(\mathcal I_Z(2))=\langle q_1,q_2\rangle$ だが，前の包含は
+$q_3\in H^0(\mathcal I_Z(2))$ を意味し，独立性に反する．
+従って syzygy 次元は二以下である．転置すれば左核も同じである．
+\end{proof}
+
+\begin{lemma}[線型核の三角 block 排除]
+\label{lem:cross-linear-kernel-block-exclusion}
+$i\in\{1,2,3,4,5,6\}$ とする．$N$ が Kronecker brick で，一次原始右核または左核を持ち，
+補題~\ref{lem:cross-six-arrow-stabilizers} の導分が持ち上がるならば
+$\operatorname{rank}\Phi(M_i,N)\ge20$ である．
+\end{lemma}
+\begin{proof}
+命題~\ref{prop:cross-smooth-no-linear-kernel-partner} の交差商の場合であり，
+この結論には実際には導分の持上げを必要としない．以下で使う具体的な下界は
+\begin{equation}\label{eq:cross-pointwise-rank-three}
+ \operatorname{rank}M_i(z)\ge3\qquad(z\ne0)
+\end{equation}
+および
+\begin{equation}\label{eq:cross-koszul-block-rank}
+ \operatorname{rank}\Phi(M_i,K)=14
+\end{equation}
+である．任意の正則二次商 $Q_N$ は同命題により
+$\operatorname{rank}\Phi(M_i,Q_N)\ge6$ を満たすため，
+全ての拡大と左右の線型核に対して $\operatorname{rank}\Phi\ge20$ となる．
+\end{proof}
+
+\begin{lemma}[四成分二次核の普遍的な block 排除]
+\label{lem:cross-quadratic-four-block-exclusion}
+$i\in\{1,2,3,4,5,6\}$ とする．$N$ が Kronecker brick で，原始二次右核または左核の成分空間が四次元であり，
+補題~\ref{lem:cross-six-arrow-stabilizers} の導分が持ち上がるならば
+$\operatorname{rank}\Phi(M_i,N)\ge20$ である．
+\end{lemma}
+\begin{proof}
+補題~\ref{lem:quadratic-four-double-scalar-block} と
+式~\eqref{eq:cross-pointwise-rank-three}--\eqref{eq:cross-koszul-block-rank} により
+\[
+ \operatorname{rank}\Phi(M_i,N)\ge14+2\cdot3=20
+\]
+となる．この結論にも導分の持上げを必要としない．
+核の成分空間が四次元である全ての net と全ての拡大を扱っているため，
+連続な核空間や特殊な係数値を別に除外する必要はない．
+\end{proof}
+
+\begin{lemma}[五成分二次核の矩形 incidence 排除]
+\label{lem:cross-quadratic-five-rectangular}
+$i\in\{1,2,3,4,5,6\}$ とする．$N$ が Kronecker brick であり，
+五成分が線型独立な二次原始右核または左核を持ち，
+補題~\ref{lem:cross-six-arrow-stabilizers} の導分が $N$ に持ち上がると仮定する．
+このとき $\operatorname{rank}\Phi(M_i,N)\ge19$ である．
+特にこの排除は，全対角作用を持たない第四型にも適用される．
+\end{lemma}
+\begin{proof}
+右核の場合を扱い，転置方向の検算も同時に行う．核の成分空間 $E\subset S^2\mathbb C^3$
+は五次元の超平面である．$i\ne6$ では $H_v$ と $D=w\partial_v$ による不変性だけで，
+$E$ は全二次式から $u^2,uv,v^2$ のいずれかを除いた三空間に限られる．実際，双対の $D$ の核は
+$\langle(u^2)^*,(uv)^*,(v^2)^*\rangle$ であり，その三つの $H_v$ 重みは相異なる．
+$i=6$ では $u,v$ を交換して同じ三空間を得る．
+
+$E$ の二次単項式を $(u^2,uv,v^2,uw,vw,w^2)$ の順に取り，
+一次 syzygy 全空間の基底を行に持つ $R=\sum z_jR_j$ を作る．
+$v^2,u^2$ を除く場合には $R$ は $6\times5$，$uv$ を除く場合には $5\times5$ である．
+brick 条件から $N$ の五行は独立なので，前者では $N=HR$，$\operatorname{rank}H=5$，
+後者では $N$ は $R$ と左同値である．
+\[
+ F_i(R)=\sum_j(M_i)_j\otimes R_j,\qquad
+ G_i(R)=\sum_j(M_i)_j\otimes R_j^t
+\]
+と置く．これらの定数行列の階数は次の表の通りである．各組は $(\operatorname{rank}F_i,\operatorname{rank}G_i)$ を表す．
+\[
+\begin{array}{c|c|c|c}
+ i&v^2\text{ を除く}&u^2\text{ を除く}&uv\text{ を除く}\\\hline
+ 1&(24,23)&(23,24)&(20,20)\\
+ 2&(24,23)&(23,24)&(20,20)\\
+ 3&(24,23)&(23,24)&(21,20)\\
+ 4&(24,23)&(23,24)&(21,20)\\
+ 5&(24,23)&(24,24)&(20,20)\\
+ 6&(25,23)&(25,24)&(20,20).
+\end{array}
+\]
+$R$ が $5\times5$ の場合はこの表で直ちに結論する．
+$R$ が $6\times5$ の場合，$\ker H=\mathbb C\ell$，$\ell\ne0$ と書けば
+\[
+ \Phi(M_i,N)=(I_5\otimes H)F_i(R),\qquad
+ \Phi(M_i,N^t)=G_i(R)(I_5\otimes H^t).
+\]
+階数二十四以上の側では，階数は高々五だけ下がるため十九以上である．
+
+階数二十三の $F=F_i(R)$ について階数十八が起こるには
+$\mathbb C^5\otimes\ell\subset\operatorname{im}F$ が必要である．
+$L_F$ を左核の基底を行に持つ $7\times30$ 行列とすると，必要条件は
+\begin{equation}\label{eq:cross-rectangular-left-annihilator}
+ L_F(I_5\otimes\ell)=0
+\end{equation}
+となる．一方，階数二十三の $G=G_i(R)$ の右核の基底を列に持つ
+$30\times7$ 行列を $K_G$ とすると，転置方向の階数十八には
+\begin{equation}\label{eq:cross-rectangular-right-annihilator}
+ (I_5\otimes\ell^t)K_G=0
+\end{equation}
+が必要である．これは $\ker G\subset\operatorname{im}(I_5\otimes H^t)$ の言い換えである．
+両式は $\ell$ の六成分に関する三十五本の定数線型方程式である．
+表中の階数二十三の十箇所すべてについて，その $35\times6$ 係数行列の階数は六である．
+従って $\ell=0$ を強制し，矛盾する．この検算は不変超平面だけでなく全ての超平面を同時に排除している．
+\end{proof}
+
+\begin{theorem}[六型の特異 completion の不存在]
+\label{thm:cross-six-no-singular-completion}
+$i\in\{1,2,3,4,5,6\}$ とする．$\det N=0$ と
+\[
+ \operatorname{rank}\Phi(M_i,N)=18,\qquad
+ \operatorname{rank}\Theta_N=49,\qquad
+ \operatorname{rank}\Psi_N=26
+\]
+を同時に満たす第二 net は存在しない．
+\end{theorem}
+\begin{proof}
+$\Theta$ の階数から $N$ は Kronecker brick であり，一般階数三以下の排除により一般階数は四である．
+原始核の五型（系~\ref{cor:first-net-five-kernel-types}）から，両向きを許せば一次核または二次核を扱えばよい．
+全ての導分は補題~\ref{lem:cross-six-arrow-stabilizers} によって持ち上がる．
+一次核は補題~\ref{lem:cross-linear-kernel-block-exclusion} により incidence 階数二十以上である．
+二次核の成分空間は補題~\ref{lem:primitive-quadratic-small-span} により四次元または五次元であり，
+前者は補題~\ref{lem:cross-quadratic-four-block-exclusion}，
+後者は補題~\ref{lem:cross-quadratic-five-rectangular} によりそれぞれ二十以上，十九以上となる．
+いずれも階数十八と両立しない．
+\end{proof}
+
+\begin{corollary}[第一・第五の全 completion 排除]
+\label{cor:cross-first-fifth-no-completion}
+$M_1,M_5$ は rigid Schur completion を持たず，従って AS completion を持たない．
+\end{corollary}
+\begin{proof}
+両型では二つの冪零導分が持ち上がるので，非零の第二 determinant は $cw^5$ に限られる．
+$N_w=I_5$ と正規化し $N=uA+vB+wI_5$ と書くと，$H_u+H_v$ の持上げから
+$[T,A]=A,[T,B]=B$ を得る．従って $A,B$ は $T$ の一般固有値をともに一だけ増やし，
+両者の十分長い単語は零である．共通の非零 top から socle への階数一写像は
+$A,B$ と可換する非 scalar 自己準同型となり，brick 条件に反する．
+これで非零 determinant の場合が消え，零の場合は前定理で排除される．
+\end{proof}
+
+\begin{remark}[計算証明書と残る範囲]
+\nolinkurl{scripts/check_cross_quotient_completion.py} は六つの Lie 矢像，
+三つの定数 Koszul block，四成分二次核の syzygy 上界に使う十五個の単項式集合，
+五成分二次核の矩形行列三十六個の階数，臨界 $35\times6$ 行列十個の階数六を有理数上で照合する．
+数値の sampling や一般点の階数から特殊点への外挿は用いていない．
+全対角作用を持つ場合の，より詳しい十九個の線型核拡大と十個の四成分二次核拡大の分類は
+補助節~\ref{subsec:cross-full-torus-invariant-table} に保持し，
+\texttt{--invariant-table} でその拡大商と導分作用を別に検算できる．
+第二・第三・第六型の非零 determinant 枝は別の証明で扱う．
+この節で六型すべての零 determinant 枝が閉じたので，第四型に残るのは非零 determinant 枝だけである．
+\end{remark}
+
+\subsection{一つの加法的対称性を持つ交差商の非零 determinant 枝}
+\label{subsec:cross-one-ga-nonsingular}
+
+交差商 $Q_\times=\left(\begin{smallmatrix}u&w\\0&v\end{smallmatrix}\right)$ の
+拡大座標を $(f,g)$ とする．ここでは三つの第一 net
+\[
+ M_2=M_{(0,u^2w)},\qquad M_3=M_{(0,uw^2)},\qquad M_6=M_{(vw,0)}
+\]
+を扱う．対応する上右 block は順に
+\[
+ C_2=wE_{01},\qquad C_3=wE_{21},\qquad C_6=wE_{10}
+ \quad\bigl(E_{ij}\in\operatorname{Mat}_{3,2},\ i,j\text{ は零から数える}\bigr)
+\]
+である．$M_2,M_3$ の矢安定化は第二 net に全対角導分と $w\partial_v$ を誘導する．
+$M_6$ では $u,v$ を交換すれば同じ導分になる．
+
+\begin{theorem}[交差商三型の非零 determinant completion の排除]
+\label{thm:cross-one-ga-nonsingular-exclusion}
+$M=M_2,M_3,M_6$ のいずれに対しても，
+\[
+ \det N\ne0,\qquad \operatorname{rank}\Theta_N=49,\qquad
+ \operatorname{rank}\Phi(M,N)=18,\qquad \operatorname{rank}\Psi_N=26
+\]
+を同時に満たす第二 net $N$ は存在しない．
+この主張は $M$ 方向の剛性を仮定しない．
+\end{theorem}
+
+証明は，全ての可能な表示を有限個の重み付き行列系で覆い，
+その二次方程式と incidence 階数低下の全境界を厳密な有理式で処理するものである．
+一般点の計算だけで特殊点を捨てることはしない．
+
+\begin{lemma}[一つの加法的対称性の正規化方程式]
+\label{lem:cross-one-ga-weighted-equations}
+$N$ が Schur で，$\det N\ne0$ とする．全対角導分および $w\partial_v$ が
+\[
+ DN=Y_DN-NX_D
+\]
+の形で定数行列に持ち上がるなら，定数の左右基底変換によって
+\begin{equation}\label{eq:cross-one-ga-normalization}
+ N=uP+vB+wQ,\qquad P+Q=I_5,\qquad K=P-Q
+\end{equation}
+とできる．$K$ の固有値は $1,-1$ であり，双方が現れる．
+さらに行列 $T,H,S$ が存在して
+\begin{align}
+ [T,K]&=0,&[T,B]&=B,&[T,H]&=0,\label{eq:cross-one-ga-torus}\\
+ [H,K]&=K^2-I,&[H,B]&=KB,\label{eq:cross-one-ga-cayley}\\
+ [T,S]&=S,&[H,S]&=-S,&[S,K]&=B(I+K),&[S,B]&=B^2.\label{eq:cross-one-ga-additive}
+\end{align}
+$T,H$ は半単純に取れ，実際に trace 正規化した持上げの冪零部分は零である．
+\end{lemma}
+\begin{proof}
+$d=\det N$ は各持上げについて $Dd=\operatorname{tr}(Y_D-X_D)d$ を満たす．
+$w\partial_v$ は五次斉次式上で冪零なので $d\in\mathbb C[u,w]$ であり，
+全対角導分の固有ベクトルでもあるから
+\[
+ d=c u^a w^{5-a}\qquad(c\ne0)
+\]
+となる．$a=0$ なら $N_w=I$ とした後に $u\partial_u+v\partial_v$ の持上げが
+二つの残りの係数をともに重み一にする．十分長い単語は零になり，
+共通の top から socle への階数一写像が非 scalar 自己準同型を与える．
+$a=5$ も同様である．従って $1\le a\le4$ である．
+$N(1,0,1)$ は可逆なので式~\eqref{eq:cross-one-ga-normalization} に正規化できる．
+$\det(uP+wQ)=c u^a w^{5-a}$ と $P+Q=I$ から，$P$ の固有値は零と一である．
+
+Schur 条件により，各持上げ $(Y_D,X_D)$ の不定性は共通 scalar だけである．
+$\operatorname{tr}X_D=0$ とすれば一意となり，導分の交換子を作用させると
+\[
+ [X_D,X_E]=-X_{[D,E]}
+\]
+を得る．実際，差は $N$ の自己準同型であり，trace が零である．
+$d_v=v\partial_v$，$h=u\partial_u-w\partial_w$，$d=w\partial_v$ として
+\[
+ T=X_{d_v},\qquad H=-X_h,\qquad S=-X_d
+\]
+と置く．係数の比較から
+$Y_{d_v}=X_{d_v}$，$Y_h-X_h=K$，$Y_d-X_d=B$ となり，
+式~\eqref{eq:cross-one-ga-torus}--\eqref{eq:cross-one-ga-additive} を得る．
+特に加法的持上げの二式は $[S,P]=BP$ と $[S,B]=B^2$ である．
+後者を $[S,B]=0$ に置き換えてはならない．
+
+$[T,K]=0$，$[T,B]=B$ から，$T$ の冪零部分は $K,B$ の双方と可換する．
+Schur 条件によってこれは scalar であり，冪零なので零である．
+$H$ は $K$ の二つの primary 部分を保つ．その符号を $\sigma=\pm1$ とし，
+各部分で
+\[
+ K_\sigma=\sigma(I-C_\sigma)(I+C_\sigma)^{-1}
+\]
+と書くと，$C_\sigma$ は冪零で
+\[
+ [H,C_\sigma]=2\sigma C_\sigma
+\]
+となる．$E$ を各 primary 上で $\sigma I$ となる行列とし，
+$C=C_+\oplus C_-$，$D=(I+C)B$ と置けば $[H,D]=ED$ である．
+従って $H$ の冪零部分は $C$ および $D$ の両 target-primary 成分と可換し，
+$K,B$ とも可換する．やはり Schur 条件により零である．
+\end{proof}
+
+\paragraph{有限個の重み付き表示が全候補を覆うこと．}
+$T,H$ は可換な半単純行列である．$T$ の重みを整数差の同値類に分けると，
+$K$ は各重みを保ち，$B$ は重みを一つ上げる．二つ以上の同値類や重みの欠落があれば
+$K,B$ は同時に直和分解するので，Schur 条件から，scalar 移動後の $T$ 重みは
+\[
+ 0,1,\ldots,l-1,\qquad 2\le l\le5
+\]
+であり，各重み次元は正で総和五である．$l=1$ なら $B=0$ となり，やはり Schur ではない．
+
+各 $T$ 重みで $K$ の二つの primary Jordan 型を選ぶ．表示を
+\[
+ \mathcal B=((j,\sigma,m))
+\]
+という block の列で記録する．$j$ は $T$ 重み，$\sigma$ は primary の符号，
+$m$ は Jordan block の長さであり，各 $j$ の長さの和がその重み次元になる．
+両符号を必ず含めるが，$K$ が半単純である表示を除いてはいない．
+通常の分割数を $p(n)$，$p_2(n)=\sum_{a=0}^n p(a)p(n-a)$ とすれば，
+固定した正の組成 $(d_0,\ldots,d_{l-1})$ の表示数は
+\[
+ \prod_jp_2(d_j)-2\prod_jp(d_j).
+\]
+従って全表示数は次の通りである．
+\[
+\begin{array}{c|rrrr|r}
+ l&2&3&4&5&\text{合計}\\\hline
+ \text{表示数}&136&228&144&30&538
+\end{array}
+\]
+同型類の数ではなく，全対象を覆う表示の数である．
+
+この段階で $S,B$ を $T$ 重み一の任意の行列として
+$[S,K]=B(I+K)$ を解く．$B$ の像は線型空間であり，その一般の行列に対して
+$\dim\operatorname{Cent}(K,B)>1$ なら，全特殊点で同じ下界が成立する．
+有理数上の線型消去によって五百三十八表示のうち六十四表示だけが残る．
+
+次に $C$ を $H$ について斉次な Jordan 基底にする．block $p=(j,\sigma,m)$ の
+初めの $H$ 重みを $b_p$ と書けば，その重み列は
+\[
+ b_p,b_p+2\sigma,\ldots,b_p+2\sigma(m-1)
+\]
+である．$D=(I+C)B$ は $T$ 重み一であり，target の符号が $\tau$ の成分は
+$H$ 重み $\tau$ である．従って block $p=(j,\sigma,m)$ から
+$q=(j+1,\tau,n)$ への非零成分があれば，ある $0\le r<m$, $0\le s<n$ に対し
+\begin{equation}\label{eq:cross-one-ga-tree-label}
+ b_q-b_p=\tau+2\sigma r-2\tau s
+\end{equation}
+となる．$C,D$ の block グラフは Schur 条件により連結である．
+一本の全域木を選び，最初の $b_p=0$ として
+式~\eqref{eq:cross-one-ga-tree-label} の有限個の可能値を全て割り当てれば，全ての相対重みを覆う．
+同じ重み列の重複を除くと三百二十八表示となる．
+
+各表示で $S$ の重みを $(1,-1)$ に限定し，
+$D$ の許される成分を独立係数として $B=(I+C)^{-1}D$ を作る．
+再び線型方程式 $[S,K]=B(I+K)$ を解き，一般の共通中心化代数で判定すると
+八十八の線型族が残る．ここで $B=0$ となる $S$ だけの解も，後の二次式のために保持する．
+最後に全ての族で
+\begin{equation}\label{eq:cross-one-ga-last-quadratic}
+ [S,B]-B^2=0
+\end{equation}
+を課す．この構成は必要条件による被覆であり，逆向きの十分性は用いない．
+
+\paragraph{全境界を保持する有理 chart の処理．}
+線型族の係数を $a_1,\ldots,a_r$ とする．式~\eqref{eq:cross-one-ga-last-quadratic} の全解集合と，
+後で発生する minor の零点を次の有限手続きで処理する．
+各 chart は残る独立係数の affine 空間の非空 Zariski 開集合であり，既に解いた係数を有理式で表示する．
+分母の非零条件を常に保持する．
+
+まず零方程式と非零定数方程式を処理し，積の方程式は全ての既約因子の零枝へ分ける．
+残った方程式の一つが，ある係数 $x$ について
+\[
+ a(\mathbf y)x+b(\mathbf y)=0
+\]
+なら，必ず二つの枝
+\[
+ a\ne0,\quad x=-b/a,
+ \qquad\text{および}\qquad a=b=0\quad(x\text{ は自由})
+\]
+を保持する．後者を捨てないことが，被覆の完全性に必要である．
+非零条件に反する枝だけを除き，残りの方程式へ代入する．
+この問題の全系では，この操作だけで全ての枝を自由係数と非零条件の形に解ける．
+未処理の非線型方程式が残る場合にその枝を排除する規則は使わない．
+
+各 chart で次を順に判定する．
+\begin{enumerate}
+ \item 一般の $\dim\operatorname{Cent}(K,B)>1$ なら，全点を除く．
+ \item 一般の $\operatorname{rank}\Phi<18$ なら，全点を除く．
+ \item 一般の $\operatorname{rank}\Phi=18$ なら，この chart の rank 十八の部分で
+ $\Psi_N$ を評価する．その一般階数が二十六未満なら，全点を除く．
+ \item 一般の $\operatorname{rank}\Phi>18$ なら，非零な十九次 minor を一つ取り，
+ その分子の全因子の零点へ分岐して同じ処理を繰り返す．
+\end{enumerate}
+十九次 minor は，有理関数体上の pivot 列から十九列を取り，
+その転置の pivot から十九行を選んで，元の表示行列から計算する．
+従って非零であることは数値代入に依存しない．rank 十八の点は必ずこの minor の零点にある．
+
+第三の場合の特殊点への延長を確認しておく．chart は既約であり，
+rank 十八の非空開部分上では $\ker\Phi$ と $\operatorname{coker}\Phi$ はともに階数七のベクトル束になる．
+$\Psi_N$ はこれらから作る束の射であり，その階数は一般点の階数を越えない．
+一つの有理核基底の分母が消える点でも，局所基底を取り直せば同じ結論になる．
+従って一般の $\Psi_N$ 階数による上界は，chart 内の rank 十八の全点に適用できる．
+rank がさらに低下する点は第二の場合の必要条件から除かれる．
+
+\paragraph{厳密計算の結果と証明書．}
+$M_2,M_3$ には式~\eqref{eq:cross-one-ga-normalization} の係数 $(P,B,Q)$ を用い，
+$M_6$ には変数交換後の係数 $(B,P,Q)$ を用いる．
+五百三十八表示，線型核，全域木の重み列，八十八族，二次方程式の全枝，および
+十九次 minor の全境界を毎回再生成する．得られる葉の数と階数上界は
+\[
+\begin{array}{c|rrrr|r}
+ &\dim\operatorname{End}>1&\operatorname{rank}\Phi<18&
+ \substack{\operatorname{rank}\Phi=18\\\operatorname{rank}\Psi_N<26}&
+ \text{minor 分岐数}&\max\operatorname{rank}\Psi_N\\\hline
+ M_2&225&9&20&49&23\\
+ M_3&224&11&21&49&21\\
+ M_6&266&4&9&66&24
+\end{array}
+\]
+となる．葉は重複を許す被覆であり，この表の数を既約成分数や同型類数とは解釈しない．
+全ての葉が除かれ，rank 二十六の葉は残らない．
+
+重み付き表示を生成するコードは \nolinkurl{scripts/cross_quotient_models.py}，
+全境界の消去と階数検証は \nolinkurl{scripts/check_cross_quotient_nonsingular.py} である．
+後者を引数なしで実行すると三型をまとめて検証する．
+静的な出力表を入力として読み込まず，全てを有理数または有理関数体上で計算する．
+各代入後には式~\eqref{eq:cross-one-ga-last-quadratic} を恒等式として確認し，
+全型の終了，残存候補零，および上表を assert する．
+この有限計算は上記の被覆論証を支える証明書であり，未知の候補の数値探索ではない．
+
+\begin{proof}[定理~\ref{thm:cross-one-ga-nonsingular-exclusion} の証明]
+仮定した相対剛性から，第一 net の各矢安定化方向は第二 net に定数の左右基底変換として持ち上がる．
+従って補題~\ref{lem:cross-one-ga-weighted-equations} の仮定が成立する．
+上の重み付き表示は全ての Schur な可能性を覆い，chart の分岐は二次方程式および
+rank 十八への全境界を保持する．しかし全ての葉で Schur 性，rank 十八，または相対剛性の
+いずれかを失う．矛盾である．
+\end{proof}
+
+\paragraph{接合写像の小さい表示．}
+この有限計算とは独立に，$P+Q=I$ と $PQ=QP$ を使えば，
+\[
+ K_N\text{ の右核}=\{(Px,Bx,Qx)^t:[P,B]x=0\},
+\]
+左核は $(pP,pB,pQ)$，$p[P,B]=0$ となる．また
+\[
+ (Q_\times)_N=\begin{pmatrix}P&Q\\0&B\end{pmatrix},\qquad
+ \ker(Q_\times)_N=\{(-Qz,Pz)^t:BPz=0\}.
+\]
+従って $f=0$ の四型では，接合写像は
+\[
+ \delta_C(p,z)=p\,g(P,Q)\,z,
+ \qquad p[P,B]=0,\quad BPz=0
+\]
+であり，rank 十八の条件は
+\[
+ \operatorname{rank}[P,B]+\operatorname{rank}(BP)
+ +\operatorname{rank}\bigl(g(P,Q)|_{\ker BP\to\operatorname{coker}[P,B]}\bigr)=3
+\]
+となる．特に $M_2,M_3$ では $g(P,Q)=P^2Q,PQ^2$ である．
+この表示は残る $g=uw(w-u)$ にも有効だが，その型では $u,w$ の相対対角導分が無く，
+本節の二重重み表示の被覆は適用できない．
+
+\begin{theorem}[交差商の五つの第一 net の全排除]
+\label{thm:cross-five-no-rigid-completion}
+式~\eqref{eq:cross-six-linear-quadratic-nets} の $i\in\{1,2,3,5,6\}$ に対して，
+$M_i$ は rigid Schur completion を持たず，従って AS completion を持たない．
+必要条件 $\operatorname{rank}\Theta_N=49$，$\operatorname{rank}\Phi=18$，
+$\operatorname{rank}\Psi_N=26$ だけで全ての第二 net が排除される．
+\end{theorem}
+\begin{proof}
+$\det N=0$ の場合は定理~\ref{thm:cross-six-no-singular-completion} による．
+$\det N\ne0$ の場合，$i=1,5$ は系~\ref{cor:cross-first-fifth-no-completion}，
+$i=2,3,6$ は定理~\ref{thm:cross-one-ga-nonsingular-exclusion} によって排除される．
+AS completion はこれらの必要条件を全て満たすので結論する．
+\end{proof}
+
+\subsection{最後の交差商と可逆な第二係数}
+\begin{proposition}[最後の交差商における rank 一の第二係数の排除]
+\label{prop:cross-last-rankone-b-exclusion}
+$M_4=M_{(0,uw(w-u))}$ とし，第二 net の $u$ 係数を可逆として
+$N=(I,B,C)$ に正規化する．$w\partial_v$ が第二 net に持ち上がり，
+$N$ が Schur，$\operatorname{rank}B=1$ なら，
+\[
+ \operatorname{rank}\Phi(M_4,N)\ne18.
+\]
+$C$ の固有値の重複，Jordan block，固有値零を全て許す．
+\end{proposition}
+\begin{proof}
+導分の持上げは $[S,C]=B$，$[S,B]=0$ を与えるが，以下では最初の式だけを使う．
+$B=rs^t$ と書くと，全ての多項式 $f$ に対して
+\[
+ s^tf(C)r=\operatorname{tr}(f(C)B)
+ =\operatorname{tr}(f(C)[S,C])=0
+\]
+となる．$V=\mathbb C^5$ を $x\cdot v=Cv$ により $\mathbb C[x]$ 加群とし，
+\[
+ U=\mathbb C[C]r,\qquad W=\bigcap_{j\ge0}\ker(s^tC^j)
+\]
+と置く．上の式は $U\subset W$ を意味する．
+
+任意の $\mathbb C[x]$ 加群準同型 $V/U\to W$ を自然な射で挟むと，
+$C$ と可換し，$r$ を殺し，像を $\ker s^t$ に持つ $V$ の自己準同型になる．
+従って $B$ とも可換する．$N$ は Schur であり，非零 scalar は $r$ を殺さないから
+\[
+ \operatorname{Hom}_{\mathbb C[x]}(V/U,W)=0.
+\]
+有限長 $\mathbb C[x]$ 加群の二つの非零な同じ primary 部分の間には，
+単純 quotient から単純 submodule への合成による非零準同型が存在する．
+従って各固有値の primary 部分では，$U=V$ または $W=0$ のいずれかになる．
+$U\subset W$ と合わせると
+\[
+ V=V_I\oplus V_J,\qquad U=W=V_I,
+ \qquad C=A\oplus D,
+\]
+となり，$A,D$ のスペクトルは互いに素である．
+$r$ は $A$ の cyclic vector，$s^t$ は $D$ の cyclic covector であり，
+それぞれ他方の直和因子上では零である．両因子は非零で，
+$m=\dim V_I$，$n=\dim V_J$ とすれば $m+n=5$ である．
+
+$g(x)=x(x-1)$ と置く．block incidence の直接計算から
+\[
+ \operatorname{rank}\Phi(M_4,N)=15+c+1+\gamma,
+ \quad c=\operatorname{rank}[C,B],\quad
+ \gamma=\operatorname{rank}\bigl(g(C)|_{\ker B\to\operatorname{coker}[C,B]}\bigr).
+\]
+$m,n\ge2$ なら cyclic 性により $r,Ar$ と $s^t,s^tD$ はそれぞれ独立なので，
+$c=2$ である．rank 十八には $\gamma=0$ が必要であり，従って
+\[
+ g(A)V_I\subset\langle r,Ar\rangle,\qquad
+ g(D)(\ker s^t)=0
+\]
+となる．最初の包含を $r$ に適用すると，$m\ge3$ のとき
+$r,Ar,A^2r$ の独立性に反する．従って $m\le2$ である．
+二番目の条件から $g(D)=vs^t$ と書ける．$Dg(D)=g(D)D$ を使うと
+$Dv\,s^t=v\,s^tD$ となるが，$n\ge2$ では $s^t,s^tD$ は独立であるから $v=0$ である．
+従って $g(D)=0$ であり，$D$ の cyclic 性から $n\le\deg g=2$ となる．
+これは $m+n=5$ に反する．
+
+$m=1,n=4$ なら $c=1$ で，$\operatorname{im}[C,B]=V_I$ である．
+必要な接合階数は $\gamma=1$ だが，実際には
+\[
+ \gamma=\operatorname{rank}\bigl(g(D)|_{\ker s^t}\bigr)\ge2.
+\]
+これを確認するため $k=\dim\ker g(D)$ と置く．$D$ が cyclic であることから
+$k\le\deg g=2$ である．$k>0$ の場合，$s^t$ は $D$ に安定な
+非零部分空間 $\ker g(D)$ 上で恒等零にはならない．これは cyclic covector の定義による．
+従って $\dim(\ker g(D)\cap\ker s^t)=k-1$ となり，制限の階数は $4-k\ge2$ である．
+$k=0$ なら制限の階数は三である．いずれも矛盾する．
+
+$m=4,n=1$ とし，$D=(d)$ と書く．このとき $c=1$ で，
+$\operatorname{im}[C,B]=\mathbb Cv$，$v=(A-dI)r$ である．
+スペクトルが互いに素なので $A-dI$ は可逆であり，$v$ も $A$ の cyclic vector である．
+また $\ker B=V_I$ なので
+\[
+ \gamma=\dim\bigl((\operatorname{im}g(A)+\mathbb Cv)/\mathbb Cv\bigr).
+\]
+$v\notin\operatorname{im}g(A)$ なら，$A$ の cyclic 性から
+$\gamma=\operatorname{rank}g(A)\ge4-2=2$ である．
+$v\in\operatorname{im}g(A)$ なら，$\operatorname{im}g(A)$ は $A$ に安定で cyclic vector を含むから
+$V_I$ 全体であり，$\gamma=3$ となる．必要な $\gamma=1$ はいずれでも成立しない．
+以上で $m+n=5$ の全場合を尽くした．
+\end{proof}
+
+従って最後の型の $N_u$ 可逆枝で，Schur 性と rank 十八が成立するなら，
+残る可能性は必ず
+\[
+ \operatorname{rank}B=2,\qquad \operatorname{rank}[C,B]=1,
+ \qquad g(C)(\ker B)\subset\operatorname{im}[C,B]
+\]
+となる．さらに対角導分の持上げを使えば $T$ の重みは高々三段である．
+実際，異なる隣接重み間の全ての $B$ block が非零でなければ直和分解が生じ，
+三段を越える場合には $\operatorname{rank}B\ge3$ となる．
+
+\begin{theorem}[最後の交差商の可逆 $u$ 係数枝の全排除]
+\label{thm:cross-last-invertible-u-exclusion}
+$M_4=M_{(0,uw(w-u))}$ とし，第二 net の $u$ 係数が可逆であるとする．
+$M_4$ に対する rigid Schur completion は存在しない．
+すなわち，$N_u$ 可逆，$\operatorname{rank}\Theta_N=49$，
+$\operatorname{rank}\Phi(M_4,N)=18$，$\operatorname{rank}\Psi_N=26$ は両立しない．
+固有値の重複と全ての Jordan 型を許し，第一 net 方向の剛性は仮定しない．
+\end{theorem}
+\begin{proof}
+$N_u=I$ と正規化し，$N=(I,B,C)$ と書く．第一 net の安定化導分
+$v\partial_v,w\partial_v$ は仮定した相対剛性により第二 net に持ち上がるので，
+trace 正規化した持上げ $T,S$ は
+\[
+ [T,C]=0,\quad[T,B]=B,\quad[T,S]=S,
+ \qquad [S,C]=B,\quad[S,B]=0
+\]
+を満たす．$T$ の冪零部分は $C,B$ と可換するため，Schur 性から零である．
+$T$ の重みを scalar 移動すれば，連続する整数 $0,\ldots,l-1$ にできる．
+重みの欠落や整数差で結ばれない別の成分は，$C,B$ の直和分解を生むからである．
+
+$g(x)=x(x-1)$ と置く．接合写像の表示から
+\[
+ \begin{aligned}
+ \operatorname{rank}\Phi(M_4,N)&=15+c+b+\gamma,\qquad
+ c=\operatorname{rank}[C,B],\quad b=\operatorname{rank}B,\\
+ \gamma&=\operatorname{rank}\bigl(g(C)|_{\ker B\to\operatorname{coker}[C,B]}\bigr).
+ \end{aligned}
+\]
+である．Schur 性より $b,c\ge1$ であり，$b=1$ は
+命題~\ref{prop:cross-last-rankone-b-exclusion} によって全て排除される．
+従って残る場合は
+\begin{equation}\label{eq:cross-last-rank-two-remaining}
+ b=2,\qquad c=1,\qquad\gamma=0
+\end{equation}
+だけである．各隣接重み間の $B$ block が非零でなければ直和分解を生じるので，
+$\operatorname{rank}B$ は少なくとも $l-1$ である．従って $l=2$ または $3$ となる．
+
+\paragraph{二段の全排除．}
+重み零の空間を $U$，重み一の空間を $V$ とし，
+$C=A\oplus D$，$B:U\to V$ と書く．$A,D$ が固有値を共有すれば，
+非零な intertwiner $E:U\to V$ が存在する．これを他の block で零とすれば
+$C,B$ の双方と可換する非 scalar 自己準同型になる．従って両スペクトルは互いに素で，
+Sylvester 写像
+\[
+ L:\operatorname{Hom}(U,V)\longrightarrow\operatorname{Hom}(U,V),
+ \qquad L(X)=DX-XA
+\]
+は可逆である．$R=L(B)$ の階数は一なので $R=vw$ と書く．
+
+$D$ と可換し $v$ を殺す行列 $E\ne0$ があれば，
+$L(EB)=ER=0$ より $EB=0$ であり，$E$ を $V$ 上だけに作用させることで
+再び非 scalar 自己準同型を得る．従って $v$ は $D$ の cyclic vector である．
+実際，$\mathbb C[D]v\ne V$ なら
+$\operatorname{Hom}_{\mathbb C[x]}(V/\mathbb C[D]v,V)\ne0$ からそのような $E$ を作れる．
+
+$\gamma=0$ は
+\[
+ g(A)(\ker B)=0,\qquad g(D)V\subset\mathbb Cv
+\]
+を意味する．$\operatorname{im}g(D)$ は $D$ に安定である．
+これが非零なら $\mathbb Cv$ が安定となり，cyclic 性と
+$\dim V\ge\operatorname{rank}B=2$ に反する．従って $g(D)=0$ である．
+$D$ は cyclic なので $\dim V\le\deg g=2$，ゆえに $\dim V=2$ で，
+$D$ の最小多項式は正確に $x(x-1)$ となる．
+一方 $\dim U=3$ で，$A$ のスペクトルは零と一を避けるから $g(A)$ は可逆である．
+$\dim\ker B=1$ に対する $g(A)(\ker B)=0$ は不可能である．
+
+\paragraph{三段の端点と階数一 block．}
+重み空間を $V_0,V_1,V_2$ とし，$C=C_0\oplus C_1\oplus C_2$ と書く．
+隣接する二つの $B$ block はともに階数一であり，
+\[
+ B_0=r_0s_0:V_0\to V_1,\qquad
+ B_1=r_1s_1:V_1\to V_2
+\]
+と書ける．$R_j=C_{j+1}B_j-B_jC_j$ とすれば，$c=1$ により
+$(\operatorname{rank}R_0,\operatorname{rank}R_1)=(0,1)$ または $(1,0)$ である．
+もし $B_1B_0=0$ なら，$R_j=0$ である側の $B_j$ を一つだけ持つ行列は
+$C,B$ と可換する非 scalar 自己準同型になる．従って
+\begin{equation}\label{eq:cross-last-three-level-path}
+ s_1r_0\ne0
+\end{equation}
+である．
+
+端点では $s_0$ は $C_0$ の cyclic covector，$r_1$ は $C_2$ の cyclic vector である．
+例えば $s_0$ が cyclic でなければ
+$W_0=\bigcap_{j\ge0}\ker(s_0C_0^j)$ は非零である．
+$\operatorname{Hom}_{\mathbb C[x]}(V_0,W_0)\ne0$ を使って，$C_0$ と可換し，
+像が $\ker s_0$ に入る非零行列を作ると，これを $V_0$ 上だけに作用させたものが
+$C,B$ の非 scalar 自己準同型になる．もう一方の端点も同様である．
+
+\paragraph{$R_0=0$ の場合．}
+階数一の intertwiner $B_0$ から，ある $\lambda$ に対して
+$C_1r_0=\lambda r_0$，$s_0C_0=\lambda s_0$ となる．
+端点の cyclic 性から $V_0$ は一次元で，$C_0=(\lambda)$ である．
+
+$R_1=C_2r_1s_1-r_1s_1C_1$ の階数が一なので，
+$r_1$ は $C_2$ の固有ベクトルであるか，$s_1$ は $C_1$ の左固有ベクトルである．
+後者で左固有値を $\nu$ とすると，式~\eqref{eq:cross-last-three-level-path} より $\nu=\lambda$ である．
+しかし $[S,C]=B$ の第一 block は
+\[
+ B_0=S_0C_0-C_1S_0=(\lambda I-C_1)S_0
+\]
+なので $s_1B_0=0$ となり，式~\eqref{eq:cross-last-three-level-path} に反する．
+従って $s_1$ は左固有ベクトルではない．
+
+$\gamma=0$ を中間重み空間に適用すると，$\operatorname{im}R$ が $V_2$ にあることから
+$g(C_1)(\ker s_1)=0$ となる．従って $g(C_1)=vs_1$ と書けるが，
+$g(C_1)$ と $C_1$ の可換性および $s_1$ が左固有ベクトルでないことから $v=0$ である．
+すなわち $g(C_1)=0$ である．$g=x(x-1)$ は重根を持たないので $C_1$ は半単純である．
+すると $(\lambda I-C_1)S_0$ は $\lambda$ 固有空間への成分を持たず，
+その空間に入る非零な $B_0=r_0s_0$ と一致できない．よってこの場合は存在しない．
+
+\paragraph{$R_1=0$ の場合に残る明示的な変形．}
+この場合，端点の cyclic 性から $V_2$ は一次元で，
+\[
+ C_2=(\lambda),\qquad s_1C_1=\lambda s_1
+\]
+となる．$R_0$ の階数一から，$r_0$ が $C_1$ の固有ベクトルであるか，
+$s_0$ が $C_0$ の左固有ベクトルである．前者では
+式~\eqref{eq:cross-last-three-level-path} によりその固有値は $\lambda$ だが，
+$B_1=S_1C_1-C_2S_1$ を $r_0$ に作用させると $B_1r_0=0$ となり矛盾する．
+従って後者であり，端点の cyclic 性から $V_0$ も一次元となる．
+$C_0=(\mu)$ と書く．$\mu=\lambda$ なら $V_0\to V_2$ の非零写像が
+$C,B$ と可換するため，Schur 性から $\mu\ne\lambda$ である．
+
+$\gamma=0$ を $V_2\subset\ker B$ に適用すると $g(\lambda)=0$ となる．
+また $\operatorname{im}R=\mathbb Cv$，$v=(C_1-\mu I)r_0$ であり，
+\[
+ s_1v=(\lambda-\mu)s_1r_0\ne0.
+\]
+$s_1g(C_1)=g(\lambda)s_1=0$ だから $\operatorname{im}g(C_1)\subset\ker s_1$ である．
+中間空間での $\gamma=0$ は $g(C_1)(\ker s_1)\subset\mathbb Cv$ を意味し，
+上の非零式から両部分空間の共通部分は零なので，実際には
+\[
+ g(C_1)(\ker s_1)=0
+\]
+となる．
+
+ここで $B,C_1,C_2$ を全て固定し，$C_0=(\mu)$ だけを
+$C_0(t)=(\mu+t)$ と動かす．$b=2,c=1,\gamma=0$ は $t=0$ の近傍で保たれる．
+実際，$R_0(t)$ は非零の一列一行積，$R_1=0$ のままであり，
+接合条件は上で得た $g(C_1)(\ker s_1)=0$ と $g(\lambda)=0$ だけである．
+Schur 性も開条件として保たれる．
+この変形は $N_u=I$ を固定し，$\operatorname{tr}C$ の微分が一なので，
+定数左右基底変換による自明な変形ではない．
+従って固定した $M_4$ に対する rank 十八 locus の中に，第二 net の非自明な接方向が存在し，
+\[
+ \operatorname{rank}\Psi_N\le25
+\]
+となる．第二方向の剛性に反する．
+以上で二段・三段の全場合，従って可逆 $u$ 係数の全枝を尽くした．
+\end{proof}
+
+この定理と特異第二 net の全排除を合わせても，最後の交差商の全 completion の不存在を
+無条件に結論してはいない．残るのは $\det N\ne0$ かつ $N_u$ が非可逆な枝である．
+第一 net の安定化群は第二側の $u$ 軸を保つため，この条件を座標変更だけで避けることはできない．
+
+\subsection{全対角作用を持つ特異 net の補助候補表}
+\label{subsec:cross-full-torus-invariant-table}
+以下の不変部分空間分類は特異 completion の排除には不要であるが，
+同じ可解 Lie 代数が作用する別の第一 net を扱う際に再使用できる．
+\nolinkurl{scripts/check_cross_quotient_completion.py --invariant-table} が各拡大商と作用を独立に検算する．
+\begin{lemma}[一つの冪零導分と全対角作用による特異候補の被覆]
+\label{lem:cross-one-ga-singular-candidates}
+$N$ を $5\times5$ ternary Kronecker brick とし，$\det N=0$ とする．
+$D=w\partial_v,H_u,H_v,H_w$ に対して式~\eqref{eq:cross-completion-lie-lift} が成立すると仮定する．
+このとき，定数の左右基底変換と転置を許すと，$N$ は以下に記す二十九個の代表，
+または五成分が線型独立な二次原始核を持つ net で被覆される．後者の核の成分空間は
+全二次式から $u^2,uv,v^2$ の一つを除いた三空間に限られる．
+この被覆表の代表間に重複がないことは主張しない．
+\end{lemma}
+\begin{proof}
+半安定性と階数三以下の排除から一般階数は四である．原始核の五型により，転置を許せば
+一次原始右核，または両側二次原始核だけを扱えばよい．転置後も同じ導分が持ち上がる．
+原始核 $q$ の成分空間は導分で不変であり，全対角作用により単項式空間となる．
+ここまでの議論は定理~\ref{thm:cycle-no-rigid-completion} の核と導分の議論と同じである．
+
+\paragraph{一次核からの十九代表．}
+$N=\left(\begin{smallmatrix}K&C\\0&Q_N\end{smallmatrix}\right)$ と書く．
+内在的な $K$ 部分表現の商にも全導分が持ち上がる．
+$D\det Q_N=0$ と全対角作用から，$\det Q_N$ は $u^2,uw,w^2$ のいずれかの scalar 倍である．
+商の五型をこの固定した座標で細分すると，次の表の八型だけが残る．
+例えば $uI_2+vJ$ は $D Q_N=wJ$ を定数基底変換では持ち上げられないため除外される．
+交差商の二方向はこの固定座標では同一視できないので，両方を残す．
+
+二次式 $h$ に対し $\gamma(h)=\frac12(\partial_u h,\partial_v h,\partial_w h)^t$ と置く．
+$z^t\gamma(h)=h$ である．$\mathcal B=\{u^2,uv,v^2\}$ とすると，許される全拡大の代表は
+\[
+\begin{array}{c|l|c}
+ Q_N&C&\text{個数}\\\hline
+ uI_2&(\gamma(vw),\gamma(w^2))&1\\
+ wI_2&(\gamma(a),\gamma(b)),\quad\{a,b\}\subset\mathcal B&3\\
+ uI_2+wJ&(\gamma(w^2),0)&1\\
+ wI_2+uJ&(\gamma(u^2),0)&1\\
+ wI_2+vJ&(\gamma(a),0),\quad a\in\mathcal B&3\\
+ \operatorname{diag}(u,w)&(\gamma(w^2),\gamma(a)),\quad a\in\mathcal B&3\\
+ \left(\begin{smallmatrix}u&v\\0&w\end{smallmatrix}\right)
+  &(\gamma(w^2),0)\text{ または }(0,\gamma(a)),\ a\in\mathcal B&4\\
+ \left(\begin{smallmatrix}w&v\\0&u\end{smallmatrix}\right)
+  &(\gamma(u^2),0),(\gamma(uv),0),(0,\gamma(w^2))&3.
+\end{array}
+\]
+この表は六次元拡大商への導分作用から求まる．scalar 商では二変数二次式の不変二平面を取り，
+分裂商では各直和因子への非零拡大 line を取る．Jordan 商では右 $J$ 作用 $T$ に対する
+巡回二平面 $\langle e,Te\rangle$ を取り，交差商では貼合せ座標の不変 line を取る．
+全対角作用の重みと $w\partial_v$ の作用を代入すると，それぞれ表の
+$1,3,1,1,3,3,4,3$ 個を得る．特に Jordan 商の六重みは相異なり，
+交差商の最後の二行では，貼合せ座標の冪零作用の核がそれぞれ四，三個の異なる重み line になる．
+したがって連続な候補をこの段階で落としていない．
+
+\paragraph{二次核の span が四以下の場合．}
+原始性と $w\partial_v$ 不変性を満たす単項式空間を列挙すると，
+span が二以下では $\langle u^2,w^2\rangle$ だけで，その一次 syzygy は零である．
+span が三では
+\[
+ \langle u^2,uw,w^2\rangle,\quad
+ \langle u^2,vw,w^2\rangle,\quad
+ \langle uv,uw,w^2\rangle,\quad
+ \langle v^2,vw,w^2\rangle
+\]
+となり，syzygy 次元は順に $2,1,2,2$ である．従って全て縮小部分空間を生む．
+
+span が四の場合の候補は
+\[
+\begin{split}
+ &\langle u^2,uv,uw,w^2\rangle,\quad
+ \langle u^2,v^2,vw,w^2\rangle,\quad
+ \langle u^2,uw,vw,w^2\rangle,\\
+ &\langle uv,uw,vw,w^2\rangle,\quad
+ \langle v^2,uw,vw,w^2\rangle.
+\end{split}
+\]
+第二空間の一次 syzygy は二次元なので除外される．他の四空間では四次元であり，
+半安定性から対応する四次元部分表現 $P$ と一次元商 $S_\ell$ を持つ．
+商の一次形式は $D$ と全対角作用で不変なので，$\ell=u$ または $w$ である．
+四つの部分表現の代表を次のように取る：
+\begin{equation}\label{eq:cross-span-four-partial-nets}
+\begin{split}
+ P_1&=\begin{pmatrix}-v&u&0&0\\-w&0&u&0\\0&-w&v&0\\0&0&-w&u\end{pmatrix},\qquad
+ P_2=\begin{pmatrix}-w&u&0&0\\0&-v&u&0\\0&-w&0&u\\0&0&-w&v\end{pmatrix},\\
+ P_3&=\begin{pmatrix}-w&v&0&0\\-w&0&u&0\\0&-w&0&u\\0&0&-w&v\end{pmatrix},\qquad
+ P_4=\begin{pmatrix}0&-v&u&0\\-w&0&v&0\\0&-w&0&u\\0&0&-w&v\end{pmatrix}
+\end{split}
+\end{equation}
+$P_1$ は $S_u$，残る三つは $S_w$ を部分表現に持つ．同じ表現を商に持つ場合は
+$N\twoheadrightarrow S_\ell\hookrightarrow N$ により brick 条件に反する．
+残る四つの組 $(P_i,S_\ell)$ では，表示行列から両方向の Hom は零である．
+また $P_i$ の原始核の四成分が独立で，全矢像が四次元を張るので $\End(P_i)=\mathbb C$ である．
+従って各拡大商は四次元で，非零拡大を projectivize すればよい．
+
+基底を上の行の順とし，$e_0,\ldots,e_3$ を target の標準基底とすると，
+全導分に不変な拡大 line の代表は次の十個である：
+\[
+\begin{array}{c|c|l}
+ P_i&\ell&C\in\mathbb C[u,v,w]_1^{\oplus4}\\\hline
+ P_1&w&u e_1,\ v e_1,\ u e_2,\ v e_3\\
+ P_2&u&v e_0,\ w e_1\\
+ P_3&u&v(e_0+e_1),\ w e_0\\
+ P_4&u&w e_0,\ v e_1.
+\end{array}
+\]
+具体的には $Dq=A_Dq$，$DP_i+P_iA_D=Y_DP_i$ を用いて，四次元商
+$\mathbb C[u,v,w]_1^{\oplus4}/(P_i x+\ell y)$ 上の $[C]\mapsto[DC-Y_DC]$ を計算する．
+全対角重みごとにこの冪零写像の核を取ると表を得る．第三行では同じ重みを持つ二つの class の
+和だけが核に入るので，ここにも余分な $\mathbb P^1$ は生じない．
+
+\paragraph{五次元 span の三つの核空間．}
+成分空間は全二次式から $u^2,uv,v^2$ の一つを除いた空間に限られる．
+$uv$ を除く場合の一次 syzygy は五次元，残る二つでは六次元である．
+この補助分類では核の成分空間だけを記録する．六つの $M_i$ との incidence については，
+全ての行空間が補題~\ref{lem:cross-quadratic-five-rectangular} で一括して排除される．
+一次核十九と span 四の十を合わせ，それ以外は二十九個の固定代表で尽くされる．
+\end{proof}

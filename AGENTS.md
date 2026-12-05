@@ -1,6 +1,6 @@
 # nc-v5 の作業指示
 
-2026-12-05 / v0.11
+2026-12-05 / v0.12
 
 ## 入口と正本
 
@@ -41,7 +41,9 @@
 - 最優先は AS-regular Z-algebra による非可換 quintic del Pezzo 3-fold の定義と分類。数値型の分類、Poisson 構造の分類、形式量子化を、乗法を持つ代数・qgr 圏の大域分類の代わりにしない。
 - 完全分類への主軸は第一netと全rigid Schur completionの候補空間。`finite_candidate_space.tex` の準有限・非分岐な候補商と `determinantal_sheaves.tex` の純層・階数境界を入口に、全対象を覆う候補被覆と全次数AS/noetherian認識を進める。候補の有限層別化や一様個数上界の存在を、層・数値上界の列挙や一様Serre停止と混同しない。古典点を通らない成分も対象に含める。
 - 二次Frobenius locusでは両netがbrickで、この(5,5)三矢型ではKronecker半安定。一般rank≤3と両側線型核(1,1)は排除済み。rank4の残る五型・非零det純層・両方向剛性rank26を入口にする。第一Serreの下三角6cornerと両端2cornerを処理した後、内部対角の四次商次元83/183と上三角6cornerが残る。U1と全反復を混同しない。
-- 線型原始右核を持つSchur第一net自体は、linear_kernel_extensions.texで五商型の全拡大を解き、43個のパラメータを持たない型・3一変数族・1二変数族に完全分類済み。これはAS補完の分類ではない。scalar商の二軌道を全排除した後は41型と連続族が残る。まず非分裂二直線商の核次数(1,2)六型の全completionを処理し、次いで(1,3)へ進む。拡大分類を繰り返さず、接合写像のblock式と両方向剛性を使う。smooth商のrank一摂動の開枝の排除を全境界へ一般化しない。rank18・両Schur・全支持でも非二次となる明示例がある。
+- 線型原始右核を持つSchur第一net自体は、linear_kernel_extensions.texで五商型の全拡大を解き、43個のパラメータを持たない型・3一変数族・1二変数族に完全分類済み。これはAS補完の分類ではない。scalar商2型と非分裂二直線商の(1,2)五型を全排除した後は36型と連続族が残る。まず(1,2)で唯一残る `(f,g)=(0,uw(w−u))` の全completionを処理し、(1,3)へ進む。交差商の証明はcross_quotient_completions.texに置く。拡大分類を繰り返さず、接合写像のblock式と両方向剛性を使う。
+- smooth_quotient_completions.texでは単純非零スペクトルの全支持・Cauchy枝を処理し、第二方向の剛性階数が高々24となることを証明した。双対conic因子の排除と接線による正規化により、非零の第二行列式曲線は非被約であることが必要。残る恒等零・非被約の枝を扱い、この必要条件を全smooth商の排除へ一般化しない。rank18・両Schur・全支持でも非二次となる明示例がある。
+- 最後の交差商 `(0,uw(w−u))` は、detN=0とN_u可逆の全枝を排除済み。残余はdetN≠0かつN_u非可逆である。第一netの安定化群が第二側のu軸を保つため、座標変更だけでN_u可逆と仮定してはならない。
 - scalar商Q=ell I2の基点なし・共通一次因子付きの両軌道には、全rigid Schur/AS completionの不存在を証明済み。M_dropはdetN=0の原始核分類とdetN≠0の全重み付き表示・全成分・全rank-drop境界の排除で閉じている。共通因子付きの軌道は追加導分v∂uで全排除する。同じ次数型の全netへ一般化しない。基点付き交代net M_cycも全rigid Schur/AS completionを持たない。全排除の証明はboundary_completions.texに集約する。M_cycには二次Frobenius completionがあり、全二次条件を満たす非Koszulな有理数例により二次性だけの十分性は否定済み。ただし両剛性またはU1を課した十分性の反例ではない。
 - 曲面からのambient構成は有効な補助構成として保持する。全AS対象に滑らかなPoisson切断があるとは仮定しない。形式Cartier対・一つの量子中心元による商と、非形式的代数化・quantum Serreとの比較・二つの量子中心元の同時持上げは別問題である。全分類の被覆・認識を短縮する場合に限って補助構成を優先する。
 - 標準 helix (O(-1), U, Q^*, O) の標識を保った分類を先に扱い、その後に標識忘却・mutation・圏同値を扱う。noetherian 性、AS 性、Koszul 性、成長、形式変形、代数化を混同しない。

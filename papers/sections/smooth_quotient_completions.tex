@@ -1,0 +1,867 @@
+% !TeX root = ../nc-v5.tex
+\section{滑らかな二次元商の completion と行列式曲線}
+\label{sec:smooth-quotient-completions}
+
+\subsection{滑らかな商と rank 一摂動の開枝}
+
+以下では $z=(u,v,w)$ とし，
+\[
+ K=\begin{pmatrix}0&-w&v\\w&0&-u\\-v&u&0\end{pmatrix},
+ \qquad Q=\begin{pmatrix}u&v\\w&-u\end{pmatrix}
+\]
+とする．$N=(I,A,B)$ に対して
+\[
+ Q_N=\begin{pmatrix}I&A\\B&-I\end{pmatrix},
+ \qquad\operatorname{rank}Q_N=5+\operatorname{rank}(I+BA).
+\]
+従って $c=\operatorname{rank}[A,B]$ と書けば，rank 十八の必要十分条件は
+\[
+ \operatorname{rank}(I+BA)+\gamma=3-c
+\]
+となる．次の補題は，この式を満たす有力な rank 一摂動の開枝を全て除く．
+
+\begin{proposition}[相異なる五固有値を持つ rank 一摂動の排除]
+\label{prop:smooth-quotient-rankone-open-exclusion}
+$A=\operatorname{diag}(a_1,\ldots,a_5)$ とし，$a_i$ は相異なる非零複素数とする．
+$r,s\in\mathbb C^5$ の全成分が非零であるとき
+\[
+ B=(-I+rs^t)A^{-1},\qquad N=(I,A,B)
+\]
+と置く．この $N$ は Schur である．しかし
+$\operatorname{rank}\Phi(\left(\begin{smallmatrix}K&C\\0&Q\end{smallmatrix}\right),N)=18$
+を満たす $C$ は全て $C=KU+VQ$ と書ける．従ってこの枝では
+第一 net は $K\oplus Q$ に分裂し，Schur completion は存在しない．
+この結論には相対剛性を仮定しない．
+\end{proposition}
+\begin{proof}
+第二 net の二頂点で同じ対角基底変換を施すことにより，$r=\mathbf1=(1,\ldots,1)^t$
+とできる．この操作で $A$ は変わらず，$s_i$ は $r_i s_i$ に置き換わるので全て非零のままである．
+$A$ と可換な行列は対角であり，$B$ の全ての非対角成分が非零だから，
+両方と可換な対角行列は scalar である．これで $N$ の Schur 性を得る．
+\[
+ [A,B]=A\mathbf1s^tA^{-1}-\mathbf1s^t
+\]
+の階数は二であり，$\operatorname{rank}(I+BA)=1$ である．従って
+$\operatorname{rank}K_N=12$，$\operatorname{rank}Q_N=6$ であり，rank 十八は
+$\delta_C=0$ と同値になる．
+
+$\mathbf a=(a_1,\ldots,a_5)^t$ と置く．$K_N$ の左核は
+\[
+ (p,pA,pB)=(p,pA,-pA^{-1}),
+ \qquad p\mathbf1=p\mathbf a=0
+\]
+であり，$Q_N$ の右核は $(-Ay,y)^t$，$s^ty=0$ である．
+$C$ の成分を
+\[
+ C_{i0}=\alpha_i u+\beta_i v+\gamma_iw,
+ \quad C_{i1}=\eta_i u+\epsilon_i v+\zeta_iw\quad(0\le i\le2)
+\]
+と書き，$d_0(x)=1,d_1(x)=x,d_2(x)=-x^{-1}$ および
+\[
+ F(x)=\sum_{i=0}^2d_i(x)
+  \bigl((\gamma_i+\eta_i)+(\epsilon_i-\alpha_i)x-\beta_i x^2-\zeta_i x^{-1}\bigr),
+ \qquad t=\zeta_2
+\]
+を定める．$F$ は $x^{-2},x^{-1},1,x,x^2,x^3$ の線型結合であり，
+$x^{-2}$ の係数は $t$ である．直接代入すると
+\[
+ (p,pA,pB)C_N\binom{-Ay}{y}
+   =p\bigl(F(A)-tA^{-1}\mathbf1s^tA^{-1}\bigr)y.
+\]
+また $C\mapsto F$ は六次元の Laurent 多項式空間への全射で，
+$KU+VQ$ 上では零となる．例えば $-vE_{10},-vE_{00},vE_{01},wE_{00},-wE_{01},wE_{21}$
+の像は順に $x^3,x^2,x,1,x^{-1},x^{-2}$ である．gauge 空間は十二次元なので，
+その核は正確にこの gauge 空間である．
+
+ここで全ての $s_i\ne0$ を使い，$z_i=s_i y_i$，
+$g_i=F(a_i)/s_i$，$\mathbf w=(a_1^{-1},\ldots,a_5^{-1})^t$ と置く．
+rank 条件は
+\begin{equation}\label{eq:smooth-rankone-weighted-bilinear}
+ p\bigl(\operatorname{diag}(g)-t\mathbf w\mathbf w^t\bigr)z=0
+ \quad\text{for all }p\mathbf1=p\mathbf a=0,\quad\mathbf1^tz=0
+\end{equation}
+となる．この可逆な係数変換によって対称双線型形式を得ており，
+最初から $s=\mathbf1$ と仮定してはいない．
+
+対称性により，式~\eqref{eq:smooth-rankone-weighted-bilinear} の行列は
+ある $c\in\mathbb C$，$b\in\mathbb C^5$ を使って
+\[
+ \operatorname{diag}(g)-t\mathbf w\mathbf w^t
+      =c\mathbf a\mathbf a^t+\mathbf1b^t+b\mathbf1^t
+\]
+と書ける．実際，$\mathbf1^\perp$ 上の制限は
+$\langle\mathbf1,\mathbf a\rangle^\perp$ を radical に持つので，一次元の商上の形式である．
+従って非対角成分は
+\[
+ -\frac{t}{a_i a_j}=c a_i a_j+b_i+b_j\qquad(i\ne j)
+\]
+を満たす．四つの相異なる添字について交差差を取ると
+\[
+ c=-\frac{t}{a_i a_j a_k a_l}
+\]
+を得る．五つの $a_i$ は相異なるので，四つ組を二通り選ぶと $t=c=0$ となる．
+すると $b_i+b_j=0$ ($i\ne j$) から $b=0$，従って $g=0$ を得る．
+$F(a_i)=0$ が五点で成立し，さらに $x^2F(x)$ は次数五以下で定数項も零である．
+五点は非零だから $F=0$ であり，$C$ は gauge 空間に属する．
+\end{proof}
+
+次に零成分を持つ支持配置と交換子階数一の枝も含めて扱い，
+単純非零スペクトルを持つ第二 net の全ての completion を制約する．
+
+\subsection{rank 一摂動の全支持境界と両方向の剛性}
+
+この小節でも $Q=\left(\begin{smallmatrix}u&v\\w&-u\end{smallmatrix}\right)$ とし，
+$C$ の拡大 class を前小節の Laurent 多項式
+$F(x)\in\langle x^{-2},x^{-1},1,x,x^2,x^3\rangle$ で表す．
+$x^{-2}$ の係数を $t$ と書く．
+
+\begin{theorem}[単純な非零固有値を持つ rank 一摂動の全支持の排除]
+\label{thm:smooth-rankone-all-supports}
+$A=\operatorname{diag}(a_1,\ldots,a_5)$ とし，$a_i$ は相異なる非零複素数とする．
+任意の非零ベクトル $r,s\in\mathbb C^5$ に対して
+\[
+ B=(-I+rs^t)A^{-1},\qquad N=(I,A,B)
+\]
+と置く．$M=\left(\begin{smallmatrix}K&C\\0&Q\end{smallmatrix}\right)$ と $N$ がともに
+Schur で $\operatorname{rank}\Phi(M,N)=18$ なら
+\[
+ \operatorname{rank}\Psi_M\le24,\qquad
+ \operatorname{rank}\Psi_N\le24.
+\]
+従ってこの枝には第二方向だけでも剛な Schur completion は存在しない．
+この主張では $r,s$ の零成分を全て許し，いずれの方向の剛性も仮定しない．
+\end{theorem}
+
+\begin{proof}
+\paragraph{支持集合と Schur 条件の完全な分類．}
+$I=\operatorname{supp}r$，$J=\operatorname{supp}s$ とする．
+$A$ の中心化代数は対角行列であり，$DB=BD$ は
+\[
+ d_i=d_j\qquad(i\in I,\ j\in J,\ i\ne j)
+\]
+と同値である．$I\cup J$ 上の無向グラフは連結なので，
+\[
+ \dim\operatorname{Cent}(A,B)=1+5-|I\cup J|.
+\]
+従って $N$ が Schur であることは $I\cup J=\{1,\ldots,5\}$ と同値である．
+これは非零な係数の値によらない．また
+\[
+ [A,B]=Ars^tA^{-1}-rs^t
+\]
+より，$|I|,|J|\ge2$ なら交換子の階数は二であり，
+いずれかが一なら階数は一である．両方が一となる Schur 支持はない．
+常に $\operatorname{rank}Q_N=6$ なので，rank 十八はそれぞれ
+$\operatorname{rank}\delta_C=0$，または $\operatorname{rank}\delta_C=1$ を要求する．
+
+\paragraph{交換子の階数が二の場合の接合写像．}
+ここでは $|I|,|J|\ge2$ とする．$K_N$ の左核と $Q_N$ の右核は
+\[
+ (p,pA,-pA^{-1}),\quad pr=pAr=0,
+ \qquad
+ \binom{-Ay}{y},\quad s^ty=0
+\]
+であり，前小節と同じ直接比較から
+\begin{equation}\label{eq:smooth-support-gluing}
+ \delta_C(p,y)
+   =p\left(\operatorname{diag}(F(a_i))
+         -tA^{-1}rs^tA^{-1}\right)y
+\end{equation}
+となる．従って $\delta_C=0$ は，括弧内の行列が
+$\ker s^t$ を $\langle r,Ar\rangle$ へ送ることと同値である．
+以下では $f_i=F(a_i)$ と置く．
+
+$|I|=2$ なら，$pr=pAr=0$ は $p_i=0$ ($i\in I$) と同値である．
+このとき $pA^{-1}r=0$ でもある．$I$ の外の三つの添字は全て $J$ に属し，
+$\ker s^t$ 上で各座標 $y_i$ は零でない線型形式だから，
+\[
+ \delta_C=0\quad\Longleftrightarrow\quad f_i=0\ (i\notin I).
+\]
+三つの異なる非零点での評価は独立なので，この解空間は正確に三次元である．
+$Q$ は brick であるから，Schur な $M$ の拡大軌道の次元は一である．
+命題~\ref{prop:linear-kernel-extension-tangent-obstruction} により，
+この枝では第一 net 方向に少なくとも二次元の非自明な変形が残る．
+
+次に $|I|\ge3$ とする．この場合には $\delta_C=0$ が $F=0$ を強制することを示す．
+$i\notin I$ に対応する行を見れば $f_i=0$ である．
+$j\notin J$ については $e_j\in\ker s^t$ であり，
+$f_je_j\in\langle r,Ar\rangle$ となる．
+$|I|\ge3$ と固有値の相異性から $e_j\notin\langle r,Ar\rangle$ なので，
+やはり $f_j=0$ である．従って $f$ の可能な支持は $I\cap J$ に限られる．
+
+$z_j=s_jy_j$ ($j\in J$)，
+\[
+ H_J=\{z\in\mathbb C^J:\textstyle\sum_{j\in J}z_j=0\},
+ \qquad \ell(z)=\sum_{j\in J}a_j^{-1}z_j
+\]
+と置く．$i\in I\cap J$ では $g_i=f_i/(r_is_i)$ と書く．
+$i\in I\setminus J$ では $z_i=0$ と約束する．
+式~\eqref{eq:smooth-support-gluing} は，$H_J$ 上の線型形式 $\alpha,\beta$ が存在して
+\begin{equation}\label{eq:smooth-support-evaluation-equations}
+ g_i z_i=\alpha(z)+a_i\beta(z)+t\,a_i^{-1}\ell(z)\qquad(i\in I)
+\end{equation}
+となることと同値である．左辺は $i\in I\setminus J$ では零とする．
+$I\cup J$ が五点全体なので，$|I\setminus J|=5-|J|$ である．
+
+$|J|=2$ なら $I\setminus J$ は三点である．その三点で
+式~\eqref{eq:smooth-support-evaluation-equations} に $a_i$ を掛けると，
+二次式 $\beta(z)x^2+\alpha(z)x+t\ell(z)$ が三つの相異なる根を持つ．
+従って $\alpha=\beta=t\ell=0$ となる．$\ell$ は $H_J$ 上非零なので $t=0$，
+さらに残る $g_i$ も零である．
+
+$|J|=3$ なら $I\setminus J=\{p,q\}$ と書ける．この二点の式を消去すると
+\[
+ g_i z_i=
+ t\,\frac{(a_i-a_p)(a_i-a_q)}{a_i a_p a_q}\,\ell(z)
+ \qquad(i\in I\cap J)
+\]
+となる．$I\cap J$ は空でない．$H_J$ 上で $\ell$ はいずれの座標形式 $z_i$ とも
+比例しないため，$t=0$，さらに全ての $g_i=0$ となる．
+
+$|J|=4$ なら $I\setminus J=\{p\}$ であり，$I\cap J$ は二点以上を持つ．
+異なる $i,j\in I\cap J$ について
+\[
+ \frac{g_i z_i}{a_i-a_p}-\frac{g_j z_j}{a_j-a_p}
+   =-\frac{t}{a_p}(a_i^{-1}-a_j^{-1})\ell(z).
+\]
+$H_J$ 上の $\ell$ は $\langle z_i,z_j\rangle$ に属さない．
+実際，残り二座標に互いに逆の値を入れると，$z_i=z_j=0$ で $\ell\ne0$ となる．
+従って $t=0$ であり，座標形式の独立性から $g_i=g_j=0$ となる．
+全ての組を使えば全 $g_i$ が零となる．
+
+$|J|=5$ なら $I\cap J=I$ は三点以上を持つ．
+任意の三点 $i,j,k\in I$ で $\sum c_i=\sum c_i a_i=0$ を満たす非零係数を取ると，
+相異なる非零固有値から $\sum c_i/a_i\ne0$ である．
+式~\eqref{eq:smooth-support-evaluation-equations} のこの線型結合は
+\[
+ \sum_{\nu\in\{i,j,k\}}c_\nu g_\nu z_\nu
+       =t\left(\sum_{\nu\in\{i,j,k\}}\frac{c_\nu}{a_\nu}\right)\ell(z)
+\]
+となる．残る二座標に互いに逆の値を入れれば $t=0$ が従い，
+次に三座標の独立性からその三つの $g_\nu$ が零となる．
+三点を動かして全 $g_i=0$ を得る．
+
+以上により $t=0$ かつ $F(a_i)=0$ が五点全てで成立する．
+$x^2F(x)$ は次数五以下で，零も根であるから $F=0$ である．
+これは拡大が分裂することを意味し，$M$ の Schur 性に反する．
+ここまでで交換子の階数二の全支持を扱った．
+
+\paragraph{交換子の階数が一の場合と rank 一 stratum の接空間．}
+まず $I=\{i_0\}$ とする．$J$ は他の四点を全て含む．
+$K_N$ の左核では $p_{i_0}=0$ であり，$pA^{-1}r=0$ でもあるから，
+接合写像は
+\[
+ \ker s^t\longrightarrow\mathbb C^{\{1,\ldots,5\}\setminus\{i_0\}},
+ \qquad y\longmapsto(f_i y_i)_{i\ne i_0}
+\]
+に等しい．$s_{i_0}\ne0$ なら右辺の四座標への射影は同型である．
+$s_{i_0}=0$ なら，四つの座標に一つの関係があり，その係数は全て非零である．
+いずれの場合も接合写像の階数が一となるのは，
+四つの $f_i$ ($i\ne i_0$) のうち正確に一つだけが非零の場合に限る．
+
+次に $J=\{j_0\}$ とする．$I$ は他の四点を全て含む．
+$a_0=a_{j_0}$ とし，$v=(A-a_0I)r$ と置くと，$v_{j_0}=0$ で他の四成分は非零である．
+$K_N$ の左核は $(p,pA,pB)$，$pv=0$ で表され，$Q_N$ の右核では $y_{j_0}=0$ である．
+この場合には $pr=0$ を仮定できないが，
+$pB=-pA^{-1}+(pr)s^tA^{-1}$ の最後の項は
+$C_N(-Ay,y)^t$ の該当成分に作用すると零になる．
+実際の四次元余核のうち $j_0$ 座標成分への写像は恒等零である．
+従って，その像を含む三次元部分空間への表示は
+\[
+ \mathbb C^{\{1,\ldots,5\}\setminus\{j_0\}}
+ \longrightarrow
+ \mathbb C^{\{1,\ldots,5\}\setminus\{j_0\}}/\mathbb Cv,
+ \qquad y\longmapsto[(f_i y_i)_{i\ne j_0}]
+\]
+に等しい．$v$ の四成分は全て非零なので，こちらも階数一の条件は
+四つの評価のうち正確に一つだけが非零となることである．
+
+四点の評価は六次元の拡大空間上で独立である．従っていずれの場合にも，
+rank 一 locus は，三つの評価を零とし，残る一つを非零とする四つの三次元 stratum である．
+その normal map の核も正確に三次元である．
+実際，非零な評価の位置を $j$ とすれば，残り三つの評価の変化はそれぞれ
+$\ker\delta_C$ から $\operatorname{coker}\delta_C$ への非零な写像を与え，
+異なる行座標，または異なる列座標で区別される．
+より具体的に，最初の表示では残り各座標形式は $\ker\delta_C$ 上非零であり，
+第二の表示では各座標ベクトルの像は
+$\mathbb C^4/(\mathbb Cv+\mathbb Ce_j)$ で非零である．
+従って三つの微分を零にすることと normal map が零となることが同値である．
+$Q$ の自己準同型は scalar だけなので，拡大軌道の次元は一である．
+再び第一 net 方向に少なくとも二次元の非自明変形が残り，
+$\operatorname{rank}\Psi_M\le24$ を得る．これですべての場合が尽くされた．
+
+\paragraph{第二 net 方向にも残る二つの変形．}
+上の分類で Schur な $M$ が残り得るのは，$|I|=2$ の場合と
+支持集合のいずれかが singleton の場合だけである．
+$|I|=2$ では，固定した $F$ に対する incidence 条件は
+$I$ の外の三固有値における $F(a_i)=0$ に限られる．
+従って $r,s$ およびその三固有値を固定し，$I$ 内の二固有値を自由に動かせる．
+singleton の場合も，三つの零評価に対応する固有値を固定し，
+残り二つの固有値を動かせる．唯一の非零評価の非零性，固有値の相異性，
+非零性は開条件なので，指定した点でこの二つの一次変形を制限しない．
+いずれも $B=(-I+rs^t)A^{-1}$ と置き直せば，固定した $M$ に対して
+$\operatorname{rank}\Phi=18$ を保つ二次元の族になる．
+
+この族の接空間は $N$ の二頂点基底変換を除いても二次元である．
+実際，$N_0=I$ が固定されているため，自明な一次変化は
+$\dot A=[X,A]$，$\dot B=[X,B]$ の形になる．
+左辺の $\dot A$ は動かした二固有値の対角変化であり，
+右辺の対角成分は零なので，その二変化はともに零でなければならない．
+$N$ が Schur であることから
+$26-\operatorname{rank}\Psi_N\ge2$ を得る．
+\end{proof}
+
+非空な二支持集合の組は $31^2=961$ 通りであり，
+Schur となる可能性を持つ和集合五点の組は $3^5-2=241$ 通りである．
+上の証明はこれを，交換子の階数二で $|I|\ge3$ の百八十一組，
+同じく $|I|=2$ の四十組，交換子の階数一の二十組に分ける．
+これは非零係数を一に固定した証明ではなく，
+全ての許される非零値と相異なる非零固有値に対する議論である．
+相異なる固有値という仮定，その非零性，および
+$\operatorname{rank}(I+BA)=1$ の仮定を外した枝は，この定理では排除していない．
+
+\subsection{交換子階数一の Cauchy 型と単純スペクトルの排除}
+
+引き続き
+\[
+ K=\begin{pmatrix}0&-w&v\\w&0&-u\\-v&u&0\end{pmatrix},
+ \qquad Q=\begin{pmatrix}u&v\\w&-u\end{pmatrix},
+ \qquad N=(I,A,B),\qquad R=I+BA
+\]
+とする．まず接合写像を五次行列だけで記述する．
+
+\begin{lemma}[滑らかな商の六係数接合公式]
+\label{lem:smooth-six-coefficient-gluing}
+Laurent 多項式 $F(x)=\sum_{j=-2}^{3}f_jx^j$ の拡大 class は
+\begin{equation}\label{eq:smooth-laurent-section}
+ C_F=\begin{pmatrix}
+ -f_2v+f_0w&f_1v-f_{-1}w\\
+ -f_3v&0\\0&f_{-2}w
+ \end{pmatrix}
+\end{equation}
+で表せる．任意の $A,B$ に対して，接合写像 $\delta_{C_F}$ は
+\[
+ \ker R\longrightarrow\operatorname{coker}[A,B]
+\]
+の間で次の行列により誘導される：
+\begin{equation}\label{eq:smooth-five-by-five-gluing}
+ L_F=f_3A^3+f_2A^2+f_1A+f_0I-f_{-1}B+f_{-2}B^2.
+\end{equation}
+ここで余核との比較は，$\operatorname{coker}K_N$ の双対を
+$\{(p,pA,pB):p[A,B]=0\}$ で表すことによる．特にこの公式には
+$A$ の可逆性・半単純性を必要としない．
+\end{lemma}
+\begin{proof}
+$K_N$ の左核は上記の表示を持ち，$Q_N$ の右核は
+$(-Ay,y)^t$，$Ry=0$ で表せる．従って
+\[
+ \delta_{C_F}(p,y)
+ =p(f_3A^3+f_2A^2+f_1A-f_0BA-f_{-1}B+f_{-2}B^2)y.
+\]
+$BAy=-y$ を代入すればよい．式~\eqref{eq:smooth-laurent-section} は，
+六つの Laurent 単項式をそれぞれ実現する既述の拡大商の線型切断である．
+\end{proof}
+
+\begin{theorem}[Cauchy 型の第二方向剛性障害]
+\label{thm:smooth-cauchy-simple-spectrum-exclusion}
+$A=\operatorname{diag}(a_1,\ldots,a_5)$ の固有値は相異なる非零複素数とし，
+\[
+ \operatorname{rank}[A,B]=1,\qquad\operatorname{rank}(I+BA)=2
+\]
+を仮定する．$M=\left(\begin{smallmatrix}K&C\\0&Q\end{smallmatrix}\right)$ と $N$
+がともに Schur で $\operatorname{rank}\Phi(M,N)=18$ なら
+\[
+ \operatorname{rank}\Psi_N\le24.
+\]
+従って第二 net 方向だけでも相対剛性を満たさない．
+この主張は，以下の全ての支持配置および対角係数の特殊値を含み，
+第一 net 方向の剛性を仮定しない．
+\end{theorem}
+\begin{proof}
+\paragraph{Cauchy 表示と全支持配置．}
+$[A,B]=pq^t$ と書く．交換子の対角成分が零であるため
+$p_iq_i=0$ であり，$I=\operatorname{supp}p$ と
+$J=\operatorname{supp}q$ は互いに素である．
+$A$ の中心化代数は対角行列なので，$N$ の Schur 性は
+$I\cup J=\{1,\ldots,5\}$ と同値である．実際，$I$ と $J$ の間の全ての辺で
+対角成分が等しくなり，その完全二部グラフは連結である．
+逆に支持の外の座標は非自明な直和因子になる．
+対角共役の成分を $p_i$ ($i\in I$)，$q_j^{-1}$ ($j\in J$) と選べば
+\begin{equation}\label{eq:smooth-cauchy-normalized-pair}
+ B_{ij}=\frac1{a_i-a_j}\quad(i\in I,\ j\in J),
+ \qquad B_{ii}=b_i,
+\end{equation}
+とでき，それ以外の非対角成分は零となる．
+
+$m=|I|$，$n=|J|=5-m$，$d_i=1+a_i b_i$ と置くと
+\[
+ R=\begin{pmatrix}\operatorname{diag}(d_I)&D\\
+             0&\operatorname{diag}(d_J)\end{pmatrix},
+ \qquad D_{ij}=\frac{a_j}{a_i-a_j}.
+\]
+この Cauchy 行列の全ての可能な正方小行列式は非零である．
+実際，非零な列係数 $a_j$ を除けば Cauchy の行列式公式であり，
+分子は選んだ $I$ 側・$J$ 側それぞれの固有値の差の積，
+分母は両側の全ての差の積となる．
+$s=|\{i\in I:d_i\ne0\}|$，$t=|\{j\in J:d_j\ne0\}|$ とすると，
+非零対角成分を pivot に取って
+\begin{equation}\label{eq:smooth-cauchy-rank-support}
+ \operatorname{rank}R
+ =s+t+\min(m-s,n-t)=\min(m+t,n+s)
+\end{equation}
+を得る．従って階数二の全場合は次表で尽くされる．
+\[
+\begin{array}{c|c|c}
+ (m,n)&d_I&d_J\\\hline
+ (2,3)&\text{任意}&0\\
+ (3,2)&0&\text{任意}\\
+ (1,4)&\text{任意}&\text{ちょうど一成分だけ非零}\\
+ (4,1)&\text{ちょうど一成分だけ非零}&\text{任意}
+\end{array}
+\]
+この計算は非零対角成分の値によらず，階数低下境界も含めている．
+また $c=1$，$\operatorname{rank}R=2$ なので，rank 十八は
+$\gamma=\operatorname{rank}\delta_C=0$ と同値である．
+
+\paragraph{三配置での三次元の拡大核．}
+$(m,n)=(3,2)$ の場合，$D$ の列階数が二なので
+$\ker R=\mathbb C^I$ である．この部分空間上では $B=-A^{-1}$ であり，
+式~\eqref{eq:smooth-five-by-five-gluing} は
+$y\mapsto\operatorname{diag}(F(a_i))y$ となる．
+$\operatorname{im}[A,B]=\langle\mathbf1_I\rangle$ で，
+各 $e_i$ ($i\in I$) はこの直線に属さないから
+\[
+ \delta_C=0\quad\Longleftrightarrow\quad F(a_i)=0\quad(i\in I).
+\]
+$(m,n)=(4,1)$ で $d_h\ne0$ ($h\in I$) とすると，
+$\ker R=\mathbb C^{I\setminus\{h\}}$ であり，同じ議論から
+条件はその三点での評価の消滅となる．
+
+$(m,n)=(1,4)$ で $d_h\ne0$ ($h\in J$) とすると，$\ker R$ は
+\[
+ y_h=0,\qquad d_i y_i+\sum_{j\in J\setminus\{h\}}
+                \frac{a_j}{a_i-a_j}y_j=0\qquad(I=\{i\})
+\]
+で表される．左核の条件は $p_i=0$ であり，接合写像に見える成分は
+$F(a_j)y_j$ ($j\in J\setminus\{h\}$) だけである．
+各 $y_j$ は $\ker R$ 上非零な線型形式である．
+$d_i\ne0$ なら $y_i$ で調整でき，$d_i=0$ でも他の二つの非零 Cauchy 係数を
+使って調整できるからである．従ってこの場合も正確に三点での評価消滅を得る．
+
+異なる三つの非零点での評価は六次元の Laurent 空間上で独立なので，
+以上の三配置では $\{[C]:\delta_C=0\}$ が正確に三次元となる．
+$Q$ は brick であり，命題~\ref{prop:linear-kernel-extension-tangent-obstruction} の
+拡大軌道は一次元なので，$\operatorname{rank}\Psi_M\le24$ が従う．
+さらに，三つの評価消滅条件はいずれも自由な二つの対角係数に依存しない．
+$(3,2)$ では $b_J$ の二係数，$(4,1)$ では $b_h$ と $b_J$，
+$(1,4)$ では $b_I$ と $b_h$ を動かせる．
+後二者の $d_h\ne0$ は開条件なので，指定した点で二つの一次変形を制限しない．
+従って固定した $M$ の下で第二 net の二次元の変形が存在する．
+この二変形が基底変換を除いて独立であることは，以下の最後に確認する．
+
+\paragraph{$(2,3)$ 配置の全係数にわたる非零拡大．}
+残る $I$ の固有値を $a,b$ と書き，$J$ の三固有値について
+\[
+ P_J(x)=\prod_{j\in J}(x-a_j)
+       =x^3-\sigma_1x^2+\sigma_2x-\sigma_3
+\]
+と置く．自由な二つの対角係数を
+\[
+ b_a=-a^{-1}+\epsilon_a,
+ \qquad b_b=-b^{-1}+\epsilon_b
+\]
+で表す．次の式は全ての $\epsilon_a,\epsilon_b\in\mathbb C$ で定義される：
+\begin{equation}\label{eq:smooth-cauchy-global-extension}
+ \begin{split}
+ H(x)&=(x-a)(x-b)
+       +\frac{abx}{a-b}
+          \bigl(\epsilon_a(x-b)-\epsilon_b(x-a)\bigr),\\
+ F_*(x)&=\frac{P_J(x)H(x)}{x^2}.
+ \end{split}
+\end{equation}
+この Laurent 多項式の $x^{-2}$ 係数は $-ab\sigma_3\ne0$ であるから，
+$[F_*]$ はどのパラメータでも零にならない．
+
+式~\eqref{eq:smooth-five-by-five-gluing} を用いて
+$\delta_{C_{F_*}}=0$ を直接示す．
+$\alpha=-a^{-1}+\epsilon_a$，$\beta=-b^{-1}+\epsilon_b$ とし，
+$h=f_{-1}$，$t=f_{-2}=-ab\sigma_3$，$\eta=ab(a-b)$ と置く．さらに
+\[
+ z_a=\frac{t(\beta-\alpha)+\eta(\sigma_1-a)}{b-a},
+ \qquad z_b=\eta-z_a
+\]
+と置くと，行ベクトルの恒等式
+\begin{equation}\label{eq:smooth-cauchy-row-certificate}
+ (L_{F_*})_j=0\quad(j\in J),\qquad
+ (L_{F_*})_a-(L_{F_*})_b=z_aR_a+z_bR_b
+\end{equation}
+が成り立つ．以下に成分計算を記す．$j\in J$ の行は対角成分
+$F_*(a_j)=0$ 以外は初めから零である．$i\in I,j\in J$ の成分は
+\[
+ (L_{F_*})_{ij}
+    =\frac{-h+t(b_i-a_j^{-1})}{a_i-a_j}.
+\]
+$x=a_j$ として行差から右辺を引き，$x(a-x)(b-x)$ を掛けると
+\[
+ \eta x^3+
+ \bigl(t(\beta-\alpha)-bz_a-az_b\bigr)x^2
+ +\bigl(h(a-b)+t(b\alpha-a\beta)\bigr)x+t(a-b)
+ =\eta P_J(x)=0
+\]
+となる．ここでは $z_a,z_b$ の定義および
+$h(a-b)+t(b\alpha-a\beta)=\eta\sigma_2$ を使った．
+残る二つの対角成分については
+\[
+ \begin{split}
+ (L_{F_*})_{aa}
+  &=\epsilon_a\bigl(bP_J(a)-h+t\epsilon_a-2t/a\bigr)
+    =z_a a\epsilon_a,\\
+ (L_{F_*})_{bb}
+  &=\epsilon_b\bigl(aP_J(b)-h+t\epsilon_b-2t/b\bigr)
+    =-z_b b\epsilon_b.
+ \end{split}
+\]
+これは $H(a)=a^2b\epsilon_a$，$H(b)=ab^2\epsilon_b$ を代入した式であり，
+$\epsilon_a$ または $\epsilon_b$ が零の場合にもそのまま成り立つ．
+これで式~\eqref{eq:smooth-cauchy-row-certificate} が全成分で確認された．
+$p[A,B]=0$ は $p_a+p_b=0$ なので，この行恒等式から
+$pL_{F_*}y=0$ ($Ry=0$) を得る．
+
+\paragraph{$(2,3)$ 配置の拡大核は全点で直線である．}
+任意の $F$ が $\delta_{C_F}=0$ を満たすとする．
+$J$ の行を見ると $F(a_j)y_j=0$ ($y\in\ker R$) を得る．
+各 $y_j$ は $\ker R$ 上非零である．実際，$2\times3$ Cauchy 行列 $D$ の
+任意の二列が独立なので，その行空間はいずれの座標ベクトルも含まない．
+従って $R$ の行空間も $e_j^t$ を含まず，主張が従う．
+よって $F(a_j)=0$ ($j\in J$) であり，ある二次式を用いて
+\[
+ F(x)=\frac{P_J(x)(h_2x^2+h_1x+h_0)}{x^2}
+\]
+と書ける．このとき $t=-\sigma_3h_0$，$h=\sigma_2h_0-\sigma_3h_1$ である．
+
+行差 $(L_F)_a-(L_F)_b$ は $\zeta_aR_a+\zeta_bR_b$ と書ける．
+$J$ の三列で比較し，先と同じく $x(a-x)(b-x)$ を掛けた三次式は
+三つの根 $a_j$ ($j\in J$) を持つから，
+$(\zeta_a+\zeta_b)P_J(x)$ に等しい．
+定数係数と一次係数を比較すれば
+\[
+ \zeta_a+\zeta_b=h_0(a-b),\qquad
+ h_1(a-b)+h_0(b\alpha-a\beta)=0
+\]
+を得る．後者は $h_1$ を $h_0$ から一意に定める．
+$F_*$ の対応する定数係数は $ab\ne0$ だから，
+\[
+ F-\frac{h_0}{ab}F_*=dP_J(x)
+\]
+となる．右辺の $L$ は $dP_J(A)$ であり，その $a,b$ 行の差は $I$ の二列だけに
+支持する．これが $R_a,R_b$ の線型結合なら，$J$ 部分の Cauchy 行階数が二であることから
+その線型結合は零である．$P_J(a),P_J(b)\ne0$ より $d=0$ となる．
+従って拡大核は全点で正確に $\mathbb C F_*$ である．
+この証明では $\epsilon_a,\epsilon_b$ やそれらの式で除算しておらず，
+対角係数の特殊値も全て含んでいる．
+
+\paragraph{第二 net 方向に残る非自明な変形．}
+五つの順序付き固有値と二つの対角パラメータからなる
+滑らかな七次元空間
+\[
+ \mathcal P=
+ \{(a_1,\ldots,a_5):a_i\ne0,\ a_i\ne a_j\ (i\ne j)\}
+       \times\mathbb A^2_{\epsilon_a,\epsilon_b}
+\]
+上で，式~\eqref{eq:smooth-cauchy-global-extension} は全域正則な写像
+\[
+ \mathcal P\longrightarrow\mathbb P(\mathcal E)=\mathbb P^5,
+ \qquad N\longmapsto[F_*(N)]
+\]
+を与える．その微分の核は各点で少なくとも二次元である．
+上で示した一意性から，考えている Schur 拡大の射影 class は $[F_*(N)]$ に等しい．
+微分の核に沿っては $C_{F_*}$ の一次変化が $C_{F_*}$ の scalar 倍となるので，
+$K,Q$ を保つ block scalar の無限小基底変換で消せる．
+全族で $\operatorname{rank}K_N=11$，$\operatorname{rank}Q_N=7$，
+$\delta_{C_{F_*}}=0$ であるから，残った $N$ の一次変化は
+固定した $M$ に対する rank 十八条件の接空間に属する．
+
+最後に，$\mathcal P$ の接空間および先の三配置の二つの対角変形は，
+$N$ の二頂点基底変換を除いて単射に入る．
+実際，$N_0=I$ が固定されているので，基底変換による自明な変化は
+$(\dot A,\dot B)=([X,A],[X,B])$ と書ける．
+$\dot A$ が対角行列である一方，$[X,A]$ の対角成分は零なので
+$\dot a_i=0$ である．固有値の相異性から $X$ は対角行列となり，
+$[X,B]$ も対角成分が零だから，動かした二つの対角パラメータの微分も零となる．
+従って全ての配置において少なくとも二次元の非自明な第二 net 方向の変形が残り，
+\[
+ 26-\operatorname{rank}\Psi_N\ge2
+\]
+を得る．これで全ての配置の全点を処理した．
+\end{proof}
+
+\begin{corollary}[滑らかな商に対する単純非零スペクトルの全排除]
+\label{cor:smooth-quotient-simple-spectrum-exclusion}
+$M=\left(\begin{smallmatrix}K&C\\0&Q\end{smallmatrix}\right)$ の $Q$ が上記の滑らかな商であり，
+$N=(I,A,B)$ の $A$ が相異なる五つの非零固有値を持つとする．
+$M,N$ がともに Schur，$\operatorname{rank}\Phi(M,N)=18$ なら
+$\operatorname{rank}\Psi_N\le24$ である．
+従ってこの表示を持つ rigid Schur completion，特に AS completion は存在しない．
+\end{corollary}
+\begin{proof}
+$c=\operatorname{rank}[A,B]\ge1$，$k=\operatorname{rank}(I+BA)$ とすると，
+rank 十八は $c+k+\gamma=3$ と同値である．
+$k=0$ なら $B=-A^{-1}$ であり，Schur 性に反する．
+$k=1$ は定理~\ref{thm:smooth-rankone-all-supports} の全支持排除に含まれ，
+残る唯一の場合は $(c,k,\gamma)=(1,2,0)$ である．
+これは定理~\ref{thm:smooth-cauchy-simple-spectrum-exclusion} が排除する．
+\end{proof}
+
+この表示の存在を行列式曲線の被約性から導き，次に座標不変な制約へ移す．
+検算用の最小コードは六係数の式，七変数の行恒等式，三配置の評価写像を
+有理関数として確認する．一般点の数値標本から特殊点へ結論を延長する計算は用いない．
+
+\subsection{滑らかな商の補完に必要な非被約 determinant}
+
+ここでも第一 net を
+\[
+ M=\begin{pmatrix}K&C\\0&Q\end{pmatrix},\qquad
+ K=\begin{pmatrix}0&-w&v\\w&0&-u\\-v&u&0\end{pmatrix},
+ \qquad Q=\begin{pmatrix}u&v\\w&-u\end{pmatrix}
+\]
+とする．第二 net の係数を評価する射影平面では，第一側の
+$u^2+vw=0$ に双対な円錐曲線は
+\[
+ \mathcal C^\vee=\{u^2+4vw=0\}
+\]
+である．両平面の座標に同じ文字を使うが，以下の行列式曲線と接線は第二側の平面にある．
+
+\begin{lemma}[双対円錐曲線の接線と単純スペクトル表示]
+\label{lem:smooth-dual-conic-simple-spectrum}
+$d_N(u,v,w)=\det(uN_0+vN_1+wN_2)$ が零多項式でないとする．
+第一側の滑らかな商 $Q$ を保つ矢空間の変換と定数の左右基底変換により，
+$N_0=I$ と正規化できる．
+さらに，行列式曲線 $D=\{d_N=0\}$ が被約であり，
+$\mathcal C^\vee$ を既約成分に持たなければ，同じ種類の変換によって
+\[
+ N=(I,A,B),\qquad
+ A\text{ は相異なる五つの非零固有値を持つ}
+\]
+という表示にできる．これらの変換は両 net の Schur 性，
+$\operatorname{rank}\Phi$ および $\operatorname{rank}\Psi_N$ を保つ．
+\end{lemma}
+\begin{proof}
+$Q$ は跡零二次行列の標準表示なので，$\operatorname{PGL}_2$ による共役が
+第一側の円錐曲線の全射影自己同型を誘導する．第二側にはその反傾変換が作用し，
+$\mathcal C^\vee$ の全自己同型を与える．
+交代行列 $K$ も矢基底変換 $g$ に対して
+\[
+ K(gz)=\det(g)\,g^{-t}K(z)g^{-1}
+\]
+と変換するので，定数の左右基底変換によって $K,Q$ を元の形へ戻せる．
+上右 block だけが新しい拡大代表に変わる．
+従ってこれは二 net incidence の基底変換であり，主張した階数と Schur 性を保つ．
+
+$p\notin\mathcal C^\vee$ で $N_p$ が可逆となる点を選ぶ．このような点は
+$d_N\ne0$ から存在する．$p$ から $\mathcal C^\vee$ へ引ける二接線の接点は
+相異なるので，それらを $[0:1:0]$，$[0:0:1]$ へ送る
+$\operatorname{PGL}_2$ 変換を取れる．二接線の交点 $p$ は $[1:0:0]$ へ移る．
+その係数を左右基底変換で $I$ とすれば最初の正規化を得る．
+
+被約性の追加仮定の下で，一般の接線
+$L=T_q\mathcal C^\vee$ が $D$ と相異なる五点で交わることを示す．
+接線 incidence
+\[
+ \mathcal T=\{(q,p)\in\mathcal C^\vee\times\mathbb P^2:
+                 p\in T_q\mathcal C^\vee\}
+\]
+を考える．円錐曲線を $\mathbb P^1$ と同一視すると，
+$\mathcal T\simeq\mathbb P^1\times\mathbb P^1$ であり，
+第二射影 $\pi:\mathcal T\to\mathbb P^2$ は接点の対 $(q,r)$ を
+その接線の交点へ送る写像である．これは
+$\operatorname{Sym}^2\mathbb P^1\simeq\mathbb P^2$ への次数二の商写像で，
+$\mathcal C^\vee$ の外では有限 étale である．
+$D$ は被約で $\mathcal C^\vee$ を成分に持たないので，
+有効 Cartier 因子 $\pi^{-1}D$ は各成分の一般点で被約であり，
+滑らかな曲面上の因子として全体でも被約である．
+
+$\pi^{-1}D$ の第一射影に関する垂直成分は有限個である．
+他の各成分を正規化すると，第一因子 $\mathbb P^1$ への非定数写像は
+標数零で可分であり，分岐点は有限個しかない．
+これらと成分間の交点・特異点を避ければ，第一射影の fiber は被約である．
+その fiber $\{q\}\times\mathbb P^1$ は $T_q\mathcal C^\vee$ へ同型に写るので，
+一般の接線と $D$ の scheme-theoretic な交わりは被約となる．
+次数が五であることから，それは相異なる五点である．
+さらに $q\in\mathcal C^\vee\setminus D$ を選べる．
+
+この接線 $L$ 上で $p\notin D\cup\{q\}$ を選ぶ．
+$p$ からのもう一つの接点を $r$ とし，$(q,r)$ を
+$([0:1:0],[0:0:1])$ へ送る．すると $p$ は $[1:0:0]$ へ移り，
+新しい第一・第二係数は非零定数倍を除いて $N_p,N_q$ となる．
+$N_p$ を単位行列にすると $A$ は非零定数倍を除いて $N_p^{-1}N_q$ である．
+\[
+ \det(N_q-\lambda N_p)=0
+\]
+は $D\cap L$ の五点を表し，$N_p,N_q$ がともに可逆なので
+その五根は有限かつ非零である．交わりが被約であることから五根は相異なる．
+\end{proof}
+
+\begin{lemma}[階数一交換子の既知の三角化定理]
+\label{lem:rank-one-commutator-triangularization}
+複素正方行列 $A,B$ が $\operatorname{rank}[A,B]\le1$ を満たすなら，
+$A,B$ は同時に上三角化できる．特に
+$\det(uI+vA+wB)$ は一次式の積であり，滑らかな平面二次曲線を因子に持たない．
+\end{lemma}
+\begin{proof}
+これは Laffey の三角化定理であり，ここでは
+Choi--Laurie--Radjavi の短い証明
+\cite[Theorems~1.a, 1.d, pp.~330--331]{ChoiLaurieRadjavi1981}
+を記して自己完結させる．交換子が零なら可換な二行列の同時三角化を用いる．
+交換子が階数一なら $B$ は scalar でないので，固有値を引いて
+$B$ を非零特異行列としてよい．$\ker B$ が $A$ 不変なら真の共通不変部分空間を得る．
+そうでなければ $x\in\ker B$ で $BAx\ne0$ となるものがあり，
+\[
+ [A,B]x=-BAx,\qquad
+ \operatorname{im}[A,B]=\mathbb C BAx\subset\operatorname{im}B.
+\]
+従って $AB=BA+[A,B]$ から $\operatorname{im}B$ が $A$ 不変となり，
+やはり真の共通不変部分空間を得る．
+この部分空間への制限と商に誘導される交換子の階数は高々一なので，
+次元に関する帰納法により同時三角化できる．
+その表示で行列式は対角成分の積となる．
+\end{proof}
+
+\begin{lemma}[rank 一摂動における双対円錐因子の禁止]
+\label{lem:rank-one-product-no-dual-conic}
+任意の大きさ $n$ の複素行列 $A,B$ が
+$\operatorname{rank}(I+BA)=1$ を満たすなら，
+$\det(uI+vA+wB)$ は $u^2+4vw$ を因子に持たない．
+$A,B$ の半単純性や Schur 性は仮定しない．
+\end{lemma}
+\begin{proof}
+$BA=-I+rs^t$ と書き，円錐曲線を因子に持つと仮定する．
+その二点 $[0:1:0],[0:0:1]$ から $\det A=\det B=0$ を得る．
+$BA$ の階数は少なくとも $n-1$ なので
+\[
+ \operatorname{rank}A=\operatorname{rank}B
+   =\operatorname{rank}BA=n-1,\qquad s^tr=1.
+\]
+$\ker A=\ker BA=\mathbb Cr$ から $Ar=0$ である．
+$(AB+I)A=A(BA+I)=0$ より $\operatorname{rank}(AB+I)\le1$ であり，
+その trace は一なので
+\[
+ AB=-I+pq^t,\qquad q^tp=1
+\]
+と書ける．$\ker B=\ker AB=\mathbb Cp$ だから $Bp=0$ であり，
+$(BA+I)B=B(AB+I)=0$ および $(AB+I)A=0$ から
+\[
+ s^tB=0,\qquad q^tA=0
+\]
+も従う．
+
+形式変数 $t$ に対して
+\[
+ H(t)=A+2tI-t^2B,\qquad T(t)=I-tB,\qquad y(t)=T(t)^{-2}r
+\]
+と置く．$T(t)$ は $\mathbb C[[t]]$ 上可逆であり，
+\[
+ BH(t)=-T(t)^2+rs^t,\qquad s^ty(t)=1.
+\]
+従って $\mathbb C((t))$ 上で $\ker BH(t)=\mathbb C((t))y(t)$ である．
+円錐因子の仮定から $\det H(t)=0$ だから，$\ker H(t)$ は非零であり，
+$\ker H(t)\subset\ker BH(t)$ から $H(t)y(t)=0$ を得る．
+
+$Ar=0$ と $AB=-I+pq^t$ を用いて級数を計算すると
+\begin{equation}\label{eq:rank-one-product-conic-moments}
+ H(t)y(t)
+ =t\,p q^t(2I-tB)(I-tB)^{-2}r
+ =t\,p\sum_{k\ge0}(k+2)t^k q^tB^kr.
+\end{equation}
+標数零なので全ての $q^tB^kr$ が零となる．
+そこで $W=\operatorname{span}\{B^kr:k\ge0\}$ と置くと，
+$W$ は $B$ 不変であり，$Ar=0$ および
+\[
+ AB^kr=-B^{k-1}r\qquad(k\ge1)
+\]
+から $A$ 不変でもある．一方，$q^tW=0$ と $s^tr=1$ により
+\[
+ \operatorname{tr}\bigl([A,B]|_W\bigr)
+ =\operatorname{tr}\bigl((pq^t-rs^t)|_W\bigr)=-1.
+\]
+これは有限次元空間 $W$ 上の交換子の trace が零であることに反する．
+\end{proof}
+
+\begin{proposition}[滑らかな商の rank 十八 incidence は双対円錐因子を持たない]
+\label{prop:smooth-incidence-no-dual-conic}
+$M,N$ がともに Schur，$\operatorname{rank}\Phi(M,N)=18$，
+$d_N\ne0$ とする．このとき $d_N$ は $u^2+4vw$ を因子に持たない．
+相対剛性は仮定しない．
+\end{proposition}
+\begin{proof}
+補題~\ref{lem:smooth-dual-conic-simple-spectrum} の最初の正規化により
+$N=(I,A,B)$ としてよい．$c=\operatorname{rank}[A,B]$，
+$k=\operatorname{rank}(I+BA)$ と書けば，block incidence の公式から
+\[
+ c+k+\gamma=3,\qquad \gamma=\operatorname{rank}\delta_C\ge0
+\]
+である．$N$ の Schur 性から $c\ge1$ である．
+$k=0$ なら $B=-A^{-1}$ となって Schur 性に反するので $k\ge1$ でもある．
+従って $c=1$ または $k=1$ である．
+前者には補題~\ref{lem:rank-one-commutator-triangularization}，
+後者には補題~\ref{lem:rank-one-product-no-dual-conic} を適用する．
+使用した座標変換は $\mathcal C^\vee$ を保つので，元の表示にも結論が戻る．
+\end{proof}
+
+\begin{theorem}[滑らかな商の rigid completion に必要な非被約行列式]
+\label{thm:smooth-rigid-determinant-nonreduced}
+$M,N$ がともに Schur で
+\[
+ \operatorname{rank}\Phi(M,N)=18,\qquad
+ \operatorname{rank}\Psi_N=26,\qquad d_N\ne0
+\]
+を満たすなら，行列式曲線 $\{d_N=0\}$ は非被約である．
+従って滑らかな商を持つ AS 第一 net の補完は，
+第二 net の行列式が恒等零となる枝と，非零かつ非被約となる枝に限られる．
+第一 net 方向の剛性は，この限定には必要ない．
+\end{theorem}
+\begin{proof}
+$d_N$ が被約と仮定する．
+命題~\ref{prop:smooth-incidence-no-dual-conic} により
+$\mathcal C^\vee$ はその成分ではない．
+補題~\ref{lem:smooth-dual-conic-simple-spectrum} によって，
+$A$ が相異なる五つの非零固有値を持つ $N=(I,A,B)$ の表示にできる．
+しかし系~\ref{cor:smooth-quotient-simple-spectrum-exclusion} は
+この表示に対して $\operatorname{rank}\Psi_N\le24$ を与える．矛盾である．
+\end{proof}
+
+階数一交換子の三角化自体は既知の結果である．
+本節の具体的な帰結は，接合写像の階数式と単純スペクトルでの変形障害を組み合わせて，
+滑らかな商に対する全ての被約 determinant を排除する点にある．
+非被約 determinant および恒等零 determinant の全 completion は，この定理では決定していない．
+
+\begin{example}[rank 十八と両 Schur 条件を満たす非二次点]
+\label{ex:linear-kernel-full-incidence-nonquadratic}
+剛性条件の必要性を示すため，$A=\operatorname{diag}(1,2,3,4,5)$ とし，
+$R_{ij}=(a_i-a_j)^{-1}$ を $i=1,2$，$j=3,4,5$ で定め，その他の成分を零とする．
+$B=(-I+R)A^{-1}$，$N=(I,A,B)$ と置き，
+\[
+ C=\begin{pmatrix}
+ \frac{17}{24}u-\frac18v+\frac{15}{8}w&\frac{137}{60}w\\
+ \frac1{120}v&0\\0&w
+ \end{pmatrix}
+\]
+を取る．このとき有理数上の正確な階数は
+\[
+\begin{aligned}
+ \operatorname{rank}[A,B]=1,\quad\operatorname{rank}(I+BA)=2,
+ &\quad\operatorname{rank}\Phi=18,\\
+ \operatorname{rank}\Theta_M=\operatorname{rank}\Theta_N=49,
+ &\quad\operatorname{rank}\Psi_N=24,\quad\operatorname{rank}\Psi_M=18.
+\end{aligned}
+\]
+である．従って rank 十八と両 Schur 条件だけによる普遍排除は成り立たない．
+この例の一因子支持は $(5,3,5,7)$，隣接支持は $(5,10,5,10)$ であり，
+full incidence に属する．第一 net の原始核次数型は $(1,3,0)$ である．
+対応する二元五次式は
+\[
+ F_C(s,t)=\frac1{120}\prod_{j=1}^5(s-jt)
+\]
+である．従って五点が相異なる部分にも，rank 十八と両 Schur 条件を満たす点は存在する．
+一方，巡回次数三の交差次元は $(7,5,4,5)$ となり，二次 Frobenius 条件を失う．
+従ってこの例は，二次性に両剛性を加えた条件への反例ではない．
+以上の有限恒等式と階数は \nolinkurl{scripts/check_linear_kernel_incidence.py} で再現する．
+\end{example}

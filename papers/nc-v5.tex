@@ -1,4 +1,4 @@
-% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.11
+% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.12
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -43,7 +43,7 @@
 非可換 quintic del Pezzo 三次元多様体\\
 \large 大域的な有限還元，古典 GIT fiber と形式構成}
 \author{}
-\date{2026年12月5日\quad v0.11\quad 研究草稿}
+\date{2026年12月5日\quad v0.12\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -61,8 +61,11 @@ Kronecker 半安定性と低階数行列空間の分類により一般階数三�
 線型原始右核を持つ Schur 第一 net は，五つの二次元商の六次元拡大空間から，
 四十三個のパラメータを持たない型，三つの一変数族，一つの二変数族に完全分類する．
 滑らかな conic 商では二元五次式の軌道に対応し，その五点因子が階数低下を記述する．
-scalar 商の二型はともに rigid Schur completion を持たない．
-残る型の AS completion の存在判定は別に必要である．
+scalar 商の二型と非分裂二直線商の五型は rigid Schur completion を持たず，
+核次数 $(1,2)$ の候補は一型だけとなる．非分裂二直線商の六型について，
+第二行列式が恒等零となる枝も全排除する．滑らかな conic 商では，
+第二行列式が非零なら非被約であることが剛 completion の必要条件となる．
+残る三十六型と連続族の AS completion の存在判定は別に必要である．
 基点を持つ具体的な交代 net では，剛 completion の全候補を四つに尽くして排除する．
 第一 Serre 判定は，二方向の剛性，二つの四次分配条件，上三角六 corner に縮約される．
 また七十八次元の二次 Frobenius 代数で Koszul でない有理数例を構成し，
@@ -162,10 +165,21 @@ scalar 商は二軌道，非 scalar 二重直線商は八軌道，分裂する�
 （定理~\ref{thm:linear-kernel-first-net-classification}）．
 このうち scalar 商の二型にはともに rigid Schur completion が存在せず，
 従って AS completion も存在しない（定理~\ref{thm:scalar-quotient-no-rigid-completion}）．
-残る線型核型には四十一型と上記の連続族があり，特に $(1,2,1)$ は
-非分裂の二直線商の六型だけとなる．これは全第一 net の候補被覆であり，
-各型の AS completion の存在判定を含まない．拡大空間の接写像から第一方向の
-相対剛性への追加条件を与え，滑らかな商の rank 一摂動の開枝を排除する．
+さらに非分裂二直線商の $(1,2,1)$ 六型のうち五型にも rigid Schur completion が存在しない
+（定理~\ref{thm:cross-five-no-rigid-completion}）．六型全ての零 determinant 枝は
+原始核の成分空間と矩形 block の階数下界から排除し，五型の非零枝は
+全ての重み付き表示と階数低下境界を覆って排除する．
+従って残る線型核型は三十六型と上記の連続族であり，$(1,2,1)$ の候補は
+$(f,g)=(0,uw(w-u))$ の一型だけである．これは第一 net の候補被覆であり，
+残る型の AS completion の存在を意味しない．
+
+滑らかな商では，拡大空間の接写像と第二 net の変形を併用する．
+単純な非零固有値を持つ表示 $N=(I,A,B)$ の全ての rank 一摂動支持と Cauchy 型を処理し，
+rank 十八かつ両 Schur の場合に $\operatorname{rank}\Psi_N\le24$ を得る．
+さらに第二側の双対 conic の接線を使って被約行列式からこの表示を作り，
+双対 conic 自体が因子となる場合も別に排除する．従って滑らかな商の剛 completion では，
+非零の第二行列式曲線は必ず非被約である
+（定理~\ref{thm:smooth-rigid-determinant-nonreduced}）．
 他方，rank 十八と両 Schur 条件を満たす非 AS 例があるため，それらだけでの全排除はできない．
 次数 $(2,2)$ でも射影基点があれば古典型とは限らず，各部分の全 AS completion の列挙はなお必要である．
 基点を持つ具体的な交代 net $M_{\mathrm{cyc}}$ については，
@@ -320,6 +334,12 @@ Frobenius 双対を quantum determinant へ翻訳する．この一般対応を�
 本稿は古典 transvectant，有限階数条件，Artin 基底での flatness・正則性と
 trace 忘却後の gauge を具体化する．
 
+滑らかな二次元商の completion に用いる階数一交換子の同時三角化は既知であり，
+Choi--Laurie--Radjavi \cite[Theorems~1.a, 1.d]{ChoiLaurieRadjavi1981} の短い証明を記す．
+本稿での具体的な帰結は，六係数接合式，rank 一摂動の全支持，Cauchy 型の全係数変形，
+双対 conic の接線による正規化を組み合わせ，第二行列式の被約な全ての枝を排除する点にある．
+この適用を含む具体的成果の新規性の最終確認は未了である．
+
 Loginov--Orlov \cite{LoginovOrlov2026} は三次元 minifold の Euler 行列の
 mutation 類が Euler degree $22,40,54,64,72$ に分類されると abstract で述べる．
 本稿は degree40 の標準型を扱う．確認できたのは同論文の書誌と abstract であり，
@@ -434,7 +454,9 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 \input{sections/determinantal_sheaves}
 \input{sections/first_net_stability}
 \input{sections/linear_kernel_extensions}
+\input{sections/smooth_quotient_completions}
 \input{sections/boundary_completions}
+\input{sections/cross_quotient_completions}
 \input{sections/finite_candidate_space}
 \input{sections/as_recognition}
 \input{sections/serre_corner_reduction}
@@ -472,7 +494,11 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 古典・非零 Jordanian 第一関係は既に各一候補に確定している．
 scalar 商を持つ線型核型は二軌道に確定し，両軌道とも
 全 rigid Schur completion の不存在によって候補から除外できる．
-次は非 scalar な Jordan 商・可約商の拡大空間と，安定化導分の持上げを調べる．
+線型核の五商型と全拡大の分類も完了し，交差商の $(1,2)$ 五型をさらに全排除した．
+次は残る $(f,g)=(0,uw(w-u))$ 一型の非零 determinant 枝を閉じ，
+$(1,3)$ の三十五型と連続族の全 completion を処理する．
+滑らかな商では第二行列式が恒等零または非被約となる枝だけが残る．
+これらの退化を原始核と primary/Jordan 表示に分け，接合写像と両方向の剛性を課す．
 $M_{\mathrm{cyc}}$ も同じ意味で全排除したが，残る五次数型全体の排除ではない．
 特異・可約・非被約の determinant を除外して，滑らかな五次曲線上の
 線束だけで全対象を記述したとしてはならない．

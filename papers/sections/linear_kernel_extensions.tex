@@ -884,22 +884,25 @@ source，target，三つの矢の定数基底変換で割る．その全同型�
 
 \begin{corollary}[線型核を持つ AS 第一 net の候補]
 \label{cor:linear-kernel-as-candidate-list}
-線型原始右核を持つ AS 第一 net は，scalar 商の二型を除いた
-四十一個のパラメータを持たない型，三つの一変数族，一つの二変数族のいずれかである．
-特に $(1,2,1)$ の候補は，上の非分裂二直線商の六型に限られる．
+線型原始右核を持つ AS 第一 net は，scalar 商の二型と非分裂二直線商の五型を除いた
+三十六個のパラメータを持たない型，三つの一変数族，一つの二変数族のいずれかである．
+特に $(1,2,1)$ の候補は，非分裂二直線商の $(f,g)=(0,uw(w-u))$ 一型に限られる．
 これは候補の完全な被覆であり，残る全型に AS completion が存在するという意味ではない．
 \end{corollary}
 \begin{proof}
 定理~\ref{thm:scalar-quotient-no-rigid-completion} により，scalar 商の二型には
-rigid Schur completion が存在しない．AS completion はこの必要条件を満たすので，
-それらを前の定理の一覧から除けばよい．
+rigid Schur completion が存在しない．さらに定理~\ref{thm:cross-five-no-rigid-completion} により，
+非分裂二直線商の $(1,2,1)$ 六型のうち上記以外の五型も排除される．
+AS completion はこの必要条件を満たすので，合計七型を前の定理の一覧から除けばよい．
 \end{proof}
 
 ここで有限個の型とは軌道の代表が自由パラメータを持たないという意味であり，
 他の族の閉包から位相的に孤立しているとは限らない．また本定理は第一 net の軌道集合の分類である．
 第二 net の全 completion，AS/noetherian 性，各代数の添字付き同型類までの完全分類は残る．
-まず六つの $(1,2,1)$ 型で安定化導分の持上げを用い，次いで $(1,3,0)$ の有限型と
-一・二変数族で，以下の block 条件および両方向の剛性を課す．
+残る $(1,2,1)$ 一型では安定化導分の持上げを用い，$(1,3,0)$ の有限型と
+一・二変数族には，以下の block 条件および両方向の剛性を課す．
+滑らかな商については第~\ref{sec:smooth-quotient-completions} 節で
+第二行列式が被約となる全ての completion を排除する．
 
 
 \subsection{任意の二次元商に対する block 条件と拡大接空間}
@@ -1034,142 +1037,146 @@ $75-\operatorname{rank}\Psi_M-49=26-\operatorname{rank}\Psi_M$ である．
 その核が $e$ 次元より大きければ，その枝の全ての Schur 拡大で第一方向の剛性を失う．
 これは任意の $Q$ の不存在を主張するものではなく，両方向の判定を短くする有限条件である．
 
-\subsection{滑らかな商と rank 一摂動の開枝}
-
-以下では $z=(u,v,w)$ とし，
+\begin{proposition}[交差商・滑らかな conic 商と線型核を持つ相手の普遍的排除]
+\label{prop:cross-smooth-no-linear-kernel-partner}
+第一 net を
 \[
- K=\begin{pmatrix}0&-w&v\\w&0&-u\\-v&u&0\end{pmatrix},
- \qquad Q=\begin{pmatrix}u&v\\w&-u\end{pmatrix}
+ M=\begin{pmatrix}K&C\\0&Q\end{pmatrix},\qquad
+ Q_{\mathrm{cross}}=\begin{pmatrix}u&w\\0&v\end{pmatrix},\quad
+ Q_{\mathrm{sm}}=\begin{pmatrix}u&v\\w&-u\end{pmatrix}
 \]
-とする．$N=(I,A,B)$ に対して
+とし，商 $Q$ が交差型または滑らかな conic 型であるとする．
+第二 net $N$ が $5\times5$ Kronecker brick で，一次の原始右核または左核を持つならば，
 \[
- Q_N=\begin{pmatrix}I&A\\B&-I\end{pmatrix},
- \qquad\operatorname{rank}Q_N=5+\operatorname{rank}(I+BA).
+ \operatorname{rank}\Phi(M,N)\ge
+ \begin{cases}20&Q\text{ が交差型},\\21&Q\text{ が滑らかな conic 型}\end{cases}
 \]
-従って $c=\operatorname{rank}[A,B]$ と書けば，rank 十八の必要十分条件は
-\[
- \operatorname{rank}(I+BA)+\gamma=3-c
-\]
-となる．次の補題は，この式を満たす有力な rank 一摂動の開枝を全て除く．
-
-\begin{proposition}[相異なる五固有値を持つ rank 一摂動の排除]
-\label{prop:smooth-quotient-rankone-open-exclusion}
-$A=\operatorname{diag}(a_1,\ldots,a_5)$ とし，$a_i$ は相異なる非零複素数とする．
-$r,s\in\mathbb C^5$ の全成分が非零であるとき
-\[
- B=(-I+rs^t)A^{-1},\qquad N=(I,A,B)
-\]
-と置く．この $N$ は Schur である．しかし
-$\operatorname{rank}\Phi(\left(\begin{smallmatrix}K&C\\0&Q\end{smallmatrix}\right),N)=18$
-を満たす $C$ は全て $C=KU+VQ$ と書ける．従ってこの枝では
-第一 net は $K\oplus Q$ に分裂し，Schur completion は存在しない．
-この結論には相対剛性を仮定しない．
+である．この下界は拡大 class $C$ に依存せず，剛性条件や安定化群の持上げを仮定しない．
+従ってこれら二商型の第一 net は，線型原始核を持つ第二 net による completion を持たない．
 \end{proposition}
 \begin{proof}
-第二 net の二頂点で同じ対角基底変換を施すことにより，$r=\mathbf1=(1,\ldots,1)^t$
-とできる．この操作で $A$ は変わらず，$s_i$ は $r_i s_i$ に置き換わるので全て非零のままである．
-$A$ と可換な行列は対角であり，$B$ の全ての非対角成分が非零だから，
-両方と可換な対角行列は scalar である．これで $N$ の Schur 性を得る．
-\[
- [A,B]=A\mathbf1s^tA^{-1}-\mathbf1s^t
-\]
-の階数は二であり，$\operatorname{rank}(I+BA)=1$ である．従って
-$\operatorname{rank}K_N=12$，$\operatorname{rank}Q_N=6$ であり，rank 十八は
-$\delta_C=0$ と同値になる．
-
-$\mathbf a=(a_1,\ldots,a_5)^t$ と置く．$K_N$ の左核は
-\[
- (p,pA,pB)=(p,pA,-pA^{-1}),
- \qquad p\mathbf1=p\mathbf a=0
-\]
-であり，$Q_N$ の右核は $(-Ay,y)^t$，$s^ty=0$ である．
-$C$ の成分を
-\[
- C_{i0}=\alpha_i u+\beta_i v+\gamma_iw,
- \quad C_{i1}=\eta_i u+\epsilon_i v+\zeta_iw\quad(0\le i\le2)
-\]
-と書き，$d_0(x)=1,d_1(x)=x,d_2(x)=-x^{-1}$ および
-\[
- F(x)=\sum_{i=0}^2d_i(x)
-  \bigl((\gamma_i+\eta_i)+(\epsilon_i-\alpha_i)x-\beta_i x^2-\zeta_i x^{-1}\bigr),
- \qquad t=\zeta_2
-\]
-を定める．$F$ は $x^{-2},x^{-1},1,x,x^2,x^3$ の線型結合であり，
-$x^{-2}$ の係数は $t$ である．直接代入すると
-\[
- (p,pA,pB)C_N\binom{-Ay}{y}
-   =p\bigl(F(A)-tA^{-1}\mathbf1s^tA^{-1}\bigr)y.
-\]
-また $C\mapsto F$ は六次元の Laurent 多項式空間への全射で，
-$KU+VQ$ 上では零となる．例えば $-vE_{10},-vE_{00},vE_{01},wE_{00},-wE_{01},wE_{21}$
-の像は順に $x^3,x^2,x,1,x^{-1},x^{-2}$ である．gauge 空間は十二次元なので，
-その核は正確にこの gauge 空間である．
-
-ここで全ての $s_i\ne0$ を使い，$z_i=s_i y_i$，
-$g_i=F(a_i)/s_i$，$\mathbf w=(a_1^{-1},\ldots,a_5^{-1})^t$ と置く．
-rank 条件は
-\begin{equation}\label{eq:smooth-rankone-weighted-bilinear}
- p\bigl(\operatorname{diag}(g)-t\mathbf w\mathbf w^t\bigr)z=0
- \quad\text{for all }p\mathbf1=p\mathbf a=0,\quad\mathbf1^tz=0
+同時に矢基底を変えて必要な商を上記の標準形に取る．$N$ の線型核の存在はこの操作で保たれる．
+両商とも，非零の全 $z\in\mathbb C^3$ で $Q(z)\ne0$ なので
+\begin{equation}\label{eq:cross-smooth-first-pointwise-rank}
+ \operatorname{rank}M(z)\ge\operatorname{rank}K(z)+\operatorname{rank}Q(z)\ge3.
 \end{equation}
-となる．この可逆な係数変換によって対称双線型形式を得ており，
-最初から $s=\mathbf1$ と仮定してはいない．
+次の定数計算を用いる：
+\begin{equation}\label{eq:cross-smooth-koszul-small-ranks}
+ \det\Phi(K,K)=-2,\qquad
+ \operatorname{rank}\Phi(K,Q_{\mathrm{cross}})=5,\qquad
+ \det\Phi(K,Q_{\mathrm{sm}})=1.
+\end{equation}
+最初の恒等式は $\operatorname{Mat}_3$ 上の写像
+$X\mapsto\operatorname{tr}(X)I-X^t$ の固有空間分解からも従う．
+$\Phi(M,K)$ は，基底の順を変えると対角 block が $\Phi(K,K)$ と $\Phi(Q,K)$ の上三角行列である．
+第一 block が可逆なので
+\begin{equation}\label{eq:cross-smooth-first-koszul-rank}
+ \operatorname{rank}\Phi(M,K)=9+\operatorname{rank}\Phi(Q,K)
+ =\begin{cases}14&Q\text{ が交差型},\\15&Q\text{ が滑らかな conic 型}.
+ \end{cases}
+\end{equation}
 
-対称性により，式~\eqref{eq:smooth-rankone-weighted-bilinear} の行列は
-ある $c\in\mathbb C$，$b\in\mathbb C^5$ を使って
+まず $N$ が一次右核を持つとする．命題~\ref{prop:linear-kernel-net-block} より
 \[
- \operatorname{diag}(g)-t\mathbf w\mathbf w^t
-      =c\mathbf a\mathbf a^t+\mathbf1b^t+b\mathbf1^t
+ N=\begin{pmatrix}K&C_N\\0&Q_N\end{pmatrix},\qquad\det Q_N\ne0
 \]
-と書ける．実際，$\mathbf1^\perp$ 上の制限は
-$\langle\mathbf1,\mathbf a\rangle^\perp$ を radical に持つので，一次元の商上の形式である．
-従って非対角成分は
+と書ける．ここで $K$ は固定した元の矢座標の標準 $K$ のままで取れる．
+実際，核の三つの独立な一次成分を source の定数基底で $(u,v,w)$ に変え，
+その Koszul syzygy を target 基底で標準化すればよい．
+また $K(Az)=(\det A)A^{-t}K(z)A^{-1}$ により，$K$ の矢変換は常に定数左右変換へ吸収される．
+
+$\det Q_N$ が可約なら，五商分類より $Q_N$ は scalar，Jordan，分裂または交差型である．
+いずれも固定した矢座標で定数の左右変換により
+$Q_N=\left(\begin{smallmatrix}\ell_1&m\\0&\ell_2\end{smallmatrix}\right)$，
+$\ell_1\ell_2\ne0$ と書ける．式~\eqref{eq:cross-smooth-first-pointwise-rank} より
 \[
- -\frac{t}{a_i a_j}=c a_i a_j+b_i+b_j\qquad(i\ne j)
+ \operatorname{rank}\Phi(M,Q_N)\ge
+ \operatorname{rank}M(\ell_1)+\operatorname{rank}M(\ell_2)\ge6.
 \]
-を満たす．四つの相異なる添字について交差差を取ると
+ここで $M(\ell)$ は一次形式 $\ell$ の係数ベクトルにおける評価を意味する．
+
+$\det Q_N$ が既約なら，$Q_N$ は滑らかな conic 型である．
+$K$ の上記 $\mathrm{GL}_3$ 共変性により，$Q_N$ の矢変換による $\Phi(K,Q_N)$ の階数は変わらない．
+左右基底変換でも変わらないので，式~\eqref{eq:cross-smooth-koszul-small-ranks} から
+$\operatorname{rank}\Phi(K,Q_N)=6$ を得る．第一 net の block を用いれば
+$\operatorname{rank}\Phi(M,Q_N)\ge6$ である．従って全 $Q_N$ に対して
 \[
- c=-\frac{t}{a_i a_j a_k a_l}
+ \operatorname{rank}\Phi(M,N)\ge
+ \operatorname{rank}\Phi(M,K)+\operatorname{rank}\Phi(M,Q_N)
+ \ge14+6\quad\text{または}\quad15+6
 \]
-を得る．五つの $a_i$ は相異なるので，四つ組を二通り選ぶと $t=c=0$ となる．
-すると $b_i+b_j=0$ ($i\ne j$) から $b=0$，従って $g=0$ を得る．
-$F(a_i)=0$ が五点で成立し，さらに $x^2F(x)$ は次数五以下で定数項も零である．
-五点は非零だから $F=0$ であり，$C$ は gauge 空間に属する．
+となる．
+
+一次左核の場合は $N^t$ の block 表示を用いる．$K^t=-K$ であり，
+$Q_N^t$ も任意の正則二次商として上の議論が適用できる．
+上三角が下三角へ替わっても対角 block の階数和は下界なので，同じ結論を得る．
 \end{proof}
 
-この命題が扱わないものには，$A$ が特異または非半単純の場合，固有値が重複する場合，
-$r,s$ の零成分を含む場合，$\operatorname{rank}(I+BA)=2$ の場合，および $\det N=0$ の枝がある．
-特に，線型原始核を持つ全第一 net の AS completion 不存在を主張する結果ではない．
+\begin{lemma}[四成分二次核の二段 scalar block 構造]
+\label{lem:quadratic-four-double-scalar-block}
+$N$ を一般階数四の $5\times5$ Kronecker brick とし，
+原始二次右核または左核の成分空間が四次元であるとする．
+任意の第一 net $M$ に対して
+\[
+ r_M=\operatorname{rank}\Phi(M,K),\qquad
+ m_M=\min_{z\in\mathbb P^2}\operatorname{rank}M(z)
+\]
+と置くと，$\operatorname{rank}\Phi(M,N)\ge r_M+2m_M$ である．
+\end{lemma}
+\begin{proof}
+右核の場合を扱う．核の四成分が張る source 空間へ制限すると，各行はその四成分の一次 syzygy である．
+従って係数像の次元は一次 syzygy 空間の次元以下である．
+この source に対する係数像の次元が五ならば，その五行は四成分二次核の独立な一次 syzygy になるが，
+そのような syzygy は四次元以下である．この最後の主張を以下で示す．
 
-\begin{example}[rank 十八と両 Schur 条件を満たす非二次点]
-\label{ex:linear-kernel-full-incidence-nonquadratic}
-上の限界を示すため，$A=\operatorname{diag}(1,2,3,4,5)$ とし，
-$R_{ij}=(a_i-a_j)^{-1}$ を $i=1,2$，$j=3,4,5$ で定め，その他の成分を零とする．
-$B=(-I+R)A^{-1}$，$N=(I,A,B)$ と置き，
+四つの独立な二次式 $q_1,\ldots,q_4$ の基底を行簡約し，
+相異なる四つの先頭単項式を取る．六つの二次単項式から四つを選ぶ十五通りのいずれでも，
+それらに $u,v,w$ を掛けて得る相異なる三次単項式は八個以上である．
+これらは $S_1\langle q_1,\ldots,q_4\rangle$ の先頭単項式に含まれるので，
+その次元は八以上であり，一次 syzygy 次元は $12-8=4$ 以下である．
+この十五集合の計数は定数の組合せ計算であり，一般位置の仮定を用いない．
+
+半安定性よりこの四次元 source の全像は四次元以上なので，正確に四次元である．
+従って定数基底を選び
 \[
- C=\begin{pmatrix}
- \frac{17}{24}u-\frac18v+\frac{15}{8}w&\frac{137}{60}w\\
- \frac1{120}v&0\\0&w
- \end{pmatrix}
+ N=\begin{pmatrix}P&C\\0&\ell_0\end{pmatrix},\qquad
+ P\in\operatorname{Mat}_{4,4}(S_1),\quad\ell_0\ne0
 \]
-を取る．このとき有理数上の正確な階数は
+と書ける．$\ell_0=0$ は定数左核を与えて半安定性に反する．
+$N$ の一般階数四から $P$ の一般階数は三である．
+$P$ は balanced 部分表現なので半安定であり，その原始右核は元の四成分二次核である．
+
+$\operatorname{adj}P$ は三次である．原始核分解を
+$\operatorname{adj}P=h q r^t$ と書くと，$\deg q=2$ であり，
+$P$ の target 支持が四次元なので $r$ は定数でない．
+従って $\deg r=1$，$\deg h=0$ である．
+転置も半安定性を保つため，$P^t$ の一次右核の成分空間が二次元なら
+二次元 source が一次元以下の像を持つことになり，不可能である．
+従ってこの成分空間は三次元であり，線型核の block 議論を $4\times4$ に適用すると
 \[
-\begin{aligned}
- \operatorname{rank}[A,B]=1,\quad\operatorname{rank}(I+BA)=2,
- &\quad\operatorname{rank}\Phi=18,\\
- \operatorname{rank}\Theta_M=\operatorname{rank}\Theta_N=49,
- &\quad\operatorname{rank}\Psi_N=24,\quad\operatorname{rank}\Psi_M=18.
-\end{aligned}
+ P^t\simeq\begin{pmatrix}K&c\\0&\ell_1\end{pmatrix},\qquad\ell_1\ne0
 \]
-である．従って rank 十八と両 Schur 条件だけによる普遍排除は成り立たない．
-この例の一因子支持は $(5,3,5,7)$，隣接支持は $(5,10,5,10)$ であり，
-full incidence に属する．第一 net の原始核次数型は $(1,3,0)$ である．
-対応する二元五次式は
+を得る．ここでも $K$ は元の矢座標で標準化できる．
+この二つの三角 block 表示と $K^t=-K$ から
 \[
- F_C(s,t)=\frac1{120}\prod_{j=1}^5(s-jt)
+ \operatorname{rank}\Phi(M,N)\ge
+ \operatorname{rank}\Phi(M,P)+\operatorname{rank}M(\ell_0)
+ \ge r_M+\operatorname{rank}M(\ell_1)+\operatorname{rank}M(\ell_0)
+ \ge r_M+2m_M
 \]
-である．従って五点が相異なる部分にも，rank 十八と両 Schur 条件を満たす点は存在する．
-一方，巡回次数三の交差次元は $(7,5,4,5)$ となり，二次 Frobenius 条件を失う．
-従ってこの例は，二次性に両剛性を加えた条件への反例ではない．
-以上の有限恒等式と階数は \nolinkurl{scripts/check_linear_kernel_incidence.py} で再現する．
-\end{example}
+となる．左核なら全てを転置した上下三角 block で同じ不等式を得る．
+\end{proof}
+
+\begin{corollary}[交差・滑らかな商に残る特異な相手]
+\label{cor:cross-smooth-partner-five-quadrics}
+命題~\ref{prop:cross-smooth-no-linear-kernel-partner} の第一 net $M$ に対して，
+$\det N=0$ の Kronecker brick $N$ が $\operatorname{rank}\Phi(M,N)=18$ を満たすならば，
+両側の原始核は二次で，どちらも五成分が線型独立である．
+\end{corollary}
+\begin{proof}
+一般階数三以下と $(1,1)$ 型を既に排除しているので，原始核次数の五型が適用できる．
+一次核は命題~\ref{prop:cross-smooth-no-linear-kernel-partner} で除かれる．
+原始二次核の三成分以下の場合は補題~\ref{lem:primitive-quadratic-small-span} で除かれ，
+四成分の場合も前補題で incidence 階数二十以上または二十一以上となる．
+従って両側で五成分が独立な二次核だけが残る．
+\end{proof}

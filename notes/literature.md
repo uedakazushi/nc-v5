@@ -1,6 +1,6 @@
 # nc-v5：文献と適用範囲
 
-2026-12-05 / v0.11。一次資料の確認日：2026-12-05。
+2026-12-05 / v0.12。一次資料の確認日：2026-12-05。
 
 本ノートは書誌、参照箇所、適用条件、実際の確認範囲を管理する。証明は `papers/nc-v5.tex` とその分割原稿、研究の優先順位は `00_research_plan.md` を正本とする。「本文確認済み」は使用する定理の記述と仮定を確認したことを意味し、原典の全証明を独立に再証明したことや形式証明器による検証を意味しない。
 
@@ -222,6 +222,22 @@ Theorem `thm:formal-tensor-equivalence` は、特殊繊維の同定を固定し�
 
 ## 6. 第一関係 net と determinant 座標
 
+### Choi–Laurie–Radjavi：階数一交換子の同時三角化
+
+M.-D. Choi, C. Laurie, H. Radjavi, *On commutators and invariant subspaces*,
+Linear and Multilinear Algebra **9** (1981), no. 4, 329–340.
+DOI [10.1080/03081088108817383](https://doi.org/10.1080/03081088108817383)。
+[著者が公開した一次本文](https://www.researchgate.net/publication/243041240_On_commutators_and_invariant_subspaces)。
+引用キー：`ChoiLaurieRadjavi1981`。
+
+**一次本文確認済み（2026-12-05）**：§1、Theorem 1.a（p.330）のkernel/range不変性と、
+Theorem 1.d（p.331）のrank[A,B]≤1に対する同時三角化。
+既知のLaffeyの定理の短証明であり、本稿でもその証明を記して自己完結させる。
+`smooth_quotient_completions.tex` では、N=(I,A,B)のrankcomm1枝の行列式が一次式の積となることに用いる。
+これとrank(I+BA)=1の別のtrace論証から双対conic因子を排除し、
+単純スペクトルの変形障害と接線正規化を合わせて、剛completionの非零行列式が非被約である必要条件を得る。
+三角化自体を新規成果としない。この具体的適用と他のcompletion排除の新規性の最終確認は未了。
+
 ### Ito–Kanemitsu–Takamatsu–Tanaka：古典の交代 net
 
 Tetsushi Ito, Akihiro Kanemitsu, Teppei Takamatsu, Yuuji Tanaka, *Quintic del Pezzo threefolds in positive and mixed characteristic*, [arXiv:2506.15086](https://arxiv.org/abs/2506.15086), [PDF](https://arxiv.org/pdf/2506.15086), 2025; 確認した本文は v2（2025-11-19）。
@@ -268,7 +284,14 @@ M. D. Atkinson, *Primitive spaces of matrices of bounded rank. II*, 同誌 **34*
 
 `linear_kernel_extensions.tex` は正則な2×2商の五型を左右・矢基底変換で尽くし、六次元のExt商と全安定化群作用を直接計算する。Jordan商の8軌道、分裂商の10軌道、非分裂二直線商の18型と2一変数族、smooth商の二元五次式表示を証明し、線型右核を持つSchur第一net全体を43型・3一変数族・1二変数族に分類する。smooth商のrank-drop schemeは五点divisorであり、cokerはI_Z(3)。二元形式・P1点配置・Kronecker拡大の一般理論は既知で、この具体的な5×5第一netへの全分類とAS候補への適用の先行性は未確認である。一般のnetのAS補完を分類したとはしない。
 
-同節のblock階数式と拡大接空間の単射は直接の線型代数で証明する。smooth商のrank一摂動の開枝の排除は、全r/s成分非零・五つの単純非零固有値という仮定を保持した全係数の論証であり、境界までの普遍排除ではない。full support・rankΦ18・両Schurを満たす非二次Cauchy例も本文で明示した。これらの具体的結果の新規性も最終確認していない。
+同節のblock階数式と拡大接空間の単射は直接の線型代数で証明する。
+`smooth_quotient_completions.tex` ではrank一摂動の全r/s支持とCauchy型の全係数を処理し、
+単純非零スペクトルの全枝でΨ_N≤24を証明した。接線正規化と双対conic因子の禁止を組み合わせ、
+全ての被約な非零第二行列式を排除する。恒等零・非被約までの普遍排除ではない。
+`cross_quotient_completions.tex` は(1,2)五型の全completionと六型全てのdetN=0枝を排除し、
+残る一型でもN_u可逆の全Jordan型を処理する。これらは本文の被覆・変形の論証と厳密証明書による。
+full support・rankΦ18・両Schurを満たす非二次Cauchy例も本文に保持する。
+これらの具体的結果の新規性の最終確認は未了である。
 
 `boundary_completions.tex` の `thm:mdrop-no-rigid-completion` はM_dropの全rigid Schur/AS completion不存在を示す。detN=0は原始核・一次syzygy・不変拡大の全分類、detN≠0はLie持上げ・Schur性からの可換半単純作用素・全重み付きJordan表示による。全成分を覆うGröbner包含と、rank18開集合でのΨの階数上界、rank19成分の全rank低下境界での定数可換射影を組み合わせる。有限計算は `check_rank_drop_completion.py` と `check_rank_drop_nonsingular.py`、後者の共有生成は `rank_drop_models.py` で再現する。これらの全点被覆は本文で証明し、数値標本を完全性の根拠にしない。この具体的境界定理の先行性は未確認であり、他の(1,2)型全体の排除を主張しない。
 

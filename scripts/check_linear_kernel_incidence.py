@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Exact block-incidence certificates; no universal linear-kernel exclusion.
 
-The general rank and tangent statements, and the all-parameter rank-one
-open-branch exclusion, are proved in the manuscript. This entry checks the
-Laurent extension coordinates identically and verifies exact rational
-examples, including a full-incidence, nonquadratic Cauchy example.
+The manuscript proves the general rank and tangent statements and the
+all-parameter simple-spectrum exclusion.  This entry checks Laurent and
+Cauchy identities symbolically, verifies the finite support partition,
+and checks rational examples, including a full-incidence nonquadratic point.
+The support representatives are not a substitute for the all-point proof.
 """
 from pathlib import Path
 import sys
+from collections import Counter
+from itertools import combinations
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
@@ -171,9 +174,283 @@ def check_cauchy_example():
           'degree-three overlaps (7,5,4,5), hence nonquadratic and non-AS.')
 
 
+
+def _row_nullspace(matrix):
+    return s.Matrix.hstack(*matrix.nullspace()).T
+
+
+def _vec(matrix):
+    return s.Matrix(list(matrix))
+
+
+def check_rankone_support_boundaries():
+    values = (1, 2, 3, 5, 7)
+    a = s.diag(*values)
+    ai = a.inv()
+    monomials = (3, 2, 1, 0, -1, -2)
+    summary = Counter()
+    schur_count = 0
+    rankone_normal_checks = 0
+    direct_checks = 0
+    representative_masks = {(1, 31), (1, 30), (31, 1), (30, 1),
+                            (3, 28), (3, 31), (7, 28), (31, 31)}
+    for rmask in range(1, 32):
+        I = [i for i in range(5) if rmask & (1 << i)]
+        for smask in range(1, 32):
+            J = [i for i in range(5) if smask & (1 << i)]
+            # With simple A the commutant is diagonal; these are exactly
+            # the equality constraints on its five diagonal entries.
+            rows = []
+            for i in I:
+                for j in J:
+                    if i != j:
+                        row = [0]*5
+                        row[i], row[j] = 1, -1
+                        rows.append(row)
+            center_equations = s.Matrix(rows) if rows else s.zeros(0, 5)
+            end_dimension = 5-center_equations.rank()
+            assert end_dimension == 6-len(set(I) | set(J))
+            if end_dimension != 1:
+                summary['non_schur'] += 1
+                continue
+            schur_count += 1
+            r = s.Matrix([(i+1) if i in I else 0 for i in range(5)])
+            row_s = s.Matrix(1, 5, [(-1)**i*(i+2) if i in J else 0
+                                   for i in range(5)])
+            b = (-s.eye(5)+r*row_s)*ai
+            net = [s.eye(5), a, b]
+            right_y = s.Matrix.hstack(*row_s.nullspace())
+            if len(I) >= 2 and len(J) >= 2:
+                p = _row_nullspace(s.Matrix.vstack(r.T, (a*r).T))
+                expected_commutator_rank = 2
+                blocks = []
+                for exponent in monomials:
+                    f = s.diag(*(value**exponent if exponent >= 0
+                                 else s.Rational(1, value**(-exponent)) for value in values))
+                    correction = ai*r*row_s*ai if exponent == -2 else s.zeros(5)
+                    blocks.append(p*(f-correction)*right_y)
+                extension_map = s.Matrix.hstack(*(_vec(m) for m in blocks))
+                if len(I) == 2:
+                    assert extension_map.rank() == 3
+                    summary['three_dimensional_rank_zero_locus'] += 1
+                else:
+                    assert extension_map.rank() == 6
+                    summary['forced_split'] += 1
+            else:
+                expected_commutator_rank = 1
+                if len(I) == 1:
+                    distinguished = I[0]
+                    p = _row_nullspace(r.T)
+                else:
+                    distinguished = J[0]
+                    p = _row_nullspace(((a-values[distinguished]*s.eye(5))*r).T)
+                blocks = [p*s.diag(*(value**exponent if exponent >= 0
+                                    else s.Rational(1, value**(-exponent)) for value in values))*right_y
+                          for exponent in monomials]
+                extension_map = s.Matrix.hstack(*(_vec(m) for m in blocks))
+                assert extension_map.rank() == 4
+                others = [i for i in range(5) if i != distinguished]
+                for selected in others:
+                    f = s.prod((X-values[j])/(values[selected]-values[j])
+                               for j in others if j != selected).expand()
+                    coefficients = [f.coeff(X, exponent) if exponent >= 0 else 0
+                                    for exponent in monomials]
+                    point = sum((coefficient*m for coefficient, m
+                                 in zip(coefficients, blocks)), s.zeros(4))
+                    assert point.rank() == 1
+                    left_normal = _row_nullspace(point.T)
+                    right_normal = s.Matrix.hstack(*point.nullspace())
+                    normal = s.Matrix.hstack(*(_vec(left_normal*m*right_normal)
+                                               for m in blocks))
+                    assert normal.rank() == 3
+                    rankone_normal_checks += 1
+                summary['four_three_dimensional_rank_one_strata'] += 1
+            assert (a*b-b*a).rank() == expected_commutator_rank
+            if (rmask, smask) in representative_masks:
+                kn, qn = evaluate(K, net), evaluate(Q, net)
+                lk = p.row_join(p*a).row_join(p*b)
+                rq = (-a*right_y).col_join(right_y)
+                assert lk*kn == s.zeros(lk.rows, 15)
+                assert qn*rq == s.zeros(10, rq.cols)
+                assert lk.rank() == 5-expected_commutator_rank
+                assert rq.rank() == 4
+                for c, block in zip(EXT_BASIS, blocks):
+                    assert lk*evaluate(c, net)*rq == block
+                direct_checks += 1
+    assert schur_count == 241 and rankone_normal_checks == 80 and direct_checks == 8
+    assert summary == {
+        'non_schur': 720,
+        'forced_split': 181,
+        'three_dimensional_rank_zero_locus': 40,
+        'four_three_dimensional_rank_one_strata': 20,
+    }
+    print('All 31x31 support pairs:', dict(summary))
+    print('All 80 rank-one stratum representatives have extension normal rank 3; '
+          '8 weighted representatives also match the direct K/Q block calculation.')
+    print('The manuscript, not these parameter values, proves all nonzero coefficients '
+          'and every simple nonzero spectrum are covered.')
+
+
+def zero(value):
+    return s.cancel(value) == 0
+
+
+def cauchy_matrix(values, m, shifts):
+    """Normalize [A,B] to 1_I 1_J^t, with I the first m indices."""
+    a = s.diag(*values)
+    b = s.diag(*(shifts[i] - 1/values[i] for i in range(5)))
+    for i in range(m):
+        for j in range(m, 5):
+            b[i, j] = 1/(values[i] - values[j])
+    return a, b
+
+
+def extension_operator(a, b, coefficients):
+    f3, f2, f1, f0, fm1, fm2 = coefficients
+    return f3*a**3 + f2*a**2 + f1*a + f0*s.eye(5) - fm1*b + fm2*b**2
+
+
+def check_free_algebra_identity():
+    a, b = s.symbols('A B', commutative=False)
+    f3, f2, f1, f0, fm1, fm2 = s.symbols('f3 f2 f1 f0 fm1 fm2')
+    evaluated_c = s.Matrix([[-f2*a+f0*b, f1*a-fm1*b],
+                             [-f3*a, 0], [0, fm2*b]])
+    product = (s.Matrix([[1, a, b]])*evaluated_c*s.Matrix([-a, 1]))[0]
+    expected = f3*a**3+f2*a**2+f1*a+f0-fm1*b+fm2*b**2
+    assert s.expand(product-expected+f0*(1+b*a)) == 0
+    print('Six-coefficient gluing formula: identity verified in the free algebra on A,B.')
+
+
+def check_two_by_three_identity():
+    a, b, c, d, e, ea, eb, x = s.symbols('a b c d e epsilon_a epsilon_b x')
+    values = (a, b, c, d, e)
+    am, bm = cauchy_matrix(values, 2, (ea, eb, 0, 0, 0))
+    r = s.eye(5) + bm*am
+    hpoly = ((x-a)*(x-b)
+             + a*b*x/(a-b)*(ea*(x-b) - eb*(x-a)))
+    pj = (x-c)*(x-d)*(x-e)
+    f = s.Poly(s.expand(pj*hpoly), x)
+    coefficients = [f.nth(j+2) for j in (3, 2, 1, 0, -1, -2)]
+    op = extension_operator(am, bm, coefficients)
+    t = coefficients[-1]
+    assert zero(t + a*b*c*d*e)
+
+    alpha, beta = ea-1/a, eb-1/b
+    kappa = a*b*(a-b)
+    za = (t*(beta-alpha) + kappa*(c+d+e-a))/(b-a)
+    zb = kappa-za
+    for j in range(5):
+        assert zero(op[0, j]-op[1, j]-za*r[0, j]-zb*r[1, j])
+    for i in range(2, 5):
+        for j in range(5):
+            assert zero(op[i, j])
+
+    # The two normalized diagonal-shift directions of H are independent.
+    h_ea = s.diff(hpoly, ea)
+    h_eb = s.diff(hpoly, eb)
+    derivative = s.Matrix([[s.expand(h_ea).coeff(x, j),
+                            s.expand(h_eb).coeff(x, j)] for j in (1, 2)])
+    assert not zero(derivative.det())
+
+    # Necessity: every extension in the kernel is this one-dimensional line.
+    # The three J evaluations first force F=P_J H/x^2.  Comparing the row
+    # identity over the three J columns gives the following coefficient
+    # identity, without dividing by either diagonal-shift parameter.
+    h0, h1, h2, z0, z1 = s.symbols('h0 h1 h2 z0 z1')
+    sigma1, sigma2, sigma3 = c+d+e, c*d+c*e+d*e, c*d*e
+    t_general = -sigma3*h0
+    h_general = sigma2*h0-sigma3*h1
+    numerator = ((z0+z1)*x**3
+                 + (t_general*(beta-alpha)-b*z0-a*z1)*x**2
+                 + (h_general*(a-b)+t_general*(b*alpha-a*beta))*x
+                 + t_general*(a-b))
+    remainder = s.Poly(s.expand(numerator-(z0+z1)*pj), x)
+    assert zero(remainder.nth(0)-sigma3*(z0+z1-h0*(a-b)))
+    assert zero(remainder.nth(1).subs(z1, h0*(a-b)-z0)
+                + sigma3*(h1*(a-b)+h0*(b*alpha-a*beta)))
+    necessary_h1 = -h0*(b*alpha-a*beta)/(a-b)
+    residual_h = h2*x**2 + necessary_h1*x + h0 - h0/(a*b)*hpoly
+    assert zero(residual_h-x**2*(h2-h0/(a*b)*s.expand(hpoly).coeff(x, 2)))
+    print('Cauchy 2/3: seven-parameter row identity, nonzero extension, and universal kernel-line constraints verified.')
+
+
+def check_cauchy_minor_formula():
+    """Verify the all-minors identity used in the support-rank proof."""
+    x0, x1, y0, y1, y2 = s.symbols('x0 x1 y0 y1 y2')
+    xs, ys = (x0, x1), (y0, y1, y2)
+    matrix = s.Matrix([[y/(x-y) for y in ys] for x in xs])
+    for columns in combinations(range(3), 2):
+        j, k = columns
+        expected = ((xs[1]-xs[0])*(ys[j]-ys[k])*ys[j]*ys[k]
+                    / s.prod(x-y for x in xs for y in (ys[j], ys[k])))
+        assert zero(matrix[:, columns].det()-expected)
+    print('All 2x2 Cauchy minors: exact nonvanishing formula verified.')
+
+
+def check_partition_rank_enumeration():
+    """Enumerate zero/nonzero diagonal support using the proved formula.
+
+    The formula rank R=min(m+t,n+s) follows by pivoting the s and t
+    nonzero diagonal entries and using a Cauchy submatrix.  This function
+    only checks the finite logical consequence of that formula.
+    """
+    expected = {
+        1: {(si, 1) for si in range(2)},
+        2: {(si, 0) for si in range(3)},
+        3: {(0, tj) for tj in range(3)},
+        4: {(1, tj) for tj in range(2)},
+    }
+    for m in range(1, 5):
+        n = 5-m
+        actual = {(si, tj) for si in range(m+1) for tj in range(n+1)
+                  if min(m+tj, n+si) == 2}
+        assert actual == expected[m]
+    print('All diagonal-support possibilities: the four rank-two partition cases verified.')
+
+
+def check_easy_partition_operators():
+    """Verify the three evaluation-kernel descriptions with indeterminates."""
+    values = s.symbols('a0:5')
+    f = s.symbols('f3 f2 f1 f0 fm1 fm2')
+    ea, eb = s.symbols('epsilon_a epsilon_b')
+    evaluations = [sum(f[k]*values[i]**p
+                       for k, p in enumerate((3, 2, 1, 0, -1, -2)))
+                   for i in range(5)]
+
+    # For (3,2) and (4,1), ker R is a fixed three-coordinate space.
+    for m, shifts, allowed in (
+        (3, (0, 0, 0, ea, eb), (0, 1, 2)),
+        (4, (0, 0, 0, ea, eb), (0, 1, 2)),
+    ):
+        a, b = cauchy_matrix(values, m, shifts)
+        op = extension_operator(a, b, f)
+        for j in allowed:
+            for i in range(5):
+                expected = evaluations[j] if i == j else 0
+                assert zero(op[i, j]-expected)
+
+    # For (1,4), the exceptional nonzero diagonal entry is at index 1.
+    # The left annihilator of im[A,B] sees only rows 1,...,4.
+    a, b = cauchy_matrix(values, 1, (ea, eb, 0, 0, 0))
+    op = extension_operator(a, b, f)
+    for i in range(2, 5):
+        for j in range(5):
+            expected = evaluations[i] if i == j else 0
+            assert zero(op[i, j]-expected)
+    for j in (0, 2, 3, 4):
+        assert zero(op[1, j])
+    print('The other three partitions: all-parameter evaluation-operator identities verified.')
+
+
 def main():
     check_extension_coordinates()
     check_rankone_open_examples()
+    check_rankone_support_boundaries()
+    check_free_algebra_identity()
+    check_cauchy_minor_formula()
+    check_partition_rank_enumeration()
+    check_two_by_three_identity()
+    check_easy_partition_operators()
     check_cauchy_example()
     print('All exact certificates passed. No universal exclusion of non-scalar quotient types is asserted.')
 
