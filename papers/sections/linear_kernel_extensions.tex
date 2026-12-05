@@ -1248,3 +1248,102 @@ normal map の値域は $\operatorname{coker}\delta_C$ で，その次元は $7-
 従って第一方向の剛性のためには，この制限された normal map の階数は二でなければならない．
 第二成分にも同じ議論を適用する．射影の像次元は $\beta_i$ 以下だから，最後の主張も従う．
 \end{proof}
+
+\begin{theorem}[両 net が線型原始核を持つ候補の排除]
+\label{thm:no-pair-of-linear-kernels}
+$M,N$ がともに線型原始核を持つ $5\times5$ Kronecker brick であるとする．
+$\operatorname{rank}\Phi(M,N)=18$ と両方向の相対剛性は両立しない．
+核の左右の向きはそれぞれ任意である．
+\end{theorem}
+\begin{proof}
+対の交換と両 net の同時転置は incidence 階数と相対剛性を保つ．
+従って第一 net は右核を持つとし，商を $Q_M$，拡大 block を $C_M$ とする．
+scalar 商は定理~\ref{thm:scalar-quotient-no-rigid-completion} で，
+交差商・滑らかな商は命題~\ref{prop:cross-smooth-no-linear-kernel-partner} で排除される．
+命題~\ref{prop:jordan-split-partner-rank-bound} により，双方とも
+二重直線商または分裂商で最小階数二となる六代表に属する．
+特に双方の階数二の点は唯一で，相手の商の行列式の一次因子の係数点となる．
+
+\paragraph{商の同時標準形．}
+第一商を $Q_M=wI+uJ$ または $\operatorname{diag}(u,v)$ とする．
+それぞれ $(p,b,q)=(v,u,w)$ または $(w,v,u)$ と書く．
+$p$ の係数点は $M$ の階数二の点を表し，
+$q$ の係数点は $N$ の階数二の点を表すよう，分裂商では必要に応じて $u,v$ を交換する．
+第二商の行列式には因子 $p$ があり，商の全係数は $q$ の係数点で零である．
+従って第二商は，二重直線なら $pI+(b+t p)J$，分裂なら $\operatorname{diag}(p,b+t p)$ とできる．
+二重直線では $pI+(b+t p)J=(I+tJ)(pI+bJ)$ なので $t$ を消せる．
+分裂では第一商を保つ矢変換 $p\mapsto p+t' b$ を第一側に施し，
+第二側の逆転置変換で $t$ を零にできる．
+第一・第二の交代 block $K$ は定数左右変換で標準形に戻せる．
+以下，左核の第二 net ではこの標準形を転置した $Q_N$ を使う．
+このとき
+\[
+  \operatorname{rank}\Phi(K,Q_N)=\operatorname{rank}\Phi(Q_M,K)=4,
+  \qquad \operatorname{rank}\Phi(Q_M,Q_N)=1 .
+\]
+前二式は前命題の定数計算であり，最後はどの組でも $b$ 方向の係数だけが寄与することによる．
+
+\paragraph{二つの右核．}
+$K,K$ 間の正則な九次 block を除くと，残る行列は
+\[
+ \begin{pmatrix}
+ D_1&0&\Phi(C_M,Q_N)\\
+ 0&D_4&\Phi(Q_M,C_N)\\
+ 0&0&D_3
+ \end{pmatrix},
+ \quad D_1=\Phi(K,Q_N),\quad D_4=\Phi(Q_M,K),\quad D_3=\Phi(Q_M,Q_N).
+\]
+従って階数十八の条件は，二つの非対角 block がそれぞれ
+$\ker D_3\to\operatorname{coker}D_i$ に零を誘導することと同値である ($i=1,4$)．
+第一の条件を $L_M(C_M)=0$ と書く．
+拡大座標 $(f,g)$ を各商の標準形で取り，座標順を
+$(f_0,f_1,f_2,g_0,g_1,g_2)$ とする．
+ここで添字は二重直線なら $(u^2,uv,v^2)$ の順，
+分裂なら $f$ に $(v^2,vw,w^2)$，$g$ に $(u^2,uw,w^2)$ の順である．
+$L_M$ の行簡約は，第二商が二重直線なら $f_1=f_2=g_2=0$，
+分裂なら $f_0=f_2=g_2=0$ を与える．
+従って $N$ を固定しても階数十八を保つ三次元の拡大変形がある．
+商と $K$ の自己同型による自明な変形は二次元なので，第一方向の剛性に反する．
+
+\paragraph{右核と左核．}
+第二の block 順を交換し，$C_N$ を下左拡大の $2\times3$ 行列として，
+$D_1,\Phi(K,K),D_3,D_4$ の順に対角を並べる．
+$\Phi(K,K)$ を消去した後，階数十八の条件は三つである．
+$L_M$ は前段落と同じく $\ker D_3\to\operatorname{coker}D_1$，
+$L_N$ は $\Phi(Q_M,C_N)$ が誘導する $\ker D_4\to\operatorname{coker}D_3$ であり，
+これらがともに零でなければならない．
+さらに $P_1$ を $\operatorname{coker}D_1$ への射影，$R_4$ を $\ker D_4$ の包含，
+$D_3^+$ を $D_3D_3^+D_3=D_3$ を満たす一つの pivot の逆写像とすると，
+次の $2\times2$ 行列も零でなければならない：
+\[
+ H=P_1\bigl(\Phi(C_M,C_N)
+ -\Phi(K,C_N)\Phi(K,K)^{-1}\Phi(C_M,K)
+ -\Phi(C_M,Q_N)D_3^+\Phi(Q_M,C_N)\bigr)R_4 .
+\]
+これは枚挙した対角 block の消去で得られ，三条件は十分でもある．
+$L_M$ の行簡約は前段落と同じである．二重直線を J，分裂を S と記し，
+$L_M=L_N=0$ の自由座標を添字の昇順に $m_i,n_i$ とすると，消去結果は次の通りである．
+\[
+\begin{array}{c|c|c}
+ (Q_M,Q_N)&\dim\ker L_N&H\\\hline
+ (\mathrm{J},\mathrm{J})&5&
+ \left(\begin{smallmatrix}0&0\\0&m_0 n_0+m_2(n_1-n_3)/2\end{smallmatrix}\right)\\
+ (\mathrm{J},\mathrm{S})&4&0\\
+ (\mathrm{S},\mathrm{S})&4&
+ \frac12\left(\begin{smallmatrix}m_0(n_2+n_3)&-m_2(n_2+n_3)\\
+ m_0 n_0&m_2 n_0\end{smallmatrix}\right)
+\end{array}
+\]
+$C_N$ の二重直線座標には $(u,v,w)=(b,q,p)$，分裂座標には $(u,v,w)=(p,b,q)$
+の置換を用いる．この表，行簡約，および $(\mathrm S,\mathrm J)$ を含む
+四組の対角階数は \nolinkurl{scripts/check_paired_linear_kernels.py} で有理数上に再現できる．
+$(\mathrm S,\mathrm J)$ は対の交換と同時転置で $(\mathrm J,\mathrm S)$ に帰着する．
+
+$(\mathrm J,\mathrm J)$ では $M$ を固定すると $H=0$ は第二の五次元空間に高々一式なので，
+二次元の自明な変形では尽くせない．
+$(\mathrm J,\mathrm S)$ では $H$ が恒等零なので第一の三次元空間が残る．
+$(\mathrm S,\mathrm S)$ では第一の拡大成分が $f=m_0 vw$ で，
+Schur 性より $m_0\ne0$ である．従って $H=0$ は $n_0=n_2+n_3=0$ を強制し，
+その $N$ を固定すれば全ての $m_i$ で $H=0$ となる．
+再び第一の三次元空間が残るから，相対剛性に反する．
+\end{proof}

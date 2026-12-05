@@ -1,4 +1,4 @@
-% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.21
+% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.22
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -43,7 +43,7 @@
 非可換 quintic del Pezzo 三次元多様体\\
 \large 大域的な有限還元，古典 GIT fiber と形式構成}
 \author{}
-\date{2026年12月5日\quad v0.21\quad 研究草稿}
+\date{2026年12月5日\quad v0.22\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -177,6 +177,9 @@ scalar 商は二軌道，非 scalar 二重直線商は八軌道，分裂する�
 分裂商の第一方向の剛性は二成分別の接空間条件を課し，
 第二 net の二つの対角評価がともに非可逆となる
 （命題~\ref{prop:split-quotient-separate-tangent-obstruction}）．
+
+また両 net に線型原始核がある場合には，階数十八と両方向の剛性は両立しない
+（定理~\ref{thm:no-pair-of-linear-kernels}）．核の左右の向きは任意である．
 
 滑らかな商では，拡大空間の接写像と第二 net の変形を併用する．
 単純な非零固有値を持つ表示 $N=(I,A,B)$ の全ての rank 一摂動支持と Cauchy 型を処理し，
