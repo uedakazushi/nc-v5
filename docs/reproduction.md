@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.86。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.87。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.87 の定理 `thm:split-zero-three-multiplicity-one-three-one-middle-p` は順向き結合が重み一に値を持つ枝を全排除する。二次評価、右核の次元、交換子列を本文で比較する。
 
 v0.86 の定理 `thm:split-zero-three-multiplicity-one-three-one-lower` は $(3,1)$ 型の短い鎖の重み零を全排除する。`python scripts/check_split_zero_three_chain.py` で二表示の接合階数十八と第二方向の剛性階数二十三を有理関数体上で確認し、四つの跡変形を有理数上の各二点で照合する。
 
