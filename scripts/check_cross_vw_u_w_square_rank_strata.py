@@ -837,6 +837,21 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
             return "extended incidence basis"
     except ReductionLimit:
         pass
+    def localize_at_common_factor(group):
+        common = group[0]
+        for f in group[1:]:
+            common = common.gcd(f)
+            if common.is_ground:
+                return
+        if common.is_ground:
+            return
+        for f in tuple(basis):
+            quotient = f
+            while not (factor := quotient.gcd(common)).is_ground:
+                quotient = quotient.exquo(factor)
+            if quotient != f:
+                add_bounded(quotient)
+
     before_a1 = len(basis)
     steps = 0
     try:
@@ -847,18 +862,7 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
             a1 = sorted(set(filter(None, tests)), key=lambda f: (len(f), str(f)))
             if not a1:
                 return "a1 open condition"
-            factor = a1[0]
-            for f in a1[1:]:
-                factor = factor.gcd(f)
-                if factor.is_ground:
-                    break
-            if not factor.is_ground:
-                for f in tuple(basis):
-                    quotient = f
-                    while not (common := quotient.gcd(factor)).is_ground:
-                        quotient = quotient.exquo(common)
-                    if quotient != f:
-                        add_bounded(quotient)
+            localize_at_common_factor(a1)
             for group in families:
                 if len(group)*len(a1) <= 48 and all(
                     len(f)*len(g) <= 400 and not bounded_reduce(f*g)
@@ -872,6 +876,39 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
     except ReductionLimit:
         pass
 
+    derivative_families = []
+    for direction in directions[:-1]:
+        steps = 0
+        try:
+            values = list(islice(extension_evaluations(
+                blocks, ranks, direction, columns, rows, ring, bounded_reduce,
+            ), 65))
+            if len(values) > 64 or any(value is None for value in values):
+                continue
+            group = sorted(set(filter(None, values)), key=lambda f: (len(f), str(f)))
+            if not group:
+                return "first direction open conditions"
+            derivative_families.append(group)
+            localize_at_common_factor(group)
+        except ReductionLimit:
+            continue
+
+    steps = 0
+    try:
+        open_families = [*families, *derivative_families]
+        for index, group in enumerate(open_families):
+            if all(not bounded_reduce(f) for f in group):
+                return "first direction open conditions"
+            if index < len(families):
+                continue
+            for other in open_families[:index]:
+                if len(group)*len(other) <= 48 and all(
+                    len(f)*len(g) <= 400 and not bounded_reduce(f*g)
+                    for f, g in product(group, other)
+                ):
+                    return "first direction open conditions"
+    except ReductionLimit:
+        pass
     del basis[before_a1:]
 
     def split_monomial(depth, units):
@@ -1109,7 +1146,7 @@ def main():
         3: ({2: 27, 3: 29, 4: 7}, {
             "Laurent joint support": 1,
             "a1 open condition": 4,
-            "both deferred": 45,
+            "both deferred": 37,
             "bounded ideal": 5,
             "cofactor pairings": 7,
             "determinant": 20,
@@ -1119,6 +1156,7 @@ def main():
             "factor localization extension support": 5,
             "factor localization first rigidity": 1,
             "factor localization rank": 1,
+            "first direction open conditions": 14,
             "incidence support": 24,
             "joint support": 1,
             "low-degree determinant": 1,
@@ -1126,14 +1164,13 @@ def main():
             "low-degree rank": 7,
             "lower rank": 10,
             "reduced extension support": 13,
-            "remaining": 2,
-            "second pairings deferred": 12,
+            "second pairings deferred": 8,
             "second support": 8,
-        }, {2: 7, 3: 15, 4: 7}, 20, 23, 0, {}),
+        }, {2: 7, 3: 12, 4: 4}, 16, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
             "a1 open condition": 8,
-            "both deferred": 78,
+            "both deferred": 73,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1144,17 +1181,18 @@ def main():
             "factor localization determinant": 5,
             "factor localization extension support": 6,
             "factor localization first rigidity": 2,
+            "first direction open conditions": 10,
             "incidence support": 85,
             "joint support": 20,
             "low-degree determinant": 28,
             "low-degree rank": 11,
             "lower rank": 2,
             "reduced extension support": 15,
-            "remaining": 5,
+            "remaining": 3,
             "second pairings": 1,
-            "second pairings deferred": 15,
+            "second pairings deferred": 12,
             "second support": 14,
-        }, {1: 3, 2: 14, 3: 15, 4: 1}, 21, 68, 0, {}),
+        }, {1: 3, 2: 14, 3: 14, 4: 1}, 21, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,

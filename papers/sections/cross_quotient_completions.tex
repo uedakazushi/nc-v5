@@ -3331,3 +3331,27 @@ $a_1$ の評価と組の式との積を考える。すべての積が消えれ�
 評価の列挙や除算の上限に達した検査では候補を残す。
 \nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
 \end{proof}
+
+\begin{proposition}[$(vw,uw^2)$ 型の第一拡大方向の開条件]
+\label{prop:cross-vw-u-w-square-first-direction-open}
+命題 \ref{prop:cross-vw-u-w-square-a1-open} の残余について、
+他の四つの第一方向の評価にも非消滅条件を課すと、次の残数を得る。
+\[
+\begin{array}{c|r|r|r|r}
+r&\text{追加排除}&\text{残る配置}&\text{残る場合}&\text{階数候補}\\\hline
+3&14&16&23&45\\
+4&10&21&32&88
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+前命題と同じ持ち上げ写像で、各方向の微分を圧縮 block の核と左核に制限する。
+余因子評価を全列挙できた方向では、評価の少なくとも一つが非零でなければならない。
+全評価の共通因子はこの開条件上で非零なので、その因子で割り切れる
+既知の消滅式を割って得た帰結を、後続する方向の検査にも使う。
+各方向の評価の組と、行列式係数・指定階数の小行列式または先に列挙した
+方向の評価の組から、一式ずつ選ぶ積を簡約する。
+計算上限内ですべての選択の積が消える場合、またはいずれかの非消滅組が
+すべて消える場合に候補を除く。
+\nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
+\end{proof}
