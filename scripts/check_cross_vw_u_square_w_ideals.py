@@ -278,7 +278,22 @@ def binomial_normal_forms(equations, ring, monomial_normal, complete=False):
     return rule_reducer(rules | consequences, ring, monomial_normal)
 
 
-def generic_rank_test(rows, required, ring):
+def primitive_row(row, ring):
+    """Remove a common monomial and rational scalar over the fraction field."""
+    terms = (monomial for polynomial in row for monomial in polynomial)
+    common = next(terms)
+    for monomial in terms:
+        common = ring.monomial_gcd(common, monomial)
+        if not any(common):
+            break
+    scale = next(polynomial.LC for polynomial in row if polynomial)
+    return tuple(ring.from_dict({
+        ring.monomial_div(monomial, common): coefficient/scale
+        for monomial, coefficient in polynomial.items()
+    }) for polynomial in row)
+
+
+def generic_rank_test(rows, required, ring, compress=False):
     """Return false only when the rank bound is disproved by exact arithmetic."""
     point = tuple(range(2, 2+len(ring.gens)))
     seen = set()
@@ -290,10 +305,16 @@ def generic_rank_test(rows, required, ring):
                     for monomial, coefficient in polynomial.items()), s.QQ.zero)
 
     for index, row in enumerate(rows):
-        if index == 32 or row is None:
+        if index == (160 if compress else 32) or row is None:
             return None
-        if not any(row) or row in seen:
+        if not any(row):
             continue
+        if compress:
+            row = primitive_row(row, ring)
+        if row in seen:
+            continue
+        if len(seen) == 32:
+            return None
         seen.add(row)
         add_row(basis, list(map(evaluate, row)))
         if len(basis) == required:
@@ -325,8 +346,11 @@ def generic_rank_test(rows, required, ring):
     return False
 
 
-def second_rigidity_possible(source, target, blocks, ranks, first, ring, normal):
-    """Use the cofactor generators to bound each graded second differential."""
+def graded_rigidity_possible(source, target, blocks, ranks, first, ring, normal,
+                              final=None, second_entries=None):
+    """Bound each graded directional differential using cofactor generators."""
+    compress = final is not None
+    final = normal if final is None else final
     columns = {degree: [] for degree in blocks}
     rows = {degree: [] for degree in blocks}
     for i, j in product(range(5), repeat=2):
@@ -349,12 +373,19 @@ def second_rigidity_possible(source, target, blocks, ranks, first, ring, normal)
 
     def pairings(degree, variations):
         components = {}
-        for index, (arrow, r, c) in enumerate(variations):
-            for i, j, coefficient in first[arrow]:
-                incoming = FIRST_SOURCE[j] - source[c]
-                components.setdefault(incoming, []).append((5*i+r, 5*j+c, index, coefficient))
+        for index, (arrow, row, col) in enumerate(variations):
+            if second_entries is None:
+                entries = ((i, j, row, col, coefficient) for i, j, coefficient in first[arrow])
+            else:
+                entries = ((row, col, r, c, normal(ring.from_expr(second_entries[5*r+c])))
+                           for r, c in product(range(5), repeat=2)
+                           if target[r] - source[c] == ARROW_WEIGHTS[arrow])
+            for i, j, r, c, coefficient in entries:
+                if coefficient:
+                    incoming = FIRST_SOURCE[j] - source[c]
+                    components.setdefault(incoming, []).append((5*i+r, 5*j+c, index, coefficient))
         for incoming, entries in components.items():
-            outgoing = incoming - degree
+            outgoing = incoming + (degree if second_entries is not None else -degree)
             if len(columns[incoming]) == ranks[incoming] or len(rows[outgoing]) == ranks[outgoing]:
                 continue
             left_count = comb(len(rows[outgoing]), ranks[outgoing] + 1) * comb(
@@ -376,18 +407,21 @@ def second_rigidity_possible(source, target, blocks, ranks, first, ring, normal)
                 coefficients = [ring.zero] * len(variations)
                 for index, value, l, r in terms:
                     coefficients[index] += value*l*r
-                yield tuple(map(normal, coefficients))
+                yield tuple(map(final, coefficients))
 
+    variant_source, variant_target = ((source, target) if second_entries is None
+                                      else (FIRST_SOURCE, FIRST_TARGET))
     by_degree = {}
     for arrow, r, c in product(range(3), range(5), range(5)):
-        degree = target[r] - source[c] - ARROW_WEIGHTS[arrow]
+        degree = variant_target[r] - variant_source[c] - ARROW_WEIGHTS[arrow]
         by_degree.setdefault(degree, []).append((arrow, r, c))
-    requirements = required_ranks(source, target)
+    requirements = required_ranks(variant_source, variant_target)
     deferred = False
     for degree in sorted(requirements, key=lambda d: (-abs(d), d)):
         if requirements[degree] <= 0:
             continue
-        result = generic_rank_test(pairings(degree, by_degree[degree]), requirements[degree], ring)
+        result = generic_rank_test(pairings(degree, by_degree[degree]), requirements[degree],
+                                   ring, compress=compress)
         if result is False:
             return False
         deferred |= result is None
@@ -432,7 +466,7 @@ def census():
                                                 variables, forms_ring, normal):
                 counts["other extension exclusions"] += 1
                 continue
-            result = second_rigidity_possible(source, target, blocks, ranks, first,
+            result = graded_rigidity_possible(source, target, blocks, ranks, first,
                                               forms_ring, normal)
             if result is False:
                 counts["second rigidity exclusions"] += 1
@@ -470,7 +504,7 @@ def census():
                                                 variables, forms_ring, normal):
                 counts["overlap other extension exclusions"] += 1
                 continue
-            result = second_rigidity_possible(source, target, blocks, ranks, first,
+            result = graded_rigidity_possible(source, target, blocks, ranks, first,
                                               forms_ring, normal)
             if result is False:
                 counts["overlap second rigidity exclusions"] += 1
@@ -492,6 +526,19 @@ def census():
                                                 variables, forms_ring, normal, reduce_grade):
                 counts["multidegree other extension exclusions"] += 1
                 continue
+            result = graded_rigidity_possible(source, target, blocks, ranks, first,
+                                              forms_ring, normal, reduce_grade)
+            if result is False:
+                counts["multidegree second rigidity exclusions"] += 1
+                continue
+            first_result = graded_rigidity_possible(source, target, blocks, ranks, first,
+                                                     forms_ring, normal, reduce_grade,
+                                                     second_entries=variables)
+            if first_result is False:
+                counts["multidegree full first rigidity exclusions"] += 1
+                continue
+            if first_result is None:
+                counts["remaining first rigidity deferred"] += 1
             if result is None:
                 counts["remaining second rigidity deferred"] += 1
             survivors += 1
@@ -511,7 +558,8 @@ if __name__ == "__main__":
         "binomial zero-weight exclusions": 27, "binomial other extension exclusions": 23,
         "overlap zero-weight exclusions": 3, "multidegree rank exclusions": 1,
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
-        "remaining second rigidity deferred": 117,
-        "remaining layouts": 63, "remaining rank distributions": 149,
+        "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
+        "remaining first rigidity deferred": 85, "remaining second rigidity deferred": 45,
+        "remaining layouts": 47, "remaining rank distributions": 103,
     }, counts
     print(dict(counts), flush=True)
