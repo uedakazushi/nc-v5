@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.76。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.77。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.77 の定理 `thm:split-zero-three-multiplicity-one-top-q` は、終端空間に支持する逆向き結合を排除する。定理 `thm:split-zero-three-multiplicity-one-top-exclusion` は順向き結合も排除する。接合階数を保ったまま終端ブロックの跡を変える計算は本文に記す。`python scripts/check_split_zero_three_chain.py` は順向き・逆向きの終端結合でそれぞれ有理数上の二点を照合する。
 
 v0.76 の命題 `prop:split-zero-three-multiplicity-one-top-q` は逆向き結合の支持を始端と中間に分け、右核と接合余核での評価を比較する。始端の表示は `python scripts/check_split_zero_three_chain.py` で接合階数十八と第二方向の剛性階数十九を有理関数体上で確認できる。中間の枝は接合階数十八を保つ跡変形で排除し、その二点では有理数上で接合階数十八、跡 $4/3,19/12$ を確認した。
 

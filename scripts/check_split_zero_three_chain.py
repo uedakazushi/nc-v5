@@ -81,6 +81,20 @@ def main():
     assert traces == [s.Rational(4, 3), s.Rational(19, 12)]
     print(f'Verified incidence rank 18 at traces {traces} over QQ')
 
+    half = s.Rational(1, 2)
+    for reverse, starting_trace in ((True, s.Rational(3, 2)), (False, s.Integer(1))):
+        for shift in (s.Integer(0), s.Rational(1, 4)):
+            terminal_start = half if reverse else 0
+            A = s.diag(top_S*s.diag(half, half, terminal_start, shift), 0)
+            if reverse:
+                A[4, 2] = 1
+            else:
+                A[2, 4] = 1
+            B = identity-top_D-2*A
+            assert contract(first, U*top_D+V*B+W*A).rank() == 18
+            assert s.trace(A) == starting_trace+shift
+    print('Verified terminal one-way deformations at two points per direction over QQ')
+
 
 if __name__ == '__main__':
     main()
