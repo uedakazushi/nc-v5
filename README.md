@@ -14,8 +14,9 @@
 ## Cloud Codex で研究を継続する
 
 Cloud Codex を主たる実行環境とする。対象リポジトリは nc-v5、基準ブランチは main。
-タスク開始時に [AGENTS.md](AGENTS.md) と [研究方針](00_research_plan.md) を読み、
-現行の完全分類計画を実行する。具体的な未解決問題の証明・計算・検証・保存まで行う。
+タスク開始時に [AGENTS.md](AGENTS.md) と [研究方針](00_research_plan.md) だけを必読とし、
+[研究ノート第8節](notes/research_notes.md#8-次の着手と避けるべき飛躍) の着手課題に対応する詳細を参照する。
+README・全ノート・全原稿の通読は不要。具体的な未解決問題の証明・計算・検証・保存まで行う。
 
 環境の setup script には次を指定できる（リポジトリ直下で実行）。
 
