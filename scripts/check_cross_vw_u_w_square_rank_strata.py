@@ -3,13 +3,14 @@
 
 from collections import Counter, defaultdict
 from functools import lru_cache
-from itertools import product
+from itertools import islice, product
 from math import comb
 
 import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
 from check_coupled_cross_incidence import normal_forms
+from cross_support import compatible_support, minimal_supports
 from check_jordanian_completion import net_schur_rank
 from check_coupled_cross_weight_supports import groebner
 from check_cross_vw_u_square_w_graded import matching_bound, required_ranks
@@ -630,6 +631,57 @@ def expanded_binomial_obstruction(blocks, ranks, determinant, directions, column
     return None
 
 
+
+def joint_support_obstruction(blocks, ranks, determinant, normal, directions):
+    """Use one support pattern for exact rank, determinant, and first rigidity."""
+    variables = sorted(set().union(*(f.free_symbols for block in blocks for f in block.values())),
+                       key=str)
+    ring, identity = normal_forms(groebner([], variables))
+    reduced = [remove_constant_pivots(block, rank, ring) for block, rank in zip(blocks, ranks)]
+    equations = {
+        minor
+        for block, rank in reduced if rank < matching_bound(block)
+        for minor in block_minors(block, rank+1, ring, identity)
+        if len(minor) <= 8
+    }
+    sparse = sorted(equations, key=lambda f: (len(f), sum(f.LM), str(f)))[:200]
+    binomials = [f for f in sparse if len(f) <= 2]
+    base = rule_reducer(binomial_rules(binomials, ring, squarefree=True), ring, identity)
+    reduce = binomial_normal_forms([f.as_expr() for f in binomials], ring, base, complete=True)
+    nonzero_groups = [minimal_supports(reduce(ring.from_expr(f)) for f in determinant)]
+    for block, rank in reduced:
+        if rank == 0:
+            continue
+        minors = list(islice(block_minors(block, rank, ring, reduce), 97))
+        if len(minors) <= 96:
+            nonzero_groups.append(minimal_supports(minors))
+
+    @lru_cache(None)
+    def coordinate_support(index, coordinate, side):
+        rank = ranks[index]
+        if rank == 0:
+            return (0,)
+        entries = {key: f for key, f in blocks[index].items() if key[side] != coordinate}
+        minors = list(islice(block_minors(entries, rank, ring, reduce), 97))
+        return (0,) if len(minors) > 96 else minimal_supports(minors)
+
+    for direction in directions:
+        possible = set()
+        for k, c, l, r, value in direction:
+            coefficient = minimal_supports([reduce(ring.from_expr(value))])
+            if coefficient:
+                possible.update(a | b | d for a, b, d in product(
+                    coefficient, coordinate_support(k, c, 1), coordinate_support(l, r, 0),
+                ))
+        nonzero_groups.append(tuple(sorted(possible)))
+
+    positions = tuple(divmod(int(str(z).split("_")[1]), 5) for z in variables)
+    return compatible_support(
+        positions, nonzero_groups, (*sparse, *(reduce(f) for f in sparse)),
+        constant_edges=tuple(normal.todok()),
+    ) is False
+
+
 def census(determinant_degree):
     statuses = Counter()
     charts = Counter()
@@ -686,6 +738,8 @@ def census(determinant_degree):
                         obstruction = expanded_binomial_obstruction(entries, profile, det, directions, columns, rows)
                     if obstruction:
                         status = obstruction
+                    elif joint_support_obstruction(entries, profile, det, normal, directions):
+                        status = "joint support"
                 outcomes[status] += 1
             statuses.update(outcomes)
             if any(outcomes[status] for status in (
@@ -700,11 +754,11 @@ def census(determinant_degree):
 def main():
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
-            "both deferred": 50, "cofactor pairings": 7,
+            "both deferred": 49, "cofactor pairings": 7,
             "determinant": 20, "disconnected support": 100,
             "extension support": 45, "factor localization determinant": 1,
             "factor localization extension support": 5, "factor localization first rigidity": 1,
-            "factor localization rank": 1, "incidence support": 24,
+            "factor localization rank": 1, "incidence support": 24, "joint support": 1,
             "low-degree determinant": 1, "low-degree extension support": 10,
             "low-degree rank": 7, "lower rank": 10,
             "reduced extension support": 13, "remaining": 4,
@@ -715,12 +769,12 @@ def main():
             "determinant": 111, "disconnected support": 986,
             "extension support": 131, "factor localization determinant": 5,
             "factor localization extension support": 6, "factor localization first rigidity": 2,
-            "incidence support": 85, "low-degree determinant": 28,
+            "incidence support": 85, "joint support": 20, "low-degree determinant": 28,
             "low-degree rank": 11, "lower rank": 2,
-            "reduced extension support": 15, "remaining": 19,
-            "second pairings": 1, "second pairings deferred": 39,
+            "reduced extension support": 15, "remaining": 11,
+            "second pairings": 1, "second pairings deferred": 27,
             "second support": 14,
-        }, {3: 18, 2: 15, 1: 3, 4: 5}, 26, 68, 0, {}),
+        }, {3: 17, 2: 15, 1: 3, 4: 3}, 24, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,

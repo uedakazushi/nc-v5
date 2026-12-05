@@ -18,7 +18,8 @@ def minimal_supports(polynomials):
     return tuple(minimal)
 
 
-def compatible_support(positions, nonzero_groups, equations, budget=10000, fixed_support=None):
+def compatible_support(positions, nonzero_groups, equations, budget=10000, fixed_support=None,
+                       constant_edges=()):
     """Return false only if all scalar support patterns contradict a necessary condition."""
     equations = tuple(sorted({
         tuple(sorted(support_mask(monomial) for monomial in polynomial))
@@ -27,12 +28,16 @@ def compatible_support(positions, nonzero_groups, equations, budget=10000, fixed
     edge_masks = tuple((1 << index, (1 << row) | (1 << (5+col)))
                        for index, (row, col) in enumerate(positions))
     nodes = (1 << 10) - 1
+    constant_masks = tuple((1 << row) | (1 << (5+col)) for row, col in constant_edges)
     visits = 0
 
     def connected_component(ones):
         component = 1
         while True:
             expanded = component
+            for endpoints in constant_masks:
+                if component & endpoints:
+                    expanded |= endpoints
             for edge, endpoints in edge_masks:
                 if ones & edge and component & endpoints:
                     expanded |= endpoints

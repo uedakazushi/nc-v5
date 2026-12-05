@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.244。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.245。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.245 の命題 `prop:cross-vw-u-w-square-joint-support` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。行列式・指定階数・第一方向の剛性に共通の支持を要求し、21候補を追加排除する。残余は $r=3$ で69候補、$r=4$ で126候補。
 
 v0.244 の命題 `prop:cross-vw-u-w-square-common-factor` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。圧縮後の単項式・二項式と非零行列式と指定階数の小行列式の共通因子を使い、21候補を追加排除して216候補に絞った。
 
