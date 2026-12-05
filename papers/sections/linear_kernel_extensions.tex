@@ -2243,3 +2243,110 @@ $X$ は対角化可能で次元二以上の固有空間を持つ．
 その固有空間上で，$P$ の像の射影を殺し $Q_1$ の核に像を持つ非零作用が存在する．
 他の固有空間と $E_1$ 上で零とすれば，やはり非 scalar 自己準同型となる．
 \end{proof}
+
+\begin{proposition}[第八型の $e=0$，$\operatorname{rank}N_w=1$ の全排除]
+\label{prop:double-line-eighth-binary-rankone}
+命題~\ref{prop:double-line-eighth-w-multiplicity} の第八型で
+$e=0$ かつ $\operatorname{rank}N_w=1$ の rigid Schur completion は存在しない．
+\end{proposition}
+\begin{proof}
+$N_v+tN_u=I$ と正規化し，$A=N_u$，$V_0=I-tA$，$B=N_w$ と置く．
+対角作用を持ち上げてその semisimple 部分を取ると，
+$A$ は重み零，$B$ は重み $-1$ である．階数一の $B$ は二つの重み空間の間だけに作用する．
+他の重み空間があれば直和因子になるので，Schur 性からちょうど二つの重み空間
+$E_-,E_+$ があり，
+\[
+ A=\operatorname{diag}(A_-,A_+),\qquad
+ B|_{E_+}=r s^t:E_+\longrightarrow E_-,\qquad B|_{E_-}=0
+\]
+となる．$r$ は $A_-$ に対して巡回的で，$s^t$ は $A_+$ に対して双対巡回的である．
+例えば $r$ が巡回的でなければ，非零商 $E_-/\mathbb C[A_-]r$ の単純商を，
+同じ固有値の $E_-$ の固有直線に写すことで，$r$ を殺す非零の $A_-$ 可換作用を得る．
+これを $E_+$ 上で零とすれば非 scalar 自己準同型になる．$s^t$ については双対の議論を適用する．
+
+\paragraph{第二拡大成分の接写像．}
+$Q_N$ の右核の元 $(x,y)$ は $B y=0$，$B x=-A y$ を満たす．
+従って $y_+\in\ker s^t$ かつ $A_+y_+=0$ であり，双対巡回性から $y_+=0$ となる．
+$y_-$ は $A_-^{-1}(\mathbb Cr)$ に入り，これは一次元である．
+実際，$A_-$ が可逆なら明らかで，特異なら巡回性により
+$\operatorname{im} A_-+\mathbb Cr=E_-$，$\dim\ker A_-=1$ である．
+従って $\beta=\dim\ker B+\dim A_-^{-1}(\mathbb Cr)=5$ である．
+$c=\operatorname{rank}[A,B]$ とすれば $\kappa=5-c$，$\gamma=3-c$ となる．
+
+左核は $(pA,pV_0,pB)$，$p[A,B]=0$ で表される．
+拡大の第二成分 $g$ の二次式 $u^2,uv,v^2$ に対する接合写像はそれぞれ
+\[
+ pA^2 y,\qquad p A V_0 y,\qquad pV_0^2 y
+\]
+である．これらは $E_-$ 上の行 $p$ だけに依存する．
+$g$ の三次元の変形のうち，第一 net の基底変換に由来するのは
+$(0,f)$ の一次元だけなので，第一方向の剛性に必要なこの制限 normal map の階数は二である
+（命題~\ref{prop:linear-kernel-extension-tangent-obstruction}）．
+
+\paragraph{二つの重み空間の次元．}
+$\dim E_-,\dim E_+\ge2$ なら，巡回性により $r,A_-r$ と $s^t,s^t A_+$ はそれぞれ独立である．
+よって $\operatorname{im}[A,B]=\langle r,A_-r\rangle$ であり，
+$p A y$ と $p A^2 y$ はともに零となる．
+従って三つの式の線型像は $p y$ の張る一次元以下であり，必要階数に届かない．
+$\dim E_-=1$ なら $\operatorname{im}[A,B]=E_-$ であり，三つの式は全て零である．
+
+残るのは $\dim E_+=1$，$\dim E_-=4$ である．
+$A_+$ の固有値を $\lambda$ とすると
+$\operatorname{im}[A,B]=\mathbb C(A_--\lambda I)r$ で，$c=1$，$\gamma=2$ である．
+右核に $(x,0)$，$x\in E_-$ を入れれば，標準拡大 $(v^2-u^2,0)$ による接合写像は
+$J(A_-)=(I-tA_-)^2-A_-^2$ の評価となる．
+$J$ は非零の二次以下の多項式であり，$A_-$ は四次元で巡回的なので
+$\operatorname{rank} J(A_-)\ge2$ である．
+階数が二なら $J$ は二次で $A_-$ の特性多項式を割る．
+実際，巡回表示で核の次元は $J$ と特性多項式の公約数の次数である．
+この場合，$r$ を生成元とする $\mathbb C[x]$ 加群表示において
+$(A_--\lambda I)r$ が $\operatorname{im}J(A_-)$ に属するなら，
+二次式 $J$ が一次式 $x-\lambda$ を割ることになり矛盾する．
+階数が三以上の場合も，一次元の交換子の像で割った後の階数は二以上である．
+このため $\delta_C$ の像は，左核の $E_-$ 側の三次元双対空間のうち少なくとも二次元を含む．
+第二拡大成分の変形の像はすべてこの三次元空間にあるので，
+$\operatorname{coker}\delta_C$ に射影した normal map の線型像は高々一次元である．
+これも必要階数二に反する．
+\end{proof}
+
+\begin{corollary}[第八型の階数一と $e=2$ の階数二境界の全排除]
+\label{cor:double-line-eighth-rankone-exclusion}
+第八型の rigid Schur completion では $\operatorname{rank}N_w\in\{2,3\}$ であり，
+$e=2$ なら $\operatorname{rank}N_w=3$ である．
+\end{corollary}
+\begin{proof}
+前命題により $e=0$ の階数一の枝は排除されている．
+$e\le\operatorname{rank}N_w$ なので，残る対象は $\operatorname{rank}N_w=e\in\{1,2\}$ である．
+命題~\ref{prop:double-line-eighth-w-multiplicity} の正規化で
+$A=N_u$，$V_0=N_v=I-tA-D$，$D=N_w=0\oplus D_1$，$D_1=I+J$ と置く．
+$\dim E_1=e$ なので $J^2=0$ である．
+対角作用 $(1,1,0)$ の source 持上げ $T$ は
+$[T,D]=D^2-D$，$[T,A]=DA$ を満たす．
+第一式から $T$ は $D$ の二つの primary 空間を保つ．
+$A$ の $E_1$ 上の対角 block を $F$ とすると，
+\[
+ [T_1,J]=J,\qquad [T_1,F]=(I+J)F .
+\]
+$J=0$ の場合は $F$ が $T_1$ に関して重み一であり，$e=1$ なら $F=0$ である．
+$J\ne0$ の場合は $e=2$ であり，$[T_1,J]=J$ から $T_1$ は二つの相異なる固有値を持ち，
+$\operatorname{ad}T_1$ の重みは $-1,0,1$ に限られる．
+第二式を低い重みから比較すると $F$ の重み $-1,0$ 成分は零で，
+$F=\lambda J$ となる．いずれの場合も $[F,D_1]=0$ である．
+
+\paragraph{接合の像による射影．}
+$(x,y)\in\ker Q_N$ なら $D y=0$，$Ay=-Dx$ なので $y\in E_0$，
+$Ay=Q_1y\in E_1$ である．左核の行 $p=(p_0,p_1)$ に対して
+$p[A,D]=0$ は $p_0 P=0$，$p_1D_1 Q_1=0$ を与える．
+従って $pD Ay=0$ であり，
+\[
+ pV_0^2 y=p y-2t pAy+t^2 pA^2y,\qquad
+ pA V_0 y=pAy-t pA^2y .
+\]
+$(y,0)$ も $\ker Q_N$ に属するから，$p(V_0^2-A^2)y$ は元の接合写像の像に入る．
+従って余核に射影した後，第二拡大成分の三つの接合式は
+$pAy,pA^2y$ の二つで張られる．
+$J=0$ なら $pAy=0$ なので，線型像の次元は高々一である．
+$J\ne0$ なら $pA^2y=p_1 F Q_1 y=\lambda p_1 J Q_1 y=-\lambda pAy$ なので，
+やはり高々一次元である．
+いずれも第一方向の剛性に必要な階数二に反する．
+\end{proof}

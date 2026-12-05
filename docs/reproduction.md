@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.36。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.37。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.37 では `python scripts/check_double_line_eighth.py` で第8型の境界五例につき、第二拡大成分の接合写像を元の接合写像の余核に射影し、その線型像の階数上界を有理数上で照合した。全排除は命題 `prop:double-line-eighth-binary-rankone` と系 `cor:double-line-eighth-rankone-exclusion` による。
+LuaLaTeX/latexmk は終了コード0で、247頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.36 では `python scripts/check_double_line_eighth.py` で第8型の四つのブロック例につき、左右核と接合写像の圧縮式を元の縮約行列と有理数上で照合した。一般の重複度の上界と境界条件は命題 `prop:double-line-eighth-w-multiplicity`、`prop:double-line-eighth-ranktwo-bound` による。
 LuaLaTeX/latexmk は終了コード0で、245頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
