@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.25。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.26。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -286,6 +286,12 @@ Sylvester 逆写像で B を動かして接合条件を保つ。rankB=0 は Schu
 smooth商では基点の dual conic 上・外の二軌道とも商 block の階数は十分大きい。
 系 `cor:cross-v-square-u-cube-exclusion` は非分裂商 (v²,u³) の非零枝も排除する。
 系 `cor:linear-kernel-partner-nonsingular` により、線型核のある第一 net では第二行列式が非零となる。
+
+命題 `prop:diagonal-thin-completion-exclusion` により、全対角作用を持つ二重直線商2型、分裂商5型、
+非分裂商1型では、第二 net の全重み空間が一次元の枝を全排除する。
+重み支持は二部格子に置ける。木の完全マッチング3732支持と、閉路300+3支持を生成し、
+全域木の外の係数は一変数または二変数として全特殊化を検査した。
+残る該当枝は source または target の同時重みに重複を持つ。
 
 任意の商について、第二netで評価したKoszul blockと商blockのcorankをκ,β、
 接合写像 `δ_C:ker Q_N→coker K_N` のrankをγとすると、rankΦ18は `κ+β−γ=7` と同値。

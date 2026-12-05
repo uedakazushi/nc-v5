@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.25。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.26。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.26 では `python scripts/check_diagonal_thin_completions.py` で全対角矢作用がある8型を処理した。3732の完全マッチングを持つ木、300の一閉路支持、3の二閉路支持について、階数と係数の特殊化を厳密に照合した。
+LuaLaTeX/latexmk は終了コード0で、231頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.25 では `python scripts/check_cross_smooth_singular.py` で非分裂二直線商・滑らかな商の矩形階数、十四の型・族の座標点、および族の例外値を厳密に照合した。共通計算を使う `check_jordan_split_singular.py` も再実行した。
 LuaLaTeX/latexmk は終了コード0で、230頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
