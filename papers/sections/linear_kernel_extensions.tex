@@ -13905,3 +13905,59 @@ $\operatorname{rank}q=2$ なら零側の重み $i+1$ の空間が二次元でな
 $q$ の全射性と合わせて $\operatorname{rank}N_v\ge3$ となる。
 従って接合条件に反する。
 \end{proof}
+
+\begin{proposition}[両方向結合における一側作用の非零性と交換子列]
+\label{prop:split-nonmonomial-multiplicity-two-mixed-side-action}
+分裂商 $\{1,3\},\{2,3\}$ 型の重複度二・$(2,1)$ 型の rigid Schur
+completion では $J,F$ は同時に零にならず、一側の二つの重みは隣接する。
+さらに $V=J-tF=0$ で $p=\operatorname{rank}P$、
+$r=\operatorname{rank}q$ の和が三なら、以下の条件の少なくとも一方が必要である。
+一側の基底を上段 $e$、下段 $z$ とし、$Je=jz$、
+長鎖を $Lb_0=b_1$ で規格化する。
+\begin{enumerate}
+ \item $p=2$ で、一側の重みは $0,1$、かつ $Pe=jLPz$ である。
+ \item $r=2$ で、$q(\ker L)=\mathbb Ce$、$qb_1\ne0$、
+       $qb_0-Jqb_1\in\mathbb Ce$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+一側を $D_1^{-2}$ 倍した座標で、交換子の一側入力から
+純粋な零側の列 $C=(I-L)(P D_1-LP)$ が得られる。
+零側入力からの列の一側成分は $Q=(I+J)q L-q$ である。
+実際、$D=L\oplus D_1$、$A$ の下左ブロックは $D_1q$ であり、
+$D_1^{-2}(D_1qL-D_1^2q)=Q$ となる。
+従って交換子階数は $c\ge\operatorname{rank}C+\operatorname{rank}Q$ である。
+
+$V=0$ の場合、$N_v$ は一側入力から純粋な零側の $-tP$ を持ち、
+一側への像は $\operatorname{im}q$ なので $\operatorname{rank}N_v\ge p+r$ である。
+$J=F=0$ なら $C=(I-2L)P$、$Q=-q(I-L)$ より $c\ge p+r$ となり、
+$p+r=3$ では接合条件 $c+\operatorname{rank}N_v+\gamma=5$ に反する。
+$p+r=2$ では両結合が階数一で、前系により一側作用は非零である。
+以上から $J,F$ の少なくとも一方が非零となり、一側の二重みは隣接する。
+
+次に $V=0$、$p+r=3$ とする。このとき $J=tF\ne0$ である。
+接合条件より $c\le2$ なので、$\operatorname{rank}C<p$ または
+$\operatorname{rank}Q<r$ が必要となる。
+$Q|_{\ker L}=-q|_{\ker L}$ である。$r=1$ の場合、
+$q|_{\ker L}\ne0$ なら $Q$ は非零であり、
+$q|_{\ker L}=0$ でも $qb_1=0$ なので $Q=-q\ne0$ である。
+
+$r=2$ で $\operatorname{rank}Q<2$ の場合、$q(\ker L)$ は直線である。
+その直線が下段にあれば $JqL=0$ なので $Q=-q(I-L)$ の階数は二である。
+その直線が上段なら、$Qb_0=qb_1+Jqb_1-qb_0$ が
+同じ直線に属することが必要である。さらに $q$ の全射性から
+$qb_0$ は上段だけには入らず、従って $qb_1\ne0$ である。
+これが第二の条件である。$q(\ker L)$ は重み分解に沿うので、
+以上で $Q$ の階数が落ちる場合を尽くす。
+
+$C$ について、左の可逆因子 $I-L$ を除くと、下段列は
+$Pz-LPz$、上段列は $Pe-jPz-LPe$ である。
+$p=1$ なら $Pe,Pz$ の少なくとも一方が非零であり、
+$Pz\ne0$ なら下段列が、$Pz=0$ なら上段列が非零なので階数は落ちない。
+$p=2$ なら $Pe$ と $Pz$ は相異なる重みにある非零ベクトルである。
+$LPz=0$ なら上段列の上段重み成分は $Pe$ であり、下段列と独立である。
+$LPz\ne0$ なら下段は重み零、上段は重み一で、$LPe=0$ となる。
+上段列に下段列の $j$ 倍を加えると $Pe-jLPz$ が得られる。
+この列は重み一で、下段列は重み零の非零成分を持つため、
+階数が落ちるのは $Pe=jLPz$ の場合に限る。これが第一の条件である。
+\end{proof}
