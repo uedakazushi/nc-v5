@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.91。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.92。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1148,3 +1148,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-zero-three-multiplicity-zero-three-two-weights` で $(3,2)$ 型の短い鎖の開始重みを一に限定した。一重みだけを共有する両配置と、始端が揃う配置を交換子と二次評価で排除する。
 
 定理 `thm:split-zero-three-multiplicity-zero-three-two` で終端が揃う枝も全排除した。終端の接合像は非不変直線であり、跡変形または二つの表示の第二方向の剛性階数二十一で排除する。
+
+命題 `prop:split-zero-three-multiplicity-zero-three-one-one-extreme` で $(3,1,1)$ 型の短い鎖の重み $(0,0),(0,2),(2,2)$ を全排除した。重み $(0,2)$ の最後の表示は二つのコンパニオン行列で記述され、第二方向の剛性階数は二十三である。

@@ -104,6 +104,12 @@ def main():
         A[1, 3] = a-alpha
         three_two_cases.append((three_two_D, A, 21))
 
+    extreme_D = s.zeros(5)
+    extreme_D[1, 0] = extreme_D[2, 1] = 1
+    extreme_A = s.diag(root_1+root_2, a, 0, 0, root_1+root_2)
+    extreme_A[0, 3] = extreme_A[4, 2] = 1
+    extreme_A[3, 0] = extreme_A[2, 4] = -root_1*root_2
+
     extension = split_lift(W**2-V**2, U**2)
     first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(SPLIT_Q))
     field = s.QQ.frac_field(t)
@@ -119,8 +125,8 @@ def main():
     for D, A, expected in ((outgoing_D, outgoing_A, 20),
                            (incoming_D, incoming_A, 16),
                            (aligned_D, aligned_A, 21),
-                           (top_D, top_A, 19), *upper_cases, *lower_cases, *mixed_cases, *lower_three_one, *last_three_one, *three_two_cases):
-        B = identity-t*A if D is three_two_D else identity-t*A-D
+                           (top_D, top_A, 19), *upper_cases, *lower_cases, *mixed_cases, *lower_three_one, *last_three_one, *three_two_cases, (extreme_D, extreme_A, 23)):
+        B = identity-t*A if D is three_two_D or D is extreme_D else identity-t*A-D
         incidence = over_field(contract(first, U*D + V*B + W*A))
         left = incidence.transpose().nullspace()
         right = incidence.nullspace().transpose()
