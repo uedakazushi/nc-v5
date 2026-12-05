@@ -2893,3 +2893,175 @@ $\mathbb C(w+K v)$ に保たれる．
 この族は $\nu=\lambda$ の重根も含む．
 $\operatorname{tr} A=2(\lambda+\nu)+a$ が変わるため，第二方向の剛性に反する．
 \end{proof}
+
+\begin{proposition}[第八型の零固有値側の階数一と結合方向]
+\label{prop:double-line-eighth-positive-defect-support}
+第八型の rigid Schur completion を
+$N_v+tN_u+N_w=I$ と正規化し，
+$N_w=D_0\oplus D_1$，$N_u=\left(\begin{smallmatrix}X&P\\Q_1&F\end{smallmatrix}\right)$
+を零固有値側 $E_0$ と一固有値側 $E_1$ の分解で書く．
+\begin{enumerate}
+ \item $\operatorname{rank}D_0=1$ なら $Q_1\ne0$ である．
+ \item $e=2$ かつ $D_1=I$ なら $P=0$，$\operatorname{rank}Q_1=1$ である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$A=N_u$，$D=N_w$，$V_0=I-tA-D$ と置き，$t\ne\pm1$ と選ぶ．
+右核の元 $(x,y)$ は $D y=0$，$A y=-D x$ を満たす．
+左核の行は $p[A,D]=0$ を満たすので $pDAy=0$ である．
+従って第二拡大成分の三つの接合式は
+\[
+ pA^2y,\qquad pAy-tpA^2y,\qquad p y-2t pAy+t^2pA^2y .
+\]
+また $(y,0)$ も右核に属するので，$p(V_0^2-A^2)y$ を元の接合写像の像で割ると，
+この三式は $pAy,pA^2y$ で張られる．
+以下，この線型像が一次元以下なら第一方向の剛性に反することを用いる．
+
+\paragraph{零固有値側から出る block が零の場合．}
+$\operatorname{rank}D_0=1$ かつ $Q_1=0$ とする．
+$Ay\in\operatorname{im}D\cap E_0=\mathbb Cb$ であり，$b$ を $D_0 z=b$ と書けば，
+$pAb=pDAz$ は $pb$ の一定の倍数である．
+実際 $Az\in E_0$ なので $DAz\in\mathbb Cb$ である．
+従って $pAy,pA^2y$ は比例し，これは剛性に反する．
+
+\paragraph{二重根で $D_1=I$ の場合．}
+系~\ref{cor:double-line-eighth-rankone-exclusion} より $\operatorname{rank}D=3$ なので
+$D_0=B$ は階数一で $B^2=0$ である．
+$\rho$ を $A$ の $\ker D\to\operatorname{coker}D$ への誘導写像の階数とすれば，
+$\beta=4-\rho$，$\gamma=2-\rho-c$（$c=\operatorname{rank}[A,D]$）である．
+$[A,D]$ の $E_1$ 対角 block は零で，非対角 block は
+$(I-B)P$ と $Q_1(B-I)$ だから，
+$c\ge\operatorname{rank}P+\operatorname{rank}Q_1$ となる．
+
+まず $P,Q_1$ がともに非零とする．前段から $Q_1$ の非零性は既知であり，
+この場合は両方が階数一，$c=2$，$\rho=\gamma=0$ である．
+従って $X(\ker B)\subset\operatorname{im}B$ である．
+$N_v+tN_u$ を $E_0$ 上で単位行列に取り直すと，
+その基底で $N_w|_{E_0}=B$ のままである（$B^2=0$）．
+対角作用について，$N_u$ の $E_0$ 上の block $X_0$ と $E_1$ から $E_0$ への block $P_0$
+は重み零，$Q_1,F$ は重み一となる．
+元の正規化では $X=(I-B)X_0$，$P=(I-B)P_0$ である．
+$B$ の鎖を $b,b'$（重み零，一）と $d$（重み $k$）とし，$Bb'=b$ と置く．
+$Xb\in\mathbb Cb$，$Xd\in\mathbb Cb$ であり，
+$k\ne0$ なら $Xd=0$ である．
+
+$P$ が $d$ 成分を持たなければ $p(V_0^2-A^2)d$ の $d$ 成分は
+交換子の像で消えない．実際，
+$[X,B]$ の像は $\mathbb Cb$ に含まれ，$(I-B)P$ も $d$ 成分を持たない．
+さらに $(V_0^2-A^2)d$ の $d$ 成分は，
+$Xd\in\mathbb Cb$ と $P$ の仮定から一である．
+すると $(d,0)\in\ker Q_N$ での接合が非零となり，$\gamma=0$ に反する．
+従って $P_0$ は $d$ 成分を持ち，階数一と同次性から
+$E_1$ の重み $k$ 以外を殺す．
+また $p_1Q_1y=0$ は $y\in\ker D$ に対して成り立つ．
+
+$k=0$ なら $Q_1(\ker D)$ は重み一にあるので，$P Q_1(\ker D)=0$ である．
+さらに $E_1$ は二次元で重み零を持つから，重み一に対して $F$ は零である．
+従って $pAy,pA^2y$ はともに $Xy$ の $b$ 成分と $pb$ の積の倍数になり，比例する．
+$k\ne0$ で $Q_1 d\ne0$ なら，
+$Q_1$ の階数一と重み一の条件から $Q_1b=0$ である．
+また $Q_1d$ は重み $k+1$ にあり，$E_1$ の二つの重みは $k,k+1$ なので
+$P Q_1d=F Q_1d=0$ となる．
+この場合は $d$ からの寄与が消え，$b$ は $A$ の固有ベクトルなので比例する．
+最後に $k\ne0$ で $Q_1 d=0$ なら $A d=0$ であり，同じく寄与は $y=b$ だけである．
+$(b,0)$ で $\delta_C=0$ を用いると
+\[
+ p b-2t p A b+(t^2-1)pA^2 b=0 .
+\]
+$pAb$ は $pb$ の倍数なので，ここでも $pAb,pA^2b$ は比例する．
+従って両方の block が非零の枝はすべて排除される．
+
+残る $P=0$ で $\operatorname{rank}Q_1=2$ とすると，
+$c=2$，$\rho=\gamma=0$ で，$[X,B]$ の像は再び $\mathbb Cb$ に入る．
+左核の式
+$p_1 Q_1(I-B)=p_0[X,B]$ から，$Q_1(I-B)$ は全射なので
+$E_1$ 上の行 $p_1$ は $pb$ で決まる．
+また $Xy,X^2y\in\mathbb Cb$（$y\in\ker D$）であるため，
+$pAy,pA^2y$ はいずれも $pb$ を経由する．
+この場合も必要階数に届かない．
+従って $P=0$，$\operatorname{rank}Q_1=1$ だけが残る．
+\end{proof}
+
+\begin{corollary}[第八型の二重根における一固有値側の半単純枝の排除]
+\label{cor:double-line-eighth-double-eigenvalue-semisimple-exclusion}
+第八型で $e=2$ の rigid Schur completion があれば，
+$N_v+tN_u+N_w=I$ と正規化した $D=N_w$ の一固有値側は長さ二の Jordan block である．
+\end{corollary}
+\begin{proof}
+前命題の半単純枝で残った $P=0$，$\operatorname{rank}Q_1=1$ を扱う．
+同じ記号を用い，$Q_1=rq$ と書く．$r$ は $F$ に対して巡回的である．
+そうでなければ $F$ に可換で $r$ を殺す非零作用を $E_1$ 上に取り，
+$E_0$ 上で零とすることで非 scalar 自己準同型が得られる．
+$F$ は重み一であるから，$E_1$ の二つの重みは隣接し，
+$s=Fr\ne0$，$F s=0$ である．
+また $q$ は一つの重みに支持する．$\operatorname{im}[A,D]$ の $E_1$ への射影は
+$\mathbb Cr$ に含まれる．
+
+$J_t(z)=(1-tz)^2-z^2$ と置く．
+$V_0^2-A^2$ の値の $s$ 成分（$E_0\oplus\mathbb Cr$ による商）は，
+$(x,y)\in\ker Q_N$ に対し
+\[
+ (t^2-1)s\,q x_0
+\]
+である．実際 $x_1=-Q_1y\in\mathbb Cr$ であり，
+$V_0=I-D-tA$ の積を展開すると，この商に寄与するのは $FQ_1x_0$ だけである．
+$s$ 成分は交換子の余核で消えない．
+従って $\gamma=0$ なら，まず $x_0\in\ker B$ を任意に取ることにより
+$q|_{\ker B}=0$ となる．
+このとき $Q_1y=0$ であり，さらに右核の $B x_0=-X y$ と $q x_0=0$ を合わせると
+$X y=0$ となる（$\ker B$ は余次元一である）．
+よって $Ay=0$ となり，第二拡大成分の必要階数二に反する．
+
+残るのは $\gamma=1$，$c=1$，$\rho=0$ の場合だけである．
+$X(\ker B)\subset\mathbb Cb$ である．
+もし $q|_{\ker B}=0$ なら，$(d,0)$ の接合像は $d$ 成分一を持ち，$s$ 成分は零である．
+その $d$ 成分は，$[X,B]$ が $\mathbb Cb$ に値を取るため，交換子の余核で消えない．
+従って接合像が一次元であることから全ての右核で $s$ 成分が零となり，
+上の議論で $Ay=0$ となる．
+ゆえに $q|_{\ker B}\ne0$ である．
+$[X,B]$ は $\ker B$ を殺すが，交換子の下 block は $q|_{\ker B}\ne0$ によって非零なので，
+$c=1$ から $[X,B]=0$ であり，交換子像は $\mathbb Cr$ となる．
+接合像の直線は非零の $s$ 成分を持つので，$s$ 成分のない非零ベクトルが
+その中に入ることはできない．
+
+\paragraph{短い鎖の重みが零でない場合．}
+$d$ の重み $k$ が零と異なるなら $Xd=0$ である．
+$q d=0$ なら $(d,0)$ から $s$ 成分のない $d$ が接合像に入るので矛盾する．
+従って $q d\ne0$，$q b=0$ である．$X b=\alpha b$ とする．
+$\alpha=0$ なら第二拡大成分は $y=d$ からの一方向だけを持ち，必要階数二に反する．
+$\alpha\ne0$ なら，$y=b$ と $x_0=-\alpha b'$，$x_1=0$ が右核を与えるので，
+$(V_0^2-A^2)b'$ の交換子余核での像も接合像に入る．
+一方 $(d,0)$ の接合像は $d$ 成分と $s$ 成分だけを持つ（$r$ 成分は余核で消える）．
+$[X,B]=0$ と重み零の $X_0$ から
+$Xb'=\alpha(b'-b)+\eta d$ と書ける（$k\ne1$ なら $\eta=0$）．
+$K=t^2-1$ と置く．$[X,B]=0$ なので，$V_0^2-A^2$ の $E_0$ block は
+$J_t(X)-2B+2t B X$ である．
+これを $b'$ に適用した $b'$ 成分が $J_t(\alpha)$ なので，$J_t(\alpha)=0$ を得る．
+$d$ 成分は $\eta(K\alpha-2t)$，$s$ 成分は $K q b'$ であり，
+$(d,0)$ の像ではそれぞれ一，$K qd$ である．従って
+\[
+ q b'=\eta(K\alpha-2t) qd=-\eta qd/\alpha .
+\]
+最後の等式は $J_t(\alpha)=0$ による．
+従って $b',b$ の鎖を $b'+(\eta/\alpha)d,b$ に取り直すと，
+この鎖は $X$ に不変で $Q_1$ により殺される．
+一方 $\mathbb Cd\oplus E_1$ も $A,D$ に不変である．
+これは非自明な直和分解であり，Schur 性に反する．
+
+\paragraph{短い鎖の重みが零の場合．}
+この場合は $q$ が重み零を支持とする．
+$Xb=\alpha b$，$Xd=\xi b$ と書くと $Xb'=\alpha(b'-b)$ である．
+$\alpha=\xi=0$ なら $Ay\in\mathbb Cr$ で，$pAy=0$ となり排除される．
+そうでなければ $y\in\ker B$ を $Xy\ne0$ となるように選び，
+右核の $x_0$ を $b'$ の非零倍にできる．
+この像の $b'$ 成分は $J_t(\alpha)$ の非零定数倍であり，
+$(b,0),(d,0)$ の像は $b'$ 成分を持たない．
+従って $J_t(\alpha)=0$ となり，特に $\alpha\ne0$ である．
+すると $(b,0)$ の像は $K(qb)s$ のみであり，
+$(d,0)$ の像は $d$ 成分一を持つ．
+$\gamma=1$ より $qb=0$ である．
+$d'=d-(\xi/\alpha)b$ と取り直すと $Xd'=0$ で，
+$\langle b,b'\rangle$ は $X$ に不変で $Q_1$ により殺される．
+$\mathbb Cd'\oplus E_1$ も $A,D$ に不変であるから，
+再び非自明な直和分解を得る．
+\end{proof}

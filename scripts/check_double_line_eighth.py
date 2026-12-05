@@ -209,6 +209,37 @@ def check_binary_two_levels():
         print(f'Binary determinant, two weights, injective={injective}: verified trace family')
 
 
+def check_double_factor_semisimple():
+    basis = s.eye(5)
+    B = s.diag(0, 0, 0, 1, 1)
+    B[0, 1] = 1
+    extension = jordan_lift(V**2-U**2, 0)
+    first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(JORDAN_Q))
+    for k in (0, 1):
+        A = s.zeros(5)
+        A[0, 0] = A[1, 1] = A[3, 2] = A[4, 3] = 1
+        A[0, 1] = -1
+        changed = basis.copy()
+        if k == 0:
+            A[0, 2] = 2
+            changed[:, 2] = basis[:, 2] - 2*basis[:, 0]
+        else:
+            A[2, 1] = 2
+            A[3, 1] = -2
+            changed[:, 1] = basis[:, 1] + 2*basis[:, 2]
+        N = U*A + V*(s.eye(5) - B) + W*B
+        assert contract(first, N).rank() == 18
+        endomorphism = changed*s.diag(1, 1, 0, 0, 0)*changed.inv()
+        assert endomorphism*A == A*endomorphism and endomorphism*B == B*endomorphism
+        print(f'Double factor, semisimple, short weight {k}: verified direct decomposition')
+
+    A = s.zeros(5)
+    A[2, 3] = A[4, 2] = A[4, 3] = 1
+    assert (A*B-B*A).rank() == 2
+    assert check_second_component(A, B, t=0) <= 1
+    print('Double factor, semisimple, two directions: verified tangent bound')
+
+
 def main():
     print('Upper, zero X:', check_case(s.zeros(2), s.eye(3)[:2, :],
                                         s.zeros(3, 2), s.zeros(3), 2))
@@ -230,3 +261,4 @@ if __name__ == '__main__':
     check_binary_three_two_inner_weights()
     check_binary_rank_two()
     check_binary_two_levels()
+    check_double_factor_semisimple()
