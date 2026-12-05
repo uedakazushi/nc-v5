@@ -867,49 +867,130 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 
 ## 8. 次の着手と避けるべき飛躍
 
-1. **全第一netの有限候補被覆を具体化する。** det≠0の純層とdet=0・一般rank4の五次数型を調べる。
-   一般rank≤3と(1,1)は排除済み。既知の古典一定rank4型と非零Jordanian型を先に確定し、
-   各残余層でrank18 incidenceと両方向rank49/26を解いて候補の存在・個数・退化を求める。
-   線型核第一netの全分類43型・3一変数族・1二変数族を使い、(1,2)で唯一残るM4のdetN≠0・N_u非可逆枝から着手する。
-   次いで(1,3)の35型と連続族で、block条件・拡大接空間・両方向剛性を課す。
-   M_cycの全排除は完了しており、primitive kernelとstabilizerの手法を他の残余netへ適用する。
-   被覆の層別化の存在定理を、実際の層と次数の列挙で置き換えることが第一目標である。
-   有理数の候補R,Sは `scripts/analyze_candidate.py` に渡し、
-   支持、巡回次数3–5の二次性と第一Serre条件を必要な範囲で厳密に確認する。
-   一般候補の有限条件通過をAS証明としない。
-2. **一般第一関係での全次数AS認識。** 標準AS性は39次元threadの3-RI性と同値である。
-   `F=ν^{-1}[3]` の全反復を有効な有限回の条件へ縮める問題は一般Rで残る。
-   各固定fiberには有限停止段m(R)が存在するが、一様・実効的上界は未証明である。
-   最初の全双対Koszul複体は階数(179,1429,1801)、最終cokernel1097を要求する。
-   両末端cornerは1→25→50→49で、Ext¹=End_C(L)/C、Ext²=Ext_C¹(L,L)である。
-   二次性で下三角6cornerを除き、両剛性で両端2cornerを処理した後、
-   四次商次元83/183の二条件と上三角6cornerを解く。
-   二次性だけでは足りないことは78次元の明示非Koszul例で確定している。
-   古典・Jordanian第一関係ではrank1/24/26がASかつNoetherian性と同値
-   （`cor:two-net-finite-serre-recognition`）だが、一般Rでは必要条件として使う。
-   `Π4(B)` のNoetherian性は別条件であり、78次元双対は `Triv4(B!)`。
-   二次PBW表示は中央三矢に対する合計5・10の三つ組の内積を7にできないため不可能。
-   高次Gröbner基底、古典随伴次数付きfiltration、geometric helixの復元、
-   またはSerre完全性を全反復へ伝播する補題を具体的候補ごとに探す。
-   正のrankベクトル(1,2,3,1)は3-RFを排除するが、Euler行列のunipotenceは
-   cohomology次数間の相殺を排除せず、3-hereditaryも全反復条件である。
-3. **古典GIT fiberの模型を明示的な関係式へ運ぶ。** `G_s×^H N_J` によるscheme模型、
-   四成分、indexed同型類の九標準形族と古典・Jordanian二型による分類は確保された。
-   この非標準的同型を具体的tensor座標へ写す公式と、他の商fiberの閉軌道代表を次に調べる。
-   代表がASなら全fiberの認識へ進めるが、全ASの半安定性と閉軌道へのAS特殊化は未証明。
-   不変式生成元は未計算で次数は105の倍数である。具体的な一径数群による古典点への退化も
-   十分条件の実用的な入口として保つ。全ASが古典商fiberに属するとは仮定しない。
-4. **未処理の境界と完全性。** 古典第一netのw_badは二次性を失い、
-   M_cycの新しい有理pairは二次性を保ちながらKoszul性を失う。
-   両剛性やU1を満たす境界の分類は別に扱う。
-   もし別の不安定AS点があれば、その第一関係は古典型でもJordanian型でもない。
-   古典点を通らない成分と、残るrank4の基点・因子退化を覆う必要がある。
-   Wronskiの次数42と六重根の局所長5,9,5を全量子化空間の被覆次数やnullconeのscheme重複度としない。
-5. **補助構成・標識忘却・先行性。** §6の形式Cartier拡張は、全分類の必要性や候補の構成を
-   短縮できる場面で使う。quantum Serre偏極との一致、二つの量子中心元の同時持上げ、
-   対の代数化は残る。Grassmann成分内の無標識Abel圏・導来圏の全同値関係も未分類である。
-   indexed同型、trace、Zhang twist、helix mutationを区別し、
-   既知一般理論と本稿の具体的帰結の先行性を確認して公表の中心を確定する。
+この節は必要な課題だけを読むための詳細索引である。再開時に全節を通読する必要はない。優先順位の正本は [研究方針](../00_research_plan.md)。
+
+### 定理と証明の所在
+
+主原稿中の定理ラベルと現行の主張の状態を索引する。
+
+| 結果 | 証明と状態 |
+| --- | --- |
+| 二netによる大域復元 | `thm:global-pair-classification`。25×25行列Φのrank18、支持条件から四重tensorを復元。全AS同型類を捉えるが全incidence点のAS性は主張しない。 |
+| 固定第一netの有限候補と全体の候補空間 | `thm:universal-finite-candidates`。rigid Schur locusのPGL5商 C→Gr(5,15) は有限型・準分離・準有限・非分岐。全AS対象を含む。 |
+| 全候補点の23方程式と候補数の一様有限性 | `prop:all-candidates-twenty-three-equations`、`cor:candidate-finite-etale-strata`。50次元net chartのétale近傍で23正則関数。被約基底の有限層別化後は有限étale。層・次数・上界の実際の列挙は未了。候補空間の被約性や大域有限性を意味しない。 |
+| 第一netの幾何データ | `prop:determinantal-acyclic-sheaf`。det≠0全域はP2上の純1次元acyclic層、χ(F(t))=5tで記述。smooth quinticではPic^5(C)\Theta。Beauvilleの既知対応の適用。 |
+| 二次性からの両brick・半安定性 | `prop:quadratic-frobenius-two-bricks`、`lem:five-five-brick-semistable`。二次Frobenius locus全体で両netのEnd=C。次元(5,5)のEuler形式から縮小部分空間を排除。arrow群も含む半安定性とは区別。 |
+| det=0境界の排除と残る五型 | `cor:first-net-generic-rank-at-least-four`、`cor:first-net-five-kernel-types`。Atkinson–Lloyd/Atkinsonの分類を適用して一般rank≤3を排除し、直和分解により(1,1)も排除。残る核次数は `(1,2),(2,1),(1,3),(3,1),(2,2)`。線型右核は3+2 blockとなりhはquotient conicを割る。 |
+| 線型原始右核を持つ全Schur第一net | `thm:linear-kernel-first-net-classification`。商五型、Ext次元6と全群作用から43型・3つの一変数族・1つの二変数族に全分類。Jordan8、分裂10、非分裂二直線18＋2族、smooth conicは二元五次式。重複根も含む五点divisorがrank-drop schemeとなる。AS補完の分類とは区別する。 |
+| scalar商を持つ線型核型の全排除 | `prop:scalar-quotient-two-orbits`、`thm:scalar-quotient-no-rigid-completion`。Q=ell I2のSchur拡大は基点なし・共通一次因子付きの二軌道で、両軌道ともrigid Schur/AS completionを持たない。後者は追加導分v∂uで第二detを零へ限定し、前者の原始核分類に戻して全排除。 |
+| 交差商の五型の全排除と残余候補 | `thm:cross-five-no-rigid-completion`、`cor:linear-kernel-as-candidate-list`。非分裂二直線商の(1,2)六型のうち五型にはrigid Schur/AS completionがない。線型核候補は36型・3一変数族・1二変数族、(1,2)は `(0,uw(w−u))` 一型だけ。 |
+| 拡大方向の剛性とsmooth商の行列式制約 | `prop:linear-kernel-extension-tangent-obstruction`、`thm:smooth-rigid-determinant-nonreduced`。rank(dδ)=6−dimEnd(Q)が第一方向剛性に必要。smooth商は全ての単純非零スペクトルでΨ_N≤24となり、第二行列式が非零なら非被約であることが必要。全支持・Cauchy型・双対conic因子を処理した。恒等零と非被約の枝は未判定。 |
+| 基点付き交代netの全completion排除 | `thm:cycle-no-rigid-completion`。M_cycのrigid Schur/AS completionは不存在。非零detを排除後、primitive kernelとstabilizerから候補を転置・交換を除き四つに尽くし、Φ18/19/20/22・唯一18でΨ20から全排除。二次Frobenius completionは存在する。 |
+| M_dropの全rigid Schur completion排除 | `thm:mdrop-no-rigid-completion`。非零detを二直線の四重複度型へ限定後、250の重み付きJordan表示→32表示→204二重重み表示→40線型族で全候補を覆う。二段16族、三・四段24系の全56成分を、Φ・Ψの階数と全rank-drop境界の可換射影により排除。AS completionも不存在。 |
+| M_dropのdetN=0枝の全排除 | `thm:mdrop-no-singular-completion`。一次核は商四型と全拡大、二次核は成分spanで尽くす。span5のP1族は二つの20次minorからt=1だけを残し、その両転置でΨ15となるため全排除。 |
+| 二次Frobeniusの非Koszul点 | `prop:quadratic-frobenius-nonkoszul-boundary`。M_cycと明示した有理Nのpairは全支持・全quadを満たすが、両Ψは15/20、第一Serre Ext総次元は(0,19,288,1366)。二次性だけの十分性を否定。両剛性またはU1を加えた条件への反例ではない。 |
+| 古典・Jordanian第一netの全分類 | `thm:classical-net-unique-completion`、`thm:jordanian-net-unique-completion`。各一同型類で左右Noetherian。rank49/26、末端Serre rank1/24/26による有限認識。 |
+| 一定rank4の古典型認識 | `cor:classical-net-finite-recognition`。det=0かつ四次minor係数行列rank15。一般rank4との区別が必要。 |
+| 全次数AS条件 | `thm:v5-as-serre-recognition`。threadの3-representation-infiniteness、78次元higher zigzagのKoszul性、4-preprojectiveのbimodule4-CY性と同値。Noetherian性は別。 |
+| 第一Serre判定の有限分解 | `prop:diagonal-serre-distributivity`、`cor:first-serre-eight-corners`。下三角6cornerは二次性、両端2cornerは二方向rank26。全対角のExt0/1は消え、内部対角は四次商次元83/183の二条件となる。上三角6cornerと全反復は残る。 |
+| 任意のAS閉軌道fiber | `thm:local-as-at-any-regular-point`、`cor:as-closed-orbit-fiber-as`。任意Koszul–AS特殊点からの一般化、閉軌道代表がASであるfiberの全点認識。Noetherian性は代表に同仮定。AS性の逆向きの特殊化は未証明。 |
+| 固定netでのSerre判定安定 | `prop:fixed-net-serre-termination`。有限候補上ではある有限段で安定するが、停止段数の実効的・一様な上界は未証明。 |
+| 古典点の全形式分類 | `thm:formal-poisson-classification`、`thm:jacobi-nilradical-complete`。21変数23二次式、Grassmann錐とconic錐、nilradical長385・指数3。 |
+| 実際の代数的成分と圏 | `thm:classical-algebraic-components`。古典点を通る成分は113/104次元、一般軌道余次元8。Jordanian半安定部分は二軌道。一般Grassmann/Jordanian/古典の導来圏を区別。 |
+| 古典GIT fiberの全schemeと全軌道 | `thm:classical-git-fiber-algebraic`、`thm:classical-git-fiber-four-components`、`thm:classical-fiber-normal-forms`。F_cl≅Gs×^H N_J、H=PGL2×μ5。被約成分107次元三つ・103次元一つ、全点左右Noetherian AS。fiber内GL/Gs軌道一致。九つの標準形族と古典・非零Jordanianの二点が全indexed同型類を尽くす。非標準的な同型のテンソル係数表示とnullconeのscheme重複度は未計算。 |
+| 形式的な曲面拡張 | `thm:surface-poisson-restriction`、`thm:surface-formal-ambient`、`thm:surface-formal-central-extension`。固定滑らか切断のPoisson拡張、可逆Cartier ideal、正則中心元による商。代数化・量子化の一意性・二中心元の同時持上げは含まない。 |
+
+一般理論そのものは既知であり、本研究への具体的適用の新規性の最終確認は未了。
+今回の証明点検・計算・組版の範囲は [再現手順](../docs/reproduction.md) に明記する。
+原稿にある全証明を今回すべて独立に検証したとはしない。形式証明器は使用していない。
+
+### 課題別の着手手順
+
+#### P1：候補被覆を実際に決める
+
+読む順は `global_recognition.tex` → `jordanian_completion.tex` →
+`finite_candidate_space.tex` → `determinantal_sheaves.tex` → `first_net_stability.tex` →
+`linear_kernel_extensions.tex` → `smooth_quotient_completions.tex` →
+`boundary_completions.tex` → `cross_quotient_completions.tex`。
+第一netはdet≠0の純層locusと、det=0・一般rank4の五次数型に絞る。
+一般rank≤3と(1,1)は二次Frobenius条件に反するため除外済みである。
+古典の一定rank4と非零Jordanianは既知の一意性で先に確定する。
+残る各層でrank18 incidence、両netのrank49、二方向のrank26、支持条件を解き、候補被覆の存在・次数・退化を求める。
+線型核型は `[K3 C;0 Q2]` と五商型の拡大分類で全第一netを尽くした。
+Q2=ell I2の枝は基点なしpencilのM_dropと共通一次因子付きの二軌道をともに全排除済み。
+非分裂二直線商 `Q2=[[u,w],[0,v]]` の(1,2)六型のうち五型は全排除した。
+最初に残る `(f,g)=(0,uw(w−u))` の全completionを決める。
+`thm:cross-six-no-singular-completion` と `thm:cross-last-invertible-u-exclusion` により、
+detN=0とN_u可逆は全排除済み。**detN≠0かつN_u非可逆**だけを残余として扱う。
+その矢安定化から第二側には `v∂v` と `w∂v` が持ち上がる。
+二係数の一般の和をIに正規化して重み付き表示を使う。N_u自体の可逆性を仮定しない。
+具体的には `N_u+cN_w`、c=1,…,6の六chartと、Bの24個の斉次Jordan表示で全残余を覆う。
+`check_cross_quotient_nonsingular.py --residual-models` から生成し、まず二段6表示を処理する。
+生成された双線型系の全解・不存在は未証明であり、この有限化を分類完了としない。
+個別の一般点でなく、原始核・重み付き表示による被覆と全階数低下境界を閉じる。
+次に(1,3)の35個のパラメータを持たない型、3つの一変数族、1つの二変数族を処理する。
+smooth商では二元五次式と `coker M=I_Z(3)` の表示を使い、重複を含む長さ5因子Zを保持する。
+一般のblock条件 `κ+β−rankδ=7` と、第一方向の剛性条件
+`rank(dδ)=6−dimEnd(Q2)` を先に課し、余分な拡大変形が残る枝を除く。
+smooth商では単純非零スペクトルの全r/s支持とrank(I+BA)=2のCauchy枝を処理済み。
+第二行列式が被約ならその表示を取れることも証明し、全被約枝を排除した。
+残るdetN=0と非被約行列式について、一次・二次の原始核、
+重複固有値のprimary分解、非半単純Jordan blockを保持して接合写像を調べる。
+交差商・smooth商のdetN=0は、普遍的なblock下界により左右とも二次核の五成分が独立な場合だけ。
+線型核と二次核span≤4を再探索せず、五次元核空間とその一次syzygyの行空間を扱う。
+五次元核空間の双対二次形式のrank3は古典型、rank2は左線型核であり、残るrank1は
+六次元syzygy空間の行超平面P5で表示できる。二つの異なるrank3基点を持つSchur例があるため、
+この枝をM_cycだけに縮めない。一般表示と明示例は研究ノートの「五成分二次核」に置く。
+非被約性を単なる固有値重複の標本検査に置き換えない。
+M_cycの(2,2,0)・基点付き軌道も全排除済みである。これらを他の同次数型へ一般化したとはせず、未処理の各軌道を尽くす。
+境界netでは、primitive kernelとstabilizerのLie持上げから全候補を覆う不変部分空間または重み付き表示を先に求める。
+一般rank計算だけではrank-drop境界が残るので、minorと非scalar Endの恒等式で特殊点まで閉じる。
+滑らかな五次曲線の線束だけに制限せず、特異・可約・非被約のFitting曲線も扱う。
+層別化の存在定理を、その層の具体的な列挙と混同しない。
+
+有理数の候補行列が得られたら `scripts/analyze_candidate.py --input candidate.json` を使う。
+入力は15×5のRと15×10のS、係数は整数または分数字列。
+rank18、支持、両方向rank49/26、巡回次数3–5の二次性、第一netの型と既知の排除条件を厳密判定する。
+`--first-serre` で最初の全Serre複体も追加できる。
+有限条件を通過した一般候補はAS未判定として残し、数値一致だけで採用しない。
+
+#### P2：残った候補のAS・Noetherian性を証明する
+
+`as_recognition.tex` の全inverse Serre反復を基準にする。
+最初の必要条件は階数(179,1429,1801)、両末端は1→25→50→49である。
+`serre_corner_reduction.tex` により二次性で下三角6cornerが消滅し、両端は二方向のrank26で処理できる。
+全対角のExt0/1は消滅し、Ext2は三つの関係配置の分配欠損Δ_iに等しい。
+両剛性の後は、四次商次元83/183の二条件と、
+上三角6corner `(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)` のExt0/1/2消滅を決める。
+これらが二次性と両剛性から自動的に従うか、U1が全ASへ十分かは未証明。
+二次Frobenius性だけの十分性は明示反例で否定済みである。
+新反例は `--demo quadratic-boundary --first-serre` で再現でき、
+両Θ49・巡回quad全通過と両Ψ15/20・Ext1=19を同時に検査する基準入力にする。
+候補数の一様上界からSerre停止段数の上界を推論しない。
+まず各具体的な候補族でgeometric helixの構成、古典モデルへのfiltration、
+または全反復を伝播させる補題を狙う。左右Noetherian性は独立に確認する。
+
+#### P3：大域的な完全性を閉じる
+
+古典GIT fiber内の全軌道は九つの標準形族と古典・Jordanianで確定した。
+任意のAS閉軌道代表からも同じfiber全体のAS認識が得られるので、他fiberでは閉軌道代表をまず調べる。
+次は、この既知の全分類と他の商fiberを比較し、どの候補がその外にあるかを決める。
+全AS点のG_s半安定性と、その閉軌道代表へのAS性の特殊化は別々の未解決問題である。
+非標準的な同変模型のテンソル係数表示は、他fiberの認識に必要な範囲で計算する。
+古典第一netを保つ不安定非AS境界は二次性を失う。新しいM_cycの非Koszul例は二次性を保つが、
+そのG_s不安定性や、両剛性を課したlocusの全境界についてはまだ結論していない。
+古典点を通らない成分と、残るrank4の基点・因子退化を覆う。
+Kronecker brickだけからarrow SL3を含む半安定性を結論してはならない。具体的反例は `prop:kronecker-brick-arrow-unstable`。
+全第一netの分岐と全completionを覆ったことを示してから、標識忘却を扱う。
+形式Wronskiの次数42やPoissonの二成分を、全量子化モジュライの次数・成分数と同一視しない。
+
+### 追加の認識上の注意
+
+- 第一Serreの最終cokernelは1097、両末端cornerでは Ext¹=End_C(L)/C、Ext²=Ext_C¹(L,L)。古典・Jordanian第一関係上の有限認識は `cor:two-net-finite-serre-recognition`。78次元双対は `Triv4(B!)`。高次Gröbner基底も検討する。
+- 二次PBW表示の不存在は中央三矢に対する合計5・10の三つ組の内積を7にできないことによる。正のrankベクトル(1,2,3,1)は3-RFを排除するが、Euler行列のunipotenceはcohomology次数間の相殺を排除せず、3-hereditaryも全反復条件である。
+- GIT不変式生成元は未計算で次数は105の倍数。具体的な一径数群による古典点への退化も十分条件の実用的入口である。別の不安定AS点があれば、その第一関係は古典型でもJordanian型でもない。固定六重根の局所長5,9,5を全量子化空間の被覆次数やnullconeのscheme重複度としない。
+- 形式Cartier拡張の補助経路ではquantum Serre偏極との一致、二中心元の同時持上げ、対の代数化が残る。標識忘却では indexed同型、trace、Zhang twist、helix mutationを区別する。
+- 候補判定の入力仕様と実行方法は [再現手順](../docs/reproduction.md) を参照する。主原稿の証明、論理点検、厳密計算の実行、形式証明器の確認、新規性は別々に扱う。
 
 ## 9. 定義・先行性・依存
 
