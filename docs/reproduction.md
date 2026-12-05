@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.130。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.131。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.131 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-middle-no-two-way` は、一側の評価を残す条件と交換子階数から短鎖が直和因子になることを示し、重み一の両方向結合を排除する。
 
 v0.130 の定理 `thm:split-nonmonomial-multiplicity-one-three-one-low` は、短鎖が重み零の最後の順向き結合を跡変形で排除する。二根の近傍の固有値を動かす場合も、接合像の重み零射影を結合直線に保つ。跡の最初の変化が二次で現れる有理数例を `python scripts/check_split_zero_three_chain.py` で照合する。
 
