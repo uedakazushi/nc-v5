@@ -1009,6 +1009,18 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                            for I in combinations(range(len(rows_of_matrix)), required)
                            for J in combinations(live, required)):
                         return "localized graded Schur"
+                local_groups, upper = schur_support_bounds(rows_of_matrix, ring, bounded_reduce)
+                if upper < required:
+                    return "graded Schur support blocks"
+                if upper == required:
+                    previous_size = len(basis)
+                    for group in local_groups:
+                        localize_at_common_factor(group)
+                    if len(basis) > previous_size and any(
+                        all(not bounded_reduce(f) for f in group)
+                        for group in (*families, *derivative_families, *differential_families, *local_groups)
+                    ):
+                        return "graded Schur support blocks"
             except ReductionLimit:
                 continue
     del basis[before_a1:]
@@ -1206,6 +1218,43 @@ def graded_endomorphism_equations(source, target, normal):
         yield required, equations
 
 
+def schur_support_bounds(matrix, ring, reduce):
+    """Bound the rank componentwise and collect complete maximal-minor families."""
+    support = [{j for j, f in enumerate(row) if f} for row in matrix]
+    remaining = set(range(len(matrix)))
+    families = []
+    upper = 0
+    while remaining:
+        first = min(remaining)
+        rows = {first}
+        cols = set(support[first])
+        while True:
+            additional = {i for i in remaining-rows if support[i] & cols}
+            if not additional:
+                break
+            rows.update(additional)
+            cols.update(set().union(*(support[i] for i in additional)))
+        remaining.difference_update(rows)
+        rs, cs = sorted(rows), sorted(cols)
+        entries = {i: {j: matrix[i][j] for j in cs} for i in rs}
+        size = matching_bound({(i, j): 1 for i in rs for j in support[i]})
+        evaluate = minor_evaluator(entries, ring.zero, reduce)
+        while size and size <= 6 and comb(len(rs), size)*comb(len(cs), size) <= 420:
+            minors = set()
+            for I, J in product(combinations(rs, size), combinations(cs, size)):
+                if value := evaluate(I, J):
+                    minors.add(value)
+                    if len(minors) > 48:
+                        break
+            if minors:
+                if len(minors) <= 48:
+                    families.append(sorted(minors, key=lambda f: (len(f), str(f))))
+                break
+            size -= 1
+        upper += size
+    return families, upper
+
+
 def census(determinant_degree, open_products=False, split_factors=False):
     statuses = Counter()
     charts = Counter()
@@ -1326,7 +1375,7 @@ def main():
         3: ({2: 27, 3: 29, 4: 7}, {
             "Laurent joint support": 1,
             "a1 open condition": 4,
-            "both deferred": 29,
+            "both deferred": 27,
             "bounded ideal": 5,
             "cofactor pairings": 7,
             "compressed second rigidity": 2,
@@ -1338,6 +1387,7 @@ def main():
             "factor localization first rigidity": 1,
             "factor localization rank": 1,
             "first direction open conditions": 14,
+            "graded Schur support blocks": 4,
             "incidence support": 24,
             "joint differential open conditions": 1,
             "joint support": 1,
@@ -1347,13 +1397,13 @@ def main():
             "low-degree rank": 7,
             "lower rank": 10,
             "reduced extension support": 13,
-            "second pairings deferred": 5,
+            "second pairings deferred": 3,
             "second support": 8,
         }, {2: 7, 3: 10, 4: 2}, 13, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
             "a1 open condition": 8,
-            "both deferred": 68,
+            "both deferred": 64,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1367,6 +1417,7 @@ def main():
             "factor localization extension support": 6,
             "factor localization first rigidity": 2,
             "first direction open conditions": 10,
+            "graded Schur support blocks": 4,
             "incidence support": 85,
             "joint differential open conditions": 3,
             "joint support": 20,
