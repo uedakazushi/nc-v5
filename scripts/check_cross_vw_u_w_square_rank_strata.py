@@ -14,7 +14,7 @@ from check_jordanian_completion import net_schur_rank
 from check_coupled_cross_weight_supports import groebner
 from check_cross_vw_u_square_w_graded import matching_bound, required_ranks
 from check_cross_vw_u_square_w_ideals import (
-    block_minors, generic_rank_test, projected_kernel_generators, rank_equations, small_ideal,
+    binomial_normal_forms, block_minors, generic_rank_test, projected_kernel_generators, rank_equations, small_ideal,
 )
 from check_cross_vw_u_w_square_degree_two import (
     ARROW_WEIGHTS, arrow_matrix, first_coefficients, graded_layouts, rank_charts,
@@ -494,6 +494,62 @@ def scalar_quintic_charts(source, target, blocks, ranks, determinant, columns, r
             yield "remaining"
 
 
+
+def remove_constant_pivots(block, rank, ring):
+    """Split off unit pivots over the polynomial ring."""
+    entries = {key: ring.from_expr(value) for key, value in block.items()}
+    while rank:
+        pivot = next((key for key, value in entries.items() if value.is_ground), None)
+        if pivot is None:
+            break
+        i, j = pivot
+        unit = entries[i, j]
+        column = {row: value for (row, col), value in entries.items() if col == j and row != i}
+        row = {col: value for (r, col), value in entries.items() if r == i and col != j}
+        entries = {key: value for key, value in entries.items() if key[0] != i and key[1] != j}
+        for r, c in product(column, row):
+            key = (r, c)
+            value = entries.get(key, ring.zero) - (column[r]*row[c]).exquo(unit)
+            if value:
+                entries[key] = value
+            else:
+                entries.pop(key, None)
+        rank -= 1
+    return {key: value.as_expr() for key, value in entries.items()}, rank
+
+
+def low_degree_ideal_obstruction(determinant_degree, blocks, ranks, determinant, directions):
+    """Test small upper-rank minors after splitting off constant pivots."""
+    variables = sorted(set().union(*(value.free_symbols for b in blocks for value in b.values())),
+                       key=str)
+    ring, identity = normal_forms(groebner([], variables))
+    reduced = [remove_constant_pivots(block, rank, ring) for block, rank in zip(blocks, ranks)]
+    equations = {
+        minor.as_expr()
+        for block, rank in reduced if rank < matching_bound(block)
+        for minor in block_minors(block, rank+1, ring, identity)
+        if sum(minor.LM) <= 3 and len(minor) <= 8
+    }
+    generators = sorted(equations, key=lambda f: (s.total_degree(f), len(ring.from_expr(f)), str(f)))
+    if determinant_degree == 3:
+        ring, reduce = normal_forms(groebner(generators[:22], variables))
+    else:
+        reduce = binomial_normal_forms(generators, ring, identity, complete=True)
+
+    def power_vanishes(polynomial):
+        value = reduce(ring.from_expr(polynomial))
+        return not value or len(value) <= 100 and not reduce(value**2)
+
+    if any(rank and next(block_minors(block, rank, ring, reduce), None) is None
+           for block, rank in reduced):
+        return "low-degree rank"
+    if all(power_vanishes(f) for f in determinant):
+        return "low-degree determinant"
+    if not reduced_support(blocks, ranks, directions, ring, reduce):
+        return "low-degree extension support"
+    return None
+
+
 def census(determinant_degree):
     statuses = Counter()
     charts = Counter()
@@ -540,6 +596,14 @@ def census(determinant_degree):
                         scalar_charts.update(result)
                         if not result["remaining"]:
                             status = "quintic scalar charts"
+                if determinant_degree in (3, 4) and status in (
+                    "remaining", "independence deferred", "second pairings deferred", "both deferred",
+                ):
+                    obstruction = low_degree_ideal_obstruction(
+                        determinant_degree, entries, profile, det, directions,
+                    )
+                    if obstruction:
+                        status = obstruction
                 outcomes[status] += 1
             statuses.update(outcomes)
             if any(outcomes[status] for status in (
@@ -554,21 +618,23 @@ def census(determinant_degree):
 def main():
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
-            "both deferred": 68, "cofactor pairings": 7,
+            "both deferred": 54, "cofactor pairings": 7,
             "determinant": 20, "disconnected support": 100,
             "extension support": 45, "incidence support": 24,
-            "lower rank": 10, "reduced extension support": 13,
-            "remaining": 6, "second pairings deferred": 22,
-            "second support": 8,
-        }, {2: 8, 3: 16, 4: 7}, 22, 23, 0, {}),
+            "low-degree determinant": 1, "low-degree extension support": 10,
+            "low-degree rank": 7, "lower rank": 10,
+            "reduced extension support": 13, "remaining": 5,
+            "second pairings deferred": 19, "second support": 8,
+        }, {3: 16, 2: 8, 4: 7}, 22, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
-            "both deferred": 112, "cofactor pairings": 17,
+            "both deferred": 94, "cofactor pairings": 17,
             "determinant": 111, "disconnected support": 986,
             "extension support": 131, "incidence support": 85,
+            "low-degree determinant": 28, "low-degree rank": 11,
             "lower rank": 2, "reduced extension support": 15,
-            "remaining": 25, "second pairings": 1,
-            "second pairings deferred": 61, "second support": 14,
-        }, {1: 3, 2: 15, 3: 18, 4: 5}, 26, 68, 0, {}),
+            "remaining": 21, "second pairings": 1,
+            "second pairings deferred": 44, "second support": 14,
+        }, {3: 18, 2: 15, 1: 3, 4: 5}, 26, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,

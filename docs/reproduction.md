@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.242。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.243。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.243 の命題 `prop:cross-vw-u-w-square-constant-pivot` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。接合 block の非零定数を分離し、圧縮後の低次数小行列式で階数、行列式係数、第一方向の拡大微分の必要条件を検査する。定数ピボットで接合の階数条件を圧縮して検査し、57候補を追加排除して237候補に絞った。
 
 v0.242 の定理 `thm:cross-vw-u-w-square-degree-five-exclusion` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。接合の上限階数の全イデアルで七候補を排除し、残る六候補の一次元行列束を四十八場合に正規化する。最後の二場合で逆元を加えたイデアルと標準形の自己準同型階数を検査する。$r=5$ の残る13候補を全排除した。接合イデアルと正規化後の剛性・Schur 性を検査し、$r=3,4$ の48配置・294候補が残る。
 
