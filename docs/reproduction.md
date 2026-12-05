@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.77。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.78。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.78 の定理 `thm:split-zero-three-multiplicity-one-two-one-one-weights` は、$(2,1,1)$ 型で長い鎖から外れる重みを排除する。右核と接合余核の計算、および跡変形は本文で再現できる。`python scripts/check_split_zero_three_chain.py` で重み二の二つの変形をそれぞれ有理数上の二点で照合する。
 
 v0.77 の定理 `thm:split-zero-three-multiplicity-one-top-q` は、終端空間に支持する逆向き結合を排除する。定理 `thm:split-zero-three-multiplicity-one-top-exclusion` は順向き結合も排除する。接合階数を保ったまま終端ブロックの跡を変える計算は本文に記す。`python scripts/check_split_zero_three_chain.py` は順向き・逆向きの終端結合でそれぞれ有理数上の二点を照合する。
 

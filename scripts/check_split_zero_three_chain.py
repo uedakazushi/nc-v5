@@ -95,6 +95,29 @@ def main():
             assert s.trace(A) == starting_trace+shift
     print('Verified terminal one-way deformations at two points per direction over QQ')
 
+    short_L = s.zeros(4)
+    short_L[1, 0] = 1
+    short_S = s.eye(4)-short_L
+    short_D = s.diag(short_L, 1)
+    first_root, second_root = s.Rational(1, 3), s.Integer(1)
+    for vary_outer in (True, False):
+        for shift in (s.Integer(0), s.Rational(1, 4)):
+            if vary_outer:
+                middle = s.Matrix([[0, -first_root*second_root], [1, first_root+second_root]])
+                outer = shift
+                starting_trace = s.Rational(11, 6)
+            else:
+                middle = s.Matrix([[0, 0], [1, shift]])
+                outer = first_root
+                starting_trace = s.Rational(5, 6)
+            A = s.diag(short_S*s.diag(half, middle, outer), 0)
+            A[:4, 4] = s.Matrix([0, -half, 1, 0])
+            A[4, 3] = 1
+            B = identity-short_D-2*A
+            assert contract(first, U*short_D+V*B+W*A).rank() == 18
+            assert s.trace(A) == starting_trace+shift
+    print('Verified the two outer-weight deformations for (2,1,1) over QQ')
+
 
 if __name__ == '__main__':
     main()
