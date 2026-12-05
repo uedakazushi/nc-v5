@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.102。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.103。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1174,3 +1174,7 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-two-three-multiplicity-one-aligned-two-two` で分裂商 $\{2,3\}$ 型の重複度一の $(2,2)$ 型について、二本の始端の重みが揃う配置を全排除した。終端に支持する逆向き結合は $u^2$ 評価を消し、残余は交換子像と $w^2$ 評価の始端・終端成分の比較で排除する。
 
 命題 `prop:split-one-three-multiplicity-one-aligned-two-two` で $\{1,3\}$ 型の揃った $(2,2)$ も排除した。終端に入る順向き結合では始端の行列を階数一だけ変えて接合階数十八を保つ。
+
+命題 `prop:split-nonmonomial-multiplicity-one-staggered-two-two-support` で両分裂商の重複度一の $(2,2)$ 型は始端の重みが一段ずれる場合だけとなる。順向き・逆向き結合は重み零か一に限られ、$\{2,3\}$ 型では逆向き結合の支持は重み一に限られる。
+
+命題 `prop:split-nonmonomial-multiplicity-one-staggered-two-two-p` でずれた $(2,2)$ 型の非零の順向き結合は重み零に限られる。重み一に値を持つ場合、接合条件がその像を一固有直線に限定するので直和分解が生じる。

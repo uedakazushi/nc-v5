@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.102。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.103。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.103 の命題 `prop:split-nonmonomial-multiplicity-one-staggered-two-two-support` は両分裂商の重複度一の $(2,2)$ 型で始端の重みと両結合の支持を制限する。命題 `prop:split-nonmonomial-multiplicity-one-staggered-two-two-p` は順向き結合の重み一も排除する。交換子列と二次評価は本文で比較する。
 
 v0.102 の命題 `prop:split-two-three-multiplicity-one-aligned-two-two` と命題 `prop:split-one-three-multiplicity-one-aligned-two-two` は、両分裂商の重複度一の $(2,2)$ 型で始端が揃う配置を排除する。右核と交換子像の各重みでの評価は本文で計算する。`python scripts/check_split_zero_three_chain.py` で $g=uw$ の階数一の跡変形を有理数上の二点で照合する。
 
