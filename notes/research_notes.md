@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.202。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.203。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1380,3 +1380,7 @@ v0.196 の二系により、$\{1,3\}$ 型で $q|_{\ker L}$ が全射となる残
 命題 `prop:split-nonmonomial-multiplicity-two-mixed-proportional-lower-short-weight` で、比例枝かつ一側重み $\{0,1\}$ なら短鎖重み一に限られる。重み零では二本の固有直線が接合余核に残る必要があり、接合像が交換子像に等しくなる。しかし右核の第二成分評価は交換子像に入らない。
 
 続く系 `cor:split-nonmonomial-multiplicity-two-mixed-proportional-side-zero-one` で短鎖重み一も排除した。右核での第二成分評価から終端が接合評価の和に入り、その次元条件から終端は第一方向の全評価で消える。従って比例枝の一側は重み $\{-1,0\}$ に限られる。
+
+定理 `thm:split-nonmonomial-multiplicity-two-mixed-proportional-upper-q` で、比例枝の逆向き結合の像は下段に限られると示した。上段を仮定すると、終端での逆向き結合が非零の場合は交換子階数が三となり、零の場合も右核と第一成分評価の寸法が両立しない。
+
+系 `cor:split-nonmonomial-multiplicity-two-mixed-proportional-short-one` で比例枝の短鎖を重み零に限定した。短鎖重み一では右核の一側射影が下段に入り、零側成分は重み一の固有値 $1/t$ の部分空間に限られる。このため第二方向の評価が消えるか、第一成分の評価が接合次元と矛盾する。
