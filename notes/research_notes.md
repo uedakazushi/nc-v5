@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.172。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.173。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1312,3 +1312,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 定理 `thm:split-one-three-multiplicity-two-semisimple-excluded` で $\{1,3\}$ 型の重複度二・半単純枝を全排除した。$J-tF=0$ は接合評価または跡変形、非零の場合は接合階数を保つ係数比の変形または二つの正規形の剛性階数二十三で排除する。両分裂商の重複度二で残る零側 Jordan 型は $(2,1)$ のみである。
 
 命題 `prop:split-nonmonomial-multiplicity-two-short-weight-reverse-only` は、重複度二の $(2,1)$ 型で $P=0$ の枝を制約する。両型で短鎖の重みは $0,1$ に限られる。$\{1,3\}$ 型では終端の $q$ が零の場合も重み別階数と二次評価で排除する。
+
+命題 `prop:split-nonmonomial-multiplicity-two-short-one-reverse-rank` は、重複度二・$(2,1)$ 型で $P=0$、短鎖が重み一のとき $q|_{\ker L}$ の階数が一に限られることを両型で示す。階数零は接合余核、階数二は第二方向の評価と交換子階数で排除する。
