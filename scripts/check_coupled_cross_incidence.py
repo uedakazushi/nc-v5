@@ -39,6 +39,26 @@ def normal_forms(ideal):
     return polynomial_ring, reduce
 
 
+def incidence_ideal(equations, lift_ideal):
+    """Adjoin the minor equations in increasing degree, reducing each batch."""
+    if len(equations) < 100:
+        return groebner([*lift_ideal, *equations], lift_ideal.gens)
+    current = lift_ideal
+    polynomial_ring, _ = normal_forms(current)
+    ordered = sorted(equations, key=lambda f: (
+        sum(polynomial_ring.from_expr(f).LM), s.count_ops(f), str(f)
+    ))
+    for start in range(0, len(ordered), 32):
+        polynomial_ring, reduce = normal_forms(current)
+        batch = {value.as_expr() for f in ordered[start:start + 32]
+                 if (value := reduce(polynomial_ring.from_expr(f)))}
+        if batch:
+            current = groebner([*current, *batch], current.gens)
+        if list(current) == [1]:
+            break
+    return current
+
+
 def four_minors(matrix, ideal):
     """Generate rank-at-most-three equations after eliminating unit pivots."""
     polynomial_ring, reduce = normal_forms(ideal)
@@ -185,7 +205,7 @@ def census(alpha, extreme=False):
         G = P**2 * Q if alpha == 1 else P * Q**2
         small = normal((P*B-B*P).row_join(G-B**2*Q).col_join(s.zeros(5).row_join(B*P)))
         incidence_equations = four_minors(small, ideal)
-        ideal = groebner(list(ideal) + list(incidence_equations), variables)
+        ideal = incidence_ideal(incidence_equations, ideal)
         B = normal(B)
         if common_end_dimension(P, B, centralizer) != 1:
             continue
@@ -194,10 +214,11 @@ def census(alpha, extreme=False):
         if first_tangent_bound(normal(small), [normal(E) for E in directions], ideal) == 5:
             counts["first rigidity remaining"] += 1
             survivors.append(layout)
-            if alpha == 2:
-                branches = factor_branches(P, B, small, directions, ideal)
-                assert not branches["unresolved branches"], (layout, branches)
-                counts.update(branches)
+            branches = factor_branches(P, B, small, directions, ideal)
+            counts.update(branches)
+            if branches["unresolved branches"]:
+                counts["unresolved layouts"] += 1
+                print("  unresolved layout:", layout, flush=True)
     return counts, survivors
 
 
@@ -206,18 +227,22 @@ def main():
     parser.add_argument("alpha", nargs="?", type=int, choices=(1, 2))
     parser.add_argument("--extreme", action="store_true", help="only chain lengths 1 and 4")
     args = parser.parse_args()
+    keys = ("layouts", "linear Schur remaining", "full incidence remaining",
+            "first rigidity remaining")
+    expected = {(1, True): (12, 7, 5, 0), (2, True): (22, 4, 2, 0),
+                (1, False): (196, 76, 74, 2), (2, False): (594, 66, 64, 1)}
+    expected_layouts = {
+        1: [(1, 3, 0, (0, 0, 1, 2, -1)), (1, 3, 0, (0, 1, 2, 3, 1))],
+        2: [(2, 2, 0, (0, -2, -1, 1, -1))],
+    }
     for value in ((args.alpha,) if args.alpha else (2, 1)):
         counts, survivors = census(value, args.extreme)
-        keys = ("layouts", "linear Schur remaining", "full incidence remaining",
-                "first rigidity remaining")
-        expected = {(1, True): (12, 7, 5, 0), (2, True): (22, 4, 2, 0),
-                    (2, False): (594, 66, 64, 1)}
-        if (value, args.extreme) in expected:
-            actual = tuple(counts[key] for key in keys)
-            assert actual == expected[value, args.extreme], (value, actual)
-        if value == 2 and not args.extreme:
-            assert survivors == [(2, 2, 0, (0, -2, -1, 1, -1))], survivors
-            counts.setdefault("unresolved branches", 0)
+        actual = tuple(counts[key] for key in keys)
+        assert actual == expected[value, args.extreme], (value, actual)
+        assert not counts["unresolved branches"], counts
+        if not args.extreme:
+            assert survivors == expected_layouts[value], survivors
+        counts.setdefault("unresolved branches", 0)
         counts.setdefault("first rigidity remaining", 0)
         print(value, dict(counts), flush=True)
         for layout in survivors:
