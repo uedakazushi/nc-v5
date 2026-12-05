@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.12。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.13。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -244,10 +244,13 @@ detP=0とともに、`g_c(P)=P(1−P)(1−(c+1)P)` を用いて
 特にrank g_c(P)≤3が必要。三根0,1,1/(c+1)は全六chartで相異なる。
 `cross_quotient_models.py` の `residual_models()` が24表示を生成し、
 `check_cross_quotient_nonsingular.py --residual-models` が数と持上げ恒等式を再現する。
-**この双線型系の全解と残余completionの不存在は未証明。**
-最初に二段6表示でrankBとrankBPを分け、次に三段以上の各隣接blockの階数和を使う。
-rankB1ではcyclic vector/covectorの二因子分解と固有値変形を再利用する案があるが、
-この非可逆枝で全境界を覆う論証はまだ独立点検していない。
+命題 `prop:cross-last-rankone-all-charts` により rankB=1 は全六chartで排除済み。
+二段の巡回 block では接合階数が指定根との gcd で決まり、gcd を保って余分な一次因子を動かすと
+rankΦ18 を保つ非自明な trace 変形が得られる。二段の rank(BP)=2 も
+`prop:cross-last-two-level-bp-two` により排除済み。rank一の可換子を固定し、
+Sylvester 逆写像で B を動かして接合条件を保つ。rankB=0 は Schur 性に反する。
+**二段では rankB=2・rank(BP)≤1、三段以上では各隣接blockの階数和を使う。**
+双線型系の残余の全解は未証明。
 
 任意の商について、第二netで評価したKoszul blockと商blockのcorankをκ,β、
 接合写像 `δ_C:ker Q_N→coker K_N` のrankをγとすると、rankΦ18は `κ+β−γ=7` と同値。
@@ -921,11 +924,11 @@ Q2=ell I2の枝は基点なしpencilのM_dropと共通一次因子付きの二�
 非分裂二直線商 `Q2=[[u,w],[0,v]]` の(1,2)六型のうち五型は全排除した。
 最初に残る `(f,g)=(0,uw(w−u))` の全completionを決める。
 `thm:cross-six-no-singular-completion` と `thm:cross-last-invertible-u-exclusion` により、
-detN=0とN_u可逆は全排除済み。**detN≠0かつN_u非可逆**だけを残余として扱う。
+detN=0とN_u可逆は全排除済み。上記二命題により、**detN≠0・N_u非可逆・rank N_v≥2** が残り、二段では rank(BP)≤1。
 その矢安定化から第二側には `v∂v` と `w∂v` が持ち上がる。
 二係数の一般の和をIに正規化して重み付き表示を使う。N_u自体の可逆性を仮定しない。
 具体的には `N_u+cN_w`、c=1,…,6の六chartと、Bの24個の斉次Jordan表示で全残余を覆う。
-`check_cross_quotient_nonsingular.py --residual-models` から生成し、まず二段6表示を処理する。
+`check_cross_quotient_nonsingular.py --residual-models` から生成し、まず二段の rankB=2・rank(BP)≤1 を処理する。
 生成された双線型系の全解・不存在は未証明であり、この有限化を分類完了としない。
 個別の一般点でなく、原始核・重み付き表示による被覆と全階数低下境界を閉じる。
 次に(1,3)の35個のパラメータを持たない型、3つの一変数族、1つの二変数族を処理する。

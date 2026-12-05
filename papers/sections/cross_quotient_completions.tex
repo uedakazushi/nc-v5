@@ -748,6 +748,131 @@ Schur 性も開条件として保たれる．
 無条件に結論してはいない．残るのは $\det N\ne0$ かつ $N_u$ が非可逆な枝である．
 第一 net の安定化群は第二側の $u$ 軸を保つため，この条件を座標変更だけで避けることはできない．
 
+\begin{proposition}[最後の交差商の非零行列式枝における階数一の排除]
+\label{prop:cross-last-rankone-all-charts}
+$\det N\ne0$ かつ $\operatorname{rank}N_v=1$ であるとき，
+$M_4$ に対する rigid Schur completion は存在しない．
+\end{proposition}
+\begin{proof}
+相対剛性と Schur 性から，$v\partial_v,w\partial_v$ は第二 net に持ち上がる．
+後者の持上げから $\det N$ は $v$ に依存しない．実際，行列式に作用する
+$w\partial_v$ は定数倍であるが，斉次五次式上の冪零作用なので，その固有値は零である．
+従って非零多項式 $\det(N_u+cN_w)$ は次数五以下であり，
+$c\in\{1,\ldots,6\}$ の一つで $R=N_u+cN_w$ は可逆である．
+$R$ で左正規化した係数を $(P,B,(I-P)/c)$ と書く．
+$v\partial_v$ の持上げは $[T,P]=0,[T,B]=B$ を満たす．
+$T$ の冪零部分は $P,B$ と可換するので Schur 性から零である．
+$B$ の階数が一であるため非零な重み間 block は一つだけであり，
+他の重み空間があれば $P,B$ の直和分解となる．
+従って $P=A\oplus D$，$B=rs:U\to V$ と書ける．ここで $U,V$ は低い方と
+高い方の重み空間，$r\in V$ と $s\in U^*$ は非零とする．
+
+$A,D$ のスペクトルは互いに素である．共通固有値があれば，
+その固有値に属する $A$ の左固有ベクトルと $D$ の右固有ベクトルの積が
+$U\to V$ の非零な intertwiner を与える．これを他の block で零とすれば
+$P,B$ と可換して Schur 性に反する．また $s$ は $A$ の cyclic covector，
+$r$ は $D$ の cyclic vector である．例えば $r$ が巡回的でなければ，
+有限長 $\mathbb C[x]$ 加群 $V/\mathbb C[D]r$ から $V$ への非零準同型が存在する
+（同じ primary 部分の単純商から単純部分へ写す）．これを $V$ 上の自己準同型に戻すと
+$r$ を殺し，$D$ と可換するので，$V$ 上だけに作用させて Schur 性に反する．
+$s$ については双対の議論を使う．
+
+$G(x)=x(1-x)(1-(c+1)x)$ とし，$L=Drs-rsA$ とする．
+$P$ と $(I-P)/c$ の可逆な線型結合が $I$ であるため，
+上の Koszul block と商 block の核の計算を $Q=(I-P)/c$ でも適用できる．
+$g(P,Q)$ は $G(P)/c^2$ である．従って
+\[
+ \begin{aligned}
+ \operatorname{rank}\Phi
+   &=15+\operatorname{rank}L+\operatorname{rank}(sA)+\gamma_U+\gamma_V,\\
+ \gamma_U&=\operatorname{rank}(G(A)|_{\ker(sA)}),\\
+ \gamma_V&=\dim\bigl((G(D)V+\operatorname{im}L)/\operatorname{im}L\bigr).
+ \end{aligned}
+\]
+ここで $\ker(BP)=\ker(sA)\oplus V$ であり，$\operatorname{im}L$ は $V$ に含まれる．
+
+$h_A,h_D$ を特性多項式とし，$d_A=\gcd(G,h_A),d_D=\gcd(G,h_D)$ をモニックに取る．
+各項は $m=\dim U,n=\dim V$ と $d_A,d_D$ だけで決まる．
+まず $\operatorname{rank}L=2$ は $m,n\ge2$ のときであり，それ以外では
+スペクトルが互いに素なので $\operatorname{rank}L=1$ である．
+また $sA=0$ は $m=1$ かつ $h_A=x$ のときに限る．
+$sA\ne0$ の場合，$\ker G(A)$ が $\ker(sA)$ に含まれるときだけ，
+$\gamma_U$ は $\operatorname{rank}G(A)=m-\deg d_A$ より一小さい．
+$G$ は平方因子を持たず，巡回性から各固有空間は一次元で $s$ はそこに非零である．
+従ってこの包含は $d_A$ の全ての根が零であることと同値である．
+$sA=0$ の場合は制限で階数は下がらない．
+
+$\gamma_V$ を見るため，$r$ を $1$ に対応させて
+$V=\mathbb C[x]/(h_D)$ と同一視すると，$G(D)V$ は $(d_D)$ の像である．
+$m,n\ge2$ なら $\operatorname{im}L=\langle r,Dr\rangle$ なので，
+共通部分の次元は $\max(0,2-\deg d_D)$ である．
+$n=1$ なら $\operatorname{im}L=V$ で $\gamma_V=0$ である．
+残る $m=1$ の場合，$A=(a)$ と書けば $\operatorname{im}L=\mathbb C(D-aI)r$ である．
+$D-aI$ は可逆なのでこの直線は巡回ベクトルで生成され，
+$G(D)V$ との共通部分が非零なのは $d_D=1$ のときに限る．
+従ってこの場合も $\gamma_V$ は $n,d_D$ で決まる．
+
+両スペクトルは互いに素なので $\deg d_A+\deg d_D\le3$ である．
+一方 $m+n=5$ だから，$h_A/d_A$ または $h_D/d_D$ に一次因子 $x-\lambda$ がある．
+この因子を $x-\lambda-t$ で置き換え，他の因子を固定する．
+$t=0$ の Zariski 開近傍で両スペクトルの交わりは空のままであり，
+$d_A,d_D$ も固定される．初期の重複根も，指定根の因子を $d_A,d_D$ に残してから
+動かすことで扱える．$s,r$ を巡回基底の第一座標に置く．
+動かす側が $D$ なら $r,Dr,\ldots$ の基底で companion 行列を用い，
+$A$ なら $s,sA,\ldots$ の双対基底で転置 companion 行列を用いる．
+従って $s,r$ と $B$ を固定したまま，元の点を通る代数的変形が得られる．
+上の階数式により $\operatorname{rank}\Phi=18$ が保たれ，
+正規化 $N_u+cN_w=I$ のもとで $\operatorname{tr}P$ の微分は一である．
+定数左右基底変換による正規化を保つ接方向は同時共役であり，trace を変えない．
+よって固定した $M_4$ の incidence に自明でない接方向があり，
+$\operatorname{rank}\Psi_N\le25$ となる．
+\end{proof}
+
+\begin{proposition}[二段で $BP$ の階数が二の枝の排除]
+\label{prop:cross-last-two-level-bp-two}
+最後の交差商の非零行列式枝を前命題の chart で正規化する．
+$T$ の重みが二段で $\operatorname{rank}(BP)=2$ なら，
+rigid Schur completion は存在しない．
+\end{proposition}
+\begin{proof}
+二つの重み空間を $U,V$ とし，$P=A\oplus D$，$B:U\to V$ と書く．
+$B$ の階数は少なくとも二なので，$(\dim U,\dim V)$ は $(2,3)$ または $(3,2)$ である．
+前命題と同じ intertwiner の議論により $A,D$ のスペクトルは互いに素であり，
+Sylvester 写像 $\mathcal L(X)=DX-XA$ は可逆である．
+階数十八の条件から $L=\mathcal L(B)$ は階数一で，接合写像の階数は零になる．
+$L=rs$ と書くと，$r$ は $D$ の cyclic vector，$s$ は $A$ の cyclic covector である．
+例えば $D$ と可換し $r$ を殺す $E\ne0$ があれば，
+$\mathcal L(EB)=EL=0$ から $EB=0$ となり，$V$ 上の $E$ が Schur 性に反する．
+$U$ 上の議論は $\mathcal L(BE)=LE$ を使う．
+
+接合条件は $G(A)\ker(BA)=0$ と $G(D)V\subset\mathbb Cr$ である．
+後者で像が非零なら巡回ベクトル $r$ が $D$ 不変な直線を張ることになるので，
+$G(D)=0$ である．
+$\dim U=2$ なら $BA$ は単射なので $A$ の条件は空である．
+$A(t)=A+tI$ と置き，$D,r,s$ を固定して
+$B(t)=\mathcal L_t^{-1}(rs)$ とすれば，$\mathcal L_t$ の可逆性と $BA$ の単射性は
+原点の開近傍で保たれ，接合条件も保たれる．
+
+残る $\dim U=3$ の場合，$D$ は巡回的で $G(D)=0$ だから相異なる二つの指定根を持つ．
+$A$ のスペクトルはこれらを避けるので，$\ker G(A)$ は高々一つの指定根 $\lambda$ の固有直線である．
+$\ker(BA)$ が一次元であることからこの固有直線が存在し，
+$\ker(BA)=\ker(A-\lambda I)$ となる．
+$\lambda\ne0$ なら，この直線の非零元 $z$ に対して $Bz=0$，
+従って $Lz=(D-\lambda I)Bz=0$ となるが，$s$ の巡回性に反する．
+従って $\lambda=0$ である．
+$A$ の特性多項式の零因子一つを固定し，他の一次因子一つを動かす．
+$s$ を固定する転置 companion 表示で変形 $A(t)$ を取り，
+$D,r,s$ を固定して $B(t)=\mathcal L_t^{-1}(rs)$ と置く．
+開近傍で $\operatorname{rank}(B(t)A(t))\ge2$ であり，
+$A(t)$ は固有値零を持つため階数は正確に二である．
+従って $\ker(B(t)A(t))=\ker A(t)$ となり，接合条件が保たれる．
+いずれの変形でも $\operatorname{rank}\Phi=18$ を保ちながら
+$\operatorname{tr}P$ の微分が非零となるので，第二方向の剛性に反する．
+\end{proof}
+
+残余は $\det N\ne0$，$N_u$ 非可逆かつ $\operatorname{rank}N_v\ge2$ の枝であり，二段の場合は $\operatorname{rank}(BP)\le1$ に限る．
+$N_v=0$ は正規化後に一行列の中心化代数が残り Schur 性に反する．
+
 \subsection{全対角作用を持つ特異 net の補助候補表}
 \label{subsec:cross-full-torus-invariant-table}
 以下の不変部分空間分類は特異 completion の排除には不要であるが，

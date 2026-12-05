@@ -7,6 +7,7 @@ into all irreducible factors.  Thus no generic-chart boundary is dropped.
 """
 import argparse
 from collections import Counter
+from itertools import combinations_with_replacement
 import sympy as s
 from sympy.polys.matrices import DomainMatrix
 from cross_quotient_models import joint_models, residual_models
@@ -152,6 +153,46 @@ def analyze_chart(model,nonzero,path,first,first_index,center,stats,tag):
         analyze_chart(smaller,nz,steps,first,first_index,center,stats,tag)
 
 
+def check_residual_rankone():
+    """Compare the cyclic-block formula with the full incidence over QQ."""
+    first = [first_nets()[3][2].diff(x) for x in VARIABLES]
+    x = s.Symbol('x')
+    checked = 0
+    for c in range(1, 7):
+        marked = {0, 1, s.Rational(1, c + 1)}
+        values = sorted(marked | {2, 3})
+        for m in range(1, 5):
+            n = 5 - m
+            for source_roots in combinations_with_replacement(values, m):
+                for target_roots in combinations_with_replacement(values, n):
+                    if not set(source_roots).isdisjoint(target_roots):
+                        continue
+                    source_poly = s.Poly(s.prod(x - root for root in source_roots), x)
+                    target_poly = s.Poly(s.prod(x - root for root in target_roots), x)
+                    P = s.diag(s.Matrix.companion(source_poly).T,
+                               s.Matrix.companion(target_poly))
+                    B = s.zeros(5)
+                    B[m, 0] = 1
+                    source_marked = set(source_roots) & marked
+                    target_marked = set(target_roots) & marked
+                    rank_bp = int(source_roots != (0,))
+                    source_drop = rank_bp and source_marked <= {0}
+                    gamma_source = m - len(source_marked) - source_drop
+                    if m >= 2 and n >= 2:
+                        rank_commutator = 2
+                        intersection = max(0, 2 - len(target_marked))
+                    else:
+                        rank_commutator = 1
+                        intersection = int(not target_marked)
+                    gamma_target = n - len(target_marked) - intersection
+                    expected = 15 + rank_commutator + rank_bp + gamma_source + gamma_target
+                    actual = generic_rank(incidence(first, (P, B, (s.eye(5) - P) / c)))
+                    assert actual == expected, (c, source_roots, target_roots, actual, expected)
+                    checked += 1
+    assert checked == 4500
+    print(f"Exact rank-one incidence checks: {checked}")
+
+
 def main():
     global VERBOSE
     parser=argparse.ArgumentParser()
@@ -161,8 +202,13 @@ def main():
     parser.add_argument('--verbose',action='store_true')
     parser.add_argument('--residual-models', action='store_true',
                         help='regenerate the 24 necessary, still unsolved systems for the fourth first net')
+    parser.add_argument('--residual-rankone-check', action='store_true',
+                        help='check the rank-one formula on rational companion blocks')
     args=parser.parse_args()
     VERBOSE=args.verbose
+    if args.residual_rankone_check:
+        check_residual_rankone()
+        return
     if args.residual_models:
         remaining = residual_models()
         print('Unresolved fourth first net: 24 necessary models; level counts',

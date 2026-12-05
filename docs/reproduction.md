@@ -1,7 +1,15 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.12。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.13。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.13 の最後の交差商の二命題は主稿に証明を置く。
+`check_cross_quotient_nonsingular.py --residual-models` を再実行し、24表示を確認した。
+`check_cross_quotient_nonsingular.py --residual-rankone-check` では、階数一の接合公式を六チャートと全四つの次元分割で、固有値を
+0, 1, 1/(c+1), 2, 3 から重複を許して選んだ互いに素な巡回 block の
+4,500 組について、有理数上で incidence 行列の階数と照合した。
+この照合は証明の補助であり、形式証明器と先行性の最終確認は未実施。
+LuaLaTeX/latexmk は終了コード0で、215頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 ## 1. 数学的な点検と厳密計算
 
@@ -91,8 +99,8 @@ python scripts/check_cross_quotient_nonsingular.py --residual-models
 python scripts/analyze_candidate.py --self-check
 ```
 
-現行のPython資産は31ファイル（実行入口29本と共有モジュール2本）である。
-今回の研究継続で実行し、終了コード0を確認した13本は次のとおり。
+v0.12で実施した以下の計算のPython資産は31ファイル（実行入口29本と共有モジュール2本）である。
+v0.12の研究継続で実行し、終了コード0を確認した13本は次のとおり。
 他の既存16本は今回再実行していない。
 
 | 実行 | 実際に確認した結果 |
@@ -244,7 +252,7 @@ latexmk -norc -r .latexmkrc papers/nc-v5.tex
 `build/nc-v5.pdf` と `build/nc-v5.synctex.gz` を出力する。
 VS Codeではrepoをフォルダとして開き、LaTeX Workshopの `latexmk-project` を使う。
 
-現行v0.12では40個のTeXファイル・39個のinput節・491個のラベル・48件の文献を点検し、
+v0.12の検証では40個のTeXファイル・39個のinput節・491個のラベル・48件の文献を点検し、
 全48件が引用され、input・参照・引用に欠落や重複がないことを確認した。
 README・方針・ノート・再現手順のローカルリンクも点検した。
 LuaLaTeX・BibTeX・latexmkは終了コード0で、213頁のPDFとSyncTeXを生成した。
