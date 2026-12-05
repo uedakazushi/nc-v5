@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Necessary rank-stratum tests after normalizing the w arrow in degrees three through five."""
+
+from collections import Counter
+from functools import lru_cache
+from itertools import product
+
+import sympy as s
+
+from check_coupled_cross_incidence import normal_forms
+from check_coupled_cross_weight_supports import groebner
+from check_cross_vw_u_square_w_graded import matching_bound
+from check_cross_vw_u_square_w_ideals import block_minors, small_ideal
+from check_cross_vw_u_w_square_degree_two import arrow_matrix, graded_layouts, rank_charts
+
+# Matrix positions and arrow indices of a0, a2, b0, b1, a1 in the extension.
+EXTENSIONS = ((1, 3, 1), (2, 3, 2), (0, 4, 0), (0, 4, 2), (1, 3, 2))
+FIRST_SOURCE = (1, 1, 0, 1, 2)
+FIRST_TARGET = (1, 1, 2, 2, 3)
+
+
+def extension_positions(source, target, degrees, arrows):
+    indices = {degree: i for i, degree in enumerate(degrees)}
+    return tuple(
+        tuple(
+            (indices[FIRST_SOURCE[j]-source[c]], 5*j+c,
+             indices[FIRST_TARGET[i]-target[r]], 5*i+r)
+            for r, c in product(range(5), repeat=2) if arrows[arrow][r, c]
+        )
+        for i, j, arrow in EXTENSIONS
+    )
+
+
+def reduced_support(blocks, ranks, directions, ring, reduce):
+    @lru_cache(None)
+    def projected(block, coordinate, side):
+        order = ranks[block]
+        if not order:
+            return True
+        entries = {key: value for key, value in blocks[block].items() if key[side] != coordinate}
+        return next(block_minors(entries, order, ring, reduce), None) is not None
+
+    return all(any(projected(k, c, 1) and projected(l, r, 0) for k, c, l, r in arrow)
+               for arrow in directions)
+
+
+def chart_statuses(blocks, distributions, determinant, directions):
+    bounds = tuple(matching_bound(block) for block in blocks)
+    variables = sorted(set().union(*(value.free_symbols for b in blocks for value in b.values())),
+                       key=str)
+    zero = groebner([], variables)
+    ring, identity = normal_forms(zero)
+
+    @lru_cache(None)
+    def deleted_bound(block, coordinate, side):
+        return matching_bound({
+            key: value for key, value in blocks[block].items() if key[side] != coordinate
+        })
+
+    @lru_cache(None)
+    def small_equations(index, rank):
+        if rank == bounds[index]:
+            return ()
+        return tuple({
+            minor.as_expr()
+            for minor in block_minors(blocks[index], rank+1, ring, identity)
+            if len(minor) == 1 or sum(minor.LM) == 1
+        })
+
+    for ranks in distributions:
+        if any(rank > bound for rank, bound in zip(ranks, bounds)):
+            yield "incidence support"
+            continue
+        if not all(any(ranks[k] <= deleted_bound(k, c, 1) and ranks[l] <= deleted_bound(l, r, 0)
+                       for k, c, l, r in arrow) for arrow in directions):
+            yield "extension support"
+            continue
+        equations = {f for i, rank in enumerate(ranks) for f in small_equations(i, rank)}
+        base = small_ideal(equations, zero)
+        polynomial_ring, reduce = normal_forms(base)
+        if not any(reduce(polynomial_ring.from_expr(f)) for f in determinant):
+            yield "determinant"
+        elif any(rank and next(block_minors(block, rank, polynomial_ring, reduce), None) is None
+                 for block, rank in zip(blocks, ranks)):
+            yield "lower rank"
+        elif not reduced_support(blocks, ranks, directions, polynomial_ring, reduce):
+            yield "reduced extension support"
+        else:
+            yield "remaining"
+
+
+def census(determinant_degree):
+    statuses = Counter()
+    charts = Counter()
+    live_charts = Counter()
+    live_layouts = set()
+    for source, target, blocks, distributions in graded_layouts(determinant_degree):
+        arrows = [arrow_matrix(source, target, i) for i in range(3)]
+        for ranks, _, normal, det in rank_charts(source, target, arrows, determinant_degree):
+            charts[sum(ranks)] += 1
+            subs = {value: normal[i, j]
+                    for (i, j), value in s.SparseMatrix(arrows[2]).todok().items()}
+            entries = tuple({key: f for key, value in block.items() if (f := value.xreplace(subs))}
+                            for block in blocks.values())
+            directions = extension_positions(source, target, blocks, (*arrows[:2], normal))
+            outcomes = Counter(chart_statuses(entries, distributions, det, directions))
+            statuses.update(outcomes)
+            if outcomes["remaining"]:
+                live_charts[sum(ranks)] += 1
+                live_layouts.add((source, target))
+    return dict(charts), dict(statuses), dict(live_charts), len(live_layouts)
+
+
+def main():
+    expected = {
+        3: ({2: 27, 3: 29, 4: 7}, {
+            "incidence support": 48, "extension support": 88, "determinant": 24,
+            "lower rank": 11, "reduced extension support": 14, "remaining": 138,
+        }, {2: 15, 3: 24, 4: 7}, 23),
+        4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
+            "incidence support": 330, "extension support": 514, "determinant": 207,
+            "lower rank": 3, "reduced extension support": 40, "remaining": 466,
+        }, {1: 14, 2: 48, 3: 30, 4: 5}, 26),
+        5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
+            "incidence support": 176, "extension support": 110, "determinant": 90,
+            "reduced extension support": 37, "remaining": 75,
+        }, {1: 5, 2: 16, 3: 9, 4: 1}, 6),
+    }
+    for determinant_degree, reference in sorted(expected.items()):
+        result = census(determinant_degree)
+        assert result == reference, (determinant_degree, result)
+        print(determinant_degree, result, flush=True)
+
+
+if __name__ == "__main__":
+    main()

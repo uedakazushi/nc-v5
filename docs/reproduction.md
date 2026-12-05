@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.236。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.237。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.237 の命題 `prop:cross-vw-u-w-square-rank-strata` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。$N_w$ の各重みの階数を固定し、接合の支持と小行列式、行列式係数、第一方向の五つの拡大微分の必要条件を検査する。接合階数と拡大方向の必要条件により、$r=3$ は23配置・138階数候補、$r=4$ は26配置・466階数候補、$r=5$ は6配置・75階数候補に絞った。
 
 v0.236 の命題 `prop:cross-vw-u-w-square-degree-two-top` は `python scripts/check_cross_vw_u_w_square_degree_two.py` で再現する。最上段と中間の矢を正規化した四場合で接合の階数上限イデアルを Gröbner 基底で照合し、残る二配置のうち一配置を排除する。定理 `thm:cross-vw-u-w-square-degree-two-exclusion` の二次行列束の各 chart のイデアルも同じスクリプトで検査し、$r=2$ を全排除する。
 

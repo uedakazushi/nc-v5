@@ -15,10 +15,10 @@ from check_cross_vw_u_w_square import (
 ARROW_WEIGHTS = (1, 1, 0)
 
 
-def graded_cases():
+def graded_layouts(determinant_degree):
     first = first_coefficients()
     for source, target, dims, edges, degree, _ in candidates():
-        if degree != 2 or reflection_excludes_schur(dims, edges):
+        if degree != determinant_degree or reflection_excludes_schur(dims, edges):
             continue
         if generic_decomposition(dims, edges):
             continue
@@ -31,10 +31,15 @@ def graded_cases():
             symbolic_bounds=False,
         )
         if distributions:
-            (ranks,) = distributions
-            yield x, y, {
-                degree: (block, rank) for (degree, block), rank in zip(blocks.items(), ranks)
-            }
+            yield x, y, blocks, distributions
+
+
+def graded_cases():
+    for x, y, blocks, distributions in graded_layouts(2):
+        (ranks,) = distributions
+        yield x, y, {
+            degree: (block, rank) for (degree, block), rank in zip(blocks.items(), ranks)
+        }
 
 
 def arrow_matrix(source, target, arrow):
@@ -43,11 +48,11 @@ def arrow_matrix(source, target, arrow):
     ))
 
 
-def rank_charts(source, target, arrows):
+def rank_charts(source, target, arrows, determinant_degree=2):
     u, v, w = s.symbols("u v w")
     levels = sorted(set(source) & set(target))
     for ranks in product(*(range(min(source.count(a), target.count(a))+1) for a in levels)):
-        if sum(ranks) < 3:
+        if sum(ranks) < 5 - determinant_degree:
             continue
         by_level = dict(zip(levels, ranks))
         normal = s.zeros(5)
@@ -56,8 +61,9 @@ def rank_charts(source, target, arrows):
             cols = [j for j, a in enumerate(source) if a == level]
             for i, j in zip(rows[:rank], cols[:rank]):
                 normal[i, j] = 1
-        if (u*arrows[0] + v*arrows[1] + w*normal).det(method="domain-ge") != 0:
-            yield ranks, by_level, normal
+        determinant = (u*arrows[0] + v*arrows[1] + w*normal).det(method="domain-ge")
+        if determinant != 0:
+            yield ranks, by_level, normal, s.Poly(determinant, u, v, w).coeffs()
 
 
 def direct_summand_side(source, target, arrows, blocks, w_ranks):
@@ -204,7 +210,7 @@ def main():
     for source, target, blocks in graded_cases():
         arrows = [arrow_matrix(source, target, a) for a in range(3)]
         charts = []
-        for ranks, by_level, normal in rank_charts(source, target, arrows):
+        for ranks, by_level, normal, _ in rank_charts(source, target, arrows):
             status = direct_summand_side(source, target, arrows, blocks, by_level)
             if source == (0, 1, 1, 2, 3) and ranks == (2, 1, 1):
                 check_full_bottom_chart(source, target, arrows, blocks, normal)
