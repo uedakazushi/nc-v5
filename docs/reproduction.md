@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.241。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.242。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.242 の定理 `thm:cross-vw-u-w-square-degree-five-exclusion` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。接合の上限階数の全イデアルで七候補を排除し、残る六候補の一次元行列束を四十八場合に正規化する。最後の二場合で逆元を加えたイデアルと標準形の自己準同型階数を検査する。$r=5$ の残る13候補を全排除した。接合イデアルと正規化後の剛性・Schur 性を検査し、$r=3,4$ の48配置・294候補が残る。
 
 v0.241 の命題 `prop:cross-vw-u-w-square-second-pairings` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。正規化後の許容成分が非連結な場合を除き、第二方向の余因子評価行列を簡約し、多項式環の分数体上の階数を必要階数と比較する。正規化後の連結性と第二方向の余因子検査で274候補を追加排除して307候補に絞った。
 

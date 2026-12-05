@@ -10,6 +10,7 @@ import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
 from check_coupled_cross_incidence import normal_forms
+from check_jordanian_completion import net_schur_rank
 from check_coupled_cross_weight_supports import groebner
 from check_cross_vw_u_square_w_graded import matching_bound, required_ranks
 from check_cross_vw_u_square_w_ideals import (
@@ -329,15 +330,31 @@ def connected_coordinates(arrows):
 
 
 
-def quintic_ideal_obstruction(blocks, ranks, determinant):
-    """Test the determinant and rank lower bounds against all upper-rank minors."""
+def quintic_ideal_status(source, target, blocks, ranks, determinant,
+                         directions, columns, rows, variations):
+    """Test the remaining degree-five candidates using all upper-rank minors."""
     variables = sorted(set().union(*(value.free_symbols for b in blocks for value in b.values())),
                        key=str)
     zero = groebner([], variables)
     ring, identity = normal_forms(zero)
     equations = rank_equations(dict(enumerate(blocks)), ranks, ring, identity)
     if len(equations) > 80:
-        return None
+        p0, q0 = s.symbols("n0_0 n1_0")
+        if (min(source) != 0 or min(target) != 1 or source.count(0) != 1
+                or target.count(1) != 1 or q0 not in equations and -q0 not in equations):
+            return None
+        # With q0 zero, a nonzero determinant forces p0 nonzero. Column zero
+        # can be rescaled freely because its w coefficient vanishes.
+        normalization = {p0: s.S.One, q0: s.S.Zero}
+        equations = {f for term in equations if (f := term.xreplace(normalization))}
+        variables = [z for z in variables if z not in normalization]
+        if len(equations) > 80:
+            return None
+        blocks = tuple({key: f for key, term in block.items()
+                        if (f := term.xreplace(normalization))} for block in blocks)
+        determinant = [f.xreplace(normalization) for f in determinant]
+        directions = tuple(tuple((k, c, l, r, f.xreplace(normalization)) for k, c, l, r, f in direction)
+                           for direction in directions)
     ideal = groebner(equations, variables)
     ring, reduce = normal_forms(ideal)
 
@@ -352,9 +369,129 @@ def quintic_ideal_obstruction(blocks, ranks, determinant):
         return not power
 
     if all(vanishes_up_to_fourth_power(reduce(ring.from_expr(f))) for f in determinant):
-        return True
-    return any(rank and next(block_minors(block, rank, ring, reduce), None) is None
-               for block, rank in zip(blocks, ranks))
+        return "quintic ideal"
+    if any(rank and next(block_minors(block, rank, ring, reduce), None) is None
+           for block, rank in zip(blocks, ranks)):
+        return "quintic ideal"
+    if not nonzero_extension_pairings(blocks, ranks, directions, columns, rows, ring, reduce):
+        return "quintic first pairing"
+    if independent_extension_pair(blocks, ranks, directions, columns, rows, ring, reduce) is False:
+        return "quintic dependent extensions"
+    if (not second_support_possible(blocks, ranks, variations, columns, rows, ring, reduce)
+            or second_pairings_possible(blocks, ranks, variations, columns, rows, ring, reduce) is False):
+        return "quintic second rigidity"
+    return "survives full ideal"
+
+
+
+def middle_quintic_obstruction(source, target, ranks, normal, chart, ideal):
+    case = ((0, 1, 1, 2, 3), (1, 2, 2, 3, 4), (1, 4, 5, 5, 3, 0), (0, 0, 0))
+    if (source, target, ranks, chart) != case:
+        return False
+    assert normal == s.SparseMatrix(5, 5, {(0, 1): 1, (1, 3): 1, (3, 4): 1})
+    a, b, c, d, e, f, g, h, l, m, q0 = s.symbols(
+        "n0_6 n0_7 n0_11 n0_12 n1_6 n1_7 n1_11 n1_12 n1_18 n1_24 n1_0"
+    )
+    det_u = a*d-b*c
+    mixed = a*h+d*e-b*g-c*f
+    z = s.Symbol("inverse")
+    variables = (z, *ideal.gens)
+    inverse_u = z*det_u-1
+    assert groebner([*ideal, inverse_u], variables) == groebner(
+        [m*f, d, q0, g, h, l, inverse_u], variables,
+    )
+    inverse_mixed = z*mixed-1
+    assert groebner([*ideal, det_u, inverse_mixed], variables) == groebner(
+        [c*g*(l-1), c*h*(l-1), c*b, b*l, c*m, l*m, e*h-f*g, d, q0, inverse_mixed],
+        variables,
+    )
+    u = s.diag(1, 0, 0, 1, 1)
+    u[2, 1] = 1
+    schur_ranks = []
+    for epsilon in (0, 1):
+        v = s.diag(0, 0, epsilon, 1, 0)
+        v[1, 2] = 1
+        schur_ranks.append(net_schur_rank((u, v, normal)))
+    assert schur_ranks == [46, 48], schur_ranks
+    return True
+
+
+
+def initial_quintic_obstruction(source, target, ranks, normal, chart, ideal):
+    case = ((0, 0, 1, 2, 3), (1, 1, 2, 3, 4), (1, 3, 4, 5, 4, 1), (0, 0, 0))
+    if (source, target, ranks, chart) != case:
+        return False
+    assert normal == s.SparseMatrix(5, 5, {(0, 2): 1, (2, 3): 1, (3, 4): 1})
+    a, b, c, d, e, f, g, h, l, m, n = s.symbols(
+        "n0_0 n0_1 n0_5 n0_6 n1_0 n1_1 n1_5 n1_6 n1_12 n1_18 n1_24"
+    )
+    det_u = a*d-b*c
+    mixed = a*h+d*e-b*g-c*f
+    z = s.Symbol("inverse")
+    variables = (z, *ideal.gens)
+    inverse_u = z*det_u-1
+    assert groebner([*ideal, inverse_u], variables) == groebner(
+        [n*(c*f-d*e), h*(c*f-d*e), n**2, c*h-d*g, e*h-f*g, l, m-n, inverse_u],
+        variables,
+    )
+    inverse_mixed = z*mixed-1
+    assert groebner([*ideal, det_u, inverse_mixed], variables) == groebner(
+        [c*g*(l-1), d*g*(l-1), c*h*(l-1), d*h*(l-1), det_u,
+         c*n, d*n, l*n, n**2, e*h-f*g, m-n, inverse_mixed],
+        variables,
+    )
+    u = s.diag(0, 0, 1, 1, 1)
+    u[1, 0] = 1
+    v = s.diag(0, 1, 1, 0, 0)
+    v[0, 1] = 1
+    assert net_schur_rank((u, v, normal)) == 48
+    return True
+
+
+def scalar_quintic_charts(source, target, blocks, ranks, determinant, columns, rows, arrows, normal):
+    """Check the finite normalized charts of a degree-five rank stratum."""
+    pairs = [
+        tuple(arrow[target.index(weight+1), source.index(weight)] for arrow in arrows[:2])
+        for weight in sorted(set(source)) if source.count(weight) == 1
+    ]
+    variables = sorted(arrows[0].free_symbols | arrows[1].free_symbols, key=str)
+    ring, identity = normal_forms(groebner([], variables))
+    equations = rank_equations(dict(enumerate(blocks)), ranks, ring, identity)
+    degrees = sorted({a-b for a, b in product(FIRST_SOURCE, source)}
+                     | {a-b for a, b in product(FIRST_TARGET, target)})
+    variations = second_variations(source, target, degrees)
+    for chart in product((0, 1), repeat=len(pairs)):
+        subs = {}
+        for choice, (p, q) in zip(chart, pairs):
+            subs.update({p: s.S.One} if choice == 0 else {p: s.S.Zero, q: s.S.One})
+        ideal = groebner({f.xreplace(subs) for f in equations}, [z for z in variables if z not in subs])
+        ring, reduce = normal_forms(ideal)
+        coefficients = [reduce(ring.from_expr(f.xreplace(subs))) for f in determinant]
+        if all(not reduce(f**4) for f in coefficients):
+            yield "determinant"
+            continue
+        entries = tuple({key: f for key, value in block.items() if (f := value.xreplace(subs))}
+                        for block in blocks)
+        if any(rank and next(block_minors(block, rank, ring, reduce), None) is None
+               for block, rank in zip(entries, ranks)):
+            yield "rank"
+            continue
+        directions = extension_positions(
+            source, target, degrees, (*(arrow.xreplace(subs) for arrow in arrows[:2]), normal),
+        )
+        if (not nonzero_extension_pairings(entries, ranks, directions, columns, rows, ring, reduce)
+                or independent_extension_pair(entries, ranks, directions, columns, rows, ring, reduce)
+                is False):
+            yield "first rigidity"
+        elif (not second_support_possible(entries, ranks, variations, columns, rows, ring, reduce)
+              or second_pairings_possible(entries, ranks, variations, columns, rows, ring, reduce)
+              is False):
+            yield "second rigidity"
+        elif (middle_quintic_obstruction(source, target, ranks, normal, chart, ideal)
+              or initial_quintic_obstruction(source, target, ranks, normal, chart, ideal)):
+            yield "last case"
+        else:
+            yield "remaining"
 
 
 def census(determinant_degree):
@@ -362,6 +499,7 @@ def census(determinant_degree):
     charts = Counter()
     disconnected_charts = 0
     quintic_deferred = 0
+    scalar_charts = Counter()
     live_charts = Counter()
     live_layouts = set()
     for source, target, blocks, distributions in graded_layouts(determinant_degree):
@@ -388,11 +526,20 @@ def census(determinant_degree):
                 if determinant_degree == 5 and status in (
                     "remaining", "independence deferred", "second pairings deferred", "both deferred",
                 ):
-                    obstruction = quintic_ideal_obstruction(entries, profile, det)
-                    if obstruction is None:
+                    outcome = quintic_ideal_status(
+                        source, target, entries, profile, det, directions, columns, rows, variations,
+                    )
+                    if outcome is None:
                         quintic_deferred += 1
-                    elif obstruction:
-                        status = "quintic ideal"
+                    elif outcome != "survives full ideal":
+                        status = outcome
+                    else:
+                        result = Counter(scalar_quintic_charts(
+                            source, target, entries, profile, det, columns, rows, arrows, normal,
+                        ))
+                        scalar_charts.update(result)
+                        if not result["remaining"]:
+                            status = "quintic scalar charts"
                 outcomes[status] += 1
             statuses.update(outcomes)
             if any(outcomes[status] for status in (
@@ -401,34 +548,33 @@ def census(determinant_degree):
                 live_charts[sum(ranks)] += 1
                 live_layouts.add((source, target))
     return (dict(charts), dict(statuses), dict(live_charts), len(live_layouts),
-            disconnected_charts, quintic_deferred)
+            disconnected_charts, quintic_deferred, dict(scalar_charts))
 
 
 def main():
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
-            "disconnected support": 100, "incidence support": 24,
-            "extension support": 45, "determinant": 20,
+            "both deferred": 68, "cofactor pairings": 7,
+            "determinant": 20, "disconnected support": 100,
+            "extension support": 45, "incidence support": 24,
             "lower rank": 10, "reduced extension support": 13,
-            "cofactor pairings": 7, "second support": 8,
-            "second pairings deferred": 22, "both deferred": 68,
-            "remaining": 6,
-        }, {2: 8, 3: 16, 4: 7}, 22, 23, 0),
+            "remaining": 6, "second pairings deferred": 22,
+            "second support": 8,
+        }, {2: 8, 3: 16, 4: 7}, 22, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
-            "disconnected support": 986, "incidence support": 85,
-            "extension support": 131, "determinant": 111,
+            "both deferred": 112, "cofactor pairings": 17,
+            "determinant": 111, "disconnected support": 986,
+            "extension support": 131, "incidence support": 85,
             "lower rank": 2, "reduced extension support": 15,
-            "cofactor pairings": 17, "second support": 14,
-            "second pairings": 1, "second pairings deferred": 61,
-            "both deferred": 112, "remaining": 25,
-        }, {1: 3, 2: 15, 3: 18, 4: 5}, 26, 68, 0),
+            "remaining": 25, "second pairings": 1,
+            "second pairings deferred": 61, "second support": 14,
+        }, {1: 3, 2: 15, 3: 18, 4: 5}, 26, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
-            "disconnected support": 439, "determinant": 28,
-            "reduced extension support": 1, "cofactor pairings": 1,
-            "quintic ideal": 6, "independence deferred": 1,
-            "second pairings deferred": 3, "both deferred": 3,
-            "remaining": 6,
-        }, {2: 1, 3: 5}, 5, 53, 3),
+            "cofactor pairings": 1, "determinant": 28,
+            "disconnected support": 439, "quintic dependent extensions": 1,
+            "quintic first pairing": 6, "quintic ideal": 6,
+            "quintic scalar charts": 6, "reduced extension support": 1,
+        }, {}, 0, 53, 0, {'first rigidity': 21, 'determinant': 23, 'last case': 2, 'rank': 2}),
     }
     for determinant_degree, reference in sorted(expected.items()):
         result = census(determinant_degree)
