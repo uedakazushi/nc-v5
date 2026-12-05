@@ -24,7 +24,7 @@ Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分�
 | 全形式分類 | 特殊繊維を固定した圏論的変形は、21変数・23二次式のJacobi完備錐の `exp(m sl2)` 商。既知formalityとDDL比較の適用。 |
 | 明示方程式 | 二元形式 `f∈F10, g∈F6, h∈F2` に対する `q12=q8=q0=0`。係数は主稿、全行列照合はコードに収録。 |
 | Jacobiスキームの全radical | 射影化は滑らかな `Gr(2,7)` とconicの非交和。全radicalの最小生成元は二次30個・三次3個。二つの被約アフィン錐のスキームとしての交差は長さ4。 |
-| 頂点の冪零構造 | nilradicalは頂点にのみ支持される有限長加群 `N`。`dim N_2=7, dim N_3=105`、`N^2≠0`。全長・正確な冪零指数は未決定。 |
+| 頂点の冪零構造の完全決定 | nilradicalのHilbert級数は `7t²+105t³+265t⁴+8t⁵`、長さ385、冪零指数3。primary分解は `I=JG∩JC∩(I+m⁶)`。有理数上の有限証明書を収録。 |
 | Jordanian族 | 有限和の積を持つ多項式族。全複素fiberがAS/Koszul/左右noetherian。添字付き同型類は古典と非零の二つ。第一関係のnetと行列式を明示。 |
 | 実際の代数的成分 | 四重テンソル空間で古典点を通る被約既約成分は正確に二つ、次元113と104。小さい成分は非零Jordanianの104次元開軌道の閉包。大きい成分の一般軌道は105次元、余次元8。 |
 | Grassmann側の実際のAS対象 | 両成分の非常に一般の複素点は左右noetherian AS正則。任意のPoisson方向の形式解を指定した有限jetまで近似する代数的曲線も得られ、その非常に一般の複素繊維は同じ性質を持つ。 |
@@ -37,6 +37,9 @@ Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分�
 | 古典第一関係の大域一意性 | 古典第一関係を持つ標準AS代数は古典型と添字付き同型。SL2作用の持ち上げと五次元表現の全候補から証明。 |
 | Jordanianの半安定境界 | SL軌道閉包はJordanianと古典の二軌道だけ。GL軌道閉包の半安定部分も二種類で、横断曲面は正規conic錐。不安定なAS境界の有無は未決。 |
 | 行列式からのpencil復元 | det微分とBezout写像の差は明示作用素 `1−ΔL/24`。逆補正後にbivectorの階数を調べて積分可能なGrassmann方向とpencilを認識する。 |
+| AS/3-RIの同値 | 標準AS性は39次元threadの3-representation-infinitenessと同値。78次元higher zigzag双対と4-preprojective表示を同定。Noetherian性は別の認識条件。 |
+| 可算個の有限階数条件 | AS locusは減少開集合列U_mの共通部分。最初のinverse Serre複体は項次元 `(179,1608,3230,2898)`、必要な階数は `(179,1429,1801)`。全反復を有限回へ縮める上界は未決。 |
+| 二次PBW表示の障害 | 隣接矢の任意の基底・単語順序について、標準threadおよびFrobenius双対に二次Gröbner基底は存在しない。有限判定はSerre複体や別filtration等から進める。 |
 
 形式分類の射は圏同値の自然同型類である。strict代数同型groupoidを同じものとはしない。
 Artin基底の相対AS条件を絶対大域次元4と取り違えない。
@@ -71,6 +74,8 @@ python scripts/check_global_recognition.py
 python scripts/check_jacobi_scheme.py
 python scripts/check_completion_classification.py
 python scripts/check_determinant_geometry.py
+python scripts/check_serre_recognition.py
+python scripts/check_jacobi_nilpotents.py
 ```
 
 LuaLaTeX、LuaTeX-ja、BibTeX、latexmkを備えたTeX環境では次で組版する。

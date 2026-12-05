@@ -55,11 +55,15 @@ $\exp(\mathfrak m\otimes\mathfrak{sl}_2)$ 商として記述し，方程式を
 二元形式の transvectant で明示する．この錐の射影化は滑らかな
 $\Gr(2,7)$ と conic の非交和であり，nilradical は頂点にのみ支持される．
 全 radical の最小生成元は二次30個と三次3個で，二つの被約錐の交差は長さ4である．
-Nilradical の二次・三次部分の次元は7と105であり，二乗零ではない．
+Nilradical の Hilbert 級数は $7t^2+105t^3+265t^4+8t^5$，長さは385，
+冪零指数は正確に3であり，頂点の primary component は $I+\mathfrak m^6$ と取れる．
 大域的には二つの $5\times5$ 行列の net と $25\times25$ 行列の階数18条件へ還元し，
 四頂点の有限 thread が AS 対象の添字付き同型類を決めることを示す．
 第一関係を固定した AS completion は常に剛性を持ち，その同型類は有限個である．
 古典第一関係の completion は大域的に一意である．
+AS 条件はこの thread の $3$-representation-infiniteness と同値であり，
+有限行列の階数による可算個の開条件として記述する．
+一方，この数値型では隣接矢の任意の基底に関する二次 PBW 表示は存在しない．
 古典点の任意の Noetherian 局所基底上で相対 AS 性と左右 noetherian 性を証明し，
 Artin 近似と安定 noetherian 性を用いて，全 Poisson 方向を有限 jet を保つ
 代数的曲線と非常に一般の複素 AS 繊維へ移す．
@@ -129,7 +133,10 @@ $(1,1,0,4)$ と形式剛性を証明する．既知の tails の tilting 理論�
 冪零構造の台を頂点に限定する．定理~\ref{thm:jacobi-full-radical} は全 radical を
 二次30個・三次3個で生成し，命題~\ref{prop:jacobi-cones-intersection} は
 被約二成分の scheme-theoretic な交差が長さ4であることを示す．
-Nilradical の三次部分は105次元で，二乗も非零である．
+Nilradical の全 Hilbert 級数は $7t^2+105t^3+265t^4+8t^5$ で，
+全長385と正確な冪零指数3を得る．次数六での消滅は有理数上の有限証明書による．
+Grassmann 錐と conic 錐の prime ideal を $J_G,J_C$ と書けば，
+primary decomposition は $I=J_G\cap J_C\cap(I+\mathfrak m^6)$ である．
 
 第四に，大域的な有限構成データへ移る．
 定理~\ref{thm:global-pair-classification} は最初の二つの関係空間の pair から
@@ -146,6 +153,18 @@ $\rank(\sum_{j=0}^2M_j\otimes N_j)=18$ という $25\times25$ 行列の条件に
 古典第一関係では剛性から $\SL_2$ 作用を持ち上げ，五次元表現の全候補を調べることで，
 古典代数が唯一の completion であることを大域的に証明する
 （定理~\ref{thm:classical-net-unique-completion}）．
+有限 incidence 上の thread は常に二次 Koszul，大域次元3であり，
+それが標準 AS 型へ延長することと $3$-representation-infinite であることは同値である．
+対応する四周期代数は $\Pi_4(B)$，有限 Frobenius 双対は78次元の
+higher zigzag 代数 $\operatorname{Triv}_4(B^!)$ である
+（定理~\ref{thm:v5-as-serre-recognition}）．
+各 inverse Serre 反復の集中条件は有限行列の開条件なので，
+AS locus は明示的な減少する開集合列 $U_m$ の共通部分として書ける．
+最初の反復の必要条件は三つの行列の階数 $(179,1429,1801)$ である．
+これは全反復を有限回へ縮める認識定理ではなく，Noetherian 性も別条件である．
+さらに命題~\ref{prop:no-quadratic-pbw} は，標準型には二次 Gröbner/PBW 表示が
+存在しないことを単語の計数だけから示す．これは有限認識を二次の単語還元へ
+帰着する方針の障害であり，Serre 複体や別の filtration の制御が必要となる．
 
 第一関係の行列式座標と binary sextic の pencil との対応も明示する．
 Bezout 写像を $\mathcal B$，対角 conic の方程式を $\Delta$，その双対の微分作用素を
@@ -241,6 +260,12 @@ Jordanian 境界には Luna の slice 定理
 \cite[\S III.1, Corollaire 2]{Luna1973Slices} と
 Kempf--Ness 判定の証明 \cite[Theorem 4, \S2]{Losev2006KempfNess} を用いる．
 これらの一般理論自体を新規としない．
+高次 preprojective 代数との対応は Herschend--Iyama--Oppermann
+\cite[Theorem 4.35]{HerschendIyamaOppermann2014}，二次表示と Koszul 性，
+trivial extension への双対写像は Grant--Iyama
+\cite[Proposition 3.12, Theorems 4.21, 5.2]{GrantIyama2020} による．
+Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor を
+符号まで比較し，標準数値型における有限行列と残る全反復条件を具体化する．
 これらの具体的帰結・計算と同じ結果の先行性は未確認であり，公表完成稿ではない．
 
 \input{sections/helix}
@@ -261,6 +286,7 @@ Kempf--Ness 判定の証明 \cite[Theorem 4, \S2]{Losev2006KempfNess} を用い�
 \input{sections/jordanian_invariants}
 \input{sections/global_recognition}
 \input{sections/completion_classification}
+\input{sections/as_recognition}
 \input{sections/grassmann_construction}
 \input{sections/algebraic_components}
 \input{sections/jordanian_boundary}
@@ -270,6 +296,9 @@ Kempf--Ness 判定の証明 \cite[Theorem 4, \S2]{Losev2006KempfNess} を用い�
 
 最優先は，第~\ref{sec:global-recognition} 節の二つの net の incidence 内で，
 全 AS locus と noetherian locus を有効な有限条件または幾何データで認識することである．
+第~\ref{sec:as-recognition} 節の $3$-representation-infinite 判定と
+可算個の開条件 $U_m$ は必要十分条件を与えるが，$U_m$ の有限段階での
+安定化や，有限段階を指定する一様な上界は未証明である．
 古典点を通る成分の一般点と非常に一般の複素点は扱えたが，
 一つの開集合の全点や，境界における正則性は未決である．
 古典点を含まない正則成分も排除・分類していない．
@@ -283,9 +312,9 @@ Kempf--Ness 判定の証明 \cite[Theorem 4, \S2]{Losev2006KempfNess} を用い�
 一般の第一関係について，その有限個の候補の存在条件と個数は未決である．
 Artin 近似による存在を，pencil から乗法を直接出す明示構成へ進める必要がある．
 
-Jacobi ideal の全 radical・nilradical の台・二成分の交差は決定した．
-残る局所 scheme 構造は，頂点の有限長 nilradical の全長，正確な冪零指数，
-primary component の具体的な ideal に限られる．
+Jacobi ideal の全 radical，頂点の nilradical の全 Hilbert 級数と冪零指数，
+primary decomposition は決定した．この局所スキーム構造を保ったまま，
+実際の tensor との高次の座標変換と幾何学的な構成式を明示する問題が残る．
 
 最後に，有限 thread の同型分類から，標識を忘れた Abel 圏・導来圏の
 全同値類の分類へ進む必要がある．三つの一般的な型は Hochschild cohomology で

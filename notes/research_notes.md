@@ -121,10 +121,15 @@ nilradicalは7個の二次類と3個の三次類で最小生成される。
 形式miniversal baseも非被約。m³=0の普遍Artin点で二次nil類の値は
 identity gaugeに不変なので、categorical商後もその情報を削除できない。
 
-残るscheme構造の問題は、頂点のnilradicalの全長、正確な冪零指数、
-頂点primary componentの具体的idealである。全radical・台・射影化の被約性・
-二成分の交差は解決済み。Saturationの等式は幾何学的証明によるもので、
-計算機で全Groebner基底やprimary decompositionを求めたという意味ではない。
+頂点のnilradicalも完全に決定した（`thm:jacobi-nilradical-complete`）。
+Hilbert級数は `7t²+105t³+265t⁴+8t⁵`、全長385、`N³=0≠N²`。
+有理数のMacaulay行列と次数6までの短い初期ideal証明書によりN6=0を得る。
+Nは次数2,3で生成されるので全d≥6で消滅し、最小次数2からN³=0となる。
+`I=JG∩JC∩(I+m⁶)` は明示的なprimary分解である
+（`cor:jacobi-primary-decomposition`）。`I+m⁶` のradicalはm、
+次数6未満ではIと一致し、次数6以上ではJとIが一致することから交差を証明する。
+これは全Gröbner基底を生成したという主張ではない。軽量な有理数証明書の
+再現は `check_jacobi_nilpotents.py`、既知のN²≠0は `check_jacobi_scheme.py`。
 
 ## 5. 実際のJordanian族と次の幾何データ
 
@@ -161,6 +166,15 @@ ELOのtails theoremにより無標識のqgr・導来圏も古典圏と非同値�
 GL軌道閉包の半安定部分も古典・Jordanianの二軌道だけである
 （`thm:jordanian-semistable-boundary`）。残る境界問題は不安定AS点の有無。
 有限成分群の作用そのものは分類していない。
+
+半安定性への一般的な近道の障害として、標準数値型とは別の
+`(C²)^⊗4` のtensor `w=yxxx+xyxx+xxyx+xxxy` を考える。
+全ての一因子flatteningはrank2で、apolar構成は長さ4のFrobenius代数を与えるが、
+各因子の `diag(t,t^{-1})∈SL2` はwをt²wへ送るため不安定である。
+二次のapolar関係は `yy=0, xy−yx=0` であり、これだけでは四次のxxxxを殺せない。
+したがってapolar代数は二次でなく、標準ASの例ではない。
+この例は全支持とFrobenius性だけでは半安定性を導けないことを示す。
+V5型の不安定AS境界を除くには、正確な階数と二次Koszul正則性を使う入力が必要である。
 
 ## 6. Grassmann成分と八次元の分類問題
 
@@ -205,9 +219,21 @@ Poncelet条件を未補正のdet五次式へ直接課してはいけない。
 
 ## 7. 次の着手と避けるべき飛躍
 
-1. **有限なAS認識条件。** 二net/rank18の有限候補空間で、全次数のAS・Koszul・
-   noetherian条件を有効な有限条件へまとめる。Very generalな存在を、全閉点に対する
-   必要十分条件へ進める。既知の局所AS証明はそのまま一つの開集合を与えない。
+1. **有限なAS認識条件。** 標準AS性は39次元threadの3-RI性と同値になった。
+   `F=ν^{-1}[3]` の全反復F^mBが加群となる条件を、有限回の行列条件へ縮める。
+   `check_serre_recognition.py` は第一段の双対Koszul複体の三階数
+   `(179,1429,1801)` と最終cokernel1097を検算する。
+   各段階の開条件U_mは明示的だが、その可算共通部分の有限段階での安定化は未証明。
+   `Π4(B)` のnoetherian性は別条件として保つ。78次元Frobenius代数は
+   `Triv4(B!)` と同定される。一方、二次PBW証明書はこの数値型で不可能である。
+   中央の三本の矢を通る二次単語の個数をr,sとすると、各成分≤5、
+   合計5と10なのに三次のnormal word数r・sを7にする必要があり、これは起こらない。
+   標準threadとその双対の両方に適用できる。三次以上のGröbner基底や、
+   随伴次数付きが古典代数となるfiltrationの構成はこの障害では排除されない。
+   `r=(1,2,3,1)` はinverse Serre作用で不変、Serre作用で符号が変わるので、
+   projectiveが反復でinjectiveになる3-RFの枝は数値的に排除できる。
+   3-hereditaryまで示せれば3-RIだが、Euler行列のunipotenceだけでは
+   異なるcohomology次数の相殺を排除できず、全反復条件は残る。
 2. **二つの既知成分の幾何学的分類。** 小さい成分では不安定な境界のAS性を調べる。
    一般第一関係では有限個のrigid completionを列挙する。
    大きい成分では八次元の商をpencil・平面五次曲線・cokernel線束等の
@@ -216,8 +242,8 @@ Poncelet条件を未補正のdet五次式へ直接課してはいけない。
 3. **全体の成分と標識忘却。** 古典点を通らないAS成分の有無を調べる。
    indexed同型、traceの選択、Zhang twist、helix mutation、Abel圏同値、導来同値を
    区別し、39次元の標識付きthreadの完全不変性から無標識の完全分類へ飛躍しない。
-4. **頂点の有限長構造と先行性。** Nilradicalの全長・指数・primary idealを求める。
-   既知一般理論と今回の具体的帰結の先行性を照合し、公表の中心を確定する。
+4. **明示的構成と先行性。** 決定した非被約形式モデルを保持し、実際のtensorとの
+   高次座標変換を具体化する。既知一般理論と具体的帰結の先行性を照合し、公表の中心を確定する。
 
 ## 8. 定義・先行性・依存
 

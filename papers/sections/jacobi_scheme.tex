@@ -1,10 +1,11 @@
 % !TeX root = ../nc-v5.tex
-% 2026-12-05 / v0.3
+% 2026-12-05 / v0.4
 \section{Jacobi スキームの射影化と頂点の冪零構造}
 \label{sec:jacobi-scheme}
 
-本節では自然な Jacobi ideal の二次部分の比較を，全 radical の
-生成元，射影スキームの被約性，冪零構造の台へ進める．
+本節では自然な Jacobi ideal の全 radical と最小生成元，射影スキームの
+被約性，頂点の nilradical の全 Hilbert 関数・長さ・冪零指数と，
+一つの primary decomposition を決定する．
 $S=\Sym(V^*)$，$I=(q)$，$J=\sqrt I$，$\mathfrak m=S_{>0}$ と置き，
 Grassmannian と conic の錐の斉次素 ideal をそれぞれ $J_G,J_C$ と書く．
 定理~\ref{thm:known-poisson-v5} により $J=J_G\cap J_C$ である．
@@ -271,7 +272,128 @@ $\nu^2$ の係数行を加えると階数は $208$ になる．
 従って $\nu^2\notin I$，すなわち $N^2\ne0$ である．
 \end{proof}
 
-本節では全 radical，その最小生成元，nilradical の台，二つの被約成分の
-交差を決定した．一方，nilradical の全長・正確な冪零指数・頂点に対応する
-primary component の具体的な ideal はまだ決定していない．
-式~\eqref{eq:jacobi-saturation} により，これらの残問は頂点の有限長加群に限られる．
+\subsection{全 Hilbert 関数と primary decomposition}
+
+次の結果は有限個の有理数行列の行基本変形と八つの多項式還元により証明する．
+計算は \texttt{scripts/check\_jacobi\_nilpotents.py} で入力を含めて再生成できる．
+計算機代数系による radical 計算や全 Gr\"obner basis の完成を仮定せず，
+有理数上の階数と initial ideal の明示的な部分 ideal だけを用いる．
+
+\begin{theorem}\label{thm:jacobi-nilradical-complete}
+自然な Jacobi 環 $S/I$ の nilradical $N=J/I$ の Hilbert 級数は
+\begin{equation}\label{eq:jacobi-nilradical-hilbert}
+ H_N(t)=7t^2+105t^3+265t^4+8t^5
+\end{equation}
+である．従って $N$ の長さは $385$，正確な冪零指数は $3$ である：
+\[
+ N^2\ne0,\qquad N^3=0.
+\]
+特に $I_d=J_d$ はすべての $d\geq6$ で成立する．
+\end{theorem}
+
+\begin{proof}
+直前の証明と同じ monomial 基底 $e_0,\ldots,e_6$ を使い，
+変数 $p_{ij}$ を添字対の辞書式順序で $p_{01},p_{02},\ldots,p_{56}$ と並べる．
+Jacobi 二次式は $\pi\wedge\pi$ の $F_{12}\oplus F_8\oplus F_0$ 成分の
+$23$ 個の座標である．その有理係数の分母を払い，各式の係数の最大公約数で割る．
+これは生成する ideal を変えない．
+
+次数 $d$ の Macaulay 行列は，これらの二次式にすべての次数 $d-2$ の
+単項式を掛け，次数 $d$ の単項式の係数を並べた行列である．
+重み $\operatorname{wt}(p_{ij})=12-2(i+j)$ ごとに行列を分解し，
+各ブロックで有理数上の reduced row echelon form を計算する．
+この有限計算の結果は
+\[
+\begin{array}{c|rrrr}
+ d&2&3&4&5\\ \hline
+ \dim S_d&231&1771&10626&53130\\
+ \dim I_d&23&483&5060&33707\\
+ \dim J_d&30&588&5325&33715\\
+ \dim N_d&7&105&265&8
+\end{array}
+\]
+となる．$J_d$ の行は別の大きな行列の階数には依存しない．
+式~\eqref{eq:jacobi-reduced-fiber-product} と交差の Hilbert 関数から，$d\geq2$ では
+\begin{equation}\label{eq:jacobi-reduced-hilbert-dimension}
+ \dim(S/J)_d
+ =\dim\mathbb S_{(d,d)}\kk^7+(2d+1)
+ =\frac{(d+6)!(d+5)!}{6!\,5!\,(d+1)!\,d!}+2d+1
+\end{equation}
+である．これと $\dim S_d=\binom{d+20}{20}$ から求まる．
+
+高次での消滅は次の六次の証明書で決める．
+$p_{01}>p_{02}>\cdots>p_{56}$ の graded reverse lexicographic 順序を取る．
+各重みの RREF の行から，既に得た先頭単項式の倍数である先頭項を持つ行を省く．
+残る多項式の個数は次数 $2,3,4,5$ について順に
+\[
+ 23,\quad61,\quad305,\quad277
+\]
+である．すべて元の Macaulay 行列の有理線型結合なので $I$ に属する．
+この $666$ 個の先頭単項式が生成する monomial ideal を $L$ とする．
+その六次の標準単項式数は，$21$ 変数の六次単項式を列挙して割切りを調べると
+\[
+ \dim(S/L)_6=61005
+\]
+である．
+
+次に，上記の $666$ 個の多項式のうち，コード中の固定された八つの組に対して
+S-polynomial を作り，順番に多項式除法を行う．新しい非零剰余は先頭係数を $1$ にして
+除数へ加える．八つの剰余の先頭単項式は，この順で
+\begin{gather*}
+ p_{14}p_{23}^4p_{35},\quad p_{14}p_{23}^4p_{36},\quad
+ p_{14}p_{23}^4p_{45},\quad p_{14}p_{23}^3p_{24}p_{45},\\
+ p_{14}p_{23}^4p_{46},\quad p_{14}p_{23}^3p_{24}p_{46},\quad
+ p_{14}p_{23}^4p_{56},\quad p_{14}p_{23}^3p_{24}p_{56}
+\end{gather*}
+となる．いずれの剰余も $I$ に属し，これら八つは $L$ に含まれない相異なる六次単項式である．
+従って，これらを $L$ に加えた ideal $L'$ について
+\[
+ L'\subseteq\operatorname{in}(I),\qquad
+ \dim(S/L')_6=61005-8=60997.
+\]
+一方，式~\eqref{eq:jacobi-reduced-hilbert-dimension} は
+$\dim(S/J)_6=60984+13=60997$ を与える．$I\subseteq J$ から
+\[
+ 60997=\dim(S/J)_6
+ \leq\dim(S/I)_6
+ =\dim(S/\operatorname{in}(I))_6
+ \leq\dim(S/L')_6=60997.
+\]
+よって $I_6=J_6$，すなわち $N_6=0$ である．
+この議論に八つ以外の S-pair の検査は不要である．
+
+定理~\ref{thm:jacobi-full-radical} により $N$ は次数 $2,3$ で生成されるから，
+$d\geq3$ では $N_{d+1}=S_1N_d$ である．従って $N_6=0$ は
+すべての $d\geq6$ での消滅を意味し，低次の表から
+式~\eqref{eq:jacobi-nilradical-hilbert} を得る．長さは $7+105+265+8=385$ である．
+また $N$ の最低次数は $2$ なので，その三元の積は次数 $6$ 以上に属し零である．
+命題~\ref{prop:jacobi-nilradical-degree-three} の $N^2\ne0$ と合わせると，
+正確な冪零指数は $3$ となる．
+\end{proof}
+
+\begin{corollary}\label{cor:jacobi-primary-decomposition}
+$Q=I+\mathfrak m^6$ と置くと，$Q$ は $\mathfrak m$-primary であり，
+\begin{equation}\label{eq:jacobi-primary-decomposition}
+ I=J_G\cap J_C\cap Q
+\end{equation}
+は斉次 primary decomposition である．三つの成分はすべて必要であり，
+頂点の primary component のこの選び方について
+\[
+ \operatorname{length}(S/Q)=26507
+\]
+である．embedded primary component の選択の一意性は主張しない．
+\end{corollary}
+
+\begin{proof}
+$Q$ は $\mathfrak m^6$ を含む真の斉次 ideal なので，$S/Q$ は
+唯一の極大 ideal $\mathfrak m/Q$ を持つ Artin 環であり，$Q$ は
+$\mathfrak m$-primary である．次数 $d<6$ では $Q_d=I_d$，
+$d\geq6$ では $J_d=I_d$ なので，次数ごとに $J\cap Q=I$ となる．
+$J=J_G\cap J_C$ から式~\eqref{eq:jacobi-primary-decomposition} を得る．
+$J_G,J_C$ は相異なる最小 prime であり，$N\ne0$ だから $Q$ も省けない．
+最後に $S/Q$ の Hilbert 関数は，次数 $0$ から $5$ まで
+\[
+ (1,21,208,1288,5566,19423)
+\]
+であり，それ以降は零である．この和が $26507$ となる．
+\end{proof}

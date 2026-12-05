@@ -33,7 +33,7 @@ Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分�
 | 明示的な形式分類方程式 | `prop:obstruction-transvectants`, `cor:explicit-formal-model`。`F10⊕F6⊕F2` の21変数に `F12⊕F8⊕F0` の23二次式。Schur障害とPlücker射影の全係数を有理数で照合。実際のtensorへの全次数座標変換は未明示。 |
 | 非被約miniversal base | `cor:formal-hull-nonreduced`, `cor:formal-components`。二次nilradical7、被約形式成分は次元11のGrassmann錐と次元2のconic錐。gauge後もArtin冪零情報は必要。universal baseとはしない。 |
 | Jacobi idealの全radicalと射影スキーム | `thm:projective-jacobi-reduced`, `thm:jacobi-full-radical`。射影化は滑らかな `Gr(2,7)` とconicの非交和。全radicalの最小生成元は二次30個・三次3個で、四次以上の最小生成元はない。 |
-| 二成分の交差と頂点のnilradical | `prop:jacobi-cones-intersection`, `prop:jacobi-nilradical-degree-three`。被約アフィン錐の交差は長さ4。nilradical `N` は頂点にのみ支持される有限長加群、`dim N_2=7, dim N_3=105`、`N^2≠0`。全長と正確な冪零指数は未決定。 |
+| 二成分の交差と頂点のnilradicalの完全決定 | `prop:jacobi-cones-intersection`, `thm:jacobi-nilradical-complete`, `cor:jacobi-primary-decomposition`。被約錐の交差は長さ4。nilradicalのHilbert級数は `7t²+105t³+265t⁴+8t⁵`、全長385、`N³=0≠N²`。primary分解は `I=JG∩JC∩(I+m⁶)`。有理数上の有限証明書で次数6の消滅を保証。 |
 | Jordanian代数的AS族 | `thm:jordanian-as-family`, `thm:jordanian-two-classes`。有限和の積、正の重みfiltrationで全複素fiberのAS/Koszul/左右noetherianを証明。添字付き同型類は古典と非零Jordanianの二つ。第一関係netとその行列式を明示。 |
 | 局所基底と代数的曲線上の実際のAS構成 | `thm:local-noetherian-as`, `cor:component-generic-as`, `thm:algebraic-curve-approximation`。Noetherian局所基底上のdegreewise flatness・Koszul性・noetherian性、古典点に接する成分の一般繊維を証明。任意の形式Poisson方向の指定有限jetを代数的曲線で近似できる。 |
 | 非常に一般の複素AS対象 | `thm:very-general-as`, `cor:poisson-algebraic-complex`。Rogalskiのstable noetherian定理と可算体への降下を用い、両成分と近似曲線の非常に一般の複素繊維に左右noetherian AS代数を得る。一つのZariski開集合上の全閉点とは主張しない。 |
@@ -48,6 +48,9 @@ Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分�
 | 古典第一関係の大域的認識 | `thm:classical-net-unique-completion`。剛性からSL2作用を持ち上げ、五次元表現の全候補を尽くして、古典第一関係のAS completionが古典型だけであると証明。 |
 | Jordanian境界の半安定部分 | `thm:jordanian-sl-two-orbits`, `thm:jordanian-semistable-boundary`。特殊線型群の103次元閉包はJordanian103次元軌道と古典101次元閉軌道の二つだけ。横断曲面は正規conic錐。GL閉包の半安定部分も古典・非零Jordanianの二種類で、全点が左右noetherian AS。不安定AS境界の有無は未解決。 |
 | 行列式とBezoutianの正確な比較 | `prop:determinant-bezout-transform`, `cor:determinant-integrability-test`。det微分は非零scalarを除き `(1−ΔL/24)B`。三既約成分の倍率は `(1,1/4,−1/6)`。逆補正後のbivectorの階数2からGrassmann方向とpencilを復元する。これは古典点の一次方向の認識で、大域構成ではない。 |
+| AS条件の正確なSerre認識 | `thm:v5-as-serre-recognition`。標準AS性は39次元threadの3-representation-infiniteness、78次元higher zigzag代数のKoszul性、4-preprojective代数のbimodule4-CY性と同値。Noetherian性は別。 |
+| 有限行列による可算個の開条件 | `prop:first-serre-rank-test`, `prop:as-countable-open-tests`。AS locusはinverse Serre複体の反復から作る減少開集合列U_mの共通部分。第一段の項次元は `(179,1608,3230,2898)`、階数条件は `(179,1429,1801)`。有限段階での安定化は未証明。 |
+| 二次PBW方針の不可能性 | `prop:no-quadratic-pbw`。隣接矢のどの基底・admissible path orderについても、標準threadとそのFrobenius双対は二次Gröbner基底を持たない。合計5・10の三つ組の内積が7にならないことから証明。高次Gröbner基底や別filtrationは排除しない。 |
 
 一般理論自体は既知。具体的適用・係数表示・Jacobiスキームの構造・AS族と成分・圏の不変量の先行性は未確認。
 本文の証明を論理点検し、主要有限行列を有理数で検算した。形式証明器は使用していない。
@@ -60,12 +63,18 @@ Jordanian成分の半安定部分は古典・非零Jordanianの二軌道に分�
 
 ### P1：有限incidence上で全AS/noetherian locusを認識する
 
-`sec:global-recognition` の二net表示を入力とし、rank18と支持条件、
-次数3/4/5のquadraticity条件を満たす全候補に対し、Koszul・左右noetherian性の
-有効な必要十分条件を求める。39次元thread自体のKoszul性はincidence全体で自動なので、
-無限helixまたはFrobenius双対の全次数を制御する条件が必要である。
-`scripts/check_global_recognition.py` の26変数消去と23残式を出発点とし、
-PBW・filtration・幾何学的復元によって有限に認識できる開部分をまず記述する。
+`sec:as-recognition` の同値定理により、二netのrank18と支持条件から得る
+39次元thread Bに対し、全inverse Serre反復 `F^mB` の次数零への集中を判定すればよい。
+対応する78次元Frobenius代数は `Triv4(B!)`、折り畳んだ代数は `Π4(B)` である。
+数値型の正のrankベクトル `(1,2,3,1)` は3-representation-finiteを排除するため、
+3-hereditaryまで示せれば3-RIになる。ただし3-hereditaryも全反復の条件である。
+`scripts/check_serre_recognition.py` の第一段を入力として、第二段以降の
+有限行列条件U_mを構成し、何段階で全反復を制御できるかを調べる。
+可算共通部分の表示は証明済みだが、有限段階での安定化は未解決である。
+二次Gröbner/PBWによる有限証明書はこの数値型では存在しないことが分かった。
+従ってこの方法を候補から外し、Serre複体、三次以上のGröbner基底、
+古典代数を随伴次数付きに持つfiltration、幾何学的復元を使う。
+左右noetherian性はΠ4(B)の別の条件として認識する。元の完全分類目標は維持する。
 局所基底・一般繊維・非常に一般の複素点での存在は証明済みだが、
 一つのZariski開集合上の全点の正則性は別の課題として残す。
 
@@ -93,20 +102,13 @@ Jordanian開軌道の閉包の半安定部分は二軌道に分類済みなの�
 indexed同型、trace、Zhang twist、thread/helix mutation、Abel圏同値、導来同値を区別して比較する。
 Euler degree40から標準AS表示を認識する内在的問題も残す。
 
-### P4：頂点に残る有限長nilradicalを決定する
-
-Jacobi idealの全radical・最小生成元・nilradicalの台・被約二成分の交差は証明済み。
-残るのは有限長加群 `N=radical(I)/I` の全Hilbert関数・全長・正確な冪零指数と、
-頂点のembedded primary componentである。`scripts/check_jacobi_scheme.py` の
-次数3と4の厳密な証明書から、高次の乗法と消滅次数の有限な上界を求める。
-`N^2≠0` が既に分かっているので、二乗零厚化として扱わない。
-
-### P5：先行性と公表価値の確定
+### P4：先行性と公表価値の確定
 
 Loginov–Orlov `arXiv:2609.39766` の一次本文は未確認。
 degree40の具体的な構成・分類の範囲を照合する。abstractは証明の入力にしない。
 既知formalityの適用による形式分類自体、三つのtransvectant表示、Jacobiスキームのradicalと頂点の冪零構造、
-実際のAS成分・一般Grassmann型のHH、Jordanian標準helix族、二netの復元と消去の
+実際のAS成分・一般Grassmann型のHH、Jordanian半安定境界、全completionの有限性と古典netの一意性、
+det/Bezout補正、AS/3-RI認識、二netの復元と消去の
 先行性を調べ、公表の中心を確定する。
 
 ## 4. 正本と他研究との関係
@@ -114,7 +116,7 @@ degree40の具体的な構成・分類の範囲を照合する。abstractは証�
 - [主原稿](papers/nc-v5.tex)：日本語LuaLaTeX、本文を `papers/sections/` に分割、著者欄空白。
 - [研究ノート](notes/research_notes.md)：論文外の着想・障害・具体的再開手順。
 - [文献確認](notes/literature.md)、[formalityの出典](notes/formality_sources.md)、[BibTeX](papers/references.bib)：定理・仮定・確認範囲。
-- [再現手順](docs/reproduction.md)、`scripts/`：外部データなしで主要有限計算を生成。既存六本に加え、`check_global_recognition.py` が二net・completionを、`check_jacobi_scheme.py` がradicalとnilradicalの有限証明書を検算する。
+- [再現手順](docs/reproduction.md)、`scripts/`：外部データなしで主要有限計算を生成。二net、固定第一関係のcompletion、det/Bezout比較、第一Serre反復、Jacobiのradicalと全nilradicalの証明書を含む。各スクリプトの役割と限界は再現手順の表を参照する。
 - 全体入口は [research-hub](https://github.com/uedakazushi/research-hub)。この研究の保存後に要約を更新する。
 - `nc-mukai-umemura` はdegree22、`nc-p3` はdegree64の別の型。方法は比較できるが、他repoの未公表定理を現行証明の入力にしない。次数1・2の `nc-del-pezzo`、次数3・4の研究とは対象・正本を分ける。
 

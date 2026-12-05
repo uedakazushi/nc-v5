@@ -119,7 +119,7 @@ Corollary `cor:formal-hull-nonreduced` では、自然 Jacobi ring の原点の�
 
 Corollary `cor:first-order-integrability` は、一次類が二次の延長を持つことと、Poisson であることと、ある全次数形式変形を持つこととの同値を述べる。任意の既存高次 truncation が延長可能という強い主張ではない。
 
-自然Jacobi schemeの全radicalとnilradicalの台については `jacobi_scheme.tex` で決定した。射影化はスキームとして滑らかな `Gr(2,7) ⊔ C`、`I^sat=sqrt(I)`、nilradicalは頂点に台を持つ有限長加群である。radicalの最小生成元は二次30個・三次3個、二つの被約錐の交差は長さ4である。nilradicalは二次7次元・三次105次元、二乗は非零であり、その全長と正確な冪零指数は未決である。これらは形式baseの非被約情報を保持するための結果である。
+自然Jacobi schemeの全radicalと頂点のnilradicalは `jacobi_scheme.tex` で決定した。射影化はスキームとして滑らかな `Gr(2,7) ⊔ C`、`I^sat=sqrt(I)`、nilradicalは頂点に台を持つ有限長加群である。radicalの最小生成元は二次30個・三次3個、二つの被約錐の交差は長さ4。nilradicalのHilbert級数は `7t²+105t³+265t⁴+8t⁵`、長さ385、正確な冪零指数3である。primary分解は `I=JG∩JC∩(I+m⁶)`。有限有理数証明書と全radicalの次数2/3生成を合わせて全高次の消滅を保証する。これらは形式baseの非被約情報を保持するための結果である。
 
 個別のJordanian族は `jordanian.tex` で有限和の積として構成し、**全複素繊維**のAS/Koszul/noetherian性を別に直接証明している。これは大域formalityだけから得た結論ではない。同族の添字付き同型類は第一関係のdetで判定する。実際のHH次元 `(1,1,0,4)`、AS点・Grothendieck tails圏の形式剛性、無標識qgr・導来圏の古典V5との非同値は `jordanian_invariants.tex` と `tails.tex` による。一般Grassmann側の実際の複素繊維は次節の別の議論で扱う。
 
@@ -153,7 +153,7 @@ Corollary `cor:first-order-integrability` は、一次類が二次の延長を�
 
 formality による Jacobi miniversal base の同定は存在定理である。任意に選んだ determinant 座標で全次数の定義式がそのまま公開された23 Jacobi 式になる、という具体的な座標同一性までは主張しない。
 
-二つのnetへの大域還元は `global_recognition.tex` の `thm:global-pair-classification` が与える。五次元Rと十次元Sの七次元overlapから第四因子を復元し、標準AS代数の添字付き同型類を有限threadの同型類で決定する。二つの5次正方netの150係数と `rank(ΣM_j⊗N_j)=18` による有限incidenceで表せるが、全incidence点がASであるとは証明していない。古典・Jordanian点でのcompletionの局所一意性は有限行列のkernel計算と形式的陰関数定理による。
+二つのnetへの大域還元は `global_recognition.tex` の `thm:global-pair-classification` が与える。五次元Rと十次元Sの七次元overlapから第四因子を復元し、標準AS代数の添字付き同型類を有限threadの同型類で決定する。二つの5次正方netの150係数と `rank(ΣM_j⊗N_j)=18` による有限incidenceで表せる。`completion_classification.tex` は任意のAS completionの剛性と固定第一netの有限性、古典第一netの大域一意性を示す。`as_recognition.tex` はAS性をthreadの3-RI性と同定し、可算個の有限行列の開条件に翻訳する。全incidence点がASであることや、有限段階での判定可能性は結論していない。
 
 ## 7. 今後の一次資料・先行性確認
 

@@ -161,7 +161,7 @@ Tonny A. Springer, *Linear Algebraic Groups*, second edition, Progress in Mathem
 
 Theorem `thm:jacobi-full-radical` は **Jの最小生成元を二次30個・三次3個**と決定する。公開Jacobi23式に七つの二次式と三つの三次式を加える明示表示を本文に置く。高次の新しい生成元が不要であることはconic上の五つの二次単項式のsyzygy presentationから証明し、残る有限線形代数を `scripts/check_jacobi_scheme.py` に収録する。単なる有限次数のrank観察を全radicalの決定と呼んでいるのではない。
 
-同節は `dim(J/I)_2=7`, `dim(J/I)_3=105`, `(J/I)^2≠0` も示す。冪零指数は少なくとも3である。**未決なのはnilradicalの全長・正確な冪零指数・頂点のprimary idealの具体形**であり、全radicalや台は現行稿では解決済みである。これらの具体的帰結と表示の新規性は未確認である。
+同節はnilradicalの全Hilbert級数 `7t²+105t³+265t⁴+8t⁵`、長さ385、正確な冪零指数3を示す。primary分解は `I=JG∩JC∩(I+m⁶)`。次数6でIとJが一致することを有限有理数証明書で示し、radicalの次数2/3生成から全高次へ進める。全Gröbner基底を列挙したとの主張ではない。これらの具体的帰結と表示の新規性は未確認である。
 
 ## 5. 全 Artin tensor/AS 比較と形式 Poisson 分類
 
@@ -263,7 +263,7 @@ Ivan V. Losev, *The Kempf–Ness theorem and invariant theory*, preprint (2006),
 
 **一次本文確認済み**：Theorem 4（Kempf–Nessの閉軌道判定）と§2の証明、Theorem 1（Matsushima判定）。本稿は古典tensorの各部分contractionがscalarとなることからmoment map零を確認する。横断曲面の正規性・Hartogs延長と一次元SL2安定化群の分類からconic錐を同定する。原Kempf–Ness論文の本文を直接確認したとの主張はせず、ここでは証明があるLosevを引用する。GL閉包の不安定部分のAS性は未解決である。
 
-## 8. 全 noetherian AS 型の tails と導来同値
+## 8. AS 型の thread・tails・completion と高次 preprojective 代数
 
 Efimov–Lunts–Orlov, *Deformation theory of objects in homotopy and derived categories III: abelian categories*, Advances in Mathematics **226** (2011), no.5,3857–3911, DOI [10.1016/j.aim.2010.11.003](https://doi.org/10.1016/j.aim.2010.11.003), [arXiv:math/0702840v3](https://arxiv.org/abs/math/0702840) を一次本文で確認した。
 
@@ -275,6 +275,26 @@ Efimov–Lunts–Orlov, *Deformation theory of objects in homotopy and derived c
 
 主稿 `tails.tex` はこの一般定理を全ての標準型 `A_5^noeth` へ適用する。
 ASのExt^0,1消滅から `Aij=Hom_qgr(Ei,Ej)` の飽和性も直接証明し、標準tailsを保つ圏同値とindexed同型の存在を同値にした。無標識分類全体の完成は意味しない。
+
+### 固定第一関係の completion と古典型の認識
+
+`completion_classification.tex` ではELOのDefinition 8.5とTheorem 8.13からgeometric helixを得て、射影三角形 `P→E3→E_{−1}[3]` により三対象への接合加群Mの自己Ext次元 `(1,0,23)` を計算する。Noetherian性は仮定しない。表現schemeの開軌道として固定第一関係のAS completionの有限性を導く。古典第一関係では剛性とbrick条件からSL2作用を持ち上げ、全ての五次元表現候補を調べて一意性を示す。これらの具体的帰結の先行性は未確認。
+
+### Herschend–Iyama–Oppermann：3-RI と Calabi–Yau 認識
+
+Martin Herschend, Osamu Iyama, Steffen Oppermann, *n-representation infinite algebras*, Advances in Mathematics **252** (2014), 292–342. DOI [10.1016/j.aim.2013.09.023](https://doi.org/10.1016/j.aim.2013.09.023), [arXiv:1205.1272](https://arxiv.org/abs/1205.1272)。引用キー：`HerschendIyamaOppermann2014`。
+
+**一次本文確認済み**：Proposition 2.6、Definition 2.7、Propositions 2.9・3.3、Theorem 3.4、§4.2、Definition 4.33、Theorem 4.35（番号はpreprint）。perfect field上のn-representation-infinite代数と、Gorenstein parameter1のgraded bimodule(n+1)-Calabi–Yau代数の対応。本稿ではC上でn=3、threadのglobal dimension3を確認して適用する。parameter1はpreprojectiveのtensor grading、AS parameter4は全矢を一次とするtotal gradingに対する値である。Noetherian性はこの一般対応の結論に含めない。正の数値rankベクトルから3-RFを排除し、dichotomyを適用するとAS性は3-hereditaryにも同値となるが、この条件も全Serre反復を含む。
+
+### Grant–Iyama と Grant：二次表示、Koszul 性、higher zigzag
+
+Joseph Grant, Osamu Iyama, *Higher preprojective algebras, Koszul algebras, and superpotentials*, Compositio Mathematica **156** (2020), no. 12, 2588–2627. DOI [10.1112/S0010437X20007538](https://doi.org/10.1112/S0010437X20007538), [arXiv:1902.07878v3](https://arxiv.org/abs/1902.07878v3)。引用キー：`GrantIyama2020`。
+
+**一次本文確認済み**：Theorem 2.7のKoszul bimodule resolution、Proposition 3.12のpreprojective二次表示、Theorem 4.21(a)のd-RIの場合のKoszul性、Definition 5.1の符号付きtrivial extension、Theorem 5.2の二次双対との比較。5.2(b)(c)のsocle条件は一般には自動でない。本稿ではincidenceの支持条件から `soc_{E^e}(E)=E3` を確認して適用し、次数符号はinner automorphismにより消す。
+
+Joseph Grant, *Higher zigzag algebras*, Documenta Mathematica **24** (2019), 749–814. DOI [10.25537/dm.2019v24.749-814](https://doi.org/10.25537/dm.2019v24.749-814), [arXiv:1711.00794v3](https://arxiv.org/abs/1711.00794v3)。引用キー：`Grant2019Zigzag`。Koszul双対のtwisted trivial extensionとしての一般構成を参照する。比較の定理と符号規約の直接の入力は上記Grant–Iyamaである。
+
+`as_recognition.tex` では、39次元threadの3-RI性、78次元higher zigzag代数のKoszul性、標準AS性の同値を具体化する。最初のinverse Serre複体の項次元 `(179,1608,3230,2898)` と階数条件 `(179,1429,1801)` を明示し、全反復を有限行列の可算個の開条件として表す。有限回だけで十分という上界は得ていない。別に、標準数値型では二次PBW基底が存在しないことを単語の有限計数から直接証明する。一般のKoszul性とPBW性を同一視せず、高次Gröbner・別filtrationは残す。この具体的障害の先行性は未確認。
 
 ## 9. 局所 AS 族・有限 jet 近似・実際の複素繊維
 
@@ -330,6 +350,6 @@ Konstantin Loginov, Dmitri Orlov, *Non-commutative Fano varieties and three-dime
 
 **一次 arXiv の abstract のみ確認**。抄録は geometric helices の Euler 行列を Euler degree `22,40,54,64,72` の5 mutation classes に分類し、40を V5 に対応させる。2026-12-05の再確認でもPDF/HTMLの直接取得に成功しなかったため、本文の定理・仮定や V5 の非可換族の構成は未確認である。二次サイトの内容要約を数学的根拠に採用しない。本文を取得し、数値型の分類と AS-regular algebra の乗法の分類との重複を最優先で照合する。
 
-先行性の確認では、(i) V5型AS-regular Z-algebraの大域分類、(ii) tensorと二つのnetによる復元・completionの局所一意性、(iii) 自然Jacobi idealの全radical・射影化・有限長nilradical・成分交差、(iv) 全Artin tensor/AS/Poisson比較、(v) 第一関係netのquintic局所座標、(vi) Jordanian族とその剛性、(vii) 局所AS族・有限jet近似・very generalな実際の複素AS、(viii) 113/104次元成分と一般Grassmann型のHHを対象とする。指定した全形式級数の代数化、共通の有限型開集合上の全繊維のAS性、古典を通らない成分、全軌道と無標識分類は未解決である。
+先行性の確認では、V5型AS-regular Z-algebraの大域分類、二netによる復元と全completionの有限性・古典netの一意性、自然Jacobi idealの全radical・射影化・長さ385のnilradicalとprimary分解、全Artin tensor/AS/Poisson比較、det/Bezout補正、Jordanian族・剛性・半安定境界、局所AS族と実際の複素AS、113/104次元成分と一般HH、具体的なAS/3-RI認識を対象とする。一般理論自体は既知である。指定した全形式級数の代数化、有限回の判定、古典を通らない成分、不安定なAS境界、無標識の全分類は未解決である。
 
 標準古典モデルの構成、full very strong 性、AS/Koszul/noetherian 性、qgr 再構成、De Deken–Lowen の比較と大域 formality を V5 へ適用する部分は、既知一般理論に基づく。Poisson の被約分類と Jordanian 公式も既知であり、これらを新規の大域分類と呼ばない。主稿に加えた具体的な比較・座標・正則性の証明が既出でないことはまだ確認していない。今回の検索で smooth V5 型 AS-regular Z-algebra の大域分類定理を一次本文で確認できていないことは、そのような先行研究の不存在を意味しない。

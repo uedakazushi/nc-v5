@@ -1,0 +1,348 @@
+% !TeX root = ../nc-v5.tex
+\section{高次 preprojective 代数による AS 認識}
+\label{sec:as-recognition}
+
+有限 incidence $\mathcal I$ の点 $(R,S)$ に対応する thread を $B=B_{R,S}$ とする．
+命題~\ref{prop:incidence-thread-koszul} により，$B$ は常に $39$ 次元の
+Koszul 代数で，大域次元は $3$ である．本節では，これを無限 AS 代数へ
+延長できる条件を，$B$ の inverse Serre 関手の反復に正確に移す．
+対応に用いる一般理論は \cite{ELOIII,HerschendIyamaOppermann2014,GrantIyama2020}
+による．ここで新たに確認するのは，二つの net，$78$ 次元の Frobenius 代数，
+$4$-preprojective 代数の表示が本標準型で一致することと，認識条件の具体的な
+有限段階である．全ての反復を有限回へ置き換える定理はまだ得られていない．
+
+\subsection{有限 Frobenius 代数は higher zigzag 代数である}
+
+$S_0=\kk^4$ とし，ここだけ矢を反転する通常の二次双対を
+$E=B^!_{\mathrm{cat}}$ と書く．その次数別次元は
+\[
+ (\dim E_0,\dim E_1,\dim E_2,\dim E_3)=(4,13,15,7).
+\]
+三次成分は $K^*$，二次成分は $R^*\oplus S^*$ である．
+\cite[Definition 5.1]{GrantIyama2020} の $4$-trivial extension を
+\begin{equation}\label{eq:v5-higher-zigzag}
+ Z_B=\operatorname{Triv}_4(E)=E\oplus E^*(-4),\qquad
+ (a,f)(b,g)=(ab,ag+(-1)^{|b|}fb)
+\end{equation}
+と置く．これは \cite{Grant2019Zigzag} の意味の higher zigzag 代数である．
+次数シフトは $(E^*(-4))_r=(E_{4-r})^*$ という規約を用いる．
+
+\begin{proposition}\label{prop:v5-zigzag-identification}
+任意の $(R,S)\in\mathcal I$ に対し，$E$ の bimodule socle は $E_3$ に等しい．
+$Z_B$ は次数一で生成され，その次数別次元は
+\[
+ (4,20,30,20,4),\qquad \dim Z_B=78
+\]
+である．矢の向きを反転し，四周期を展開した $\mathbb Z$-代数は
+$D(w_{R,S})$ と同型である．従って $D(w_{R,S})$ の二次性と Koszul 性は，
+それぞれ $Z_B$ の二次性と Koszul 性に同値である．
+\end{proposition}
+\begin{proof}
+全射 $K\otimes V_2^*\to R$ の双対は，$R^*$ の非零元が右側への積によって
+$K^*$ の非零元を与えることを意味する．$V_0^*\otimes K\to S$ の全射性も
+$S^*$ に対して同じことをいう．$K$ の三つの因子での支持条件により，
+各一次成分の非零元も，残りの矢との積で $K^*$ の非零元を与える．
+従って次数二以下に bimodule socle はなく，最上次数三が socle 全体である．
+双対を取ると，$E^*$ は bimodule として $(E_3)^*$ で生成される．
+これが $Z_B$ の一次生成を示す．次数別次元は直ちに従う．
+
+符号の扱いも明記する．$u=\sum_{i=0}^3(-1)^i e_i$ とすると，
+$E$ の次数符号自己同型は $b\mapsto ubu^{-1}$ である．従って
+$(a,f)\mapsto(a,fu)$ により，式~\eqref{eq:v5-higher-zigzag} は
+同じ次数シフトを持つ通常の trivial extension に同型となる．
+通常の trivial extension の trace は $(a,f)\mapsto f(1)$ であり，
+完全な積 pairing を与える．矢を反転した後，最初の三つの矢の積と
+最後の矢 $k\in K$ の trace は，$K$ の包含
+$K\hookrightarrow V_0\otimes V_1\otimes V_2$ との evaluation である．
+これは正確に coevaluation テンソル $w_{R,S}$ である．
+次数一で生成された Frobenius 代数の trace の根基による表示から，
+その展開は $D(w_{R,S})$ となる．符号付き表示では頂点ごとの trace が
+非零 scalar 倍になるだけであり，添字付き代数の同型類を変えない．
+\end{proof}
+
+\subsection{四つの関係空間と preprojective 表示の一致}
+
+$\mathbb D B=\Hom_{\kk}(B,\kk)$ と書き，
+\[
+ \Pi_4(B)=T_B\Ext_B^3(\mathbb D B,B)
+\]
+を $4$-preprojective 代数とする．この式の tensor 次数では
+$(\Pi_4(B))_0=B$ である．他方，$B$ の元の矢三組と，新たに加わる
+$K^*$ の七本の矢を全て次数一とする total grading も用いる．
+元の内部次数を $j$，tensor 次数を $m$ とすれば total degree は $4m+j$ である．
+新しい矢は内部次数 $-3$，tensor 次数 $1$ を持つので total degree は $1$ となる．
+二つの grading を混同しない．
+
+\begin{proposition}\label{prop:v5-preprojective-presentation}
+任意の $(R,S)\in\mathcal I$ に対し，$\Pi_4(B)$ は total grading について
+二次代数であり，四頂点を循環する矢空間は
+$(V_0,V_1,V_2,K^*)$，二次関係空間は $w_{R,S}$ の四つの隣接 contraction
+の像である．特に関係数は $(5,10,5,10)$ である．
+通常の二次双対から $Z_B$ への自然な全射
+\[
+ \Pi_4(B)^!_{\mathrm{cat}}\longrightarrow Z_B
+\]
+は次数二まで同型である．この全射が同型であるための必要十分条件は
+$(R,S)\in\mathcal I^{\mathrm{quad}}$ である．
+\end{proposition}
+\begin{proof}
+$B$ の Koszul bimodule resolution は三次の $K$ で終わる．
+その双対の最後の微分から
+\cite[Proposition 3.12]{GrantIyama2020} は，$\Pi_4(B)$ の矢空間を
+元の矢と $K^*$，関係を元の $R,S$ とこの双対微分の像で与える．
+命題~\ref{prop:v5-zigzag-identification} の socle 条件と
+\cite[Theorem 5.2]{GrantIyama2020} により，表示した全射は次数二まで同型である．
+従って二次関係は $Z_B$，すなわち $D(w_{R,S})$ の二次成分を双対化したものに
+一致する．これが四つの contraction の像である．
+同定には周期を横切る trace の符号が現れるが，前命題の頂点 scalar により
+吸収され，関係の部分空間は変わらない．
+
+$\Pi_4(B)^!_{\mathrm{cat}}$ は二次代数である．次数二まで同型なこの全射が
+同型になる条件は，$Z_B$ 自体が二次であることであり，前命題と
+命題~\ref{prop:quadratic-finite-test} により主張と同値である．
+\end{proof}
+
+\subsection{AS 条件の正確な Serre 判定}
+
+$\mathcal D=D^b(\operatorname{mod}\!\text{-}B)$ の Serre 関手を $\nu$ とする．
+右加群の規約では $\nu=-\otimes_B^{\mathbf L}\mathbb D B$ である．
+\[
+ \nu_3=\nu[-3],\qquad F=\nu_3^{-1}=\nu^{-1}[3]
+\]
+と置く．$B$ が $3$-representation-infinite であるとは，全ての $m\geq0$ に
+対して $F^mB$ が次数零に集中することである
+\cite[Definition 2.7, Proposition 2.9]{HerschendIyamaOppermann2014}．
+
+\begin{theorem}\label{thm:v5-as-serre-recognition}
+$(R,S)\in\mathcal I$ に対して，次の条件は同値である．
+\begin{enumerate}
+\item $(R,S)\in\mathcal I^{\mathrm{AS}}$．
+\item $B_{R,S}$ は $3$-representation-infinite である．
+\item $B$ の四つの標準 projective が生成する helix は geometric である．
+\item $78$ 次元の代数 $Z_B$ は Koszul である．
+\item $\Pi_4(B)$ は tensor grading に関して Gorenstein parameter $1$ の
+      bimodule $4$-Calabi--Yau 代数である．
+\end{enumerate}
+これらの条件の下で，$\Pi_4(B)$ の total grading を四周期に展開すると，
+pair $(R,S)$ に対応する標準型 AS $\mathbb Z$-代数を得る．
+さらに，この AS $\mathbb Z$-代数が左右 noetherian であることと
+$\Pi_4(B)$ が左右 noetherian であることは同値である．
+\end{theorem}
+\begin{proof}
+標準 projective を $P_0,\ldots,P_3$ とする．これは full strong exceptional
+collection である．その helix は Serre 関手による部分周期性
+\[
+ E_{4m+i}=F^mP_i\qquad(0\leq i\leq3)
+\]
+を満たす \cite[Definition 8.5 の直後]{ELOIII}．
+$F^mB$ が加群ならば，projective 性により
+$\Hom^q(P_i,F^mP_j)=0$ for $q\ne0$ である．任意の前向きの helix の二対象は
+同じ $F$ の冪を作用させることでこの形，または初めの四対象に移るので，
+helix は geometric である．逆に geometric 性は，全ての $m\geq1$ について
+$\Hom^q(B,F^mB)=0$ for $q\ne0$ を与え，$B$ が生成射影であることから
+$F^mB$ は加群となる．従って第二，第三条件は同値である．
+
+geometric helix の全 Hom の $\mathbb Z$-代数は
+\cite[Theorem 8.11]{ELOIII} により Koszul，co-Koszul，大域次元 $4$ である．
+$3$-representation-infinite の場合，$\Pi_4(B)$ は
+\[
+ \bigoplus_{m\geq0}\Hom_{\mathcal D}(B,F^mB)
+\]
+という orbit algebra であり，積は $F$ と合成で与えられる
+\cite[Section 4.2]{HerschendIyamaOppermann2014}．
+この代数の total grading の展開が上の helix 代数である．
+命題~\ref{prop:v5-preprojective-presentation} が矢数と関係数を同定するので，
+これは標準型 $\mathfrak A_5$ に属する．
+逆に標準型 AS 代数は \cite[Theorems 8.13--8.14, Proposition 8.21]{ELOIII} に
+よりその thread の projective helix を回収する．これで第一から第三条件の
+同値を得る．第四条件との同値は命題~\ref{prop:v5-zigzag-identification} と
+命題~\ref{prop:tensor-reduction} による．第五条件との同値は
+\cite[Theorem 4.35]{HerschendIyamaOppermann2014} である．
+また \cite[Theorem 4.21(a)]{GrantIyama2020} はこの場合の $\Pi_4(B)$ の
+total grading に関する Koszul 性を独立に与える．
+
+最後に，四周期の展開で，有限生成な標準 projective の graded submodule
+は折り畳んだ代数の対応する projective の graded submodule に一致する．
+一般の graded 右 $\Pi_4(B)$-加群は，次数と頂点の和の四つの剰余類で直和分解する．
+実際，$e_{i+1}(\Pi_4(B))_1e_i$ の右作用は $(d,i+1)$ を $(d+1,i)$ へ送る．
+従って展開の左右 noetherian 性は，$\Pi_4(B)$ の左右 graded noetherian 性と
+同値である．非負次数代数では graded noetherian 性から通常の noetherian 性も
+従う：任意の ideal の最高次数からなる graded ideal の有限生成元を持ち上げ，
+次数について降下すればよい．逆向きは明らかである．
+\end{proof}
+
+この定理での Calabi--Yau parameter $1$ は tensor grading に対する値であり，
+元の AS $\mathbb Z$-代数の parameter は $4$ である．また，第五条件には
+noetherian 性を含めない．これを加えることは非可換三様体の定義に必要な
+独立の認識問題である．
+
+\begin{proposition}[数値型による有限表現型の排除]
+\label{prop:no-three-representation-finite}
+$\mathcal I$ のいずれの thread $B$ も $3$-representation-finite ではない．
+従ってこの incidence では，標準型 AS 条件は $B$ が $3$-hereditary であることに
+同値である．ここで $3$-hereditary 条件も，全ての $m\geq0$ について
+\[
+ H^q(F^mB)=0\qquad(q\notin3\mathbb Z)
+\]
+を要求する条件であり，一回の Serre 反復だけの条件ではない．
+\end{proposition}
+\begin{proof}
+標準 projective の類を $K_0(B)$ の基底とし，その Euler 行列を
+$G=(\dim B_{ij})_{0\leq i,j\leq3}$ とする．Serre 関手と $F$ の行列は
+それぞれ
+\[
+ S_G=G^{-1}G^t,\qquad T_G=-(G^t)^{-1}G
+\]
+である．$r=(1,2,3,1)^t$ に対して直接計算すると
+\[
+ r^tT_G=r^t,\qquad r^tS_G=-r^t.
+\]
+従って数値汎関数 $\rho(x)=r^tx$ は $F^mP_i$ 上では $r_i>0$，
+任意の indecomposable injective $\nu P_j$ 上では $-r_j<0$ となる．
+このため $F^mP_i$ は，どの $m\geq0$ でも injective に同型になれない．
+\cite[Proposition 2.6]{HerschendIyamaOppermann2014} によれば，
+$3$-representation-finite ならば各 indecomposable projective がある反復で
+injective になるので，これは不可能である．
+$B$ は連結であり，\cite[Proposition 3.3, Theorem 3.4]{HerschendIyamaOppermann2014}
+の $3$-hereditary の dichotomy と
+定理~\ref{thm:v5-as-serre-recognition} が残りの主張を与える．
+\end{proof}
+
+この排除は Euler 行列だけで得られるが，$3$-hereditariness 自体の証明にはならない．
+Serre 反復の数値的な増大や Coxeter 行列の unipotence から，異なる cohomology
+次数の寄与の相殺がないことまでは結論できない．
+
+\subsection{最初の有限行列判定と可算個の開条件}
+
+inverse Serre bimodule を
+\[
+ \Theta_B=\mathbf R\Hom_{B^e}(B,B^e)[3]
+\]
+と書く．これは $F$ を tensor 積で実現する．
+$B$ の Koszul bimodule resolution の双対は，shift 前には次の四項を持つ：
+\begin{equation}\label{eq:first-serre-complex}
+ C^0\longrightarrow C^1\longrightarrow C^2\longrightarrow C^3,
+ \qquad(\dim C^0,\dim C^1,\dim C^2,\dim C^3)
+       =(179,1608,3230,2898).
+\end{equation}
+これらは有限 Hochschild cochain の項とは異なる．
+
+\begin{proposition}\label{prop:first-serre-rank-test}
+$F B$ が次数零に集中することは，式~\eqref{eq:first-serre-complex} の三つの
+微分の階数が $(179,1429,1801)$ となることに同値である．
+この場合 $\dim\Ext_B^3(\mathbb D B,B)=1097$ であり，各 corner の次元は
+\begin{equation}\label{eq:first-serre-hilbert}
+ \bigl(\dim e_j\Ext_B^3(\mathbb D B,B)e_i\bigr)_{i,j}
+ =-G(G^t)^{-1}G
+ =\begin{pmatrix}
+ 23&70&120&54\\25&83&146&70\\30&103&183&90\\7&25&45&23
+ \end{pmatrix},\quad
+ G=\begin{pmatrix}1&5&10&7\\0&1&3&5\\0&0&1&5\\0&0&0&1\end{pmatrix}.
+\end{equation}
+全ての AS 点はこの有限階数条件を満たす．
+\end{proposition}
+\begin{proof}
+$K_0=S_0$，$K_1=V_0\oplus V_1\oplus V_2$，$K_2=R\oplus S$，$K_3=K$
+とする．$B$ は Koszul なので，$B\otimes_{S_0}K_p\otimes_{S_0}B$ からなる
+複体が bimodule resolution である
+\cite[Theorem 2.7]{GrantIyama2020}．$G$ の行和は $(23,9,6,1)$，列和は
+$(1,6,14,18)$ である．双対の $K_p(i,j)^*$ の寄与は
+$\dim K_p(i,j)$ と第 $i$ 行和，第 $j$ 列和の積なので，四つの次元を得る．
+shift 前の最初の三箇所での完全性は，表示した三階数と同値である．
+最後の cokernel の次元は $2898-1801=1097$ となる．
+各 corner の交代和，または $K_0(B)$ 上の $F$ の行列
+$-(G^t)^{-1}G$ を用いると式~\eqref{eq:first-serre-hilbert} を得る．
+\end{proof}
+
+\texttt{scripts/check\_serre\_recognition.py} は $R,S$ の有理数行列から
+この双対 Koszul 複体を $16$ 個の corner に分けて構成する．
+微分の分母を払った整数行列で複体条件を確認し，素数 $1000003$ での
+階数下界と複体条件からの上界が一致することにより，有理数上の階数を厳密に証明する．
+古典点と Jordanian $t=1$ では，上の三階数と $16$ 個の cokernel 次元を確認する．
+この計算が直接確認するのは最初の Serre 反復だけであり，両点の AS 性の
+証明そのものは幾何学的構成と twist の結果による．
+
+\begin{proposition}\label{prop:as-countable-open-tests}
+有限 incidence $\mathcal I$ 上には，明示的な有限行列の階数で定まる
+減少する Zariski 開部分集合 $U_1\supset U_2\supset\cdots$ があり，
+幾何学的点の集合として
+\[
+ \mathcal I^{\mathrm{AS}}=\bigcap_{m\geq1}U_m
+\]
+となる．$U_1$ は命題~\ref{prop:first-serre-rank-test} の条件である．
+\end{proposition}
+\begin{proof}
+incidence 上の $B$ と全ての $K_p$ は有限階数のベクトル束である．
+Koszul bimodule resolution の双対を局所的に作ると，$\Theta_B$ は
+両側で projective な項からなる，次数 $-3$ から $0$ の有限複体で表される．
+従って $\Theta_B^{\otimes_B m}$ は derived tensor 積を計算し，その各項は
+基底上有限階数のベクトル束である．構成は任意の幾何学的点への基底変換と可換で，
+ファイバーは $F^mB$ を計算する．
+$U_m$ を $1\leq\ell\leq m$ の全てについて，この複体の負次数の cohomology が
+消える点の集合とする．有限ベクトル束複体の各 cohomology のファイバー次元は
+上半連続なので $U_m$ は開であり，固定した $m$ では有限個の行列だけを要する．
+定理~\ref{thm:v5-as-serre-recognition} が表示した共通部分との一致を与える．
+\end{proof}
+
+ここから $U_m$ の有限段階での安定化は従わない．すなわち最初の Serre 反復，
+有限個の Hilbert 次元，または有限 thread 自体の Koszul 性の確認を，
+全反復の消滅と置き換えてはならない．この共通部分を有限の認識条件へ縮めることと，
+その上で $\Pi_4(B)$ の noetherian 性を判定することが残る．
+第一 net を固定した completion が全 AS 点で剛的かつ有限個であるという
+定理~\ref{thm:fixed-net-finite-completions} は，この反復条件とは別の
+有限化を与える．
+
+\subsection{二次 PBW 判定を使えないことの数値的証明}
+
+\begin{proposition}\label{prop:no-quadratic-pbw}
+任意の $(R,S)\in\mathcal I$ に対し，有限 thread $B_{R,S}$ は，
+隣接する矢空間 $V_0,V_1,V_2$ のどの基底と admissible な path order を選んでも，
+二次 Gröbner basis，すなわちその基底に関する quadratic PBW basis を持たない．
+従って標準型 AS $\mathbb Z$-代数も，この意味の quadratic PBW basis を持たない．
+同じことは $D(w_{R,S})$ に対しても成立する．
+\end{proposition}
+\begin{proof}
+まず，整数 $r_b,s_b$ $(b=0,1,2)$ が
+\[
+ 0\leq r_b,s_b\leq5,\qquad \sum_b r_b=5,\qquad\sum_b s_b=10
+\]
+を満たすとき，$\sum_b r_bs_b=7$ は不可能であることを示す．
+$\max r_b=5$ ならばこの和は $5$ の倍数である．
+$\max r_b=4$ ならば，添字を替えて $r=(4,1,0)$ とできる．
+$s_0+s_1\geq5$ なので，$s_0=0$ のとき和は $5$，
+$s_0\geq1$ のとき和は $4s_0+s_1\geq3s_0+5\geq8$ となる．
+$\max r_b\leq3$ の場合，$t_b=5-s_b$ とすれば $\sum_b t_b=5$ であり，
+\[
+ \sum_b r_bs_b=25-\sum_b r_bt_b\geq25-15=10.
+\]
+以上で全ての場合を尽くした．
+
+$B$ に quadratic PBW basis があると仮定する．最初の二つの関係空間の
+先頭単語はそれぞれ $5$ 個と $10$ 個である．中央の矢 $b$ ごとに，
+前者の先頭単語 $ab$ の数を $r_b$，後者の先頭単語 $bc$ の数を $s_b$ と置く．
+三次の全単語は $75$ 個である．最初の二文字が禁止される単語は $25$ 個，
+最後の二文字が禁止される単語は $50$ 個，両方が禁止される単語は
+$\sum_b r_bs_b$ 個なので，三次 normal word の数は
+\[
+ 75-25-50+\sum_b r_bs_b=\sum_b r_bs_b.
+\]
+PBW 性によりこれは $\dim B_{03}=7$ に等しくなければならず，矛盾する．
+全 $\mathbb Z$-代数の quadratic PBW basis はこの thread に制限されるため，
+標準型 AS 代数についても従う．
+実際，この区間の path に適用される二次 reduction は端点を保ち，
+矢が一方向なので常に同じ区間内に留まる．
+
+双対側では，最初の二つの二次成分の次元は $5,10$，三次成分の次元は $7$ である．
+ここでは $r_b,s_b$ を，中央の矢 $b$ を通る\emph{許容される}二次単語の数とする．
+三次 normal word は両隣の二次単語が許容されるものだから，その個数は再び
+$\sum_b r_bs_b$ となり，同じ整数計算に反する．
+この証明は二次双対に関する PBW 性の一般定理を用いない．
+\end{proof}
+
+\texttt{scripts/check\_serre\_recognition.py} は，上の整数条件を満たす
+$21\times21=441$ 通りを列挙して同じ障害を確認する．
+有限 thread が常に Koszul であることと併せると，これは二次 PBW 性を
+Koszul 性の認識に用いる方針への具体的な障害である．
+この結論は隣接矢ごとの基底と path order による二次 Gröbner 表示について述べている．
+三次以上の元を含む Gröbner basis，別の filtration，または異なる表示を用いた
+構成を排除するものではない．

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Exact certificates for the natural Jacobi scheme of V_5.
 
-2026-12-05 / v0.3.  Run: python scripts/check_jacobi_scheme.py
+2026-12-05 / v0.4.  Run: python scripts/check_jacobi_scheme.py
 
 The global conclusions use the proofs in papers/sections/jacobi_scheme.tex:
 Borel's fixed-point theorem upgrades one tangent computation to all of Gr;
 the presentation of m_C^2 proves that the displayed radical generators work
 in every degree.  No probabilistic rank, numerical approximation, or full
-Groebner/radical computation is used.  The full nilpotence exponent and length
-of the vertex-supported nilradical are not computed.
+Groebner/radical computation is used.  The companion
+check_jacobi_nilpotents.py computes the full nilradical Hilbert function,
+length, nilpotence index, and a vertex primary component over Q.
 """
 
 from itertools import combinations, combinations_with_replacement
@@ -255,8 +256,7 @@ def main():
     result.update(check_projective_tangents(projection))
     result.update(check_radical_generators())
     result.update(check_nilradical_not_square_zero(projection))
-    result['not_computed'] = ['full nilradical length', 'nilpotence exponent',
-                              'vertex primary component']
+    result['full_nilradical_certificate'] = 'check_jacobi_nilpotents.py'
     print(json.dumps(result, indent=2))
 
 
