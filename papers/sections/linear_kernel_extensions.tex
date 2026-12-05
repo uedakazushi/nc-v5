@@ -9291,3 +9291,53 @@ $2+\dim(\mathbb CP+f_t(M)H)$ は一定である。
 もとの $S$ はこの上界に達しているので、近傍では次元が保たれる。
 従って接合階数十八を保ったまま $A$ の跡が変わり、第二方向の剛性に反する。
 \end{proof}
+
+\begin{theorem}[分裂商 $\{1,3\}$ 型の重複度一における $(2,1,1)$ 型の全排除]
+\label{thm:split-one-three-multiplicity-one-two-one-one}
+分裂商 $\{1,3\}$ 型の重複度一では、零側が $(2,1,1)$ である
+rigid Schur completion は存在しない。
+\end{theorem}
+\begin{proof}
+残る場合は短い鎖の重み $(0,0)$、$q=0$、$0\ne P\in T_0$ である。
+$M=X|_{T_0}$、$Xb_1=m b_1$、$L|_{T_0}=b_1\ell$、$H=\ker\ell$ と書く。
+$S$ を交換子像と接合像の和とする。
+交換子列は $(I-2L)P$ と $(m\ell-\ell M)b_1$ であり、
+$g=uw$ の評価は $aLx$ である。
+重み零への $S$ の射影は $R=\mathbb CP+f_t(M)H$ である。
+右核の重み零と一側の方程式は $(M-aI)x_0=-Py$ であり、
+$y\ne0$ の元が必要なので $P\in\operatorname{im}(M-aI)$ である。
+$d=\dim\ker(M-aI)$ と置けば
+\[
+ \beta_v=1+d+\mathbf1_{m=a},\qquad \dim S=2+d+\mathbf1_{m=a}.
+\]
+
+$b_1\notin S$ なら $f_t(m)=0$、$\ell M=m\ell$ である。
+また $g$ の評価により右核の重み零成分は $H$ に入り、
+右核方程式と $y\ne0$ から $P\in H$ となる。
+従って交換子像は $\mathbb CP$、$g$ の評価は零、
+第一成分の評価は $f_t(M|_H)H$ に限られ、$S\subset H$ である。
+$\dim S\ge2$ なので $S=H$、$d=0$ である。
+$M|_H$ に微小なスカラーを足し、$M$ の補空間上の値と $m,P$ を固定する。
+$M-aI$ の可逆性、$S=H$ および右核の次元は近傍で保たれ、
+$A$ の跡が変わる。矛盾する。
+
+$b_1\in S$ なら $\dim S=1+\dim R$ である。
+$m\ne a$ の場合は $m$ だけを動かすと、右核の次元と $R$ が固定され、
+$\dim S$ は近傍で上界 $1+\dim R$ を保つ。跡が変わるので矛盾する。
+従って $m=a$ であり、$\dim R=2+d$ なので $d=0$ または $1$ である。
+以下の変形では $m=a$ を固定するため、$f_t(a)b_1$ が常に $S$ に入り、
+$\dim S=1+\dim R$ である。
+
+$d=1$ なら $R=T_0$ である。$T=M-aI$ と置き、$\operatorname{tr}(TE)\ne0$ となる
+行列 $E$ を取る（$T\ne0$ と跡の双線型形式の非退化性による）。
+$M_s=aI+T(I+sE)$ とすれば $\operatorname{im}(M_s-aI)$ は固定され、
+右核の次元を保ち、$R=T_0$ も近傍で保たれる。跡が変わるので矛盾する。
+
+$d=0$ なら $R$ は平面である。$R$ の消去線型形式 $\eta\ne0$ を取り、
+$\ker\eta\cap\ker(\eta M)$ 内の直線への射影を $E$ とする。
+$M_s=M+sE$ に対して $\eta M_s=\eta M$、$\eta M_s^2=\eta M^2$ が成り立つため
+$f_t(M_s)H\subset R$ である。$P$ を固定すれば
+$\mathbb CP+f_t(M_s)H$ は近傍で平面 $R$ を保つ。
+また $M_s-aI$ の可逆性が保たれる。
+従って接合階数十八のまま跡が変わり、第二方向の剛性に反する。
+\end{proof}

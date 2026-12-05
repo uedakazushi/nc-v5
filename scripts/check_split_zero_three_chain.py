@@ -641,6 +641,21 @@ def main():
         assert s.trace(A) == half+first_root+2*shift
     print('Verified the mixed-weight (2,1,1) terminal trace deformation over QQ')
 
+    for shift in (s.Integer(0), s.Rational(1, 4)):
+        for X, target, expected_trace in (
+            (s.diag(first_root, first_root, shift, shift), 2, 2*first_root+2*shift),
+            (s.diag(0, shift, first_root, second_root), 0,
+             first_root+second_root+shift),
+            (s.diag(shift, half, half, 0), 0, 2*half+shift),
+            (s.diag(shift, half, first_root, 0), 0, half+first_root+shift),
+        ):
+            A = s.diag((s.eye(4)-lowest_L)*X, 0)
+            A[:4, 4] = (s.eye(4)-lowest_L)[:, target]
+            B = identity-lowest_D-2*A
+            assert contract(mixed_first, U*lowest_D+V*B+W*A).rank() == 18
+            assert s.trace(A) == expected_trace
+    print('Verified the four lower-forward mixed (2,1,1) deformations over QQ')
+
     mixed_start_D = extreme_D.copy()
     mixed_start_D[1, 3] = 1
     for shift in (s.Integer(0), s.Rational(1, 4)):

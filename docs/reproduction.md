@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.114。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.115。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.115 の定理 `thm:split-one-three-multiplicity-one-two-one-one` は残る重み $(0,0)$ の順向き結合を排除し、分裂商 $\{1,3\}$ の重複度一の $(2,1,1)$ 型を閉じる。接合像と交換子像の和の射影を使って跡変形を構成する。四場合の有理数例を `python scripts/check_split_zero_three_chain.py` で照合する。
 
 v0.114 の定理 `thm:split-one-three-multiplicity-one-two-one-one-mixed` は重み $(0,1)$ を全排除する。第一成分の評価の重み零への射影を固定し、終端作用の跡だけを変える。有理数例を `python scripts/check_split_zero_three_chain.py` で照合する。
 
