@@ -11,6 +11,28 @@
 **完全分類は未完成です。** 古典点の形式分類、古典・Jordanian第一net上の全分類、古典GIT fiber内の全indexed同型類は得ていますが、
 一般第一netでの候補被覆の具体化、全次数AS認識、左右Noetherian性、古典点を通らない成分と境界が残ります。
 
+## Cloud Codex で研究を継続する
+
+Cloud Codex を主たる実行環境とする。対象リポジトリは nc-v5、基準ブランチは main。
+タスク開始時に [AGENTS.md](AGENTS.md) と [研究方針](00_research_plan.md) を読み、
+現行の完全分類計画を実行する。具体的な未解決問題の証明・計算・検証・保存まで行う。
+
+環境の setup script には次を指定できる（リポジトリ直下で実行）。
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/analyze_candidate.py --self-check
+```
+
+Python 3 と requirements.txt の固定依存を使う。TeX 環境が利用できる場合は
+[再現手順](docs/reproduction.md) の LuaLaTeX コマンドを実行する。
+TeX 不足時も数学的作業を継続し、未組版と明記する。ネット接続・GitHub 書込み権限は
+Cloud 環境側で別途確認し、main への直接反映ができない場合は差分を保持して報告する。
+setup の成功は AS 性・証明・組版の検証を意味しない。
+
+新規タスクの指示例：
+「AGENTS.md と 00_research_plan.md に従い、標準V5型AS-regular Z-algebraの完全分類を最優先に研究を継続して下さい。既存結果を保ち、個別の排除と一般構造定理の双方を検討し、実質的な成果を証明・検算して現行資料に統合し、可能な範囲で main と research-hub に反映して下さい。」
+
 ## 分類の現在地
 
 | 範囲 | 結果と限界 |
