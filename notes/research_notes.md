@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.210。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.211。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1403,3 +1403,7 @@ v0.196 の二系により、$\{1,3\}$ 型で $q|_{\ker L}$ が全射となる残
 定理 `thm:split-nonmonomial-multiplicity-two-mixed-terminal-q-two` で短鎖が終端と同重みの場合は $q$ も階数一に限る。階数二なら交換子と右核から $\rho=j\kappa$ が必要となり、$\{1,3\}$ 型では $uw$ 評価、$\{2,3\}$ 型では第一成分の二次評価の係数が矛盾する。
 
 定理 `thm:split-nonmonomial-multiplicity-two-mixed-initial-q-two` で短鎖重み零でも逆向き結合の階数二を排除した。残る跡変形では $j/\nu=1\pm t$ が固定され、終端固有値と $qb_0$ の下段係数を動かして接合階数十八を保つ。従って両型の両結合は階数一である。
+
+命題 `prop:split-nonmonomial-multiplicity-two-mixed-terminal-lower-q` により、短鎖重み一では逆向き結合は上段に限られる。下段を仮定すると終端側の $I-tX_1$ は可逆で $f_t(X_1)=0$ が必要となり、始端の固有値を動かしても接合階数十八が保たれる。
+
+定理 `thm:split-nonmonomial-multiplicity-two-mixed-terminal-excluded` で短鎖重み一を両型で全排除した。上段への逆向き結合は終端を殺す必要があり、${2,3}$ 型は $uw$ 評価から排除、${1,3}$ 型の二表示は第二方向の剛性階数21で排除する。
