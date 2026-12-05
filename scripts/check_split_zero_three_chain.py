@@ -177,6 +177,19 @@ def main():
         assert s.trace(A) == 2*alpha+first_root+second_root
     print('Verified the two-way deformation at weights (0,0) over QQ')
 
+    for coupled in (True, False):
+        for mu in (s.Integer(0), s.Rational(1, 4)):
+            X = s.diag(half, 0, mu, 0)
+            X[1, 1], X[1, 3], X[3, 1], X[3, 3] = tuple(root_block)
+            A = s.diag(short_S*X, 0)
+            A[2, 4] = 1
+            if coupled:
+                A[4, 1] = 1
+            B = identity-short_D-2*A
+            assert contract(first, U*short_D+V*B+W*A).rank() == 18
+            assert s.trace(A) == half+first_root+second_root+mu
+    print('Verified deformations with P in the short weight-zero chain over QQ')
+
 
 if __name__ == '__main__':
     main()

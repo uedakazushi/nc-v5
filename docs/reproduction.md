@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.81。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.82。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.82 の命題 `prop:split-zero-three-multiplicity-one-two-one-one-mixed` は重み $(0,1)$ の順向き結合に長い鎖の始端成分が必要であることを示す。二次評価と直和分解は本文に記す。`python scripts/check_split_zero_three_chain.py` で、順向き結合が重み零の短い鎖だけに値を持つ二つの枝の跡変形を、それぞれ有理数上の二点で照合する。
 
 v0.81 の定理 `thm:split-zero-three-multiplicity-one-two-one-one-lower` は重み $(0,0)$ を全排除する。`python scripts/check_split_zero_three_chain.py` で順向き結合の二表示の剛性階数を有理関数体上で確認し、両方向結合の跡変形を有理数上の二点で照合する。
 
