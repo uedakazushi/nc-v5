@@ -382,6 +382,29 @@ def main():
             assert DomainMatrix.hstack(*columns).rank() == 24
     print('Verified second rigidity rank 24 for the four split (1,3) forms over QQ(t)')
 
+    four_one_cases = []
+    for nu in (root_1, root_2):
+        for m in (root_1, root_2):
+            A = s.diag(a, a, nu, nu, m)
+            A[1, 4] = 1
+            four_one_cases.append((A, 23 if nu == m else 22))
+    for beta, m in ((root_1, root_2), (root_2, root_1)):
+        A = s.diag(a, beta, beta, a, m)
+        A[2, 4] = 1
+        four_one_cases.append((A, 22))
+    for A, expected in four_one_cases:
+        B = identity-t*A
+        incidence = over_field(contract(mixed_first, U*four_chain_D+V*B+W*A))
+        left = incidence.transpose().nullspace()
+        right = incidence.nullspace().transpose()
+        assert left.shape == (7, 25) and right.shape == (25, 7)
+        columns = [
+            over_field(s.Matrix(list((left*variation*right).to_Matrix())))
+            for variation in mixed_variations
+        ]
+        assert DomainMatrix.hstack(*columns).rank() == expected
+    print('Verified the six (4,1) forms for split (1,3) over QQ(t)')
+
 
 if __name__ == '__main__':
     main()
