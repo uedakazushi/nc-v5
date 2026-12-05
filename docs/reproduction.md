@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.145。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.146。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.146 の定理 `thm:split-one-three-multiplicity-three-no-two-chain` は、重み基底での交換子と二つの接合評価の計算、二因子への分解、接合階数を保つ跡変形による。因数分解は原稿の $G_-G_+$ を展開して照合でき、証明に外部計算は不要。
 
 v0.145 の命題 `prop:split-nonmonomial-multiplicity-three-terminal-weights` と定理 `thm:split-two-three-multiplicity-three-no-two-chain` は、分離表示の重み別階数と再正規化後の交換子像・右核評価の比較による。証明に外部計算は不要。
 
