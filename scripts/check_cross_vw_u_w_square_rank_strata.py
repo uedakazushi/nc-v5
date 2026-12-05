@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Necessary rank-stratum tests after normalizing the w arrow in degrees three through five."""
 
+from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from fractions import Fraction
 from functools import lru_cache
-from itertools import islice, product
-from math import comb
+from itertools import combinations, islice, product
+from math import comb, prod
 
 import sympy as s
 from sympy.polys.matrices import DomainMatrix
@@ -698,7 +699,8 @@ def joint_support_obstruction(blocks, ranks, determinant, normal, directions, la
     ) is False
 
 
-def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, rows, variations):
+def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, rows, variations,
+                              open_products=False):
     """Use a bounded list of ideal consequences over the rationals."""
     variables = sorted(set().union(*(f.free_symbols for block in blocks for f in block.values())),
                        key=str)
@@ -795,10 +797,34 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
             return "bounded first independence"
     except ReductionLimit:
         pass
+    if not open_products:
+        return None
+    steps = 0
+
+    def vanishing_open_product(selection):
+        value = ring.one
+        for factor in selection:
+            if len(value)*len(factor) > 400:
+                return False
+            value = bounded_reduce(value*factor)
+            if not value:
+                return True
+        return len(value) <= 20 and not bounded_reduce(value**2)
+
+    try:
+        ordered = sorted(families, key=len)
+        for size in range(1, min(4, len(ordered))+1):
+            for groups in combinations(ordered, size):
+                if prod(map(len, groups)) <= 32 and all(
+                    vanishing_open_product(selection) for selection in product(*groups)
+                ):
+                    return "bounded open products"
+    except ReductionLimit:
+        pass
     return None
 
 
-def census(determinant_degree):
+def census(determinant_degree, open_products=False):
     statuses = Counter()
     charts = Counter()
     disconnected_charts = 0
@@ -861,6 +887,7 @@ def census(determinant_degree):
                     else:
                         obstruction = bounded_ideal_obstruction(
                             entries, profile, det, directions, columns, rows, variations,
+                            open_products=open_products,
                         )
                         if obstruction:
                             status = obstruction
@@ -876,6 +903,10 @@ def census(determinant_degree):
 
 
 def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--open-products", action="store_true",
+                        help="also test bounded products and squares of open conditions")
+    args = parser.parse_args()
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
             "Laurent joint support": 1,
@@ -931,7 +962,7 @@ def main():
         }, {}, 0, 53, 0, {'first rigidity': 21, 'determinant': 23, 'last case': 2, 'rank': 2}),
     }
     for determinant_degree, reference in sorted(expected.items()):
-        result = census(determinant_degree)
+        result = census(determinant_degree, open_products=args.open_products)
         assert result == reference, (determinant_degree, result)
         print(determinant_degree, result, flush=True)
 
