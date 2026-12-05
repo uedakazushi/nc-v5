@@ -2526,3 +2526,116 @@ $k=-1$ なら $d_1,b_0$ の二次元 block は $J$ の相異なる二根 $b'_0,a
 やはり $J(A)d_1=0$ である．
 従って接合写像全体が零であり，$\gamma=1$ に反する．
 \end{proof}
+
+\begin{theorem}[第八型の $e=0$，階数三の全排除]
+\label{thm:double-line-eighth-binary-rankthree-exclusion}
+第八型で第二行列式が $w$ を因子に持たないとき，
+$\operatorname{rank}N_w=3$ の rigid Schur completion は存在しない．
+\end{theorem}
+\begin{proof}
+系~\ref{cor:double-line-eighth-three-two-weights} の内側二配置を扱う．
+$N_v+tN_u=I$ と正規化し，$A=N_u$，$B=N_w$，$J(z)=(1-tz)^2-z^2$ と置く．
+必要なら $t\ne\pm1$ と選び，$J$ の二つの根は相異なる非零数とする．
+$E_i$ を重み $i$ の空間とする．いずれも $\beta=4$ なので，
+$c=\operatorname{rank}[A,B]$ に対して $\gamma=2-c$ である．
+元の接合写像は $pJ(A)x$，第二拡大成分の接写像は余核上で
+$pAy,pA^2y$ により張られる（命題~\ref{prop:double-line-eighth-binary-rankthree}）．
+従って後二者が独立である必要がある．
+
+\paragraph{$k=0$．}
+重み空間の次元は $(2,2,1)$ である．$B$ の二つの非零 block を
+$E_1\to E_0$ の恒等写像と $E_2\to E_1$ の非零列 $u$ とし，
+$A$ の対角 block を $X,Y,a$ とする．交換子の像は $E_0$ 上で
+$H=\operatorname{im}(X-Y)$，$E_1$ 上で $\mathbb C(Y-aI)u$ なので，
+\[
+ c=\dim H+\operatorname{rank}((Y-aI)u).
+\]
+右核では $y\in E_0$，$x_0\in E_0$ は任意で，$x_1=-Xy$，$x_2=0$ である．
+$X$ が特異なら Cayley--Hamilton 恒等式により $X^2$ は $X$ の倍数なので，
+第二拡大成分は剛性条件を満たさない．従って $X$ は可逆であり，
+$\delta_C$ の二つの重み成分の像はそれぞれ
+$J(X)E_0$ と $J(Y)E_1$ の交換子像による商である．
+
+$H=0$ なら $X=Y$，$c=1$，$\gamma=1$ である．
+従って $J(X)$ は階数一であり，その像は $\mathbb C(X-aI)u$ に等しい．
+$u$ は $X$ に対して巡回的でなければならない．
+実際，$u$ を殺す非零の $X$ と可換な作用を $E_0,E_1$ に同時に置き，
+$E_2$ では零とすれば Schur 性に反する．
+$\lambda$ を $X$ の $\operatorname{im}J(X)$ による一次元商上の固有値とすると
+$J(\lambda)=0$ かつ $a=\lambda$ である．
+後者は $u$ が巡回的なのでこの商で零にならないことによる．
+$u$ を第一ベクトルにした巡回基底で，$X=Y$ の特性多項式の
+一つの根 $\lambda$ を固定し，他方の根を動かす．
+近傍では $J(X)$ の階数は一のままで，
+$\operatorname{im}J(X)=\operatorname{im}(X-\lambda I)=\mathbb C(X-aI)u$ である．
+従って同じ階数十八を保つが，$A$ の trace は変わる．
+可逆係数 $N_v+tN_u=I$ は固定なので，第二方向の剛性に反する．
+
+$H\ne0$ なら第二拡大成分は $E_0/H$ だけに値を取るため，
+$\dim H=1$ であり，$\operatorname{im}J(X)\subset H$ が必要である．
+さらに $H$ が $X$ 不変なら，一次元商上で $pXy,pX^2y$ が比例する．
+$\operatorname{im}J(X)$ は不変なので，$J(X)=0$ を得る．
+$X$ は $J$ の相異なる二根 $\lambda,\mu$ を固有値に持つ．
+実際，$X$ が scalar なら第二拡大成分の二写像は比例する．
+$X$ を対角化し，$H=\mathbb C(1,1)^t$ とする．
+これは $H$ が固有直線ではないため可能である．
+\[
+ Y=X-\binom{1}{1}(q_1,q_2)
+\]
+と書ける．$c=1+\operatorname{rank}((Y-aI)u)$ より
+$\gamma=1-\operatorname{rank}((Y-aI)u)$ である．
+
+$J(Y)=0$ は起こらない．
+$Y$ が二根をともに持てば $\det(Y-\lambda I)=\det(Y-\mu I)=0$ から $q_1=q_2=0$ となり，
+$Y$ が根の scalar 倍の単位行列なら $H$ が $X$ の固有直線になってしまう．
+接合の階数条件から $\operatorname{rank}J(Y)=1$ なので，一方の根，例えば $\lambda$ は
+$Y$ の固有値である．従って $q_1=0$ とでき，
+\[
+ Y=\begin{pmatrix}\lambda&-(\mu-\nu)\\0&\nu\end{pmatrix},
+ \qquad \operatorname{im}J(Y)=\operatorname{im}(Y-\lambda I)
+\]
+となる（$q_2\ne0$ により $\nu\ne\mu$ である）．
+$(Y-aI)u=0$ なら，$\nu$ を動かし，$u$ を対応する固有ベクトルとして動かせる．
+実際，$\lambda$ の固有直線は一定で，$\nu$ の固有直線は
+$(\mu-\nu,\lambda-\nu)^t$ で表示でき，重根でもそのベクトルは非零である．
+$a$ は対応する固有値とする．
+$(Y-aI)u\ne0$ なら，その像は $\operatorname{im}J(Y)$ に等しい．
+$u$ がこの直線に入る場合は $a$ を動かせる．
+入らない場合は商上の固有値比較から $a=\lambda$ なので，
+$u,a$ を固定して $\nu$ を動かせる．
+いずれも $\operatorname{rank}J(Y)=1$ と接合の階数十八を保ち，
+$\operatorname{tr}A=\operatorname{tr}X+\lambda+\nu+a$ が非自明に変化する．
+従って第二方向の剛性に反する．
+
+\paragraph{$k=1$．}
+重み空間の次元は $(1,2,2)$ である．
+$B$ の非零 block を $E_1\to E_0$ の非零行 $u$ と $E_2\to E_1$ の恒等写像とし，
+$A$ の block を $a,X,Y$ とする．
+$L=\ker u\subset E_1$ と置けば $\ker B=E_0\oplus L$ である．
+$[A,B]$ の像は $E_0$ 上の $u(aI-X)$ と $E_1$ 上の $\operatorname{im}(X-Y)$ の直和である．
+右核は $y_0\in E_0$，$y_1\in L$ と $u x_1=-a y_0$，$x_2=-Xy_1$ で表され，
+$x_0$ は任意である．
+
+$u(aI-X)\ne0$ なら第二拡大成分は $E_1$ からの一つの $y_1$ だけに依存する．
+必要な階数二から $E_1$ の商に次元二が残らなければならず，
+$X=Y$ で接合写像の重み一成分が零となる．
+$a\ne0$ ならこれは $J(X)=0$ を意味する．
+$a=0$ なら $J(X)L=0$ であり，
+第二拡大成分の独立性から $L$ の生成元は $X$ に対して巡回的なので，
+やはり $J(X)=0$ となる．
+この場合 $c=1$，$\gamma=1$ だが，全接合写像は零である．
+
+$u(aI-X)=0$ なら $L$ は $X$ に不変である．
+$X$ の $L$ 上の固有値を $b$ とすると，
+第二拡大成分が階数二を持つには $a,b$ が相異なる非零数で，
+$E_0$ と $L$ の両方向が余核に残らなければならない．
+従って $J(a)=J(b)=0$ である．
+実際 $x_0$ は任意であり，$a\ne0$ から $x_1$ も任意に取れるため，
+$J(a)\ne0$ または $J(b)\ne0$ なら当該方向は元の接合写像の像に入る．
+よって $X$ は相異なる二根を固有値に持ち，$J(X)=0$ である．
+$H=\operatorname{im}(X-Y)$ は $L$ を含まないので，$c=\dim H=1$ である．
+接合条件は $J(Y)X L\ne0$ に等しい．
+$H=\mathbb C h$ として $Y$ を $Y+s h q$ と動かし，$q h\ne0$ を選ぶ．
+$H$ と接合の階数十八を近傍で保ったまま $A$ の trace が変わり，
+第二方向の剛性に反する．
+\end{proof}

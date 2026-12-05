@@ -119,6 +119,53 @@ def check_binary_three_two_outer_weights():
         print(f'Binary determinant, chains 3 + 2, overlap {k}: verified zero gluing')
 
 
+def check_binary_three_two_inner_weights():
+    extension = jordan_lift(V**2-U**2, 0)
+    first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(JORDAN_Q))
+
+    def check_family(name, data, short_starts_low):
+        traces = set()
+        for A, edge in data:
+            B = s.zeros(5)
+            if short_starts_low:
+                B[:2, 2:4] = s.eye(2)
+                B[2:4, 4] = edge
+            else:
+                B[0, 1:3] = edge
+                B[1:3, 3:5] = s.eye(2)
+            N = U*A + V*s.eye(5) + W*B
+            assert contract(first, N).rank() == 18, name
+            traces.add(s.trace(A))
+        assert len(traces) == len(data), name
+        print(f'Binary determinant, chains 3 + 2: verified {name} family')
+
+    check_family(
+        'equal two-dimensional blocks',
+        [(s.diag(1, value, 1, value, 1), s.Matrix([1, 1])) for value in (2, 3)],
+        short_starts_low=True,
+    )
+    X = s.diag(1, -1)
+    for name, u in (('zero terminal commutator', s.Matrix([1, 0])),
+                    ('nonzero terminal commutator', s.Matrix([0, 1]))):
+        check_family(
+            name,
+            [(s.diag(X, s.Matrix([[1, 1 + value], [0, value]]), 1), u)
+             for value in (2, 3)],
+            short_starts_low=True,
+        )
+    check_family(
+        'terminal scalar variation',
+        [(s.diag(X, s.Matrix([[1, 3], [0, 2]]), a), s.Matrix([3, 1])) for a in (0, 1)],
+        short_starts_low=True,
+    )
+    check_family(
+        'upper two-dimensional block variation',
+        [(s.diag(1, X, X + value*s.Matrix([[0, 1], [0, 1]])), s.Matrix([[1, 0]]))
+         for value in (1, 2)],
+        short_starts_low=False,
+    )
+
+
 def main():
     print('Upper, zero X:', check_case(s.zeros(2), s.eye(3)[:2, :],
                                         s.zeros(3, 2), s.zeros(3), 2))
@@ -137,3 +184,4 @@ if __name__ == '__main__':
     check_rank_boundaries()
     check_binary_four_one()
     check_binary_three_two_outer_weights()
+    check_binary_three_two_inner_weights()
