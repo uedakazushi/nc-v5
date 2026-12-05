@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.183。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.184。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.184 の命題 `prop:split-two-three-multiplicity-two-reverse-short-zero-common-line` は、{2,3} 型の逆方向のみの残余枝で始端・短鎖の共通核の次元を決定する。接合像のグラフと跡変形による。外部計算は不要。
 
 v0.183 の定理 `thm:split-two-three-multiplicity-two-reverse-short-zero-terminal` は、{2,3} 型の逆方向のみの残余枝で終端結合が零の場合を、接合像の次元と跡変形で排除する。外部計算は不要。
 

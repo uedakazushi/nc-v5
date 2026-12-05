@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.183。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.184。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1334,3 +1334,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-two-three-multiplicity-two-reverse-short-zero-side-kernel` により $\{2,3\}$ 型の重複度二・$(2,1)$ 型・逆方向のみでは $J=tF\ne0$ である。終端結合が零なら、始端・短鎖空間で $I-tX$ と $q$ の共通核は零に限る。評価の独立性または接合階数を保つ跡変形で排除する。
 
 定理 `thm:split-two-three-multiplicity-two-reverse-short-zero-terminal` で $\{2,3\}$ 型の重複度二・$(2,1)$ 型・逆方向のみの残余枝でも終端結合の非零性を得た。始端・短鎖空間の共通核は既に零である。終端結合が零なら、接合評価の和で終端が消えるかに応じて、第一方向の階数不足または跡変形となる。
+
+命題 `prop:split-two-three-multiplicity-two-reverse-short-zero-common-line` は、$\{2,3\}$ 型の逆方向のみの残余枝で始端・短鎖空間の $I-tX$ と $q$ の共通核が一次元となることを示す。共通核が零なら評価のグラフを保った跡変形、二次元なら終端評価と交換子像との不整合で排除する。
