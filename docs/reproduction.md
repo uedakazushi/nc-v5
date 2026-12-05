@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.121。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.122。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.122 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-low-reverse-support` は、右核上の評価と交換子列により短い鎖が直和因子となることを示し、重み一に支持する逆向き結合を排除する。
 
 v0.121 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-low-two-way` は、右核次元と交換子階数を比較し、右核上の二次評価から短鎖が重み零の両方向結合を排除する。
 
