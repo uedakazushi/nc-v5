@@ -9520,3 +9520,54 @@ $N_s$ は $\mathbb CP$ を保ち、商の作用は固定される。
 $N_s-aI$ の可逆性も近傍で保たれるので接合階数は十八のままだが、
 $A$ の跡は変わる。第二方向の剛性に反する。
 \end{proof}
+
+\begin{theorem}[分裂商 $\{1,3\}$ 型の重複度一における短鎖の重み二の全排除]
+\label{thm:split-one-three-multiplicity-one-three-one-top}
+分裂商 $\{1,3\}$ 型の重複度一で零側が $(3,1)$、
+短い鎖が重み二である rigid Schur completion は存在しない。
+\end{theorem}
+\begin{proof}
+先の結果により $q=0$、$0\ne P\in U=\ker L$ であり、$N-aI$ は可逆である。
+右核次元は $\beta_v=1+\mathbf1_{\alpha=a}+\mathbf1_{\nu=a}$ である。
+$h=b_1-2b_2$、$w_*=(N-\nu I)b_2$、$F=f_t(N)U$ とする。
+交換子列は $P,w_*,(\nu-\alpha)h$ であり、
+右核上の $g=uw$ 評価は $\alpha=a$ のときの $ah$ と
+$\nu=a$ のときの $ab_2$ で張られる（終端と一側の右核元上では零）。
+従って交換子像と接合像の和 $S$ の終端部分は
+\[
+ S\cap U=\mathbb CP+\mathbb Cw_*+F+\mathbf1_{\nu=a}\mathbb Cb_2.
+\]
+この和に、$\nu\ne\alpha$ または $\alpha=a$ なら $\mathbb Ch$ を加える。
+接合条件は $\dim S=\beta_v$ である。
+
+$\alpha=\nu=a$ なら $S$ は $U+\mathbb Ch$ 全体である。
+$N$ に微小なスカラーを加えても右核次元は保たれ、
+$S$ は引き続き $U+\mathbb Ch$ に含まれ、開性によりこれに等しい。
+接合階数十八を保つ跡変形が得られるので矛盾する。
+$\alpha,\nu$ がともに $a$ と異なり、かつ互いに異なれば
+$\beta_v=1$ なのに $P,h$ が独立なので不可能である。
+従って残る場合では $S\cap U=\mathbb CP$ であり、
+$w_*,F$ はこの直線に含まれる。
+
+$\nu=a$ なら $b_2\in\mathbb CP$ であり、
+$w_*\in\mathbb CP$ から $\mathbb CP$ は $N$ 不変である。
+一般に $\mathbb CP$ が $N$ 不変なら、その直線への射影 $E$ を用いて
+$N_s=N+sE$ と変形できる。商上の作用は固定されるので
+$f_t(N_s)U$ と $(N_s-\nu I)b_2$ は引き続き $\mathbb CP$ に含まれる。
+従ってこの場合も右核と接合階数を保つ跡変形が得られる。
+
+残る場合は $\nu\ne a$、$\mathbb CP$ が $N$ 不変でない場合である。
+$F$ は $N$ 不変だから $F=0$ である。
+$w_*\ne0$ なら $\nu$ を動かし $P$ を $(N-\nu I)b_2$ の同じ非零定数倍とする。
+$\alpha$ は $a$ なら固定し、$\alpha=\nu$ なら $\nu$ と同時に動かす。
+こうして接合階数十八が保たれ、跡が変わる。
+最後に $w_*=0$ なら $b_2$ は固有値 $\nu$ の固有ベクトルである。
+$N$ は $f_t$ の相異なる二根を固有値とし、$P$ は両固有方向に非零の成分を持つ。
+長い鎖、短い鎖、一側を再スケールして $P=b_2+d_0$ とできる。
+従って $X=\operatorname{diag}(\alpha,\nu,\nu,r)$ の四表示だけが残る。
+ここで $(\nu,r)$ は $f_t$ の二根の両順序、$\alpha\in\{\nu,a\}$ である。
+四表示は接合階数十八であり、第二方向剛性階数は
+$\mathbb Q(t)$ 上で $\alpha=\nu$ なら二十二、$\alpha=a$ なら二十三である
+（\texttt{scripts/check\_split\_zero\_three\_chain.py}）。
+接合階数十八を保つ全特殊点でこれらは階数の上界となるため、剛性に反する。
+\end{proof}
