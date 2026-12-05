@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.222。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.223。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.223 の命題 `prop:cross-vw-u-square-w-graded-ranks` は `python scripts/check_cross_vw_u_square_w_graded.py` で再現する。重み別の自己準同型、接合階数、両方向の微分階数の必要条件で597配置を179配置に絞る。
 
 v0.222 の命題 `prop:cross-vw-u-square-w-torus` と `prop:cross-vw-u-square-w-euler-one` の配置列挙と検査は `python scripts/check_cross_vw_u_square_w.py` で再現する。Euler 値一の627配置を全排除し、Euler 値零以下のうち597配置を残す。整数代表は階数を厳密に検算し、代表を発見できなかったことからは排除しない。
 
