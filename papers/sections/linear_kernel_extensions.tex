@@ -4635,3 +4635,60 @@ $Y$ はこの直線に等しい．
 よって $\operatorname{rank}q\le1$，$F(Y)\not\subset Y$ であり，
 $q\ne0$ なら $Y=\operatorname{im}q$ である．
 \end{proof}
+
+\begin{theorem}[分裂商の $\{0,3\}$ 型の重複度二における半単純な零側の排除]
+\label{thm:split-zero-three-multiplicity-two-semisimple-exclusion}
+分裂商の $\{0,3\}$ 型で第二行列式の $u$ の重複度が二なら，
+rigid Schur completion の零側は半単純ではない．
+\end{theorem}
+\begin{proof}
+命題~\ref{prop:split-zero-three-multiplicity-two-semisimple} の記法と制約を用いる．
+$B=I-tX$，$K_0=\ker B\cap\ker q$ とする．
+正規化後の係数を $D=N_u$，$A=N_w$ と書き，
+一側の値の座標は $D_1^{-2}$ 倍したものを用いる．
+交換子像は $\operatorname{im}P\oplus\operatorname{im}q$ であり，
+$g=u^2$ の列は右核の元 $(x,y)$ に対して $y$ である．
+また $x\in K_0$ に対し，第一成分の $f=w^2-v^2$ の列は $t^{-2}x$，
+第二成分の $w^2$ の列も $t^{-2}x$ である（後者では $(x,0)\in\ker N_v$ と見る）．
+実際，$N_vx=0$ で $Ax=t^{-1}x$ である．
+従って $w^2$ の評価は $K_0$ 上で接合余核への射影後に零となる．
+
+\paragraph{$q=0$ の場合．}
+第一成分の評価はすべて零側にあり，第二成分の像 $Y$ は一側にある．
+交換子像も零側にしかないので，$\ker\delta_C$ の第二成分への射影は
+$\ker N_v$ のうち一側成分が零となる $K_0$ に限られる．
+従って $w^2$ 方向は接写像を零にする．
+もとの $u^2$ 方向も接写像を零にするため，必要な階数二を持たない．
+
+\paragraph{$q\ne0$ の場合．}
+$Y=\operatorname{im}q$ とし，重み $k-1$ の非零ベクトル $y$ で $Y$ を張る．
+$q$ は零側の重み $k$ に支持する．
+$Fy$ は非零であり，$P Fy\ne0$ でもある．
+実際，$P Fy=0$ なら
+$Y=P^{-1}(B(\ker q))$ により $Fy\in Y$ となって矛盾する．
+
+$P y\ne0$ も必要である．
+そうでなければ $(0,y)\in\ker N_v$ であり，
+$A^2(0,y)$ の零側成分は $P D_1 Fy=P Fy$，
+一側成分は零である（$F^2=0$）．
+従ってこれは交換子像に入る．
+$\ker N_v$ は $K_0$ と $(0,y)$ で張られ，
+$w^2$ の方向が接写像を零にすることになる．
+これは必要な階数二に反する．
+
+従って零側には $q$ の支持する重み $k$ と，
+$Py,PFy$ の重み $k-1,k-2$ がともに現れる．
+零側の次元は三なので，これら三つの重み空間は一次元である．
+$(x,y)\in\ker N_v$ を $x$ が重み $k-1$ となるように取れる．
+実際，右核の条件は $qx=0$，$Bx=tPy$ で，
+$B$ は重みを保存するので重み $k-1$ の成分を取ればよい．
+このとき $x\in\operatorname{im}P$ である．
+
+$A^2(x,y)$ の零側成分は $X(Xx+Py)+P D_1 Fy$ であり，
+$Xx+Py=t^{-1}x$ から，これは $\operatorname{im}P$ に入る．
+一側成分は
+$D_1\bigl(q(Xx+Py)+F D_1 Fy\bigr)=0$ である．
+従って $w^2$ 方向のこの列も交換子像に入る．
+$\ker N_v$ は $K_0$ と $(x,y)$ で張られるから，
+再び第二成分の接写像の階数は高々一であり，矛盾する．
+\end{proof}
