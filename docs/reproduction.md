@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.68。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.69。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.69 の重複度一の制約は命題 `prop:split-zero-three-multiplicity-one-three-one` と `prop:split-zero-three-multiplicity-one-two-two` による。短い鎖の重みを調べ、$(2,2)$ の一方向結合で跡変形を構成し、その二点で接合階数十八と跡の変化を有理数上で照合した。latexmk で292ページの PDF と SyncTeX を生成し、最終ログに警告、組版のはみ出し・不足、欠落文字がないことを確認した。
 
 v0.68 の $\{0,3\}$ 型の重複度一の Jordan 型の制約は命題 `prop:split-zero-three-multiplicity-one-length-four` と系 `cor:split-zero-three-multiplicity-one-jordan` による。$D^2$ の余核と第二成分の接写像を用い、鎖の交換子成分と $D^2$ の評価を記号行列で照合した。latexmk で291ページの PDF と SyncTeX を生成し、最終ログに警告、組版のはみ出し・不足、欠落文字がないことを確認した。
 
