@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.143。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.144。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.144 の命題 `prop:split-nonmonomial-multiplicity-three-terminal-rank-one-excluded` は、階数一の重み別表示で交換子と二次評価を計算し、両分裂商で第一方向の剛性との矛盾を示す。
 
 v0.143 の定理 `thm:split-two-three-multiplicity-three-no-start` は、第一成分の評価の重み $-1$ を比較し、始端結合が非零なら $J=tF$ と第一方向の階数矛盾を得る。
 
