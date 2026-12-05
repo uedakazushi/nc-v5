@@ -4407,3 +4407,76 @@ $Jq_1=tFq_1\ne0$ から $c=2$，$\gamma=1$ となる．
 $b_0$ からは $b_0$ 成分 $a_0^2\ne0$ を持つ列を与える．
 これらは $H'$ を法として独立であり，矛盾する．
 \end{proof}
+
+\begin{proposition}[重複度三の両方向結合に対する階数制約]
+\label{prop:split-multiplicity-three-two-way}
+定理~\ref{thm:split-nonmonomial-multiplicity-four-exclusion} の三型で，
+$u$ の重複度が三とする．命題~\ref{prop:split-multiplicity-three-one-way} と同じ
+pencil の正規化を用い，$E_0$ 上の $L$ は階数零または一とする．
+$g=u^2$ の rigid Schur completion では $L=0$，$\operatorname{rank}P\le1$ が必要である．
+さらに $L=0$ で $P\ne0$ なら $\operatorname{rank}q\le1$ であり，
+$X$ は固有値 $1/t$ を持つ．
+
+$L$ の階数が一の場合，その鎖の基底を $Lb_0=b_1$ とし，
+$Xb_i=a_i b_i$，$P=b_0 p_0+b_1 p_1$ と書く．
+$p_0,p_1$ は一側のそれぞれ重み零と一に支持する．
+このとき $p_0\ne0$ なら
+\[
+ a_1=a_0,qquad p_1=p_0J,qquad
+ \operatorname{rank}N_v=2,qquad c=2,\qquad\gamma=0 .
+\]
+\end{proposition}
+\begin{proof}
+$t\ne0$ かつ $H(1,t)\ne0$ とし，$N_u+Z=I$ に再正規化する．
+$D_1=(I+J)^{-1}$ と置くと，正規化後の $N_u,N_w$ は
+\[
+ D=\begin{pmatrix}L&0\\0&D_1\end{pmatrix},\qquad
+ A=\begin{pmatrix}(I-L)X&(I-L)P\\D_1q&D_1F\end{pmatrix}.
+\]
+ここで $L^2=0$ を用いた．
+交換子像 $H=\operatorname{im}[A,D]$ の零側への射影階数を $h_0$ とする．
+上右 block を左から $I+L$，右から $D_1^{-1}$ で変換すると
+\[
+ (I+L)[A,D]_{01}D_1^{-1}=P-LP(I+J)
+\]
+となる．$P\ne0$ ならこの式は非零である．実際，零なら $P=LP(I+J)$ を
+繰り返して $L^2=0$ により $P=0$ となる．従って $h_0\ge1$ である．
+また $L=0$ なら上左 block は零なので $h_0=\operatorname{rank}P$ である．
+
+$g=u^2$ では，第二拡大成分の接合像は $D^2(\ker N_v)$ を $H$ で割ったものである．
+$D^2$ は零側を殺し，一側では可逆である．
+$d=\dim(\ker N_v\cap E_0)$ とすると，第二成分の像の次元は
+少なくとも $\beta_v-d-(c-h_0)$ である．
+$\gamma=\beta_u+\beta_v-c-2$ と比較して
+\[
+ d\ge 2-\beta_u+h_0
+\]
+を得る．
+$L$ が階数一なら $\beta_u=1$ で，
+命題~\ref{prop:split-multiplicity-three-one-way} により $qb_1\ne0$ だから $d\le1$ である．
+定理~\ref{thm:split-multiplicity-three-one-way-exclusion} から $P\ne0$ が必要なので，
+$h_0\ge1$ となり矛盾する．
+$L=0$ なら $\beta_u=2$ である．$P$ の階数が二なら $d=2$ が必要となる．
+これは $N_v$ が零側全体を殺すことを意味し，分離した pencil の正規化で
+$q=0$，$X=t^{-1}I_2$ を得る．このとき第一拡大成分の三つの変形の評価は
+すべて $\ker N_u=E_0$ 上で同じ写像の scalar 倍であり，
+必要な接写像の階数二を持たない．従って $P$ の階数は高々一である．
+階数一なら $d\ge1$ なので，零側から $N_v$ への列の式
+$((I-tX)x,-tqx)$ から残る二条件も直ちに従う．
+
+最後に $L$ が階数一で $p_0\ne0$ とする．
+分離した pencil の正規化において，$N_v$ は重み零の source
+（$b_0$ と一側の重み零）からの像に零側の $b_0$ 成分を持つ．
+また重み一の source からの像は零側の $b_1$ と一側の重み零に入り，
+$b_1$ の列は一側に $-tqb_1\ne0$ を持つ．
+これらは互いに独立であり $\operatorname{rank}N_v\ge2$ である．
+交換子像には $b_1$ の列から来る純粋な一側の非零列 $-D_1^2qb_1$ が含まれる．
+従って $c\ge1+h_0\ge2$ である．
+$\beta_u=1$ より $c+\operatorname{rank}N_v+\gamma=4$ であるから，
+$c=2$，$\operatorname{rank}N_v=2$，$\gamma=0$，$h_0=1$ を得る．
+上の上右 block の式の二行は $p_0$ と $p_1-p_0-p_0J$ である．
+$p_1-p_0J$ は重み一に支持するので，射影階数一から $p_1=p_0J$ が従う．
+従って変換した零側への射影像は $b_0-b_1$ の直線である．
+一方，交換子の $b_0$ の列の零側成分は $(a_1-a_0)b_1$ であり，
+$ I+L$ で変換しても同じである．よって $a_1=a_0$ である．
+\end{proof}
