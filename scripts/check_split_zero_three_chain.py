@@ -361,6 +361,27 @@ def main():
             assert s.trace(A) == fixed_trace+shift
     print('Verified both aligned (2,2,1) deformations over QQ')
 
+    mixed_first = K.row_join(split_lift(W**2-V**2, U*W)).col_join(s.zeros(2, 3).row_join(SPLIT_Q))
+    mixed_variations = [
+        over_field(contract(mixed_first, arrow*identity[:, i]*identity[j, :]))
+        for arrow in (U, V, W) for i in range(5) for j in range(5)
+    ]
+    for nu in (root_1, root_2):
+        for m in (root_1, root_2):
+            A = s.diag(a, nu, nu, m, m)
+            A[0, 3] = 1
+            B = identity-t*A
+            incidence = over_field(contract(mixed_first, U*three_two_D+V*B+W*A))
+            left = incidence.transpose().nullspace()
+            right = incidence.nullspace().transpose()
+            assert left.shape == (7, 25) and right.shape == (25, 7)
+            columns = [
+                over_field(s.Matrix(list((left*variation*right).to_Matrix())))
+                for variation in mixed_variations
+            ]
+            assert DomainMatrix.hstack(*columns).rank() == 24
+    print('Verified second rigidity rank 24 for the four split (1,3) forms over QQ(t)')
+
 
 if __name__ == '__main__':
     main()
