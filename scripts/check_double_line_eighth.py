@@ -461,16 +461,12 @@ def check_simple_factor_squarezero_families():
         print(f'Square-zero simple factor, offset {offset}: verified trace family')
 
 
-def check_simple_factor_squarezero_rigidity():
-    from itertools import product
+def second_rigidity_rank(D, t):
 
     from sympy.polys.matrices import DomainMatrix
 
     extension = jordan_lift(V**2-U**2, 0)
     first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(JORDAN_Q))
-    D = s.diag(0, 0, 0, 0, 1)
-    D[:2, 2:4] = s.eye(2)
-    t = s.Symbol('t')
     field = s.QQ.frac_field(t)
 
     def over_field(matrix):
@@ -491,6 +487,17 @@ def check_simple_factor_squarezero_rigidity():
         columns = [over_field(s.Matrix(list((left*delta*right).to_Matrix())))
                    for delta in perturbations]
         return DomainMatrix.hstack(*columns).rank()
+
+    return rigidity_rank
+
+
+def check_simple_factor_squarezero_rigidity():
+    from itertools import product
+
+    D = s.diag(0, 0, 0, 0, 1)
+    D[:2, 2:4] = s.eye(2)
+    t = s.Symbol('t')
+    rigidity_rank = second_rigidity_rank(D, t)
 
     signs = tuple(product((-1, 1), repeat=2))
     aligned = []
@@ -518,6 +525,40 @@ def check_simple_factor_squarezero_rigidity():
     print('Square-zero simple factor: verified ten aligned and two staggered ranks over QQ(t)')
 
 
+def check_length_three_completion():
+    t = s.Symbol('t')
+    roots = (1/(t-1), 1/(t+1))
+    D = s.diag(0, 0, 0, 0, 1)
+    D[0, 1], D[1, 2], D[0, 2] = 1, 1, -1
+    rigidity_rank = second_rigidity_rank(D, t)
+    u, m = s.symbols('u m', nonzero=True)
+    k = t**2-1
+
+    def matrix(a, b, h, u, m):
+        return s.Matrix([
+            [a, -b, h, -1, 0],
+            [0, b, -h, 1, 0],
+            [0, 0, h, 0, 0],
+            [0, u, 0, 0, 0],
+            [0, m*(b-a), 0, m, 0],
+        ])
+
+    for a, h in (roots, roots[::-1]):
+        assert rigidity_rank(matrix(a, h, h, 0, 1)) == 22
+
+    quotient = s.eye(5)[1:, :]
+    quotient[3, 0] = -m
+    for a in roots:
+        for h in roots:
+            b = h+u*(k*h-2*t)
+            A = matrix(a, b, h, u, m)
+            row = quotient*(A*D-D*A)[:, 2]
+            G = quotient*((s.eye(5)-D-t*A)**2-A**2)
+            for column, multiple in enumerate((0, k*b-2*t, t-k*h, k+1/u, 0)):
+                assert (G[:, column]-multiple*row).applyfunc(s.cancel).is_zero_matrix
+    print('Length three: verified two rigidity ranks and all four trace variation identities')
+
+
 if __name__ == '__main__':
     main()
     check_rank_boundaries()
@@ -534,3 +575,4 @@ if __name__ == '__main__':
     check_squarezero_simple_factor_variation()
     check_simple_factor_squarezero_families()
     check_simple_factor_squarezero_rigidity()
+    check_length_three_completion()

@@ -885,7 +885,7 @@ source，target，三つの矢の定数基底変換で割る．その全同型�
 \begin{corollary}[線型核を持つ AS 第一 net の候補]
 \label{cor:linear-kernel-as-candidate-list}
 線型原始右核を持つ AS 第一 net は核次数 $(1,3,0)$ を持ち，
-十五個のパラメータを持たない型または二つの一変数族のいずれかである．
+十四個のパラメータを持たない型または二つの一変数族のいずれかである．
 残る各型での AS completion の存在は別に判定する必要がある．
 \end{corollary}
 \begin{proof}
@@ -897,8 +897,8 @@ source，target，三つの矢の定数基底変換で割る．その全同型�
 定理~\ref{thm:diagonal-eight-no-rigid-completion} によりさらに八型を排除する．
 定理~\ref{thm:smooth-quotient-no-rigid-completion} により，滑らかな商の五型と
 一つの一変数族，一つの二変数族も排除する．
-定理~\ref{thm:double-line-third-exclusion}，\ref{thm:double-line-fifth-seventh-exclusion} により
-二重直線商の第三・第五・第七型も排除する．
+定理~\ref{thm:double-line-third-exclusion}，\ref{thm:double-line-fifth-seventh-exclusion}，
+\ref{thm:double-line-eighth-exclusion} により二重直線商の第三・第五・第七・第八型も排除する．
 AS completion はこの剛性条件を満たすので，前の定理の一覧からこれらを除けばよい．
 \end{proof}
 
@@ -4014,4 +4014,69 @@ $Ay=u(y)b_0+(qy)e$ と書くと，$pAy=u(y)pb_0$ である．
 実際，$q$ が $\ker B$ で非零なら $e\in H$ であり，零なら第二項が消える．
 $P=0$ より $Ae=0$ なので $pA^2y=a\,pAy$ となり，第一方向の剛性に反する．
 
+\end{proof}
+
+\begin{theorem}[二重直線商の第八型の全排除]
+\label{thm:double-line-eighth-exclusion}
+二重直線商の第八型には rigid Schur completion が存在しない．
+\end{theorem}
+\begin{proof}
+これまでの排除と命題~\ref{prop:double-line-eighth-length-three-weights} により，
+その命題の $k=1,s=2,P=0,v\ne0$ の場合だけが残る．
+$d$ を取り直して $v=1$ とし，基底を $(b_0,b_1,b_2,d,e)$ とする．
+$\ell=qb_1$，$m=qd$ と書くと
+\[
+ A=\begin{pmatrix}
+ a&-b&h&-1&0\\
+ 0&b&-h&1&0\\
+ 0&0&h&0&0\\
+ 0&u&0&0&0\\
+ 0&\ell&0&m&0
+ \end{pmatrix}.
+\]
+交換子の像 $H$ は次の三列で張られる．
+\[
+ (a-b)b_0-\ell e,\qquad -b_0-me,\qquad
+ (b-h)b_1+(2h-b-a)b_0+ud+\ell e .
+\]
+$G=(I-D-tA)^2-A^2$，$K=t^2-1$，$J(z)=1-2tz+Kz^2$ と置く．
+$t\ne\pm1$ としてよい．右核の $x$ の空間は
+$b_0,d,-a b_1,-b_2-me$ で張られ，$Ge=0$ である．
+以下では $\gamma=\operatorname{rank}(Gx\bmod H)=2-c$ を用いる．
+
+\paragraph{$c=1$ の場合．}
+$b=h$，$u=0$，$\ell=m(b-a)$ であり，$q\ne0$ から $m\ne0$ である．
+$Gd$ の $d$ 成分は一で，$H$ は $d$ 成分を持たない．
+$Gb_0,Gb_2$ は $d$ 成分を持たないため，$\gamma=1$ から両方とも $H$ に入る．
+$Gb_0=J(a)b_0$ および $Gb_2$ の $b_2$ 成分 $J(b)$ から，$J(a)=J(b)=0$ を得る．
+$e$ を取り直して $m=1$ としてよい．
+$a=b$ なら $b_2$ を $b_0$ に送り他の基底を殺す写像が $A,D$ に可換で，Schur 性に反する．
+$a\ne b$ なら二根の順序で決まる二つの表示となる．
+両表示の第二方向の剛性階数は $\mathbb Q(t)$ 上で二十二であり，
+接合階数十八の全特殊点でも二十二以下である．
+計算は \nolinkurl{scripts/check_double_line_eighth.py} で再現できる．
+
+\paragraph{$c=2$ の場合．}
+$u=0$ なら $H$ は $d$ 成分を持たず $Gd$ の $d$ 成分は一となるので，
+$\gamma=0$ に反する．よって $u\ne0$ で，三列目は最初の二列の空間と独立である．
+従って $\ell=m(b-a)$，$m\ne0$ である．
+$H\cap\mathbb C b_0=0$ なので $Gb_0=J(a)b_0\in H$ は $J(a)=0$ を与え，
+$Gb_2\in H$ の $b_2$ 成分から $J(h)=0$ を得る．
+$Gd$ の $b_1,d$ 成分を比較すると
+\[
+ u(Kb-2t)=(b-h)(1+Ku),
+ \qquad b=h+u(Kh-2t).
+\]
+この条件の十分性は次の列の計算で確認できる．
+$b_0=-me$ とした商において，交換子の三列目を $w_*=(b-h)b_1+ud+2m(b-h)e$ と書くと
+\[
+ Gb_0=0,\qquad Gb_2=(t-Kh)w_*,
+ \qquad Gd=(K+1/u)w_*,\qquad Gb_1=(Kb-2t)w_* .
+\]
+ここで $J(a)=J(h)=0$ を代入した．従って $u$ を非零の範囲で変え，
+$b=h+u(Kh-2t)$ と $\ell=m(b-a)$ を対応させれば，
+$c=2$ と $\gamma=0$ が保たれ，接合階数は十八のままである．
+$Kh-2t$ は $-K$ と $J$ のもう一つの根との積で，非零である．
+従って $A$ の跡 $a+b+h$ が変わる．正規化 $N_v+tN_u+N_w=I$ を固定しているため，
+これは同時共役の変形ではなく，第二方向の剛性に反する．
 \end{proof}
