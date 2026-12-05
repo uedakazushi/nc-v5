@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.144。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.145。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1260,3 +1260,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 定理 `thm:split-two-three-multiplicity-three-no-start` で、分裂商 $\{2,3\}$ の重複度三で零側が長さ二の鎖を持つ場合も、始端への順向き結合を排除した。第一成分の重み $-1$ 評価と右核の階数条件から $J=tF$ を得ると、第一方向の評価先が一次元に縮む。
 
 命題 `prop:split-nonmonomial-multiplicity-three-terminal-rank-one-excluded` で、重複度三の長さ二の鎖を持つ両分裂商では $N_v$ の階数一を排除した。終端の第一成分の変形評価が交換子像と第二成分の評価で消える。
+
+命題 `prop:split-nonmonomial-multiplicity-three-terminal-weights` で両分裂商の重複度三・長さ二の鎖の終端結合を絞った。一側の重みは $1,0,-1$ の各一直線、$a_0=a$、$(J-tF)q_1\ne0$ である。定理 `thm:split-two-three-multiplicity-three-no-two-chain` は $\{2,3\}$ 型のこの鎖型を全排除する。始端成分を持つ右核元での $w^2$ 評価が交換子像の外に出る。$\{1,3\}$ 型では同じ右核元での $uw$ 評価を使って残る結合係数を制約する。

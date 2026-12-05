@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.144。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.145。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.145 の命題 `prop:split-nonmonomial-multiplicity-three-terminal-weights` と定理 `thm:split-two-three-multiplicity-three-no-two-chain` は、分離表示の重み別階数と再正規化後の交換子像・右核評価の比較による。証明に外部計算は不要。
 
 v0.144 の命題 `prop:split-nonmonomial-multiplicity-three-terminal-rank-one-excluded` は、階数一の重み別表示で交換子と二次評価を計算し、両分裂商で第一方向の剛性との矛盾を示す。
 
