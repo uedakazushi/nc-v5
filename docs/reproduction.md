@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.57。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.58。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.58 の $\{0,3\}$ 型の重複度二・$(2,1)$ 型の一方向結合の全排除は定理 `thm:split-zero-three-multiplicity-two-one-way-exclusion` による。`python scripts/check_split_zero_three_chain.py` で最後の表示の接合階数18と第二方向の剛性階数20を有理関数体上で照合した。latexmk で281ページの PDF と SyncTeX を生成し、最終ログに警告、組版のはみ出し・不足、欠落文字がないことを確認した。
 
 v0.57 の $\{0,3\}$ 型の重複度二・長さ三の鎖の排除は定理 `thm:split-zero-three-multiplicity-two-length-three` による。交換子像の $D^2$ の余核への射影と第一成分の接写像を比較し、交換子と鎖の端での二次評価を記号行列で照合した。latexmk で279ページの PDF と SyncTeX を生成し、最終ログに警告、組版のはみ出し・不足、欠落文字がないことを確認した。
 
