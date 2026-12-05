@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.28。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.29。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -296,6 +296,11 @@ smooth商では基点の dual conic 上・外の二軌道とも商 block の階�
 定理 `thm:diagonal-eight-no-rigid-completion` は階数二以上の残余を閉じる。
 二次元間の可逆 block を縮約し、最高二変数の表示の全例外曲線を処理する。
 三次元重みは75支持で Euler 形式1。15支持は一般点で非Schur、60支持は開軌道代表の階数・剛性で排除する。
+
+smooth 商の rank 一摂動では `lem:smooth-rankone-primary-cyclic` により A は巡回的で、各 primary 部分で r または s が巡回的である。
+`prop:smooth-rankone-repeated-lines` は行列式の重複度を最大非零モーメントから求め、それ以外の残余因子が被約であることを示す。
+`cor:smooth-repeated-factor-shapes` により重複成分は直線だけで、非接線の重複は交換子階数一・積の偏差階数二の枝で二重に限り、残る三本は接線。
+`cor:smooth-no-fifth-power-determinant` では五重直線を排除する。
 
 任意の商について、第二netで評価したKoszul blockと商blockのcorankをκ,β、
 接合写像 `δ_C:ker Q_N→coker K_N` のrankをγとすると、rankΦ18は `κ+β−γ=7` と同値。

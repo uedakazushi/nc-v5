@@ -814,8 +814,8 @@ $M,N$ がともに Schur で
  \operatorname{rank}\Psi_N=26,\qquad d_N\ne0
 \]
 を満たすなら，行列式曲線 $\{d_N=0\}$ は非被約である．
-従って滑らかな商を持つ AS 第一 net の補完は，
-第二 net の行列式が恒等零となる枝と，非零かつ非被約となる枝に限られる．
+系~\ref{cor:linear-kernel-partner-nonsingular} と合わせると，
+滑らかな商を持つ AS 第一 net の第二行列式は非零かつ非被約である．
 第一 net 方向の剛性は，この限定には必要ない．
 \end{theorem}
 \begin{proof}
@@ -831,7 +831,7 @@ $A$ が相異なる五つの非零固有値を持つ $N=(I,A,B)$ の表示にで
 階数一交換子の三角化自体は既知の結果である．
 本節の具体的な帰結は，接合写像の階数式と単純スペクトルでの変形障害を組み合わせて，
 滑らかな商に対する全ての被約 determinant を排除する点にある．
-非被約 determinant および恒等零 determinant の全 completion は，この定理では決定していない．
+非被約 determinant の全 completion は残る．
 
 \begin{example}[rank 十八と両 Schur 条件を満たす非二次点]
 \label{ex:linear-kernel-full-incidence-nonquadratic}
@@ -865,3 +865,134 @@ full incidence に属する．第一 net の原始核次数型は $(1,3,0)$ で�
 従ってこの例は，二次性に両剛性を加えた条件への反例ではない．
 以上の有限恒等式と階数は \nolinkurl{scripts/check_linear_kernel_incidence.py} で再現する．
 \end{example}
+
+\subsection{非被約行列式の重複成分}
+
+\begin{lemma}[階数一摂動の Schur 条件と巡回性]
+\label{lem:smooth-rankone-primary-cyclic}
+$A$ が可逆，$B=(-I+rs^t)A^{-1}$ かつ $(I,A,B)$ が Schur であるとする．
+$A$ の各 primary block は一つの Jordan block である．
+さらに固有値 $\lambda$ の primary 空間 $V_\lambda$ ごとに，
+$r_\lambda$ が巡回 vector であるか，$s_\lambda^t$ が巡回 covector である．
+\end{lemma}
+\begin{proof}
+両方が巡回的でなければ，$\mathbb C[x]$ 加群
+\[
+ V_\lambda/\mathbb C[A]r_\lambda,qquad
+ W_\lambda=\bigcap_{j\ge0}\ker(s_\lambda^t A^j)
+\]
+はともに非零である．同じ固有値に属する二つの非零有限長加群の間には，
+単純商から単純部分加群への合成により非零準同型がある．
+従って商と包含を合成し，他の primary 部分では零とすると，
+$A$ と可換で $r$ を殺し，$s^t$ によって殺される非零行列を得る．
+これは $rs^t$，従って $B$ とも可換するが，$r\ne0$ を殺すので非 scalar である．
+Schur 性に反する．一つの vector または covector が primary 空間を巡回生成するためには，
+その primary 部分は一つの Jordan block でなければならない．
+\end{proof}
+
+\begin{proposition}[階数一摂動の行列式に現れる重複直線]
+\label{prop:smooth-rankone-repeated-lines}
+補題~\ref{lem:smooth-rankone-primary-cyclic} の仮定の下で，
+$V_\lambda$ の次元を $m_\lambda$，$J_\lambda=A|_{V_\lambda}-\lambda I$ とする．
+$k_\lambda$ を
+\[
+ k_\lambda=
+ \begin{cases}
+ m_\lambda-1-\max\{j:s_\lambda^tJ_\lambda^j r_\lambda\ne0\},
+     &\text{非零の項がある場合},\\
+ m_\lambda,&\text{全ての項が零の場合}
+ \end{cases}
+\]
+と定める．$q_\lambda=\lambda u+\lambda^2v-w$ とすると，
+\[
+ \det(uI+vA+wB)=\left(\prod_\lambda q_\lambda^{k_\lambda}\right) f(u,v,w)
+\]
+であり，$f$ は被約で，どの $q_\lambda$ でも割れない．
+従って重複成分は $k_\lambda\ge2$ の直線だけであり，その重複度は $k_\lambda$ に等しい．
+各直線 $q_\lambda=0$ は双対 conic $u^2+4vw=0$ の接線である．
+\end{proposition}
+\begin{proof}
+右から $A$ を掛け，行列式補題を適用すると
+\[
+ \det(A)\det(uI+vA+wB)
+ =\prod_\lambda q_\lambda^{m_\lambda}
+   \left(1+w\sum_\lambda
+   s_\lambda^t\bigl(q_\lambda I+
+          (u+2v\lambda)J_\lambda+vJ_\lambda^2\bigr)^{-1}r_\lambda\right).
+\]
+各逆行列は $J_\lambda$ が冪零なので有限和で書ける．
+モーメントがすべて零なら，その $\lambda$ の分数項は零である．
+そうでなければ $j=m_\lambda-k_\lambda-1$ と置くと，
+その分数項の最高位の極は
+\[
+ \frac{(-1)^j (u+2v\lambda)^j s_\lambda^t J_\lambda^j r_\lambda}
+      {q_\lambda^{j+1}}
+\]
+である．実際，分子の冪零行列の $j$ 乗で $J_\lambda^{j}$ より高い冪は全て
+モーメントが零であり，それより低い逆行列の項は極の次数が小さい．
+この係数は $q_\lambda$ を法として零にならず，
+$w$ も $q_\lambda$ で割れない．他の固有値の項は $q_\lambda$ 方向に極を持たない．
+従って $k_\lambda<m_\lambda$ なら $q_\lambda$ の重複度は
+正確に $k_\lambda$ である．
+
+全ての指定因子を除いた残りを $f$ とする．$w=0$ 上では非零定数倍を除いて
+\[
+ f(u,v,0)=\prod_\lambda \bigl(\lambda(u+\lambda v)\bigr)^{m_\lambda-k_\lambda}.
+\]
+特に $k_\lambda=m_\lambda$ の場合，$p_\lambda=[-\lambda:1:0]$ で $f$ は非零なので，
+この場合にも $q_\lambda$ の重複度は正確に $k_\lambda$ である．
+$f$ が直線 $w=0$ と交わる点は，$m_\lambda-k_\lambda>0$ の $p_\lambda$ である．
+この差が一なら $w=0$ に沿う微分が非零となる．
+差が二以上なら，$p_\lambda$ での $w$ 方向の微分には，最高位の極の項だけが寄与する．
+分子の $(u+2v\lambda)^j$ はそこで $\lambda^j\ne0$ であり，
+モーメントと他の固有値に属する因子も非零なので，その微分は非零となる．
+従って $f=0$ は直線 $w=0$ との全交点で滑らかである．
+任意の重複成分はこの直線と交わるため，$f$ は被約である．
+最後に $q_\lambda$ の係数点は
+$\lambda^2+(\lambda^2)(-1)=0$ を満たすので，
+$u^2+4vw=0$ の接線に対応する．
+\end{proof}
+
+\begin{corollary}[滑らかな商の補完に残る重複因子]
+\label{cor:smooth-repeated-factor-shapes}
+滑らかな商を持つ第一 net の rigid Schur completion では，
+第二行列式の重複既約因子は全て直線である．
+$N=(I,A,B)$ を $A$ も可逆となる接線チャートに取ったとき，
+$\operatorname{rank}(I+BA)=1$ なら重複直線は双対 conic の接線に限られる．
+$\operatorname{rank}(I+BA)=2$ で接線以外の重複直線があるなら，
+その重複度は二であり，残る三次分は接線三本の積である．
+\end{corollary}
+\begin{proof}
+特異枝は系~\ref{cor:linear-kernel-partner-nonsingular} で排除され，
+命題~\ref{prop:smooth-incidence-no-dual-conic} により双対 conic は成分ではない．
+従って双対 conic 上の一般の接点 $q$ で $N_q$ を可逆にでき，
+その接線上で conic の外かつ行列式が非零の点 $p$ を取れる．
+補題~\ref{lem:smooth-dual-conic-simple-spectrum} と同じ座標変換で
+$N_p=I$，$A$ を $N_q$ による可逆係数に取る．
+この正規化には行列式の被約性は不要である．
+
+$\operatorname{rank}(I+BA)=1$ なら前命題が適用できる．
+階数十八の式により，残る場合は $\operatorname{rank}(I+BA)=2$，
+$\operatorname{rank}[A,B]=1$ である．このとき $A,B$ は同時に上三角化できる．
+その対角係数を $(a_i,b_i)$ とすれば行列式は
+$\prod_i(u+a_i v+b_iw)$ である．この直線は $1+a_i b_i=0$ のとき双対 conic の接線である．
+上三角行列 $I+BA$ の非零対角成分の数は階数以下なので，
+接線以外の因子は重複度を数えて高々二本となる．結論が従う．
+\end{proof}
+
+\begin{corollary}[滑らかな商における五重直線の排除]
+\label{cor:smooth-no-fifth-power-determinant}
+滑らかな商を持つ第一 net の rigid Schur completion の第二行列式は，
+一次式の五乗にはならない．
+\end{corollary}
+\begin{proof}
+前系と同じ接線チャートを取り，$A$ を可逆とする．
+行列式が一次式の五乗なら $w=0$ への制限から $A$ の固有値は一つである．
+階数一摂動の枝では前補題により $r$ または $s^t$ が巡回的で，
+どちらも非零なので $s^tJ^j r$ の全てが零になることはない．
+従って $k_\lambda<5$ であり，命題~\ref{prop:smooth-rankone-repeated-lines} の
+被約な残りの因子と合わせても五重直線は得られない．
+残る枝では $A,B$ は同時に上三角化でき，その対角の組は全て同じ $(a,b)$ でなければならない．
+すると $A-aI,B-bI$ はともに狭義上三角となり，
+共通の top から socle への階数一の写像が両係数と可換して Schur 性に反する．
+\end{proof}

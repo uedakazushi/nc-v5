@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.28。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.29。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.29 では `python scripts/check_smooth_repeated_factors.py` で19個の巡回 Jordan 例につき、指定直線の重複度と残余因子の交点における微分を厳密に照合した。一般の主張は主稿の行列式公式による。
+LuaLaTeX/latexmk は終了コード0で、235頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.28 では `python scripts/check_diagonal_rank_two_blocks.py` で可逆ブロックを含む固定1674表示、一変数228表示、二変数6表示を検査した。
 `python scripts/check_diagonal_large_weights.py` で三次元重みを含む75支持を生成し、非Schurの15支持の構造を照合し、60開軌道の代表と階数を厳密に検証した。
