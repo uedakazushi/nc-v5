@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.159。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.160。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.160 の定理 `thm:split-nonmonomial-multiplicity-three-excluded` は、両非単項式分裂商の重複度三を全排除する。`python scripts/check_split_two_way_adjacent_weights.py` により最後の十二表示の接合階数十八と第二方向の剛性階数二十一・二十二・二十三を有理関数体上で確認する。
 
 v0.159 の命題 `prop:split-multiplicity-three-semisimple-two-way-side-weights` は、隣接重みで一側の重み次元を三直線に制限する。重み別生成と右核の二次評価による証明で、外部計算は不要。
 
