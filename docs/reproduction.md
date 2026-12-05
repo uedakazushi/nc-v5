@@ -1,7 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.29。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.30。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.30 では `python scripts/check_smooth_rankone_jets.py` を実行し、交換子階数二の25個の巡回 Jordan 例で、接合写像の直接計算と Laurent 圧縮公式の六係数を有理数上で照合した。階数は3が9例、6が16例。全排除の一般証明は主稿の定理 `thm:smooth-rank-one-product-full-exclusion` にある。
+LuaLaTeX/latexmk は終了コード0で、237頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.29 では `python scripts/check_smooth_repeated_factors.py` で19個の巡回 Jordan 例につき、指定直線の重複度と残余因子の交点における微分を厳密に照合した。一般の主張は主稿の行列式公式による。
 LuaLaTeX/latexmk は終了コード0で、235頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。

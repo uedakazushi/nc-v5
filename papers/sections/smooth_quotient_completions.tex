@@ -831,7 +831,7 @@ $A$ が相異なる五つの非零固有値を持つ $N=(I,A,B)$ の表示にで
 階数一交換子の三角化自体は既知の結果である．
 本節の具体的な帰結は，接合写像の階数式と単純スペクトルでの変形障害を組み合わせて，
 滑らかな商に対する全ての被約 determinant を排除する点にある．
-非被約 determinant の全 completion は残る．
+非被約 determinant の枝は以下でさらに絞る．
 
 \begin{example}[rank 十八と両 Schur 条件を満たす非二次点]
 \label{ex:linear-kernel-full-incidence-nonquadratic}
@@ -995,4 +995,140 @@ $\prod_i(u+a_i v+b_iw)$ である．この直線は $1+a_i b_i=0$ のとき双�
 残る枝では $A,B$ は同時に上三角化でき，その対角の組は全て同じ $(a,b)$ でなければならない．
 すると $A-aI,B-bI$ はともに狭義上三角となり，
 共通の top から socle への階数一の写像が両係数と可換して Schur 性に反する．
+\end{proof}
+
+\begin{theorem}[滑らかな商の階数一摂動枝の全排除]
+\label{thm:smooth-rank-one-product-full-exclusion}
+滑らかな二次元商を持つ第一 net の rigid Schur completion で，
+第一・第二両方向の剛性を課すと，
+$\operatorname{rank}(I+BA)=1$ は起こらない．
+ここで $N=(I,A,B)$ は可逆係数を単位行列にした滑らかな商の標準チャートである．
+\end{theorem}
+\begin{proof}
+$B=(-I+rs^t)A^{-1}$ と書く．以下，$U_r$ と $U_s$ はそれぞれ $r$ と $s^t$ の
+非零 primary 成分を含む primary 空間の直和を表す．
+補題~\ref{lem:smooth-rankone-primary-cyclic} により，
+$A$ は巡回的で各 primary 部分で $r$ または $s^t$ が巡回的である．
+
+$\operatorname{rank}[A,B]=1$ の場合を先に扱う．
+$[A,B]=Ars^t A^{-1}-rs^t$ の二つの階数一項から，
+$r$ が右固有ベクトルであるか $s^t$ が左固有ベクトルである．
+前者では $\operatorname{im}[A,B]=\mathbb Cr$ であり，$A^{-1}r$ もこの直線に入る．
+$A,B$ はこの直線を保ち，四次元商 $V/\mathbb Cr$ では $B=-A^{-1}$ となる．
+左核の $p$ はこの直線を殺すので，接合写像は商上で Laurent 多項式 $F$ を評価して得られる．
+後者では四次元空間 $\ker s^t$ が $A,B$ に不変で，その上で $B=-A^{-1}$ となる．
+右核を表す $y$ はこの空間にあるので，同じ代入によりその空間上での $F$ の評価となる．
+いずれの場合も接合写像の拡大 class に関する線型像は高々四次元であるから，
+その normal map の階数も高々四である．
+第一方向の剛性に必要な階数五（命題~\ref{prop:linear-kernel-extension-tangent-obstruction}）
+に届かない．
+
+以下 $\operatorname{rank}[A,B]=2$ とする．
+可逆係数のチャートにいるので $d_N\ne0$ である．第二方向の剛性から行列式曲線は非被約であり
+（定理~\ref{thm:smooth-rigid-determinant-nonreduced}），
+命題~\ref{prop:smooth-incidence-no-dual-conic} により双対 conic 自体は成分ではない．
+座標変換で一般の接線を $w=0$ に取る．
+このとき $A$ を可逆にでき，接線は行列式曲線の被約化と相異なる成分の交点や特異点を避けて
+横断的に交わる．これは補題~\ref{lem:smooth-dual-conic-simple-spectrum} の接線 incidence の議論を
+被約化に適用したものである．
+この変更は $\operatorname{rank}Q_N$ と $\operatorname{rank}K_N$ を保つので，
+新しい $(I,A,B)$ でも $\operatorname{rank}(I+BA)=1$ と $\operatorname{rank}[A,B]=2$ が成立する．
+
+命題~\ref{prop:smooth-rankone-repeated-lines} の記法を使う．
+$m_\lambda>1$ なら接線との交点は重複成分上にあり，その成分は $q_\lambda=0$ の直線である．
+その交点が残余因子上にもあれば成分間の交点になるため，
+$k_\lambda=m_\lambda$ である．従ってその primary 部分の全モーメントが零であり，
+巡回性により $r_\lambda$ または $s_\lambda^t$ は零である．
+よって primary 空間を，$r$ だけが非零の部分の和 $V_R$，
+$s^t$ だけが非零の部分の和 $V_S$，
+両者が非零の部分の和 $V_D$ に分けられる．
+$V_D$ は相異なる固有値の一次元空間の和であり，
+少なくとも一つの二次元以上の primary 空間が $V_R$ または $V_S$ にある．
+
+\paragraph{接合写像の圧縮．}
+$U=\langle r,Ar\rangle$ とすると，$\operatorname{rank}[A,B]=2$ により
+$\dim U=2$ で，$s^t,s^tA^{-1}$ も独立である．
+Laurent 座標を $F\in\langle x^{-2},x^{-1},1,x,x^2,x^3\rangle$，$x^{-2}$ の係数を $t$ とする．
+第~\ref{sec:smooth-quotient-completions} 節冒頭の接合写像の計算は，
+$p r=pAr=0$，$s^ty=0$ を用いた行列恒等式であり，$A$ が対角であることを要しない．
+その結果，階数十八の条件は $\delta_C=0$，すなわち
+\begin{equation}\label{eq:smooth-rankone-jet-compression}
+ F(A)y-tA^{-1}r\,s^tA^{-1}y\in U
+ \qquad(y\in\ker s^t)
+\end{equation}
+である．
+$\dim U_r=2$ なら $U=U_r$ なので，余核上では $F(A)$ の
+残り三次元空間上での評価だけが寄与する．従って normal map の階数は高々三となり，
+第一方向の剛性に反する．以下 $\dim U_r\ge3$ とする．
+
+まず $F(A)$ は $V_R$ と $V_S$ を殺す．
+$V_R$ の primary 空間 $V_\lambda$ について，式~\eqref{eq:smooth-rankone-jet-compression} から
+$F(A)V_\lambda\subset U\cap V_\lambda$ である．
+$U$ の元は $h(A)r$，$\deg h\le1$ と書ける．他の $r$ 支持の次元が二以上なら，
+その部分を殺す非零 $h$ は存在しない．他の $r$ 支持の次元が一なら，
+$U\cap V_\lambda$ は巡回 vector の張る直線であり，
+$\dim U_r\ge3$ から $\dim V_\lambda\ge2$ なので固有直線を含まない．
+他の $r$ 支持がなければ，$U$ は $\dim V_\lambda\ge3$ の巡回 block の
+$r,Ar$ の張る空間で，やはり固有直線を含まない．
+従って $A$ 不変な $F(A)V_\lambda$ は零である．
+$V_S$ の primary 空間では，式~\eqref{eq:smooth-rankone-jet-compression} をその block へ射影すると，
+$F(A)$ は $\ker s^t$ の射影を殺す．他の $s^t$ 支持があるなら射影は全体なので結論する．
+なければ $s^t$ はその空間で巡回的かつ非固有的である．
+$F(A)$ が非零なら階数一で行空間は $\mathbb Cs^t$ となるが，
+$A$ との可換性からその行空間は $A$ に不変となり矛盾する．
+
+\paragraph{残る一次元成分．}
+$r_0=\dim V_R$ とする．$r_0\ge3$ なら $A^{-1}r|_{V_R}$ は
+$\langle r|_{V_R},Ar|_{V_R}\rangle$ に含まれない．実際，その包含は
+$r|_{V_R}$ が巡回的であることから，次数二以下の非零多項式が $V_R$ 上で零になることを意味する．
+式~\eqref{eq:smooth-rankone-jet-compression} を $V_R$ に射影し，
+$s^tA^{-1}$ が $\ker s^t$ 上で非零であることを用いると $t=0$ を得る．
+また $U\to V_R$ は単射なので，式は $F(A)\ker s^t=0$ となる．
+$V_D$ の各一次元成分への $\ker s^t$ の射影は全射なので，$F(A)=0$ である．
+
+$r_0=2$ なら，$A^{-1}|_{V_R}=h_0(A)|_{V_R}$ と表す一次以下の多項式 $h_0$ は一意である．
+式~\eqref{eq:smooth-rankone-jet-compression} の $U$ の成分は $V_R$ への射影で一意に決まり，
+$V_D$ の固有値 $\mu$ の成分では
+\[
+ F(\mu)y_\mu=t\bigl(\mu^{-1}-h_0(\mu)\bigr)r_\mu\,s^t A^{-1}y .
+\]
+$xh_0(x)-1$ は $V_R$ の特性多項式で割り切れる非零二次式なので，
+$\mu^{-1}-h_0(\mu)\ne0$ である．$\dim U_r\ge3$ から $V_D\ne0$ であり，
+一つの $\mu$ を選べる．$s^t$ の支持は三次元なので，
+この $\mu$ の成分を除いた二次元上で $s^t$ は巡回的かつ非固有的である．
+従って $y_\mu=0$，$s^ty=0$，$s^tA^{-1}y\ne0$ となる $y$ が存在し，上式から $t=0$ を得る．
+あとは $U\to V_R$ の単射性により，前の場合と同様に $F(A)=0$ となる．
+
+$r_0\le1$ なら，二次元以上の primary 部分は $V_S$ にあり，
+$s^tA^{-1}$ は $V_S\cap\ker s^t$ 上で非零である．
+そこから $y$ を取ると $F(A)y=0$ なので，$t\ne0$ なら $A^{-1}r\in U$ となる．
+$\dim U_r\ge3$ と巡回性からこの包含は不可能なので $t=0$ である．
+$V_D$ の一次元成分には，$V_S$ の成分で $s^ty=0$ を補って任意の値を持つ $y$ が取れる．
+その $F(A)y$ は当該一次元成分だけにあり，そこに $U$ は非零に交わらない．
+実際，他の $r$ 支持の次元が二以上なので，一次以下の多項式でその支持を殺せない．
+これにより $F(A)=0$ を得る．
+
+いずれの場合も $t=0$，$F(A)=0$ である．
+$A$ の最小多項式は五次で定数項が非零であり，
+$x^2F(x)$ は定数項 $t=0$ の五次以下の多項式なので，$F=0$ となる．
+従って第一拡大は分裂し，第一 net の Schur 性に反する．
+\end{proof}
+
+\begin{corollary}[滑らかな商の第二行列式の直線分解]
+\label{cor:smooth-second-determinant-line-arrangement}
+滑らかな商を持つ AS 第一 net の第二行列式は，重複度を数えて五本の直線の積であり，
+そのうち少なくとも三本は双対 conic の接線である．
+可逆係数のチャートにおいて残る階数条件は
+\[
+ \operatorname{rank}[A,B]=1,\qquad
+ \operatorname{rank}(I+BA)=2,\qquad \delta_C=0
+\]
+である．
+\end{corollary}
+\begin{proof}
+系~\ref{cor:linear-kernel-partner-nonsingular} と前定理，および
+$c+k+\gamma=3$ より階数条件が従う．
+階数一交換子の三角化により行列式は直線の積になる．
+上三角の $I+BA$ は階数二なので，非零対角成分は高々二つであり，
+残りの少なくとも三成分は双対 conic の接線を与える．
 \end{proof}
