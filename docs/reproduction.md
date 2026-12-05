@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.167。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.168。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.168 の定理 `thm:split-one-three-multiplicity-two-semisimple-no-upper-only` は、順向き結合のみの半単純枝を、二固有値での右核評価と接合階数を保つ跡変形で排除する。外部計算は不要。
 
 v0.167 の命題 `prop:split-one-three-multiplicity-two-semisimple-one-way` は、第二方向の接写像から半単純枝の階数二の逆向き結合と、逆向き結合のみの枝を排除する。外部計算は不要。
 
