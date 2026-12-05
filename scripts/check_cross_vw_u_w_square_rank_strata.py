@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Necessary rank-stratum tests after normalizing the w arrow in degrees three through five."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import product
 
@@ -10,7 +10,7 @@ import sympy as s
 from check_coupled_cross_incidence import normal_forms
 from check_coupled_cross_weight_supports import groebner
 from check_cross_vw_u_square_w_graded import matching_bound
-from check_cross_vw_u_square_w_ideals import block_minors, small_ideal
+from check_cross_vw_u_square_w_ideals import block_minors, projected_kernel_generators, small_ideal
 from check_cross_vw_u_w_square_degree_two import arrow_matrix, graded_layouts, rank_charts
 
 # Matrix positions and arrow indices of a0, a2, b0, b1, a1 in the extension.
@@ -24,7 +24,7 @@ def extension_positions(source, target, degrees, arrows):
     return tuple(
         tuple(
             (indices[FIRST_SOURCE[j]-source[c]], 5*j+c,
-             indices[FIRST_TARGET[i]-target[r]], 5*i+r)
+             indices[FIRST_TARGET[i]-target[r]], 5*i+r, arrows[arrow][r, c])
             for r, c in product(range(5), repeat=2) if arrows[arrow][r, c]
         )
         for i, j, arrow in EXTENSIONS
@@ -40,11 +40,41 @@ def reduced_support(blocks, ranks, directions, ring, reduce):
         entries = {key: value for key, value in blocks[block].items() if key[side] != coordinate}
         return next(block_minors(entries, order, ring, reduce), None) is not None
 
-    return all(any(projected(k, c, 1) and projected(l, r, 0) for k, c, l, r in arrow)
+    return all(any(projected(k, c, 1) and projected(l, r, 0) for k, c, l, r, _ in arrow)
                for arrow in directions)
 
 
-def chart_statuses(blocks, distributions, determinant, directions):
+
+def nonzero_extension_pairings(blocks, ranks, directions, columns, rows, ring, reduce):
+    transposes = tuple({(col, row): value for (row, col), value in block.items()}
+                       for block in blocks)
+
+    @lru_cache(None)
+    def projected(index, slots, transpose):
+        entries = transposes[index] if transpose else blocks[index]
+        coordinates = rows[index] if transpose else columns[index]
+        return projected_kernel_generators(entries, coordinates, ranks[index], slots, ring, reduce)
+
+    for arrow in directions:
+        pieces = defaultdict(dict)
+        for k, c, l, r, value in arrow:
+            coefficient = reduce(ring.from_expr(value))
+            if coefficient:
+                pieces[k, l][r, c] = coefficient
+        for (k, l), entries in pieces.items():
+            right = projected(k, frozenset(c for _, c in entries), False)
+            left = projected(l, frozenset(r for r, _ in entries), True)
+            if any(reduce(sum(
+                (L[r]*value*R[c] for (r, c), value in entries.items() if r in L and c in R),
+                ring.zero,
+            )) for L, R in product(left, right)):
+                break
+        else:
+            return False
+    return True
+
+
+def chart_statuses(blocks, distributions, determinant, directions, columns, rows):
     bounds = tuple(matching_bound(block) for block in blocks)
     variables = sorted(set().union(*(value.free_symbols for b in blocks for value in b.values())),
                        key=str)
@@ -72,7 +102,7 @@ def chart_statuses(blocks, distributions, determinant, directions):
             yield "incidence support"
             continue
         if not all(any(ranks[k] <= deleted_bound(k, c, 1) and ranks[l] <= deleted_bound(l, r, 0)
-                       for k, c, l, r in arrow) for arrow in directions):
+                       for k, c, l, r, _ in arrow) for arrow in directions):
             yield "extension support"
             continue
         equations = {f for i, rank in enumerate(ranks) for f in small_equations(i, rank)}
@@ -85,6 +115,10 @@ def chart_statuses(blocks, distributions, determinant, directions):
             yield "lower rank"
         elif not reduced_support(blocks, ranks, directions, polynomial_ring, reduce):
             yield "reduced extension support"
+        elif not nonzero_extension_pairings(
+            blocks, ranks, directions, columns, rows, polynomial_ring, reduce,
+        ):
+            yield "cofactor pairings"
         else:
             yield "remaining"
 
@@ -95,6 +129,10 @@ def census(determinant_degree):
     live_charts = Counter()
     live_layouts = set()
     for source, target, blocks, distributions in graded_layouts(determinant_degree):
+        columns = tuple(tuple(5*i+j for i, j in product(range(5), repeat=2)
+                              if FIRST_SOURCE[i]-source[j] == degree) for degree in blocks)
+        rows = tuple(tuple(5*i+j for i, j in product(range(5), repeat=2)
+                           if FIRST_TARGET[i]-target[j] == degree) for degree in blocks)
         arrows = [arrow_matrix(source, target, i) for i in range(3)]
         for ranks, _, normal, det in rank_charts(source, target, arrows, determinant_degree):
             charts[sum(ranks)] += 1
@@ -103,7 +141,7 @@ def census(determinant_degree):
             entries = tuple({key: f for key, value in block.items() if (f := value.xreplace(subs))}
                             for block in blocks.values())
             directions = extension_positions(source, target, blocks, (*arrows[:2], normal))
-            outcomes = Counter(chart_statuses(entries, distributions, det, directions))
+            outcomes = Counter(chart_statuses(entries, distributions, det, directions, columns, rows))
             statuses.update(outcomes)
             if outcomes["remaining"]:
                 live_charts[sum(ranks)] += 1
@@ -115,15 +153,15 @@ def main():
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
             "incidence support": 48, "extension support": 88, "determinant": 24,
-            "lower rank": 11, "reduced extension support": 14, "remaining": 138,
-        }, {2: 15, 3: 24, 4: 7}, 23),
+            "lower rank": 11, "reduced extension support": 14, "cofactor pairings": 10, "remaining": 128,
+        }, {2: 12, 3: 22, 4: 7}, 22),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "incidence support": 330, "extension support": 514, "determinant": 207,
-            "lower rank": 3, "reduced extension support": 40, "remaining": 466,
-        }, {1: 14, 2: 48, 3: 30, 4: 5}, 26),
+            "lower rank": 3, "reduced extension support": 40, "cofactor pairings": 47, "remaining": 419,
+        }, {1: 10, 2: 47, 3: 30, 4: 5}, 26),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "incidence support": 176, "extension support": 110, "determinant": 90,
-            "reduced extension support": 37, "remaining": 75,
+            "reduced extension support": 37, "cofactor pairings": 2, "remaining": 73,
         }, {1: 5, 2: 16, 3: 9, 4: 1}, 6),
     }
     for determinant_degree, reference in sorted(expected.items()):

@@ -2716,3 +2716,37 @@ r&\text{接合支持}&\text{拡大支持}&\text{行列式}&\text{階数下限}&\
 \]
 \nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} で集計を再現する。
 \end{proof}
+
+\begin{proposition}[$(vw,uw^2)$ 型の拡大微分の余因子検査]
+\label{prop:cross-vw-u-w-square-cofactor-pairings}
+命題 \ref{prop:cross-vw-u-w-square-rank-strata} で残った階数候補のうち、
+第一方向の拡大微分に必要な非零性を余因子で検査すると次の残数を得る。
+\[
+\begin{array}{c|r|r|r|r}
+r&\text{追加排除}&\text{残る配置}&\text{残る場合}&\text{階数候補}\\\hline
+3&10&22&41&128\\
+4&47&26&92&419\\
+5&2&6&31&73
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+前命題と同じ $N_w$ の正規化、接合の各 block の階数、イデアル $J$ を使う。
+各 block の右核と左核は、指定階数の小行列式から得られる
+余因子ベクトルによって張られる。これは命題
+\ref{prop:cross-vw-u-square-w-rectangular-derivatives} の議論と同じである。
+零列と零行に対応する座標も核と左核の生成に含める。
+それぞれの拡大方向について、入側の右核ベクトルに微分行列を作用させ、
+出側の左核ベクトルとの対を取る。必要な座標への射影と $J$ による簡約は、
+指定階数を持つ $J$ の零点での対の値を変えない。
+
+単一の拡大方向について、すべての重みとすべての余因子ベクトルの対が
+$J$ で消えれば、その方向の微分は全零点で接合の核から余核へ零写像を誘導する。
+命題 \ref{prop:cross-vw-u-w-square-rank-strata} の五方向のいずれについても、
+これは第一方向の剛性に反する。ここでは各対の多項式全体を簡約するので、
+複数の成分の寄与が相殺する場合も検出できる。
+例えば $r=5$ で source と target の重みが $(0,1,2,3,3)$ と $(1,2,3,4,4)$、
+$N_w$ の重み別階数が $(1,1,1)$、接合の block 階数が重みの昇順で
+$(2,6,4,4,2,0)$ である候補では、$a_0$ の対がすべて消える。
+\nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} で集計を再現する。
+\end{proof}
