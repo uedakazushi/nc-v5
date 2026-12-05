@@ -16,9 +16,9 @@ FIRST_TARGET = (2, 1, 3, 2, 4)
 ARROW_WEIGHTS = (1, 2, 0)
 
 
-def required_ranks(source, target):
+def required_ranks(source, target, arrow_weights=ARROW_WEIGHTS):
     """Ranks forced by rigidity modulo infinitesimal changes of bases."""
-    variation = Counter(b - a - h for a, b, h in product(source, target, ARROW_WEIGHTS))
+    variation = Counter(b - a - h for a, b, h in product(source, target, arrow_weights))
     gauge = Counter(b - a for side in (source, target) for a, b in product(side, repeat=2))
     return {degree: variation[degree] - gauge[degree] + (degree == 0)
             for degree in variation.keys() | gauge.keys()}
@@ -64,26 +64,32 @@ def generic_block_rank(entries):
     return len(DomainMatrix.from_Matrix(matrix).to_sparse().rref(method="FF")[1])
 
 
-def graded_rank_cases(source, target, first):
-    first_ranks = required_ranks(FIRST_SOURCE, FIRST_TARGET)
-    second_ranks = required_ranks(source, target)
+def graded_rank_cases(source, target, first, *, first_source=FIRST_SOURCE,
+                      first_target=FIRST_TARGET, arrow_weights=ARROW_WEIGHTS,
+                      symbolic_bounds=True):
+    first_ranks = required_ranks(first_source, first_target, arrow_weights)
+    second_ranks = required_ranks(source, target, arrow_weights)
     if min(second_ranks.values()) < 0:
         return "graded Schur exclusion", {}, []
     second_ranks = {-degree: rank for degree, rank in second_ranks.items()}
     required = {degree: max(first_ranks.get(degree, 0), second_ranks.get(degree, 0))
                 for degree in first_ranks.keys() | second_ranks.keys()}
 
-    source_sizes = Counter(a - b for a, b in product(FIRST_SOURCE, source))
-    target_sizes = Counter(a - b for a, b in product(FIRST_TARGET, target))
+    source_sizes = Counter(a - b for a, b in product(first_source, source))
+    target_sizes = Counter(a - b for a, b in product(first_target, target))
     degrees = sorted(source_sizes.keys() | target_sizes.keys())
     blocks = {degree: {} for degree in degrees}
-    variables = s.Matrix(5, 5, s.symbols("n:25"))
-    for weight, coefficients in zip(ARROW_WEIGHTS, first):
+    separate_arrows = len(set(arrow_weights)) < len(arrow_weights)
+    for arrow, (weight, coefficients) in enumerate(zip(arrow_weights, first)):
+        prefix = f"n{arrow}_" if separate_arrows else "n"
+        variables = s.Matrix(5, 5, s.symbols(f"{prefix}:25"))
         for i, j, value in coefficients:
-            assert FIRST_TARGET[i] - FIRST_SOURCE[j] == weight
+            assert first_target[i] - first_source[j] == weight
             for r, c in product(range(5), repeat=2):
                 if target[r] - source[c] == weight:
-                    blocks[FIRST_TARGET[i] - target[r]][5*i+r, 5*j+c] = value*variables[r, c]
+                    entries = blocks[first_target[i] - target[r]]
+                    index = (5*i+r, 5*j+c)
+                    entries[index] = entries.get(index, 0) + value*variables[r, c]
     def possible_ranks(bounds):
         for ranks in rank_distributions(bounds, 18):
             kernel = {d: source_sizes[d] - rank for d, rank in zip(degrees, ranks)}
@@ -97,7 +103,8 @@ def graded_rank_cases(source, target, first):
         return "incidence exclusion", {}, []
     if next(possible_ranks(bounds), None) is None:
         return "graded rigidity exclusion", {}, []
-    bounds = tuple(generic_block_rank(blocks[degree]) for degree in degrees)
+    if symbolic_bounds:
+        bounds = tuple(generic_block_rank(blocks[degree]) for degree in degrees)
     ranks = list(possible_ranks(bounds))
     if not ranks:
         return "symbolic graded exclusion", {}, []

@@ -14,8 +14,7 @@ from check_diagonal_large_weights import (
 from check_diagonal_thin_completions import second_rigidity_rank
 from check_linear_kernel_incidence import K, U, V, W
 
-def support_pairs():
-    shifts = (0, 1, 2)
+def support_pairs(shifts=(0, 1, 2)):
     level = {((0,), ())}
     while level:
         yield from sorted(level)

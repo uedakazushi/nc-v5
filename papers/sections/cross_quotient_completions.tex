@@ -2434,3 +2434,62 @@ Laurent 関係によって有理定数に定まる場合は、
 \nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py} の計算で一候補を排除する。
 残る五十九候補のうち三十三候補は固定支持の検査を保留する。
 \end{proof}
+
+\subsection{\texorpdfstring{$(vw,uw^2)$}{(vw,uw2)} 型の重み付き被覆}
+
+\begin{proposition}[$(vw,uw^2)$ 型の第二行列式と重み付き配置]
+\label{prop:cross-vw-u-w-square-torus}
+貼合せ座標が $(vw,uw^2)$ である rigid Schur completion の第二 net には、
+矢 $u,v,w$ の重みが $(1,1,0)$ となる整数重み分解が存在する。
+第二行列式は $w^{5-r}H_r(u,v)$ と書ける。
+ここで $H_r$ は非零の二元 $r$ 次斉次式であり、$1\le r\le5$ である。
+許容辺をすべて含めて Euler 値が一以下、完全マッチングを持つ配置は
+$r=1,2,3,4,5$ の順に $24,32,37,28,16$ 個である。
+\end{proposition}
+\begin{proof}
+式 \eqref{eq:cross-conic-pair-action} の $(u,v,w)\mapsto(tu,tv,w)$ は
+$f,g$ の双方を $t$ 倍するので、$H_u+H_v$ が第二側に持ち上がる。
+命題 \ref{prop:cross-vw-u-square-w-torus} と同じ一般化固有空間の議論で
+両頂点の整数重みを得る。
+系 \ref{cor:linear-kernel-partner-nonsingular} から第二行列式は非零であり、
+各項に入る $u,v$ の個数は頂点重みの跡の差 $r$ に等しい。
+$r=0$ なら $N_w$ が可逆であり、これを恒等行列とすると $N_u,N_v$ は
+ともに重みを一つ上げる。最低重みから最高重みへの階数一写像が
+両者と可換である。重みが一つだけの場合には $N_u=N_v=0$ なので
+任意の写像が可換である。従って $r=0$ は Schur 性に反する。
+
+source の各重み $a$ から target の $a$ に一本、$a+1$ に二本の矢を許す。
+実際の非零 block の支持は連結である。許容辺で連結な頂点集合は
+一つの source 頂点から隣接頂点を加えることで生成できる。
+両側の総次元を五とし、source の最小重みを零に固定する。
+重み零の自己準同型の方程式から、平行な二本の矢を別々に数えた Euler 値は
+一以下でなければならない。行列式の非零項は各頂点を次元個に展開した
+グラフの完全マッチングを与える。
+\nolinkurl{scripts/check_cross_vw_u_w_square.py} はこの有限列挙を行う。
+\end{proof}
+
+\begin{proposition}[$(vw,uw^2)$ 型の接合と剛性の重み別検査]
+\label{prop:cross-vw-u-w-square-graded}
+前命題の百三十七配置のうち、接合階数十八と両方向の剛性の
+重み別の必要条件を通過するものは六十五配置に限られる。
+$r=1$ と Euler 値一は全排除される。
+$r=2,3,4,5$ の順に残る配置数は $4,27,26,8$、
+接合の block 階数候補数は $4,121,333,47$ である。
+\end{proposition}
+\begin{proof}
+式 \eqref{eq:cross-conic-canonical-extension} の代表で第一 net の source, target の
+重みはそれぞれ $(1,1,0,1,2)$ と $(1,1,2,2,3)$ である。
+命題 \ref{prop:cross-vw-u-square-w-euler-one} の反射と直和の検査は
+平行な矢をそれぞれ数えれば適用できる。反射で三配置、直和で八配置を排除し、
+この段階で Euler 値一の四配置はすべて落ちる。
+
+残りには命題 \ref{prop:cross-vw-u-square-w-graded-ranks} の重み別の次元条件を課す。
+第二 net の変形空間では $u,v$ を独立な同重み成分として数える。
+接合写像は第一と第二の重みの差で分解し、各 block の階数は
+行と列の非零成分が許す最大マッチング数以下である。同じ場所への複数の矢からの
+寄与は加算してから支持を取る。各 block の階数をこの上界以下で総和十八となるように
+列挙し、各重みの核・余核の間の写像空間に、両方向の変形が基底変換を法として
+単射となりうるか調べる。第二の変形空間がいずれかの重みで基底変換の必要次元より
+小さくなる二十配置を排除し、残りの四十一配置では接合階数の配分が存在しない。
+\nolinkurl{scripts/check_cross_vw_u_w_square.py} が残数を再現する。
+\end{proof}
