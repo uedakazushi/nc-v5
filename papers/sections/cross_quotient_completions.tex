@@ -1868,3 +1868,104 @@ $b_3(b_2+s_2)$ が含まれる。ここで $s_2$ は行列 $S$ の第二行第�
 各段階で既得の Gr\"obner 基底で剰余に置き換えても生成イデアルは変わらない。
 従ってこの計算順序は境界の被覆と排除の論理を保つ。
 \end{proof}
+
+\subsection{$(vw,u^3)$ 型の重みと接合の制約}
+
+\begin{proposition}[$(vw,u^3)$ 型の第二行列式と接合条件]
+\label{prop:cross-vw-u-cube-normalization}
+第一 net の貼合せ座標を $(vw,u^3)$ とする。
+rigid Schur completion の第二行列式は $c v^r w^{5-r}$
+（$c\ne0$、$1\le r\le4$）である。
+第二 net を $uB+vP+wQ$、$Q=I-P$ と正規化すると、$P$ の固有値は零と一に限られ、
+最小多項式の次数は三以上である。
+接合階数十八は
+\[
+ \operatorname{rank}
+ \begin{pmatrix}
+ [P,B]&PQ-B^3\\ 0&PB
+ \end{pmatrix}=3
+\]
+と同値である。第一方向の剛性には上右ブロックを六方向
+\[
+ P^2,\quad PQ,\quad Q^2,\quad -B^3,\quad -BQB,\quad -Q^2B
+\]
+に動かす四次小行列式の微分が階数五を持つことが必要である。
+\end{proposition}
+\begin{proof}
+式 \eqref{eq:cross-conic-pair-action} では $w$ を固定し、$u,v$ を
+$t,t^3$ 倍すると $f,g$ はともに $t^3$ 倍になる。
+また $w$ の $u$ 方向への平行移動は両式を変えない。
+従って第二側には $h=u\partial_u+3v\partial_v$ と
+$\partial=w\partial_u$ が持ち上がる。
+第二行列式は系 \ref{cor:linear-kernel-partner-nonsingular} により非零である。
+二導分に対する固有ベクトル条件より $u$ に依存せず、$v,w$ の単項式である。
+もし $r=0$ なら $N_w=I$、$r=5$ なら $N_v=I$ に正規化する。
+残りの二行列は同じ向きの非零の相対重みを持ち、
+十分長い単語は零となる。従って共通の top から socle への階数一写像が
+非 scalar 自己準同型を与え、どちらも Schur 性に反する。
+$N(0,1,1)=I$ に正規化すると表示の $P,Q$ を得る。
+
+交代 block の左核は $(\xi B,\xi P,\xi Q)$（$\xi[P,B]=0$）である。
+商 $\left(\begin{smallmatrix}B&Q\\0&P\end{smallmatrix}\right)$ の右核は
+$(x,-Bx)$（$PBx=0$）である。実際 $Py=0$ なら $Qy=y$ なので、
+第一式 $Bx+Qy=0$ から $y=-Bx$ を得る。
+これらの核で式 \eqref{eq:cross-conic-canonical-extension} を評価すると、
+六係数の順に記載の六行列が得られる。
+元の拡大では $a_1=b_0=1$ なので接合評価は $PQ-B^3$ である。
+交代 block の階数は $10+\operatorname{rank}[P,B]$ であり、
+商の階数は $5+\operatorname{rank}(PB)$ である。
+命題 \ref{prop:cross-coupled-one-ga-compressed-rigidity} と同じ階数式と
+Schur 補行列による微分から結論を得る。
+
+最小多項式の次数が二以下なら $P^2,PQ,Q^2$ に線型関係がある。
+その関係は接合評価を変えない拡大変形であり、$b_0$ 成分を持たないので
+元の拡大方向と独立である。従って第一方向の剛性に反する。
+\end{proof}
+
+\begin{proposition}[$(vw,u^3)$ 型の斉次 Jordan 基底による有限被覆]
+\label{prop:cross-vw-u-cube-weight-cover}
+$P$ の固有値零、一の一般化固有空間での Jordan 分割をそれぞれ選ぶ。
+両分割の最大部分の和は三以上である。
+各鎖の頭に整数重みを置き、零側と一側で鎖に沿ってそれぞれ $-3,+3$ ずつ変える。
+零側の最大鎖の一つの頭の重みを零にし、全重みの幅を十二以下、
+隣り合う使用重みの差を三以下とした有限配置はすべての候補を覆う。
+\end{proposition}
+\begin{proof}
+命題 \ref{prop:cross-coupled-one-ga-normalization} の係数比較を
+$P=N_v,B=N_u$ として行うと、同命題の $C_0,C_1,D,H,S$ の式で
+$\alpha=3$ を代入した表示を得る。さらに $\det(I+uB)=1$ なので $B$ は冪零である。
+具体的に $H$ の重み移動は $C_0,C_1$ で $-3,+3$、
+$D=(I+C)B$ の零側、一側行先で $-1,+2$ であり、$S$ で $-1$ となる。
+$H$ の冪零部分は $C_0,C_1,D$ と可換するため Schur 性で消える。
+$P$ の固有空間には斉次 Jordan 基底が取れ、前命題が最大鎖長の和を制約する。
+
+$C_0,C_1,D$ は整数差の重み空間の和を保つ。
+異なる整数剰余類に属する重みが現れると、その和への射影が $P,B$ と可換し、
+Schur 性に反する。従って scalar 移動後の重みは整数である。
+連続した使用重みの差が三を超えると、上記の重み移動はその間隙を越えられず、
+やはり射影が非 scalar 自己準同型を与える。
+使用重みは高々五個なので全幅は十二以下である。
+\end{proof}
+
+\paragraph{有限被覆の線型検査．}
+\nolinkurl{scripts/check_cross_vw_u_cube.py} の引数 \texttt{--linear-only} により、
+重複を許す一万二千九百配置を列挙する。
+各配置で $D,S$ の斉次性と $[S,P]=BP$ を線型に解き、
+その解表示で共通自己準同型の次元が一に達し得ない配置を除くと百七十配置が残る。
+自己準同型条件は係数行列の小行列式の恒等的消滅で調べるため、
+排除は全特殊化に有効である。
+
+\begin{theorem}[$(vw,u^3)$ 型の全排除]
+\label{thm:cross-vw-u-cube-exclusion}
+貼合せ座標 $(vw,u^3)$ の第一 net に rigid Schur completion は存在しない。
+\end{theorem}
+\begin{proof}
+前二命題の有限被覆を取り、線型条件の後に残る百七十配置に
+$[S,B]=B^2$、$B$ の冪零性、および圧縮接合行列の階数三以下を課す。
+これらの方程式で剰余を取り、自己準同型検査を再度行うと百六十二配置が残る。
+圧縮行列の四次小行列式の六方向への微分を同じイデアルで簡約し、
+剰余係数を自由な多項式環の元とみなし、その分数体上で階数を調べると、
+全百六十二配置で五未満である。
+従って各配置の全特殊化で第一方向の剛性が失われる。
+計算は \nolinkurl{scripts/check_cross_vw_u_cube.py} で再現する。
+\end{proof}

@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.220。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.221。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.221 の命題 `prop:cross-vw-u-cube-normalization` と `prop:cross-vw-u-cube-weight-cover` に対応する線型集計は `python scripts/check_cross_vw_u_cube.py --linear-only` で再現する。重複を許す12,900配置から170配置を残す。引数なしでは定理 `thm:cross-vw-u-cube-exclusion` を検証し、接合条件後の162配置を第一方向の剛性で全排除する。
 
 v0.220 の定理 `thm:cross-coupled-alpha-one-exclusion` は `python scripts/check_coupled_cross_incidence.py 1` で再現する。全196配置を検査し、残余の2配置では因数分解で全終端を排除する。多数の小行列式は低次数順にまとめて加え、既得のイデアルで各組を簡約する。
 
