@@ -1547,3 +1547,77 @@ $uv$ を除く場合の一次 syzygy は五次元，残る二つでは六次元�
 全ての行空間が補題~\ref{lem:cross-quadratic-five-rectangular} で一括して排除される．
 一次核十九と span 四の十を合わせ，それ以外は二十九個の固定代表で尽くされる．
 \end{proof}
+
+\subsection{節点値が零の二型における非零行列式の制約}
+\label{subsec:cross-coupled-one-ga-normalization}
+
+\begin{proposition}[一つの加法的対称性を持つ二型の重み付き方程式]
+\label{prop:cross-coupled-one-ga-normalization}
+第一 net の貼合せ座標を $(v^2,u^2w)$ または $(v^2,uw^2)$ とする。
+対応して $\alpha=1$ または $2$ と置く。非零行列式を持つ rigid Schur
+completion $N$ が存在するなら、その行列式は
+$c u^r w^{5-r}$（$c\ne0$、$1\le r\le4$）である。
+また $N=uP+vB+w(I-P)$ と正規化でき、$B$ は冪零である。
+$P$ の固有値零、一の一般化固有空間 $E_0,E_1$ 上で
+\[
+ P_0=C_0(I+C_0)^{-1},\qquad P_1=(I+C_1)^{-1}
+\]
+と書く。$C=C_0\oplus C_1$、$E$ を $E_1$ への射影、
+$D=(I+C)B$ と置けば、半単純行列 $H$ と行列 $S$ が存在し、
+\[
+ \begin{gathered}
+ [H,C_0]=-\alpha C_0,\qquad [H,C_1]=\alpha C_1,\qquad
+ [H,D]=(\alpha E-I)D,\\
+ [H,S]=-S,\qquad [S,P]=BP,\qquad [S,B]=B^2
+ \end{gathered}
+\]
+を満たす。さらに scalar 移動後、$H$ の重みは $0,1,\ldots,4\alpha$ に
+含まれ、隣り合う使用重みの差は $\alpha$ 以下である。
+\end{proposition}
+\begin{proof}
+貼合せ座標の全安定化群の作用から、第二側には
+$h=\alpha u\partial_u+v\partial_v$ と $\partial=w\partial_v$ の
+持上げがある。実際、第一側の $w$ の $v$ 方向への平行移動は
+$f=v^2$ を変えない。また $w$ の重みを零とすると、$f$ の重みは二、
+$g=u^2w$ または $uw^2$ の重みもこの $\alpha$ の選択で二である。
+第二側の矢作用は第一側の転置であり、剛性から各導分が持ち上がる。
+
+行列式が非零なら、各持上げに対してその行列式は導分の固有ベクトルである。
+$\partial$ は斉次五次式上で冪零なので、行列式は $v$ に依存しない。
+さらに $h$ の $u,w$ における重みは相異なるので
+$\det N=c u^r w^{5-r}$ となる。
+
+$r=0$ なら $N_w=I$ と正規化すると、$h$ の持上げの左右の行列が等しい。
+他の二係数は同じ向きの厳密な重み移動を持つため、それらの十分長い単語は零である。
+$r=5$ なら $N_u=I$ と正規化し、$h$ から scalar 導分
+$\alpha(H_u+H_v+H_w)$ を引く。すると $N_v,N_w$ の相対重みは
+$1-\alpha,-\alpha$ となる。$\alpha=2$ なら両方とも厳密な同方向の重み移動を持つ。
+$\alpha=1$ なら $N_w$ は厳密な重み移動を、$N_v$ は重み零を持つが、
+$\det(I+vN_v)=1$ により $N_v$ は冪零である。
+従ってこの場合も十分長い単語は零である。
+実際、$N_w$ の出現回数は有限個の重み空間から一様に制限され、
+その間の $N_v$ の連続する冪も一様に制限される。
+いずれの場合も共通の top から socle への非零階数一写像が
+自己準同型となり、Schur 性に反する。よって $1\le r\le4$ である。
+
+$N(1,0,1)=I$ と正規化する。$N_u=P$、$N_v=B$ と置けば $N_w=I-P$ である。
+行列式表示から $P$ の固有値は零と一で、$\det(I+vB)=1$ なので $B$ は冪零である。
+持上げ $DN=Y_DN-NX_D$ は $\operatorname{tr}X_D=0$ で一意であり、
+交換子は $[X_D,X_{D'}]=-X_{[D,D']}$ を満たす。
+$H=-X_h$、$S=-X_{\partial}$ と置く。
+係数比較により $Y_h-X_h=\alpha P$、$Y_{\partial}-X_{\partial}=B$、
+従って
+\[
+ [H,P]=\alpha(P^2-P),\qquad [H,B]=(\alpha P-I)B,\qquad
+ [S,P]=BP,\qquad [S,B]=B^2 .
+\]
+$[h,\partial]=-\partial$ から $[H,S]=-S$ となる。
+
+$H$ は $P$ の二つの一般化固有空間を保つ。
+表示の $C_0,C_1$ を代入すると $[H,C_0]=-\alpha C_0$、
+$[H,C_1]=\alpha C_1$ が得られる。
+さらに $D=(I+C)B$ により $[H,D]=(\alpha E-I)D$ に直る。
+従って $H$ の冪零部分は $C_0,C_1$ と $D$ の二つの
+行先成分のすべてと可換する。よって $P,B$ と可換であり、
+Schur 性により scalar であるが、冪零なので零である。
+\end{proof}
