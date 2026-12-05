@@ -67,6 +67,58 @@ def check_rank_boundaries():
         print(f'Determinant multiplicity and rank {e}: verified gluing bound')
 
 
+def check_binary_four_one():
+    from analyze_candidate import analyze
+    from check_linear_kernel_incidence import pair_from_nets
+
+    extension = jordan_lift(V**2-U**2, 0)
+    first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(JORDAN_Q))
+    B = s.zeros(5)
+    for i in range(3):
+        B[i, i + 1] = 1
+    for sign in (-1, 1):
+        A = s.diag(sign, sign, -sign, -sign, 0)
+        A[2, 4] = 1
+        result = analyze(*pair_from_nets(first, [A, s.eye(5), B]))
+        assert result['incidence_rank'] == 18
+        assert result['bilateral_schur_rigidity_ranks'] == {'first': [49, 18], 'second': [49, 22]}
+        print(f'Binary determinant, chains 4 + 1, sign {sign}: verified rigidity obstruction')
+
+    parameter = s.Symbol('parameter')
+    for k in (1, 2):
+        A = s.diag(1, 1, 1, 1, 0)
+        A[k, k] = 1-parameter
+        A[k, 4] = 1
+        A[4, k] = parameter
+        N = U*A + V*s.eye(5) + W*B
+        svec = s.eye(5)
+        z = -parameter*svec[:, k] + parameter*svec[:, 4]
+        commutator = A*B-B*A
+        assert commutator.rank() == 2
+        assert s.Matrix.hstack(svec[:, k-1], z, commutator).rank() == 2
+        for x in (svec[:, 0], svec[:, 4], svec[:, 1], svec[:, k+1]):
+            assert s.Matrix.hstack(svec[:, k-1], z, (s.eye(5)-A**2)*x).rank() == 2
+        assert A.trace().diff(parameter) == -1
+        assert contract(first, N.subs(parameter, 2)).rank() == 18
+        print(f'Binary determinant, chains 4 + 1, overlap {k}: verified trace-changing family')
+
+
+def check_binary_three_two_outer_weights():
+    B = s.zeros(5)
+    for row, col in ((0, 1), (1, 2), (3, 4)):
+        B[row, col] = 1
+    extension = jordan_lift(V**2-U**2, 0)
+    for k, row, col in ((-1, 0, 4), (2, 3, 2)):
+        A = s.diag(1, 1, 2, -1, -1)
+        A[row, col] = 1
+        N = U*A + V*s.eye(5) + W*B
+        left = s.Matrix.hstack(*contract(K, N).T.nullspace()).T
+        right = s.Matrix.hstack(*contract(JORDAN_Q, N).nullspace())
+        assert (left.rows, right.cols) == (4, 4)
+        assert left*contract(extension, N)*right == s.zeros(4)
+        print(f'Binary determinant, chains 3 + 2, overlap {k}: verified zero gluing')
+
+
 def main():
     print('Upper, zero X:', check_case(s.zeros(2), s.eye(3)[:2, :],
                                         s.zeros(3, 2), s.zeros(3), 2))
@@ -83,3 +135,5 @@ def main():
 if __name__ == '__main__':
     main()
     check_rank_boundaries()
+    check_binary_four_one()
+    check_binary_three_two_outer_weights()
