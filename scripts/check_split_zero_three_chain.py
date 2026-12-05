@@ -537,6 +537,22 @@ def main():
         assert s.trace(A) == alpha+2*first_root+second_root
     print('Verified the negative-weight multiplicity-one (2,1,1) deformation over QQ')
 
+    for shift in (s.Integer(0), s.Rational(1, 4)):
+        start_X = s.diag(shift, 0, first_root, second_root)
+        start_A = s.diag((s.eye(4)-lowest_L)*start_X, 0)
+        start_A[:4, 4] = (s.eye(4)-lowest_L)[:, 0]
+        terminal_X = s.diag(half, root_block, shift)
+        terminal_A = s.diag((s.eye(4)-lowest_L)*terminal_X, 0)
+        terminal_A[3, 4] = shift-half
+        for K_split, A, trace_offset in (
+            (mixed_first, start_A, first_root+second_root),
+            (square_first, terminal_A, half+first_root+second_root),
+        ):
+            B = identity-lowest_D-2*A
+            assert contract(K_split, U*lowest_D+V*B+W*A).rank() == 18
+            assert s.trace(A) == trace_offset+shift
+    print('Verified start and terminal deformations for the upper (2,1,1) weights over QQ')
+
     mixed_start_D = extreme_D.copy()
     mixed_start_D[1, 3] = 1
     for shift in (s.Integer(0), s.Rational(1, 4)):
