@@ -12011,3 +12011,49 @@ $b=1-ts=\epsilon s$、$\epsilon=\pm1$ とすれば、正規化後に
 $(1+\epsilon t)Fqx\ne0$ である（系~\ref{cor:split-two-three-multiplicity-two-semisimple-mixed-rank-one} の下左ブロックの計算）。
 これは評価像が零側への射影で単射であることに反する。
 \end{proof}
+
+\begin{proposition}[分裂商 $\{1,3\}$ 型の重複度二・半単純枝における一方向結合]
+\label{prop:split-one-three-multiplicity-two-semisimple-one-way}
+分裂商 $\{1,3\}$ 型で第二行列式の $u$ の重複度が二であり、
+零側が半単純な rigid Schur completion では $P\ne0$、$\operatorname{rank}q\le1$ である。
+さらに $q=0$ なら $J-tF\ne0$ かつ $\operatorname{rank}N_v=4$ である。
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:split-nonmonomial-multiplicity-two-semisimple-ranks} の記号を用い、
+$M=\operatorname{im}P$、$Q=\operatorname{im}q$、$B_0=I-tX$、$V=J-tF$ と置く。
+交換子像は正規化後に一側を $D_1^{-2}$ 倍すると $H'=M\oplus Q$ である。
+第二成分は $g=uw$ である。
+第二成分の $u^2$ 方向の評価は純粋な一側の $y$ であるため、
+もし $\operatorname{rank}q=2$ なら交換子像で消え、第二方向の剛性に反する。
+従って $\operatorname{rank}q\le1$ である。
+
+$P=0$ と仮定する。$q$ も零なら Schur 性に反するので $q$ は階数一である。
+前定理の証明と同じく、$\ker q$ は $X$ の固有直線を含まない。
+また $Q$ は $J,F$ の反復で一側を生成する。そうでなければ
+$E_1/(Q+\operatorname{im}J+\operatorname{im}F)$ から
+$\ker J\cap\ker F$ への非零写像を一側だけに置くと Schur 性に反する。
+一側は上段の $Q$ と直下の直線からなり、$V$ の像は下段に含まれる。
+右核方程式は $B_0x=0$、$Vy=tqx$ であり、上下段の独立性から
+$qx=0$、$Vy=0$ を得る。従って右核は $(0,\ker V)$ である。
+$V\ne0$ なら、この右核は下段に限られ、$F$ は下段を殺すので
+$w^2$ 評価が零となって第二方向の剛性に反する。
+$V=0$ なら $\beta_v=2$、$c=1$ なので $\gamma=2$ である。
+右核上の $uw$ 評価は $Fy$ であり、$J=tF$ と生成性により
+非零の下段直線を張る。
+従って一側全体 $E_1=Q+F(E_1)$ が接合余核で消え、
+$u^2$ 方向の接写像が零となるので矛盾する。よって $P\ne0$ である。
+
+最後に $q=0$ とする。前定理で用いた可換写像 $v\ell$ の議論より
+$M+B_0 E_0=E_0$ である。従って $\operatorname{rank}N_v\ge3$ である。
+第二成分の右核での評価は $Fy$ で、第一成分の評価は零側にある。
+この $Fy$ の像が非零なら、一側の最下段直線を張る。また接合写像の核からの
+右核への射影に現れる $(x,y)$ では $Fy=0$ が必要である。
+このとき $y$ は最下段にあり、$u^2$ の評価 $y$ は接合余核で消えるため、
+第二方向の剛性に反する。ゆえに第二成分の右核での評価は零である。
+
+$\operatorname{rank}N_v=3$ なら $\gamma=3-p$ であり、第一成分の評価は
+$E_0/M$ を尽くす。すると第一方向の変形の評価がすべて接合余核で消える。
+従って $\operatorname{rank}N_v\ge4$ である。分離表示で $q=0$ なので
+$\operatorname{rank}N_v\le3+\operatorname{rank}V\le4$ であり、
+$\operatorname{rank}N_v=4$、$V\ne0$ を得る。
+\end{proof}
