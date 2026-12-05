@@ -2559,3 +2559,107 @@ $N_w$ の軌道次元は $4+2+1=7$ である。$N_w$ の固定群は重み一の
 八次元の変形を吸収できず、第二方向の剛性に反する。
 \nolinkurl{scripts/check_cross_vw_u_w_square_degree_two.py} が表、接合 block と分数体上の階数を再現する。
 \end{proof}
+
+\begin{proposition}[$(vw,uw^2)$ 型の二次因子を持つ第二配置の排除]
+\label{prop:cross-vw-u-w-square-degree-two-top}
+命題 \ref{prop:cross-vw-u-w-square-degree-two} の第二行で
+$N_w$ の階数が $(1,1,2)$ の場合にも rigid Schur completion は存在しない。
+\end{proposition}
+\begin{proof}
+$N_w$ を同命題の形に正規化する。重み二の $w$ の矢が恒等行列なので、
+重み二から三への比例する二行を、同時基底変換で
+$(e_1^{\mathsf t},\lambda e_1^{\mathsf t})$ または $(0,e_1^{\mathsf t})$ にできる。
+重み一から二への $u,v$ の行列を $U_1,V_1$ とする。
+第二行列式の非零性から、この二行列の第一行の第二成分の少なくとも一方が非零である。
+実際、重み一の $w$ の矢が $(1,0)$ で、重み二の二列は重み二と三のうち
+後者と前者の第二成分を占めるからである。重み一の $w$ を保つ基底変換で、
+$U_1$ の第一行を $(0,1)$ にするか、その第二成分が零なら
+$V_1$ の第一行を $(0,1)$ にできる。
+
+$U_1,V_1$ の第二行を $(a,b),(e,f)$、重み零から一への
+$u,v$ の成分を $p,q$ とする。前者の中間行正規化では $V_1$ の第一行を $(c,d)$、
+後者では $U_1$ の第一行を $(g,0)$ と記す。
+接合の各 block の階数上限を課す小行列式のイデアルは
+四 chart で次の生成系を持つ。
+\[
+\begin{array}{c|c|l}
+ \text{最上段の係数}&\text{中間で正規化する行}&\text{生成系}\\\hline
+ (1,\lambda)&U_1&c,\ d-\lambda,\ \lambda(f-\lambda b),\
+                 \lambda(e-a),\ \lambda e(p-q)\\
+ (1,\lambda)&V_1&1\\
+ (0,1)&U_1&e-a-bc,\ f-bd,\ a(p-q)\\
+ (0,1)&V_1&gb,\ g((gf-a)q+pe)
+\end{array}
+\]
+表は有理数上の Gr\"obner 基底で両イデアルの一致を検査できる。
+\nolinkurl{scripts/check_cross_vw_u_w_square_degree_two.py} が再現する。
+
+重み零の基底群の次元は十六、正規化した $N_w$ の軌道次元は
+$1+2+4=7$ である。$N_w$ の固定群の下で最上段の非零行は
+二次元の軌道を持つ。さらに、その行も固定する群の中で
+重み一の source に作用する
+$\left(\begin{smallmatrix}1&0\\s&t\end{smallmatrix}\right)$（$t\ne0$）により、
+中間で選んだ行の軌道次元も二である。従って三つの正規化を固定する群は
+次元五であり、共通 scalar を除くと接像は高々四次元である。
+
+表の第一行で $\lambda=0$ とすると六個の成分が自由である。
+第三行は八変数三式、第四行は七変数二式なので、
+各点で接合階数を保つ一次変形は少なくとも五次元である。
+いずれも重み零の基底変換で吸収できず、第二方向の剛性に反する。
+第一行で $\lambda\ne0$ なら
+\[
+ U_1=\begin{pmatrix}0&1\\a&b\end{pmatrix},\qquad
+ V_1=\begin{pmatrix}0&\lambda\\a&\lambda b\end{pmatrix}.
+\]
+重み一の source で $\operatorname{diag}(0,1)$、
+重み二の両頂点で $\left(\begin{smallmatrix}1&0\\b&0\end{smallmatrix}\right)$、
+重み三の target で $1$、他で零とすると非 scalar 自己準同型になる。
+残る第二行は空である。
+\end{proof}
+
+\begin{theorem}[$(vw,uw^2)$ 型の $r=2$ の全排除]
+\label{thm:cross-vw-u-w-square-degree-two-exclusion}
+貼合せ座標 $(vw,uw^2)$ と第二行列式 $w^3H_2(u,v)$ を持つ
+rigid Schur completion は存在しない。
+\end{theorem}
+\begin{proof}
+残る第一行の配置では、重み二の source の次元は三である。
+その $w$ の矢を $(1,0,0)$、重み零と一の $w$ の矢を $1$ に正規化する。
+重み二から三の $u,v$ の矢を $A,B$ と書き、その第一列を除いた
+二次正方行列を $A',B'$ とする。第二行列式は非零定数を除いて
+$w^3\det(uA'+vB')$ である。接合の重み $-2$ の block の階数三から、
+$A,B$ を縦に積んだ行列の階数は三である。重み零から一、
+重み一から二への $u,v$ の成分をそれぞれ $(p,q),(b,c)$ とする。
+
+$A'$ が可逆なら、重み三の target の基底変換で $A'=I_2$ にできる。
+この chart の接合の階数上限の小行列式は単位イデアルを生成する。
+$B'$ が可逆なら、重み三の基底変換と $w$ を保つ第一列の剪断で
+$B=(0\mid I_2)$ にする。階数上限のイデアルは
+$A$ の二次小行列式と $c(p-q),b-c$ で生成される。
+縦に積んだ階数が三なので、$A$ の第一列 $a$ は非零である。
+従って $A=(a\mid a\ell)$ と書ける。行ベクトル $\ell$ を任意に変形しても
+階数上限は保たれ、もとの階数十八は開条件である。
+このとき $\det(uA'+vB')=v(v+u\ell a)$ なので、$\ell a$ を変える一次変形がある。
+行列式の係数比は基底変換で不変だから、第二方向の剛性に反する。
+
+$A',B'$ がともに特異なら、二次式 $\det(uA'+vB')$ の非零性から
+$A'+B'$ が可逆である。$A+B=(0\mid I_2)$ と正規化すると、
+階数上限の小行列式のイデアルには $A$ の二次小行列式が含まれる。
+$A'$ と $I_2-A'$ が特異なので $A'$ の固有値は零、一であり、同時基底変換で
+$A'=\operatorname{diag}(1,0)$ にできる。$A$ の階数が一であることと
+$A+B$ の第一列が零であることから
+\[
+ A=\begin{pmatrix}h&1&0\\0&0&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}-h&0&0\\0&0&1\end{pmatrix}.
+\]
+縦に積んだ階数三から $h\ne0$ である。この chart で階数上限のイデアルは
+$b h(pc-bq)$ で生成される。$(p,q)=(0,0)$ では重み零と他の重みの間に矢がなく、
+真の直和となる。$(p,q)\ne(0,0)$ で $b=0$ の場合には、$b$ を固定して
+$p:q$ を変えられる。$b\ne0$ の場合には $pc=bq$ かつ $p\ne0$ なので、
+$p,b$ を固定し、$c,q$ を同時に変えて $p:q$ を変えられる。
+この比は重み零の基底変換で不変であり、重み零の変形に対して
+他の重みの基底変換は寄与しない。従って第二方向の剛性に反する。
+
+各イデアルの一致と包含は、有理数上での小行列式の生成と Gr\"obner 基底により
+\nolinkurl{scripts/check_cross_vw_u_w_square_degree_two.py} で検査する。
+\end{proof}

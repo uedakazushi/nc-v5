@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.235。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.236。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.236 の命題 `prop:cross-vw-u-w-square-degree-two-top` は `python scripts/check_cross_vw_u_w_square_degree_two.py` で再現する。最上段と中間の矢を正規化した四場合で接合の階数上限イデアルを Gröbner 基底で照合し、残る二配置のうち一配置を排除する。定理 `thm:cross-vw-u-w-square-degree-two-exclusion` の二次行列束の各 chart のイデアルも同じスクリプトで検査し、$r=2$ を全排除する。
 
 v0.235 の命題 `prop:cross-vw-u-w-square-degree-two` は `python scripts/check_cross_vw_u_w_square_degree_two.py` で再現する。$r=2$ の四配置を $N_w$ の階数で分け、行列式が恒等的に零でない六場合と、直和を強制する三場合と、第二方向の剛性に反する一場合を確認する。
 
