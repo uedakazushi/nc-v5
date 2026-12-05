@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.246。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.247。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.247 の命題 `prop:cross-vw-u-w-square-bounded-ideal` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。接合イデアルの有限個の帰結を使い13候補を追加排除し、45配置・67正規化ケース・173階数候補に絞った。残余は $r=3$ が63候補、$r=4$ が110候補。
 
 v0.246 の命題 `prop:cross-vw-u-w-square-joint-laurent` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。固定支持上の Laurent 検査で9候補を追加排除し、45配置・68正規化ケース・186階数候補に絞った。残余は $r=3$ が68候補、$r=4$ が118候補。
 

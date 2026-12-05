@@ -698,6 +698,68 @@ def joint_support_obstruction(blocks, ranks, determinant, normal, directions, la
     ) is False
 
 
+def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, rows):
+    """Use a bounded list of ideal consequences over the rationals."""
+    variables = sorted(set().union(*(f.free_symbols for block in blocks for f in block.values())),
+                       key=str)
+    ring, identity = normal_forms(groebner([], variables))
+    compressed = [remove_constant_pivots(block, rank, ring) for block, rank in zip(blocks, ranks)]
+    equations = {
+        minor
+        for block, rank in compressed if rank < matching_bound(block)
+        for minor in block_minors(block, rank+1, ring, identity)
+        if len(minor) <= 12
+    }
+    basis = []
+
+    def reduce(polynomial):
+        return polynomial.rem(basis) if basis else polynomial
+
+    def add(polynomial):
+        value = reduce(polynomial)
+        if value and len(value) <= 40:
+            basis.append(value.monic())
+
+    for f in sorted(equations, key=lambda f: (sum(f.LM), len(f), str(f)))[:100]:
+        add(f)
+
+    for index in range(100):
+        if index >= len(basis) or len(basis) >= 120:
+            break
+        f = basis[index]
+        for g in basis[:index]:
+            if not any(a and b for a, b in zip(f.LM, g.LM)):
+                continue
+            common = tuple(max(a, b) for a, b in zip(f.LM, g.LM))
+            if sum(common) <= 5:
+                add(f.mul_monom(tuple(a-b for a, b in zip(common, f.LM)))
+                    - g.mul_monom(tuple(a-b for a, b in zip(common, g.LM))))
+
+    if any(f.is_ground for f in basis):
+        return True
+    coefficients = [reduce(ring.from_expr(f)) for f in determinant]
+    if not any(coefficients):
+        return True
+    families = [list(filter(None, coefficients))]
+    for block, rank in compressed:
+        if not rank:
+            continue
+        minors = list(islice(block_minors(block, rank, ring, reduce), 49))
+        if not minors:
+            return True
+        if len(minors) <= 48:
+            families.append(minors)
+    for index, family in enumerate(families):
+        for other in families[:index]:
+            if len(family)*len(other) <= 24 and all(
+                not reduce(f*g) for f, g in product(family, other)
+            ):
+                return True
+    return not nonzero_extension_pairings(
+        blocks, ranks, directions, columns, rows, ring, reduce, bounded=True,
+    )
+
+
 def census(determinant_degree):
     statuses = Counter()
     charts = Counter()
@@ -758,6 +820,8 @@ def census(determinant_degree):
                         status = "joint support"
                     elif joint_support_obstruction(entries, profile, det, normal, directions, laurent=True):
                         status = "Laurent joint support"
+                    elif bounded_ideal_obstruction(entries, profile, det, directions, columns, rows):
+                        status = "bounded ideal"
                 outcomes[status] += 1
             statuses.update(outcomes)
             if any(outcomes[status] for status in (
@@ -772,29 +836,50 @@ def census(determinant_degree):
 def main():
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
-            "both deferred": 49, "cofactor pairings": 7,
-            "determinant": 20, "disconnected support": 100,
-            "extension support": 45, "factor localization determinant": 1,
-            "factor localization extension support": 5, "factor localization first rigidity": 1,
-            "factor localization rank": 1, "incidence support": 24, "joint support": 1,
             "Laurent joint support": 1,
-            "low-degree determinant": 1, "low-degree extension support": 10,
-            "low-degree rank": 7, "lower rank": 10,
-            "reduced extension support": 13, "remaining": 4,
-            "second pairings deferred": 15, "second support": 8,
-        }, {3: 15, 2: 8, 4: 7}, 21, 23, 0, {}),
+            "both deferred": 47,
+            "bounded ideal": 5,
+            "cofactor pairings": 7,
+            "determinant": 20,
+            "disconnected support": 100,
+            "extension support": 45,
+            "factor localization determinant": 1,
+            "factor localization extension support": 5,
+            "factor localization first rigidity": 1,
+            "factor localization rank": 1,
+            "incidence support": 24,
+            "joint support": 1,
+            "low-degree determinant": 1,
+            "low-degree extension support": 10,
+            "low-degree rank": 7,
+            "lower rank": 10,
+            "reduced extension support": 13,
+            "remaining": 3,
+            "second pairings deferred": 13,
+            "second support": 8,
+        }, {2: 8, 3: 15, 4: 7}, 21, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
-            "both deferred": 87, "cofactor pairings": 17,
-            "determinant": 111, "disconnected support": 986,
-            "extension support": 131, "factor localization determinant": 5,
-            "factor localization extension support": 6, "factor localization first rigidity": 2,
             "Laurent joint support": 8,
-            "incidence support": 85, "joint support": 20, "low-degree determinant": 28,
-            "low-degree rank": 11, "lower rank": 2,
-            "reduced extension support": 15, "remaining": 8,
-            "second pairings": 1, "second pairings deferred": 23,
+            "both deferred": 81,
+            "bounded ideal": 8,
+            "cofactor pairings": 17,
+            "determinant": 111,
+            "disconnected support": 986,
+            "extension support": 131,
+            "factor localization determinant": 5,
+            "factor localization extension support": 6,
+            "factor localization first rigidity": 2,
+            "incidence support": 85,
+            "joint support": 20,
+            "low-degree determinant": 28,
+            "low-degree rank": 11,
+            "lower rank": 2,
+            "reduced extension support": 15,
+            "remaining": 7,
+            "second pairings": 1,
+            "second pairings deferred": 22,
             "second support": 14,
-        }, {3: 17, 2: 15, 1: 3, 4: 3}, 24, 68, 0, {}),
+        }, {1: 3, 2: 15, 3: 16, 4: 3}, 24, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,
