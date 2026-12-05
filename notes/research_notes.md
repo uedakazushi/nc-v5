@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.191。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.192。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1350,3 +1350,7 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 定理 `thm:split-two-three-multiplicity-two-forward-v` で、$\{2,3\}$ 型の重複度二・$(2,1)$ 型で順方向のみなら $J=tF$ であることを示した。非零 $J-tF$ では最下段の重みが零なら第一変形の階数不足または直和分解、重みが一なら右核の階数から得られる可逆性と商上の固有値が矛盾する。
 
 定理 `thm:split-two-three-multiplicity-two-forward-normal-forms` で、$\{2,3\}$ 型の順方向のみの残余を、$f_t$ の二根の順序で得られる二表示に絞った。接合平面と右核上の平方評価で条件を線型化し、終端が固有直線でない枝を跡変形で除く。系 `cor:split-two-three-multiplicity-two-mixed-only` では両表示が第二方向の剛性に反することを有理関数体上の階数計算で示し、順方向のみの枝を全排除した。
+
+命題 `prop:split-one-three-multiplicity-two-forward-terminal-side-weight` で、$\{1,3\}$ 型の重複度二・$(2,1)$ 型で順方向のみ・短鎖重み一なら、一側下段の重みは零であることを示した。下段が重み一の場合、接合階数を保ちながら固有値零の一般化固有空間で割った商上の比例比 $[j:m]$ を変えられるため、第二方向の剛性に反する。
+
+系 `cor:split-one-three-multiplicity-two-forward-terminal-excluded` は、一側下段が重み零の場合も $uw$ の右核評価と交換子像から第一変形の階数不足を得て、短鎖重み一を全排除する。
