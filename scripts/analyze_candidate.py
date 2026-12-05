@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact finite screening of rational V5 relation pairs (2026-12-05 / v0.7).
+"""Exact finite screening of rational V5 relation pairs (2026-12-05 / v0.8).
 
 Input JSON has keys R (15 by 5) and S (15 by 10), both in path order.
 Entries are integers or rational strings, never floating point numbers.
@@ -15,9 +15,10 @@ import sympy as s
 
 from check_classical_tensor import DIMS, flattening
 from check_global_recognition import basis, incidence, relation_pair
-from check_jordanian_completion import finite_gate_ranks
-from check_net_geometry import recognize_classical_net
+from check_jordanian_completion import net_schur_rank
+from check_net_geometry import rank_drop_net, recognize_classical_net
 from check_relation_net import Z, polynomial_net
+from check_serre_corners import bilateral_gate_ranks
 from check_serre_obstruction import boundary_point
 from check_serre_recognition import first_serre_test
 from check_tensor_obstruction import matrix_rank
@@ -69,11 +70,20 @@ def analyze_first_net(matrix):
     result = recognize_classical_net(matrix)
     result = {k: bool(v) if isinstance(v, bool) else int(v)
               for k, v in result.items()}
+    matrices = [matrix.diff(z) for z in Z]
+    result["schur_rank"] = net_schur_rank(matrices)
+    result["endomorphism_dimension"] = 50 - result["schur_rank"]
+    result["kronecker_semistable_by_brick_theorem"] = result["schur_rank"] == 49
+    # A false value means this theorem gives no answer about semistability.
+    result["AS_necessary_exclusions"] = []
+    if result["schur_rank"] != 49:
+        result["AS_necessary_exclusions"].append("The first net is not a Kronecker brick")
     if not result["determinant_zero"]:
         result["stratum"] = "nonzero_determinant_acyclic_pure_sheaf"
         return result
     if result["four_minor_coefficient_rank"] == 0:
         result["stratum"] = "generic_rank_at_most_three"
+        result["AS_necessary_exclusions"].append("Generic rank at most three is excluded by the primitive-core theorem")
         return result
     adj = matrix.adjugate().applyfunc(s.expand)
     col = next(j for j in range(5) if any(adj[:, j]))
@@ -94,6 +104,8 @@ def analyze_first_net(matrix):
     result.update(stratum="generic_rank_four", primitive_kernel_degrees=degrees,
                   rank_drop_divisor_degree=c, rank_drop_divisor=str(h),
                   right_kernel=[str(x) for x in u], left_kernel=[str(x) for x in v])
+    if tuple(degrees) not in ((1, 2), (2, 1), (1, 3), (3, 1), (2, 2)):
+        result["AS_necessary_exclusions"].append("The primitive kernel degrees are excluded by the Schur-net theorem")
     return result
 
 
@@ -131,10 +143,12 @@ def analyze(first, second, with_first_serre=False):
     # Equal dimensions and the defining containment identify both input spaces.
     assert matrix_rank(relations[0].row_join(first)) == 5
     assert matrix_rank(relations[1].row_join(second)) == 10
-    gate = list(finite_gate_ranks(first, second))
-    result["schur_rigidity_ranks"] = gate
-    if gate != [49, 26]:
-        result["reasons"].append("A necessary Schur or relative-rigidity condition fails")
+    gates = {key: list(value) for key, value in bilateral_gate_ranks(first, second).items()}
+    result["bilateral_schur_rigidity_ranks"] = gates
+    result["schur_rigidity_ranks"] = gates["second"]
+    for side, gate in gates.items():
+        if gate != [49, 26]:
+            result["reasons"].append(f"The {side}-net Schur or relative-rigidity condition fails")
     quadratic, dims = quadratic_dimensions(relations)
     result["dual_quadratic_dimensions"] = dims
     result["dual_is_quadratic"] = quadratic
@@ -142,6 +156,7 @@ def analyze(first, second, with_first_serre=False):
         result["reasons"].append("The finite Frobenius algebra is not quadratic")
     first_type = analyze_first_net(polynomial_net(m))
     result["first_net"] = first_type
+    result["reasons"].extend(first_type["AS_necessary_exclusions"])
     if with_first_serre:
         dimensions, serre_ranks, cohomology = first_serre_test(first, second)
         result["first_serre"] = {
@@ -181,7 +196,7 @@ def self_check():
     changed = analyze(s.kronecker_product(g0, g1) * first,
                       s.kronecker_product(g1, g2) * second)
     # Kernel coordinates vary with the chosen bases; all classification gates do not.
-    for key in ("status", "schur_rigidity_ranks", "dual_quadratic_dimensions",
+    for key in ("status", "schur_rigidity_ranks", "bilateral_schur_rigidity_ranks", "dual_quadratic_dimensions",
                 "one_factor_ranks", "adjacent_ranks"):
         assert changed[key] == reports["classical"][key]
     assert changed["first_net"]["primitive_kernel_degrees"] == [2, 2]
@@ -189,11 +204,11 @@ def self_check():
     malformed[:, 0] = s.zeros(15, 1)
     assert analyze(malformed, second)["status"] == "excluded"
     z0, z1, z2 = Z
-    drop = s.Matrix([[-z2, -z2, 0, 0, 0], [z1, 0, -z2, 0, -z0],
-                     [0, z0, 0, -z2, z1], [0, 0, z0, z1, 0], [0, 0, 0, 0, z2]])
-    report_drop = analyze_first_net(drop)
+    report_drop = analyze_first_net(rank_drop_net())
     assert report_drop["primitive_kernel_degrees"] == [1, 2]
     assert report_drop["rank_drop_divisor_degree"] == 1
+    assert report_drop["schur_rank"] == 49
+    assert not report_drop["AS_necessary_exclusions"]
     repeated = s.diag(z0, z0, z1, z2, z0+z1+z2)
     assert analyze_first_net(repeated)["stratum"] == "nonzero_determinant_acyclic_pure_sheaf"
     reports["rank_drop_net"] = report_drop

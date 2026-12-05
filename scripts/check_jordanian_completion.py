@@ -107,6 +107,21 @@ def check_operators(nu, title):
     print(title, ": exp/log, action conjugacy, three-factor identity checked over Q.")
 
 
+def net_schur_rank(matrices):
+    """Rank of the 75x50 endomorphism equations for a 5x5 ternary net."""
+    assert len(matrices) == 3 and all(x.shape == (5, 5) for x in matrices)
+    theta = []
+    for side in (0, 1):
+        for a in range(5):
+            for b in range(5):
+                unit = s.zeros(5)
+                unit[a, b] = 1
+                delta = ([-x * unit for x in matrices] if side == 0
+                         else [unit * x for x in matrices])
+                theta.append(s.Matrix.vstack(*(s.Matrix(list(x)) for x in delta)))
+    return matrix_rank(s.Matrix.hstack(*theta))
+
+
 def finite_gate_ranks(r, relation):
     """Exact Schur and relative-rigidity ranks for any rank-18 input pair."""
     quotient = s.Matrix.hstack(*relation.T.nullspace()).T
@@ -114,14 +129,6 @@ def finite_gate_ranks(r, relation):
     n = [quotient[:, 5*j:5*j+5] for j in range(3)]
     phi = incidence(matrices, n)
     assert matrix_rank(quotient) == 5 and matrix_rank(phi) == 18
-    theta = []
-    for side in (0, 1):
-        for a in range(5):
-            for b in range(5):
-                unit = s.zeros(5)
-                unit[a, b] = 1
-                delta = [-x * unit for x in n] if side == 0 else [unit * x for x in n]
-                theta.append(s.Matrix.vstack(*(s.Matrix(list(x)) for x in delta)))
     left, right = schur_differential(phi)
     psi = []
     for j in range(3):
@@ -130,7 +137,7 @@ def finite_gate_ranks(r, relation):
                 unit = s.zeros(5)
                 unit[a, b] = 1
                 psi.append(s.Matrix(list(left * s.kronecker_product(matrices[j], unit) * right)))
-    ranks = (matrix_rank(s.Matrix.hstack(*theta)), matrix_rank(s.Matrix.hstack(*psi)))
+    ranks = (net_schur_rank(n), matrix_rank(s.Matrix.hstack(*psi)))
     return ranks
 
 

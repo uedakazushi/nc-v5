@@ -1,4 +1,4 @@
-% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.7
+% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.8
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -43,7 +43,7 @@
 非可換 quintic del Pezzo 三次元多様体\\
 \large 大域的な有限還元，古典 GIT fiber と形式構成}
 \author{}
-\date{2026年12月5日\quad v0.7\quad 研究草稿}
+\date{2026年12月5日\quad v0.8\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -54,8 +54,12 @@ $25\times25$ 行列の階数十八条件から復元される．
 Rigid Schur completion の商は $\Gr(5,15)$ 上の準有限・非分岐な代数空間となり，
 全 AS 対象を含む．各点は第一関係 chart の \'etale 近傍上の二十三方程式で表示でき，
 被約基底の有限層別化後は有限 \'etale である．従って候補数は一様に有限となる．
+二次 Frobenius 条件から両 net の Schur 性が従い，この次元での
+Kronecker 半安定性と低階数行列空間の分類により一般階数三以下を排除する．
 第一 net の行列式が非零の部分を純一次元 acyclic 層で表し，
-行列式零・一般階数四の境界を原始核の六つの次数型に分ける．
+行列式零・一般階数四の境界を原始核の五つの次数型へ絞る．
+第一 Serre 判定の十六 corner のうち六つは二次性から，両端二つは
+二方向の剛性から処理でき，残る八条件を明示する．
 
 古典点の全次数形式模型は二十一変数・二十三二次式の Jacobi scheme である．
 還元群作用の形式共役，Luna slice，商が一点の場合の同変形式同型の代数化を組み合わせ，
@@ -127,10 +131,23 @@ $\operatorname{adj}(M)=h\,u v^t$ であり，
 \[
  \deg u=a\ge1,\qquad\deg v=b\ge1,\qquad a+b+\deg h=4.
 \]
-従って $(a,b)$ は六種類に限られる
-（命題~\ref{prop:rank-four-net-kernel-degrees}）．
-一般階数が三以下の場合は別に扱う必要がある．
-この分岐は全第一関係を調べる入口であり，各部分の全 AS 候補の列挙ではない．
+この因数分解だけでは六種類が現れるが，二次 Frobenius 条件は
+両 net の Kronecker 自己準同型を scalar に制限する
+（命題~\ref{prop:quadratic-frobenius-two-bricks}）．
+次元ベクトル $(5,5)$ の三矢 brick では，部分表現と商の Euler 形式から
+縮小部分空間が存在しないことを示せる．この半安定性に
+Atkinson--Lloyd の primitive core 分解と Atkinson の上限階数三の分類
+\cite{AtkinsonLloyd1981,Atkinson1983} を組み合わせると，一般階数三以下は不可能となる．
+さらに両側原始核が線型なら $3\times3$ 交代 net と
+$2\times2$ net の直和に分裂するため Schur 性に反する．
+従って AS 対象で残る次数型は
+\[
+ (a,b)=(1,2),(2,1),(1,3),(3,1),(2,2)
+\]
+だけである（系~\ref{cor:first-net-five-kernel-types}）．
+線型右核の場合には $3+2$ の block 表示があり，$h$ は商の conic を割る．
+次数 $(2,2)$ でも射影基点があれば古典型とは限らず，
+各部分の全 AS completion の列挙はなお必要である．
 
 古典第一関係と非零 Jordanian 第一関係では，rigid Schur completion は各一つである．
 その結果，二つの有限行列の階数が $49,26$ であることが AS 性と同値になり，
@@ -147,6 +164,11 @@ Inverse Serre 反復は可算個の有限行列の開条件 $U_m$ を与える�
 固定第一関係の有限候補上ではある有限段階で AS 点だけが残るが，
 その停止段数の有効な上界や，全第一関係に共通する有限段数は得ていない．
 候補数の上界から停止段数の上界は導けず，左右 Noetherian 性も別に必要である．
+第~\ref{sec:serre-corner-reduction} 節は最初の判定 $U_1$ を具体的に分解する．
+二次 Frobenius locus 上では十六 corner の下三角六つが自動的に消滅し，
+両端二つは $M,N$ 各方向の Schur 補元の微分の階数が二十六であることに等しい．
+残る八 corner の消滅が $U_1$ を完成する．それらの自動性や，
+$U_1$ から全反復への伝播はまだ証明していない．
 なお標準矢基底に関する二次 Gröbner/PBW 表示は存在しないので，
 その形の単語還元を認識の代用にはできない．
 
@@ -191,7 +213,10 @@ $m>n\ge0$，$m+n\le5$ を満たし，残る同一視は有限巡回群による�
 最大の三族は各 $\mathbb A^3$ であり，これら九族と古典型・非零 Jordanian 型の
 二点が fiber 内の全同型類を尽くす．
 これは指定した一つの商 fiber の分類であり，全 AS locus がこの fiber に
-入ること，または他の fiber の AS 性を意味しない．
+入ることを意味しない．より一般に，閉軌道代表が Koszul--AS である商 fiber は
+閉 rank locus との交わりの全点が AS となり，代表が左右 Noetherian なら
+全点が左右 Noetherian となる．逆に AS 点の軌道閉包の閉軌道代表も
+AS であるか，また全 AS 点が半安定であるかは未解決である．
 Wronski 写像の次数 $42$ は半古典的な有限表示の次数であり，
 全量子化モジュライの次数ではない．
 
@@ -363,8 +388,10 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 \input{sections/jordanian_completion}
 \input{sections/net_geometry}
 \input{sections/determinantal_sheaves}
+\input{sections/first_net_stability}
 \input{sections/finite_candidate_space}
 \input{sections/as_recognition}
+\input{sections/serre_corner_reduction}
 
 \part{形式分類と古典 GIT fiber}
 \input{sections/local_classification}
@@ -392,8 +419,9 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 \label{sec:open}
 
 第一の課題は，第~\ref{sec:finite-candidate-space} 節の候補被覆を具体的に決めることである．
-第~\ref{sec:determinantal-sheaves} 節の純層表示，一般階数四の六次数型，
-一般階数三以下の部分を用いて，全第一 net を覆う必要がある．
+第~\ref{sec:determinantal-sheaves} 節の純層表示と，
+第~\ref{sec:first-net-stability} 節で残った一般階数四の五次数型に対して，
+全 completion を覆う必要がある．一般階数三以下と両側線型核型は既に排除された．
 候補数の構成可能性と一様有限上界の存在は，支持層・被覆次数・分岐の列挙とは異なる．
 古典・非零 Jordanian 第一関係は既に各一候補に確定している．
 特異・可約・非被約の determinant を除外して，滑らかな五次曲線上の
@@ -401,14 +429,18 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 
 第二の課題は，得られた候補の全次数 AS 性と左右 Noetherian 性である．
 Inverse Serre 反復の必要十分条件はあるが，第一反復や二次 Frobenius 条件の
-一般的な十分性は未証明である．固定第一関係ではある有限段階で判定が安定するが，
+一般的な十分性は未証明である．二次性と両方向の剛性を課した後には，
+最初の反復で八 corner の消滅が残る．これらを式で解くか，
+全反復へ伝播する構造から説明することが次の認識問題である．
+固定第一関係ではある有限段階で判定が安定するが，
 有効な停止上界を得ていない．各候補族に geometric helix，古典模型への filtration，
 または Serre 反復を伝播させる構造を構成することが必要となる．
 二次 PBW 表示の不存在は，その形の単語還元だけでは解決しないことを示す．
 
 第三の課題は，候補と同型の分類を全成分・全境界にわたって閉じることである．
 第~\ref{sec:equivariant-germ} 節は古典 GIT fiber の大域的 scheme 模型と
-全軌道の標準形を与えるが，他の商 fiber の AS 認識は含まない．
+全軌道の標準形を与える．一般の商 fiber でも閉軌道代表の AS 性から
+fiber 全点の AS 性へ進めるが，その閉軌道代表の分類が残る．
 大きい成分の一般軌道余次元八を純層などの幾何学的パラメーターで解釈し，
 古典点を通らない成分と不安定な AS 境界の有無も決める必要がある．
 既知の非 AS 境界は二次性を失う一例であり，境界全体を排除してはいない．

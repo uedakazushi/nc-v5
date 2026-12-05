@@ -1,0 +1,438 @@
+% !TeX root = ../nc-v5.tex
+\section{第一 net の半安定性と低階数境界の排除}
+\label{sec:first-net-stability}
+
+第一関係を
+\[
+ M:R\hookrightarrow A\otimes B,\qquad
+ \dim R=\dim A=5,\quad\dim B=3
+\]
+と書き，$B$ の基底に関する三つの行列を $M_j:R\to A$ とする．
+本節の半安定性は，三矢 Kronecker 表現の二つの頂点に関する
+King の半安定性をいう
+\cite[Definition 1.1, Theorem 3.1]{King1994}．
+矢空間 $B$ 自体の $\SL(B)$ 作用を加えた tensor の半安定性とは区別する．
+命題~\ref{prop:quadratic-frobenius-two-bricks} により，
+二次 Frobenius locus では第一，第二の両 net が Schur となる．
+以下の行列に関する議論は Schur 性だけを仮定するので，
+AS 性を未判定のその有限 locus にも適用できる．
+この条件により，一般階数三以下の第一 net を除き，
+階数四の場合の六つの原始核次数型を五つへ減らせる．
+
+\subsection{五次元 brick に縮小部分空間はない}
+
+\begin{lemma}[この次元ベクトルでの Schur 性と半安定性]
+\label{lem:five-five-brick-semistable}
+$M=(M_0,M_1,M_2)$ を次元ベクトル $(5,5)$ の
+三矢 Kronecker 表現とし，
+$\End_{\operatorname{Kr}_3}(M)=\mathbb C$ とする．
+任意の部分空間 $R'\subset R$ に対して
+\begin{equation}\label{eq:first-net-no-shrunk}
+ \dim\sum_{j=0}^2M_j(R')\geq\dim R'
+\end{equation}
+である．すなわち，$M$ は $\theta(s,t)=t-s$ に関して半安定である．
+安定性までは主張しない．
+\end{lemma}
+\begin{proof}
+部分表現 $P$ の次元を $(s,t)$，商 $Q=M/P$ の次元を
+$(5-s,5-t)$ とする．$s>t$ が起こると仮定する．
+$P,Q$ はともに非零である．任意の非零射 $f:Q\to P$ は
+\[
+ M\twoheadrightarrow Q\xrightarrow{f}P\hookrightarrow M
+\]
+という非零で二乗零の自己準同型を与え，brick 性に反する．
+従って $\Hom(Q,P)=0$ である．
+
+三矢 Kronecker の標準の長さ一の射影分解から
+\[
+ \chi(Q,P)=\dim\Hom(Q,P)-\dim\Ext^1(Q,P)
+ =5s-10t-s^2-t^2+3st.
+\]
+$1\leq s\leq5$ を固定すると，右辺は $t^2$ の係数が $-1$ の二次関数なので，
+閉区間 $0\leq t\leq s-1$ での最小値は端点で取られる．
+両端の値は
+\[
+ \chi(s,0)=s(5-s)\geq0,\qquad
+ \chi(s,s-1)=(s-3)^2\geq0
+\]
+であるから，$\chi(Q,P)\geq0$ となる．
+$\Hom(Q,P)=0$ と合わせると，正なら矛盾し，零なら
+$\Ext^1(Q,P)=0$ となる．後者では
+$0\to P\to M\to Q\to0$ が分裂し，やはり brick 性に反する．
+従って $s>t$ は不可能である．
+$P=(R',\sum_jM_j(R'))$ を取れば式~\eqref{eq:first-net-no-shrunk} を得る．
+\end{proof}
+
+\subsection{三次元行列空間の一般階数三以下を除く}
+
+以下で行列空間 $\mathcal M\subset\operatorname{Mat}_{m,n}(\mathbb C)$ の
+上限階数を，その元の階数の最大値 $\rho(\mathcal M)$ とする．
+primitive とは，共通の零行・零列を持たず，定数の行列変換によって
+一行または一列を除くと上限階数が下がるようにもできないことをいう．
+ここでは Atkinson--Lloyd の primitive core 分解と
+Atkinson の上限階数三以下の分類を用いる．
+
+\begin{lemma}[低階数 net の縮小部分空間]
+\label{lem:rank-three-five-net-shrunk}
+$\mathcal M\subset\operatorname{Mat}_{5,5}(\mathbb C)$ は
+$\dim\mathcal M\leq3$，$\rho(\mathcal M)\leq3$ を満たすとする．
+このとき，ある部分空間 $R'\subset\mathbb C^5$ に対して
+\[
+ \dim\mathcal M(R')<\dim R',
+ \qquad
+ \mathcal M(R')=\sum_{M\in\mathcal M}M(R')
+\]
+となる．
+\end{lemma}
+\begin{proof}
+Atkinson--Lloyd の分解定理
+\cite[Theorem 1, pp.~475--476]{AtkinsonLloyd1981}
+（\cite[Theorem A, pp.~307--308]{Atkinson1983} にも再掲）により，
+定数の行・列基底変換の後，各行列を
+\begin{equation}\label{eq:primitive-core-block}
+ \begin{pmatrix}
+ *_{p\times q}& *_{p\times n_0}& *\\
+ *&Y&0\\
+ *&0&0
+ \end{pmatrix}
+\end{equation}
+と書ける．$Y$ は $m_0\times n_0$ の primitive 行列空間
+$\mathcal Y$ を動き，
+\[
+ \rho(\mathcal M)=p+q+\rho(\mathcal Y).
+\]
+固定した部分行列を取る操作は線型であるから，
+$\dim\mathcal Y\leq\dim\mathcal M\leq3$ である．
+この点は，行列の係数を新しい独立変数に置き換える操作ではない．
+定理の基礎体に関する仮定は，その濃度が上限階数より大きいことであり，
+ここでは $\mathbb C$ なので満たされる．
+
+$\rho(\mathcal Y)=3$ は起こらない．実際，
+\cite[Theorem C, p.~313]{Atkinson1983} によると，転置を許して
+\[
+ \begin{gathered}
+ \mathcal Y=S(\varphi)
+   =\{\,x\mapsto\varphi(u,x):u\in U\,\},\\
+ \varphi:U\times U\to V\ \text{交代双線型},
+ \qquad\dim U=4,\quad\dim V\in\{4,5,6\}
+ \end{gathered}
+\]
+である．primitive 性による共通核の消滅から $\varphi$ の radical は零であり，
+$U\to S(\varphi)$ は単射となる．従って
+$\dim\mathcal Y=4$ で，上の三以下という不等式に反する．
+
+上限階数一の非零 primitive 空間は存在しない
+\cite[Lemma 2, p.~475]{AtkinsonLloyd1981}．
+上限階数二の非零 primitive 空間は
+$3\times3$ 交代行列全体だけである
+\cite[Section 4, p.~313]{Atkinson1983}．
+従って $\mathcal Y$ は零サイズの零空間か，
+$m_0=n_0=3$，$\rho(\mathcal Y)=2$ の場合のいずれかである．
+
+零空間の場合は $p+q=\rho(\mathcal M)\leq3$ であり，
+最後の $5-q$ 列が張る source 部分空間は最初の $p$ 行の空間へ写る．
+$5-q>p$ なので縮小部分空間を得る．
+後者の場合は $p+q=\rho(\mathcal M)-2\leq1$ であり，
+同じ $5-q$ 次元部分空間の像は最初の $p+3$ 行の空間に含まれる．
+今度も $5-q>p+3$ である．
+\end{proof}
+
+\begin{corollary}[Schur な第一 net の一般階数]
+\label{cor:first-net-generic-rank-at-least-four}
+三矢の $5\times5$ Schur net は一般点で階数四または五を持つ．
+特に，二次 Frobenius locus $\mathcal I^{\mathrm{quad}}$ の
+二つの $5\times5$ net はともに一般階数四または五を持つ．
+標準 AS 代数にも同じ結論が成り立つ．
+\end{corollary}
+\begin{proof}
+補題~\ref{lem:five-five-brick-semistable} は縮小部分空間を禁止し，
+補題~\ref{lem:rank-three-five-net-shrunk} は上限階数三以下なら
+縮小部分空間が存在することを示す．
+複素数体上の線型行列では，上限階数と三変数の関数体上の階数は一致する．
+二次 Frobenius locus には命題~\ref{prop:quadratic-frobenius-two-bricks} を用いる．
+AS の第一 net の Schur 性については
+注意~\ref{rem:as-first-net-schur-helix} で独立した確認も与える．
+\end{proof}
+
+\subsection{線型の原始核を持つ境界}
+
+$P=\mathbb C[z_0,z_1,z_2]$，$z=(z_0,z_1,z_2)^t$ とし，
+\[
+ K(z)=
+ \begin{pmatrix}
+ 0&-z_2&z_1\\
+ z_2&0&-z_0\\
+ -z_1&z_0&0
+ \end{pmatrix}
+\]
+と置く．$Kz=0$，$z^tK=0$，$\operatorname{adj}K=zz^t$ である．
+
+\begin{proposition}[線型原始核の block 表示]
+\label{prop:linear-kernel-net-block}
+$M(z)$ は三矢の $5\times5$ Schur net で，一般階数四，
+原始右核の次数が一であるとする．
+このとき，定数の左右基底変換と変数変換によって
+\begin{equation}\label{eq:linear-kernel-net-block}
+ M(z)=\begin{pmatrix}K(z)&C(z)\\0&Q(z)\end{pmatrix},
+ \qquad C\in\operatorname{Mat}_{3,2}(P_1),\
+ Q\in\operatorname{Mat}_{2,2}(P_1),\quad d=\det Q\ne0
+\end{equation}
+と書ける．$K$ は次元ベクトル $(3,3)$ の部分表現であり，
+$Q$ は次元ベクトル $(2,2)$ の半安定な商表現である．
+
+この表示で原始左核の次数を $b$，
+$\operatorname{adj}M=h\,u v^t$ の scalar 因子の次数を $c$ とすると，
+\begin{equation}\label{eq:linear-kernel-adjugate-block}
+ \operatorname{adj}M=
+ \binom{z}{0}
+ \begin{pmatrix}d z^t&-z^tC\,\operatorname{adj}Q\end{pmatrix},
+ \qquad h\mid d,\qquad b+c=3.
+\end{equation}
+\end{proposition}
+\begin{proof}
+原始右核を $u(z)$ とし，その係数ベクトルの張る source 部分空間を $R'$ とする．
+$\dim R'\leq3$ であり，原始性から $\dim R'\ne1$ である．
+$\dim R'=2$ なら，基底を変えて $u=(z_0,z_1,0,0,0)^t$ とできる．
+$Mu=0$ から第一，第二列はそれぞれ $z_1a,-z_0a$ という形になり，
+$a$ は定数ベクトルである．従って $R'$ の像は高々一次元となり，
+補題~\ref{lem:five-five-brick-semistable} に反する．
+
+ゆえに $\dim R'=3$ で，$u=(z_0,z_1,z_2,0,0)^t$ とできる．
+$Mu=0$ の二次係数を比較すると，$M|_{R'}$ は
+三次元空間の二つの変数に関する交代双線型写像である．
+従ってその全係数の像が張る $A'\subset A$ の次元は高々三である．
+半安定性から三以上でもあるので，正確に三となる．
+$\wedge^2\mathbb C^3\to A'$ は同型であり，$A'$ の基底を選ぶと
+この部分表現が $K(z)$ になる．これで block 表示を得る．
+
+$(3,3)$ の部分表現の $\theta$ は零である．
+商 $Q$ の任意の部分表現の逆像へ半安定性を適用すれば，
+$Q$ 自身の半安定性が従う．
+もし $\det Q=0$ なら，$Q$ の行列空間は上限階数一以下である．
+非零の場合は定数の共通核，または一次元の共通像を持つ
+\cite[Lemma 2]{AtkinsonLloyd1981}．
+いずれも $(2,2)$ の半安定性に反する．零の場合も同様である．
+よって $d\ne0$ である．
+
+$Q$ を関数体上で可逆として block 計算すると
+式~\eqref{eq:linear-kernel-adjugate-block} の adjugate 恒等式を得る．
+両辺は多項式なので $P$ 上でも成立する．
+右核 $(z,0)^t$ は原始であり，左の三成分 $d z_0,d z_1,d z_2$ の
+最大公約数は $d$ である．従って左の行ベクトルの成分の最大公約数 $h$ は
+$d$ を割る．この行ベクトルの次数は三なので，$b+c=3$ を得る．
+\end{proof}
+
+\begin{corollary}[両側線型核の排除と残る五次数型]
+\label{cor:first-net-five-kernel-types}
+三矢の $5\times5$ Schur net で，一般階数四かつ行列式が恒等的に零であるものについて，
+原始左右核の次数 $(a,b)$ は
+\begin{equation}\label{eq:first-net-five-kernel-types}
+ (1,2),\quad(2,1),\quad(1,3),\quad(3,1),\quad(2,2)
+\end{equation}
+のいずれかである．
+$(1,2)$ の場合，次数一の因子 $h$ が商の二次式 $\det Q$ を割るので，
+この quotient conic は可約または非被約である．転置した $(2,1)$ にも同じ主張が成り立つ．
+\end{corollary}
+\begin{proof}
+Schur 性は共通の定数核と共通の定数余核を排除するので，
+命題~\ref{prop:rank-four-net-kernel-degrees} の六型が適用できる．
+残る $(1,1)$ が不可能であることを示す．
+命題~\ref{prop:linear-kernel-net-block} の表示を使い，
+原始左核を $v=(v',v'')$ と分ける．$v'$ は三成分，$v''$ は二成分である．
+$v'^tK=0$ だから $v'=\lambda z$ で，$v$ は線型なので $\lambda$ は定数となる．
+$\lambda=0$ なら $v''^tQ=0$ となり，$\det Q\ne0$ に反する．
+従って $\lambda=1$ と正規化できる．
+
+$v''$ の各成分は三変数の一次式なので，
+定数の $3\times2$ 行列 $L$ を使って $v''^t=z^tL$ と書ける．
+左核の条件は
+\[
+ z^t(C+LQ)=0
+\]
+である．$z_0,z_1,z_2$ の線型 syzygy は Koszul syzygy だけなので，
+定数行列 $X$ を用いて $C+LQ=KX$ と書ける．
+まず target の上三行に下二行の $L$ 倍を加え，
+次に source の右二列から左三列の $X$ 倍を引くと，
+\[
+ M\simeq K\oplus Q
+\]
+を得る．二つの非零部分表現への射影があるため Schur 性に反する．
+よって $(1,1)$ は起こらない．
+$(1,2)$ では $c=1$ であり，$h\mid\det Q$ が最後の主張を与える．
+\end{proof}
+
+\begin{remark}[残る境界と十分性]
+\label{rem:first-net-stability-limits}
+この結果は，第一 net の determinant が零である AS 対象を古典型だけに限定するものではない．
+$(2,2)$ でも核ベクトルに射影基点があれば一定階数四にはならない．
+また $(1,2)$ の $M_{\mathrm{drop}}$ は排除されていない．
+その線型右核の係数が張る三次元部分空間は三次元の像を持ち，
+商 $Q$ は $z_2$ に定数可逆行列を掛けたものである．
+従って $\det Q$ は $z_2^2$ の非零倍であり，$h=z_2$ と整合する．
+$K$ は半安定であり，この $Q$ も可逆な係数行列を持つため半安定である．
+同じ傾きの半安定表現の拡大なので，$M_{\mathrm{drop}}$ も半安定となる．
+一方，$(3,3)$ の真部分表現が存在するため，安定ではない．
+その AS completion の存在・不存在には，残りの overlap，
+相対剛性，全次数 Serre 条件をさらに調べる必要がある．
+\end{remark}
+
+\begin{proposition}[$M_{\mathrm{drop}}$ の completion に必要な特異性]
+\label{prop:rank-drop-completion-singularity}
+第一 net が第~\ref{sec:net-geometry} 節の表示の $M_{\mathrm{drop}}$ であるとし，
+第二 net $N=(N_0,N_1,N_2)$ が $\operatorname{rank}\Phi(M_{\mathrm{drop}},N)=18$
+を満たすとする．このとき
+\[
+ 2\leq\operatorname{rank}N_2\leq4.
+\]
+さらに $N$ が Schur で $\det N(z)\ne0$ ならば，
+\begin{equation}\label{eq:rank-drop-completion-rank-two-three}
+ \operatorname{rank}N_2\in\{2,3\}.
+\end{equation}
+従って第二 net の行列式五次曲線は，固定した双対座標の点
+$p=[0:0:1]$ で重複度二以上を持つ．
+特に，この第一 net に対する二次 Frobenius completion または AS completion で，
+第二 net の行列式曲線が滑らかなものは存在しない．
+\end{proposition}
+\begin{proof}
+$M_{\mathrm{drop}}$ の source の順序付き基底を
+$(-e_3,e_2,e_0-e_1,e_1,e_4)$ とし，
+target の行を $(e_1,e_2,e_3,e_0,e_4)$ の順に並べると，
+\begin{equation}\label{eq:rank-drop-explicit-block}
+ M_{\mathrm{drop}}\simeq
+ \begin{pmatrix}
+ K(z)&C(z)\\0&\operatorname{diag}(-z_2,z_2)
+ \end{pmatrix},\qquad
+ C(z)=
+ \begin{pmatrix}0&-z_0\\ z_0&z_1\\0&0\end{pmatrix}.
+\end{equation}
+従って定数の基底変換の後，
+\begin{equation}\label{eq:rank-drop-incidence-block}
+ \Phi(M_{\mathrm{drop}},N)=
+ \begin{pmatrix}
+ K_N&C_N\\0&\operatorname{diag}(-N_2,N_2)
+ \end{pmatrix},\qquad
+ K_N=\begin{pmatrix}
+ 0&-N_2&N_1\\N_2&0&-N_0\\-N_1&N_0&0
+ \end{pmatrix}.
+\end{equation}
+$K_N$ は $15\times15$，$C_N$ は $15\times10$ 行列である．
+$r=\operatorname{rank}N_2$ と置く．
+$K_N$ の左上 $10\times10$ 部分行列から
+$\operatorname{rank}K_N\geq2r$ を得る．
+式~\eqref{eq:rank-drop-incidence-block} の二つの対角 block の像を
+順に下側の商と上側の部分空間で見ると，
+\[
+ \operatorname{rank}\Phi\geq\operatorname{rank}K_N+2r\geq4r.
+\]
+逆に，上側の target 次元は十五，下側の像の次元は $2r$ なので，
+$\operatorname{rank}\Phi\leq15+2r$ である．従って
+$4r\leq18\leq15+2r$ となり，$r\in\{2,3,4\}$ を得る．
+
+$\det N(z)\ne0$ と仮定する．矢空間の基底を変えて可逆な線型結合を
+$N_0$ とし，さらに source と target の基底を変えると
+$N_0=I_5,\ N_1=A,\ N_2=B$ とできる．
+この操作によって $\operatorname{rank}K_N$ は変わらない．
+実際，三次元空間 $E$ の基底を $\epsilon_j$ とすれば，
+$K_N$ は，$\wedge^2E$ の基底の選択を除いて
+\[
+ E\otimes\mathbb C^5\longrightarrow\wedge^2E\otimes\mathbb C^5,
+ \qquad
+ x\otimes v\longmapsto\sum_j(\epsilon_j\wedge x)\otimes N_jv
+\]
+を表す．従って矢空間の基底変換も二頂点の基底変換も，
+この写像の両側に可逆行列を掛けるだけである．
+
+正規化後の $K_N(x,y,z)^t=0$ は
+$y=Ax,\ z=Bx,\ (AB-BA)x=0$ と同値なので，
+\begin{equation}\label{eq:koszul-flattening-commutator-rank}
+ \operatorname{rank}K_N=10+\operatorname{rank}[A,B].
+\end{equation}
+$[A,B]=0$ なら，$A,B$ の少なくとも一つが非 scalar の場合はそれ自身が
+非 scalar の共通自己準同型となる．両方が scalar の場合も全行列が自己準同型となる．
+いずれも $N$ の Schur 性に反するため，
+$\operatorname{rank}K_N\geq11$ である．
+元の表示の $r=4$ は $\operatorname{rank}\Phi\geq11+8=19$ を与えて矛盾する．
+ここでの補助的な矢基底変換は $K_N$ の階数を評価するためだけに用い，
+$r$ は式~\eqref{eq:rank-drop-incidence-block} の元の $N_2$ の階数を指す．
+
+最後に $z_2=1$ として $p$ の近くで行列式を展開する．
+定数項 $N_2$ の階数が $r$ なので，各非零の行列式項には
+少なくとも $5-r$ 個の変数一次の列が必要である．
+従って $\det N(z)$ の $p$ での消滅次数は $5-r\geq2$ である．
+二次 Frobenius locus では $N$ は Schur なので，最後の主張も従う．
+\end{proof}
+
+この命題は $M_{\mathrm{drop}}$ の全 completion の不存在を示すものではない．
+第二行列式が非零で特異な場合と，恒等的に零で一般階数四の場合が残る．
+
+\begin{example}[二次核と基点を持つ Schur net]
+\label{ex:cycle-rank-four-net}
+次の交代 net を考える：
+\[
+ M_{\mathrm{cyc}}=
+ \begin{pmatrix}
+ 0&z_0&0&0&-z_2\\
+ -z_0&0&z_1&0&0\\
+ 0&-z_1&0&z_2&0\\
+ 0&0&-z_2&0&z_1\\
+ z_2&0&0&-z_1&0
+ \end{pmatrix},\qquad
+ u=\begin{pmatrix}z_1^2\\z_2^2\\z_0z_1\\z_1z_2\\z_0z_2\end{pmatrix}.
+\]
+直接の多項式恒等式として
+\[
+ M_{\mathrm{cyc}}u=0,\qquad
+ \operatorname{adj}M_{\mathrm{cyc}}=uu^t
+\]
+である．従って一般階数四で，$(a,b,c)=(2,2,0)$ となる．
+しかし $[1:0:0]$ では $u=0$ で行列の階数も二となる．
+四次 minor の係数行列の階数は十二である．実際，$u_i u_j$ が張る
+四次単項式は $z_0^4,z_0^3z_1,z_0^3z_2$ 以外の十二個をちょうど尽くす．
+
+この net は Schur である．これも有限の線型計算で直接確認できる．
+$\Theta_{M_{\mathrm{cyc}}}(X,Y)=0$ とし，
+$M_0$ の核と像，$M_1$ の核 $\mathbb Ce_0$，
+$M_2$ の核 $\mathbb Ce_1$ を使うと，
+$X,Y$ はまず $\langle e_0\rangle\oplus\langle e_1\rangle
+\oplus\langle e_2,e_3,e_4\rangle$ を保つ block 形へ制限される．
+$YM_1=M_1X$ はさらに $e_2$ を分離し，
+$YM_2=M_2X$ と合わせると全ての非対角成分が零，
+五つの対角成分も同一となる．
+従って $\End_{\operatorname{Kr}_3}(M_{\mathrm{cyc}})=\mathbb C$，
+$\operatorname{rank}\Theta_{M_{\mathrm{cyc}}}=49$ である．
+これらの表示と階数は有理数上の再現計算でも確認できる．
+
+この例は，Schur 性と $(2,2,0)$ だけで古典一定階数型を結論できないことを示す．
+AS completion の存在・不存在は未判定であり，
+支持や核次数の検査を通ったことを AS 性の証明とはしない．
+\end{example}
+
+\begin{remark}[geometric helix による独立した確認]
+\label{rem:as-first-net-schur-helix}
+AS の場合には，第一 net の Schur 性を逆向き thread からも確認できる．
+$D=\Hom(E_0,E_2)$，$H=\Hom(E_0,E_3)$，$U=\Hom(E_2,E_3)$ とすれば
+\[
+ 0\longrightarrow R\longrightarrow A\otimes B
+       \xrightarrow{\mu}D\longrightarrow0,\qquad
+ H=(D\otimes U)/\operatorname{im}(A\otimes S)
+\]
+である．逆向き geometric thread に
+命題~\ref{prop:completion-module-rigid} の射影三角形の証明を適用すると，
+左 $\End(E_1\oplus E_2\oplus E_3)$ 加群
+$L=\Hom(E_0,E_1\oplus E_2\oplus E_3)$ の自己準同型は scalar だけとなる．
+この次数零の計算は，逆向きの次元ベクトル $(7,10,5)$ にも適用できる．
+$\mu$ の自己準同型は上の商表示を通じて $H$ へ一意に降り，
+また完全列の核へ制限する操作が第一 net の自己準同型を与えるため，
+\[
+ \End_{\operatorname{Kr}_3}(M)
+ \simeq\End_{\operatorname{Kr}_3}(\mu)
+ \simeq\End(L)=\mathbb C
+\]
+である．この比較は左右の末端 Serre corner とも整合するが，
+本節の主証明は，より強い
+命題~\ref{prop:quadratic-frobenius-two-bricks} の有限な二次性の議論だけに依存する．
+\end{remark}
+
+本節の行列空間分類への依存は既知の Atkinson--Lloyd と Atkinson の結果である．
+この数値型への半安定性・境界排除の適用の新規性は未確認であり，
+一般の Schur 表現が常に半安定という主張へ拡張してはいない．

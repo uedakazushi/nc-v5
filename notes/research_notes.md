@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.7。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.8。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -72,6 +72,23 @@ Jordanian側も相対逆twistにより同じ一意性を持つ。一般netの存
 SをGrassmannianの点として保持した軌道次元24と、Nの商基底を含む軌道次元49を区別する。
 一般第一関係で同じ二条件がAS性に十分かは証明していない。
 
+`serre_corner_reduction.tex` の有限交差の補題は、incidence上で
+`End_Kr(M)→K_0^(4)`、`End_Kr(N)→K_3^(4)` の自然な単射を与える。
+対応する三次overlapが最小なら同型である。四次の両次元が1なら既に両netはbrickであり、
+二次Frobenius性はその十分条件である。従って二次locusではrankΘ_M=rankΘ_N=49は自動的。
+一方、両方向の剛性は追加条件である。第一Serre複体のcornerをRHom(I_a,E_b)とすると
+`Ext¹(I_0,E_0)=End_Kr(M)/C`、`Ext²(I_0,E_0)=Ext¹(L_-,L_-)`、
+`Ext¹(I_3,E_3)=End_Kr(N)/C`、`Ext²(I_3,E_3)=Ext¹(L_+,L_+)`。
+両末端の項次元は(1,25,50,49)で、二次locusでは次数0,1,2での完全性がrankΨ_M=rankΨ_N=26と同値になる。
+
+下三角6cornerのExt⁰/Ext¹は常に零で、Ext²の次元は
+`(k1−5,0,0,k2−3,0,k3−5)`（順序 `(1,0),(2,0),(3,0),(2,1),(3,1),(3,2)`）。
+従って二次性で自動的に消滅する。両剛性も課した後で残るのは
+`(1,1),(2,2),(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)` の8cornerである。
+その自動性・相互独立性・全Serre反復への伝播は未証明。
+`check_serre_corners.py` は両Schur微分、EndのK4内での実際の像、両末端と下三角を検証する。
+非AS境界w_badではfirst gate=(49,9)、second=(45,20)、四次overlap=(1,1,1,5)である。
+
 `finite_candidate_space.tex` はこの有限性を全第一net上の一つの候補空間にする。
 `X=Gr(5,15)`、rank18のincidence内のrigid Schur locusをWとすると、
 任意の基底上でもPGL5の安定化群schemeは自明であり、
@@ -117,20 +134,58 @@ netの三変数全支持と残りのincidence条件を別に課す必要があ�
 det M=0で一般rank4の場合、定数の左右kernelがないという支持条件の下で
 `adj M=h u v^t`、原始kernelベクトルの次数a,bは正、`a+b+deg h=4` となる
 （`prop:rank-four-net-kernel-degrees`）。
-次数型は `(1,1),(1,2),(2,1),(1,3),(3,1),(2,2)` の六つである。
-hはrank≤3への因子的退化を記録し、u,vの基点も別に残る。
+UFDによるこの分解だけでは六型が現れるが、二次Frobenius locusではさらに制約される。
+`first_net_stability.tex` は次元(5,5)の三矢brickから半安定性を導く。
+部分表現P=(s,t)、商Q=(5−s,5−t)でs>tなら、brick性からHom(Q,P)=0、
+非分裂性からExt¹(Q,P)>0。しかしEuler形式
+`χ(Q,P)=5s−10t−s²−t²+3st` は全15ケースで非負となり矛盾する。
+χ=0の場合も拡大の分裂から排除し、安定性までは結論しない。
+
+Atkinson–Lloydのprimitive core分解とAtkinsonのrank3分類をこの半安定性へ適用すると、
+一般rank≤3は排除される。三次元以下のmatrix spaceにはrank3のprimitive coreが入らず、
+rank2 coreは3×3 skewで、残りのblockは必ず縮小部分空間を与える。
+線型右核があると `[K3 C;0 Q2]` に表示でき、det Q2≠0、hはdet Q2を割る。
+両側線型ならCを定数shearで消せるため直和となり、brick性に反する。
+従って残る型は `(1,2),(2,1),(1,3),(3,1),(2,2)` の五つである。
+(1,2)では商のconicは可約・非被約であり、(2,1)にも転置した条件を課す。
+
+hはrank≤3への因子的退化を記録し、u,vの基点は別に保持する。
 古典一定rank4型は `(a,b,deg h)=(2,2,0)` で両kernelが基点を持たない場合であり、
-次数条件だけでは足りない。M_dropは型 `(1,2,1)` でh=z2である。
-一般rank≤3の層はこの議論に含まれず、全分類の独立した未処理部分となる。
-この分岐ごとに有限候補被覆の存在・次数・退化を求めることが次の具体的な入口である。
+次数とbrick性だけでは足りない。M_dropは型(1,2,1)、h=z2、Θ_Mのrank49であり、
+3+2 blockの商はdet Q2=−z2²となる。これは半安定だが安定でない例である。
+もう一つの試験例M_cycは、z0(E01−E10)+z1(E12−E21+E34−E43)+z2(E23−E32+E40−E04)。
+核u=(z1²,z2²,z0z1,z1z2,z0z2)、adj=uuᵗ、Θのrank49、四次minor係数rank12。
+[1:0:0]でrank2となるため、(2,2,0)のSchur netでも古典型ではない。
+両例のAS completionは未判定。M_dropには追加制約がある：rankΦ=18ならr=rankN2は2,3,4。
+NがSchurでdetN≠0ならKoszul flatteningのrank≥11からr=4も除かれる。
+従って第二det五次曲線は[0:0:1]に重複度≥2を持ち、滑らかな第二detを持つcompletionはない。
+`prop:rank-drop-completion-singularity` が証明、`check_first_net_stability.py` が
+block恒等式・正規化後のrank=10+rank[A,B]の普遍多項式恒等式を検算する。
+特異な非零detNとdetN恒等零・generic rank4の二枝が次の対象となる。
+この五型とdet≠0の純層に対し、有限候補被覆の存在・次数・退化を求める。
+
+### GITの全分類へ向かう認識と残る障害
+
+`prop:as-orbit-generization-as` により、閉rank locusの点wのG_s軌道閉包が
+既知のKoszul–AS点w0を含めばwもASとなる。w0が左右Noetherianならwも同じ性質を持つ。
+従ってAS閉軌道を代表とするaffine GIT fiberは全点認識できる
+（`cor:as-closed-orbit-fiber-as`）。特殊化でなく一般化の方向の定理である。
+全AS点のG_s半安定性、および半安定なAS点の閉軌道代表もASになるかは未解決。
+
+第一netのKronecker半安定性からarrow群を含むtensor半安定性へ進む推論には障害がある。
+M=(I5,diag(0,1,2,3,4),ΣE_i,i+1)はbrickかつ二頂点半安定だが、
+行weights=(6,3,0,−3,−6)、列weights=その負、arrow weights=(1,1,−2)で
+全項のweightが1となり、三因子SL作用では0へ収縮する。det=∏(z0+i z1)≠0。
+この例にAS/rigid/quadratic completionがあるとは示しておらず、
+全ASのG_s半安定性への反例として扱ってはならない。
 
 ## 3. 形式分類と局所AS族・実際の複素繊維
 
 古典点を持つ全Artin rank変形は有限自由Frobenius商を与え、quadraticityの
 次数3/4/5の開条件へ入る。各内部次数の有限自由bar複体のunit eliminationから
 全次数flatness/Koszul性を得る。Artin基底のnoetherian性には有限m進filtrationを使う。
-この議論は、古典点を閉点に持つ一般の可換Noetherian局所基底へ拡張できた
-（`thm:local-noetherian-as`）。各内部次数のbar複体は有限自由かつ有界なので、
+この議論は、任意の標準Koszul–AS点を閉点に持つ可換Noetherian局所基底へ拡張できる
+（`thm:local-as-at-any-regular-point`）。Noetherian性は特殊fiberの左右Noetherian性を仮定して持ち上がる。各内部次数のbar複体は有限自由かつ有界なので、
 Koszul性と全次数flatnessには基底のArtin性・完備性を要しない。
 Noetherian性は四周期で折り畳み、完備基底上の各次数の有限自由性を使って
 associated gradedのideal生成元を持ち上げ、忠実平坦性で元の局所環へ降下する。
@@ -470,9 +525,10 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 
 ## 8. 次の着手と避けるべき飛躍
 
-1. **全第一netの有限候補被覆を具体化する。** det≠0の純層、det=0・一般rank4の六次数型、
-   一般rank≤3に分ける。既知の古典一定rank4型と非零Jordanian型を先に確定し、
-   各残余層でrank18 incidenceとrank49/26を解いて候補の存在・個数・退化を求める。
+1. **全第一netの有限候補被覆を具体化する。** det≠0の純層とdet=0・一般rank4の五次数型を調べる。
+   一般rank≤3と(1,1)は排除済み。既知の古典一定rank4型と非零Jordanian型を先に確定し、
+   各残余層でrank18 incidenceと両方向rank49/26を解いて候補の存在・個数・退化を求める。
+   線型核型は3+2 blockと商のconicから始め、M_dropとM_cycのAS completionを試験問題にする。
    被覆の層別化の存在定理を、実際の層と次数の列挙で置き換えることが第一目標である。
    有理数の候補R,Sは `scripts/analyze_candidate.py` に渡し、
    支持、巡回次数3–5の二次性と第一Serre条件を必要な範囲で厳密に確認する。
@@ -481,7 +537,8 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
    `F=ν^{-1}[3]` の全反復を有効な有限回の条件へ縮める問題は一般Rで残る。
    各固定fiberには有限停止段m(R)が存在するが、一様・実効的上界は未証明である。
    最初の全双対Koszul複体は階数(179,1429,1801)、最終cokernel1097を要求する。
-   その末端cornerは1→25→50→49で、Ext¹=End_C(M)/C、Ext²=Ext_C¹(M,M)である。
+   両末端cornerは1→25→50→49で、Ext¹=End_C(L)/C、Ext²=Ext_C¹(L,L)である。
+   二次性で下三角6cornerを除き、両剛性で両端2cornerを処理した後の8cornerを具体化する。
    古典・Jordanian第一関係ではrank1/24/26がASかつNoetherian性と同値
    （`cor:two-net-finite-serre-recognition`）だが、一般Rでは必要条件として使う。
    `Π4(B)` のNoetherian性は別条件であり、78次元双対は `Triv4(B!)`。
@@ -492,13 +549,14 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
    cohomology次数間の相殺を排除せず、3-hereditaryも全反復条件である。
 3. **古典GIT fiberの模型を明示的な関係式へ運ぶ。** `G_s×^H N_J` によるscheme模型、
    四成分、indexed同型類の九標準形族と古典・Jordanian二型による分類は確保された。
-   この非標準的同型を具体的tensor座標へ写す公式と、他の商fiberでのAS性を次に調べる。
+   この非標準的同型を具体的tensor座標へ写す公式と、他の商fiberの閉軌道代表を次に調べる。
+   代表がASなら全fiberの認識へ進めるが、全ASの半安定性と閉軌道へのAS特殊化は未証明。
    不変式生成元は未計算で次数は105の倍数である。具体的な一径数群による古典点への退化も
    十分条件の実用的な入口として保つ。全ASが古典商fiberに属するとは仮定しない。
 4. **未処理の境界と完全性。** 不安定境界の既知w_badは二次性を失うため、
    全巡回二次性・Koszul完全性を保つ境界を別に扱う。
    もし別の不安定AS点があれば、その第一関係は古典型でもJordanian型でもない。
-   古典点を通らない成分、一般rank≤3、rank4の基点・因子退化を覆う必要がある。
+   古典点を通らない成分と、残るrank4の基点・因子退化を覆う必要がある。
    Wronskiの次数42と六重根の局所長5,9,5を全量子化空間の被覆次数やnullconeのscheme重複度としない。
 5. **補助構成・標識忘却・先行性。** §6の形式Cartier拡張は、全分類の必要性や候補の構成を
    短縮できる場面で使う。quantum Serre偏極との一致、二つの量子中心元の同時持上げ、

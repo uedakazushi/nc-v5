@@ -87,34 +87,37 @@ Schur completion の分類によって第四条件を得る．
 この有限認識は指定した二つの第一関係の fiber 上の定理である．
 一般の第一関係について，Schur 性と剛性，あるいは $U_1$ が AS 性を保証するかは未解決である．
 
-\subsection{古典軌道へ特殊化する点の正則性}
+\subsection{AS 軌道へ特殊化する点と商 fiber の正則性}
 
 前節の $W=V_0\otimes V_1\otimes V_2\otimes V_3$ と $G_{\mathrm s}=\prod_i\mathrm{SL}(V_i)$
 を用いる．隣接二因子 flattening の階数がそれぞれ高々 $5,10$ となる
 \emph{閉}部分スキームを $\mathcal D_{\le}\subset W$ とする．
 反対側の flattening は転置なので，この二条件で四つの階数上界を指定している．
 
-\begin{proposition}[軌道閉包を逆向きにたどる正則性]
-\label{prop:classical-orbit-generization-as}
-$w\in\mathcal D_{\le}(\mathbb C)$ とし，
+\begin{proposition}[任意の AS 軌道からの一般化]
+\label{prop:as-orbit-generization-as}
+$w_0\in\mathcal D^\circ(\mathbb C)$ を標準型の Koszul--AS テンソルとする．
+$w\in\mathcal D_{\le}(\mathbb C)$ が
 \[
- w_{\mathrm{cl}}\in\overline{G_{\mathrm s}w}
+ w_0\in\overline{G_{\mathrm s}w}
 \]
-と仮定する．このとき $w$ は各一因子で非退化であり，隣接二因子階数は
+を満たすと仮定する．このとき $w$ は各一因子で非退化であり，隣接二因子階数は
 正確に $(5,10,5,10)$ である．$D(w)$ は二次 Koszul であり，
-$A_w=D(w)^!$ は標準型の左右 Noetherian AS $\mathbb Z$-代数である．
+$A_w=D(w)^!$ は標準型の AS $\mathbb Z$-代数である．
+さらに $A_{w_0}$ が左右 Noetherian ならば，$A_w$ も左右 Noetherian である．
 \end{proposition}
 \begin{proof}
 $Z=\overline{G_{\mathrm s}w}_{\mathrm{red}}$ と置く．これは既約であり，
 $G_{\mathrm s}w$ はその稠密開部分である．各 flattening の階数は軌道上で一定で，
-特殊化によって増加しない．$w_{\mathrm{cl}}$ が各一因子で最大階数を持ち，
+特殊化によって増加しない．$w_0$ が各一因子で最大階数を持ち，
 二因子階数がちょうど指定した上界であることから，$w$ でも同じ階数となる．
-従って $w$ と $w_{\mathrm{cl}}$ はともに exact rank locus $\mathcal D^\circ$ に入る．
+従って $w$ と $w_0$ はともに exact rank locus $\mathcal D^\circ$ に入る．
 
-$R=\mathcal O_{Z,w_{\mathrm{cl}}}$ とし，$K=\mathbb C(Z)$ と書く．
-$\mathcal D^\circ$ は $Z$ 内で $w_{\mathrm{cl}}$ を含む開部分なので，
+$R=\mathcal O_{Z,w_0}$ とし，$K=\mathbb C(Z)$ と書く．
+$\mathcal D^\circ$ は $Z$ 内で $w_0$ を含む開部分なので，
 $\Spec R$ 上の普遍テンソルに定理~\ref{thm:local-noetherian-as} を適用できる．
-その一般繊維 $A_K$ は左右 Noetherian かつ Koszul--AS である．
+その一般繊維 $A_K$ は Koszul--AS であり，$A_{w_0}$ が左右 Noetherian ならば
+$A_K$ も左右 Noetherian である．
 
 一般点 $\eta\in Z(K)$ は軌道 $G_{\mathrm s}w$ に入る．軌道写像の $\eta$ 上の
 fiber は空でない有限型 $K$-スキームだから，ある\emph{有限}拡大 $L/K$ 上に点を持つ．
@@ -123,16 +126,43 @@ fiber は空でない有限型 $K$-スキームだから，ある\emph{有限}�
 \[
  A_K\otimes_KL\simeq A_w\otimes_{\mathbb C}L
 \]
-を得る．有限拡大であることが Noetherian 性に必要な点である．
-左辺は $A_K$ 上左右有限自由なので左右 Noetherian であり，
-右辺から $A_w$ へは忠実平坦な体拡大によって Noetherian 性が降下する．
-厳密には四頂点への折り畳みで通常の代数についてこの議論を行い，
-頂点 projective の部分加群へ戻せばよい．
+を得る．$A_{w_0}$ が左右 Noetherian の場合には，左辺は $A_K$ 上左右有限自由なので
+左右 Noetherian であり，右辺から $A_w$ へ忠実平坦な体拡大によってこの性質が降下する．
+厳密には基底変換と可換な四周期の折り畳みを取り，通常の代数について議論してから
+頂点 projective の部分加群へ戻す．有限拡大であることが保存に必要な点である．
 
 $D(w)$ の二次性と各内部次数の Koszul 複体の完全性も体拡大で検出できる．
 Frobenius pairing と指定された Hilbert 型を用いると，
 $A_w$ 自体の左右 Koszul--AS 条件 $(4,4)$ が従う．
 ここでは任意の無限体拡大が Noetherian 性を保存するという主張を使っていない．
+\end{proof}
+
+\begin{corollary}[AS 閉軌道の fiber 全体の認識]
+\label{cor:as-closed-orbit-fiber-as}
+$q:W\to W/\!/G_{\mathrm s}$ を affine quotient とする．
+前命題の $w_0$ の軌道 $G_{\mathrm s}w_0$ が $W$ で閉であるならば，
+\[
+ \mathcal F_{w_0}=\mathcal D_{\le}\cap q^{-1}\bigl(q(w_0)\bigr)
+\]
+の全複素点は標準型の Koszul--AS 代数を与える．
+$A_{w_0}$ が左右 Noetherian ならば，これらは全て左右 Noetherian でもある．
+\end{corollary}
+\begin{proof}
+還元群の affine quotient の各 fiber は唯一の閉軌道を含み，
+その fiber 内の全ての軌道の閉包はこの閉軌道を含む
+\cite[\S I.1, pp.~83--84]{Luna1973Slices}．
+従って命題~\ref{prop:as-orbit-generization-as} を適用できる．
+\end{proof}
+
+\begin{corollary}[古典軌道へ特殊化する点]
+\label{prop:classical-orbit-generization-as}
+$w\in\mathcal D_{\le}(\mathbb C)$ が
+$w_{\mathrm{cl}}\in\overline{G_{\mathrm s}w}$ を満たすならば，
+$w$ は exact rank locus に入り，$A_w$ は標準型の左右 Noetherian Koszul--AS 代数である．
+\end{corollary}
+\begin{proof}
+古典モデルの Koszul--AS 性と Noetherian 性に
+命題~\ref{prop:as-orbit-generization-as} を適用する．
 \end{proof}
 
 \begin{corollary}[有限不変式が定める AS 部分]
@@ -153,17 +183,20 @@ flattening の階数上界と
 \end{corollary}
 \begin{proof}
 補題~\ref{lem:classical-sl-orbit-closed} により $G_{\mathrm s}w_{\mathrm{cl}}$ は
-$W$ の閉軌道である．還元群の affine quotient の各 fiber は唯一の閉軌道を含み，
-その fiber 内のすべての軌道の閉包はこの閉軌道を含む
-\cite[\S I.1, pp.~83--84]{Luna1973Slices}．
-従って前命題を適用できる．不変式環の有限生成も同じ箇所で述べられている．
+$W$ の閉軌道である．従って系~\ref{cor:as-closed-orbit-fiber-as} を適用できる．
+不変式環の有限生成は \cite[\S I.1, pp.~83--84]{Luna1973Slices} による．
 \end{proof}
 
-この系はすべての AS 点の必要十分条件ではない．また，ここでは上記の
+一般の閉軌道 $G_{\mathrm s}w_0$ に対しても，不変式の値を $f_a(w_0)$ に
+置き換えれば，同じ有限な十分条件が得られる．ただしこれらは全 AS 点の
+必要十分条件ではない．全 AS テンソルの $G_{\mathrm s}$ 半安定性に加え，
+半安定な AS 点の閉軌道代表も AS であるという逆方向は未証明である．
+特殊化による階数の低下や Koszul 性の喪失を，この議論は排除していない．
+また，ここでは上記の
 不変式生成元を実際に列挙したわけではない．有限な代数的十分条件の存在と，
 既知の軌道閉包条件を持つ点での全次数の正則性を与える結果である．
 具体的な一パラメーター部分群による $w_{\mathrm{cl}}$ への極限が与えられれば，
-不変式の全リストを計算せずに前命題を適用できる．
+不変式の全リストを計算せずに命題~\ref{prop:as-orbit-generization-as} を適用できる．
 なお，$W$ 上の非定数斉次 $G_{\mathrm s}$-不変式の次数はすべて
 $\operatorname{lcm}(5,3,5,7)=105$ の倍数である．
 実際，各 $\mathrm{SL}(V_i)$ の中心の $\dim V_i$ 乗根は $W$ に scalar として作用するため，
@@ -207,6 +240,47 @@ $f(w_{\mathrm J})=f(w_{\mathrm{cl}})\ne0$ より $c^d=1$ が必要であり，
 四つとなる．その内部の添字付き同型類は
 定理~\ref{thm:classical-fiber-normal-forms} の標準形で尽くされる．
 一般の不変式値に対する AS 認識や，$U_m$ の一様な有限段階での安定化は残る．
+
+\subsection{第一 net の半安定性から進む際の障害}
+
+第一 net の source と target の基底変換に関する Kronecker 半安定性と，
+arrow 空間の基底変換も含む三因子テンソルの半安定性は区別する必要がある．
+
+\begin{proposition}[半安定な brick である不安定テンソル]
+\label{prop:kronecker-brick-arrow-unstable}
+$5\times5$ 行列三つを
+\[
+ M_0=I_5,\qquad M_1=\operatorname{diag}(0,1,2,3,4),\qquad
+ M_2=\sum_{i=1}^4 E_{i,i+1}
+\]
+とする．この net は全三因子で支持を持つ Kronecker brick であり，
+全ての部分表現 $(P,Q)$ に対して $\dim P\leq\dim Q$ という半安定条件を満たす．
+一方，$5\times3\times5$ テンソルとしての
+$\mathrm{SL}_5\times\mathrm{SL}_3\times\mathrm{SL}_5$ 作用では不安定である．
+\end{proposition}
+\begin{proof}
+自己準同型 $(X,Y)$ は $XM_j=M_jY$ を満たす．$M_0=I_5$ から $X=Y$ であり，
+$M_1$ と可換なので $X$ は対角行列となる．$M_2$ との可換性から
+五つの対角成分は等しい．従って自己準同型環は $\mathbb C$ である．
+任意の部分表現では $M_0P=P\subset Q$ だから，表示した半安定条件が成立する．
+$M_0$ が可逆であることと三つの行列の線型独立性は，全因子での支持を与える．
+
+行と列の tensor 座標にそれぞれ
+$a=(6,3,0,-3,-6)$ と $-a$ の重みを，arrow 座標に $(1,1,-2)$ の重みを与える．
+各因子の重みの和は零なので，これは表示した特殊線型群の一パラメーター部分群である．
+$M_0,M_1$ の非零項の重みは $1$ であり，$M_2$ の $(i,i+1)$ 成分の重みも
+$a_i-a_{i+1}-2=1$ である．従って $\lambda(t)M=tM\to0$ となる．
+なお $\det(z_0M_0+z_1M_1+z_2M_2)=\prod_{i=0}^4(z_0+iz_1)$ なので，
+この障害は非零 determinant の locus に既に現れる．
+\end{proof}
+
+この例の AS completion，rigid Schur completion，または二次 Frobenius completion の
+存在は主張していない．従って有限候補や二次 Frobenius 条件に対する反例ではない．
+また第一 net の三因子半安定性を，四重テンソルの $G_{\mathrm s}$ 半安定性の
+必要条件と同定する主張もしていない．ここで確定した障害は，第一 net の
+Kronecker brick 性と半安定性だけでは arrow 群を含む半安定性が従わないことである．
+\texttt{scripts/check\_first\_net\_stability.py} は自己準同型方程式の階数 $49$ と
+上の一パラメーター部分群の恒等式を厳密に検算する．
 
 \subsection{古典第一関係を保つ非 AS 境界}
 

@@ -1,6 +1,6 @@
 # Noncommutative quintic del Pezzo threefolds
 
-2026-12-05 / v0.7。日本語研究草稿。正本は `main`。
+2026-12-05 / v0.8。日本語研究草稿。正本は `main`。
 
 **最優先目標は、標準V5型AS-regular Z-algebraの完全分類です。**
 再開は [研究方針](00_research_plan.md) から。分類対象は隣接生成数 `(5,3,5,7)`、
@@ -18,9 +18,12 @@
 | 全対象の入口 | 二つの5×5 netと25×25行列のrank18、支持条件から全AS対象を復元。39次元threadが添字付き同型類を決めます。 |
 | 全第一net上の候補 | rigid Schur locusのPGL5商はGr(5,15)上で準有限・非分岐。全ASを含み、各点で23方程式のétale局所表示を持ちます。 |
 | 候補の有限性 | 被約基底を有限層別化すると候補被覆は有限étale。候補数に一様有限上界がありますが、その値・層・被覆は未列挙です。 |
-| 第一netの幾何 | det≠0全域を純1次元acyclic層で記述。smooth quinticではPic^5(C)\Theta。det=0の一般rank4は原始核の六次数型に分けます。一般rank≤3も別に残ります。 |
+| 第一netの幾何と排除 | 二次Frobenius条件から両netがbrick。この次元ではKronecker半安定となり、一般rank≤3と両側線型核型(1,1)を排除。det≠0のacyclic純層と、rank4の五型 `(1,2),(2,1),(1,3),(3,1),(2,2)` が残ります。 |
+| 境界例のcompletion制約 | M_dropの二次Frobenius completionでdetN≠0なら、指定点で行列式五次曲線の重複度が2以上。滑らかな第二detを持つcompletionを排除しました。特異な場合とdetN=0は未判定です。 |
 | 解決済みのfiber | 古典・非零Jordanian第一netのAS completionは各一つ。rank49/26または末端Serre rank1/24/26が必要十分で、左右Noetherianです。 |
 | 一般のAS判定 | 3-representation-infiniteness、78次元higher zigzagのKoszul性、4-preprojectiveのbimodule4-CY性と同値。固定netの有限候補ではSerre判定はある有限段で安定しますが、実効・一様上界は未証明です。 |
+| 第一Serre条件の縮約 | 16cornerの下三角6つは二次性で自動消滅。両端2つは二方向の剛性rank26に一致し、残る8cornerを明示しました。U1から全反復への伝播は未証明です。 |
+| 一般の閉軌道fiber | 閉軌道代表がKoszul–ASなら閉rank locus内の同じGIT fiberの全点がAS。代表が左右Noetherianなら全点もそうなります。全ASの半安定性・閉軌道代表へのAS性の特殊化は未証明です。 |
 | 形式分類 | 古典点は21変数23二次式のJacobi完備錐の商。Grassmann錐とconic錐、nilradical長385・指数3、全radical・primary分解を決定。 |
 | 実際の族・成分 | Jordanian全複素族、古典点を通る113/104次元成分、一般軌道余次元8。Jordanian半安定部分は古典・非零の二軌道。古典GIT fiberの全点に左右Noetherian AS性を得ています。 |
 | 古典GIT fiberの全分類 | Jacobi nullconeの代数的付随束としてschemeを同定。被約成分は107次元三つ・103次元一つ。fiber内の全indexed同型類は九つのGrassmann標準形族と古典・非零Jordanianの二点で尽くされます。最大の三族は各A³。全AS locusの被覆やテンソル係数への明示写像は含みません。 |
@@ -47,6 +50,8 @@ Python 3と [requirements.txt](requirements.txt) の依存を使います。
 
 ```sh
 python -m pip install -r requirements.txt
+python scripts/check_first_net_stability.py
+python scripts/check_serre_corners.py
 python scripts/analyze_candidate.py --self-check
 python scripts/analyze_candidate.py --demo classical
 python scripts/analyze_candidate.py --input candidate.json --first-serre
@@ -55,7 +60,8 @@ latexmk -norc -r .latexmkrc papers/nc-v5.tex
 
 `candidate.json` は15×5行列 `R` と15×10行列 `S` をキーに持つJSONです。
 行は道の順序 `(V0,V1)`、`(V1,V2)`、係数は整数または `"2/3"` のような分数字列を使います。
-検査は有理数上で行い、rank18、支持、Schur・相対剛性、巡回次数3–5の二次性を調べます。
+検査は有理数上で行い、rank18、支持、両netのSchur性と二方向の剛性、巡回次数3–5の二次性を調べます。
+第一netの一般rank≤3、禁止された原始核次数型も除外理由として返します。
 `--first-serre` は最初の全Serre判定を追加します。一般候補が合格しても高次反復・Noetherian性は未判定と表示します。
 
 PDFとSyncTeXの出力先は `build/`。VS CodeのLaTeX Workshopも同じlatexmk設定を使います。

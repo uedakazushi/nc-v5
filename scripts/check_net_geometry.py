@@ -42,6 +42,16 @@ def recognize_classical_net(matrix):
     }
 
 
+def rank_drop_net():
+    """A first-net brick of kernel type (1,2,1); AS completion is unknown."""
+    z0, z1, z2 = Z
+    return s.Matrix([[-z2, -z2, 0, 0, 0],
+                     [z1, 0, -z2, 0, -z0],
+                     [0, z0, 0, -z2, z1],
+                     [0, 0, z0, z1, 0],
+                     [0, 0, 0, 0, z2]])
+
+
 def main():
     z0, z1, z2 = Z
     m0 = polynomial_net(classical_net())
@@ -75,11 +85,7 @@ def main():
 
     # A genuine first relation inclusion with generic rank four, but not
     # constant rank.  It must fail the finite classical recognition test.
-    drop = s.Matrix([[-z2, -z2, 0, 0, 0],
-                     [z1, 0, -z2, 0, -z0],
-                     [0, z0, 0, -z2, z1],
-                     [0, 0, z0, z1, 0],
-                     [0, 0, 0, 0, z2]])
+    drop = rank_drop_net()
     drop_data = recognize_classical_net(drop)
     assert drop_data == {'determinant_zero': True,
                         'four_minor_coefficient_rank': 10,

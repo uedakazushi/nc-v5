@@ -3,9 +3,10 @@
 \label{sec:grassmann-construction}
 
 形式分類が与える乗法の係数をすべて明示しなくても，有限な
-Frobenius 側の表示を用いれば，古典点を含む成分の一般点における
+Frobenius 側の表示を用いれば，既知の AS 点の全一般化における
 実際の AS 代数を得られる．本節ではまず可換 Noetherian 局所基底へ
-第~\ref{sec:formal-as} 節の議論を拡張する．
+第~\ref{sec:formal-as} 節の議論を拡張する．特殊点は古典点に限らず，
+任意の標準 Koszul--AS 点としてよい．Noetherian 性は特殊点での同じ性質から持ち上がる．
 その後で Artin 近似を用い，各 Poisson 方向を保つ代数的曲線を構成する．
 ここで一般点の剰余体は関数体であり，複素閉点の一つの開集合上で
 すべての性質が成立することは別の問題である．
@@ -94,17 +95,19 @@ $J$ 自体もそれらの持ち上げで生成される．
 左側の証明は同じである．
 \end{proof}
 
-\subsection{古典点の全一般化における正則性}
+\subsection{任意の AS 点の全一般化における正則性}
 
 $\mathcal D^\circ$ は第~\ref{sec:formal-as} 節の exact rank locus とする．
 補題~\ref{lem:relative-frobenius-tensor} による有限自由 Frobenius 族を $D(w)$ と書く．
 次数三，四，五の二次性判定を満たす開部分を $\mathcal U$ とする．
-古典点 $w_{\mathrm{cl}}$ は $\mathcal U$ に属する．
+全ての標準 Koszul--AS 点は $\mathcal U$ に属する．
 
-\begin{theorem}[古典点を含む局所 AS 族]
+\begin{theorem}[AS 点を特殊繊維とする局所族]
 \label{thm:local-noetherian-as}
+\label{thm:local-as-at-any-regular-point}
 $(R,\mathfrak m)$ を剰余体 $k$ の可換 Noetherian 局所環とし，
-$w\in\mathcal D^\circ(R)$ の特殊繊維を $w_{\mathrm{cl}}$ とする．
+$w\in\mathcal D^\circ(R)$ の特殊繊維を $w_0$ とする．
+$D(w_0)$ は二次 Koszul であり，$A_0=D(w_0)^!$ は標準型の AS 代数であると仮定する．
 このとき $w$ は $\mathcal U$ を経由し，
 \[
  A_R=D(w)^!
@@ -112,55 +115,54 @@ $w\in\mathcal D^\circ(R)$ の特殊繊維を $w_{\mathrm{cl}}$ とする．
 は以下を満たす．
 \begin{enumerate}
  \item 各 $(A_R)_{ij}$ は有限自由で，階数は
-       $\dim_k A^{\mathrm{cl}}_{ij}$ に等しい．
+       $\dim_k (A_0)_{ij}$ に等しい．
  \item 左右の相対 Koszul 複体は頂点単純加群 $R$ を解消し，
        相対 AS 条件 $(4,4)$ が成り立つ．
- \item $A_R$ は左右 Noetherian である．
+ \item $A_0$ が左右 Noetherian ならば，$A_R$ も左右 Noetherian である．
 \end{enumerate}
-特に
-\[
- R=\mathcal O_{\mathcal D^\circ,w_{\mathrm{cl}}}
-\]
-と取ると，古典点のすべての一般化 $p\in\Spec R$ に対して，
-$A_R\otimes_R\kappa(p)$ はその剰余体上の実際の
-左右 Noetherian，Koszul，AS 正則 $\mathbb Z$-代数である．
+任意の $p\in\Spec R$ において，$A_R\otimes_R\kappa(p)$ は標準型の
+Koszul--AS 代数であり，第三条件の仮定の下では左右 Noetherian でもある．
+特に $R=\mathcal O_{\mathcal D^\circ,w_0}$ と取れば，これらの結論は
+$w_0$ の全ての一般化について成立する．
 \end{theorem}
 \begin{proof}
 局所スキームの閉点が $\mathcal U$ に写るので，
 $\Spec R\to\mathcal D^\circ$ 全体が $\mathcal U$ を経由する．
-$D(w)$ は有限自由 Frobenius 族であり，特殊繊維は古典 Koszul 双対である．
+$D(w)$ は有限自由 Frobenius 族であり，特殊繊維 $D(w_0)$ は Koszul である．
 命題~\ref{prop:noetherian-local-koszul} により $A_R$ の各成分は有限自由，
 左右の Koszul 複体は各内部次数で分裂完全である．
 長さ四の Frobenius pairing により解消を双対化すると相対 AS 条件を得る．
 これは定理~\ref{thm:formal-rank-as} の有限解消と同じ議論であり，
 基底を Artin 環に限る必要はない．
 
-Noetherian 性のため，選んだ四周期同型によって $A_R$ を四頂点の通常の
+Noetherian 性のため，$A_0$ が左右 Noetherian と仮定する．
+式~\eqref{eq:trace-nakayama-period} の完全 pairing が与える周期同型は
+任意の有限自由 Frobenius 族で定義され，基底変換と可換である．
+従って $D(w)$ とその二次双対 $A_R$ に，同じ四周期の折り畳みを使用できる．
+これにより $A_R$ を四頂点の通常の
 正次数付き代数
 \[
  \widetilde A_R
  =\bigoplus_{d\geq0}\ \bigoplus_{i=0}^3 (A_R)_{i,i+d}
 \]
 へ折り畳む．積では周期同型を使って始点と終点を合わせる．
-各次数成分は有限自由である．
-古典の折り畳みは，$T=\bigoplus_{i=0}^3E_i$ として，
-次数を付け替えれば
-\[
- \widetilde A^{\mathrm{cl}}
- \simeq \bigoplus_{n\geq0}\Hom_X(T,T(2nH))
-\]
-である．この環は中心的な section ring
-$\bigoplus_{n\geq0}H^0(X,\mathcal O_X(2nH))$ 上の有限加群である．
-実際，$\mathcal E nd(T)$ は coherent であり，十分正の twist の section module
-は有限生成で，残る有限次数も有限次元である．
-従って $\widetilde A^{\mathrm{cl}}$ は左右 Noetherian である．
+各次数成分は四つの有限自由 $R$-加群の直和であり，特殊繊維は
+同じ周期同型で折り畳んだ $\widetilde A_0$ となる．
+$\widetilde A_0$ の各頂点 projective の斉次部分加群は，周期による添字の
+同定を解けば $A_0$ の対応する projective の部分加群である．
+従って $A_0$ の左右 Noetherian 性から，四つの頂点 projective とその有限直和は
+斉次部分加群について Noetherian である．通常の ideal には最高次数の
+初期 ideal を取り，その有限個の斉次生成元を持ち上げて次数を下げればよい．
+よって $\widetilde A_0$ は通常の意味でも左右 Noetherian である．
 
 $R$ を $\widehat R$ に基底変換する．各次数の有限自由性により
 \[
  \widetilde A_{\widehat R}
  =\widetilde A_R\otimes_R\widehat R
 \]
-は補題~\ref{lem:degreewise-complete-noetherian} の仮定を満たし，
+は中心的な $\widehat R$ 作用を持ち，各次数成分が有限自由かつ完備で，
+特殊繊維が左右 Noetherian である．従って
+補題~\ref{lem:degreewise-complete-noetherian} の全仮定を満たし，
 左右 Noetherian である．
 $R\to\widehat R$ は忠実平坦であり，その中心的基底変換による
 $\widetilde A_R\to\widetilde A_{\widehat R}$ も左右忠実平坦である．
@@ -172,9 +174,28 @@ $\widetilde A_R\to\widetilde A_{\widehat R}$ も左右忠実平坦である．
 $p\in\Spec R$ における繊維について，各内部次数の分裂完全性は
 任意の基底変換で保存される．Frobenius pairing も保存されるので，
 繊維は体 $\kappa(p)$ 上で Koszul--AS 正則である．
-Noetherian 性は中心的局所化と中心的 ideal による商で保存されるため，
+$A_0$ が左右 Noetherian の場合，Noetherian 性は中心的局所化と
+中心的 ideal による商で保存されるため，
 $\widetilde A_R\otimes_R\kappa(p)$，従って $A_R\otimes_R\kappa(p)$ も
 左右 Noetherian である．
+\end{proof}
+
+\begin{corollary}[古典点を含む局所 AS 族]
+\label{cor:classical-local-noetherian-as}
+前定理で $w_0=w_{\mathrm{cl}}$ とすると，$A_R$ とその全ての剰余体繊維は
+左右 Noetherian かつ Koszul--AS である．特に古典点の全ての一般化でこの結論が成り立つ．
+\end{corollary}
+\begin{proof}
+古典の折り畳みは，$T=\bigoplus_{i=0}^3E_i$ として，次数を付け替えれば
+\[
+ \widetilde A^{\mathrm{cl}}
+ \simeq \bigoplus_{n\geq0}\Hom_X(T,T(2nH))
+\]
+である．これは中心的な section ring
+$\bigoplus_{n\geq0}H^0(X,\mathcal O_X(2nH))$ 上の有限加群である．
+実際，$\mathcal E nd(T)$ は coherent であり，十分正の twist の section module
+は有限生成で，残る有限次数も有限次元である．
+従って古典モデルは左右 Noetherian であり，前定理の第三条件も適用できる．
 \end{proof}
 
 \begin{corollary}\label{cor:component-generic-as}
@@ -185,12 +206,12 @@ AS 正則代数を与える．この結論は，$Z$ が古典点で非被約な�
 \end{corollary}
 \begin{proof}
 $\eta_Z$ は $w_{\mathrm{cl}}$ の一般化であるから，
-定理~\ref{thm:local-noetherian-as} を適用する．
+系~\ref{cor:classical-local-noetherian-as} を適用する．
 \end{proof}
 
 \begin{remark}[局所化と開近傍の区別]
-局所環 $\mathcal O_{\mathcal D^\circ,w_{\mathrm{cl}}}$ の点は，
-古典点の一般化である．古典点の近くの任意の複素閉点を含むわけではない．
+局所環 $\mathcal O_{\mathcal D^\circ,w_0}$ の点は，
+$w_0$ の一般化である．$w_0$ の近くの任意の複素閉点を含むわけではない．
 本定理はすべての内部次数について同じ局所環上で成立するが，
 それぞれの有限自由複体の分裂を有限型スキームの同じ一つの開集合へ
 延長したとは述べていない．従って全 Koszul locus や
@@ -246,6 +267,8 @@ henselization 内に取れる．有限個の座標はある pointed \'etale 近�
 $w_C:C\to\mathcal U$ を得る．
 
 $S=\mathcal O_{C,c}$ に定理~\ref{thm:local-noetherian-as} を適用する．
+特殊繊維は古典なので，系~\ref{cor:classical-local-noetherian-as} により
+Noetherian 性についての仮定も満たされる．
 二次関係空間は固定した可逆 minor を使って核・像として求められるため，
 テンソルの jet の一致は二次表示の jet の一致を与える．
 元の trace と基底の選択を忘れると，主張した添字付き同型を得る．

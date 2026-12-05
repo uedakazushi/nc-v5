@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.7。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.8。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 1. 数学的な点検と厳密計算
@@ -8,19 +8,22 @@
 主稿の証明と下記の有限計算を区別する。全次数tensor/AS/Poisson比較、
 局所AS性・左右Noetherian性、全completionの有限性、Serre反復による認識、
 曲面からの構成は数学的論証による。有限個のrank一致から全次数の結論を推測しない。
-自然Jacobi schemeのradical・nilradical、Jordanian族、Wronski幾何などの具体的な
-有限計算は、既存17本のスクリプトを維持して再現できる。
+自然Jacobi schemeのradical・nilradical、Jordanian族、Wronski幾何などの既存計算資産も維持する。
 
-v0.7では `finite_candidate_space.tex`、`determinantal_sheaves.tex`、
-`equivariant_germ.tex` の論証を担当の異なるAIが独立に読み直した。
-自由作用を任意の基底上で確認すること、quasi-finite射から大域的有限性を推論しないこと、
-23式をregular sequenceと呼ばないこと、被約層別と非被約hullを区別することを点検した。
-純一次元層の長さ一線型分解と射の一意な持上げ、非被約determinant、
-primitive kernelの六次数型も点検した。
-同変形式比較では実際に持ち上がる自己同型の像、線型還元性、
-不変式と完備化の比較、商が一点の場合の自動代数化を確認した。
-古典GIT fiberのscheme表示・四成分・GL軌道との一致、および九族の標準形は本文に証明がある。
-これらは既知定理自体の独立再証明や形式証明器による検証ではない。
+今回のv0.8で独立に点検した証明は、`serre_corner_reduction.tex` と
+`first_net_stability.tex`、および局所AS族・GIT fiber認識の一般化である。
+四次overlap内のEndの像、二次性から両brick、(5,5)のEuler形式と零の場合の分裂、
+Atkinson–Lloyd/Atkinsonのprimitive core分類の仮定・次元、線型核のblockと(1,1)排除、
+両Serre末端と下三角六cornerを担当の異なるAIが読み直した。
+M_dropのrank bounds・Koszul flatteningのcommutator公式・指定点での五次曲線の特異性も点検した。
+局所AS一般化では任意のFrobenius特殊点での四周期、次数ごとの完備性、
+特殊fiberに仮定する左右Noetherian性、忠実平坦降下、軌道一般点への有限体拡大を点検した。
+古典の仮定が残る既存の引用箇所も照合した。
+
+既存の候補商・23方程式・有限étale層別、同変形式比較・自動代数化、
+古典GIT fiberの四成分・九標準形族、曲面構成には本文に証明がある。
+これらすべてを今回再検証したという意味ではない。
+既知定理そのものの独立再証明や形式証明器による検証は行っていない。
 新規性の網羅的確認は未了であり、一般の第一netを含む完全分類は未達である。
 
 計算にはPython、SymPy、大規模線型計算にはpython-flintを使う。
@@ -47,19 +50,21 @@ python scripts/check_jordanian_completion.py
 python scripts/check_net_geometry.py
 python scripts/check_wronski_geometry.py
 python scripts/check_serre_obstruction.py
+python scripts/check_serre_corners.py
+python scripts/check_first_net_stability.py
 python scripts/analyze_candidate.py --self-check
 ```
 
-現行の計算資産は18本である。今回のv0.7作業で確認した実行結果は次のとおり。
+現行の計算資産は20本である。今回のv0.8作業で実行し、終了コード0を確認した5本は次のとおり。
 他の既存15本は今回再実行していない。
 
 | 実行 | 実際に確認した結果 |
 | --- | --- |
-| `python scripts/analyze_candidate.py --self-check` | 終了コード0。古典・Jordanian・非AS境界、有理数を含む独立な基底変換、関係rankの不正入力、`M_drop` のkernel次数 `(1,2)` とdivisor次数1、非被約支持の純層例を厳密に照合。 |
-| `python scripts/analyze_candidate.py --demo classical --first-serre` | 終了コード0。項次元 `(179,1608,3230,2898)`、階数 `(179,1429,1801)`、コホモロジー次元 `(0,0,0,1097)`。 |
-| `python scripts/analyze_candidate.py --input candidate.json` | 終了コード0。古典関係の一つの基底列を2/3倍した分数字列のJSONを読み込み、古典型の正認識とrank49/26を確認。入力は既存生成コードから再生成可能。 |
-| `python scripts/check_jordanian_completion.py` | 終了コード0。相対twist・untwist、rigid Schur gate、Artin持上げの既存assertionを照合。 |
-| `python scripts/check_wronski_geometry.py` | 終了コード0。Wronskiの既存計算に加え、九標準形のSL2 translation・monic row reduction・Wronskian消滅次数・torus作用の全21 wedge係数・残余有限群の重みを照合。 |
+| `python scripts/check_first_net_stability.py` | Euler形式の全15ケースと二つの零の場合、M_dropのrank49・3+2 block・二重直線conic、M_cycのadj=uuᵗ・rank49・基点rank2・minor係数rank12、禁止型の診断。任意の行列A,Bに対するKoszul flatteningのblock消去恒等式、M_dropのΦのblockを普遍多項式として検算。I,D,Jの不安定SL作用とdetも照合。 |
+| `python scripts/check_serre_corners.py` | 古典・Jordanian・独立した有理基底変換・非二次境界で、両方向gateと直接Schur微分の一致、四次overlap内のEnd作用の像、両末端と下三角6cornerの複体恒等式・QQ階数を確認。正例は両(49,26)、境界はfirst(49,9)/second(45,20)。 |
+| `python scripts/analyze_candidate.py --self-check` | 古典・Jordanian・非AS境界、有理数を含む独立な基底変換、関係rankの不正入力、M_dropのkernel次数(1,2)とdivisor次数1・brick性、非被約支持の純層例を厳密に照合。古典正認識を保持し、両方向gateを追加した。 |
+| `python scripts/check_jordanian_completion.py` | 共通のnet Schur階数計算を抽出した後、相対twist・untwist、gate(49,26)、Artin持上げの既存assertionが成立することを確認。 |
+| `python scripts/check_net_geometry.py` | M_dropの入力を共通関数へまとめた後、古典/非交代の認識、Artin Hilbert関数とrank-drop境界の既存assertionを確認。 |
 
 nilpotentsと全Serre複体はpython-flintを用いて数分程度を要する。
 
@@ -82,7 +87,9 @@ nilpotentsと全Serre複体はpython-flintを用いて数分程度を要する�
 | `check_net_geometry.py` | 古典netと非交代な基底変換についてdet=0、四次minor係数rank15。Artin Hilbert関数 `(1,3,1)` と乗法pairing、rank-drop例のrank5 inclusion・四次minor rank10。 | 一定階数netの全分類は本文の束とgraded resolutionの証明。rank-drop例のAS性は判定していない。 |
 | `check_wronski_geometry.py` | 21個の単項式Wronskianとrank11、Hilbert多項式恒等式、tableau数42、最小不安定型三つ。六重根条件の重複度 `(5,9,5)`、被約被覆次数 `(1,3,2)` と総長さ42。九標準形のSL2 translation・monic reduction・Wronskian次数・全21 wedge係数のtorus作用・残余μ群の重み。 | 有限性・平坦性、全軌道を尽くすこと、古典GIT fiberへの同変代数化は本文と一次文献による。tensor不変式idealやnullcone重複度は計算していない。 |
 | `check_serre_obstruction.py` | 古典・Jordanianのterminal複体rank `(1,24,26)`。34項の非AS境界で支持・pair rank、overlap `(7,6,3,5)`、第一Rの一致、SL不安定weights、End次元5、completion自己Ext `(5,10,29)`、terminal rank `(1,20,20)`、全Serre rank `(179,1357,1363)` とExt総次元 `(0,72,510,1535)`。 | この反例は二次Frobenius条件を満たさない。二つの既知fiber外で第一Serre条件の十分性は未証明。正のGIT認識証明書の不変式生成系は未計算。 |
-| `analyze_candidate.py` | 有理数JSONの関係対を読み、relation rank、overlap、支持、Schur・rigidity、双対の次数3–5、第一netのdeterminantとprimitive kernel次数を判定。任意選択で第一inverse Serre複体を計算。古典第一netは本文の定理により正に認識する。 | 一般入力の有限条件通過はAS性・Noetherian性の証明ではない。高次Serre反復、候補被覆の全列挙、一般Jordanian第一netへの基底変換の探索は実装していない。 |
+| `check_serre_corners.py` | 両方向gate・直接微分・四次overlapへのEnd作用・両末端・下三角6corner。古典/Jordanian/有理基底変換/既知境界の4入力でQQ検算。 | 一般の恒等式は本文の証明による。残る8corner・U1から全反復への伝播は未解決。 |
+| `check_first_net_stability.py` | Eulerの有限表、M_drop/M_cycの境界、両側線型核の直和例、低階数例、commutatorとΦの普遍block恒等式、arrow群不安定例。 | Atkinson–Lloyd/Atkinsonの分類は文献と本文による。境界netのAS completion存在・不存在は証明していない。 |
+| `analyze_candidate.py` | 有理数JSONの関係対を読み、relation rank、overlap、支持、両Schur・二方向rigidity、双対の次数3–5、第一netのdeterminantとprimitive kernel次数・既知の除外条件を判定。任意選択で第一inverse Serre複体を計算。古典第一netは本文の定理により正に認識する。 | 一般入力の有限条件通過はAS性・Noetherian性の証明ではない。高次Serre反復、候補被覆の全列挙、一般Jordanian第一netへの基底変換の探索は実装していない。 |
 
 ### 有理数候補の入力と出力
 
@@ -113,12 +120,17 @@ python scripts/analyze_candidate.py --input /path/to/candidate.json --first-serr
 | `classical_AS_noetherian_by_theorem` | 第一netの古典型認識と全rigid Schur completionの一意性を適用し、AS性・左右Noetherian性を結論する。有限標本だけからの推測ではない。 |
 | `finite_conditions_passed_AS_and_noetherianity_unresolved` | 実装した有限条件は通過したが、一般入力について全Serre反復とNoetherian性は未判定。Jordanian demoも自動認識の範囲を限定するためこの表示となり、そのAS性自体は本文の別定理で既知である。 |
 
-有限gate `rank Θ=49`, `rank Ψ=26` はSchur性と固定第一net方向のrigidityであり、
-候補空間への所属を与える必要条件である。支持と双対のquadraticityを別に確認する。
+出力 `bilateral_schur_rigidity_ranks` のfirstは `(rank Θ_M,rank Ψ_M)`、secondは `(rank Θ_N,rank Ψ_N)`。
+両方の期待値は(49,26)である。Ψ_MはN固定、Ψ_NはM固定の方向を測る。
+従来の `schur_rigidity_ranks` はsecondと同じ値を保持する。二次Frobenius locusで両Θのrank49は自動的だが、
+二方向のrigidityは追加必要条件である。支持と双対のquadraticityも別に確認する。
 後者の期待値は、次数3で `(7,5,3,5)`、次数4で `(1,1,1,1)`、次数5で `(0,0,0,0)`。
 `--first-serre` も最初の一反復の必要条件であり、一般の第一netで十分とはしない。
 第一netの出力は、非零determinantのacyclic純層locus、generic rank4、generic rank3以下を分ける。
+generic rank3以下、非brick、許されないkernel次数は `AS_necessary_exclusions` に列挙して除外する。
 generic rank4ではprimitiveな左右kernelとrank-drop divisorの次数も返す。
+`kronecker_semistable_by_brick_theorem` がfalseなら、この定理による認識を得ていないという意味であり、
+半安定性そのものの否定ではない。arrow群を含む半安定性も出力しない。
 
 固定第一netの候補は有限なので、本文 Proposition `prop:fixed-net-serre-termination` は
 ある有限段階で全Serre条件の判定が安定することを保証する。ただし停止番号の計算法は
@@ -170,14 +182,15 @@ latexmk -norc -r .latexmkrc papers/nc-v5.tex
 `build/nc-v5.pdf` と `build/nc-v5.synctex.gz` を出力する。
 VS Codeではrepoをフォルダとして開き、LaTeX Workshopの `latexmk-project` を使う。
 
-現行v0.7では34個のTeXファイル・33個のinput節・312個のラベル・44件の文献を点検し、
-全44件が引用され、input・参照・引用に欠落や重複がないことを確認した。
+現行v0.8では36個のTeXファイル・35個のinput節・343個のラベル・47件の文献を点検し、
+全47件が引用され、input・参照・引用に欠落や重複がないことを確認した。
 README・方針・ノート・再現手順のローカルリンクも点検した。
-LuaLaTeX・BibTeX・latexmkは終了コード0で、130頁のPDFとSyncTeXを生成した。
+LuaLaTeX・BibTeX・latexmkは終了コード0で、142頁のPDFとSyncTeXを生成した。
 最終ログにWarning、Overfull/Underfull box、Missing character、未定義参照・引用、
-重複定義の報告はない。表紙、同変形式同型の自動代数化補題、九標準形の表と証明の
-計4頁を表示点検し、確認した頁に欠落・文字化け・重なりは認めなかった。
-全130頁を目視確認したとはしない。`git diff --check` も成功した。
+重複定義の報告はない。表紙、低階数排除、M_dropの特異性とM_cycの例、
+両方向Serre剛性、AS閉軌道fiberの計5頁を表示点検し、
+確認した頁に欠落・文字化け・重なりは認めなかった。
+全142頁を目視確認したとはしない。`git diff --check` も成功した。
 
 標準ホストではLuaLaTeX formatが不足していたため、整合したTeX runtimeで組版した。
 再現にはLuaTeX-jaとHaranoAji明朝・ゴシックを含む整合したTeX Live環境を使う。

@@ -1,0 +1,315 @@
+% !TeX root = ../nc-v5.tex
+% 現行内容：2026-12-05 / v0.8
+\section{二次性による Schur 性と第一 Serre 条件の分解}
+\label{sec:serre-corner-reduction}
+
+本節では，二次 Frobenius 条件が既に強制する条件と，第一 Serre 判定に
+追加して残る条件を分ける．全反復の消滅は仮定せず，有限 incidence
+$\mathcal I$ 上で証明する．主な帰結は，二次性から二つの net の Schur 性が
+従うことと，第一 Serre 複体の下三角六 corner を巡回三次 overlap で決定できることである．
+両端の二 corner は二方向の completion の剛性を測る．
+これらの具体的な同定の先行性は未確認である．
+
+\subsection{四次 overlap は net の自己準同型を含む}
+
+$(R,S)\in\mathcal I$ とし，復元テンソルを $w=w_{R,S}$ と書く．
+添字は四を法として読み，その隣接 contraction の像を
+$R_i\subset V_i\otimes V_{i+1}$ とする．特に $R_0=R$，$R_1=S$ である．
+二次関係の三次・四次交差を
+\begin{align*}
+ K_i^{(3)}&=(R_i\otimes V_{i+2})\cap(V_i\otimes R_{i+1}),\\
+ K_i^{(4)}&=(K_i^{(3)}\otimes V_{i+3})
+             \cap(V_i\otimes K_{i+1}^{(3)})
+\end{align*}
+と置く．また $T_i\subset V_i\otimes V_{i+1}\otimes V_{i+2}$ を
+$w$ の三因子 contraction の像とする．一因子非退化性より
+$T_i\simeq V_{i+3}^*$ であり，常に $T_i\subset K_i^{(3)}$ である．
+incidence の定義から $T_0=K_0^{(3)}=K$ となる．
+
+第一・第二 net を
+\[
+ M:U_R\hookrightarrow V_0\otimes V_1,
+ \qquad N:V_1\otimes V_2\twoheadrightarrow Q,
+ \qquad\dim U_R=\dim Q=5
+\]
+と表示する．中央因子 $V_1$ の基底を固定した Kronecker 表現の自己準同型空間を
+\begin{align*}
+ \mathsf E_M
+  &=\{(a,h)\in\End(V_0)\oplus\End(U_R):
+                    (a\otimes1)M=Mh\},\\
+ \mathsf E_N
+  &=\{(b,c)\in\End(V_2)\oplus\End(Q):
+                    N(1\otimes b)=cN\}
+\end{align*}
+と書く．$M$ は単射，$N$ は全射なので，それぞれ $a$，$b$ が組全体を一意に決める．
+
+\begin{lemma}[四次 overlap と二つの自己準同型空間]
+\label{lem:quartic-overlap-net-endomorphisms}
+自然な線型単射
+\[
+ \mathsf E_M\hookrightarrow K_0^{(4)},\qquad
+ \mathsf E_N\hookrightarrow K_3^{(4)}
+\]
+がある．第一の写像は $K_1^{(3)}=T_1$ なら同型，第二の写像は
+$K_3^{(3)}=T_3$ なら同型である．恒等写像の組はいずれも，巡回順序を合わせた
+$w$ 自身へ送られる．
+\end{lemma}
+\begin{proof}
+まず $(a,h)\in\mathsf E_M$ を取る．$a\otimes1$ は $R$ を保つため，
+$a\otimes1\otimes1$ は $R\otimes V_2$ を保ち，$V_0\otimes S$ も保つ．
+従ってその交差 $K$ を保つ．よって
+\[
+ x=(a\otimes1\otimes1\otimes1)w
+       \in K\otimes V_3
+\]
+である．他方 $x\in V_0\otimes T_1$ でもあるから，$x\in K_0^{(4)}$ となる．
+$w$ は $V_0$ 因子で非退化なので，$a\mapsto x$ は単射である．
+
+$K_1^{(3)}=T_1$ と仮定する．このとき $K_0^{(4)}$ の元 $x$ は
+$V_0\otimes T_1$ に属する．$w$ は $V_0^*\simeq T_1$ を与えるため，
+上の表示を持つ $a\in\End(V_0)$ が一意に存在する．
+$x\in K\otimes V_3$ は $a$ が $K$ を保つことを意味する．
+contraction $K\otimes V_2^*\twoheadrightarrow R$ は全射なので，
+$a$ は $R$ も保つ．従って一意な $h$ とともに $\mathsf E_M$ の元を与える．
+
+第二の写像も同様である．$b\in\End(V_2)$ が $S$ を保つことは，
+一意な $c$ に対して $N(1\otimes b)=cN$ となることと同値である．
+このとき $b$ は $K=(R\otimes V_2)\cap(V_0\otimes S)$ を保つ．
+巡回順序を $(V_3,V_0,V_1,V_2)$ にすると，$b$ を第四因子へ作用させた $w$ は
+\[
+ (T_3\otimes V_2)\cap(V_3\otimes K)
+       \subset K_3^{(4)}
+\]
+に属する．$K_3^{(3)}=T_3$ ならば逆にこの交差の元から $b$ が一意に復元される．
+$b$ による $K$ の保存から $S$ の保存が従うことには，全射
+$V_0^*\otimes K\twoheadrightarrow S$ を用いる．
+以上は線型空間の同定であり，交差空間に独立な代数構造を仮定していない．
+\end{proof}
+
+\begin{proposition}[二次 Frobenius 条件は両 net の Schur 性を強制する]
+\label{prop:quadratic-frobenius-two-bricks}
+$(R,S)\in\mathcal I^{\mathrm{quad}}$ ならば
+\[
+ \mathsf E_M=\mathbb C(1_{V_0},1_{U_R}),\qquad
+ \mathsf E_N=\mathbb C(1_{V_2},1_Q).
+\]
+従って第一・第二の両 Kronecker net は brick である．
+これは AS 性，Koszul 性，全 Serre 条件，Noetherian 性を仮定しない．
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:quadratic-finite-test} により，二次性は
+\[
+ \dim K_i^{(3)}=\dim V_{i+3},\qquad
+ \dim K_i^{(4)}=1
+\]
+を含む．前補題の二つの単射の像は恒等写像を含むから，それぞれ一次元である．
+\end{proof}
+
+実際には，二つの四次条件 $\dim K_0^{(4)}=\dim K_3^{(4)}=1$ だけで
+上の結論が得られる．全二次性はそれらの十分条件である．
+候補空間を二次性より先に構成する場合には Schur 条件を独立に課す必要があるが，
+$\mathcal I^{\mathrm{quad}}$ へ制限した後には既に保証されている．
+
+\subsection{両端の Serre corner と二方向の剛性}
+
+四頂点 thread の標準 projective を $E_0,\ldots,E_3$，
+対応する injective を $I_i=\nu E_i$ とする．
+次の二つの三対象代数と加群を考える：
+\begin{align*}
+ C_+&=\End(E_0\oplus E_1\oplus E_2),&
+ L_+&=\Hom(E_0\oplus E_1\oplus E_2,E_3),\\
+ C_-&=\End(E_1\oplus E_2\oplus E_3)^{\mathrm{op}},&
+ L_-&=\Hom(E_0,E_1\oplus E_2\oplus E_3).
+\end{align*}
+後者は合成によって右 $C_-$ 加群とする．頂点順序を反転した次元ベクトルは
+それぞれ $(7,5,5)$ と $(7,10,5)$ である．
+
+\begin{proposition}[反対側も含む末端公式]
+\label{prop:two-terminal-serre-corners}
+任意の $(R,S)\in\mathcal I$ に対して
+\begin{align*}
+ \Hom_B(I_3,E_3)&=\Hom_B(I_0,E_0)=0,\\
+ \Ext_B^1(I_3,E_3)&\simeq\mathsf E_N/\mathbb C,&
+ \Ext_B^1(I_0,E_0)&\simeq\mathsf E_M/\mathbb C,\\
+ \Ext_B^2(I_3,E_3)&\simeq\Ext_{C_+}^1(L_+,L_+),&
+ \Ext_B^2(I_0,E_0)&\simeq\Ext_{C_-}^1(L_-,L_-),\\
+ \Ext_B^3(I_3,E_3)&\simeq\Ext_{C_+}^2(L_+,L_+),&
+ \Ext_B^3(I_0,E_0)&\simeq\Ext_{C_-}^2(L_-,L_-)
+\end{align*}
+となる．両 corner の有限複体はともに
+\[
+ \mathbb C\longrightarrow\mathbb C^{25}
+          \longrightarrow\mathbb C^{50}\longrightarrow\mathbb C^{49}
+\]
+という項次元を持つ．
+\end{proposition}
+\begin{proof}
+$(3,3)$ corner の自己拡大公式は命題~\ref{prop:terminal-serre-completion-ext}
+で証明した．$L_+$ は頂点二で生成され，その最初の合成は
+$V_1\otimes V_2\twoheadrightarrow Q$ である．
+従って $L_+$ の自己準同型は $S$ を保つ $V_2$ の自己準同型で一意に決まり，
+$\End_{C_+}(L_+)\simeq\mathsf E_N$ となる．
+頂点零での作用は商の合成から一意に誘導される．
+
+反対代数の頂点を逆順に取り，同じ三角形の証明を適用する．
+有限次元双対は
+\[
+ \Ext_B^p(I_0,E_0)
+    \simeq\Ext_{B^{\mathrm{op}}}^p(\mathbb D E_0,\mathbb D I_0)
+\]
+を与え，右辺は反対 thread の末端 corner である．
+射影加群 $\mathbb D I_i$ の合成空間は $E_i$ のそれを逆向きにしたものなので，
+接合加群は $L_-$ となる．その最初の合成は
+$V_0\otimes V_1\twoheadrightarrow(V_0\otimes V_1)/R$ である．
+従って自己準同型は $R$ を保つ $V_0$ の自己準同型で一意に決まり，
+$\End_{C_-}(L_-)\simeq\mathsf E_M$ である．
+
+$L_+$ の最小解消の重複度は $(5,10,7)$，反対側の $L_-$ では $(5,5,7)$
+である．それぞれの次元ベクトルを使って自己 $\Hom$ を取ると，いずれも
+$(25,50,49)$ となる．恒等写像を与える一次元の項を加えれば表示の複体を得る．
+\end{proof}
+
+$\Phi(M,N)$ の可逆な十八次 minor を選び，Schur 補元の微分を
+$L\,\delta\Phi\,R'$ と表す．二つの方向の線型写像を
+\[
+ \Psi_N(\delta N)
+   =L\Bigl(\sum_jM_j\otimes\delta N_j\Bigr)R',\qquad
+ \Psi_M(\delta M)
+   =L\Bigl(\sum_j\delta M_j\otimes N_j\Bigr)R'
+\]
+と置く．$\Psi_N$ は既出の $\Psi_{R,N}$ であり，$\Psi_M$ は $N$ を固定した方向である．
+
+\begin{corollary}[二方向の有限剛性条件]
+\label{cor:two-sided-rigidity-gates}
+$e_M=\dim\mathsf E_M$，$e_N=\dim\mathsf E_N$ とすると
+\begin{align*}
+ \dim\Ext_B^2(I_0,E_0)&=25+e_M-\operatorname{rank}\Psi_M,\\
+ \dim\Ext_B^2(I_3,E_3)&=25+e_N-\operatorname{rank}\Psi_N.
+\end{align*}
+特に $\mathcal I^{\mathrm{quad}}$ 上では，第一 Serre 条件 $U_1$ の両端の
+corner はそれぞれ
+\[
+ \operatorname{rank}\Psi_M=26,\qquad
+ \operatorname{rank}\Psi_N=26
+\]
+と同値である．全 AS 点はこの両条件を満たす．
+\end{corollary}
+\begin{proof}
+$R$ を固定した $L_+$ の変形は，frame を選べば七十五個の $N$ の係数と
+exact-rank 条件で表される．その接空間は $\ker\Psi_N$，
+基底変換の軌道次元は $50-e_N$ である．従って加群の変形の接空間は
+\[
+ (75-\operatorname{rank}\Psi_N)-(50-e_N)
+\]
+次元である．これは $\Ext_{C_+}^1(L_+,L_+)$ に等しい．
+この比較では，頂点零の空間を所定の cokernel から復元し，その frame の変更も除いている．
+同様に $N$，従って $S$ を固定した反対側の変形は，関係 $R$ の frame
+$M$ で表せる．その接空間は $\ker\Psi_M$，軌道次元は $50-e_M$ である．
+前命題を使えば二つの式を得る．
+二次 locus では $e_M=e_N=1$ であり，$\Ext^0$ と $\Ext^1$ も既に零なので，
+表示の二階数が両端の次数零，一，二での完全性と同値になる．
+\end{proof}
+
+\subsection{下三角六 corner は三次 overlap だけで決まる}
+
+第一 Serre 複体の $(a,b)$ corner は
+$\mathbf R\Hom_B(I_a,E_b)$ を計算するという規約を用いる．
+$k_i=\dim K_i^{(3)}$ と置く．$k_0=7$ であり，支持条件により
+$k_1\ge5$，$k_2\ge3$，$k_3\ge5$ である．
+
+\begin{proposition}[下三角の明示的な消滅と三次の欠損]
+\label{prop:lower-serre-corners-cubic}
+任意の $(R,S)\in\mathcal I$ に対して，$a>b$ なら
+\[
+ \Hom_B(I_a,E_b)=\Ext_B^1(I_a,E_b)=0.
+\]
+次数二の混合拡大は
+\[
+ \begin{array}{c|rrrrrr}
+ (a,b)&(1,0)&(2,0)&(3,0)&(2,1)&(3,1)&(3,2)\\\hline
+ \dim\Ext_B^2(I_a,E_b)&k_1-5&0&0&k_2-3&0&k_3-5
+ \end{array}
+\]
+である．特に，$\mathcal I^{\mathrm{quad}}$ 上では下三角六 corner の第一 Serre
+条件が全て自動的に成り立つ．
+\end{proposition}
+\begin{proof}
+双対 Koszul 複体を六 corner へ制限すると，その項次元は
+\[
+ \begin{array}{c|rrrr}
+ (a,b)&C^0&C^1&C^2&C^3\\\hline
+ (1,0)&0&5&15&35\\
+ (2,0)&0&0&5&35\\
+ (3,0)&0&0&0&7\\
+ (2,1)&0&3&75&175\\
+ (3,1)&0&0&10&35\\
+ (3,2)&0&5&30&70
+ \end{array}
+\]
+となる．$w$ の完全な二因子 pairing は $R_0^*\simeq R_2$，
+$R_1^*\simeq R_3$ を与え，三因子 pairing は $K^*\simeq V_3$ を与える．
+これらで微分を表示する．
+
+$(2,0)$ では $C^2\to C^3$ は包含
+$R_2\hookrightarrow V_2\otimes V_3$，$(3,1)$ では包含
+$R_3\hookrightarrow V_3\otimes V_0$ となる．$(3,0)$ は最後の項しか持たない．
+従ってこれらの三 corner は要求された消滅を満たす．
+
+$(1,0)$ では $C^2\to C^3$ は
+\[
+ V_1\otimes R_2\longrightarrow
+      ((V_1\otimes V_2)/R_1)\otimes V_3
+\]
+という包含と商の合成である．その核は $K_1^{(3)}$ である．
+前の微分は $V_0^*\simeq T_1\hookrightarrow K_1^{(3)}$ となるから，
+単射であり，次数二の cohomology の次元は $k_1-5$ である．
+$(3,2)$ も同様に
+\[
+ R_3\otimes V_1\longrightarrow
+        V_3\otimes((V_0\otimes V_1)/R_0)
+\]
+を持ち，その核は $K_3^{(3)}$，前の微分の像は
+$V_2^*\simeq T_3$ である．
+
+$(2,1)$ の最後の微分は，符号を選び直せば二つの包含の差
+\[
+ (R_2\otimes V_0)\oplus(V_2\otimes R_3)
+      \longrightarrow V_2\otimes V_3\otimes V_0
+\]
+である．その核は $K_2^{(3)}$ と同型であり，前の微分の像は
+$V_1^*\simeq T_2$ である．これで残りの数値も従う．
+ここで用いた微分の同定は，双対 Koszul 微分が関係の左右の包含を合成し，
+Frobenius pairing がそれらの転置を反対側の contraction に移すことによる．
+全二次性を仮定した場合は $k_i=\dim V_{i+3}$ となる．
+\end{proof}
+
+\begin{corollary}[第一 Serre 判定に残る八 corner]
+\label{cor:first-serre-eight-corners}
+$\mathcal I^{\mathrm{quad}}$ 上で両剛性条件
+$\operatorname{rank}\Psi_M=\operatorname{rank}\Psi_N=26$ を課す．
+このとき $U_1$ に属するための必要十分条件は，
+\[
+ (a,b)=(1,1),(2,2),(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)
+\]
+の八 corner において，$\Ext_B^p(I_a,E_b)=0$ for $p=0,1,2$ が成り立つことである．
+\end{corollary}
+\begin{proof}
+十六 corner のうち下三角六つは前命題，両端二つは
+系~\ref{cor:two-sided-rigidity-gates} で処理される．残りが表示の八つである．
+\end{proof}
+
+この分解は，八つの条件が互いに独立であることを主張しない．
+それらが二次性と両剛性から従うかは未解決である．
+また $U_1$ が得られても，$T=\Ext_B^3(\mathbb D B,B)$ による
+$F=-\otimes_B^{\mathbf L}T$ の高次反復が加群に集中するには，
+その derived tensor 冪の負次数 cohomology をさらに消す必要がある．
+$T$ が tilting bimodule であることや候補数の有限性だけから，この全反復の
+消滅または有効な停止段数を結論しない．
+
+\texttt{scripts/check\_serre\_corners.py} は古典，Jordanian，独立な有理基底変換，
+既知の非二次境界について，上の同定を有理数上で照合する．
+四次交差への自己準同型の像，両方向の Schur 微分と転置した二 net の比較，
+両端および下三角の八 corner の微分を別々に構成する．
+境界では両方向の階数が $(49,9)$ と $(45,20)$，巡回四次元数が
+$(1,1,1,5)$ となり，二次性と両剛性の双方が失われる．
+この境界を，二次性と両剛性を満たす非 AS 例として扱わない．

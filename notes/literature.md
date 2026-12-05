@@ -1,6 +1,6 @@
 # nc-v5：文献と適用範囲
 
-2026-12-05 / v0.7。一次資料の確認日：2026-12-05。
+2026-12-05 / v0.8。一次資料の確認日：2026-12-05。
 
 本ノートは書誌、参照箇所、適用条件、実際の確認範囲を管理する。証明は `papers/nc-v5.tex` とその分割原稿、研究の優先順位は `00_research_plan.md` を正本とする。「本文確認済み」は使用する定理の記述と仮定を確認したことを意味し、原典の全証明を独立に再証明したことや形式証明器による検証を意味しない。
 
@@ -9,6 +9,7 @@
 | 論点 | 主な一次資料 | 本稿での参照先・範囲 |
 |---|---|---|
 | 全第一net上の有限候補空間 | Stacks Project, Tags 06PH・0ACZ・06LU | `finite_candidate_space.tex`。rigid Schur商の代数空間、quasi-finite unramified射、étale局所23式、被約基底の有限étale層別。Serre停止段数の有効上界は与えない。 |
+| 第一・第二netの半安定性と低階数排除 | King Definition 1.1/Theorem 3.1、Atkinson–Lloyd Theorem 1、Atkinson Theorem C | 二次性から両brick、(5,5)のEuler形式から半安定性、primitive core分類からgeneric rank≤3を排除。既知分類とこの数値型への適用を区別。 |
 | 非零determinantの純層表示と零determinantの境界 | Beauville Theorem A, Propositions 1.2・1.11・3.1・3.3, §1.6 | `determinantal_sheaves.tex`。acyclic純一次元層とのgroupoid同値、非被約支持の保持。generic rank4の六次数型は本文のUFDによる直接証明。 |
 | 古典GIT fiberのscheme模型と全添字付き同型類 | Luna §III.1; Rim §2; Hilbert有限生成・線型還元性 | `equivariant_germ.tex`。同変形式比較を商が一点の補題で代数化し、Jacobi nullconeの付随束表示・四成分・古典型とJordanian型および九つの族を得る。全AS locusの分類とは区別する。 |
 | 曲面からの古典ambient拡大 | Xie 2021・2023; Bauer–Catanese | `surface_ambient.tex`, `surface_poisson.tex`。固定Plücker表示のP3から五超平面を除く拡大族、曲面の有限自己同型群。 |
@@ -247,7 +248,23 @@ Arnaud Beauville, *Determinantal hypersurfaces*, Michigan Mathematical Journal *
 
 支持が被約ならFはrank1 torsion-free、滑らかなら `Pic^5(C)\Theta` の線束となる。転置は `Ext^1(F,O(-3))` に対応し、滑らかな場合は `K_C⊗L^(-1)` である。非被約支持でrank1局所自由を要求すると、二重直線を持つ対角行列の例を失う。この例とgroupoidの射の確認を本文に置いた。一般のACM・determinantal correspondenceは既知であり、V5の第一netと有限completionへの具体的な適用の先行性は未確認である。
 
-同節 Proposition `prop:rank-four-net-kernel-degrees` は、generic rank4で定数左右kernelを持たない場合に `adj(M)=h u v^t` をprimitiveなkernelで分解する。`a=deg u`, `b=deg v` は正、`deg h=4−a−b` で、`(a,b)` は `(1,1),(1,2),(2,1),(1,3),(3,1),(2,2)` の六つとなる。これはUFD上の因数分解による直接証明で、Beauvilleから全境界の分類を引用するものではない。六次数型全体での軌道列挙とAS completionの存在条件、およびgeneric rank3以下の排除は未解決である。
+同節 Proposition `prop:rank-four-net-kernel-degrees` は、generic rank4で定数左右kernelを持たない場合に `adj(M)=h u v^t` をprimitiveなkernelで分解する。`a=deg u`, `b=deg v` は正、`deg h=4−a−b` で、`(a,b)` は `(1,1),(1,2),(2,1),(1,3),(3,1),(2,2)` の六つとなる。これはUFD上の因数分解による直接証明で、Beauvilleから全境界の分類を引用するものではない。二次Frobenius locusでは以下のSchur性・半安定性を使い、generic rank3以下と(1,1)を排除した。残る五型の全軌道とAS completionの存在条件は未解決である。
+
+### Kronecker半安定性と低階数行列空間
+
+A. D. King, *Moduli of representations of finite dimensional algebras*, The Quarterly Journal of Mathematics **45** (1994), no.4, 515–530. DOI [10.1093/qmath/45.4.515](https://doi.org/10.1093/qmath/45.4.515)、[一次本文](https://www.math.uni-bielefeld.de/~sek/sem/stability/king.pdf)。引用キー：`King1994`。
+
+**一次本文確認済み**：Definition 1.1、Theorem 3.1。本文の規約はθ(P)≥0であり、三矢・次元(5,5)ではθ(s,t)=t−sを使う。一般のbrickがこのθで半安定とは主張しない。`lem:five-five-brick-semistable` はこの次元でのEuler形式の非負性と非分裂性による直接証明である。arrow空間SL3を含むtensorの半安定性は別条件であり、`prop:kronecker-brick-arrow-unstable` が推論の障害を示す。
+
+M. D. Atkinson, S. Lloyd, *Primitive spaces of matrices of bounded rank*, Journal of the Australian Mathematical Society, Series A **30** (1981), no.4, 473–482. DOI [10.1017/S144678870001795X](https://doi.org/10.1017/S144678870001795X)。引用キー：`AtkinsonLloyd1981`。
+
+M. D. Atkinson, *Primitive spaces of matrices of bounded rank. II*, 同誌 **34** (1983), no.3, 306–315. DOI [10.1017/S1446788700023740](https://doi.org/10.1017/S1446788700023740)。引用キー：`Atkinson1983`。
+
+**出版社の一次PDF確認済み**：1981 Theorem 1（pp.475–476）・Lemma 2、1983 Theorem A（pp.307–308）・§4とTheorem C（p.313）。基礎体の濃度が上限階数より大きいという仮定をC上で満たす。primitive core分解では上限階数がp+q+ρ(Y)となる。rank3 primitive spaceは、転置を許して4次元U上の交代双線型写像φから作るS(φ)である。primitive性でU→S(φ)が単射となり、coreの行列空間次元は4。三次元以下のnetの部分行列像には入らない。rank2 primitive coreは3×3交代行列全体、rank1非零primitive coreは存在しない。この既知分類を半安定5×5 netへ適用してgeneric rank≤3を排除した。
+
+`prop:linear-kernel-net-block` と `cor:first-net-five-kernel-types` は線型kernelのKoszul syzygyによる直接証明。a=1なら3+2 blockとなり、hはquotient conicを割る。a=b=1なら定数shearで直和に分裂するためbrickではない。`prop:rank-drop-completion-singularity` はM_dropの特定のblockとKoszul flattening rank=10+rank[A,B]から、NがSchurでdetN≠0のcompletionの第二五次曲線に指定点で重複度≥2を強制する。一般のAS completion不存在を意味しない。
+
+`serre_corner_reduction.tex` の四次overlapとnet自己準同型、両末端の自己Ext、下三角六cornerの三次欠損は、有限Frobenius pairingとKoszul複体による本文の直接比較である。個々の標本の階数だけから一般命題を推定していない。以上の具体的適用と境界排除の新規性は未確認である。
 
 従って一般の net の大域的な同型類では、determinant が線束を忘れる。AS locus に制限した場合にどの情報が残るかは別途証明を要する。今回の determinant 微分の同型から、全 AS 代数が quintic 一つで大域分類されるとは結論しない。
 
@@ -412,6 +429,8 @@ Proposition `prop:generic-grassmann-hh` は、very generalな実際のGrassmann�
 
 Artin近似、Rogalskiの定理、Schlessingerのhull一意性、ELO・DDL・Kellerの一般理論は既知である。本稿の局所Noetherian論証、標準V5型への適用、成分・HH・具体的netとJacobi構造の帰結の先行性は未確認である。
 
+局所族定理は `thm:local-as-at-any-regular-point` として任意の標準Koszul–AS特殊点へ拡張した。二次Frobenius族の完全pairing、次数ごとのbar複体、四周期foldと中心的基底変換を使う。Noetherian性は特殊点に同仮定を置く。`prop:as-orbit-generization-as` はこの局所族を軌道閉包の局所環へ適用し、Luna §I.1の唯一閉軌道性と合わせて `cor:as-closed-orbit-fiber-as` を得る。全ASのG_s半安定性やAS性の特殊化はこの結果に含まれない。
+
 ## 11. Quintic del Pezzo曲面とambient拡大
 
 ### Xie：Grassmann表示と双対の滑らかさ判定
@@ -462,7 +481,7 @@ Konstantin Loginov, Dmitri Orlov, *Non-commutative Fano varieties and three-dime
 
 **一次 arXiv の abstract のみ確認**。抄録は geometric helices の Euler 行列を Euler degree `22,40,54,64,72` の5 mutation classes に分類し、40を V5 に対応させる。2026-12-05の再確認でもPDF/HTMLの直接取得に成功しなかったため、本文の定理・仮定や V5 の非可換族の構成は未確認である。二次サイトの内容要約を数学的根拠に採用しない。本文を取得し、数値型の分類と AS-regular algebra の乗法の分類との重複を最優先で照合する。
 
-先行性の確認では、V5型AS-regular Z-algebraの大域分類、二netによる復元と全completionの有限性・古典netの一意性、自然Jacobi idealの全radical・射影化・長さ385のnilradicalとprimary分解、全Artin tensor/AS/Poisson比較、det/Bezout補正、Jordanian族・剛性・半安定境界、局所AS族と実際の複素AS、113/104次元成分と一般HH、具体的なAS/3-RI認識を対象とする。全rigid Schur completionの相対untwist、二つの既知fiberの有限AS判定、full incidenceの非AS境界に加え、全第一net上の候補商と23式・有限étale層別、純層表示のAS completionへの適用、generic rank4の六次数型、同変形式模型の自動代数化、古典GIT fiberのscheme表示・四成分・全添字付き同型類の九族表示を照合する。一般理論自体は既知であり、これら具体的帰結の新規性は未確認である。
+先行性の確認では、V5型AS-regular Z-algebraの大域分類、二netによる復元と全completionの有限性・古典netの一意性、自然Jacobi idealの全radical・射影化・長さ385のnilradicalとprimary分解、全Artin tensor/AS/Poisson比較、det/Bezout補正、Jordanian族・剛性・半安定境界、局所AS族と実際の複素AS、113/104次元成分と一般HH、具体的なAS/3-RI認識を対象とする。全rigid Schur completionの相対untwist、二つの既知fiberの有限AS判定、full incidenceの非AS境界に加え、全第一net上の候補商と23式・有限étale層別、純層表示のAS completionへの適用、generic rank4の五残余次数型・低階数排除・M_dropのcompletion特異性・両brickとSerre八cornerへの縮約、同変形式模型の自動代数化、古典GIT fiberのscheme表示・四成分・全添字付き同型類の九族表示を照合する。一般理論自体は既知であり、これら具体的帰結の新規性は未確認である。
 
 固定第一netごとのSerre有限停止の存在と、商が一点の同変形式同型の代数化は証明済みである。一方、一般の第一netでの**有効な**AS判定、候補の具体的な有限被覆と次数、Noetherian性の有限認識、古典商fiber外の成分・同型類、無標識の全分類は未解決である。指定したambient形式族の全係数を保つ代数化も、今回の商fiberに限った代数化とは別に残る。
 
