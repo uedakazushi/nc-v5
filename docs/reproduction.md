@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.16。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.17。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.17 では三段のうち次元列 (3,1,1)、(1,1,3)、(2,1,2) を排除した。
+`check_cross_quotient_nonsingular.py --residual-models` で残余8表示の内訳を確認した。
+LuaLaTeX/latexmk は終了コード0で、219頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.16 では四段の内点型も排除した。
 `check_cross_quotient_nonsingular.py --residual-models` で残余11表示の内訳を確認した。
