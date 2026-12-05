@@ -991,6 +991,7 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                 return "localized differential rank"
         except ReductionLimit:
             pass
+    before_schur = len(basis)
     if graded_arrows is not None:
         source, target, normal = graded_arrows
         for required, equations in graded_endomorphism_equations(source, target, normal):
@@ -1023,6 +1024,34 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                         return "graded Schur support blocks"
             except ReductionLimit:
                 continue
+    if len(basis) > before_schur:
+        steps = 0
+        try:
+            for index in range(before_schur, len(basis)):
+                for g in basis[:index]:
+                    add_pair(basis[index], g, 0, 6, add_bounded)
+            if any(all(not bounded_reduce(f) for f in group)
+                   for group in (*families, *derivative_families, *differential_families)):
+                return "Schur localized incidence"
+            if not nonzero_extension_pairings(
+                blocks, ranks, directions, columns, rows, ring, bounded_reduce, bounded=True,
+            ):
+                return "Schur localized incidence"
+        except ReductionLimit:
+            pass
+        for required, group in sorted(variations, key=lambda item: item[0]):
+            steps = 0
+            try:
+                if deficient(group, required):
+                    return "Schur localized incidence"
+            except ReductionLimit:
+                continue
+        steps = 0
+        try:
+            if deficient((directions[0], directions[3]), 2):
+                return "Schur localized incidence"
+        except ReductionLimit:
+            pass
     del basis[before_a1:]
 
     def split_monomial(depth, units):
@@ -1374,8 +1403,9 @@ def main():
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
             "Laurent joint support": 1,
+            "Schur localized incidence": 2,
             "a1 open condition": 4,
-            "both deferred": 27,
+            "both deferred": 25,
             "bounded ideal": 5,
             "cofactor pairings": 7,
             "compressed second rigidity": 2,
@@ -1399,11 +1429,12 @@ def main():
             "reduced extension support": 13,
             "second pairings deferred": 3,
             "second support": 8,
-        }, {2: 7, 3: 10, 4: 2}, 13, 23, 0, {}),
+        }, {2: 6, 3: 10, 4: 2}, 12, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
+            "Schur localized incidence": 4,
             "a1 open condition": 8,
-            "both deferred": 64,
+            "both deferred": 60,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1431,7 +1462,7 @@ def main():
             "second pairings": 1,
             "second pairings deferred": 10,
             "second support": 14,
-        }, {1: 3, 2: 14, 3: 14}, 20, 68, 0, {}),
+        }, {1: 2, 2: 14, 3: 14}, 20, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,
