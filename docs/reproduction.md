@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.161。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.162。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.162 の命題 `prop:split-nonmonomial-multiplicity-two-length-three-support` は重複度二・長さ三の鎖の結合を終端からの逆方向のみに制限する。重み別階数、交換子像、右核評価による。外部計算は不要。
 
 v0.161 の命題 `prop:split-nonmonomial-multiplicity-two-length-three-no-terminal` は両非単項式分裂商の重複度二・長さ三の鎖における順向き終端結合を、交換子と右核評価で排除する。外部計算は不要。
 

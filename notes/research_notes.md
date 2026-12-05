@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.161。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.162。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1290,3 +1290,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 定理 `thm:split-nonmonomial-multiplicity-three-excluded` で両非単項式分裂商の重複度三を全排除した。半単純枝の残る三段で $V=J-tF$ の上段成分が零の枝を評価で排除し、非零の枝を十二表示に帰着した。接合階数は十八、第二方向剛性階数は二十一・二十二・二十三である。両型に残る重複度は二のみである。
 
 命題 `prop:split-nonmonomial-multiplicity-two-length-three-no-terminal` は両非単項式分裂商の重複度二・長さ三の鎖における順向き終端結合を排除する。交換子像の零側への射影は $\mathbb C(b_1-2b_2)$ に限られ、$uw$ 型でも重み一の右核評価の $b_2$ 成分がこの直線の外に出る。
+
+命題 `prop:split-nonmonomial-multiplicity-two-length-three-support` で重複度二・長さ三の鎖では終端からの逆向き結合だけが残ることを示した。一側は重み一、零の二直線で $J,F$ の少なくとも一方は非零である。
