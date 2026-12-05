@@ -4,6 +4,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import product
+from math import comb
 
 import sympy as s
 
@@ -74,6 +75,58 @@ def nonzero_extension_pairings(blocks, ranks, directions, columns, rows, ring, r
     return True
 
 
+
+def independent_extension_pair(blocks, ranks, directions, columns, rows, ring, reduce):
+    """Return None when the cofactor or polynomial calculations exceed the bounds."""
+    pieces = defaultdict(dict)
+    # The a0 and b1 directions both lower the composite weight by one.
+    for side, arrow in enumerate((directions[0], directions[3])):
+        for k, c, l, r, value in arrow:
+            if (coefficient := reduce(ring.from_expr(value))):
+                pieces[k, l][side, r, c] = coefficient
+
+    evaluations = {}
+    for (k, l), entries in pieces.items():
+        if ranks[k] == len(columns[k]) or ranks[l] == len(rows[l]):
+            continue
+        transpose = {(col, row): value for (row, col), value in blocks[l].items()}
+        right_choices = comb(len(columns[k]), ranks[k]+1)*comb(
+            len({r for r, _ in blocks[k]}), ranks[k],
+        )
+        left_choices = comb(len(rows[l]), ranks[l]+1)*comb(
+            len({r for r, _ in transpose}), ranks[l],
+        )
+        if max(right_choices, left_choices) > 1200:
+            return None
+        right = projected_kernel_generators(
+            blocks[k], columns[k], ranks[k], {c for _, _, c in entries}, ring, reduce,
+        )
+        left = projected_kernel_generators(
+            transpose, rows[l], ranks[l], {r for _, r, _ in entries}, ring, reduce,
+        )
+        if len(left)*len(right) > 1200:
+            return None
+        for left_vector, right_vector in product(left, right):
+            terms = [[], []]
+            for (side, r, c), coefficient in entries.items():
+                if r in left_vector and c in right_vector:
+                    terms[side].append((left_vector[r], coefficient, right_vector[c]))
+            if sum(len(a)*len(b)*len(c) for part in terms for a, b, c in part) > 3000:
+                return None
+            f, g = (reduce(sum((a*b*c for a, b, c in part), ring.zero)) for part in terms)
+            if not (f or g) or (f, g) in evaluations:
+                continue
+            for a, b in evaluations:
+                if len(a)*len(g) + len(b)*len(f) > 5000:
+                    return None
+                if reduce(a*g-b*f):
+                    return True
+            evaluations[f, g] = None
+            if len(evaluations) > 80:
+                return None
+    return False
+
+
 def chart_statuses(blocks, distributions, determinant, directions, columns, rows):
     bounds = tuple(matching_bound(block) for block in blocks)
     variables = sorted(set().union(*(value.free_symbols for b in blocks for value in b.values())),
@@ -120,7 +173,11 @@ def chart_statuses(blocks, distributions, determinant, directions, columns, rows
         ):
             yield "cofactor pairings"
         else:
-            yield "remaining"
+            independent = independent_extension_pair(
+                blocks, ranks, directions, columns, rows, polynomial_ring, reduce,
+            )
+            yield {None: "independence deferred", False: "dependent extensions",
+                   True: "remaining"}[independent]
 
 
 def census(determinant_degree):
@@ -143,7 +200,7 @@ def census(determinant_degree):
             directions = extension_positions(source, target, blocks, (*arrows[:2], normal))
             outcomes = Counter(chart_statuses(entries, distributions, det, directions, columns, rows))
             statuses.update(outcomes)
-            if outcomes["remaining"]:
+            if outcomes["remaining"] or outcomes["independence deferred"]:
                 live_charts[sum(ranks)] += 1
                 live_layouts.add((source, target))
     return dict(charts), dict(statuses), dict(live_charts), len(live_layouts)
@@ -152,16 +209,22 @@ def census(determinant_degree):
 def main():
     expected = {
         3: ({2: 27, 3: 29, 4: 7}, {
-            "incidence support": 48, "extension support": 88, "determinant": 24,
-            "lower rank": 11, "reduced extension support": 14, "cofactor pairings": 10, "remaining": 128,
+            "incidence support": 48, "extension support": 88,
+            "determinant": 24, "lower rank": 11,
+            "reduced extension support": 14, "cofactor pairings": 10,
+            "independence deferred": 83, "remaining": 45,
         }, {2: 12, 3: 22, 4: 7}, 22),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
-            "incidence support": 330, "extension support": 514, "determinant": 207,
-            "lower rank": 3, "reduced extension support": 40, "cofactor pairings": 47, "remaining": 419,
+            "incidence support": 330, "extension support": 514,
+            "determinant": 207, "lower rank": 3,
+            "reduced extension support": 40, "cofactor pairings": 47,
+            "independence deferred": 189, "remaining": 230,
         }, {1: 10, 2: 47, 3: 30, 4: 5}, 26),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
-            "incidence support": 176, "extension support": 110, "determinant": 90,
-            "reduced extension support": 37, "cofactor pairings": 2, "remaining": 73,
+            "incidence support": 176, "extension support": 110,
+            "determinant": 90, "reduced extension support": 37,
+            "cofactor pairings": 2, "dependent extensions": 1,
+            "independence deferred": 8, "remaining": 64,
         }, {1: 5, 2: 16, 3: 9, 4: 1}, 6),
     }
     for determinant_degree, reference in sorted(expected.items()):

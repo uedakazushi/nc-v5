@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.238。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.239。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.239 の命題 `prop:cross-vw-u-w-square-independent-extensions` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。共通の余因子ベクトルで $a_0,b_1$ の微分を評価し、二列の評価行列の二次小行列式を簡約する。1候補を追加排除し、計算上限で保留した280候補を含む619候補を残した。
 
 v0.238 の命題 `prop:cross-vw-u-w-square-cofactor-pairings` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。指定階数から作った左右の余因子ベクトルで拡大微分を評価する。余因子による拡大微分の検査を加え、残余を $r=3$ で22配置・128候補、$r=4$ で26配置・419候補、$r=5$ で6配置・73候補に絞った。
 
