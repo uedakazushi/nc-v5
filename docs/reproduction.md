@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.84。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.85。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.85 の命題 `prop:split-zero-three-multiplicity-one-three-one-p-weights` は順向き結合の重みを短い鎖の重み以下に限定する。交換子列、右核、接合像の次元を本文で計算する。
 
 v0.84 の命題 `prop:split-zero-three-multiplicity-one-three-one-q` は $(3,1)$ 型の逆向き結合だけの枝を絞る。定理 `thm:split-zero-three-multiplicity-one-three-one-p` で残余も排除する。右核、交換子、二次評価、および接合階数を固定する跡変形を本文で計算する。`python scripts/check_split_zero_three_chain.py` で最後の跡変形を有理数上の二点で照合する。
 
