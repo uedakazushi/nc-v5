@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.95。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.96。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.96 の定理 `thm:split-nonmonomial-multiplicity-zero-three-two` は分裂商 $\{1,3\},\{2,3\}$ 型の重複度零の $(3,2)$ 型を全排除する。命題 `prop:split-nonmonomial-multiplicity-zero-four-one-top` は $(4,1)$ 型の重み三の短い鎖も排除する。交換子と二次評価の重み別比較は本文で行う。
 
 v0.95 の命題 `prop:split-nonmonomial-multiplicity-zero-jordan` は分裂商 $\{1,3\},\{2,3\}$ 型で重複度零の Jordan 型と $(3,2)$ 型の相対重みを制限する。交換子と両二次評価を本文で計算する。`python scripts/check_split_zero_three_chain.py` で始端が揃う $g=uw$ の四表示の接合階数十八と第二方向の剛性階数二十四を有理関数体上で確認する。
 
