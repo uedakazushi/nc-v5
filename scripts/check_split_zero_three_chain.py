@@ -573,6 +573,23 @@ def main():
             assert s.trace(A) == trace_offset+shift
     print('Verified start and terminal deformations for the upper (2,1,1) weights over QQ')
 
+    for terminal_root in (root_1, root_2):
+        X = s.diag(terminal_root, terminal_root, root_1, root_2)
+        X[2, 0] = X[3, 0] = 1
+        A = s.diag((s.eye(4)-lowest_L)*X, 0)
+        A[:4, 4] = (s.eye(4)-lowest_L)[:, 0]
+        B = identity-lowest_D-t*A
+        incidence = over_field(contract(square_first, U*lowest_D+V*B+W*A))
+        left = incidence.transpose().nullspace()
+        right = incidence.nullspace().transpose()
+        assert left.shape == (7, 25) and right.shape == (25, 7)
+        columns = [
+            over_field(s.Matrix(list((left*variation*right).to_Matrix())))
+            for variation in square_variations
+        ]
+        assert DomainMatrix.hstack(*columns).rank() == 23
+    print('Verified second rigidity rank 23 for both lower square (2,1,1) forms over QQ(t)')
+
     mixed_start_D = extreme_D.copy()
     mixed_start_D[1, 3] = 1
     for shift in (s.Integer(0), s.Rational(1, 4)):
