@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.135。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.136。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.136 の命題 `prop:split-nonmonomial-multiplicity-one-three-one-middle-start-terminal-a` は、始端への順向き結合で終端固有値を $a$ に限る。最後の二表示は `python scripts/check_split_zero_three_chain.py` で接合階数十八、第二方向剛性階数二十二を照合する。
 
 v0.135 の定理 `thm:split-nonmonomial-multiplicity-one-three-one-middle-no-reverse` は始端固有値の跡変形で逆向き結合を全排除する。有理数例は `python scripts/check_split_zero_three_chain.py` で照合する。
 
