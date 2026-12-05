@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.169。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.170。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1306,3 +1306,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 定理 `thm:split-one-three-multiplicity-two-semisimple-no-upper-only` で $\{1,3\}$ 型の重複度二・半単純枝の順方向のみを全排除した。右核での $w^2$ 評価により順向き結合の最下段の値が二固有値に成分を持ち、順向き結合の階数一・二ともに接合階数を保つ跡変形が存在する。半単純枝に残るのは両方向結合で、逆向き結合は階数一である。
 
 命題 `prop:split-one-three-multiplicity-two-semisimple-side-action` により $\{1,3\}$ 型の重複度二・半単純枝で $J=F=0$ を排除した。また順向き結合が階数二なら $J-tF\ne0$ である。$J=tF\ne0$ で $q$ の像が上段なら第一成分の最下段評価で、最下段なら跡変形で矛盾する。
+
+定理 `thm:split-one-three-multiplicity-two-semisimple-both-rank-one` で $\{1,3\}$ 型の重複度二・半単純枝の階数二の順向き結合を全排除した。逆向き結合の像が上段でも最下段でも、接合階数を保つ跡変形がある。残る両方向結合はともに階数一である。
