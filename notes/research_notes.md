@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.90。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.91。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1144,3 +1144,7 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 命題 `prop:split-zero-three-multiplicity-zero-jordan` は重複度零で $N_u$ の階数零・一と Jordan 型 $(5)$ を排除する。階数一では核上の作用の巡回性が二次因子を固定し、残るモニック二次因子を動かして接合階数十八を保つ跡変形を得る。
 
 命題 `prop:split-zero-three-multiplicity-zero-four-one-initial` は重複度零の $(4,1)$ 型を全排除する。重み零の残余は終端スカラーの跡変形、重み一の残余は終端での二次評価と Cayley--Hamilton の恒等式で排除した。
+
+命題 `prop:split-zero-three-multiplicity-zero-three-two-weights` で $(3,2)$ 型の短い鎖の開始重みを一に限定した。一重みだけを共有する両配置と、始端が揃う配置を交換子と二次評価で排除する。
+
+定理 `thm:split-zero-three-multiplicity-zero-three-two` で終端が揃う枝も全排除した。終端の接合像は非不変直線であり、跡変形または二つの表示の第二方向の剛性階数二十一で排除する。

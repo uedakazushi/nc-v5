@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.90。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.91。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.91 の命題 `prop:split-zero-three-multiplicity-zero-three-two-weights` は重複度零の $(3,2)$ 型で両鎖の終端の重みが一致することを示し、定理 `thm:split-zero-three-multiplicity-zero-three-two` で残余も排除する。`python scripts/check_split_zero_three_chain.py` で二表示の接合階数と剛性階数を有理関数体上で確認し、二つの跡変形も各二点で照合する。
 
 v0.90 の命題 `prop:split-zero-three-multiplicity-zero-four-one-initial` は重複度零の $(4,1)$ 型を全排除する。交換子、二次評価と跡変形は本文で計算する。`python scripts/check_split_zero_three_chain.py` で重み零の跡変形を有理数上の二点で照合する。
 

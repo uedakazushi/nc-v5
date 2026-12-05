@@ -96,6 +96,14 @@ def main():
         last_A[4, 3] = -a**2/((a-m)*(1-t**2))
         last_three_one.append((top_D, last_A, 22))
 
+    three_two_D = s.zeros(5)
+    three_two_D[1, 0] = three_two_D[2, 1] = three_two_D[4, 3] = 1
+    three_two_cases = []
+    for alpha, m in ((root_1, root_2), (root_2, root_1)):
+        A = s.diag(alpha, alpha, alpha, a, m)
+        A[1, 3] = a-alpha
+        three_two_cases.append((three_two_D, A, 21))
+
     extension = split_lift(W**2-V**2, U**2)
     first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(SPLIT_Q))
     field = s.QQ.frac_field(t)
@@ -111,8 +119,9 @@ def main():
     for D, A, expected in ((outgoing_D, outgoing_A, 20),
                            (incoming_D, incoming_A, 16),
                            (aligned_D, aligned_A, 21),
-                           (top_D, top_A, 19), *upper_cases, *lower_cases, *mixed_cases, *lower_three_one, *last_three_one):
-        incidence = over_field(contract(first, U*D + V*(identity-t*A-D) + W*A))
+                           (top_D, top_A, 19), *upper_cases, *lower_cases, *mixed_cases, *lower_three_one, *last_three_one, *three_two_cases):
+        B = identity-t*A if D is three_two_D else identity-t*A-D
+        incidence = over_field(contract(first, U*D + V*B + W*A))
         left = incidence.transpose().nullspace()
         right = incidence.nullspace().transpose()
         assert left.shape == (7, 25) and right.shape == (25, 7)
@@ -282,6 +291,28 @@ def main():
         assert contract(first, U*four_chain_D+V*B+W*initial_A).rank() == 18
         assert s.trace(initial_A) == 1+first_root+second_root+shift
     print('Verified the weight-zero (4,1) deformation over QQ')
+
+    p = s.Matrix([1, 0])
+    for shift in (s.Integer(0), s.Rational(1, 4)):
+        for initial_is_a in (False, True):
+            M = root_block
+            alpha = half if initial_is_a else shift
+            h = p if initial_is_a else (M-alpha*s.eye(2))*p
+            x = (M-half*s.eye(2)).inv()*h
+            basis = p.row_join(x)
+            if initial_is_a:
+                S = M-p*s.Matrix([[shift, 1]])*basis.inv()
+                expected_trace = half+2*(first_root+second_root)-shift
+            else:
+                S = basis*s.diag(alpha, half)*basis.inv()
+                expected_trace = 2*alpha+half+first_root+second_root
+            A = s.diag(alpha, 0, 0, 0, 0)
+            A[1, 1], A[1, 3], A[3, 1], A[3, 3] = tuple(S)
+            A[2, 2], A[2, 4], A[4, 2], A[4, 4] = tuple(M)
+            B = identity-2*A
+            assert contract(first, U*three_two_D+V*B+W*A).rank() == 18
+            assert s.trace(A) == expected_trace
+    print('Verified both terminal-aligned (3,2) deformations over QQ')
 
 
 if __name__ == '__main__':
