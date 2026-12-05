@@ -10123,3 +10123,43 @@ $\nu$ の二根に対応する両表示は接合階数十八、第二方向剛�
 （\texttt{scripts/check\_split\_zero\_three\_chain.py}）。
 接合階数十八を保つ特殊化でも十九を超えないので剛性に反する。
 \end{proof}
+
+\begin{proposition}[分裂商 $\{1,3\}$ 型で短鎖と逆向き結合がともに重み一の枝の排除]
+\label{prop:split-one-three-multiplicity-one-three-one-middle-reverse}
+分裂商 $\{1,3\}$ 型の重複度一で零側が $(3,1)$、短い鎖が重み一である
+rigid Schur completion では、逆向き結合は重み一に支持しない。
+\end{proposition}
+\begin{proof}
+$q$ が重み一に支持すると仮定する。先の結果により $P=0$、
+$Xb_0=ab_0$、$Xb_2=\nu b_2$、$f_t(\nu)=0$ である。
+$h=b_1-2b_2$、$q=\lambda(\nu\ell-\ell M)$ ($\lambda\ne0$)、
+$j=b_2-\lambda e_1$ と置く。
+交換子像は $j$ と $(I-2L)(M-aI)b_1$ で張られる。
+$g=uw$ の $b_0$ での評価は $ah$ である。
+右核は $b_0,e_1$ と $K_0=\ker(M-aI)\cap\ker q\subset\mathbb Cd_0$ で張られるため、
+交換子像と接合像の和 $S$ の次元は $2+\dim K_0$ である。
+
+$K_0=\mathbb Cd_0$ なら $f$ の $d_0$ 上の評価は $a^2d_0$ であり、
+$S=\langle h,j,d_0\rangle$ となる。
+$Mb_1=\mu b_1+v d_0$ と書くと $q=\lambda(\nu-\mu)\ell$ である。
+$\mu$ を動かしてこの式に従い $q$ を変形しても、
+$\mu\ne\nu$、$Md_0=ad_0$ および右核は保たれる。
+交換子と両評価は引き続き同じ空間を張るため、接合階数十八を保つ跡変形が得られる。
+
+$K_0=0$ なら $S=\langle h,j\rangle$ なので $(M-aI)b_1$ は $b_1$ の倍数である。
+$Mb_1=\mu b_1$、$Md_0=v b_1+m d_0$ と書く。
+第一成分の $d_0$ 上の評価の $d_0$ 成分から $f_t(m)=0$ である。
+残りの成分を確認する。$Dd_0=0$ より
+\[
+ (A^2-B^2)d_0=\bigl((1-t^2)A^2+2tA-I-tDA\bigr)d_0.
+\]
+$q(b_1)=\lambda(\nu-\mu)$、$q(d_0)=-\lambda v$ を代入すると、
+$h$ を法としてこの評価は
+\[
+ f_t(m)d_0+v\bigl((1-t^2)(\mu+m-\nu)+t\bigr)j
+\]
+に等しい。従って $m,v,\nu,\lambda$ を固定して $\mu$ だけを動かし、
+$q=\lambda(\nu\ell-\ell M)$ とすれば、$q\ne0$ と $K_0=0$ は近傍で保たれる。
+交換子像と評価像の和は引き続き $\langle h,j\rangle$ なので、
+接合階数十八を保ったまま跡が変わる。いずれも第二方向の剛性に反する。
+\end{proof}

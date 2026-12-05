@@ -693,6 +693,18 @@ def main():
         assert DomainMatrix.hstack(*columns).rank() == 19
     print('Verified rigidity rank 19 for both middle-weight square reverse (3,1) forms')
 
+    for middle_value in (s.Integer(0), s.Rational(1, 4)):
+        for short_value, target, source in ((half, 3, 1), (second_root, 1, 3)):
+            X = s.diag(half, middle_value, first_root, short_value)
+            X[target, source] = 1
+            A = s.diag(top_reverse_J*X, 0)
+            A[4, 1] = first_root-middle_value
+            A[4, 3] = -X[1, 3]
+            B = identity-top_reverse_D-2*A
+            assert contract(mixed_first, U*top_reverse_D+V*B+W*A).rank() == 18
+            assert s.trace(A) == half+first_root+short_value+middle_value
+    print('Verified both middle-weight mixed reverse (3,1) deformations over QQ')
+
     reverse_L = s.zeros(4)
     reverse_L[2, 0] = reverse_L[3, 0] = 1
     reverse_D = s.diag(reverse_L, 1)
