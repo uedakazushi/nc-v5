@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.27。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.28。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -200,7 +200,7 @@ K部分表現は内在的に一意なので、拡大の全群作用による分�
 
 合計43個のパラメータを持たない型・3一変数族・1二変数族。
 連続族の有限同一視は本文に明記し、有限型が他の族の閉包で孤立するとは主張しない。
-scalar商2型と交差商6型は全排除され、核次数 (1,2) は全排除。二重直線商・分裂商の三型と非分裂二直線商の一型も排除し、AS第一net候補は31型と上記連続族となる。
+scalar商2型と交差商6型は全排除され、核次数 (1,2) は全排除。二重直線商・分裂商の三型と非分裂二直線商の一型と全対角作用の八型も排除し、AS第一net候補は23型と上記連続族となる。
 核次数(1,2)はscalar2型と、非分裂商の
 `(0,u³),(0,u²w),(0,uw²),(0,uw(w−u)),(v²,0),(vw,0)` の6型だけ。
 残る(1,3)は35型と3一変数族・1二変数族である。転置で左線型核も尽くす。
@@ -293,7 +293,9 @@ smooth商では基点の dual conic 上・外の二軌道とも商 block の階�
 全域木の外の係数は一変数または二変数として全特殊化を検査した。
 命題 `prop:diagonal-rank-one-block-completion-exclusion` により、重複重みがある場合も全非零ブロックが階数一の枝を全排除済み。
 軌道次元と階数一行列の層の次元から重みは二次元までで、局所の二方向・三方向を正規化して全表示を生成する。
-残る該当枝は階数二以上の block を持つ。
+定理 `thm:diagonal-eight-no-rigid-completion` は階数二以上の残余を閉じる。
+二次元間の可逆 block を縮約し、最高二変数の表示の全例外曲線を処理する。
+三次元重みは75支持で Euler 形式1。15支持は一般点で非Schur、60支持は開軌道代表の階数・剛性で排除する。
 
 任意の商について、第二netで評価したKoszul blockと商blockのcorankをκ,β、
 接合写像 `δ_C:ker Q_N→coker K_N` のrankをγとすると、rankΦ18は `κ+β−γ=7` と同値。
@@ -929,7 +931,7 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 | det=0境界の排除と残る五型 | `cor:first-net-generic-rank-at-least-four`、`cor:first-net-five-kernel-types`。Atkinson–Lloyd/Atkinsonの分類を適用して一般rank≤3を排除し、直和分解により(1,1)も排除。残る核次数は `(1,2),(2,1),(1,3),(3,1),(2,2)`。線型右核は3+2 blockとなりhはquotient conicを割る。 |
 | 線型原始右核を持つ全Schur第一net | `thm:linear-kernel-first-net-classification`。商五型、Ext次元6と全群作用から43型・3つの一変数族・1つの二変数族に全分類。Jordan8、分裂10、非分裂二直線18＋2族、smooth conicは二元五次式。重複根も含む五点divisorがrank-drop schemeとなる。AS補完の分類とは区別する。 |
 | scalar商を持つ線型核型の全排除 | `prop:scalar-quotient-two-orbits`、`thm:scalar-quotient-no-rigid-completion`。Q=ell I2のSchur拡大は基点なし・共通一次因子付きの二軌道で、両軌道ともrigid Schur/AS completionを持たない。後者は追加導分v∂uで第二detを零へ限定し、前者の原始核分類に戻して全排除。 |
-| 核次数 (1,2) の全排除 | `thm:cross-five-no-rigid-completion`、`thm:cross-last-no-rigid-completion`、`cor:linear-kernel-as-candidate-list`。非分裂二直線商の六型と scalar 商の二型を排除し、後続の四型の排除も合わせ、線型核候補は (1,3) の31型・3一変数族・1二変数族。 |
+| 核次数 (1,2) の全排除 | `thm:cross-five-no-rigid-completion`、`thm:cross-last-no-rigid-completion`、`cor:linear-kernel-as-candidate-list`。非分裂二直線商の六型と scalar 商の二型を排除し、後続の十二型の排除も合わせ、線型核候補は (1,3) の23型・3一変数族・1二変数族。 |
 | 拡大方向の剛性とsmooth商の行列式制約 | `prop:linear-kernel-extension-tangent-obstruction`、`thm:smooth-rigid-determinant-nonreduced`。rank(dδ)=6−dimEnd(Q)が第一方向剛性に必要。smooth商は全ての単純非零スペクトルでΨ_N≤24となり、第二行列式が非零なら非被約であることが必要。全支持・Cauchy型・双対conic因子を処理した。恒等零と非被約の枝は未判定。 |
 | 基点付き交代netの全completion排除 | `thm:cycle-no-rigid-completion`。M_cycのrigid Schur/AS completionは不存在。非零detを排除後、primitive kernelとstabilizerから候補を転置・交換を除き四つに尽くし、Φ18/19/20/22・唯一18でΨ20から全排除。二次Frobenius completionは存在する。 |
 | M_dropの全rigid Schur completion排除 | `thm:mdrop-no-rigid-completion`。非零detを二直線の四重複度型へ限定後、250の重み付きJordan表示→32表示→204二重重み表示→40線型族で全候補を覆う。二段16族、三・四段24系の全56成分を、Φ・Ψの階数と全rank-drop境界の可換射影により排除。AS completionも不存在。 |
@@ -965,7 +967,7 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 線型核型は `[K3 C;0 Q2]` と五商型の拡大分類で全第一netを尽くした。
 Q2=ell I2の枝は基点なしpencilのM_dropと共通一次因子付きの二軌道をともに全排除済み。
 非分裂二直線商 `Q2=[[u,w],[0,v]]` の(1,2)六型も全排除した。
-次は(1,3)の31個のパラメータを持たない型、3つの一変数族、1つの二変数族を処理する。
+次は(1,3)の23個のパラメータを持たない型、3つの一変数族、1つの二変数族を処理する。
 smooth商では二元五次式と `coker M=I_Z(3)` の表示を使い、重複を含む長さ5因子Zを保持する。
 一般のblock条件 `κ+β−rankδ=7` と、第一方向の剛性条件
 `rank(dδ)=6−dimEnd(Q2)` を先に課し、余分な拡大変形が残る枝を除く。

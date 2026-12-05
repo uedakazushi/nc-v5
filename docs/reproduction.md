@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.27。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.28。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.28 では `python scripts/check_diagonal_rank_two_blocks.py` で可逆ブロックを含む固定1674表示、一変数228表示、二変数6表示を検査した。
+`python scripts/check_diagonal_large_weights.py` で三次元重みを含む75支持を生成し、非Schurの15支持の構造を照合し、60開軌道の代表と階数を厳密に検証した。
+LuaLaTeX/latexmk は終了コード0で、233頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
 
 v0.27 では `python scripts/check_diagonal_rank_one_blocks.py` で重複重みを持つ階数一 block の全表示を生成した。非零行列式の固定2544表示と一変数165表示について、階数・特殊化・第二方向の剛性を厳密に照合した。
 LuaLaTeX/latexmk は終了コード0で、232頁のPDFとSyncTeXを生成した。最終ログに警告・欠字・はみ出しはない。
