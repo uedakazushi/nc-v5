@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.239。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.240。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.240 の命題 `prop:cross-vw-u-w-square-second-support` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。核・左核への寄与が消える座標を除き、重み別の微分の有理係数行列と核・余核の次元から階数上限を求める。第二方向の接合微分を重み別に検査し、38候補を追加排除して581候補に絞った。
 
 v0.239 の命題 `prop:cross-vw-u-w-square-independent-extensions` は `python scripts/check_cross_vw_u_w_square_rank_strata.py` で再現する。共通の余因子ベクトルで $a_0,b_1$ の微分を評価し、二列の評価行列の二次小行列式を簡約する。1候補を追加排除し、計算上限で保留した280候補を含む619候補を残した。
 

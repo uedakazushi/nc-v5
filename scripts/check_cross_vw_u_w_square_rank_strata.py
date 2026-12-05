@@ -7,12 +7,15 @@ from itertools import product
 from math import comb
 
 import sympy as s
+from sympy.polys.matrices import DomainMatrix
 
 from check_coupled_cross_incidence import normal_forms
 from check_coupled_cross_weight_supports import groebner
-from check_cross_vw_u_square_w_graded import matching_bound
+from check_cross_vw_u_square_w_graded import matching_bound, required_ranks
 from check_cross_vw_u_square_w_ideals import block_minors, projected_kernel_generators, small_ideal
-from check_cross_vw_u_w_square_degree_two import arrow_matrix, graded_layouts, rank_charts
+from check_cross_vw_u_w_square_degree_two import (
+    ARROW_WEIGHTS, arrow_matrix, first_coefficients, graded_layouts, rank_charts,
+)
 
 # Matrix positions and arrow indices of a0, a2, b0, b1, a1 in the extension.
 EXTENSIONS = ((1, 3, 1), (2, 3, 2), (0, 4, 0), (0, 4, 2), (1, 3, 2))
@@ -127,7 +130,69 @@ def independent_extension_pair(blocks, ranks, directions, columns, rows, ring, r
     return False
 
 
-def chart_statuses(blocks, distributions, determinant, directions, columns, rows):
+
+def second_variations(source, target, degrees):
+    """Group the second-net derivative columns by variation weight."""
+    indices = {degree: i for i, degree in enumerate(degrees)}
+    groups = defaultdict(list)
+    first = first_coefficients()
+    for arrow, row, col in product(range(3), range(5), range(5)):
+        degree = target[row] - source[col] - ARROW_WEIGHTS[arrow]
+        groups[degree].append(tuple(
+            (indices[FIRST_SOURCE[j]-source[col]], 5*j+col,
+             indices[FIRST_TARGET[i]-target[row]], 5*i+row, value)
+            for i, j, value in first[arrow]
+        ))
+    return [
+        (rank, groups[degree])
+        for degree, rank in required_ranks(source, target, ARROW_WEIGHTS).items() if rank > 0
+    ]
+
+
+def second_support_possible(blocks, ranks, variations, columns, rows, ring, reduce):
+    """Bound the derivative rank before and after restricting each weight pair."""
+    @lru_cache(None)
+    def projected(block, slot, side):
+        rank = ranks[block]
+        if rank == (len(rows[block]) if side == 0 else len(columns[block])):
+            return False
+        if not rank:
+            return True
+        entries = {key: value for key, value in blocks[block].items() if key[side] != slot}
+        return next(block_minors(entries, rank, ring, reduce), None) is not None
+
+    for required, directions in variations:
+        entries = {}
+        pieces = defaultdict(dict)
+        for index, direction in enumerate(directions):
+            for k, c, l, r, coefficient in direction:
+                if projected(k, c, 1) and projected(l, r, 0):
+                    key = (25*r+c, index)
+                    entries[key] = pieces[k, l][key] = coefficient
+        if matching_bound(entries) < required:
+            return False
+
+        def rank_of(entries):
+            row_indices = {row: i for i, row in enumerate(sorted({row for row, _ in entries}))}
+            data = {(row_indices[row], col): s.QQ(value) for (row, col), value in entries.items()}
+            return DomainMatrix.from_dok(data, (len(row_indices), len(directions)), s.QQ).rank()
+
+        if rank_of(entries) < required:
+            return False
+        capacity = {}
+        offset = 0
+        for (k, l), local in pieces.items():
+            dimension = (len(columns[k])-ranks[k])*(len(rows[l])-ranks[l])
+            size = min(dimension, rank_of(local))
+            active_columns = {column for _, column in local}
+            capacity.update({(i, j): 1 for i in range(offset, offset+size) for j in active_columns})
+            offset += size
+        if matching_bound(capacity) < required:
+            return False
+    return True
+
+
+def chart_statuses(blocks, distributions, determinant, directions, columns, rows, variations):
     bounds = tuple(matching_bound(block) for block in blocks)
     variables = sorted(set().union(*(value.free_symbols for b in blocks for value in b.values())),
                        key=str)
@@ -176,8 +241,14 @@ def chart_statuses(blocks, distributions, determinant, directions, columns, rows
             independent = independent_extension_pair(
                 blocks, ranks, directions, columns, rows, polynomial_ring, reduce,
             )
-            yield {None: "independence deferred", False: "dependent extensions",
-                   True: "remaining"}[independent]
+            if independent is False:
+                yield "dependent extensions"
+            elif not second_support_possible(
+                blocks, ranks, variations, columns, rows, polynomial_ring, reduce,
+            ):
+                yield "second support"
+            else:
+                yield "independence deferred" if independent is None else "remaining"
 
 
 def census(determinant_degree):
@@ -190,6 +261,7 @@ def census(determinant_degree):
                               if FIRST_SOURCE[i]-source[j] == degree) for degree in blocks)
         rows = tuple(tuple(5*i+j for i, j in product(range(5), repeat=2)
                            if FIRST_TARGET[i]-target[j] == degree) for degree in blocks)
+        variations = second_variations(source, target, blocks)
         arrows = [arrow_matrix(source, target, i) for i in range(3)]
         for ranks, _, normal, det in rank_charts(source, target, arrows, determinant_degree):
             charts[sum(ranks)] += 1
@@ -198,7 +270,9 @@ def census(determinant_degree):
             entries = tuple({key: f for key, value in block.items() if (f := value.xreplace(subs))}
                             for block in blocks.values())
             directions = extension_positions(source, target, blocks, (*arrows[:2], normal))
-            outcomes = Counter(chart_statuses(entries, distributions, det, directions, columns, rows))
+            outcomes = Counter(chart_statuses(
+                entries, distributions, det, directions, columns, rows, variations,
+            ))
             statuses.update(outcomes)
             if outcomes["remaining"] or outcomes["independence deferred"]:
                 live_charts[sum(ranks)] += 1
@@ -212,19 +286,22 @@ def main():
             "incidence support": 48, "extension support": 88,
             "determinant": 24, "lower rank": 11,
             "reduced extension support": 14, "cofactor pairings": 10,
-            "independence deferred": 83, "remaining": 45,
+            "second support": 9, "independence deferred": 80,
+            "remaining": 39,
         }, {2: 12, 3: 22, 4: 7}, 22),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "incidence support": 330, "extension support": 514,
             "determinant": 207, "lower rank": 3,
             "reduced extension support": 40, "cofactor pairings": 47,
-            "independence deferred": 189, "remaining": 230,
+            "second support": 25, "independence deferred": 184,
+            "remaining": 210,
         }, {1: 10, 2: 47, 3: 30, 4: 5}, 26),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "incidence support": 176, "extension support": 110,
             "determinant": 90, "reduced extension support": 37,
             "cofactor pairings": 2, "dependent extensions": 1,
-            "independence deferred": 8, "remaining": 64,
+            "second support": 4, "independence deferred": 7,
+            "remaining": 61,
         }, {1: 5, 2: 16, 3: 9, 4: 1}, 6),
     }
     for determinant_degree, reference in sorted(expected.items()):
