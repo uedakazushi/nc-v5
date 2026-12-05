@@ -600,6 +600,7 @@ def census():
                 positions, [rational_terms(f) for f in support_equations],
                 [tuple(map(rational_terms, group)) for group in open_polynomials],
                 exact_point=lambda values: exact_torus_point(positions, values, source, target, first),
+                saturate=True,
             )
             support = compatible_support(positions, nonzero_groups, support_equations,
                                          budget=500, fixed_support=fixed_support)
@@ -630,8 +631,8 @@ if __name__ == "__main__":
         "overlap zero-weight exclusions": 3, "multidegree rank exclusions": 1,
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
-        "support exclusions": 16, "torus support exclusions": 27, "torus support deferred": 31,
-        "remaining first rigidity deferred": 60, "remaining second rigidity deferred": 42,
-        "remaining layouts": 33, "remaining rank distributions": 60,
+        "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
+        "remaining first rigidity deferred": 59, "remaining second rigidity deferred": 42,
+        "remaining layouts": 32, "remaining rank distributions": 59,
     }, counts
     print(dict(counts), flush=True)

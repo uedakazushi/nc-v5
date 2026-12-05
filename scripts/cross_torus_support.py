@@ -2,6 +2,8 @@
 
 from collections import defaultdict
 from fractions import Fraction
+from itertools import product
+from math import prod
 
 import sympy as s
 from sympy.polys.matrices import DomainMatrix
@@ -36,7 +38,7 @@ def specialize(polynomial, zeros, units):
 def laurent_reducer(binomial, width, active=()):
     """Return a reducer and a consistency flag, or defer large integer certificates."""
     if not binomial:
-        return (lambda polynomial: polynomial), True, (() if not active else None)
+        return (lambda polynomial: polynomial), True, (() if not active else None), ()
     vectors = [tuple(a-b for a, b in zip(f[0][0], f[1][0])) for f in binomial]
     ratios = [-f[1][1]/f[0][1] for f in binomial]
     matrix = DomainMatrix([[s.ZZ(v) for v in row] for row in vectors],
@@ -47,14 +49,14 @@ def laurent_reducer(binomial, width, active=()):
     characters = []
     for row in left.to_list():
         if sum(abs(int(power)) for power in row) > 256:
-            return None, None, None
+            return None, None, None, ()
         value = Fraction(1)
         for ratio, power in zip(ratios, row):
             if power:
                 value *= ratio**int(power)
         characters.append(value)
     if any(value != 1 for value in characters[len(pivots):]):
-        return None, False, None
+        return None, False, None, ()
     change = right.to_list()
 
     def normal(polynomial):
@@ -80,7 +82,12 @@ def laurent_reducer(binomial, width, active=()):
             coordinates.append(reduced[0][1])
         else:
             point = tuple(coordinates)
-    return normal, True, point
+    torsion = tuple(
+        ((tuple(pivot if i == j else 0 for j in range(width)), Fraction(1)),
+         ((0,) * width, -characters[i]))
+        for i, pivot in enumerate(pivots) if abs(pivot) > 1
+    )
+    return normal, True, point, torsion
 
 
 def reduce_row(polynomial, pivots):
@@ -97,7 +104,76 @@ def reduce_row(polynomial, pivots):
     return coefficients
 
 
-def torus_test(positions, equations, nonzero_groups, exact_point=None):
+def saturated_obstruction(equations, groups):
+    """Use small affine Gröbner calculations with Laurent invertibility imposed."""
+    equations = tuple(set(f for f in equations if f))
+    if not equations:
+        return False
+
+    def clear_laurent(polynomial):
+        if not polynomial:
+            return ()
+        shift = tuple(map(min, zip(*(powers for powers, _ in polynomial))))
+        return tuple((tuple(a-b for a, b in zip(powers, shift)), coefficient)
+                     for powers, coefficient in polynomial)
+
+    def variables(polynomial):
+        return {i for powers, _ in polynomial for i, power in enumerate(powers) if power}
+
+    equations = [clear_laurent(f) for f in equations]
+    used = sorted(set().union(*(variables(f) for f in equations)))
+    if len(used) > 4 or len(equations) > 16 or any(sum(m) > 6 for f in equations for m, _ in f):
+        return False
+    coordinates = dict(zip(used, s.symbols(f"t:{len(used)}")))
+    inverse, witness = s.symbols("torus_inverse open_inverse")
+    generators = (*coordinates.values(), inverse)
+
+    def expression(polynomial):
+        return sum((s.Rational(c.numerator, c.denominator) *
+                    s.prod(coordinates[i]**power for i, power in enumerate(m) if power)
+                    for m, c in polynomial), s.S.Zero)
+
+    affine = [expression(f) for f in equations]
+    affine.append(inverse*s.prod(coordinates.values()) - 1)
+    basis = s.groebner(affine, *generators, order="grevlex", domain=s.QQ)
+    if list(basis) == [1]:
+        return True
+    families = []
+    for group in groups:
+        cleared = [clear_laurent(f) for f in group]
+        if any(variables(f).difference(used) or any(sum(m) > 6 for m, _ in f) for f in cleared):
+            continue
+        remainders = {basis.reduce(expression(f))[1] for f in cleared}
+        remainders.discard(s.S.Zero)
+        if not remainders:
+            return True
+        if any(f.is_number for f in remainders):
+            continue
+        families.append(tuple(sorted(remainders, key=str)))
+
+    def vanishes(polynomial):
+        remainder = basis.reduce(s.expand(polynomial))[1]
+        return not remainder or list(s.groebner(
+            [*basis, witness*remainder-1], *generators, witness,
+            order="grevlex", domain=s.QQ,
+        )) == [1]
+
+    checked = 0
+    choices = []
+    count = 1
+    for family in sorted(set(families), key=lambda group: (len(group), tuple(map(str, group)))):
+        if len(family) <= 3 and checked + len(family) <= 8:
+            checked += len(family)
+            if all(vanishes(f) for f in family):
+                return True
+        if len(choices) < 3 and count*len(family) <= 8:
+            choices.append(family)
+            count *= len(family)
+    return len(choices) >= 2 and all(vanishes(prod(selection))
+                                     for selection in product(*choices))
+
+
+def torus_test(positions, equations, nonzero_groups, exact_point=None, saturate=False):
     """Construct the necessary torus test for an already connected support."""
     width = len(positions)
 
@@ -110,7 +186,7 @@ def torus_test(positions, equations, nonzero_groups, exact_point=None):
         if len(binary) > 80:
             return None
         active = tuple(i for i in range(width) if not (zeros | units) >> i & 1)
-        normal, consistent, point = laurent_reducer(binary, width, active)
+        normal, consistent, point, torsion = laurent_reducer(binary, width, active)
         if consistent is not True:
             return consistent
         deferred = False
@@ -130,18 +206,23 @@ def torus_test(positions, equations, nonzero_groups, exact_point=None):
                 scale = row[pivot]
                 pivots[pivot] = {term: value/scale for term, value in row.items()}
 
-        def vanishes(polynomial):
-            reduced = normal(specialize(polynomial, zeros, units))
-            return reduced is not None and not reduce_row(reduced, pivots)
-
+        groups = []
         for group in nonzero_groups:
-            if all(vanishes(f) for f in group):
+            reduced = [normal(specialize(f, zeros, units)) for f in group]
+            rows = [None if f is None else tuple(reduce_row(f, pivots).items()) for f in reduced]
+            if all(row == () for row in rows):
                 return False
+            if all(row is not None for row in rows):
+                groups.append(rows)
         if exact_point is not None and point is not None:
             coordinates = dict(zip(active, point))
             values = tuple(coordinates.get(i, Fraction(int(bool(units >> i & 1))))
                            for i in range(width))
             return exact_point(values)
+        if saturate and saturated_obstruction(
+            [*torsion, *(tuple(row.items()) for row in pivots.values())], groups,
+        ):
+            return False
         return None if deferred else True
 
     return check
