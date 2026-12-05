@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.8。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.9。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -85,7 +85,14 @@ SをGrassmannianの点として保持した軌道次元24と、Nの商基底を�
 `(k1−5,0,0,k2−3,0,k3−5)`（順序 `(1,0),(2,0),(3,0),(2,1),(3,1),(3,2)`）。
 従って二次性で自動的に消滅する。両剛性も課した後で残るのは
 `(1,1),(2,2),(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)` の8cornerである。
-その自動性・相互独立性・全Serre反復への伝播は未証明。
+さらに四対角のExt0/1は全て自動消滅し、Ext2は四次の関係配置X,Y,Zの分配欠損
+`Δ_i=(Y∩(X+Z))/((Y∩X)+(Y∩Z))` に同型となる。
+四次商次元は `(23,83,183,23)+(δ0,δ1,δ2,δ3)`、両端は `δ0=26−rankΨ_M, δ3=26−rankΨ_N`。
+従って内部対角には四次商次元83/183の二条件だけが残る。
+六つの上三角cornerは内部次数5,6,7の周期境界を横切るKoszul複体であり、
+全cornerのExt3は `A^(2)_{a,b+4}` に一致する。
+二次性と両剛性からの残余条件の自動性・相互独立性・全反復への伝播は未証明。
+主稿 `lem:cut-koszul-serre-corners`、`prop:diagonal-serre-distributivity` に直接証明がある。
 `check_serre_corners.py` は両Schur微分、EndのK4内での実際の像、両末端と下三角を検証する。
 非AS境界w_badではfirst gate=(49,9)、second=(45,20)、四次overlap=(1,1,1,5)である。
 
@@ -156,13 +163,38 @@ hはrank≤3への因子的退化を記録し、u,vの基点は別に保持す�
 もう一つの試験例M_cycは、z0(E01−E10)+z1(E12−E21+E34−E43)+z2(E23−E32+E40−E04)。
 核u=(z1²,z2²,z0z1,z1z2,z0z2)、adj=uuᵗ、Θのrank49、四次minor係数rank12。
 [1:0:0]でrank2となるため、(2,2,0)のSchur netでも古典型ではない。
-両例のAS completionは未判定。M_dropには追加制約がある：rankΦ=18ならr=rankN2は2,3,4。
+M_cycのAS completionは全不存在を証明済みで、M_dropは未判定である。
+M_dropには追加制約がある：rankΦ=18ならr=rankN2は2,3,4。
 NがSchurでdetN≠0ならKoszul flatteningのrank≥11からr=4も除かれる。
 従って第二det五次曲線は[0:0:1]に重複度≥2を持ち、滑らかな第二detを持つcompletionはない。
 `prop:rank-drop-completion-singularity` が証明、`check_first_net_stability.py` が
 block恒等式・正規化後のrank=10+rank[A,B]の普遍多項式恒等式を検算する。
-特異な非零detNとdetN恒等零・generic rank4の二枝が次の対象となる。
+剛性も課すと `prop:mdrop-rigid-determinant-four-types` により非零detNは
+`c(z0+i z1)^a(z0−i z1)^(5−a)`、a=1,2,3,4に限られる。
+N0=IにするとN2はrank2/3の冪零行列で、Jordan型は(3,1,1),(2,2,1),(4,1),(3,2)。
+この有限な非零det枝とdetN恒等零・generic rank4の枝が次の対象となる。
 この五型とdet≠0の純層に対し、有限候補被覆の存在・次数・退化を求める。
+
+scalar商 `Q=ell I2` の線型核型は第一netとして二軌道に分類できる
+（`prop:scalar-quotient-two-orbits`）。`Ext1(Pell,K3)=P2/ell P1` は二変数二次式の空間であり、
+拡大 `e:C²→Ext1` がrank2であることとSchur性が同値。
+GL2商で二次式のpencilとなり、基点なしの `⟨z0²,z1²⟩` と
+共通因子を持つ `⟨z0²,z0z1⟩` が二軌道を尽くす。M_dropは前者である。
+これは商のdetが二重直線となる全場合の分類ではなく、Jordan商は別に残る。
+
+M_cycにはより強いcompletionの必要条件がある
+（`prop:cycle-rigid-completion-singular-net`）。rigid Schur completionの第二detは恒等零である。
+明示した第一netのstabilizerの微分をΨの核に入れ、`kerΨ=imΘ` から第二netへ持ち上げる。
+非零detなら二つのGa方向が `detN=c z0^5` を強制する。
+N0をIにすると残る対角方向から `[T,N1]=N1, [T,N2]=N2` となり、
+共通topからsocleへのrank1写像が非scalar Endを与えてSchur性に反する。
+detN恒等零・一般rank4の枝も、`thm:cycle-no-rigid-completion` により全排除できる。
+五つのstabilizer導分がprimitive kernel成分spanと一次syzygy行空間を保つ。
+転置で右核次数1または(2,2)へ還元し、一次核はscalar商二候補とJordan商一候補、
+二次核は不変単項式空間・syzygy超平面から一候補に絞る。
+最終四候補のΦ階数は18,19,20,22、唯一18の候補もΨ=20で剛性を失う。
+従ってM_cycはrigid Schur/AS completionを持たない。
+全候補を尽くす証明は本文に、有限な作用表・階数の証明書は `check_cycle_completion.py` に置く。
 
 ### GITの全分類へ向かう認識と残る障害
 
@@ -377,6 +409,26 @@ w_badの全項の重みが9となり、不安定性の証明書を与える。
 各因子diag(t,t^{-1})はwをt²wへ送る。二次関係yy=0,xy−yx=0だけではxxxxを殺せず、やはり二次ではない。
 V5型の不安定AS境界を排除するには、全巡回の二次性とKoszul完全性を保った候補を扱う必要がある。
 
+### 全二次Frobenius条件を満たす非Koszul例
+
+`prop:quadratic-frobenius-nonkoszul-boundary` の例は、M_cycを第一netとし、
+二次式列 `(z0²,z0z1,z0z2,z1²,z2²)` の明示した線型syzygy行列Pの**転置**を第二netに取る。
+Pを転置せずに使うと支持を失うので、再現入力は
+`scripts/check_quadratic_boundary.py` の `quadratic_boundary_pair()` を正本とする。
+rankΦ18、一因子rank(5,3,5,7)、隣接rank(5,10,5,10)、
+全巡回の次数3/4/5が `(7,5,3,5)/(1,1,1,1)/(0,0,0,0)` となる。
+従って四周期foldの次元78・次数別次元(4,20,30,20,4)の二次Frobenius代数を与える。
+
+両gateは first=(49,15), second=(49,20) で、二次性からの両brickと整合するが剛性は失う。
+第一Serreのrankは `(179,1410,1532)`、Ext総次元は `(0,19,288,1366)`。
+Ext1は(0,3)にだけ19次元、対角Ext2は `(11,0,0,6)` である。
+非Koszul性はこの有限な非消滅と本文のKoszul双対・AS認識定理から従う。
+二次Frobenius性だけの十分性は否定されたが、両剛性またはU1を加えた十分性は未解決。
+この一候補の計算と、stabilizerを使う全候補分類によるM_cycの全AS completion不存在は別の論証である。
+QQの明示入力と別のQQ(i)表示で全16cornerの結果が一致し、
+候補analyzerの `--demo quadratic-boundary --first-serre` でも照合している。
+証明と係数は主稿へ集約し、ここには判定上の要点だけを保持する。
+
 ## 6. 曲面からのambient構成：形式的な解決と代数化への入力
 
 証明の正本は主稿の `surface_ambient.tex`、`surface_poisson.tex`、`surface_quantization.tex`、`surface_section_ring.tex`。
@@ -528,7 +580,8 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 1. **全第一netの有限候補被覆を具体化する。** det≠0の純層とdet=0・一般rank4の五次数型を調べる。
    一般rank≤3と(1,1)は排除済み。既知の古典一定rank4型と非零Jordanian型を先に確定し、
    各残余層でrank18 incidenceと両方向rank49/26を解いて候補の存在・個数・退化を求める。
-   線型核型は3+2 blockと商のconicから始め、M_dropとM_cycのAS completionを試験問題にする。
+   線型核型は3+2 blockと商のconicから始め、scalar商の二軌道のcompletionを解く。
+   M_cycの全排除は完了しており、primitive kernelとstabilizerの手法を他の残余netへ適用する。
    被覆の層別化の存在定理を、実際の層と次数の列挙で置き換えることが第一目標である。
    有理数の候補R,Sは `scripts/analyze_candidate.py` に渡し、
    支持、巡回次数3–5の二次性と第一Serre条件を必要な範囲で厳密に確認する。
@@ -538,7 +591,9 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
    各固定fiberには有限停止段m(R)が存在するが、一様・実効的上界は未証明である。
    最初の全双対Koszul複体は階数(179,1429,1801)、最終cokernel1097を要求する。
    両末端cornerは1→25→50→49で、Ext¹=End_C(L)/C、Ext²=Ext_C¹(L,L)である。
-   二次性で下三角6cornerを除き、両剛性で両端2cornerを処理した後の8cornerを具体化する。
+   二次性で下三角6cornerを除き、両剛性で両端2cornerを処理した後、
+   四次商次元83/183の二条件と上三角6cornerを解く。
+   二次性だけでは足りないことは78次元の明示非Koszul例で確定している。
    古典・Jordanian第一関係ではrank1/24/26がASかつNoetherian性と同値
    （`cor:two-net-finite-serre-recognition`）だが、一般Rでは必要条件として使う。
    `Π4(B)` のNoetherian性は別条件であり、78次元双対は `Triv4(B!)`。
@@ -553,8 +608,9 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
    代表がASなら全fiberの認識へ進めるが、全ASの半安定性と閉軌道へのAS特殊化は未証明。
    不変式生成元は未計算で次数は105の倍数である。具体的な一径数群による古典点への退化も
    十分条件の実用的な入口として保つ。全ASが古典商fiberに属するとは仮定しない。
-4. **未処理の境界と完全性。** 不安定境界の既知w_badは二次性を失うため、
-   全巡回二次性・Koszul完全性を保つ境界を別に扱う。
+4. **未処理の境界と完全性。** 古典第一netのw_badは二次性を失い、
+   M_cycの新しい有理pairは二次性を保ちながらKoszul性を失う。
+   両剛性やU1を満たす境界の分類は別に扱う。
    もし別の不安定AS点があれば、その第一関係は古典型でもJordanian型でもない。
    古典点を通らない成分と、残るrank4の基点・因子退化を覆う必要がある。
    Wronskiの次数42と六重根の局所長5,9,5を全量子化空間の被覆次数やnullconeのscheme重複度としない。

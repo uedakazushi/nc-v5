@@ -283,20 +283,236 @@ Frobenius pairing がそれらの転置を反対側の contraction に移すこ�
 全二次性を仮定した場合は $k_i=\dim V_{i+3}$ となる．
 \end{proof}
 
-\begin{corollary}[第一 Serre 判定に残る八 corner]
+\subsection{周期境界を横切る複体と四次の分配欠損}
+
+本小節では $(R,S)\in\mathcal I^{\mathrm{quad}}$ とし，
+四つの関係空間からなる二次 $\mathbb Z$-代数を
+\[
+ A^{(2)}=T(V)/(R_i)
+\]
+と書く．これは $D(w)^!$ であるが，Koszul 性も AS 性もまだ仮定しない．
+$K_i^{(0)}=\mathbb C$，$K_i^{(1)}=V_i$ と置く．
+
+\begin{lemma}[一度だけ周期境界を横切る Koszul 複体]
+\label{lem:cut-koszul-serre-corners}
+第一 Serre 複体の $(a,b)$ corner の第 $p$ 項は，Frobenius pairing により
+\begin{equation}\label{eq:cut-koszul-serre-corners}
+ C^p_{ab}\simeq
+ \bigoplus_{\substack{0\leq i\leq j\leq3\\j-i=p\\a\leq j,\ i\leq b}}
+ A^{(2)}_{a,j}\otimes K_j^{(4-p)}
+       \otimes A^{(2)}_{i+4,b+4}
+ \qquad(0\leq p\leq3)
+\end{equation}
+と表示できる．微分は中央の overlap の左右端を隣の因子へ移す
+Koszul 微分である．全ての項の内部次数は $4+b-a$ であり，中央の因子だけが
+頂点三から頂点四への矢を含む．最後の cokernel は
+\begin{equation}\label{eq:first-serre-last-cokernel}
+ \Ext_B^3(I_a,E_b)\simeq A^{(2)}_{a,b+4}
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+双対 Koszul 複体の項は
+\[
+ \bigoplus_{j-i=p}B_{a,j}\otimes (K_i^{(p)})^*
+                    \otimes B_{i,b}
+\]
+である．有限 Frobenius pairing は
+$(K_i^{(p)})^*\simeq K_j^{(4-p)}$ を与える．
+最初と最後の因子は，周期を横切らない長さ三以下の区間なので，
+それぞれ $A^{(2)}_{a,j}$ と $A^{(2)}_{i+4,b+4}$ に等しい．
+Frobenius pairing は関係の包含の転置を反対側の包含へ移すため，
+通常の交代符号を合わせると表示した微分を得る．
+次数の和は
+$(j-a)+(4-p)+(b-i)=4+b-a$ である．
+
+最後の項は
+$A^{(2)}_{a,3}\otimes V_3\otimes A^{(2)}_{4,b+4}$ である．
+周期を横切らない二次関係は既に左右の因子で割っている．
+残る関係は中央の矢に隣接する $R_2,R_3$ の挿入であり，
+これはちょうど $C^2_{ab}\to C^3_{ab}$ の像である．
+従って cokernel は $A^{(2)}_{a,b+4}$ となる．
+\end{proof}
+
+対角 corner の内部次数は四である．この場合，追加の条件を
+三つの部分空間の交差と和だけで記述できる．
+添字を四周期で読み，
+\begin{align*}
+ F_i&=V_i\otimes V_{i+1}\otimes V_{i+2}\otimes V_{i+3},\\
+ X_i&=R_i\otimes V_{i+2}\otimes V_{i+3},\\
+ Y_i&=V_i\otimes R_{i+1}\otimes V_{i+3},\\
+ Z_i&=V_i\otimes V_{i+1}\otimes R_{i+2}
+\end{align*}
+と置く．四次の分配欠損を
+\begin{equation}\label{eq:quartic-distributivity-defect}
+ \Delta_i=
+ \frac{Y_i\cap(X_i+Z_i)}
+      {(Y_i\cap X_i)+(Y_i\cap Z_i)},\qquad
+ \delta_i=\dim\Delta_i
+\end{equation}
+と定める．分配欠損という名称は，この商が零となることが，表示した
+交差に対して和との分配法則が成立することを意味するためである．
+
+\begin{proposition}[四つの対角 corner の四次判定]
+\label{prop:diagonal-serre-distributivity}
+$\mathcal I^{\mathrm{quad}}$ 上では，全ての $i=0,1,2,3$ について
+\begin{align*}
+ \Hom_B(I_i,E_i)&=\Ext_B^1(I_i,E_i)=0,\\
+ \Ext_B^2(I_i,E_i)&\simeq\Delta_i,\\
+ \dim A^{(2)}_{i,i+4}&=h_i+\delta_i,
+ \qquad(h_0,h_1,h_2,h_3)=(23,83,183,23).
+\end{align*}
+特に両端では
+\begin{equation}\label{eq:quartic-defect-rigidity}
+ \delta_0=26-\operatorname{rank}\Psi_M,\qquad
+ \delta_3=26-\operatorname{rank}\Psi_N.
+\end{equation}
+内部の対角二 corner では，次数零と一の消滅を追加検査する必要はなく，
+それぞれ $\delta_1=0$ と $\delta_2=0$ だけが残る．
+\end{proposition}
+\begin{proof}
+固定した $i$ に対して $X=X_i,Y=Y_i,Z=Z_i,F=F_i$ と略記し，
+$J=X\cap Z$，$T=X\cap Y\cap Z$ と置く．
+両端の二次関係は互いに異なる二因子に置かれるので
+\[
+ J=R_i\otimes R_{i+2}.
+\]
+隣接二つの交差は
+$X\cap Y=K_i^{(3)}\otimes V_{i+3}$，
+$Y\cap Z=V_i\otimes K_{i+1}^{(3)}$ である．
+また $T=K_i^{(4)}=\mathbb Cw_i$ となる．
+ここで $w_i$ は $w$ の巡回的な並べ替えである．
+三次 overlap が実際の contraction と等しいこと，および四次 overlap の次元が一であることに，
+二次 Frobenius 条件を用いている．
+
+式~\eqref{eq:cut-koszul-serre-corners} から，各対角複体は次の形となる：
+\[
+\begin{array}{c|cccc}
+ i&C^0&C^1&C^2&C^3\\\hline
+ 0&T&Y\cap Z&Z/J&F/(X+Y)\\
+ 1&T&(X\cap Y)\oplus(Y\cap Z)&Y\oplus(Z/J)&F/X\\
+ 2&T&(X\cap Y)\oplus(Y\cap Z)&(X/J)\oplus Y&F/Z\\
+ 3&T&X\cap Y&X/J&F/(Y+Z).
+\end{array}
+\]
+この表の $X,Y,Z$ は各行の $i$ に従って取り直す．
+全ての矢は包含と商写像，またはその交代和である．
+例えば $i=1$ の三つの微分は
+\[
+ t\longmapsto(t,t),\qquad
+ (u,v)\longmapsto(u-v,[v]),\qquad
+ (y,[z])\longmapsto[y+z]
+\]
+である．最初の矢は単射であり，次の矢の核は
+$u=v\in X\cap Y\cap Z=T$ だから，次数零と一の cohomology は零となる．
+最後の矢の核は，第一成分 $y$ を取ることにより
+$Y\cap(X+Z)$ と同型になる．実際，$y+z\in X$ を満たす $z\in Z$ は
+$J$ を法として一意である．前の微分の像は
+$(Y\cap X)+(Y\cap Z)$ に対応するので，次数二の cohomology は $\Delta_i$ である．
+$i=2$ では $X$ と $Z$ を入れ替えれば同じ証明になる．
+
+$i=0$ では，二番目の矢の核は
+$(Y\cap Z)\cap J=T$ であり，次数二の商は
+\[
+ \frac{Z\cap(X+Y)}{(Z\cap X)+(Z\cap Y)}
+\]
+である．$z=x+y$ と書いて $y$ の類を取ると，この商から $\Delta_i$ への同型を得る．
+分解の変更は $X\cap Y$，分子の代表元の変更は
+$(Y\cap X)+(Y\cap Z)$ にしか影響しないので，この写像は well-defined である．
+$i=3$ も同様である．従って四つの対角で主張した消滅と同定が成立する．
+
+最後の cokernel は $F/(X+Y+Z)=A^{(2)}_{i,i+4}$ である．
+三つの部分空間について
+\begin{align*}
+ \dim(X+Y+Z)
+ ={}&\dim X+\dim Y+\dim Z\\
+ &-\dim(X\cap Y)-\dim(X\cap Z)-\dim(Y\cap Z)
+   +\dim T-\delta_i
+\end{align*}
+となる．ここで分配欠損の符号は負である．
+従って商の次元では $+\delta_i$ が現れる．
+具体的には全ての $F_i$ の次元は $525$ であり，
+\[
+\begin{array}{c|rrrr}
+ i&0&1&2&3\\\hline
+ \dim X+\dim Y+\dim Z&600&575&400&675\\
+ \dim(X\cap Y)+\dim(X\cap Z)+\dim(Y\cap Z)&99&134&59&174\\
+ \dim T&1&1&1&1
+\end{array}
+\]
+を代入すると，表示した $h_i$ を得る．
+両端の式~\eqref{eq:quartic-defect-rigidity} は
+系~\ref{cor:two-sided-rigidity-gates} と上の $\Ext^2$ の同定から従う．
+\end{proof}
+
+この命題は，二次 Frobenius 条件から $\delta_i=0$ が従うとは述べていない．
+命題~\ref{prop:quadratic-frobenius-nonkoszul-boundary} の例では
+$(\delta_0,\delta_1,\delta_2,\delta_3)=(11,0,0,6)$ となる．
+また，上三角 corner の内部次数は五，六，七であるため，
+その cohomology を四次の分配欠損だけで置き換えることは，ここでは行っていない．
+一般の corner では
+\[
+ \dim A^{(2)}_{a,b+4}
+ =-\,\chi(C^\bullet_{ab})
+   +\dim\Ext_B^0(I_a,E_b)-\dim\Ext_B^1(I_a,E_b)
+   +\dim\Ext_B^2(I_a,E_b)
+\]
+であり，Hilbert 次元だけでは異なる cohomology 次数の相殺を排除できない．
+実際，上の例の $(0,3)$ corner は $\dim\Ext_B^1(I_0,E_3)=19$ を持つ．
+
+\begin{lemma}[五次の上隣接 corner の次数零消滅]
+\label{lem:adjacent-upper-serre-hom-vanishes}
+$\mathcal I^{\mathrm{quad}}$ 上では
+\[
+ \Hom_B(I_a,E_{a+1})=0\qquad(a=0,1,2)
+\]
+である．この結論は両方向の剛性を仮定しない．
+\end{lemma}
+\begin{proof}
+式~\eqref{eq:cut-koszul-serre-corners} の次数零の項は
+\[
+ C^0_{a,a+1}
+   =(K_a^{(4)}\otimes V_{a+4})
+       \oplus(V_a\otimes K_{a+1}^{(4)})
+\]
+である．次数一の項には，商を取らない直和因子
+$V_a\otimes K_{a+1}^{(3)}\otimes V_{a+4}$ がある．
+この因子への微分は二つの包含の差である．従ってその核は
+\[
+ (K_a^{(4)}\otimes V_{a+4})
+       \cap(V_a\otimes K_{a+1}^{(4)})
+ =K_a^{(5)}
+\]
+と同型になる．二次 Frobenius 条件では五次成分が零なので，
+この交差は零である．微分の一つの直和成分への射影が既に単射であるため，
+$C^0_{a,a+1}\to C^1_{a,a+1}$ も単射である．
+\end{proof}
+
+\begin{corollary}[二つの四次条件と上三角六 corner]
 \label{cor:first-serre-eight-corners}
 $\mathcal I^{\mathrm{quad}}$ 上で両剛性条件
 $\operatorname{rank}\Psi_M=\operatorname{rank}\Psi_N=26$ を課す．
-このとき $U_1$ に属するための必要十分条件は，
+このとき $U_1$ に属するための必要十分条件は，四次条件
 \[
- (a,b)=(1,1),(2,2),(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)
+ \delta_1=\delta_2=0,
+ \quad\text{すなわち}\quad
+ \dim A^{(2)}_{1,5}=83,\qquad \dim A^{(2)}_{2,6}=183
 \]
-の八 corner において，$\Ext_B^p(I_a,E_b)=0$ for $p=0,1,2$ が成り立つことである．
+と，
+\[
+ (a,b)=(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)
+\]
+の六 corner における $\Ext_B^p(I_a,E_b)=0$ for $p=0,1,2$ である．
 \end{corollary}
 \begin{proof}
-十六 corner のうち下三角六つは前命題，両端二つは
-系~\ref{cor:two-sided-rigidity-gates} で処理される．残りが表示の八つである．
+十六 corner のうち下三角六つは命題~\ref{prop:lower-serre-corners-cubic}，
+両端二つは系~\ref{cor:two-sided-rigidity-gates} で処理される．
+残る八つのうち対角二つには命題~\ref{prop:diagonal-serre-distributivity} を用いる．
 \end{proof}
+
+なお，上三角のうち $(0,1),(1,2),(2,3)$ では
+補題~\ref{lem:adjacent-upper-serre-hom-vanishes} により $p=0$ の検査を省ける．
+この補題は，これらの corner の $\Ext^1$ または $\Ext^2$ の自動消滅を主張しない．
 
 この分解は，八つの条件が互いに独立であることを主張しない．
 それらが二次性と両剛性から従うかは未解決である．
@@ -307,9 +523,12 @@ $T$ が tilting bimodule であることや候補数の有限性だけから，�
 消滅または有効な停止段数を結論しない．
 
 \texttt{scripts/check\_serre\_corners.py} は古典，Jordanian，独立な有理基底変換，
-既知の非二次境界について，上の同定を有理数上で照合する．
+既知の非二次境界と二次非 Koszul 境界について，上の同定を有理数上で照合する．
 四次交差への自己準同型の像，両方向の Schur 微分と転置した二 net の比較，
 両端および下三角の八 corner の微分を別々に構成する．
-境界では両方向の階数が $(49,9)$ と $(45,20)$，巡回四次元数が
+二次 Frobenius の例では，内部の対角二 corner も加え，
+四つの始点で三つの関係配置の和から直接求めた四次商の次元と，対角 $\Ext^2$，
+分配欠損の三者が一致することを確認する．
+非二次境界では両方向の階数が $(49,9)$ と $(45,20)$，巡回四次元数が
 $(1,1,1,5)$ となり，二次性と両剛性の双方が失われる．
 この境界を，二次性と両剛性を満たす非 AS 例として扱わない．

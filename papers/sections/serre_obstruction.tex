@@ -7,8 +7,10 @@
 この条件で認識される部分には，Jordanian 成分外の実際の複素 AS 点も存在する．
 他方，古典第一関係を保つ明示的な退化により，有限 incidence の支持条件を
 すべて満たしても AS 性を失うことを示す．この反例は二次性の条件で既に排除される．
-従って，二次 Frobenius 代数の Koszul 性や，最初の Serre 判定の十分性についての
-反例とは区別する．以下の帰結の新規性は未確認である．
+さらに，$M_{\mathrm{cyc}}$ を第一関係とする別の有理数例は，全巡回の二次
+Frobenius 条件を満たすにもかかわらず，最初の Serre 条件を失う．従って
+七十八次元の二次 Frobenius 代数の中に非 Koszul 点が実在する．後者も
+最初の Serre 判定の十分性に対する反例ではない．以下の帰結の新規性は未確認である．
 
 \subsection{末端 corner と二つの第一関係の有限認識}
 
@@ -382,3 +384,113 @@ $\operatorname{PGL}_5$ 軌道は $24$ 次元であり，この境界点では
 endomorphism 空間の次元が $5$ なので軌道次元は $20$ となる．
 一方，$w_{\mathrm{bad}}$ は既に二次性を失っているため，
 全巡回の二次 Frobenius 条件を加えた後にも非 Koszul 点が残ることは，この例からは結論しない．
+
+\subsection{二次 Frobenius 条件を通過する非 Koszul 点}
+
+前の境界例では破れていた二次性を保つ，別の明示例を与える．
+例~\ref{ex:cycle-rank-four-net} の第一 net を
+$M(z)=M_{\mathrm{cyc}}(z)=\sum_{j=0}^2z_jM_j$ とし，第二 net を
+\begin{equation}\label{eq:quadratic-nonkoszul-second-net}
+ N(z)=\sum_{j=0}^2z_jN_j=
+ \begin{pmatrix}
+ z_1&z_2&0&0&0\\
+ -z_0&0&z_1&z_2&0\\
+ 0&-z_0&0&-z_1&z_2\\
+ 0&0&-z_0&0&0\\
+ 0&0&0&0&-z_0
+ \end{pmatrix}
+\end{equation}
+とする．全ての係数は有理数である．道順の基底で
+$R_{3a+j,b}=(M_j)_{ab}$ と置き，
+$S=\ker(N_0\ N_1\ N_2)\subset\mathbb Q^3\otimes\mathbb Q^5$ とする．
+
+\begin{proposition}[二次性と Koszul 性を分離する境界]
+\label{prop:quadratic-frobenius-nonkoszul-boundary}
+上の pair $(R,S)$ は $\mathcal I^{\mathrm{quad}}$ に属するが，
+$\mathcal I^{\mathrm{AS}}$ には属さない．より具体的には，
+$\Phi=\sum_jM_j\otimes N_j$ の階数は $18$ であり，
+対応する $w=w_{R,S}$ の一因子階数と隣接二因子階数はそれぞれ
+\[
+ (5,3,5,7),\qquad (5,10,5,10)
+\]
+となる．二次近似の全巡回の次元は
+\begin{equation}\label{eq:quadratic-boundary-cyclic-dimensions}
+ \begin{array}{c|cccc}
+ d&\dim D^{(2)}(w)_{0,d}&\dim D^{(2)}(w)_{1,1+d}
+   &\dim D^{(2)}(w)_{2,2+d}&\dim D^{(2)}(w)_{3,3+d}\\\hline
+ 3&7&5&3&5\\
+ 4&1&1&1&1\\
+ 5&0&0&0&0
+ \end{array}
+\end{equation}
+である．従って $D(w)$ の四周期の折り畳みは，次数別次元
+$(4,20,30,20,4)$ を持つ七十八次元の二次 Frobenius 代数である．
+
+両 net の Schur 方程式と相対変形方程式の階数は
+\begin{equation}\label{eq:quadratic-boundary-bilateral-ranks}
+ (\operatorname{rank}\Theta_M,\operatorname{rank}\Psi_M)=(49,15),
+ \qquad
+ (\operatorname{rank}\Theta_N,\operatorname{rank}\Psi_N)=(49,20).
+\end{equation}
+特に両 net は brick であるが，いずれの相対剛性条件も満たさない．
+最初の双対 Koszul 複体の三つの微分の階数と全 cohomology 次元は
+\begin{align}
+ &(179,1410,1532),\label{eq:quadratic-boundary-serre-ranks}\\
+ &\bigl(\dim\Ext^p_B(\mathbb D B,B)\bigr)_{p=0}^3
+   =(0,19,288,1366).\label{eq:quadratic-boundary-serre-ext}
+\end{align}
+従って $D(w)$ および higher zigzag 代数 $Z_B$ は Koszul でない．
+\end{proposition}
+\begin{proof}
+以下は有理数上の有限行列計算を伴う証明であり，入力から全行列を生成する
+\nolinkurl{scripts/check_quadratic_boundary.py} によって再現できる．
+同コードの \nolinkurl{quadratic_boundary_pair()} は，上記の $R$ と $S$ の
+基底行列を一意に指定した行順の消去で返す．$R,S$ の階数は $5,10$ であり，
+$\Phi$ の階数は $18$ である．$\ker\Phi$ の基底行列を $Q$ とすると
+\[
+ (R\otimes I_5)Q:\mathbb Q^7\longrightarrow
+          \mathbb Q^5\otimes\mathbb Q^3\otimes\mathbb Q^5
+\]
+が $w$ を与える．この行列の reshape による各 flattening の階数は表示の通りで，
+最初の二つの像は入力の $R,S$ に一致する．これで全ての incidence 条件が従う．
+
+隣接二因子の像を $T_i^{(2)}$ とし，帰納的に
+\[
+ T_i^{(d+1)}=
+ (T_i^{(d)}\otimes V_{i+d})\cap(V_i\otimes T_{i+1}^{(d)})
+\]
+を包含行列の核から計算する．その次元は
+$\dim D^{(2)}(w)_{i,i+d+1}$ に等しい．次数 $3,4,5$ について全ての
+始点で消去を実行すると，表~\eqref{eq:quadratic-boundary-cyclic-dimensions} を得る．
+命題~\ref{prop:quadratic-finite-test} により $D(w)$ は二次であり，
+命題~\ref{prop:v5-zigzag-identification} が折り畳みの次数別次元を与える．
+
+次に $YN_j-N_jX$ と $YM_j-M_jX$ の各 $75\times50$ 方程式行列，および
+$\ker\Phi\to\operatorname{coker}\Phi$ を与える各 $49\times75$ 変形行列を
+生成すると，その有理数上の階数は式~\eqref{eq:quadratic-boundary-bilateral-ranks}
+となる．従って系~\ref{cor:two-sided-rigidity-gates} に反しており，
+この pair は AS ではない．末端 corner の公式では，相対変形空間の次元は
+それぞれ $26-15=11$ と $26-20=6$ である．
+
+独立に，全十六 corner の双対 Koszul 複体を構成して $d^{p+1}d^p=0$ を
+厳密に確認し，階数を求めると式~\eqref{eq:quadratic-boundary-serre-ranks} となる．
+項の全次元 $(179,1608,3230,2898)$ から
+式~\eqref{eq:quadratic-boundary-serre-ext} が従う．特に $\Ext^1$ は
+$(0,3)$ corner の十九次元部分だけであり，二次性だけでは $\Ext^1$ の
+消滅も強制されない．計算は有理数上の消去を用い，有限体の階数を用いる箇所では
+それが与える下界と厳密な複体の恒等式が一致するときに限り階数を確定する．
+一致しない箇所は有理数上の消去へ戻す．数値近似や無作為な標本抽出ではない．
+
+$D(w)$ が Koszul ならば命題~\ref{prop:tensor-reduction} によりその双対は
+標準型 AS となるが，これは上の有限な Serre 障害に反する．
+$Z_B$ との同定から，こちらも Koszul でない．
+\end{proof}
+
+従って $\mathcal I^{\mathrm{AS}}\subsetneq\mathcal I^{\mathrm{quad}}$ であり，
+全巡回の二次 Frobenius 条件と両 net の brick 性を満たす locus でも，
+Koszul 性は追加の条件である．この例は $U_1$ 自体に属さないため，
+二次性に両剛性や $U_1$ を加えた条件の十分性は未解決のままである．
+この一つの completion の計算だけでは，全 fiber の AS completion を排除できない．
+その全不存在は，別途，定理~\ref{thm:cycle-no-rigid-completion} の
+剛性と不変部分空間による全候補分類から従う．上の証明を支えるのは再現可能な厳密計算であり，
+形式証明器による検証や，この例の新規性の確定は行っていない．

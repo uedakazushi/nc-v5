@@ -1,6 +1,6 @@
 # nc-v5：文献と適用範囲
 
-2026-12-05 / v0.8。一次資料の確認日：2026-12-05。
+2026-12-05 / v0.9。一次資料の確認日：2026-12-05。
 
 本ノートは書誌、参照箇所、適用条件、実際の確認範囲を管理する。証明は `papers/nc-v5.tex` とその分割原稿、研究の優先順位は `00_research_plan.md` を正本とする。「本文確認済み」は使用する定理の記述と仮定を確認したことを意味し、原典の全証明を独立に再証明したことや形式証明器による検証を意味しない。
 
@@ -264,6 +264,10 @@ M. D. Atkinson, *Primitive spaces of matrices of bounded rank. II*, 同誌 **34*
 
 `prop:linear-kernel-net-block` と `cor:first-net-five-kernel-types` は線型kernelのKoszul syzygyによる直接証明。a=1なら3+2 blockとなり、hはquotient conicを割る。a=b=1なら定数shearで直和に分裂するためbrickではない。`prop:rank-drop-completion-singularity` はM_dropの特定のblockとKoszul flattening rank=10+rank[A,B]から、NがSchurでdetN≠0のcompletionの第二五次曲線に指定点で重複度≥2を強制する。一般のAS completion不存在を意味しない。
 
+`prop:scalar-quotient-two-orbits` は、商Q=ell I2の拡大を二変数二次式のpencilに同定する直接証明で、この枝のSchur第一netを二軌道に分類する。`prop:mdrop-rigid-determinant-four-types` はM_dropの明示stabilizerと相対剛性の微分から、非零detNを二直線の四重複度型へ絞る。いずれも既存文献から全completion分類を引用したものではない。
+
+`thm:cycle-no-rigid-completion` は具体的な基点付き交代net M_cycの全rigid Schur/AS completionを排除する。非零detの排除、不変primitive kernel、一次syzygy、六次元拡大空間の作用表により全候補を四つに尽くし、厳密な階数計算で除く。一般の基点付き(2,2)型全体の排除ではなく、この軌道の定理である。`check_cycle_completion.py` に有限恒等式を収録する。この具体的境界定理と二軌道分類の新規性は未確認。
+
 `serre_corner_reduction.tex` の四次overlapとnet自己準同型、両末端の自己Ext、下三角六cornerの三次欠損は、有限Frobenius pairingとKoszul複体による本文の直接比較である。個々の標本の階数だけから一般命題を推定していない。以上の具体的適用と境界排除の新規性は未確認である。
 
 従って一般の net の大域的な同型類では、determinant が線束を忘れる。AS locus に制限した場合にどの情報が残るかは別途証明を要する。今回の determinant 微分の同型から、全 AS 代数が quintic 一つで大域分類されるとは結論しない。
@@ -370,6 +374,10 @@ Joseph Grant, Osamu Iyama, *Higher preprojective algebras, Koszul algebras, and 
 Joseph Grant, *Higher zigzag algebras*, Documenta Mathematica **24** (2019), 749–814. DOI [10.25537/dm.2019v24.749-814](https://doi.org/10.25537/dm.2019v24.749-814), [arXiv:1711.00794v3](https://arxiv.org/abs/1711.00794v3)。引用キー：`Grant2019Zigzag`。Koszul双対のtwisted trivial extensionとしての一般構成を参照する。比較の定理と符号規約の直接の入力は上記Grant–Iyamaである。
 
 `as_recognition.tex` では、39次元threadの3-RI性、78次元higher zigzag代数のKoszul性、標準AS性の同値を具体化する。最初のinverse Serre複体の項次元 `(179,1608,3230,2898)` と階数条件 `(179,1429,1801)` を明示し、全反復を有限行列の可算個の開条件として表す。上記の二つの既知fiberでは第一回が十分であり、一般の固定第一netでは有限候補空間から有限停止の存在が従う。ただし有効な停止番号や一様上界は得ていない。別に、標準数値型では二次PBW基底が存在しないことを単語の有限計数から直接証明する。一般のKoszul性とPBW性を同一視せず、高次Gröbner・別filtrationは残す。この具体的障害の先行性は未確認。
+
+`prop:quadratic-frobenius-nonkoszul-boundary` は、このV5数値型で全巡回の二次条件を満たす78次元Frobenius代数が非Koszulになり得ることを有理数の明示例で示す。一般に二次性がKoszul性を含意しないという既知の事実と、この特定の数値型・全支持条件を満たす例の構成を区別する。非Koszul性は本文の双対・AS認識と有限Serre非消滅による。Grant–Iyamaの一般結果にV5のこの例そのものが載っているとは主張しない。例の新規性は未確認。
+
+`lem:cut-koszul-serre-corners` と `prop:diagonal-serre-distributivity` は、Frobenius pairingによる周期境界を跨ぐ複体の表示と、三部分空間の和・交差の直接証明である。全対角のExt0/1消滅、Ext2と四次分配欠損の同定、四次Hilbert基準値(23,83,183,23)を与える。全U1または全Koszul性を四次数値だけで認識する結果ではない。
 
 ## 9. 局所 AS 族・有限 jet 近似・実際の複素繊維
 

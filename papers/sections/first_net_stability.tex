@@ -261,6 +261,93 @@ $v''$ の各成分は三変数の一次式なので，
 $(1,2)$ では $c=1$ であり，$h\mid\det Q$ が最後の主張を与える．
 \end{proof}
 
+\begin{proposition}[scalar 商を持つ線型核境界の二軌道]
+\label{prop:scalar-quotient-two-orbits}
+命題~\ref{prop:linear-kernel-net-block} の商が
+$Q(z)=\ell(z)I_2$，$\ell\ne0$ と同型になる場合を考える．
+この条件を満たす Schur net は，定数の左右基底変換と三変数の基底変換の下で
+正確に二つの軌道からなる．$\ell=z_2$ として，代表を
+\begin{equation}\label{eq:scalar-quotient-two-orbits}
+ M_\epsilon=
+ \begin{pmatrix}K&C_\epsilon\\0&z_2I_2\end{pmatrix},\qquad
+ C_{\mathrm f}=\begin{pmatrix}z_0&0\\0&z_1\\0&0\end{pmatrix},\qquad
+ C_{\mathrm t}=\begin{pmatrix}z_0&z_1\\0&0\\0&0\end{pmatrix}
+\end{equation}
+と取れる．どちらも原始核次数型は $(a,b,c)=(1,2,1)$ である．
+$M_{\mathrm{drop}}$ は $M_{\mathrm f}$ の軌道に属する．
+これは第一 net の分類であり，いずれかが AS completion を持つことは主張しない．
+また $\det Q$ が二重直線であるだけでは $Q=\ell I_2$ と同型とは限らず，
+そのより広い場合の分類を含めない．
+\end{proposition}
+\begin{proof}
+$P_\ell$ を次元 $(1,1)$，三つの矢が $\ell$ の係数で与えられる
+Kronecker 表現とする．まず
+\[
+ \End(K)=\mathbb C,\qquad
+ \Hom(K,P_\ell)=\Hom(P_\ell,K)=0
+\]
+である．第一式では，$YK(z)=K(z)X$ の核を取ると
+$Xz\in\mathbb Cz$ が全ての非零 $z$ で成立するので $X$ は scalar，
+像が全 target を張ることから $Y$ も同じ scalar となる．
+後二式は $\ell=z_2$ として直接分かる．射 $P_\ell\to K$ の source ベクトルは
+$K_0$ と $K_1$ の共通核に属するが，この共通核は零である．
+逆向きの射についても，target の行ベクトルが同じ二行列の共通左核に属するため零となる．
+
+拡大 $0\to K\to M\to P_\ell\to0$ の上右 block は三成分の一次式列 $C$ であり，
+拡大の同値は定数列 $x,y$ による
+$C\mapsto C+Kx+\ell y$ で与えられる．写像 $C\mapsto z^tC$ は
+一次式三成分の空間から $P_2$ への全射で，その核は $Kx$ 全体である．
+従って自然な同型
+\begin{equation}\label{eq:scalar-quotient-extension-binary-quadrics}
+ \Ext^1(P_\ell,K)\simeq P_2/\ell P_1
+ \simeq\operatorname{Sym}^2(\mathbb C^2)^*
+\end{equation}
+を得る．これは三次元である．$Q=P_\ell\otimes\mathbb C^2$ への拡大は
+線型写像 $e:\mathbb C^2\to\Ext^1(P_\ell,K)$ に対応する．
+
+$\Hom(K,Q)=0$ なので，全ての自己準同型は $K$ を保つ．
+$\Hom(Q,K)=0$ も使えば，拡大の射の標準の完全列，または block 行列の直接比較により
+\[
+ \End(M)=\{(\lambda,d)\in\mathbb C\oplus\operatorname{Mat}_2:
+                   \lambda e=e d\}
+\]
+となる．従って $e$ が単射なら自己準同型は scalar だけである．
+単射でなければ，像が $\ker e$ に含まれる非零行列 $d$ を取り，
+$(0,d)$ という非 scalar 自己準同型を得る．よって Schur 性は $\operatorname{rank}e=2$ と同値である．
+
+商の基底変換で $e$ を割ると，残るデータは二変数二次式空間の二次元部分空間
+\[
+ U=\operatorname{im}e\in
+ \operatorname{Gr}\bigl(2,\operatorname{Sym}^2(\mathbb C^2)^*\bigr)
+ \simeq\mathbb P^2
+\]
+となる．$\ell$ を保つ変数変換は，商 $P_1/\mathbb C\ell$ に任意の
+$\GL_2$ 変換を誘導し，式~\eqref{eq:scalar-quotient-extension-binary-quadrics} 上では
+scalar 因子を除いて通常の二次対称冪作用となる．ここで
+$K(Az)=\det(A)A^{-t}K(z)A^{-1}$ を用いて $K$ の表示を戻せる．
+また $\Hom(K,M)=\mathbb C$ なので $K$ の部分表現は scalar を除いて一意であり，
+この拡大の軌道分類は net 自体の軌道分類と一致する．
+
+複素数体上の二変数二次形式は非零なら階数一または二であるから，
+双対射影平面の作用には二つの軌道がある．二次式の pencil では，
+共通一次因子を持つもの $\langle z_0^2,z_0z_1\rangle$ と，
+基点を持たないもの $\langle z_0^2,z_1^2\rangle$ がその代表である．
+これを $z^tC$ として持ち上げると式~\eqref{eq:scalar-quotient-two-orbits} を得る．
+二つの代表の adjugate は
+\[
+ \operatorname{adj}M_\epsilon
+ =z_2\binom{z}{0}
+     \begin{pmatrix}z_2z^t&-z^tC_\epsilon\end{pmatrix}
+\]
+であり，最後の行ベクトルの成分の最大公約数は一である．
+従って両方とも核次数は $(1,2,1)$ となる．
+
+式~\eqref{eq:rank-drop-explicit-block} の $Q=\operatorname{diag}(-z_2,z_2)$ は
+下側 target の定数変換で $z_2I_2$ に戻せる．その拡大 pencil は
+$\langle z_0z_1,-z_0^2+z_1^2\rangle$ で，共通零点を持たない．
+従って $M_{\mathrm{drop}}$ は $M_{\mathrm f}$ の軌道に属する．
+\end{proof}
+
 \begin{remark}[残る境界と十分性]
 \label{rem:first-net-stability-limits}
 この結果は，第一 net の determinant が零である AS 対象を古典型だけに限定するものではない．
@@ -365,6 +452,98 @@ $r$ は式~\eqref{eq:rank-drop-incidence-block} の元の $N_2$ の階数を指�
 この命題は $M_{\mathrm{drop}}$ の全 completion の不存在を示すものではない．
 第二行列式が非零で特異な場合と，恒等的に零で一般階数四の場合が残る．
 
+\begin{proposition}[$M_{\mathrm{drop}}$ の剛な completion の非零行列式]
+\label{prop:mdrop-rigid-determinant-four-types}
+第一 net を既定の $M_{\mathrm{drop}}$ とし，第二 net $N$ が
+$\operatorname{rank}\Phi=18$，$\operatorname{rank}\Theta_N=49$，
+$\operatorname{rank}\Psi_N=26$ を満たすとする．
+$f(z)=\det\bigl(\sum_{j=0}^2z_jN_j\bigr)$ が非零ならば，
+\[
+ f(z)=c(z_0+\mathrm i z_1)^a(z_0-\mathrm i z_1)^{5-a},
+ \qquad c\ne0,\quad a\in\{1,2,3,4\}.
+\]
+従って $N_0$ は可逆であり，左から $N_0^{-1}$ を掛けて
+$(N_0,N_1,N_2)=(I,A,B)$ とすると，$B$ は冪零，
+$A$ の固有値は $\mathrm i,-\mathrm i$ だけである．
+さらに既存の階数制約により $\operatorname{rank}B=2$ または $3$ であり，
+その Jordan 型は
+$(3,1,1),(2,2,1),(4,1),(3,2)$ のいずれかである．
+\end{proposition}
+\begin{proof}
+添字 $0,\ldots,4$ の行列単位を $E_{ab}$ とする．
+第一 net の係数を $M_j$ と書く．次の組 $(X,\beta,Y)$ は
+\begin{equation}\label{eq:mdrop-infinitesimal-stabilizer}
+ XM_j+\sum_k\beta_{jk}M_k-M_jY=0\qquad(j=0,1,2)
+\end{equation}
+を満たす：
+\[
+\begin{array}{c|c|c}
+\beta&X&Y\\\hline
+E_{20}&2E_{14}+E_{20}+E_{31}&-E_{24}+E_{30}\\
+E_{21}&E_{10}-2E_{24}+E_{32}&E_{21}+E_{34}\\
+\left(\begin{smallmatrix}0&-1&0\\1&0&0\\0&0&0\end{smallmatrix}\right)
+ &4E_{04}-E_{12}+E_{21}-E_{40}
+ &-2E_{04}-2E_{14}-E_{23}+E_{32}+E_{40}+E_{41}\\
+\operatorname{diag}(-1,-1,0)
+ &\operatorname{diag}(0,1,1,2,0)&\operatorname{diag}(0,0,1,1,0)\\
+I_3&-I_5&0
+\end{array}
+\]
+第一，第二行の $X,Y$ はそれぞれ可換な冪零行列であり，
+$\exp(uX_0+vX_1)$，$I+uE_{20}+vE_{21}$，
+$\exp(uY_0+vY_1)$ は実際の $\mathbb G_a^2$ 安定化作用を与える．
+指数はそれぞれ次数二，一で打ち切られる．
+第三行を $\mathrm i$ で割ると，各行列は整数固有値を持つ半単純行列なので
+代数的なトーラス作用へ積分できる．第四，第五行もトーラスの作用である．
+これらの恒等式は明示された $5\times5$ 行列の比較で確認できる．
+
+必要なのは未知の $N$ 上への群全体の線型化ではなく，微分の持上げだけである．
+$\dot N_j=-\sum_k\beta_{kj}N_k$ と置くと，
+式~\eqref{eq:mdrop-infinitesimal-stabilizer} より
+\[
+ \dot\Phi=(X\otimes I)\Phi-\Phi(Y\otimes I).
+\]
+従って $\dot N\in\ker\Psi_N$ である．仮定した二つの階数から
+$\ker\Psi_N=\operatorname{im}\Theta_N$ なので，ある $S,T$ が存在して
+\[
+ SN_j-N_jT=-\sum_k\beta_{kj}N_k
+\]
+となる．行列式を微分すると，$-(\beta z)\cdot\partial f$ は $f$ の scalar 倍である．
+$\beta=E_{20},E_{21}$ では，この作用素は五次斉次多項式の空間上で冪零である．
+その固有値は零だから，$z_0\partial_{z_2}f=z_1\partial_{z_2}f=0$，
+従って $f\in\mathbb C[z_0,z_1]_5$ となる．
+
+第三行の作用素は $z_1\partial_{z_0}-z_0\partial_{z_1}$ である．
+$u=z_0+\mathrm i z_1$，$v=z_0-\mathrm i z_1$ と置くと，
+$u^av^{5-a}$ ($0\leq a\leq5$) は互いに異なる固有値を持つ固有基底をなす．
+よって $f=cu^av^{5-a}$ を得る．
+
+$a=5$ の場合を除く．第三から第五行の線型結合により，変数 $(u,v,z_2)$ 上で
+重み $(0,1,1)$ を持つ $\beta$ が得られる．実際，第三行を $R$，
+第四行を $D$ と書けば $\beta=I_3+D/2+\mathrm i R/2$ でよい．
+$N(u,v,z_2)=uP+vQ+z_2B$ と書くと $P$ は可逆なので，左から $P^{-1}$ を掛ける．
+微分の持上げで $P=I$ に対応する式は $S=T$ となり，残る二式は
+\[
+ [T,Q]=-Q,\qquad[T,B]=-B
+\]
+となる．$T$ の一般固有空間分解では $Q,B$ は固有値を一だけ下げる．
+有限個の一般固有空間しかないため，$Q,B$ は共通の非零 socle を持ち，
+$\operatorname{im}Q+\operatorname{im}B$ は真部分空間である．
+後者を零にする非零線型形式と前者の非零ベクトルから作った階数一の写像は，
+$Q,B$ の両方と可換する．五次元なので非 scalar であり，Schur 性に反する．
+$a=0$ は $u,v$ を交換して同様に除かれる．
+
+元の座標で $f(1,0,0)=c\ne0$ なので $N_0$ は可逆である．
+正規化後に $z_1=0$ とすれば $\det(z_0I+z_2B)=z_0^5$ となり，$B$ は冪零である．
+$z_2=0$ とすれば $A$ の固有値と重複度を得る．
+$\operatorname{rank}B\in\{2,3\}$ は
+命題~\ref{prop:rank-drop-completion-singularity} による．
+\end{proof}
+
+この命題は非零行列式の候補を四型へ絞る必要条件であり，その存在や AS 性を保証しない．
+また $\mathbb G_a^2$ とトーラスの未知の completion 上での整合的な群作用を
+仮定せず，各 Lie 代数元の線型持上げと階数条件だけで証明している．
+
 \begin{example}[二次核と基点を持つ Schur net]
 \label{ex:cycle-rank-four-net}
 次の交代 net を考える：
@@ -403,9 +582,342 @@ $\operatorname{rank}\Theta_{M_{\mathrm{cyc}}}=49$ である．
 これらの表示と階数は有理数上の再現計算でも確認できる．
 
 この例は，Schur 性と $(2,2,0)$ だけで古典一定階数型を結論できないことを示す．
-AS completion の存在・不存在は未判定であり，
-支持や核次数の検査を通ったことを AS 性の証明とはしない．
+この net は二次 Frobenius completion を持つが，AS completion を持たない．
+その存在と不存在はそれぞれ
+命題~\ref{prop:quadratic-frobenius-nonkoszul-boundary} と
+定理~\ref{thm:cycle-no-rigid-completion} で証明する．
 \end{example}
+
+\begin{proposition}[基点を持つ交代 net の completion の determinant]
+\label{prop:cycle-rigid-completion-singular-net}
+例~\ref{ex:cycle-rank-four-net} の $M=M_{\mathrm{cyc}}$ を固定する．
+$N=(N_0,N_1,N_2)$ が
+\[
+ \operatorname{rank}\Phi(M,N)=18,\qquad
+ \operatorname{rank}\Theta_N=49,\qquad
+ \operatorname{rank}\Psi_N=26
+\]
+を満たすならば，$\det(\sum_jz_jN_j)$ は恒等的に零である．
+従って，存在するとすればその第二 net の汎階数は四である．
+この命題自体は全支持条件や二次性を仮定せず，剛 Schur completion の
+必要条件だけを用いる．
+\end{proposition}
+\begin{proof}
+行列単位の添字を $0,\ldots,4$ とする．第一 net の infinitesimal
+stabilizer に属する次の三組 $(L,R,B)$ を用いる：
+\[
+\begin{array}{c|c|c}
+ L&R&B\\\hline
+ E_{02}+E_{34}&E_{20}+E_{43}&E_{10}\\
+ E_{14}+E_{32}&E_{23}+E_{41}&E_{20}\\
+ \operatorname{diag}(-1,-1,-2,-1,-2)&
+ \operatorname{diag}(1,1,0,1,0)&\operatorname{diag}(0,1,1).
+\end{array}
+\]
+ここで最後の列の行列は三次元 arrow 空間に作用する．
+直接代入により，各組は
+\begin{equation}\label{eq:cycle-stabilizer-identities}
+ LM_q+M_qR+\sum_pB_{qp}M_p=0\qquad(q=0,1,2)
+\end{equation}
+を満たす．$\Delta N_q=\sum_pB_{pq}N_p$ と置くと
+\[
+ \sum_qM_q\otimes\Delta N_q
+ =-(L\otimes I_5)\Phi-\Phi(R\otimes I_5)
+\]
+だから，$\Delta N$ は階数十八の locus の接方向，すなわち
+$\Psi_N(\Delta N)=0$ である．基底変換の方向は常に
+$\operatorname{im}\Theta_N\subset\ker\Psi_N$ に含まれる．両空間の次元は
+仮定により $49$ なので等しく，従ってある $X_B,Y_B$ が
+\begin{equation}\label{eq:cycle-lifted-arrow-derivation}
+ Y_BN_q-N_qX_B=\sum_pB_{pq}N_p
+\end{equation}
+を満たす．これは剛性からの持上げをこの pair の行列に直接書いたものであり，
+群作用の積分や安定化群の成分の分類を必要としない．
+
+$f(z)=\det N(z)$ が非零であると仮定する．最初の二つの $B$ について
+式~\eqref{eq:cycle-lifted-arrow-derivation} の determinant の微分を取ると
+\[
+ z_0\partial_{z_1}f=c_1f,\qquad
+ z_0\partial_{z_2}f=c_2f,
+ \qquad c_i=\operatorname{tr}(Y_{B_i}-X_{B_i})
+\]
+を得る．この等式は adjugate による determinant の微分公式から
+多項式恒等式として成立する．左辺の二つの作用素は五次斉次多項式上で
+冪零なので，非零固有ベクトルの固有値 $c_1,c_2$ は零である．従って
+$\partial_{z_1}f=\partial_{z_2}f=0$，すなわち $f=c z_0^5$ となる．
+特に $N_0$ は可逆である．target の基底を変えて
+$(N_0,N_1,N_2)=(I_5,A,B')$ とする．三番目の stabilizer の持上げは
+\[
+ Y-X=0,\qquad YA-AX=A,\qquad YB'-B'X=B'
+\]
+を与えるから，$T=X=Y$ として
+$[T,A]=A$，$[T,B']=B'$ である．
+
+$T$ の一般固有空間を $U_\lambda$ とすると，これらの交換関係は
+$A U_\lambda,B'U_\lambda\subset U_{\lambda+1}$ を意味する．
+固有値集合は有限なので，共通核 $\ker A\cap\ker B'$ は非零であり，
+共通像の商 $U/(AU+B'U)$ も非零である．実際，$\lambda+1$ が固有値でない
+$U_\lambda$ は共通核に含まれ，$\mu-1$ が固有値でない $U_\mu$ への
+非零線型汎関数は $AU+B'U$ を消す．
+$v\in\ker A\cap\ker B'$ と
+$0\ne\ell\in(U/(AU+B'U))^*$ を非零に取る．
+$Z=v\ell$ は階数一であり，$ZA=AZ=ZB'=B'Z=0$ だから，
+$(Z,Z)$ は $(I_5,A,B')$ の非 scalar な自己準同型になる．
+これは $\operatorname{rank}\Theta_N=49$ に反する．よって $f=0$ である．
+最後の汎階数四という結論は，五次元 Kronecker brick の半安定性と
+補題~\ref{lem:rank-three-five-net-shrunk} による階数三以下の排除から従う．
+\end{proof}
+
+\begin{theorem}[基点を持つ交代 net の剛 completion の不存在]
+\label{thm:cycle-no-rigid-completion}
+$M=M_{\mathrm{cyc}}$ に対し，
+\[
+ \operatorname{rank}\Phi(M,N)=18,\qquad
+ \operatorname{rank}\Theta_N=49,\qquad
+ \operatorname{rank}\Psi_N=26
+\]
+を同時に満たす $5\times5$ ternary net $N$ は存在しない．
+従って $M_{\mathrm{cyc}}$ は標準型 AS completion を持たない．
+一方，命題~\ref{prop:quadratic-frobenius-nonkoszul-boundary} の通り，
+二次 Frobenius completion は存在する．
+\end{theorem}
+\begin{proof}
+以下では $x=z_0,y=z_1,z=z_2$ とする．
+命題~\ref{prop:cycle-rigid-completion-singular-net} より $\det N=0$ であり，
+$N$ は汎階数四の Kronecker brick である．第一 net の stabilizer には
+$B=E_{10},E_{20}$ に加えて全対角行列が含まれる．最後の主張は
+式~\eqref{eq:cycle-stabilizer-identities} において次の $(L,R,B)$ を
+直接代入すれば確認できる：
+\[
+\begin{array}{c|c|c}
+L&R&B\\\hline
+\operatorname{diag}(0,0,1,0,1)&\operatorname{diag}(-1,-1,0,-1,0)&E_{00}\\
+\operatorname{diag}(0,-2,-1,-1,-2)&\operatorname{diag}(2,0,1,1,0)&E_{11}\\
+\operatorname{diag}(-1,1,-1,0,0)&\operatorname{diag}(-1,1,-1,0,0)&E_{22}.
+\end{array}
+\]
+前命題の接空間による持上げを各行に適用できる．従って $N$ は，
+多項式上の導分
+\begin{equation}\label{eq:cycle-five-derivations}
+ D_1=x\partial_y,\quad D_2=x\partial_z,
+ \quad H_x=x\partial_x,\ H_y=y\partial_y,\ H_z=z\partial_z
+\end{equation}
+のそれぞれについて，ある定数行列 $X_D,Y_D$ により
+\begin{equation}\label{eq:cycle-net-infinitesimal-invariance}
+ DN=Y_DN-NX_D
+\end{equation}
+を満たす．以下の分類に必要なのはこの恒等式であり，群作用への積分ではない．
+
+\paragraph{転置と変数の交換．}
+$M_j^t=-M_j$ なので
+\[
+ \Phi(M,N^t)=-\Phi(M,N)^t.
+\]
+従って $N\mapsto N^t$ は incidence の階数を保つ．その微分も行列の転置と
+$\operatorname{Hom}(\ker\Phi,\operatorname{coker}\Phi)$ の双対を介して一致するため，
+$\operatorname{rank}\Psi_N$ を保つ．$\Theta$ の階数も転置で保たれる．
+系~\ref{cor:first-net-five-kernel-types} の五型のうち，$(2,1),(3,1)$ は
+この操作で $(1,2),(1,3)$ に移る．従って原始右核の次数 $a=1$，または
+$(a,b)=(2,2)$ だけを考えればよい．また置換行列 $P e_i=e_{1-i\bmod5}$ は
+\[
+ P M(x,y,z)P^t=-M(x,z,y)
+\]
+を満たすので，以下では $y,z$ を交換した候補を同一に扱える．
+
+\paragraph{原始核からの不変部分空間．}
+原始右核を $u$ とすると $N(Du-X_Du)=0$ であるから
+$Du-X_Du=\alpha_Du$ となる．$u$ の成分の最大公約数は一なので，
+この有理関数 $\alpha_D$ は多項式であり，次数から定数である．
+従って $u$ の成分が張る斉次多項式空間 $V_u$ は
+式~\eqref{eq:cycle-five-derivations} で不変である．特に，全対角導分の
+不変性から $V_u$ は単項式部分空間である．同じ議論は左核にも適用できる．
+さらに，$u$ の値が張る source 部分空間とその全矢像が張る target 部分空間は，
+全ての持上げ $X_D,Y_D$ により保たれる．以下の部分表現と商の不変性は
+この内在的な記述に基づく．
+
+\paragraph{一次右核の場合の商．}
+命題~\ref{prop:linear-kernel-net-block} により，$N$ を
+\[
+ N=\begin{pmatrix}K&C\\0&Q\end{pmatrix},\qquad
+ K=\begin{pmatrix}0&-z&y\\z&0&-x\\-y&x&0\end{pmatrix},\quad
+ C\in\operatorname{Mat}_{3\times2}(\mathbb C[x,y,z]_1),
+\]
+とでき，$Q$ は $2\times2$ の線型行列で $\det Q\ne0$ である．
+この $K$ の部分表現は核 $u$ から内在的に定まるから，商 $Q$ にも
+式~\eqref{eq:cycle-net-infinitesimal-invariance} が降りる．
+$D_1,D_2$ の determinant に対する冪零性より $\det Q=cx^2$ となる．
+$Q_0$ を $I_2$ にして $Q=xI_2+yA+zB$ と置くと
+\[
+ \operatorname{tr}A=\operatorname{tr}B=\det A=\det B=
+ \operatorname{tr}(AB)=0.
+\]
+従って $A,B$ は比例する冪零行列である．実際，非零な $A$ を
+$J=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ にして
+$B=\left(\begin{smallmatrix}a&b\\c&-a\end{smallmatrix}\right)$ と書けば，
+$\operatorname{tr}(JB)=c=0$ と $\det B=-a^2=0$ から $B=bJ$ である．
+全対角導分の持上げは，非零な一次形式 $ay+bz$ を保つ．よってそれは
+$y$ または $z$ の scalar 倍である．$y,z$ の交換を除き，商は
+\begin{equation}\label{eq:cycle-two-quotient-types}
+ Q=xI_2\qquad\text{または}\qquad Q=xI_2+yJ
+\end{equation}
+の二種類となる．
+
+\paragraph{scalar 商の全候補．}
+$Q=xI_2$ のとき，上三角ブロックの基底変換は
+$C\mapsto C+KU+VQ$ である．この商は
+\[
+ [C]\longmapsto (x,y,z)C\bmod x
+ \quad:\quad
+ \operatorname{Ext}^1(Q,K)\simeq
+ \operatorname{Sym}^2\langle y,z\rangle\otimes(\mathbb C^2)^*
+\]
+と同定される．これは命題~\ref{prop:scalar-quotient-two-orbits} の写像を
+現在の変数順で書いたものである．Brick 条件は右辺の二つの二次形式の独立性を
+要求する．従って同型類は $\operatorname{Sym}^2\langle y,z\rangle$ の
+二次元部分空間によって定まる．$D_1,D_2$ はこの商に零として作用し，
+全対角作用は三つの単項式 $y^2,yz,z^2$ に相異なる重みで作用する．
+従って不変な二次元部分空間は三つの coordinate plane に限られ，
+$y,z$ の交換を除いた代表は
+\[
+ C_{\mathrm s}=\begin{pmatrix}0&0\\y&0\\0&z\end{pmatrix},\qquad
+ C_{\mathrm t}=\begin{pmatrix}0&0\\y&z\\0&0\end{pmatrix}.
+\]
+
+\paragraph{Jordan 商の全候補．}
+$Q=xI_2+yJ$ のときにも
+$\operatorname{Ext}^1(Q,K)=\operatorname{Mat}_{3\times2}(S_1)/(KU+VQ)$
+は六次元である．行列単位の行添字を $0,1,2$，列添字を $0,1$ として，
+次の六つの class を基底に取れる：
+\[
+ e_0=yE_{10},\ e_1=yE_{11},\ e_2=yE_{20},\
+ e_3=zE_{20},\ e_4=yE_{21},\ e_5=zE_{21}.
+\]
+右からの $J$ の作用を $T$ とすると
+\[
+ Te_0=e_1,\quad Te_2=e_4,\quad Te_3=e_5,
+ \qquad Te_1=Te_4=Te_5=0.
+\]
+$K$ と $Q$ の標準の持上げを選ぶと，三つの対角導分による重みは順に
+\begin{equation}\label{eq:cycle-jordan-extension-weights}
+ (-2,2,-1),\ (-1,1,-1),\ (-2,1,0),\
+ (-2,0,1),\ (-1,0,0),\ (-1,-1,1)
+\end{equation}
+であり，全て異なる．二つの冪零導分の作用は
+\[
+ D_1e_0=-2e_1,\quad D_1e_2=-e_4,\qquad
+ D_2e_2=-e_1,\quad D_2e_3=-2e_4
+\]
+以外では零である．これらの表示は $D_BK=(\operatorname{tr}B\,I-B^t)K-KB$ と，
+$Q$ の持上げを代入した
+\[
+ [C]\longmapsto[DC-Y_KC+CX_Q]
+\]
+から直接求まる．具体的には $D_1$ で $(X_Q,Y_Q)=(0,J)$，$D_2$ で
+$(0,0)$，対角 $B=\operatorname{diag}(b_0,b_1,b_2)$ で
+$X_Q=\operatorname{diag}(b_1-b_0,0)$，
+$Y_Q=\operatorname{diag}(b_1,b_0)$ を用いる．
+
+拡大 class を $e$ とする．$\operatorname{End}(Q)=\mathbb C I+\mathbb C J$ であり，
+$eT=0$ に対応する記法 $Te=0$ なら，$K$ 上零，$Q$ 上 $J$ という組が
+$N$ の非 scalar な自己準同型へ持ち上がる．従って brick 条件から
+$Te\ne0$，かつ $e,Te$ は独立である．式~\eqref{eq:cycle-net-infinitesimal-invariance}
+は，$K,Q$ の持上げの違いを除くと，各導分 $D$ に対して
+$De\in\langle e,Te\rangle$ を意味する．また $[D,T]$ は $T$ の scalar 倍だから，
+二次元空間 $L=\langle e,Te\rangle$ は全ての導分で不変である．
+相異なる重み~\eqref{eq:cycle-jordan-extension-weights} より $L$ は coordinate plane
+であり，$T|_L\ne0$ から候補は
+\[
+ \langle e_0,e_1\rangle,\quad
+ \langle e_2,e_4\rangle,\quad
+ \langle e_3,e_5\rangle
+\]
+の三つだけである．$D_2$ が後二つを保たないので，最初だけが残る．
+$\operatorname{Aut}(Q)$ と $\operatorname{Aut}(K)$ により $e=e_0$ とでき，代表は
+\[
+ C_{\mathrm j}=\begin{pmatrix}0&0\\y&0\\0&0\end{pmatrix}.
+\]
+これで一次核の場合の候補は尽くされた．
+
+\paragraph{二次右核の成分 span が四以下の場合．}
+次に $(a,b)=(2,2)$ とし，$k=\dim V_u$ と置く．
+$V_u$ は $D_1,D_2$ で閉じた単項式空間で，成分の gcd は一である．
+$k\le3$ の場合に可能なのは
+$\langle x^2,xy,y^2\rangle$ とその $y,z$ 交換だけである．
+この三つの二次式の一次 syzygy 空間は二次元なので，対応する source 三次元の
+全矢像は高々二次元となり，Kronecker 半安定性に反する．
+
+$k=4$ の場合は
+\[
+ V_u=\langle x^2,xy,xz,q\rangle,
+ \qquad q\in\{y^2,yz,z^2\}.
+\]
+一次 syzygy は四次元である．半安定性によりこの source 四次元の全矢像は
+ちょうど四次元となるため，$N$ はある $4\times4$ net $P_q$ による部分表現と
+一次元の商 $S_\ell=(\ell)$ を持つ．$y,z$ の交換を除く $P_q$ の代表は
+\[
+ P_{y^2}=\begin{pmatrix}-y&x&0&0\\-z&0&x&0\\0&-z&y&0\\0&-y&0&x\end{pmatrix},
+ \qquad
+ P_{yz}=\begin{pmatrix}-y&x&0&0\\-z&0&x&0\\0&-z&y&0\\0&-z&0&x\end{pmatrix}.
+\]
+いずれも最後の source と target が部分表現 $S_x=(x)$ を与える．
+先に述べた内在性から商 $S_\ell$ は $D_1,D_2$ の持上げを持ち，
+一次式に対する冪零性により $D_1\ell=D_2\ell=0$，従って $\ell$ は $x$ の
+非零 scalar 倍である．こうして $N$ は $S_x$ を部分表現にも商にも持つ．
+非零合成 $N\twoheadrightarrow S_x\hookrightarrow N$ は非 scalar な自己準同型となり，
+brick 条件に反する．従って $k=5$ である．
+
+\paragraph{五つの独立な二次式の場合．}
+このとき $V_u$ は全二次式から $y^2,yz,z^2$ の一つを除いた空間である．
+$u$ の五成分は独立だから，$N$ の行空間はその一次 syzygy 空間の
+五次元部分空間である．$Du=A_Du$ と書くと
+$X_D=A_D-\alpha_DI$ であるから，
+\[
+ DN+NA_D=(Y_D+\alpha_DI)N.
+\]
+従ってこの行空間は，syzygy に誘導される作用
+$\rho_D(r)=Dr+rA_D$ で不変である．$y^2$ を除く場合，
+$u=(x^2,xy,xz,yz,z^2)^t$ とすると一次 syzygy の基底は
+\[
+\begin{array}{lll}
+ r_0=(-y,x,0,0,0),&r_1=(-z,0,x,0,0),&r_2=(0,-z,y,0,0),\\
+ r_3=(0,-z,0,x,0),&r_4=(0,0,-z,0,x),&r_5=(0,0,0,-z,y).
+\end{array}
+\]
+$D_1,D_2$ の像を消す双対空間は
+$\langle \frac12r_2^*+r_3^*,r_5^*\rangle$ であり，この二つの生成元は
+相異なる対角重みを持つ．従って不変な五次元超平面は
+\[
+ \langle r_0,r_1,r_3-2r_2,r_4,r_5\rangle,
+ \qquad \langle r_0,r_1,r_2,r_3,r_4\rangle
+\]
+の二つだけである．後者は左一次核 $(z,-y,x,0,0)^t$ を持つため $(2,2)$ 型でない．
+前者の行を並べた行列を $N_{\mathrm q}$ とする．$z^2$ を除く場合は $y,z$ の交換である．
+$yz$ を除く場合は一次 syzygy 空間自体が五次元で，その唯一の候補も
+左一次核を持つため $(2,2)$ 型でない．従って $(2,2)$ 型の候補は
+$N_{\mathrm q}$ 一つに尽くされる．
+
+\paragraph{最後の四候補の排除．}
+$N_{\mathrm s},N_{\mathrm t},N_{\mathrm j}$ を上の三つのブロック行列とすると，
+有理数上の階数は
+\[
+\begin{array}{c|c|c|c}
+ N&(a,b)&\operatorname{rank}\Phi(M,N)&\operatorname{rank}\Psi_N\\\hline
+ N_{\mathrm s}&(1,2)&18&20\\
+ N_{\mathrm t}&(1,2)&19&\text{対象外}\\
+ N_{\mathrm j}&(1,3)&20&\text{対象外}\\
+ N_{\mathrm q}&(2,2)&22&\text{対象外}
+\end{array}
+\]
+となる．各行列は上に明示されており，階数は Gaussian 消去で厳密に再現できる．
+\nolinkurl{scripts/check_cycle_completion.py} は，この四階数に加えて，
+上の単項式空間の全候補，syzygy 空間と導分作用，
+Jordan 拡大の六次元商と作用表，転置・変数交換の恒等式を厳密に照合する．
+第一行の $N_{\mathrm s}$ は命題~\ref{prop:quadratic-frobenius-nonkoszul-boundary} の
+第二 net と同じ型の明示的な代表であり，その $\Psi_N$ は直接生成した
+$49\times75$ 行列の有理数上の階数である．転置と $y,z$ の交換は先に確認した
+階数不変性を持つから，他の代表も新しい候補を生まない．
+どの行も仮定の二つの階数 $18,26$ を同時には満たさない．これで矛盾を得る．
+\end{proof}
 
 \begin{remark}[geometric helix による独立した確認]
 \label{rem:as-first-net-schur-helix}

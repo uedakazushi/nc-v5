@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact finite screening of rational V5 relation pairs (2026-12-05 / v0.8).
+"""Exact finite screening of rational V5 relation pairs (2026-12-05 / v0.9).
 
 Input JSON has keys R (15 by 5) and S (15 by 10), both in path order.
 Entries are integers or rational strings, never floating point numbers.
@@ -17,6 +17,7 @@ from check_classical_tensor import DIMS, flattening
 from check_global_recognition import basis, incidence, relation_pair
 from check_jordanian_completion import net_schur_rank
 from check_net_geometry import rank_drop_net, recognize_classical_net
+from check_quadratic_boundary import quadratic_boundary_pair
 from check_relation_net import Z, polynomial_net
 from check_serre_corners import bilateral_gate_ranks
 from check_serre_obstruction import boundary_point
@@ -177,16 +178,26 @@ def analyze(first, second, with_first_serre=False):
 def demo_pair(name):
     if name in ("classical", "jordanian"):
         return relation_pair(0 if name == "classical" else 1)[:2]
-    return boundary_point()[2][:2]
+    if name == "quadratic-boundary":
+        return quadratic_boundary_pair()
+    if name == "boundary":
+        return boundary_point()[2][:2]
+    raise ValueError(f"Unknown demo: {name}")
 
 
 def self_check():
     reports = {name: analyze(*demo_pair(name))
-               for name in ("classical", "jordanian", "boundary")}
+               for name in ("classical", "jordanian", "boundary", "quadratic-boundary")}
     assert reports["classical"]["status"] == "classical_AS_noetherian_by_theorem"
     assert reports["jordanian"]["status"].startswith("finite_conditions_passed")
     assert reports["boundary"]["status"] == "excluded"
     assert reports["boundary"]["dual_quadratic_dimensions"]["3"] == [7, 6, 3, 5]
+    quadratic = reports["quadratic-boundary"]
+    assert quadratic["status"] == "excluded" and quadratic["dual_is_quadratic"]
+    assert quadratic["dual_quadratic_dimensions"] == {
+        "3": [7, 5, 3, 5], "4": [1, 1, 1, 1], "5": [0, 0, 0, 0]}
+    assert quadratic["bilateral_schur_rigidity_ranks"] == {
+        "first": [49, 15], "second": [49, 20]}
     # Independently change all three arrow bases, including nonintegral entries.
     first, second = demo_pair("classical")
     g0, g1, g2 = s.eye(5), s.eye(3), s.eye(5)
@@ -220,7 +231,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--input", type=Path)
-    group.add_argument("--demo", choices=("classical", "jordanian", "boundary"))
+    group.add_argument("--demo", choices=("classical", "jordanian", "boundary", "quadratic-boundary"))
     group.add_argument("--self-check", action="store_true")
     parser.add_argument("--first-serre", action="store_true")
     args = parser.parse_args()

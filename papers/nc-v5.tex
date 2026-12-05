@@ -1,4 +1,4 @@
-% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.8
+% 主原稿。日本語 LuaLaTeX / 2026-12-05 / v0.9
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -43,7 +43,7 @@
 非可換 quintic del Pezzo 三次元多様体\\
 \large 大域的な有限還元，古典 GIT fiber と形式構成}
 \author{}
-\date{2026年12月5日\quad v0.8\quad 研究草稿}
+\date{2026年12月5日\quad v0.9\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -58,8 +58,11 @@ Rigid Schur completion の商は $\Gr(5,15)$ 上の準有限・非分岐な代�
 Kronecker 半安定性と低階数行列空間の分類により一般階数三以下を排除する．
 第一 net の行列式が非零の部分を純一次元 acyclic 層で表し，
 行列式零・一般階数四の境界を原始核の五つの次数型へ絞る．
-第一 Serre 判定の十六 corner のうち六つは二次性から，両端二つは
-二方向の剛性から処理でき，残る八条件を明示する．
+線型核と scalar な二次元商を持つ境界は二軌道に分類できる．
+基点を持つ具体的な交代 net では，剛 completion の全候補を四つに尽くして排除する．
+第一 Serre 判定は，二方向の剛性，二つの四次分配条件，上三角六 corner に縮約される．
+また七十八次元の二次 Frobenius 代数で Koszul でない有理数例を構成し，
+二次性だけによる AS 認識が不可能であることを示す．
 
 古典点の全次数形式模型は二十一変数・二十三二次式の Jacobi scheme である．
 還元群作用の形式共役，Luna slice，商が一点の場合の同変形式同型の代数化を組み合わせ，
@@ -146,8 +149,20 @@ $2\times2$ net の直和に分裂するため Schur 性に反する．
 \]
 だけである（系~\ref{cor:first-net-five-kernel-types}）．
 線型右核の場合には $3+2$ の block 表示があり，$h$ は商の conic を割る．
+特に商が $\ell I_2$ の場合は，拡大空間が二変数二次形式の空間となり，
+Schur な拡大の全 net は基点を持たない pencil と共通一次因子を持つ pencil の
+二軌道に分類される（命題~\ref{prop:scalar-quotient-two-orbits}）．
 次数 $(2,2)$ でも射影基点があれば古典型とは限らず，
 各部分の全 AS completion の列挙はなお必要である．
+基点を持つ具体的な交代 net $M_{\mathrm{cyc}}$ については，
+剛性からの infinitesimal stabilizer の持上げにより第二行列式を零に限定し，
+原始核とその一次 syzygy の不変部分空間を全て列挙する．
+転置と変数交換を除く四候補の incidence 階数は $18,19,20,22$ であり，
+唯一階数十八の候補も相対剛性の階数が二十となる．
+従って $M_{\mathrm{cyc}}$ の rigid Schur completion は存在せず，
+AS completion も存在しない（定理~\ref{thm:cycle-no-rigid-completion}）．
+また $M_{\mathrm{drop}}$ では，剛 completion の非零行列式を
+二直線の積の四重複度型へ絞る（命題~\ref{prop:mdrop-rigid-determinant-four-types}）．
 
 古典第一関係と非零 Jordanian 第一関係では，rigid Schur completion は各一つである．
 その結果，二つの有限行列の階数が $49,26$ であることが AS 性と同値になり，
@@ -167,8 +182,17 @@ Inverse Serre 反復は可算個の有限行列の開条件 $U_m$ を与える�
 第~\ref{sec:serre-corner-reduction} 節は最初の判定 $U_1$ を具体的に分解する．
 二次 Frobenius locus 上では十六 corner の下三角六つが自動的に消滅し，
 両端二つは $M,N$ 各方向の Schur 補元の微分の階数が二十六であることに等しい．
-残る八 corner の消滅が $U_1$ を完成する．それらの自動性や，
-$U_1$ から全反復への伝播はまだ証明していない．
+全ての対角 corner の次数零と一は自動的に消滅し，次数二は
+四次の三つの関係配置が作る分配欠損と同型である．
+従って残るのは $\dim A^{(2)}_{1,5}=83$ と
+$\dim A^{(2)}_{2,6}=183$ の二つの四次条件，および上三角六 corner の消滅である．
+これらが二次性と両剛性から自動的に従うか，また $U_1$ から全反復へ伝播するかは未解決である．
+他方，二次性だけの十分性は成立しない．
+命題~\ref{prop:quadratic-frobenius-nonkoszul-boundary} は，全支持と全巡回の
+二次 Frobenius 条件を満たしながら，第一 Serre cohomology の総次元が
+$(0,19,288,1366)$ となる有理数例を与える．
+この例では両 net は brick だが，相対剛性の階数は $15,20$ であり，
+必要な二十六に達しない．従って二次性に剛性または $U_1$ を加えた条件への反例ではない．
 なお標準矢基底に関する二次 Gröbner/PBW 表示は存在しないので，
 その形の単語還元を認識の代用にはできない．
 
@@ -242,7 +266,8 @@ primary decomposition は $I=J_G\cap J_C\cap(I+\mathfrak m^6)$ となる．
 有限 thread の Hochschild 次元は一般の Grassmann 型で $(1,0,8,13)$，
 非零 Jordanian 型で $(1,1,0,4)$ となり，古典型も含め三つの導来圏を区別する．
 他方，支持を保つ有限 incidence 内にも非 AS 境界がある．
-本文の明示例は二次 Frobenius 条件を既に失い，二次 locus 内の非 Koszul 例ではない．
+古典第一 net を保つ退化は二次性を失う．これとは別に，
+$M_{\mathrm{cyc}}$ を用いた上記の例は二次 Frobenius locus 内で Koszul 性を失う．
 
 曲面からの構成は独立した有効な補助成果として保持する．
 固定 Grassmann 表示の滑らかな quintic del Pezzo 曲面を超平面として含む
@@ -424,13 +449,17 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 全 completion を覆う必要がある．一般階数三以下と両側線型核型は既に排除された．
 候補数の構成可能性と一様有限上界の存在は，支持層・被覆次数・分岐の列挙とは異なる．
 古典・非零 Jordanian 第一関係は既に各一候補に確定している．
+scalar 商を持つ線型核型は二軌道に確定したが，各軌道の全 completion は残る．
+$M_{\mathrm{cyc}}$ は全 completion の不存在によって候補から除外できる．
+$M_{\mathrm{drop}}$ の非零行列式枝は二直線の四重複度型と冪零行列の四 Jordan 型から再開する．
 特異・可約・非被約の determinant を除外して，滑らかな五次曲線上の
 線束だけで全対象を記述したとしてはならない．
 
 第二の課題は，得られた候補の全次数 AS 性と左右 Noetherian 性である．
-Inverse Serre 反復の必要十分条件はあるが，第一反復や二次 Frobenius 条件の
-一般的な十分性は未証明である．二次性と両方向の剛性を課した後には，
-最初の反復で八 corner の消滅が残る．これらを式で解くか，
+Inverse Serre 反復の必要十分条件はあるが，第一反復の一般的な十分性は未証明である．
+二次 Frobenius 条件だけの十分性は，明示した非 Koszul 例により否定された．
+二次性と両方向の剛性を課した後には，二つの四次分配条件と
+上三角六 corner の消滅が残る．これらを式で解くか，
 全反復へ伝播する構造から説明することが次の認識問題である．
 固定第一関係ではある有限段階で判定が安定するが，
 有効な停止上界を得ていない．各候補族に geometric helix，古典模型への filtration，
@@ -443,7 +472,9 @@ Inverse Serre 反復の必要十分条件はあるが，第一反復や二次 Fr
 fiber 全点の AS 性へ進めるが，その閉軌道代表の分類が残る．
 大きい成分の一般軌道余次元八を純層などの幾何学的パラメーターで解釈し，
 古典点を通らない成分と不安定な AS 境界の有無も決める必要がある．
-既知の非 AS 境界は二次性を失う一例であり，境界全体を排除してはいない．
+二次性を失う境界と二次性を保つ非 Koszul 境界を構成した．
+後者の第一 net $M_{\mathrm{cyc}}$ は別の全候補分類で AS completion を持たないと証明したが，
+基点を持つ一般の net や境界全体の排除を意味しない．
 Wronski の次数四十二を量子化モジュライの次数と同一視せず，
 古典 fiber の模型を与える非標準的な同型の係数表示も別に求める．
 

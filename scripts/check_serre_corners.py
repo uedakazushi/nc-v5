@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact cyclic-overlap and first-Serre corner checks (2026-12-05 / v0.8).
+"""Exact cyclic-overlap and first-Serre corner checks (2026-12-05 / v0.9).
 
 The public bilateral_gate_ranks(R, S) returns the Schur and rigidity ranks
 for each net.  The first entry varies M while holding N fixed; the second
@@ -8,10 +8,13 @@ These are necessary conditions, not a general AS/noetherian certificate.
 
 The checks compare quartic overlap subspaces with actual images of net
 endomorphisms, and the two terminal plus six lower-triangular Serre corners
-with their proven formulas.  Classical, Jordanian, rational basis changes,
-and the known nonquadratic boundary are used as independent inputs.
+with their proven formulas.  The four diagonal corners are additionally
+compared with quartic relation-placement distributivity defects. Classical,
+Jordanian, rational basis changes, the nonquadratic boundary, and the
+quadratic non-Koszul boundary are used as independent inputs.
 """
 import sympy as s
+from sympy.polys.matrices import DomainMatrix
 
 from check_classical_tensor import DIMS, flattening
 from check_global_recognition import basis, incidence, relation_pair, schur_differential
@@ -118,7 +121,7 @@ def _act(entries, axis, operator):
 def _cyclic_syzygies(entries):
     previous = [basis(flattening(entries, (i, (i+1) % 4))) for i in range(4)]
     result = {2: previous}
-    for degree in (3, 4):
+    for degree in (3, 4, 5):
         current = []
         for i in range(4):
             left = s.kronecker_product(previous[i], s.eye(DIMS[(i+degree-1) % 4]))
@@ -166,7 +169,58 @@ def _corner(thread, a, b):
     return dimensions, ranks, cohomology
 
 
-def check_pair(name, first, second, expected_gates):
+def _check_diagonal_distributivity(thread, syzygies):
+    """Compare independent degree-four relation sums with diagonal Ext.
+
+The quotient dimensions are calculated in the 525-dimensional tensor
+space, independently of the dual Koszul differentials. On the quadratic
+Frobenius locus the two first cohomology groups vanish, and Ext^2 is the
+three-subspace distributivity defect.
+"""
+    relations = syzygies[2]
+    cubic = [x.cols for x in syzygies[3]]
+    quartic = [x.cols for x in syzygies[4]]
+    minimal = cubic == [7, 5, 3, 5] and quartic == [1, 1, 1, 1]
+    expected = [23, 83, 183, 23]
+    quotients, defects = [], []
+    for i in range(4):
+        dimensions = [DIMS[(i+j) % 4] for j in range(4)]
+        x = s.kronecker_product(relations[i],
+                                s.eye(dimensions[2]*dimensions[3]))
+        y = s.kronecker_product(s.eye(dimensions[0]),
+                                relations[(i+1) % 4], s.eye(dimensions[3]))
+        z = s.kronecker_product(s.eye(dimensions[0]*dimensions[1]),
+                                relations[(i+2) % 4])
+        assert x.rows == y.rows == z.rows == 525
+        xy = cubic[i]*dimensions[3]
+        yz = dimensions[0]*cubic[(i+1) % 4]
+        xz = relations[i].cols*relations[(i+2) % 4].cols
+        upper_bound = x.cols+y.cols+z.cols-xy-xz-yz+quartic[i]
+        relation_sum = s.Matrix.hstack(x, y, z)
+        integer_sum = DomainMatrix.from_Matrix(relation_sum).convert_to(s.QQ)\
+            .clear_denoms(convert=True)[1]
+        modular_rank = integer_sum.convert_to(s.GF(1000003)).rank()
+        # Three-subspace inclusion-exclusion gives this upper bound over QQ.
+        # Agreement with a modular lower bound certifies the exact QQ rank.
+        total_rank = (modular_rank if modular_rank == upper_bound
+                      else matrix_rank(relation_sum))
+        defect = upper_bound-total_rank
+        assert defect >= 0
+        quotient = 525-total_rank
+        _, _, cohomology = _corner(thread, i, i)
+        # The last cokernel is the quadratic algebra's degree-four piece,
+        # even when the cubic/quartic Frobenius dimensions fail.
+        assert cohomology[3] == quotient
+        if minimal:
+            assert cohomology[:2] == [0, 0]
+            assert cohomology[2] == defect
+            assert quotient == expected[i]+defect
+        quotients.append(quotient)
+        defects.append(defect)
+    return quotients, defects
+
+
+def check_pair(name, first, second, expected_gates, expected_defects=None):
     gates = bilateral_gate_ranks(first, second)
     assert gates == expected_gates
     assert _direct_gates(first, second) == gates
@@ -193,28 +247,48 @@ def check_pair(name, first, second, expected_gates):
     for (a, b), expected in defects.items():
         _, _, cohomology = _corner(thread, a, b)
         assert cohomology[:3] == [0, 0, expected]
+    quotients, quartic_defects = _check_diagonal_distributivity(thread, syzygies)
+    if expected_defects is not None:
+        assert quartic_defects == expected_defects
+        assert quartic_defects[0] == 26-gates['first'][1]
+        assert quartic_defects[3] == 26-gates['second'][1]
+        assert [space.cols for space in syzygies[5]] == [0, 0, 0, 0]
+        # Degree-five upper-adjacent corners have injective C^0 -> C^1.
+        # Only Hom vanishing is asserted here, not Ext^1 or Ext^2.
+        for a in range(3):
+            _, _, cohomology = _corner(thread, a, a+1)
+            assert cohomology[0] == 0
     print(name + ':', 'gates', gates, 'cyclic cubic', cubic, 'quartic', quartic,
           'End dimensions', ends, flush=True)
+    print('  quartic quotient dimensions', quotients,
+          'distributivity defects', quartic_defects, flush=True)
 
 
 def main():
     good = {'first': (49, 26), 'second': (49, 26)}
     for parameter, name in ((0, 'classical'), (1, 'Jordanian')):
         first, second, _, _ = relation_pair(parameter)
-        check_pair(name, first, second, good)
+        check_pair(name, first, second, good, [0, 0, 0, 0])
     first, second, _, _ = relation_pair(1)
     g0, g1, g2 = s.eye(5), s.eye(3), s.eye(5)
     g0[0, 4] = s.Rational(2, 3)
     g1[0, 2] = s.Rational(-4, 5)
     g2[4, 1] = s.Rational(5, 7)
     check_pair('rational arrow bases', s.kronecker_product(g0, g1)*first,
-               s.kronecker_product(g1, g2)*second, good)
+               s.kronecker_product(g1, g2)*second, good, [0, 0, 0, 0])
     first, second = boundary_point()[2][:2]
     check_pair('nonquadratic boundary', first, second,
                {'first': (49, 9), 'second': (45, 20)})
-    print('All exact quartic-End subspaces and eight Serre-corner formulas verified.')
-    print('Both rigidity gates are necessary; eight further U1 corners and all '
-          'higher Serre iterates remain separate conditions.')
+    # Import only inside the executable entry point: the boundary fixture
+    # itself reuses the public bilateral-gate helper from this module.
+    from check_quadratic_boundary import quadratic_boundary_pair
+    first, second = quadratic_boundary_pair()
+    check_pair('quadratic non-Koszul boundary', first, second,
+               {'first': (49, 15), 'second': (49, 20)}, [11, 0, 0, 6])
+    print('Exact quartic-End subspaces, ten Serre corners, and quartic '
+          'distributivity formulas verified.')
+    print('After both rigidity gates, two quartic defects and six upper U1 '
+          'corners remain; all higher Serre iterates are separate conditions.')
 
 
 if __name__ == '__main__':

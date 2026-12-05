@@ -1,6 +1,6 @@
 # nc-v5：完全分類の研究方針
 
-2026-12-05 / v0.8。正本は本リポジトリの `main`。この文書を最初に読み、[AGENTS.md](AGENTS.md)、必要な本文・ノートへ進む。
+2026-12-05 / v0.9。正本は本リポジトリの `main`。この文書を最初に読み、[AGENTS.md](AGENTS.md)、必要な本文・ノートへ進む。
 
 ## 1. 最優先目標と完了条件
 
@@ -21,6 +21,9 @@ Euler degree 40 だけを仮定した全 minifold の分類とは区別する。
 主軸は **二次性からのnetの制約 → 第一netの残余層 → 有限個の両方向rigid completion → 全次数AS認識 → 軌道分類** とする。
 二netの有限 incidence は既に全AS対象を捉え、39次元threadが添字付き同型類を決める。
 従って未知の対象を取りこぼさず、余分なambient・divisor・量子化の選択を導入せずに進められる。
+全巡回の二次Frobenius条件を満たす非Koszulな有理数例を構成したため、
+二次性だけを十分条件にする経路は閉じた。両方向の剛性を必須の選別にし、
+その後の四次分配条件・上三角Serre条件・全反復の順に認識を進める。
 
 曲面からのambient構成は有効な補助構成として維持する。
 固定した滑らかな切断へのPoisson制限同型、形式Cartier対、中心商の成果は本文に保持する。
@@ -49,10 +52,14 @@ Euler degree 40 だけを仮定した全 minifold の分類とは区別する。
 | 第一netの幾何データ | `prop:determinantal-acyclic-sheaf`。det≠0全域はP2上の純1次元acyclic層、χ(F(t))=5tで記述。smooth quinticではPic^5(C)\Theta。Beauvilleの既知対応の適用。 |
 | 二次性からの両brick・半安定性 | `prop:quadratic-frobenius-two-bricks`、`lem:five-five-brick-semistable`。二次Frobenius locus全体で両netのEnd=C。次元(5,5)のEuler形式から縮小部分空間を排除。arrow群も含む半安定性とは区別。 |
 | det=0境界の排除と残る五型 | `cor:first-net-generic-rank-at-least-four`、`cor:first-net-five-kernel-types`。Atkinson–Lloyd/Atkinsonの分類を適用して一般rank≤3を排除し、直和分解により(1,1)も排除。残る核次数は `(1,2),(2,1),(1,3),(3,1),(2,2)`。線型右核は3+2 blockとなりhはquotient conicを割る。 |
+| scalar商を持つ線型核型の全軌道 | `prop:scalar-quotient-two-orbits`。Q=ell I2のSchur拡大は二軌道。Ext1(Pell,K3)を二変数二次式に同定し、rank2のpencilを分類する。M_dropは基点なしの軌道。各AS completionは未決。 |
+| 基点付き交代netの全completion排除 | `thm:cycle-no-rigid-completion`。M_cycのrigid Schur/AS completionは不存在。非零detを排除後、primitive kernelとstabilizerから候補を転置・交換を除き四つに尽くし、Φ18/19/20/22・唯一18でΨ20から全排除。二次Frobenius completionは存在する。 |
+| M_dropの非零det枝の縮約 | `prop:mdrop-rigid-determinant-four-types`。rigid SchurならdetNは二直線の積 `(z0+i z1)^a(z0−i z1)^(5−a)`、a=1..4。N0=IでN2はrank2/3・四Jordan型の冪零行列。全completionの存在・不存在は未決。 |
+| 二次Frobeniusの非Koszul点 | `prop:quadratic-frobenius-nonkoszul-boundary`。M_cycと明示した有理Nのpairは全支持・全quadを満たすが、両Ψは15/20、第一Serre Ext総次元は(0,19,288,1366)。二次性だけの十分性を否定。両剛性またはU1を加えた条件への反例ではない。 |
 | 古典・Jordanian第一netの全分類 | `thm:classical-net-unique-completion`、`thm:jordanian-net-unique-completion`。各一同型類で左右Noetherian。rank49/26、末端Serre rank1/24/26による有限認識。 |
 | 一定rank4の古典型認識 | `cor:classical-net-finite-recognition`。det=0かつ四次minor係数行列rank15。一般rank4との区別が必要。 |
 | 全次数AS条件 | `thm:v5-as-serre-recognition`。threadの3-representation-infiniteness、78次元higher zigzagのKoszul性、4-preprojectiveのbimodule4-CY性と同値。Noetherian性は別。 |
-| 第一Serre判定の有限分解 | `prop:lower-serre-corners-cubic`、`cor:two-sided-rigidity-gates`、`cor:first-serre-eight-corners`。下三角6cornerは二次性、両端2cornerはΨ_MとΨ_Nのrank26で処理できる。残る8cornerとその先の反復は未解決。 |
+| 第一Serre判定の有限分解 | `prop:diagonal-serre-distributivity`、`cor:first-serre-eight-corners`。下三角6cornerは二次性、両端2cornerは二方向rank26。全対角のExt0/1は消え、内部対角は四次商次元83/183の二条件となる。上三角6cornerと全反復は残る。 |
 | 任意のAS閉軌道fiber | `thm:local-as-at-any-regular-point`、`cor:as-closed-orbit-fiber-as`。任意Koszul–AS特殊点からの一般化、閉軌道代表がASであるfiberの全点認識。Noetherian性は代表に同仮定。AS性の逆向きの特殊化は未証明。 |
 | 固定netでのSerre判定安定 | `prop:fixed-net-serre-termination`。有限候補上ではある有限段で安定するが、停止段数の実効的・一様な上界は未証明。 |
 | 古典点の全形式分類 | `thm:formal-poisson-classification`、`thm:jacobi-nilradical-complete`。21変数23二次式、Grassmann錐とconic錐、nilradical長385・指数3。 |
@@ -75,9 +82,14 @@ Euler degree 40 だけを仮定した全 minifold の分類とは区別する。
 古典の一定rank4と非零Jordanianは既知の一意性で先に確定する。
 残る各層でrank18 incidence、両netのrank49、二方向のrank26、支持条件を解き、候補被覆の存在・次数・退化を求める。
 線型核型では `[K3 C;0 Q2]` を使い、(1,2)ではdet Q2が可約・非被約conicとなる条件から着手する。
-境界の試験例はM_dropの(1,2,1)とM_cycの(2,2,0)・基点付き型であり、いずれもAS completionは未判定。
+Q2=ell I2の枝は二軌道まで分類済みである。基点なしpencilのM_dropと共通一次因子を持つ第二代表のcompletionを調べる。
+M_cycの(2,2,0)・基点付き型はrigid Schur/AS completionの全不存在を証明済みなので、
+この軌道を残余候補から除く。その証明で用いたprimitive kernelと安定化群の持上げを、
+他の境界netの有限候補分類へ適用する。
 M_dropの二次Frobenius completionでdetN≠0ならNの五次曲線は指定点で重複度≥2となるため、滑らかな第二detは除外済み。
-この場合は特異五次曲線の純層とdetN恒等零・rank4の二枝へ絞ってincidenceを解く。
+さらに剛性を課すと非零detは二直線 `(z0+i z1),(z0−i z1)` の積で、重複度はa=1..4に限定される。
+N0=Iに正規化し、N1の二固有値とN2の四つの冪零Jordan型からincidenceを解く。
+detN恒等零・rank4の枝も別に保持する。
 滑らかな五次曲線の線束だけに制限せず、特異・可約・非被約のFitting曲線も扱う。
 層別化の存在定理を、その層の具体的な列挙と混同しない。
 
@@ -92,8 +104,13 @@ rank18、支持、両方向rank49/26、巡回次数3–5の二次性、第一net
 `as_recognition.tex` の全inverse Serre反復を基準にする。
 最初の必要条件は階数(179,1429,1801)、両末端は1→25→50→49である。
 `serre_corner_reduction.tex` により二次性で下三角6cornerが消滅し、両端は二方向のrank26で処理できる。
-残る8corner `(1,1),(2,2),(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)` の消滅をまず決める。
-これらの自動性、U1または二次Frobenius性の全ASへの十分性は一般には未証明。
+全対角のExt0/1は消滅し、Ext2は三つの関係配置の分配欠損Δ_iに等しい。
+両剛性の後は、四次商次元83/183の二条件と、
+上三角6corner `(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)` のExt0/1/2消滅を決める。
+これらが二次性と両剛性から自動的に従うか、U1が全ASへ十分かは未証明。
+二次Frobenius性だけの十分性は明示反例で否定済みである。
+新反例は `--demo quadratic-boundary --first-serre` で再現でき、
+両Θ49・巡回quad全通過と両Ψ15/20・Ext1=19を同時に検査する基準入力にする。
 候補数の一様上界からSerre停止段数の上界を推論しない。
 まず各具体的な候補族でgeometric helixの構成、古典モデルへのfiltration、
 または全反復を伝播させる補題を狙う。左右Noetherian性は独立に確認する。
@@ -105,7 +122,8 @@ rank18、支持、両方向rank49/26、巡回次数3–5の二次性、第一net
 次は、この既知の全分類と他の商fiberを比較し、どの候補がその外にあるかを決める。
 全AS点のG_s半安定性と、その閉軌道代表へのAS性の特殊化は別々の未解決問題である。
 非標準的な同変模型のテンソル係数表示は、他fiberの認識に必要な範囲で計算する。
-既知の不安定非AS境界は二次性を失うため、二次Frobenius後の反例として使わない。
+古典第一netを保つ不安定非AS境界は二次性を失う。新しいM_cycの非Koszul例は二次性を保つが、
+そのG_s不安定性や、両剛性を課したlocusの全境界についてはまだ結論していない。
 古典点を通らない成分と、残るrank4の基点・因子退化を覆う。
 Kronecker brickだけからarrow SL3を含む半安定性を結論してはならない。具体的反例は `prop:kronecker-brick-arrow-unstable`。
 全第一netの分岐と全completionを覆ったことを示してから、標識忘却を扱う。

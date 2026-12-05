@@ -1,6 +1,6 @@
 # Noncommutative quintic del Pezzo threefolds
 
-2026-12-05 / v0.8。日本語研究草稿。正本は `main`。
+2026-12-05 / v0.9。日本語研究草稿。正本は `main`。
 
 **最優先目標は、標準V5型AS-regular Z-algebraの完全分類です。**
 再開は [研究方針](00_research_plan.md) から。分類対象は隣接生成数 `(5,3,5,7)`、
@@ -19,10 +19,13 @@
 | 全第一net上の候補 | rigid Schur locusのPGL5商はGr(5,15)上で準有限・非分岐。全ASを含み、各点で23方程式のétale局所表示を持ちます。 |
 | 候補の有限性 | 被約基底を有限層別化すると候補被覆は有限étale。候補数に一様有限上界がありますが、その値・層・被覆は未列挙です。 |
 | 第一netの幾何と排除 | 二次Frobenius条件から両netがbrick。この次元ではKronecker半安定となり、一般rank≤3と両側線型核型(1,1)を排除。det≠0のacyclic純層と、rank4の五型 `(1,2),(2,1),(1,3),(3,1),(2,2)` が残ります。 |
-| 境界例のcompletion制約 | M_dropの二次Frobenius completionでdetN≠0なら、指定点で行列式五次曲線の重複度が2以上。滑らかな第二detを持つcompletionを排除しました。特異な場合とdetN=0は未判定です。 |
+| 線型核の一境界の全軌道 | 商が `Q=ell I2` となるSchur第一netは正確に二軌道。二変数二次式のpencilの基点なし・共通一次因子ありに対応し、M_dropは前者です。各AS completionは未判定です。 |
+| M_dropのcompletion制約 | rigid Schur completionの非零detは `c(z0+i z1)^a(z0−i z1)^(5−a), a=1,2,3,4` に限定。N0=IとするとN2はrank2/3の冪零行列でJordan型は四つ。これらとdetN=0の枝は未決です。 |
+| 基点を持つ交代netの全排除 | **M_cycのrigid Schur completionは不存在。** 必要な対称性を持つ候補を転置・変数交換を除き四つに尽くし、Φ階数18/19/20/22と唯一18候補のΨ階数20から全て排除。二次Frobenius completionは存在します。 |
+| 二次性だけの十分性 | **否定。** 全支持と巡回次数3–5の二次性を満たす78次元Frobenius代数で、非Koszulな有理数例を構成。両Θは49ですがΨは15/20、第一SerreのExt総次元は `(0,19,288,1366)` です。 |
 | 解決済みのfiber | 古典・非零Jordanian第一netのAS completionは各一つ。rank49/26または末端Serre rank1/24/26が必要十分で、左右Noetherianです。 |
 | 一般のAS判定 | 3-representation-infiniteness、78次元higher zigzagのKoszul性、4-preprojectiveのbimodule4-CY性と同値。固定netの有限候補ではSerre判定はある有限段で安定しますが、実効・一様上界は未証明です。 |
-| 第一Serre条件の縮約 | 16cornerの下三角6つは二次性で自動消滅。両端2つは二方向の剛性rank26に一致し、残る8cornerを明示しました。U1から全反復への伝播は未証明です。 |
+| 第一Serre条件の縮約 | 下三角6つは二次性、両端2つは二方向の剛性rank26で処理。四対角のExt0/1は自動消滅し、残る内部対角は四次商次元83/183の二条件。上三角6cornerと高次反復は残ります。 |
 | 一般の閉軌道fiber | 閉軌道代表がKoszul–ASなら閉rank locus内の同じGIT fiberの全点がAS。代表が左右Noetherianなら全点もそうなります。全ASの半安定性・閉軌道代表へのAS性の特殊化は未証明です。 |
 | 形式分類 | 古典点は21変数23二次式のJacobi完備錐の商。Grassmann錐とconic錐、nilradical長385・指数3、全radical・primary分解を決定。 |
 | 実際の族・成分 | Jordanian全複素族、古典点を通る113/104次元成分、一般軌道余次元8。Jordanian半安定部分は古典・非零の二軌道。古典GIT fiberの全点に左右Noetherian AS性を得ています。 |
@@ -52,8 +55,11 @@ Python 3と [requirements.txt](requirements.txt) の依存を使います。
 python -m pip install -r requirements.txt
 python scripts/check_first_net_stability.py
 python scripts/check_serre_corners.py
+python scripts/check_quadratic_boundary.py
+python scripts/check_cycle_completion.py
 python scripts/analyze_candidate.py --self-check
 python scripts/analyze_candidate.py --demo classical
+python scripts/analyze_candidate.py --demo quadratic-boundary --first-serre
 python scripts/analyze_candidate.py --input candidate.json --first-serre
 latexmk -norc -r .latexmkrc papers/nc-v5.tex
 ```

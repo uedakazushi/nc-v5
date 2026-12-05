@@ -52,6 +52,17 @@ def rank_drop_net():
                      [0, 0, 0, 0, z2]])
 
 
+def cycle_net():
+    """A skew brick with a base point in its quadratic primitive kernel."""
+    matrices = [s.zeros(5) for _ in range(3)]
+    for j, edges in enumerate((((0, 1),), ((1, 2), (3, 4)),
+                               ((2, 3), (4, 0)))):
+        for a, b in edges:
+            matrices[j][a, b] = 1
+            matrices[j][b, a] = -1
+    return matrices
+
+
 def main():
     z0, z1, z2 = Z
     m0 = polynomial_net(classical_net())

@@ -1,6 +1,6 @@
 # nc-v5 の作業指示
 
-2026-12-05 / v0.8
+2026-12-05 / v0.9
 
 ## 入口と正本
 
@@ -40,14 +40,15 @@
 
 - 最優先は AS-regular Z-algebra による非可換 quintic del Pezzo 3-fold の定義と分類。数値型の分類、Poisson 構造の分類、形式量子化を、乗法を持つ代数・qgr 圏の大域分類の代わりにしない。
 - 完全分類への主軸は第一netと全rigid Schur completionの候補空間。`finite_candidate_space.tex` の準有限・非分岐な候補商と `determinantal_sheaves.tex` の純層・階数境界を入口に、全対象を覆う候補被覆と全次数AS/noetherian認識を進める。候補の有限層別化や一様個数上界の存在を、層・数値上界の列挙や一様Serre停止と混同しない。古典点を通らない成分も対象に含める。
-- 二次Frobenius locusでは両netがbrickで、この(5,5)三矢型ではKronecker半安定。一般rank≤3と両側線型核(1,1)は排除済み。rank4の残る五型・非零det純層・両方向剛性rank26を入口にする。第一Serreの下三角6cornerと両端2cornerの既知処理を使い、残る8cornerと全反復を混同しない。
+- 二次Frobenius locusでは両netがbrickで、この(5,5)三矢型ではKronecker半安定。一般rank≤3と両側線型核(1,1)は排除済み。rank4の残る五型・非零det純層・両方向剛性rank26を入口にする。第一Serreの下三角6cornerと両端2cornerを処理した後、内部対角の四次商次元83/183と上三角6cornerが残る。U1と全反復を混同しない。
+- scalar商Q=ell I2の線型核Schur netは二軌道に分類済みだが、その全AS completionは未判定。M_cycのrigid Schur/AS completionは全候補分類によって不存在を証明済みであり、二次Frobenius completionは存在する。M_dropの非零det枝は二直線の積・四重複度型へ限定済み。新しい有理数例は全二次Frobenius条件を満たして非Koszulであり、二次性だけの十分性は否定済み。ただし両剛性またはU1を課した十分性の反例ではない。
 - 曲面からのambient構成は有効な補助構成として保持する。全AS対象に滑らかなPoisson切断があるとは仮定しない。形式Cartier対・一つの量子中心元による商と、非形式的代数化・quantum Serreとの比較・二つの量子中心元の同時持上げは別問題である。全分類の被覆・認識を短縮する場合に限って補助構成を優先する。
 - 標準 helix (O(-1), U, Q^*, O) の標識を保った分類を先に扱い、その後に標識忘却・mutation・圏同値を扱う。noetherian 性、AS 性、Koszul 性、成長、形式変形、代数化を混同しない。
 - papers/nc-v5.tex が本文のある主原稿。notes/literature.md は一次文献と参照箇所、docs/reproduction.md は現在の再現方法・実際の検証範囲を管理する。
 - 既知の Poisson 多様体の二成分と自然な Jacobi 方程式のスキーム構造を区別する。形式 AS 比較で証明済みの範囲と大域分類を区別し、未確認の新規性を断言しない。
 - 二つの net の有限 incidence は大域的な同型類の還元先であり、全点の AS/noetherian 性を自動的に保証しない。古典点を通る二成分の特定、非常に一般の複素 AS 繊維の存在、共通の Zariski 開集合上の全繊維の認識、全大域成分の分類を区別する。
 - 古典・非零 Jordanian 第一関係では全 AS completion の一意性と有限 Serre 判定を得ている。一般第一関係に対する Schur 性・相対剛性・第一 Serre 条件の十分性は未証明であり、この二つの fiber の定理を一般化して使わない。第一関係の認識と、選んだ第二関係まで含む AS 認識を区別する。
-- 古典 affine GIT fiber と閉 rank locus の交わりは全点が左右 Noetherian AS であり、equivariant_germ.tex の同変形式比較と自動代数化によりJacobi nullconeの付随束となる。被約成分107次元三つ・103次元一つ、および九つのGrassmann標準形族と古典・非零Jordanianの二点で、そのfiber内の添字付き同型類を尽くす。全AS locusの被覆、他のfiber、テンソル係数への明示写像は未解決である。支持を保つ明示非AS境界は既に二次性を失い、二次Frobenius条件を満たす非Koszul例ではない。
+- 古典 affine GIT fiber と閉 rank locus の交わりは全点が左右 Noetherian AS であり、equivariant_germ.tex の同変形式比較と自動代数化によりJacobi nullconeの付随束となる。被約成分107次元三つ・103次元一つ、および九つのGrassmann標準形族と古典・非零Jordanianの二点で、そのfiber内の添字付き同型類を尽くす。全AS locusの被覆、他のfiber、テンソル係数への明示写像は未解決である。古典第一netを保つ非二次境界と、M_cycの二次・非Koszul境界は異なる例として保持する。
 - 任意のKoszul–AS閉軌道を代表とするGIT fiberは閉rank locus内の全点がASで、Noetherian性も代表の同仮定から従う。全ASの半安定性と閉軌道へのAS性の特殊化は未証明。Kronecker二頂点半安定性をarrow群を含むtensor半安定性に置き換えない。
 - Wronski写像の次数42はGrassmann型Poissonデータの有限表示の次数であり、全量子化モジュライの次数ではない。三つの被約nullcone成分は上記の追加比較によって古典GIT fiberへ移せる。固定六重根条件の重複度5,9,5をscheme-theoretic nullconeの重複度と同一視しない。既知の行列・Wronski幾何と本研究の具体的適用を区別する。
 - 著者表示は本人の指定を待つ。共同編集権限・公開範囲を数学的共同研究や著者の合意と同一視しない。
