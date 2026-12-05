@@ -525,6 +525,18 @@ def main():
         assert DomainMatrix.hstack(*columns).rank() == 23
     print('Verified second rigidity rank 23 for the two staggered split (2,3) forms over QQ(t)')
 
+    lowest_L = s.zeros(4)
+    lowest_L[1, 0] = 1
+    lowest_D = s.diag(lowest_L, 1)
+    for alpha in (s.Integer(0), s.Rational(1, 4)):
+        X = s.diag(alpha, first_root, root_block)
+        A = s.diag((s.eye(4)-lowest_L)*X, 0)
+        A[2, 4] = A[4, 0] = 1
+        B = identity-lowest_D-2*A
+        assert contract(mixed_first, U*lowest_D+V*B+W*A).rank() == 18
+        assert s.trace(A) == alpha+2*first_root+second_root
+    print('Verified the negative-weight multiplicity-one (2,1,1) deformation over QQ')
+
     mixed_start_D = extreme_D.copy()
     mixed_start_D[1, 3] = 1
     for shift in (s.Integer(0), s.Rational(1, 4)):

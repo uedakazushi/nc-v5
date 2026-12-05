@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.104。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.105。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.105 の命題 `prop:split-nonmonomial-multiplicity-one-two-one-one-weights` は両分裂商の重複度一の $(2,1,1)$ 型で短い鎖の重みと逆向き結合を制限する。右核・接合余核と跡変形を本文で計算する。`python scripts/check_split_zero_three_chain.py` で負の重みの最後の枝の跡変形を有理数上の二点で照合する。
 
 v0.104 の定理 `thm:split-two-three-multiplicity-one-two-two` と系 `cor:split-nonmonomial-multiplicity-one-two-two-exclusion` は両分裂商の重複度一の $(2,2)$ 型を全排除する。`python scripts/check_split_zero_three_chain.py` で最終二表示の接合階数十八と第二方向の剛性階数二十三を確認する。
 

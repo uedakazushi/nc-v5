@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.104。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.105。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1182,3 +1182,5 @@ Jordanian相対逆twistはnc-mukai-umemuraの議論を方法として比較し�
 定理 `thm:split-two-three-multiplicity-one-two-two` で分裂商 $\{2,3\}$ 型の重複度一の $(2,2)$ 型を全排除した。$\{1,3\}$ 型の $(2,2)$ では逆向き結合だけが残る。$g=w^2$ の順向き結合だけの二表示の剛性階数は二十三。
 
 系 `cor:split-nonmonomial-multiplicity-one-two-two-exclusion` で $g=uw$ の逆向き結合だけの場合も全排除した。$u^2,w^2$ の評価が共に残る条件は、交換子または第一方向の評価による消滅と矛盾する。
+
+命題 `prop:split-nonmonomial-multiplicity-one-two-one-one-weights` で両分裂商の重複度一の $(2,1,1)$ 型の短い鎖の重みを零と一に限定した。両短鎖が重み一なら逆向き結合は零である。外側の重みの最後の枝は巡回ブロックを固定した跡変形で排除する。
