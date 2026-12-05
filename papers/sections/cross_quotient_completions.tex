@@ -3384,3 +3384,29 @@ r&\text{追加排除}&\text{残る配置}&\text{残る場合}&\text{階数候補
 では階数二を課す。計算上限に達した場合はその検査で候補を除かない。
 \nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
 \end{proof}
+
+\begin{proposition}[$(vw,uw^2)$ 型の接合微分の同時非消滅]
+\label{prop:cross-vw-u-w-square-joint-differential-open}
+命題 \ref{prop:cross-vw-u-w-square-compressed-rigidity} の残余について、
+微分の指定階数の小行列式を開条件に加えると、次の残数を得る。
+\[
+\begin{array}{c|r|r|r|r}
+r&\text{追加排除}&\text{残る配置}&\text{残る場合}&\text{階数候補}\\\hline
+3&1&14&21&42\\
+4&3&20&31&81
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+前命題の上限内で、指定階数の小行列式を全列挙した微分行列を使う。
+簡約後の非零小行列式を四十八個まで集め、全列挙できた場合にだけ
+それらを一つの非消滅条件の組とする。
+該当する階数の点では、各組に少なくとも一つ非零の式がある。
+従って一組の共通因子はその点で非零であり、その因子の因子で
+割り切れる既知の消滅式を割ったものも消える。
+こうして得た帰結で、行列式係数、指定階数の小行列式、
+第一方向の余因子評価、および微分の小行列式の組を簡約する。
+一組がすべて消えるか、微分の小行列式の組と別の組から一式ずつ選んだ
+積がすべて消えれば候補を除く。積は選択が四十八通り以下の場合に検査する。
+\nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
+\end{proof}

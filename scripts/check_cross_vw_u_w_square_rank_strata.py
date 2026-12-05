@@ -911,6 +911,8 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
         pass
     evaluations = compressed_extension_rows(blocks, ranks, columns, rows, ring, bounded_reduce)
 
+    differential_families = []
+
     def deficient(group, required):
         result = list(islice(evaluations(group), 65))
         if len(result) > 64 or any(row is None for row in result):
@@ -925,9 +927,15 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
             return False
         matrix = {i: {j: row[j] for j in live} for i, row in enumerate(unique)}
         determinant = minor_evaluator(matrix, ring.zero, bounded_reduce)
-        return all(not determinant(I, J)
-                   for I in combinations(range(len(unique)), required)
-                   for J in combinations(live, required))
+        minors = []
+        for I, J in product(combinations(range(len(unique)), required), combinations(live, required)):
+            if value := determinant(I, J):
+                minors.append(value)
+                if len(minors) > 48:
+                    return False
+        if minors:
+            differential_families.append(sorted(set(minors), key=lambda f: (len(f), str(f))))
+        return not minors
 
     for required, group in sorted(variations, key=lambda item: item[0]):
         steps = 0
@@ -940,6 +948,25 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
     try:
         if deficient((directions[0], directions[3]), 2):
             return "compressed first independence"
+    except ReductionLimit:
+        pass
+    steps = 0
+    try:
+        for group in differential_families:
+            localize_at_common_factor(group)
+        combined_families = [*families, *derivative_families, *differential_families]
+        for index, group in enumerate(combined_families):
+            reduced_group = [value for f in group if (value := bounded_reduce(f))]
+            if not reduced_group:
+                return "joint differential open conditions"
+            if index < len(families) + len(derivative_families):
+                continue
+            for other in combined_families[:index]:
+                if len(reduced_group)*len(other) <= 48 and all(
+                    len(f)*len(g) <= 400 and not bounded_reduce(f*g)
+                    for f, g in product(reduced_group, other)
+                ):
+                    return "joint differential open conditions"
     except ReductionLimit:
         pass
     del basis[before_a1:]
@@ -1194,7 +1221,7 @@ def main():
         3: ({2: 27, 3: 29, 4: 7}, {
             "Laurent joint support": 1,
             "a1 open condition": 4,
-            "both deferred": 36,
+            "both deferred": 35,
             "bounded ideal": 5,
             "cofactor pairings": 7,
             "compressed second rigidity": 2,
@@ -1207,6 +1234,7 @@ def main():
             "factor localization rank": 1,
             "first direction open conditions": 14,
             "incidence support": 24,
+            "joint differential open conditions": 1,
             "joint support": 1,
             "low-degree determinant": 1,
             "low-degree extension support": 10,
@@ -1215,11 +1243,11 @@ def main():
             "reduced extension support": 13,
             "second pairings deferred": 7,
             "second support": 8,
-        }, {2: 7, 3: 11, 4: 4}, 15, 23, 0, {}),
+        }, {2: 7, 3: 11, 4: 3}, 14, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
             "a1 open condition": 8,
-            "both deferred": 71,
+            "both deferred": 69,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1234,16 +1262,17 @@ def main():
             "factor localization first rigidity": 2,
             "first direction open conditions": 10,
             "incidence support": 85,
+            "joint differential open conditions": 3,
             "joint support": 20,
             "low-degree determinant": 28,
             "low-degree rank": 11,
             "lower rank": 2,
             "reduced extension support": 15,
-            "remaining": 2,
+            "remaining": 1,
             "second pairings": 1,
             "second pairings deferred": 11,
             "second support": 14,
-        }, {1: 3, 2: 14, 3: 14, 4: 1}, 21, 68, 0, {}),
+        }, {1: 3, 2: 14, 3: 14}, 20, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,
