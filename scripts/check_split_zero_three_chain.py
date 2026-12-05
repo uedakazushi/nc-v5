@@ -273,6 +273,16 @@ def main():
         assert s.trace(A) == half+first_root+second_root+shift
     print('Verified the multiplicity-zero rank-one deformation over QQ')
 
+    four_chain_D = s.zeros(5)
+    four_chain_D[1, 0] = four_chain_D[2, 1] = four_chain_D[3, 2] = 1
+    for shift in (s.Integer(0), s.Rational(1, 4)):
+        initial_A = s.diag(0, half, half, shift, first_root+second_root)
+        initial_A[0, 4], initial_A[4, 0] = -first_root*second_root, 1
+        B = identity-2*initial_A
+        assert contract(first, U*four_chain_D+V*B+W*initial_A).rank() == 18
+        assert s.trace(initial_A) == 1+first_root+second_root+shift
+    print('Verified the weight-zero (4,1) deformation over QQ')
+
 
 if __name__ == '__main__':
     main()
