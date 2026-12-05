@@ -3567,3 +3567,89 @@ $J(\nu)=0$ かつ $\eta=(\alpha-\nu)z/p_*$ が必要であり，
 $\gamma=1$ を保ちつつ trace が変化する．
 これらも第二方向の剛性に反する．
 \end{proof}
+
+\begin{proposition}[第八型の最後の単根枝の右核条件]
+\label{prop:double-line-eighth-simple-rankthree-kernel}
+第八型の rigid Schur completion を
+$N_v+tN_u+N_w=I$ と正規化し，$D=N_w=B\oplus I$，
+$A=N_u=\left(\begin{smallmatrix}X&P\\q&0\end{smallmatrix}\right)$ と書く．
+$B$ は四次元の階数二冪零行列である．このとき
+\[
+ q\ne0,\qquad X(\ker B)\subset\operatorname{im}B,qquad \dim\ker Q_N=4
+\]
+が必要である．特に $c=\operatorname{rank}[A,D]$ は一または二であり，
+$c=1$ なら $P=0$，$\operatorname{rank}\delta_C=1$，
+$c=2$ なら $\delta_C=0$ である．
+\end{proposition}
+\begin{proof}
+既出の排除から $e=1$，$\operatorname{rank}D=3$ であり，一固有値側は一次元である．
+右下 block が零なのは $[T,A]=DA$ による．
+$\rho$ を $X:\ker B\to E_0/\operatorname{im}B$ の誘導階数とすれば，
+$\beta=4-\rho$，$c+\rho+\gamma=2$ である．
+
+\paragraph{零固有値側から出る block．}
+$q=0$ なら $A$ の右下 scalar を動かしても，交換子は不変である．
+右核の $(x,y)$ はともに零固有値側にあり，この核とその上の接合写像も不変である．
+従って固定第一 net に対して階数十八を保ちながら $A$ の trace が変わり，
+第二方向の剛性に反する．よって $q\ne0$ である．
+
+\paragraph{$\rho=1$ の場合．}
+このとき $c=1$，$\gamma=0$ である．
+交換子の下右 block は零であり，下左 block $q(B-I)$ は非零なので，
+$c=1$ から上右 block $(I-B)P$ は零となる．従って $P=0$ である．
+第二拡大成分の接写像は，既述の通り $pAy,pA^2y$ で張られ，
+二つの写像は独立でなければならない．
+
+$B$ の鎖の長さが $(2,2)$ なら，$\ker B=\operatorname{im} B$ と補空間を取り，
+$B=\left(\begin{smallmatrix}0&I\\0&0\end{smallmatrix}\right)$ とできる．
+この分解で $X$ の下左 block $R$ の階数は $\rho=1$ である．
+$[X,B]$ は対角 block $-R,R$，下左 block 零の上三角行列なので階数二以上となり，
+$c=1$ に反する．
+
+残る長さ $(3,1)$ について，$B$ の長い鎖を $b_0,b_1,b_2$（重み $0,1,2$），
+短い鎖を $d$（重み $k$）とする．
+$X=(I+B)^{-1}X_0$，$X_0$ は重み零である．
+$k\ne0$ なら $Xb_0$ は $b_0$ の倍数で，
+$\rho=1$ により許される $y$ は $b_0$ の倍数に限られる．
+このとき $Ay=\alpha y+(0,qy)$ である．
+左核条件 $p[A,D]y=0$ から $p_1 qy=0$ となり，
+$F=0$，$P=0$ なので $pA^2y=\alpha pAy$ である．矛盾である．
+
+$k=0$ の場合，$X$ の最低重みの block を $Z$ とし，
+$Xb_1=a_1(b_1-b_0)$，$Xb_2=a_2(b_2-b_1+b_0)$ と書く．
+$Zb_0$ が $b_0$ に比例すれば，同じ理由で二式は比例する．
+そうでなければ
+\[
+ [X,B]b_1=Zb_0-a_1b_0,\qquad
+ [X,B]b_2=(a_1-a_2)(b_1-b_0)
+\]
+である．最初の列は $d$ 成分が非零であり，$c=1$ より二番目の列は零である．
+また $[X,B]$ は $b_0,d$ を殺す．従って下左 block $q(B-I)$ は
+$b_1$ だけに支持する行の倍数でなければならない．
+ところが $q$ は一つの重みに支持するため，これは非零の $q$ には不可能である．
+実際，重み零なら $q(B-I)$ の重み零成分は非零であり，
+重み一ならその $b_2$ 成分は $qb_1\ne0$，
+重み二ならその $b_2$ 成分は $-qb_2\ne0$ である．
+従って $\rho=1$ はすべて排除され，結論は階数式から従う．
+\end{proof}
+
+\begin{corollary}[平方零の零固有値側における単根枝の制約]
+\label{cor:double-line-eighth-simple-squarezero}
+前命題の設定で $B^2=0$ かつ $q|_{\ker B}\ne0$ なら，
+$BP\ne0$，$c=2$，$\delta_C=0$ が必要である．
+\end{corollary}
+\begin{proof}
+前命題により $X(\ker B)\subset\operatorname{im}B=\ker B$ である．
+$q y\ne0$ となる $y\in\ker B$ を取れば，
+$[A,D]y=-DAy=(0,-q y)$ である．
+従って交換子の像は一固有値側全体を含み，左核の行の一固有値側成分は零である．
+
+$BP=0$ と仮定し，$A$ の右下の scalar を $a$ に動かす．
+交換子は変わらず，右核では $y$ が常に零固有値側にあるので右核も変わらない．
+$V_0^2-A^2$ の変化のうち，左核の行で見えるのは
+上右 block の $(t^2-1)aP$ だけである．
+一方 $BP=0$ なら $P=(I-B)P$ は交換子の像に入るので，この変化も左核で消える．
+よって接合写像を保ったまま trace が変わる．第二方向の剛性に反するので $BP\ne0$ である．
+すると $P$ による非零の交換子列は零固有値側に入り，一固有値側と独立になる．
+従って $c=2$，$\gamma=0$ を得る．
+\end{proof}

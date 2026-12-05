@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-05 / v0.44。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-05 / v0.45。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -963,7 +963,7 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 
 二重直線商の第3型は定理 `thm:double-line-third-exclusion`、第5・第7型は定理 `thm:double-line-fifth-seventh-exclusion` で全排除。後二型の残余単項式について、重み付き Jordan 鎖から485配置を生成し、階数条件の ideal による剰余で非スカラー自己準同型の存在を確認する。
 
-第8型の第二行列式は $w H(u,v)$ に限る。$N_w$ の階数は三（定理 `thm:double-line-eighth-simple-ranktwo-exclusion`）。重複度零の全排除は定理 `thm:double-line-eighth-binary-rankthree-exclusion`、`thm:double-line-eighth-binary-ranktwo-exclusion` と系 `cor:double-line-eighth-rankone-exclusion`。重複度三以上は命題 `prop:double-line-eighth-w-multiplicity`、二重因子は定理 `thm:double-line-eighth-double-factor-exclusion` で全排除。二重因子の最終四族の剛性階数は有理関数体上で求め、階数十八の全特殊点に上界を延長した。一重・階数二の枝では結合の重みを絞り、接合階数を保ちながら $N_u$ の trace が変わる変形で最後の配置を全排除した。次は一重・階数三の枝で零固有値側の Jordan 型 $(3,1)$ と $(2,2)$ を調べる。
+第8型の第二行列式は $w H(u,v)$ に限る。$N_w$ の階数は三（定理 `thm:double-line-eighth-simple-ranktwo-exclusion`）。重複度零の全排除は定理 `thm:double-line-eighth-binary-rankthree-exclusion`、`thm:double-line-eighth-binary-ranktwo-exclusion` と系 `cor:double-line-eighth-rankone-exclusion`。重複度三以上は命題 `prop:double-line-eighth-w-multiplicity`、二重因子は定理 `thm:double-line-eighth-double-factor-exclusion` で全排除。二重因子の最終四族の剛性階数は有理関数体上で求め、階数十八の全特殊点に上界を延長した。一重・階数二の枝では結合の重みを絞り、接合階数を保ちながら $N_u$ の trace が変わる変形で最後の配置を全排除した。一重・階数三の枝では零固有値側の Jordan 型 $(3,1)$ と $(2,2)$ の両方で接合右核三次元を排除し、零固有値側から出る block は非零となる。残る右核四次元では交換子階数一なら接合写像階数一、交換子階数二なら接合写像零（命題 `prop:double-line-eighth-simple-rankthree-kernel`）。零固有値側が平方零で $q|_{\ker B}\ne0$ のときは $BP\ne0$、交換子階数二に限る。
 
 ### 課題別の着手手順
 

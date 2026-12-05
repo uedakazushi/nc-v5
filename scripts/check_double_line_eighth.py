@@ -384,6 +384,54 @@ def main():
                                                        s.zeros(2, 3), s.zeros(2), 2))
 
 
+def check_simple_factor_rank_three_boundaries():
+    extension = jordan_lift(V**2-U**2, 0)
+    first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(JORDAN_Q))
+
+    B = s.zeros(4)
+    B[:2, 2:] = s.eye(2)
+    X = s.zeros(4)
+    X[2, 0] = 1
+    assert (X*B - B*X).rank() == 2
+
+    B = s.zeros(4)
+    B[0, 1] = B[1, 2] = 1
+    X = s.diag(1, 2, 2, 3)
+    X[3, 0] = 1
+    X = (s.eye(4) + B).inv()*X
+    for row in (s.Matrix([[1, 0, 0, 0]]), s.Matrix([[0, 1, 0, 0]]),
+                s.Matrix([[0, 0, 1, 0]])):
+        assert (X*B - B*X).col_join(row*(B-s.eye(4))).rank() >= 2
+    print('Simple factor, rank three: verified commutator obstruction at the smaller right kernel')
+
+    D = s.diag(B, 1)
+    A = s.diag(X, 0)
+    A[3, 4] = 1
+    ranks = set()
+    for value in (0, 1, 2):
+        A[4, 4] = value
+        N = U*A + V*(s.eye(5)-D) + W*D
+        ranks.add(contract(first, N).rank())
+    assert len(ranks) == 1
+    print('Simple factor, rank three: checked scalar variation with zero outgoing block')
+
+
+def check_squarezero_simple_factor_variation():
+    extension = jordan_lift(V**2-U**2, 0)
+    first = K.row_join(extension).col_join(s.zeros(2, 3).row_join(JORDAN_Q))
+    D = s.diag(0, 0, 0, 0, 1)
+    D[0, 2] = D[1, 3] = 1
+    A = s.diag(1, -1, 1, -1, 0)
+    A[4, 0] = A[1, 4] = 1
+    ranks = set()
+    for value in (0, 1, 2):
+        A[4, 4] = value
+        N = U*A + V*(s.eye(5)-A-D) + W*D
+        ranks.add(contract(first, N).rank())
+    assert len(ranks) == 1
+    print('Simple factor, square-zero zero block: checked scalar variation with BP=0')
+
+
 if __name__ == '__main__':
     main()
     check_rank_boundaries()
@@ -396,3 +444,5 @@ if __name__ == '__main__':
     check_double_factor_commutator_one()
     check_double_factor_commutator_two()
     check_simple_factor_rank_two_families()
+    check_simple_factor_rank_three_boundaries()
+    check_squarezero_simple_factor_variation()
