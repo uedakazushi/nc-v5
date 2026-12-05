@@ -3218,3 +3218,29 @@ $S$ 多項式を作り、同様に剰余を加える。百式を先頭から検�
 計算の上限内で、いずれかの方向について全評価が消える場合を除く。
 \nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
 \end{proof}
+
+\begin{proposition}[$(vw,uw^2)$ 型の拡大方向の接合イデアル検査]
+\label{prop:cross-vw-u-w-square-bounded-derivatives}
+命題 \ref{prop:cross-vw-u-w-square-bounded-ideal} の残余に対して、
+拡大微分の階数を接合イデアルの帰結で検査すると、次の残数を得る。
+\[
+\begin{array}{c|r|r|r|r}
+r&\text{追加排除}&\text{残る配置}&\text{残る場合}&\text{階数候補}\\\hline
+3&0&21&30&63\\
+4&1&23&36&109
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+前命題で得た首係数一の式のリストで多項式を割る。
+階数が指定値の点では、ある列を除いた小行列式がすべて消えるとき、
+接合の右核の当該座標は恒等的に零となる。左核については行を除く。
+この判定と重みごとの核・余核の次元を使い、
+第二方向の接合微分の階数を上から抑える。
+さらに、余因子で生成される左右の核を用いて微分を評価し、
+その成分を同じ式のリストで簡約する。
+簡約した多項式行列の有理関数体上の階数は、各点での階数の上界になる。
+同じ重みを持つ第一方向の二列についても、余因子評価の二次小行列式を簡約する。
+除算や行列の計算が上限に達した検査では候補を残す。
+\nolinkurl{scripts/check_cross_vw_u_w_square_rank_strata.py} が集計を再現する。
+\end{proof}

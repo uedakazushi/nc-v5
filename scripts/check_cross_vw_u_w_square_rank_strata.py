@@ -698,7 +698,7 @@ def joint_support_obstruction(blocks, ranks, determinant, normal, directions, la
     ) is False
 
 
-def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, rows):
+def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, rows, variations):
     """Use a bounded list of ideal consequences over the rationals."""
     variables = sorted(set().union(*(f.free_symbols for block in blocks for f in block.values())),
                        key=str)
@@ -736,17 +736,17 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                     - g.mul_monom(tuple(a-b for a, b in zip(common, g.LM))))
 
     if any(f.is_ground for f in basis):
-        return True
+        return "bounded ideal"
     coefficients = [reduce(ring.from_expr(f)) for f in determinant]
     if not any(coefficients):
-        return True
+        return "bounded ideal"
     families = [list(filter(None, coefficients))]
     for block, rank in compressed:
         if not rank:
             continue
         minors = list(islice(block_minors(block, rank, ring, reduce), 49))
         if not minors:
-            return True
+            return "bounded ideal"
         if len(minors) <= 48:
             families.append(minors)
     for index, family in enumerate(families):
@@ -754,10 +754,48 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
             if len(family)*len(other) <= 24 and all(
                 not reduce(f*g) for f, g in product(family, other)
             ):
-                return True
-    return not nonzero_extension_pairings(
+                return "bounded ideal"
+    if not nonzero_extension_pairings(
         blocks, ranks, directions, columns, rows, ring, reduce, bounded=True,
-    )
+    ):
+        return "bounded ideal"
+    class ReductionLimit(Exception):
+        pass
+
+    steps = 0
+
+    def bounded_reduce(polynomial):
+        nonlocal steps
+        remainder = ring.zero
+        while polynomial:
+            steps += 1
+            if steps > 4000 or len(polynomial) > 96:
+                raise ReductionLimit
+            for divisor in basis:
+                powers = ring.monomial_div(polynomial.LM, divisor.LM)
+                if powers is not None:
+                    polynomial = polynomial - divisor.mul_term((powers, polynomial.LC))
+                    break
+            else:
+                lead = ring.from_dict({polynomial.LM: polynomial.LC})
+                polynomial = polynomial - lead
+                remainder += lead
+        return remainder
+
+    try:
+        if not second_support_possible(blocks, ranks, variations, columns, rows, ring, bounded_reduce):
+            return "bounded second support"
+        if second_pairings_possible(blocks, ranks, variations, columns, rows, ring, bounded_reduce) is False:
+            return "bounded second pairings"
+    except ReductionLimit:
+        pass
+    steps = 0
+    try:
+        if independent_extension_pair(blocks, ranks, directions, columns, rows, ring, bounded_reduce) is False:
+            return "bounded first independence"
+    except ReductionLimit:
+        pass
+    return None
 
 
 def census(determinant_degree):
@@ -820,8 +858,12 @@ def census(determinant_degree):
                         status = "joint support"
                     elif joint_support_obstruction(entries, profile, det, normal, directions, laurent=True):
                         status = "Laurent joint support"
-                    elif bounded_ideal_obstruction(entries, profile, det, directions, columns, rows):
-                        status = "bounded ideal"
+                    else:
+                        obstruction = bounded_ideal_obstruction(
+                            entries, profile, det, directions, columns, rows, variations,
+                        )
+                        if obstruction:
+                            status = obstruction
                 outcomes[status] += 1
             statuses.update(outcomes)
             if any(outcomes[status] for status in (
@@ -861,6 +903,7 @@ def main():
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
             "both deferred": 81,
+            "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
             "determinant": 111,
@@ -877,9 +920,9 @@ def main():
             "reduced extension support": 15,
             "remaining": 7,
             "second pairings": 1,
-            "second pairings deferred": 22,
+            "second pairings deferred": 21,
             "second support": 14,
-        }, {1: 3, 2: 15, 3: 16, 4: 3}, 24, 68, 0, {}),
+        }, {1: 3, 2: 15, 3: 16, 4: 2}, 23, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,
