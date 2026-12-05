@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-05 / v0.165。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-05 / v0.166。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.166 の定理 `thm:split-two-three-multiplicity-two-semisimple-excluded` は、半単純枝に残る一方向結合を接合余核と第一成分の評価の核により排除する。外部計算は不要。
 
 v0.165 の定理 `thm:split-two-three-multiplicity-two-semisimple-no-two-way` は、零側の重み空間の次元ごとに接合評価を比較し、半単純枝の両方向結合を排除する。外部計算は不要。
 
