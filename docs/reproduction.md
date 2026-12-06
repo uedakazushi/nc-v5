@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.338。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.339。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.339 の命題 `prop:cross-vw-u-w-square-quartic-double-pencil-last-lower-rank` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_double_pencil_last_lower_rank; check_quartic_double_pencil_last_lower_rank()'`
+で圧縮ブロックと、下側第一係数が零である枝の負重み自己準同型を検算する。
 
 v0.338 の命題 `prop:cross-vw-u-w-square-quartic-double-pencil-fourth-two` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_double_pencil_fourth_two; check_quartic_double_pencil_fourth_two()'`

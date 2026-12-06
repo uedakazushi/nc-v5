@@ -4370,6 +4370,31 @@ def check_quartic_double_pencil_fourth_two():
     print("quartic double pencil fourth two: both fixed branches are non-Schur")
 
 
+def check_quartic_double_pencil_last_lower_rank():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 2, 2, 2)
+    _, compressed, (U, V, _), W, _, _ = chart((x, y, (2, 1), (0, 4, 8, 5, 1)))
+    assert tuple(rank for _, rank in compressed) == (0, 2, 3, 3, 1)
+    A, B = U[:2, :2], V[:2, :2]
+    C, D = U[3:5, 2:4], V[3:5, 2:4]
+    X, Y = U[2:3, 2:4], V[2:3, 2:4]
+    _, second, third, fourth, fifth = [dense(block) for block, _ in compressed]
+    assert second == D.col_join(-C)
+    assert third == s.BlockMatrix([[C*B-D*A, D], [Y*A-X*B, X-Y], [s.zeros(2, 2), C]]).as_explicit()
+    assert fourth == s.BlockMatrix([[B, -A, A], [Y*B, -Y*A, s.zeros(1, 2)],
+                                     [D*B, -D*A, s.zeros(2, 2)]]).as_explicit()
+    assert fifth == B
+    normal = {
+        **dict(zip(A, s.diag(1, 0))),
+        **dict(zip(B, s.diag(0, 1))),
+        **dict.fromkeys(C, 0),
+        **dict(zip(D, s.eye(2))),
+    }
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=-1)
+    assert bound == 10
+    assert DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(normal)).rank() == 8
+    print("quartic double pencil last: zero lower first coefficient is non-Schur")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4447,3 +4472,4 @@ if __name__ == "__main__":
     check_quartic_double_pencil_lower_rank()
     check_quartic_double_pencil_minimal_third()
     check_quartic_double_pencil_fourth_two()
+    check_quartic_double_pencil_last_lower_rank()
