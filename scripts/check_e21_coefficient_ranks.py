@@ -1,0 +1,119 @@
+"""Check E21 incidence profiles using the ranks of individual coefficient blocks."""
+
+from collections import Counter, deque
+from itertools import product
+
+from check_e21_weighted_profiles import (
+    FIRST_ARROWS, FIRST_SOURCE, FIRST_TARGET, enumerate_profiles, required_tangent_rank,
+)
+
+
+def flow_bound(source, target, edges, ranks):
+    """Rank upper bound from a bipartite block pattern and edge capacities."""
+    size = len(source)+len(target)+2
+    sink = size-1
+    capacity = [[0]*size for _ in range(size)]
+    for i, dimension in enumerate(source, start=1):
+        capacity[0][i] = dimension
+    for j, dimension in enumerate(target, start=1+len(source)):
+        capacity[j][sink] = dimension
+    for (i, k), block in edges.items():
+        capacity[i+1][k+1+len(source)] = ranks[block]
+    total = 0
+    while True:
+        parent = {0: None}
+        queue = deque([0])
+        while queue and sink not in parent:
+            i = queue.popleft()
+            for j, room in enumerate(capacity[i]):
+                if room and j not in parent:
+                    parent[j] = i
+                    queue.append(j)
+        if sink not in parent:
+            return total
+        path = []
+        j = sink
+        while (i := parent[j]) is not None:
+            path.append((i, j))
+            j = i
+        amount = min(capacity[i][j] for i, j in path)
+        for i, j in path:
+            capacity[i][j] -= amount
+            capacity[j][i] += amount
+        total += amount
+
+
+def triangular_matchings(edges):
+    """Block labels in triangular square patterns with disjoint block vertices."""
+    def collect(source, selected, targets):
+        if source == 5:
+            if selected:
+                yield tuple(edges[edge] for edge in selected)
+            return
+        yield from collect(source+1, selected, targets)
+        for i, j in edges:
+            if i != source or j in targets:
+                continue
+            candidate = selected+[(i, j)]
+            pending = set(candidate)
+            while pending:
+                sinks = {(k, l) for k, l in pending
+                         if all(other == k or (other, l) not in edges for other, _ in pending)}
+                if not sinks:
+                    break
+                pending -= sinks
+            if not pending:
+                yield from collect(source+1, candidate, targets | {j})
+
+    return set(collect(0, [], set()))
+
+
+def check_profile(source, target, incidence_ranks):
+    width = len(source)
+    net_edges = {(i, k): (i, k) for i, k in product(range(width), repeat=2)
+                 if source[i] and target[k] and abs(i-k) <= 1}
+    caps = {block: min(source[block[0]], target[block[1]]) for block in net_edges}
+    patterns = []
+    for grade, required in zip(range(-3, width), incidence_ranks):
+        a = tuple(source[i+grade] if 0 <= i+grade < width else 0 for i in FIRST_SOURCE)
+        b = tuple(target[k+grade] if 0 <= k+grade < width else 0 for k in FIRST_TARGET)
+        edges = {(c, r): (FIRST_SOURCE[c]+grade, FIRST_TARGET[r]+grade)
+                 for r, c in FIRST_ARROWS if a[c] and b[r]}
+        for block in edges.values():
+            caps[block] = min(caps[block], required)
+        patterns.append((a, b, edges, triangular_matchings(edges), required))
+    if flow_bound(source, target, net_edges, caps) < 5:
+        return False
+    if any(flow_bound(a, b, edges, caps) < required for a, b, edges, _, required in patterns):
+        return False
+    for values in product(*(range(cap+1) for cap in caps.values())):
+        ranks = dict(zip(caps, values))
+        if any(sum(rank for (i, k), rank in ranks.items() if k-i == d) > 4 for d in (-1, 0, 1)):
+            continue
+        if any(sum(ranks[block] for block in diagonal) > required
+               for _, _, _, diagonals, required in patterns for diagonal in diagonals):
+            continue
+        if flow_bound(source, target, net_edges, ranks) < 5:
+            continue
+        if any(flow_bound(a, b, edges, ranks) < required for a, b, edges, _, required in patterns):
+            continue
+        return True
+    return False
+
+
+if __name__ == "__main__":
+    counts = Counter()
+    profiles = set()
+
+    def check(source, target, ranks):
+        if len(source) > 5 or required_tangent_rank(source, target, 0) == 0:
+            return
+        if check_profile(source, target, ranks):
+            profiles.add((source, target))
+            counts[len(source)] += 1
+
+    enumerate_profiles(check)
+    assert len(profiles) == 196
+    assert counts == {3: 182, 4: 689, 5: 694}, counts
+    print("Remaining dimension profiles:", len(profiles))
+    print("Remaining incidence-rank profiles:", dict(sorted(counts.items())))
