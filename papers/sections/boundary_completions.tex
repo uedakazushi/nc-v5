@@ -3497,3 +3497,53 @@ $H_i-d_i\ge\dim(T_{i+1}/I_{i+1})$ を課すことができる。
 三・四重みでそれぞれ $267,151$ 割当てが残り、接合階数への射影が主張を与える。
 検査は \texttt{scripts/check\_e22\_singular\_difference\_ranks.py} で再現できる。
 \end{proof}
+
+\begin{lemma}\label{lem:quadratic-distinct-e22-singular-lift-chain-slice}
+異基点 $E_{22}$ 型の零第二行列式枝で、加法持上げの二作用
+$X,Y$ の区間分解を固定する。重みを保つ行列 $Z$ に対し
+$\partial Z=XZ-ZY$ と置くと、係数行列の候補は
+\[
+ (U,V,B)=(U,U-D,\partial U),\qquad
+ U\in\ker(\partial^2),\quad D\in\ker(\partial)
+\]
+の線形空間に含まれる。その中で剛性 Schur 補完が存在するためには、
+接合階数と係数階数の条件で切り出した部分の次元が、
+$X,Y$ の重みを保つ自己準同型空間の次元和から一を引いた値以上で
+なければならない。
+\end{lemma}
+
+\begin{proof}
+$X,Y$ はそれぞれ重みを一つ上げるので、有限な線状箙の表現として
+区間の直和に分解できる。重み別の基底変換でこの区間表示を取る。
+加法持上げの三方程式は $\partial D=0,\partial U=B,\partial B=0$
+と書けるため、候補は表示した線形空間に入る。
+$X,Y$ を固定する重み別基底変換群は、それぞれの区間表現の
+自己準同型空間の可逆開部分の積である。
+Schur 点の安定化群はスカラーだけなので、その軌道次元は
+この群の次元より一小さい。すべての階数条件はこの作用の下で不変であり、
+結論を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e22-singular-lift-chain-open}
+異基点 $E_{22}$ 型の零第二行列式枝は、三重みの四十七代表と
+四重みの二十九代表に限られる。
+\end{proposition}
+
+\begin{proof}
+補題~\ref{lem:quadratic-distinct-e22-singular-lift-chain-slice} の
+区間表示のすべての対を列挙する。各区間対について、$\partial$ と
+$\partial^2$ の行列はそれぞれ一階と二階の差分であり、
+存在する重みの成分だけを取る。その核を有理数上で計算する。
+まず $B_i=X_iU_i-U_{i+1}Y_i$ の階数は
+$\operatorname{rank}X_i+\operatorname{rank}Y_i$ 以下であり、
+この条件に反する区間対を除く。線形空間の次元が Schur 軌道次元より小さい
+区間対も排除する。
+
+二つの次元が等しければ、所要の Schur 軌道が存在する場合には
+候補の線形空間全体で接合階数と係数階数の上界が成り立つ。
+実際、軌道は稠密で、階数上界は閉条件である。
+従って一点の有理数代入で階数上界が破れれば、その区間対を排除できる。
+この検査では三・四重みでそれぞれ $498,187$ の区間対と階数の組を排除し、
+$285,246$ 組を残す。これらを接合階数へ射影すると主張を得る。
+検査は \texttt{scripts/check\_e22\_singular\_lift\_chains.py} で再現できる。
+\end{proof}
