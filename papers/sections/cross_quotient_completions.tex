@@ -13158,3 +13158,71 @@ $P_{34}e_4^{\mathsf t}-\beta f^{\mathsf t}$ だけであり，
 従って積階数一の場合も交換子階数は一ではなく，
 $c+d+\gamma=3$ により $c=2$、$\gamma=0$ である。
 \end{proof}
+
+\begin{proposition}[型 $(3,2)$ の $B^2P$ 零枝の排除]
+\label{prop:cross-coupled-distinct-roots-three-two-bottom}
+型 $(3,2)$ の非零行列式枝では $B^2P\ne0$ である。
+特に $B$ と可換な基底変換により $BP=e_2q$ と正規化できる。
+ここで $e_1,e_2,e_3$ は三次鎖である。
+\end{proposition}
+\begin{proof}
+三次鎖を $e_1,e_2,e_3$、二次鎖を $f_1,f_2$ とし，
+$E=\ker B=\langle e_1,f_1\rangle$、$H=\ker B^2$ と置く。
+$D=BP$、$C=[P,B]$ と書く。
+$B^2P=0$ なら $\operatorname{im}D$ は $E$ 内の直線であり，
+それは $\langle e_1\rangle$ であるか，$B$ と可換な基底変換によって
+$\langle f_1\rangle$ となる。後者では
+二次鎖から三次鎖への準同型 $f_2\mapsto e_2$ を使えばよい。
+
+前者では，$e_1\notin\operatorname{im}C$ が必要である。
+実際，そうでなければ $\operatorname{im}B^2=\langle e_1\rangle$ なので
+純粋な $a_0$ 方向の微分が零になる。
+$C|_E=-D|_E$ により $D|_E=0$ を得るので，$P$ は $E$ を保つ。
+これは補題~\ref{lem:cross-coupled-distinct-roots-small-invariant-kernel} に反する。
+
+後者でも $D|_E=0$ なら同じ障害があるので，$D|_E\ne0$ とする。
+$P$ の像は $B^{-1}(\langle f_1\rangle)=J=\langle e_1,f_1,f_2\rangle$
+に含まれ，$\operatorname{rank}P\ge3$ なので $\operatorname{im}P=J$ である。
+$P,B$ の像はともに $H$ に入るため，$z\in E\cap\ker P$ が非零なら，
+$z e_3^{\mathsf t}$ が非 scalar な共通自己準同型となる。
+従って $P|_E$ は単射である。
+一方，系~\ref{cor:cross-coupled-distinct-roots-kernel} により
+$\ker P\subseteq H$ であるから，$P(H)$ は二次元であり $P(H)=P(E)$ となる。
+
+$C|_E=-D|_E$ により $f_1\in\operatorname{im}C$ である。
+従って $PB=C+D$ の像も $\operatorname{im}C$ に含まれ，
+$E\subseteq\operatorname{im}B$ により $P(E)\subseteq\operatorname{im}C$ となる。
+両者は二次元なので $\operatorname{im}C=P(E)=P(H)$ である。
+$\operatorname{im}C\subseteq J\subseteq H$ によりこの像は $P$ 不変であり，
+$P(\ker(BP))\subseteq E$ と合わせて $P^3(\ker(BP))\subseteq\operatorname{im}C$ を得る。
+純粋な $b_0$ 方向の接合微分が零となるので矛盾する。
+
+最後に $B^2P\ne0$ の場合，$\operatorname{im}D$ は
+$\langle e_1,e_2,f_1\rangle$ 内で $e_2$ 成分が非零の直線である。
+$B$ の多項式と三次鎖から二次鎖への準同型 $e_3\mapsto f_2$ を用いて
+$e_1$ と $f_1$ の成分を消せば，$\operatorname{im}D=\langle e_2\rangle$ となる。
+\end{proof}
+
+\begin{corollary}[型 $(3,2)$ の全排除]
+\label{cor:cross-coupled-distinct-roots-three-two-excluded}
+命題~\ref{prop:cross-coupled-distinct-roots} の非零行列式枝で残る候補は，
+$B$ の型 $(4,1)$ で $\operatorname{rank}(BP)=1$ の場合に限られる。
+\end{corollary}
+\begin{proof}
+型 $(3,2)$ と仮定し，前命題により $BP=e_2q$ とする。
+以下も同じ記号 $E,H,C$ を用いる。
+$P$ の像は $B^{-1}(\langle e_2\rangle)=\langle e_1,e_3,f_1\rangle$
+に含まれるので，$\operatorname{rank}P\ge3$ から両空間は等しい。
+$P,B$ の像はともに $f_2^{\mathsf t}$ に消される。
+従って $z\in E\cap\ker P$ が非零なら $z f_2^{\mathsf t}$ が非 scalar な
+共通自己準同型となるので，$P|_E$ は単射である。
+また $\ker P\subseteq H$ より $P(H)$ は二次元なので $P(H)=P(E)$ である。
+
+$E\subseteq\operatorname{im}B\subseteq H$ により $\operatorname{rank}(PB)=2$ である。
+$C=PB-e_2q$ において $PB$ の値域は $e_2$ 成分を持たないので，
+$C$ の行空間は $PB$ の行空間と $\langle q\rangle$ の和である。
+$\operatorname{rank}C=2$ により $q$ は $PB$ の行空間に入り，
+$PB|_E=0$ だから $q|_E=0$ となる。
+従って $P$ は $E$ を保ち，補題~\ref{lem:cross-coupled-distinct-roots-small-invariant-kernel}
+に反する。
+\end{proof}
