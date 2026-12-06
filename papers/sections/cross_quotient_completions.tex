@@ -13415,6 +13415,25 @@ $(1,0)$ の行列式評価が零で、$(1,-1)$ は射影微分の支持から排
 この配置の最後の候補が消える。残る被覆を数え上げて主張を得る。
 \end{proof}
 
+
+\begin{proposition}\label{prop:cross-nodal-first-quartic-local-derivative}
+節点値非零の重み四について、二重根型と三根族の補完候補は
+各 $9$ 配置、$16$ 接合階数列、$19$ 正規化チャートに限られる。
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:cross-nodal-cross-degree-rank-bound} の被覆で、
+入側 $(0,1,1,2,2)$、出側 $(1,1,2,3,3)$、
+接合階数列 $(0,6,6,5,1)$、零重みブロック階数 $(2,1)$ を取る。
+項数四以下の圧縮接合小行列式を課して四次行列式の五評価を可逆化する。
+二重根型では各開集合、三根族では $(1,0)$ の開集合で、
+必要階数が一の次数一の圧縮微分が零になる。
+三根族の残る四評価では、命題~\ref{prop:cross-nodal-split-quartic-local-incidence}
+と同様に接合行列の成分を簡約し、定数ピボットを除いた後の小行列式を加える。
+この環でも同じ次数一の圧縮微分は零になる。
+従って両型で一チャートずつを排除でき、当該接合階数列の候補が尽きる。
+\end{proof}
+
 \subsection{節点値が零で二つの異なる根を持つ非分裂型}
 \label{subsec:cross-coupled-distinct-roots}
 

@@ -317,6 +317,11 @@ FIRST_QUARTIC_LOCAL_INCIDENCE_CHART = (
 )
 
 
+FIRST_QUARTIC_LOCAL_DERIVATIVE_CHART = (
+    ((0, 1, 1, 2, 2), (1, 1, 2, 3, 3)), (0, 6, 6, 5, 1), (2, 1),
+)
+
+
 SPLIT_QUARTIC_SCHUR_CHART = (
     ((0, 1, 2, 3, 3), (1, 2, 3, 3, 4)), (1, 3, 6, 4, 3, 1), (1, 1, 2),
 )
@@ -650,12 +655,14 @@ def check(*, degrees=None, model_names=None, localized=False):
                     degree == 3 and chart in SPLIT_CUBIC_LOCAL_INCIDENCE_CHARTS
                     or degree == 4 and chart in SPLIT_QUARTIC_LOCAL_INCIDENCE_CHARTS
                 )
-                or name != "split quadratic" and degree == 4 and chart == FIRST_QUARTIC_LOCAL_INCIDENCE_CHART
+                or name != "split quadratic" and degree == 4 and chart in {FIRST_QUARTIC_LOCAL_INCIDENCE_CHART, FIRST_QUARTIC_LOCAL_DERIVATIVE_CHART}
             )
             if local_incidence or (
                 name == "split quadratic" and degree == 4 and chart in SPLIT_QUARTIC_SIX_TERM_DERIVATIVE_CHARTS
             ):
-                base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
+                base = ideal
+                if chart != FIRST_QUARTIC_LOCAL_DERIVATIVE_CHART:
+                    base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
                 opened = square_schur_open(layout, weights, substitutions, base)
                 if opened is None or not pencil_open_possible(
                     case, layout, weights, profile, substitutions, degree=degree, base=opened,
@@ -796,8 +803,8 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (9, 17, 20), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (9, 17, 20), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (9, 16, 19), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (9, 16, 19), 5: (0, 0, 0)},
     "split quadratic": {2: (0, 0, 0), 3: (7, 16, 22), 4: (7, 10, 14), 5: (0, 0, 0)},
 }
 
