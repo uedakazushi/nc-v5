@@ -114,7 +114,7 @@ def split_pencil_interval_charts(layout, ranks, point):
         yield substitutions
 
 
-def split_cubic_interval_possible(case, layout, profile, ranks):
+def split_cubic_interval_possible(case, layout, profile, ranks, *, higher_ranks=False):
     for point in ((1, 0), (0, 1), (1, 1), (1, -1)):
         for substitutions in split_pencil_interval_charts(layout, ranks, point):
             base, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
@@ -125,7 +125,9 @@ def split_cubic_interval_possible(case, layout, profile, ranks):
             full = complete_compressed_ideal(compressed, base)
             if full.contains(s.Integer(1)) or projected_obstruction(
                 case, profile, substitutions, full, compress_projection=True,
-            ) is not None or compressed_derivative_obstruction(case, profile, substitutions, full) is not None:
+            ) is not None or compressed_derivative_obstruction(
+                case, profile, substitutions, full, higher_ranks=higher_ranks,
+            ) is not None:
                 continue
             return True
     return False
@@ -201,7 +203,7 @@ def compressed_rank_obstructed(entries, required, ideal):
     return next(block_minors(entries, required, ring, reduce), None) is None
 
 
-def compressed_derivative_obstruction(case, profile, substitutions, ideal):
+def compressed_derivative_obstruction(case, profile, substitutions, ideal, *, higher_ranks=False):
     blocks, _, patterns, columns, rows, requirements = case
     ring, reduce = normal_forms(ideal)
     reduce = lru_cache(maxsize=8192)(reduce)
@@ -215,7 +217,7 @@ def compressed_derivative_obstruction(case, profile, substitutions, ideal):
     cokernel = {d: len(c)-r for d, c, r in zip(blocks, rows, profile)}
     for pattern, required in zip(patterns, requirements):
         for degree, rank in required.items():
-            if rank != 1:
+            if rank <= 0 or (rank != 1 and not higher_ranks):
                 continue
             directions = [
                 [(indices[src], col, indices[dst], row, entry.subs(substitutions))
@@ -224,8 +226,20 @@ def compressed_derivative_obstruction(case, profile, substitutions, ideal):
             ]
             try:
                 # The generator emits only nonzero rows, or None if it cannot finish.
-                if next(evaluate(directions), ()) == ():
-                    return degree, rank
+                if rank == 1:
+                    if next(evaluate(directions), ()) == ():
+                        return degree, rank
+                    continue
+                evaluations = list(evaluate(directions))
+                if None in evaluations:
+                    continue
+                entries = {(i, j): value.as_expr() for i, row in enumerate(evaluations)
+                           for j, value in enumerate(row) if value}
+                row_count = len({i for i, _ in entries})
+                col_count = len({j for _, j in entries})
+                if comb(row_count, rank)*comb(col_count, rank) <= 10000:
+                    if next(block_minors(entries, rank, ring, reduce), None) is None:
+                        return degree, rank
             except ExactQuotientFailed:
                 continue
     return None
@@ -408,6 +422,11 @@ SPLIT_CUBIC_INTERVAL_CHARTS = {
     (((0, 1, 1, 1, 2), (1, 1, 2, 2, 2)), (0, 3, 7, 6, 2), (2, 1)),
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (2, 5, 6, 4, 1), (1, 2)),
 }
+
+
+LAST_SPLIT_CUBIC_INTERVAL_CHART = (
+    ((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (3, 6, 6, 3, 0), (1, 2),
+)
 
 
 SPLIT_CUBIC_FULL_DERIVATIVE_CHART = (
@@ -685,8 +704,12 @@ def check(*, degrees=None, model_names=None, localized=False):
             ) == CUBIC_EVALUATION_CHART:
                 continue
             chart = layout, profile, ranks
-            if degree == 3 and name == "split quadratic" and chart in SPLIT_CUBIC_INTERVAL_CHARTS:
-                if not split_cubic_interval_possible(case, layout, profile, ranks):
+            if degree == 3 and name == "split quadratic" and (
+                chart in SPLIT_CUBIC_INTERVAL_CHARTS or chart == LAST_SPLIT_CUBIC_INTERVAL_CHART
+            ):
+                if not split_cubic_interval_possible(
+                    case, layout, profile, ranks, higher_ranks=chart == LAST_SPLIT_CUBIC_INTERVAL_CHART,
+                ):
                     continue
             ideal, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=4)
             if projected_obstruction(case, profile, substitutions, ideal) is not None:
@@ -953,7 +976,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (8, 15, 18), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (8, 15, 18), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (1, 1, 1), 4: (7, 10, 14), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (7, 10, 14), 5: (0, 0, 0)},
 }
 
 
