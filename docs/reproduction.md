@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.357。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.358。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.358 の命題 `prop:cross-vw-u-w-square-quartic-bordered-two-third-two-boundary` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_bordered_two_two_one_ranks; check_quartic_bordered_two_two_one_ranks()'`
+で検算した圧縮式から、中央第一係数の最終列と末端係数の制約を証明する。
 
 v0.357 の命題 `prop:cross-vw-u-w-square-quartic-bordered-two-zero-d-final` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_bordered_two_zero_d_final; check_quartic_bordered_two_zero_d_final()'`
