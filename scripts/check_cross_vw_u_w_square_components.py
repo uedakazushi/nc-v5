@@ -7,7 +7,7 @@ import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
 from check_cross_vw_u_w_square_rank_strata import (
-    MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE, MOVING_PENCIL_QUARTIC_PROFILE, NON_SCHUR_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
+    PARALLEL_TAIL_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE, MOVING_PENCIL_QUARTIC_PROFILE, NON_SCHUR_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
 
@@ -508,6 +508,69 @@ def check_moving_cubic():
     print("cubic layout: exact upper rank equations and moving determinant families verified")
 
 
+def check_parallel_tail_cubic():
+    profile = PARALLEL_TAIL_CUBIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[0, 0], V[0, 0]
+    X, Y = U[1:3, 1], V[1:3, 1]
+    P, Q = U[3:5, 2:4], V[3:5, 2:4]
+    S, R, H, T = P[0, :], P[1, :], Q[0, :], Q[1, :]
+    K = X.row_join(Y).det()
+
+    def rotate(vector):
+        return s.Matrix([-vector[1], vector[0]])
+
+    necessary = [(a-b)*K, s.Matrix.vstack(R, T).det(),
+                 s.Matrix.vstack(S-H, R).det(), s.Matrix.vstack(S-H, T).det()]
+    for coordinate in R:
+        necessary.extend([coordinate*(T.dot(X)-R.dot(Y)), coordinate*(H.dot(X)-S.dot(Y))])
+    for row in (H, T):
+        necessary.extend(X*(a*row.dot(Y)-b*row.dot(X)) + b*K*rotate(row))
+    assert {s.expand(g) for g in necessary} <= equations | {-g for g in equations}
+
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant - w**2*(a*u+b*v)*(u*R+v*T).dot(u*X+v*Y)) == 0
+
+    def assign(values, expressions):
+        return dict(zip(values, expressions))
+
+    k, ell, m = s.symbols("k ell m")
+    zero_r = dict.fromkeys(R, 0)
+    zero_p = dict.fromkeys(P, 0)
+    zero_q = dict.fromkeys(Q, 0)
+    reduced = {s.expand(g.xreplace({**zero_r, **assign(H, S+ell*T)}))
+               for g in equations}
+    assert {s.expand(z*S.dot(X-Y)) for z in T} <= reduced | {-g for g in reduced}
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert tuple(required for required, _ in endomorphisms) == (1, 4, 7, 8, 4, 1)
+    for sub, expected in (
+        ({b: a, **assign(S, m*rotate(Y)), **assign(R, k*rotate(Y)), **zero_q},
+         (1, 4, 6, 7, 4, 1)),
+        ({b: a, **assign(Y, X), **zero_r, **assign(H, S+ell*T)},
+         (1, 4, 7, 8, 3, 1)),
+        ({b: a, **zero_p, **assign(T, k*rotate(X)), **assign(H, ell*rotate(X))},
+         (1, 4, 6, 7, 4, 1)),
+    ):
+        assert all(s.cancel(g.xreplace(sub)) == 0 for g in equations)
+        assert tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                     for _, rows in endomorphisms) == expected
+
+    alpha = R.dot(X)
+    projected_h = S - S.dot(X)/alpha*R
+    for sub in (
+        ({b: a*k, **assign(Y, k*X), **assign(T, k*R), **assign(H, S+(k-1)*S.dot(X)/alpha*R)}),
+        ({**dict.fromkeys(Y, 0), **dict.fromkeys(T, 0), **assign(H, projected_h)}),
+        ({b: a*k, **zero_r, **assign(Y, k*X), **assign(S, m*rotate(X)),
+          **assign(H, m*rotate(X).T+ell*T)}),
+        ({**dict.fromkeys(X, 0), **zero_r, **assign(S, m*rotate(Y)),
+          **assign(H, m*rotate(Y).T+ell*T)}),
+    ):
+        assert all(s.cancel(g.xreplace(sub)) == 0 for g in equations)
+    print("parallel cubic tails: four moving cases and three non-Schur cases verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -519,3 +582,4 @@ if __name__ == "__main__":
     check_moving_pencil_quartic()
     check_moving_pencil_companion()
     check_moving_cubic()
+    check_parallel_tail_cubic()
