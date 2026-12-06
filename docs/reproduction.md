@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.322。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.323。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.323 の命題 `prop:cross-vw-u-w-square-quartic-two-pencil-rank-two-boundary` は成分検算で確認する。第二端点が可逆な場合の相似標準形と、全端点が特異な場合の階数上界を検査する。
 
 v0.322 の命題 `prop:cross-vw-u-w-square-quartic-two-pencil-endpoints` は成分検算で確認する。二つの正規化で可逆端点を持つ枝の局所化、逆代入と階数を確認する。
 

@@ -6705,3 +6705,41 @@ $D=I$ なら $X_2=C_{11}=C_{21}=C_{22}=0$ が従い、
 局所化、逆代入、第二行列式と接合階数は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[二つの二次行列束の階数一・二正規化の排除]
+\label{prop:cross-vw-u-w-square-quartic-two-pencil-rank-two-boundary}
+前命題の重み配置の正規化 $(1,2)$ における接合階数層 $(2,6,7,3,0)$ は
+第二方向の剛性を持つ非零行列式点を含まない。
+\end{proposition}
+\begin{proof}
+まず $B,D$ が可逆とする。前命題の基底変換により $B=D=I$ とする。
+なお二つの中間空間を $N_w$ によって同一視した上での同じ基底変換を
+外側にも伝えると、$B,D$ を保ったまま $A,C$ を同時相似変換できる。
+$C$ を相似標準形に置く。
+
+$C=\operatorname{diag}(\alpha,\beta)$、$\alpha\ne\beta$ のとき、
+上限階数式から $\alpha\beta=0$ が従う。
+$\alpha\ne0$ なら $A=\left(\begin{smallmatrix}\alpha&0\\s&0\end{smallmatrix}\right)$、
+$\beta\ne0$ なら $A=\left(\begin{smallmatrix}0&s\\0&\beta\end{smallmatrix}\right)$
+であり、いずれも $X=AY$ が従う。この代入で全上限階数式が成り立ち、
+非零固有値を動かせる。
+
+$C$ がスカラー行列なら上限階数式から $C=0$ が従い、
+残る条件は $\operatorname{rank}(X\mid A)\le1$ である。
+この行列を列と行の積で表示し、$\operatorname{tr} A$ を動かせる。
+$C=\left(\begin{smallmatrix}\alpha&1\\0&\alpha\end{smallmatrix}\right)$
+なら $\alpha=0$ で、$X$ の第二成分と $A$ の第二行が零となる。
+この代入で全上限階数式が成り立ち、$A_{11}$ を動かせる。
+各変形で接合階数下限は開条件であり、第二行列式の射影類が動く。
+
+次に四端点がすべて特異とする。
+行列式非零なら各束の両端は階数一で、像の直線と行空間の直線は
+それぞれ独立である。前命題と同じく $A=E_{11},B=E_{22}$ とする。
+次に第四・第五行の基底を選び、$C$ の第二行と $D$ の第一行を零にする。
+$C$ の第一行、$D$ の第二行をそれぞれ $(a,b),(c,d)$ とすると
+$ad-bc\ne0$ である。上限階数式は $b=Y_1=0$ を強制し、
+この族の一般接合階数は $(2,6,7,2,0)$ である。
+したがって指定階数には達しない。
+局所化、逆代入と接合階数は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}

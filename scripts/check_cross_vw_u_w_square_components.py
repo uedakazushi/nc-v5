@@ -3652,6 +3652,60 @@ def check_two_quadratic_pencils_first_endpoints():
     print("two quadratic pencils: invertible endpoint cases and adjacent singular boundaries verified")
 
 
+def check_two_quadratic_pencils_rank_two_boundary():
+    x, y = (0, 0, 0, 1, 1), (0, 1, 1, 2, 2)
+    blocks, _, (U, V, _), W, _, equations = chart((x, y, (1, 2), (2, 6, 7, 3, 0)))
+    A, B = U[1:3, 1:3], V[1:3, 1:3]
+    C, D = U[3:5, 3:5], V[3:5, 3:5]
+    X, Y = U[1:3, 0], V[1:3, 0]
+    alpha, beta = s.symbols("alpha beta")
+    identity = dict(zip((*B, *D), (1, 0, 0, 1)*2))
+
+    def check(sub, relations=()):
+        polys = [s.expand(eq.xreplace(sub)) for eq in equations]
+        if relations:
+            variables = sorted(set().union(*(f.free_symbols for f in [*polys, *relations])), key=str)
+            basis = s.groebner(relations, *variables)
+            assert all(basis.reduce(eq)[1] == 0 for eq in polys)
+        else:
+            assert not any(polys)
+
+    diagonal = {**identity, **dict(zip(C, (alpha, 0, 0, beta)))}
+    assert_localized_implications(equations, diagonal, alpha-beta, [alpha*beta])
+    for eigenvalue, normal, coefficient in (
+        (alpha, (alpha, 0, 0, 0), s.Matrix([[alpha, 0], [A[1, 0], 0]])),
+        (beta, (0, 0, 0, beta), s.Matrix([[0, A[0, 1]], [0, beta]])),
+    ):
+        sub = {**identity, **dict(zip(C, normal))}
+        values = {**dict(zip(A, coefficient)), **dict(zip(X, coefficient*Y))}
+        assert_localized_implications(equations, sub, eigenvalue,
+                                      [key-value for key, value in values.items()])
+        check({**sub, **values})
+
+    scalar = {**identity, **dict(zip(C, (alpha, 0, 0, alpha)))}
+    assert_localized_implications(equations, scalar, 1, [alpha])
+    stack = X.row_join(A)
+    minors = [stack[:, list(pair)].det() for pair in combinations(range(3), 2)]
+    sub = {**identity, **dict.fromkeys(C, 0)}
+    assert_localized_implications(equations, sub, 1, minors)
+    check(sub, minors)
+
+    jordan = {**identity, **dict(zip(C, (alpha, 1, 0, alpha)))}
+    assert_localized_implications(equations, jordan, 1, [alpha, X[1], A[1, 0], A[1, 1]])
+    check({**identity, **dict(zip(C, (0, 1, 0, 0))), **dict.fromkeys((X[1], *A[1, :]), 0)})
+
+    singular = {**dict(zip((*A, *B), (1, 0, 0, 0, 0, 0, 0, 1))),
+                **dict.fromkeys((*C[1, :], *D[0, :]), 0)}
+    a, b = C[0, :]
+    c, d = D[1, :]
+    assert_localized_implications(equations, singular, a*d-b*c, [b, Y[0]])
+    sub = {**singular, b: 0, Y[0]: 0}
+    check(sub)
+    assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                 for block in blocks) == (2, 6, 7, 2, 0)
+    print("two quadratic pencils: rank-two boundary verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3713,3 +3767,4 @@ if __name__ == "__main__":
     check_quartic_rank_two_quotient_companion()
     check_quartic_rank_two_quotient_final()
     check_two_quadratic_pencils_first_endpoints()
+    check_two_quadratic_pencils_rank_two_boundary()
