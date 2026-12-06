@@ -14749,3 +14749,36 @@ $L\ne F$ かつ $D(U)\not\subseteq L$ なら $S=L+D(U)=H$ であり，
 $L\ne F$ なら $L=H$ であり，$S=F+H$ となって純粋な $a_0$ 方向が零となる。
 よって $L=F$ が必要である。
 \end{proof}
+
+\begin{corollary}[係数階数三・積階数一における交換子階数一の全排除]
+\label{cor:cross-product-distinct-roots-three-one-excluded}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=1$ なら，
+$\operatorname{rank}[P,B]=2$ かつ $\delta=0$ である。
+\end{corollary}
+\begin{proof}
+$C=[P,B]$ は Schur 性から非零である。実際，可換なら $B$ 自身が非 scalar な
+共通自己準同型となる。階数和から $\operatorname{rank}C\le 2$ であるので，
+階数一と仮定する。$W=\operatorname{im}P$、$U=\operatorname{im}B$、
+$L=\operatorname{im}C$ と置くと，
+命題~\ref{prop:cross-product-distinct-roots-three-one-image} より
+$\dim W=3$、$P(U)=L\subseteq W\cap U$ である。
+
+命題~\ref{prop:cross-product-distinct-roots-mixed-rank-four} の計算により，
+$D=B(I-sB)$ と置くと圧縮接合は $\delta=[PR(R-P)-D]$ である。
+従って $D(\ker\delta)\subseteq W\cap U$ である。
+もし $W\cap U=L$ なら $a_1$ 方向の微分 $-D$ は
+$\ker\delta\to\operatorname{coker}\delta$ で零となり，剛性に反する。
+よって $\dim(W\cap U)\ge2$ である。
+
+$P(L)\subseteq L$ なので $P$ は二次元商 $W/L$ に作用し，
+$(W\cap U)/L$ を消す。この作用の跡を $\tau$ とすれば
+Cayley--Hamilton により $\bar P^2-\tau\bar P=0$ である。
+従って $(P^3-\tau P^2)(V)\subseteq L$ となる。
+ところが $P^2=P^2R+tP^3$ であり，
+命題~\ref{prop:cross-product-distinct-roots-mixed} の純粋な $b$ 方向の表示では，
+これは $((1-t\tau),-\tau,0)$ に対応する非零ベクトルである。
+その微分は $V/L$ において既に零で，元の class は $a_1$ 成分を持つので
+このベクトルと独立である。第一方向の剛性に矛盾する。
+従って $C$ は階数二であり，階数和から $\delta=0$ を得る。
+\end{proof}
