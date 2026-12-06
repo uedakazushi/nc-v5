@@ -119,14 +119,19 @@ PENCIL_EVALUATION_POINTS = ((1, 0), (0, 1), (1, 1), (1, -1), (1, 2), (1, -2))
 
 
 def interval_incidence_possible(
-    case, profile, substitutions, *, higher_ranks, open_parameter=False, schur_data=None,
+    case, profile, substitutions, *, higher_ranks, open_parameter=False, schur_data=None, equations=(),
 ):
     parameter = s.Symbol("lambda") if open_parameter else None
     base, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6, last_variable=parameter)
+    variables = list(base.gens)
     if parameter is not None:
         inverse = s.Symbol("lambda_open_inverse")
-        variables = [variable for variable in base.gens if variable != parameter]
-        base = groebner([*base, 1-inverse*parameter*(parameter-1)], [*variables, parameter, inverse])
+        if parameter not in variables:
+            variables.append(parameter)
+        variables.append(inverse)
+        equations = (*equations, 1-inverse*parameter*(parameter-1))
+    if equations:
+        base = groebner([*base, *equations], variables)
     if base.contains(s.Integer(1)) or projected_obstruction(
         case, profile, substitutions, base, compress_projection=True,
     ) is not None:
@@ -148,19 +153,39 @@ def interval_incidence_possible(
 
 def pencil_interval_possible(
     case, layout, profile, ranks, *, degree, zero, higher_ranks=False, open_parameter=False, schur_weights=None,
-    points=None,
+    points=None, zero_points=(),
 ):
     schur_data = (layout, schur_weights) if schur_weights is not None else None
     if points is None:
         points = PENCIL_EVALUATION_POINTS[:degree+1]
-    return any(
-        interval_incidence_possible(
-            case, profile, substitutions, higher_ranks=higher_ranks, open_parameter=open_parameter,
-            schur_data=schur_data,
-        )
-        for point in points
-        for substitutions in pencil_interval_charts(layout, ranks, point, zero=zero)
-    )
+    weights = tuple(int(arrow != zero) for arrow in range(3))
+    for point in points:
+        for substitutions in pencil_interval_charts(layout, ranks, point, zero=zero):
+            equations = tuple(
+                s.prod(factors) for root in zero_points
+                if (factors := evaluated_pencil_factors(layout, weights, substitutions, root)) is not None
+            )
+            if interval_incidence_possible(
+                case, profile, substitutions, higher_ranks=higher_ranks, open_parameter=open_parameter,
+                schur_data=schur_data, equations=equations,
+            ):
+                return True
+    return False
+
+
+def first_cubic_axis_vanishing_possible(case, layout, profile, ranks, weights, *, open_parameter=False):
+    args = case, layout, profile, ranks
+    options = dict(degree=3, zero=weights.index(0), higher_ranks=True, schur_weights=weights)
+    u_axis, w_axis = (1, 0), (0, 1)
+    if pencil_interval_possible(*args, **options, points=(u_axis,)):
+        return True
+    options["open_parameter"] = open_parameter
+    if pencil_interval_possible(
+        *args, **options, points=(w_axis,), zero_points=(u_axis,) if open_parameter else (),
+    ):
+        return True
+    zero_points = (u_axis,) if open_parameter else (u_axis, w_axis)
+    return pencil_interval_possible(*args, **options, points=((1, 1), (1, -1)), zero_points=zero_points)
 
 
 def last_double_quartic_interval_possible(case, layout, profile, ranks):
@@ -420,6 +445,11 @@ FIRST_CUBIC_INTERVAL_CHARTS = {
 DOUBLE_ROOT_CUBIC_INTERVAL_CHARTS = FIRST_CUBIC_INTERVAL_CHARTS | {
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 4, 6, 6, 2), (1, 2)),
 }
+
+
+FIRST_CUBIC_AXIS_VANISHING_CHART = (
+    ((0, 0, 0, 1, 1), (0, 1, 1, 1, 2)), (0, 5, 9, 4, 0), (1, 2),
+)
 
 
 DOUBLE_ROOT_CUBIC_SCHUR_INTERVAL_CHARTS = {
@@ -858,6 +888,11 @@ def check(*, degrees=None, model_names=None, localized=False):
                     higher_ranks=True, schur_weights=weights,
                 ):
                     continue
+            if name != "split quadratic" and degree == 3 and chart == FIRST_CUBIC_AXIS_VANISHING_CHART:
+                if not first_cubic_axis_vanishing_possible(
+                    case, layout, profile, ranks, weights, open_parameter=name == "three roots",
+                ):
+                    continue
             if chart in first_interval_charts.get((name, degree), ()):
                 if not pencil_interval_possible(
                     case, layout, profile, ranks, degree=degree, zero=weights.index(0), higher_ranks=True,
@@ -1141,8 +1176,8 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (2, 2, 3), 4: (0, 0, 0), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (3, 4, 6), 4: (0, 0, 0), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (1, 1, 2), 4: (0, 0, 0), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (3, 3, 5), 4: (0, 0, 0), 5: (0, 0, 0)},
     "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
 }
 
