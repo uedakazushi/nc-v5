@@ -7,7 +7,7 @@ import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
 from check_cross_vw_u_w_square_rank_strata import (
-    DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
+    MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
@@ -299,6 +299,11 @@ def check_fixed_quartic_tail():
     assert len(set().union(*(M.free_symbols for M in net))) == 7
     assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(branch)).rank()
                  for block in blocks) == profile[3]
+    assert second_differential_rank(net) == 22
+    print("fixed quartic tail: generic second differential rank 22, below the required 26")
+
+
+def second_differential_rank(net):
     first = first_coefficients()
     first_net = [s.SparseMatrix(5, 5, {(i, j): c for i, j, c in group}) for group in first]
     tensor = sum((s.kronecker_product(M, N) for M, N in zip(first_net, net)), s.zeros(25))
@@ -313,8 +318,7 @@ def check_fixed_quartic_tail():
          for support in first for r, c in product(range(5), repeat=2)]
         for l, h in product(left, right)
     ]
-    assert DomainMatrix.from_list(rows, matrix.domain).rank() == 22
-    print("fixed quartic tail: generic second differential rank 22, below the required 26")
+    return DomainMatrix.from_list(rows, matrix.domain).rank()
 
 
 def check_non_schur_quartic():
@@ -574,6 +578,16 @@ def check_parallel_tail_cubic():
     print("parallel cubic tails: four moving cases and three non-Schur cases verified")
 
 
+def assert_localized_implications(equations, sub, invert, conclusions):
+    inv, witness = s.symbols("inv witness")
+    polys = [s.expand(g.xreplace(sub)) for g in equations] + [inv*invert-1]
+    for conclusion in conclusions:
+        extended = [*polys, witness*conclusion-1]
+        variables = sorted(set().union(*(s.sympify(g).free_symbols for g in extended)), key=str)
+        assert s.groebner(extended, *variables).exprs == [1], (sub, conclusion)
+
+
+
 def check_double_rank_two_cubic():
     profile = DOUBLE_RANK_TWO_CUBIC_PROFILE
     _, _, (U, V, _), W, _, equations = chart(profile)
@@ -582,7 +596,7 @@ def check_double_rank_two_cubic():
     A, B = U[4, 3:5], V[4, 3:5]
     p, q, r, t = tuple(P)
     e, f, g, j = tuple(Q)
-    k, h, inv, witness = s.symbols("k h inv witness")
+    k, h = s.symbols("k h")
 
     def pair(keys, values):
         return dict(zip(keys, values))
@@ -600,28 +614,21 @@ def check_double_rank_two_cubic():
     }
     assert set(map(s.expand, normalized)) <= equations | {-g for g in equations}
 
-    def imply(sub, invert, conclusions):
-        polys = [s.expand(g.xreplace(sub)) for g in equations] + [inv*invert-1]
-        for conclusion in conclusions:
-            extended = [*polys, witness*conclusion-1]
-            variables = sorted(set().union(*(s.sympify(g).free_symbols for g in extended)), key=str)
-            assert s.groebner(extended, *variables).exprs == [1], (sub, conclusion)
-
     # First force e=k*p and f=k*q when A is normalized to (1,0).
-    imply(nonzero_a, 1, [e-k*p, f-k*q])
+    assert_localized_implications(equations, nonzero_a, 1, [e-k*p, f-k*q])
     a_branch = {**nonzero_a, **v_sub}
     for invert in (p, q):
-        imply({**independent, **a_branch}, invert, [k, g, j, P.det()])
-    imply({**proportional, **a_branch}, p*k, [h-k, g-k*r, p*(t-j)-q*(r-g)])
-    imply({**proportional, **zero_b, e: 0, f: 0}, p,
+        assert_localized_implications(equations, {**independent, **a_branch}, invert, [k, g, j, P.det()])
+    assert_localized_implications(equations, {**proportional, **a_branch}, p*k, [h-k, g-k*r, p*(t-j)-q*(r-g)])
+    assert_localized_implications(equations, {**proportional, **zero_b, e: 0, f: 0}, p,
           [(h-1)*g, p*(t-j)-q*(r-g)])
-    imply({**zero_x, **a_branch}, p, [k, g, p*(t-j)-q*r])
-    imply({**independent, **zero_a}, 1, [e, g, q])
-    imply({**independent, **zero_a, e: 0, g: 0, q: 0}, p, [t, f, j])
-    imply({**independent, **zero_a, e: 0, g: 0, q: 0, p: 0}, f, [r, t])
-    imply({**zero_x, **zero_a}, e, [p, q, r, e*(j-t)-f*g])
-    imply({**proportional, **zero_a}, p, [e-h*p, f-h*q, g-h*r, p*(t-j)-(1-h)*q*r])
-    imply({**proportional, **zero_a, p: 0}, e, [q])
+    assert_localized_implications(equations, {**zero_x, **a_branch}, p, [k, g, p*(t-j)-q*r])
+    assert_localized_implications(equations, {**independent, **zero_a}, 1, [e, g, q])
+    assert_localized_implications(equations, {**independent, **zero_a, e: 0, g: 0, q: 0}, p, [t, f, j])
+    assert_localized_implications(equations, {**independent, **zero_a, e: 0, g: 0, q: 0, p: 0}, f, [r, t])
+    assert_localized_implications(equations, {**zero_x, **zero_a}, e, [p, q, r, e*(j-t)-f*g])
+    assert_localized_implications(equations, {**proportional, **zero_a}, p, [e-h*p, f-h*q, g-h*r, p*(t-j)-(1-h)*q*r])
+    assert_localized_implications(equations, {**proportional, **zero_a, p: 0}, e, [q])
 
     endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
     required = tuple(required for required, _ in endomorphisms)
@@ -655,6 +662,79 @@ def check_double_rank_two_cubic():
     print("rank-two cubic chart: localized branch implications and rigidity exclusions verified")
 
 
+def check_mixed_rank_cubic():
+    profile = MIXED_RANK_CUBIC_PROFILE
+    blocks, _, (U, V, _), W, _, equations = chart(profile)
+    X, Y = U[:2, 0], V[:2, 0]
+    a, b, c, d = (*X, *Y)
+    P, Q = U[2:4, 1:3], V[2:4, 1:3]
+    A, B = U[4, 3:5], V[4, 3:5]
+    p, q, r, t = tuple(P)
+    e, f, g, j = tuple(Q)
+    k, h = s.symbols("k h")
+    head_det = X.row_join(Y).det()
+    assert W.todok() == {(0, 1): 1, (2, 3): 1, (3, 4): 1}
+    assert A.col_join(B).det() in equations | {-poly for poly in equations}
+    zero_a = dict(zip([*A, *B], (0, 0, 1, 0)))
+    zero_b = dict(zip([*A, *B], (1, 0, 0, 0)))
+    nonzero_a = dict(zip([*A, *B], (1, 0, k, 0)))
+    proportional = {c: h*a, d: h*b}
+
+    for sub, invert, conclusions in (
+        (nonzero_a, 1, [e-k*p, f-k*q]),
+        (zero_b, 1, [e, f]),
+        ({**nonzero_a, e: k*p, f: k*q}, k*q*b, [head_det, j-k*t, q*(g-r)-(k-1)*p*t]),
+        ({**nonzero_a, e: k*p, f: k*q, b: 0}, k*q*d, [j-k*t, q*(g-r)-(k-1)*p*t]),
+        ({**nonzero_a, e: k*p, f: k*q, b: 0}, a*k*q*d, [P.det()]),
+        (zero_a, b*f, [head_det]),
+        ({**zero_a, b: 0}, a*d*f, [Q.det()]),
+        ({**zero_a, b: 0, g: e*j/f}, d*f*q, [f*r-p*j, f*t-q*j]),
+        ({**zero_a, b: 0, q: 0}, d*f*p, [t]),
+    ):
+        branch_equations = [s.cancel(poly.xreplace(sub)) for poly in equations]
+        assert_localized_implications(
+            [poly.as_numer_denom()[0] for poly in branch_equations], {}, invert, conclusions,
+        )
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    required = tuple(required for required, _ in endomorphisms)
+    assert required == (4, 8, 10, 5, 1)
+    head_rank_one = {**nonzero_a, **proportional, e: k*p, f: k*q, g: r+(k-1)*p*t/q, j: k*t}
+    for sub in (
+        head_rank_one,
+        {**nonzero_a, b: 0, r: p*t/q, e: k*p, f: k*q, g: k*p*t/q, j: k*t},
+        {**zero_a, **proportional},
+        {**zero_a, a: 0, b: 0},
+        {**zero_a, b: 0, g: e*j/f, r: p*j/f, t: q*j/f},
+        {**zero_a, b: 0, q: 0, t: 0, g: e*j/f},
+        {**zero_a, b: 0, p: 0, q: 0, g: e*j/f},
+    ):
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert any(actual < bound for actual, bound in zip(ranks, required)), (sub, ranks)
+
+    base = {**zero_b, e: 0, f: 0}
+    reduced = {poly.xreplace(base).expand() for poly in equations} - {0}
+    obstruction = s.expand(b*j*head_det)
+    assert reduced in ({obstruction}, {-obstruction})
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant - w**2*(b*u+d*v)*((u*A+v*B)*(u*P+v*Q))[1]) == 0
+    for sub, coefficient in (
+        ({**base, j: 0}, b*u+d*v),
+        ({**base, **proportional}, b*(u+h*v)),
+        ({**base, a: h*c, b: h*d}, d*(h*u+v)),
+    ):
+        assert all(poly.xreplace(sub).expand() == 0 for poly in equations)
+        assert s.expand(determinant.xreplace(sub) - q*u**2*w**2*coefficient) == 0
+    fixed = {**base, b: 0}
+    assert all(poly.xreplace(fixed) == 0 for poly in equations)
+    assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(fixed)).rank()
+                 for block in blocks) == profile[3]
+    assert second_differential_rank([N.xreplace(fixed) for N in (U, V, W)]) == 21
+    print("mixed cubic ranks: moving cases, Schur obstructions and differential rank 21 verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -668,3 +748,4 @@ if __name__ == "__main__":
     check_moving_cubic()
     check_parallel_tail_cubic()
     check_double_rank_two_cubic()
+    check_mixed_rank_cubic()
