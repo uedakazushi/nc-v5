@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -1172,6 +1172,103 @@ def check_rank_one_companion():
     print("rank-one quartic companion: moving cases, Schur obstructions and differential rank 21 verified")
 
 
+def check_tail_normal_form_quartic():
+    profile = TAIL_NORMAL_FORM_QUARTIC_PROFILE
+    blocks, _, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[0, 0], V[0, 0]
+    A, B = U[4, 3:5], V[4, 3:5]
+    X, Y = U[1:4, 1:3], V[1:4, 1:3]
+    L, M, R = (X[i, :] for i in range(3))
+    P, N, T = (Y[i, :] for i in range(3))
+    p, q, r, t = (*L, *M)
+    e, f, g, j = (*P, *N)
+    k, ell, h = s.symbols("k ell h")
+
+    def put(row, values):
+        return dict(zip(row, values))
+
+    assert W.todok() == {(0, 1): 1, (1, 3): 1, (2, 4): 1}
+    bracket = s.Matrix.vstack(R, T).det()
+    necessary = {b, A.col_join(B).det(), *(s.expand(z*bracket) for z in (*A, *B))}
+    assert set(map(s.expand, necessary)) <= equations | {-poly for poly in equations}
+    zero_a = {a: 1, b: 0, **put([*A, *B], (0, 0, 1, 0))}
+    zero_b = {a: 1, b: 0, **put([*A, *B], (1, 0, 0, 0))}
+    nonzero_a = {a: 1, b: 0, **put([*A, *B], (1, 0, k, 0))}
+    vertical = {**put(R, (0, 1)), **put(T, (0, ell))}
+    horizontal = {**put(R, (1, 0)), **put(T, (ell, 0))}
+    zero_r = dict.fromkeys(R, 0)
+    t_vertical = {**zero_r, **put(T, (0, 1))}
+    t_horizontal = {**zero_r, **put(T, (1, 0))}
+    for sub, invert, conclusions in (
+        ({**vertical, **zero_a}, p, [e, g, f-ell*q, j-ell*t]),
+        ({**vertical, **zero_a, p: 0}, e, [r, e*(j-ell*t)-g*(f-ell*q)]),
+        ({**vertical, **nonzero_a}, 1, [e, k*p, p*g, p*j-ell*(p*t-r*q)-r*f]),
+        ({**horizontal, **zero_a}, ell, [q, t*f]),
+        ({**horizontal, **zero_a, T[0]: 0}, q, [q*g-t*e, q*j-t*f]),
+        ({**horizontal, **nonzero_a}, 1, [f-k*q, ell*f, ell*q*j, f*(q*g-t*e), f*(q*j-t*f)]),
+        ({**t_vertical, **zero_a}, q, [p*t-q*r, q*g-t*e]),
+        ({**t_vertical, **zero_a, q: 0}, p, [t*e]),
+        ({**t_horizontal, **zero_a}, q, [p*t-q*r, q*j-t*f]),
+        ({**t_horizontal, **zero_a, q: 0}, p, [t*f]),
+        ({**t_vertical, **zero_b}, 1, [e]),
+        ({**t_horizontal, **zero_b}, 1, [f]),
+    ):
+        assert_localized_implications(equations, sub, invert, conclusions)
+
+    assert_localized_implications(equations, {**t_vertical, **nonzero_a}, k*p*q,
+                                  [e-k*p, g-k*r, p*t-q*r])
+    assert_localized_implications(equations, {**t_vertical, **nonzero_a, q: 0}, k*p,
+                                  [e-k*p, t])
+    assert_localized_implications(equations, {**t_horizontal, **nonzero_a}, k*q,
+                                  [f-k*q, j-k*t, p*t-q*r])
+
+    for sub in (
+        {**vertical, **zero_a, e: 0, g: 0, f: ell*q, j: ell*t},
+        {**vertical, **zero_a, p: 0, r: 0, j: ell*t+g*(f-ell*q)/e},
+        {**vertical, **zero_b, e: 0, g: 0, j: ell*(t-r*q/p)+r*f/p},
+        {**horizontal, **zero_a, q: 0, t: 0},
+        {**horizontal, **zero_a, T[0]: 0, g: t*e/q, j: t*f/q},
+        {**horizontal, **nonzero_a, T[0]: 0, f: k*q, g: t*e/q, j: k*t},
+        {**horizontal, **zero_b, f: 0, j: 0},
+        {**t_vertical, **zero_a, r: h*p, t: h*q, g: h*e},
+        {**t_vertical, **zero_a, q: 0, t: 0},
+        {**t_horizontal, **zero_a, r: h*p, t: h*q, j: h*f},
+        {**t_vertical, **nonzero_a, e: k*p, g: k*r, t: q*r/p},
+        {**t_vertical, **nonzero_a, q: 0, e: k*p, t: 0},
+        {**t_horizontal, **nonzero_a, f: k*q, j: k*t, r: p*t/q},
+    ):
+        assert all(s.cancel(poly.xreplace(sub)) == 0 for poly in equations), sub
+
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    bracket_pencil = (u*X[:2, :]+v*Y[:2, :])
+    upper = (u*A+v*B)*bracket_pencil
+    assert s.expand(determinant-w*(a*u+b*v)*s.Matrix.vstack(upper, u*R+v*T).det()) == 0
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    required = tuple(bound for bound, _ in endomorphisms)
+    assert required == (3, 10, 11, 4)
+    for sub in (
+        {**horizontal, **zero_a, T[0]: 0, q: 0},
+        {**horizontal, **zero_b, T[0]: 0, f: 0},
+        {**t_horizontal, **zero_a, q: 0, t: 0},
+        {**t_horizontal, **zero_a, p: 0, q: 0},
+        {**t_vertical, **zero_b, e: 0},
+        {**t_horizontal, **zero_b, f: 0},
+    ):
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert any(actual < bound for actual, bound in zip(ranks, required))
+    for sub, rank in (
+        ({**t_vertical, **zero_a, p: 0, q: 0}, 20),
+        ({**t_vertical, **zero_a, q: 0, e: 0}, 22),
+    ):
+        assert all(poly.xreplace(sub) == 0 for poly in equations)
+        assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                     for block in blocks) == profile[3]
+        assert second_differential_rank([N.xreplace(sub) for N in (U, V, W)]) == rank
+    print("quartic tail normal forms: moving cases, Schur obstructions and differential ranks 20 and 22 verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -1192,3 +1289,4 @@ if __name__ == "__main__":
     check_proportional_companion()
     check_rank_one_pencil_quartic()
     check_rank_one_companion()
+    check_tail_normal_form_quartic()
