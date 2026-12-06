@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.398。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.399。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.399 の命題 `prop:cross-vw-u-square-w-doubled-low-middle` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_doubled_low_middle; check_doubled_low_middle()'`
+で次数マイナス一の圧縮式と五場合の自己準同型方程式の階数を検算する。
 
 v0.398 の命題 `prop:cross-vw-u-square-w-isolated-low-row` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_isolated_low_row; check_isolated_low_row()'`

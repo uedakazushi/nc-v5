@@ -11385,3 +11385,76 @@ $44,45,43,45,46,44,45,45$ である。
 （\texttt{check\_isolated\_low\_row}）。特殊化で階数は増えないので、
 いずれも Schur 性に必要な階数四十九に達しない。
 \end{proof}
+
+\begin{proposition}
+\label{prop:cross-vw-u-square-w-doubled-low-middle}
+$(vw,u^2w)$ 型で入側重み $(0,1,1,2,3)$、出側重み
+$(0,2,2,3,4)$ の配置の階数列 $(1,2,4,5,4,2,0,0)$ は、
+第二行列式が非零なら Schur 性に反する。
+\end{proposition}
+\begin{proof}
+重みブロックを
+\[
+\begin{pmatrix}
+ws&0&0&0\\vP&uA&wT&0\\0&vB&uk&wh\\0&0&vq&uL
+\end{pmatrix}
+\]
+と書く。$P,T$ は二成分の列、$B$ は行、$A$ は二次正方行列である。
+行列式より $s,L$ は非零なので一にできる。次数 $-2$ で
+$L$ を消去した残りは
+$\bigl(\begin{smallmatrix}0&q\\h&-k\end{smallmatrix}\bigr)$
+で階数一である。特に $hq=0$ である。
+非零行列式の条件は
+$u^2k\det A-vw B\operatorname{adj}(A)T\ne0$ となる。
+特に $(T\mid -A)$ の行階数は二である。
+
+次数 $-1$ で $L$ を消去した残りは
+\[
+\begin{pmatrix}
+0&B&0&h\\
+T&-A&T&0\\
+0&0&k&h
+\end{pmatrix}
+\]
+で階数三である。$h\ne0$ なら、最上行から最下行を引いた
+$(0,B,-k,0)$ は中央二行の張る空間に属する。
+中央二行の最初の列と中央部分の直後の列は等しいので $k=0$ であり、
+ある行 $\ell$ に対し $B=\ell A,\ \ell T=0$ となる。このとき
+$B\operatorname{adj}(A)T=\det(A)\ell T=0$ であり矛盾する。
+従って $h=0$ である。
+
+$k\ne0$ なら、最下行は中央二行と独立である。
+階数三から最上行が中央二行の張る空間に入り、
+再び $B=\ell A,\ \ell T=0$ を得る。非零行列式より $A$ は可逆であり、
+$A=I,k=1$ とすると $BT=0$ である。次数一の階数は
+$3+\operatorname{rank}B$ だから $B\ne0$ である。
+次数零では $k,A$ を消去して、階数が
+\[
+3+\operatorname{rank}\begin{pmatrix}-T&P&T\\0&0&q\end{pmatrix}
+\]
+となる。ここで $-T$ は消去で得る二列 $-TB$ の非零の行係数を
+一列にまとめたものである。従って $q=0$ なら $T,P$ が独立であり、
+$q\ne0$ なら $T,P$ の張る空間は一次元である。
+$B=(1,0)$ とし、$T\ne0$ の場合は $BT=0$ により
+$T=(0,1)^t$ とできる。$q\ne0$ は $L=1$ を保ちながら
+最終入・出側の同時基底変換で $q=1$ にできる。
+従って $q=0$、$q=1,T\ne0$、$q=1,T=0$ の三場合を得る。
+
+$k=0$ なら次数 $-2$ より $q\ne0$ であり、$q=1$ とする。
+行列式より $B\operatorname{adj}(A)T\ne0$ なので $A$ の階数は一または二であり、
+$B,T$ は非零である。次数零では最終行の $q$ を消去し、
+残る三つの独立した列群の階数を足すと
+$2+\operatorname{rank}A+\operatorname{rank}(T\mid P)=5$ である。
+$\operatorname{rank}A=2$ なら $P\in\mathbb CT$ である。
+$A=I$ としたとき $BT\ne0$ なので、第一基底を $T$、第二基底を
+$\ker B$ の生成元に取る。$\operatorname{rank}A=1$ なら、
+$B$ は $\ker A$ 上非零であり、$T\notin\operatorname{im}A$ である。
+入側では $\ker B,\ker A$、出側では $\operatorname{im}A,\mathbb CT$
+を基底に選び、$A=\operatorname{diag}(1,0), B=(0,1), T=(0,1)^t$
+とする。
+
+以上の五場合で残る自由係数を独立変数とし、その有理関数体上で
+自己準同型方程式の階数を計算すると、いずれも四十七である
+（\texttt{check\_doubled\_low\_middle}）。
+特殊化で階数は増えず、Schur 性に必要な四十九に達しない。
+\end{proof}

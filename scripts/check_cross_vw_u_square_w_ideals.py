@@ -1246,6 +1246,50 @@ def check_isolated_low_row():
     print("isolated lowest row:", ranks)
 
 
+DOUBLED_LOW_MIDDLE = ((0, 1, 1, 2, 3), (0, 2, 2, 3, 4), (1, 2, 4, 5, 4, 2, 0, 0))
+
+
+def check_doubled_low_middle():
+    source, target, profile = DOUBLED_LOW_MIDDLE
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert profile in cases
+    n = s.Matrix(5, 5, s.symbols("n:25"))
+    block = blocks[-1]
+    rows = sorted({row for row, _ in block})
+    cols = sorted({col for _, col in block})
+    matrix = s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows])
+    matrix = matrix.xreplace({n[4, 4]: 1})
+    remaining_rows = (0, 1, 2, 4)
+    remaining_cols = (0, 2, 3, 4, 5)
+    residual = matrix.extract(remaining_rows, remaining_cols) - (
+        matrix.extract(remaining_rows, (1,)) * matrix.extract((3,), remaining_cols)
+    )
+    q, h, k = n[4, 3], n[3, 4], n[3, 3]
+    assert residual == s.Matrix([
+        [-h*q, n[3, 1], n[3, 2], 0, h],
+        [n[1, 3], -n[1, 1], -n[1, 2], n[1, 3], 0],
+        [n[2, 3], -n[2, 1], -n[2, 2], n[2, 3], 0],
+        [0, 0, 0, k, h],
+    ])
+    a, b = s.symbols("a b")
+    ranks = []
+    for rank_a, k, q, b_row, t, p in (
+        (2, 1, 0, (1, 0), (0, 1), (a, b)),
+        (2, 1, 1, (1, 0), (0, 1), (0, a)),
+        (2, 1, 1, (1, 0), (0, 0), (a, b)),
+        (2, 0, 1, (b, 0), (1, 0), (a, 0)),
+        (1, 0, 1, (0, 1), (0, 1), (a, b)),
+    ):
+        u = s.diag(0, 1, rank_a - 1, k, 1)
+        v = s.SparseMatrix(5, 5, {
+            (1, 0): p[0], (2, 0): p[1], (3, 1): b_row[0], (3, 2): b_row[1], (4, 3): q,
+        })
+        w = s.SparseMatrix(5, 5, {(0, 0): 1, (1, 3): t[0], (2, 3): t[1]})
+        ranks.append(net_schur_rank((u, v, w)))
+    assert ranks == [47] * 5, ranks
+    print("doubled low middle:", ranks)
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1552,7 +1596,7 @@ def census():
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
-                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL, ISOLATED_LOW_ROW):
+                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL, ISOLATED_LOW_ROW, DOUBLED_LOW_MIDDLE):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1593,6 +1637,7 @@ if __name__ == "__main__":
     check_three_top_rows()
     check_gap_split_tail()
     check_isolated_low_row()
+    check_doubled_low_middle()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -1604,8 +1649,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 26, "remaining second rigidity deferred": 13,
-        "geometric exclusion": 33,
-        "remaining layouts": 15, "remaining rank distributions": 26,
+        "remaining first rigidity deferred": 25, "remaining second rigidity deferred": 13,
+        "geometric exclusion": 34,
+        "remaining layouts": 14, "remaining rank distributions": 25,
     }, counts
     print(dict(counts), flush=True)
