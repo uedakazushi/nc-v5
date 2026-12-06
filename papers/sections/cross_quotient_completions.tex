@@ -5710,3 +5710,65 @@ $(\det A)(p j-xq-yr)=0$ となる。$\det A=0$ の枝は自己準同型階数が
 各微分階数は \nolinkurl{scripts/check_cross_vw_u_w_square_components.py}
 が検算する。
 \end{proof}
+
+\begin{proposition}[中間の重み零の矢が階数二の正規化の排除]
+\label{prop:cross-vw-u-w-square-middle-rank-two-companion}
+前命題と同じ重み配置と正規化で、接合階数 $(3,7,6,2,0)$ の
+非零行列式点には第二方向の剛性を持つ Schur 点がない。
+この正規化を全排除した後の残余は十三重み配置、二十四正規化、
+六十二階数候補であり、$r=3$ が十三、$r=4$ が四十九である。
+\end{proposition}
+\begin{proof}
+前命題の記号を使い、$P=(s,p)^\mathsf{t}$、$Q=(q,r)^\mathsf{t}$、
+$A,B$ の第一行を $(e,f),(g,h)$ とする。
+末端列の標準形 $(R,T)=(e_1,e_2),(e_1,\ell e_1),(0,e_1)$ を
+順に $K_1,K_2,K_3$ とする。先頭の列対 $(X,Y)$ は独立なら
+$(e_1,e_2)$、$X\ne0$ で比例なら $(e_1,k e_1)$、$X=0$ なら
+$(0,e_1)$ とし、順に $H_1,H_2,H_3$ と書く。
+零対では第二行列式が零である。$H_1,H_2$ では列加算で $s=0$、
+$H_3$ では $q=0$ とできる。$H_1$ では $K_1,K_3$ が不可能である。
+残る各形で第二行列式を $w^2$ で割った式は
+\[
+\begin{array}{c|ccc}
+ &K_1&K_2&K_3\\
+ H_1 & & (u+\ell v)(xu^2+(y+z)uv+jv^2)&\\
+ H_2 &(u+kv)(xu^2+zuv-gv^2)&(u+\ell v)(u+kv)(xu+zv)&v(u+kv)(xu+zv)\\
+ H_3 &v(xu^2+zuv-gv^2)&v(u+\ell v)(xu+zv)&v^2(xu+zv)
+\end{array}
+\]
+となる。
+
+$(H_1,K_2)$ では $\ell=y=z=g=0$ と $xj=xq=jp=0$ が従う。
+$x\ne0$ と $j\ne0$ の両枝で自己準同型階数が不足する。
+
+$(H_2,K_1)$ では $x=y=g=0,p=r,rh=0$ となる。
+$r=0$ と $h=0$ の各族で $k$ を動かせる。
+$(H_2,K_2)$ で $x\ne0$ なら
+$z=kx,j=ky,q=(k-1)yr/x$ である。
+$k\ne0$ なら $\ell=0,p=r,r(gy-hx)=0$ で、$r=0$ または
+$h=gy/x$ の各族で $k$ を動かせる。$k=0$ なら
+$\ell(p-r)=g(p-r)=0$ で、$p=r$ の族で $\ell$ を動かせる。
+$\ell=g=0$ の枝は非 Schur である。$x=0$ なら $z\ne0$ であり、
+$y=\ell=0,p=r,r(gj-hz)=0$ となる。$r=0$ と $h=gj/z$ の
+各族で $k$ を動かせる。
+$(H_2,K_3)$ では $z=0,p=r,rj=0$ なので $x\ne0$ である。
+$\det A=0$ なら $f=ey/x$ と置き、$rj=0$ の両枝で $k$ を動かせる。
+$\det A\ne0$ なら $k=0,q=-yr/x$ となり、
+$rj=0$ の両枝で自己準同型階数が不足する。
+
+$(H_3,K_1)$ では $x=y=0,p=r,sg+rh=0$ である。
+最後の式は二次行列の階数一以下の条件で、列と行の積で表示できる。
+この族で $z,g$ は動く。
+$(H_3,K_2)$ では $x=0$、従って $z\ne0$ を要し、
+$y=0,\ell(p-r)=\ell(sz+rj)=0$ となる。
+$p=r,s=-rj/z$ の族で $\ell$ を動かせる。
+$\ell=0$ の枝では自己準同型階数が不足する。
+$(H_3,K_3)$ では $p=r,sz+rj=0,x\det A=yr\det A=0$ である。
+$\det A=0$ なら、$A$ と直交条件の二次行列をそれぞれ列と行の積で
+表示する族で $x,z$ を動かせる。$\det A\ne0$ なら
+$x=0$、従って $z,y\ne0$ であり、$r=s=p=0$ となり非 Schur である。
+
+各変形は接合の上限階数式を満たし、第二行列式の射影類を動かす。
+上限階数式の帰結、各代入と自己準同型階数は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}

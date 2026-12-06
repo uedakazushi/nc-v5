@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    MIDDLE_RANK_TWO_CUBIC_PROFILE, JORDAN_COMPLEMENT_CUBIC_PROFILE, DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    MIDDLE_RANK_TWO_COMPANION_PROFILE, MIDDLE_RANK_TWO_CUBIC_PROFILE, JORDAN_COMPLEMENT_CUBIC_PROFILE, DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -2263,6 +2263,101 @@ def check_middle_rank_two_cubic():
     print("rank-two middle arrow cubic: moving determinants, non-Schur branch or differential rank at most 22")
 
 
+def check_middle_rank_two_companion():
+    profile = MIDDLE_RANK_TWO_COMPANION_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    P, Q = U[1:3, 0], V[1:3, 0]
+    X, Y = U[1:3, 1], V[1:3, 1]
+    A, B = U[3:5, 2:4], V[3:5, 2:4]
+    R, T = U[3:5, 4], V[3:5, 4]
+    x, y = A[1, :]
+    z, j = B[1, :]
+    g, h = B[0, :]
+    e, f = A[0, :]
+    s0, p = P
+    q, r = Q
+    k, ell, u, v, w = s.symbols("k ell u v w")
+    assert W.todok() == {(0, 0): 1, (1, 2): 1, (2, 3): 1}
+    heads = (
+        {X[0]: 1, X[1]: 0, Y[0]: 0, Y[1]: 1, s0: 0},
+        {X[0]: 1, X[1]: 0, Y[0]: k, Y[1]: 0, s0: 0},
+        {**dict.fromkeys(X, 0), Y[0]: 1, Y[1]: 0, q: 0},
+    )
+    tails = (
+        {R[0]: 1, R[1]: 0, T[0]: 0, T[1]: 1, e: 0, f: 0},
+        {R[0]: 1, R[1]: 0, T[0]: ell, T[1]: 0, e: 0, f: 0},
+        {R[0]: 0, R[1]: 0, T[0]: 1, T[1]: 0, **dict.fromkeys(B[0, :], 0)},
+    )
+
+    def sub(i, t, extra=None):
+        extra = extra or {}
+        base = {**heads[i], **tails[t]}
+        return {**{a: s.sympify(b).xreplace(extra) for a, b in base.items()}, **extra}
+
+    for i, t, extra, invert, conclusions in (
+        (0, 0, {}, 1, [1]), (0, 2, {}, 1, [1]),
+        (0, 1, {}, 1, [ell, y, z, g, x*j, x*q, j*p]),
+        (1, 0, {}, 1, [x, y, g, p-r, r*h]),
+        (1, 1, {}, x, [z-k*x, j-k*y, x*q-(k-1)*y*r]),
+        (1, 1, {}, k*x, [ell, p-r, r*(g*y-h*x)]),
+        (1, 1, {k: 0}, x, [ell*(p-r), g*(p-r)]),
+        (1, 1, {x: 0}, z, [y, ell, p-r, r*(g*j-h*z)]),
+        (1, 2, {}, 1, [z, p-r, r*j]),
+        (1, 2, {}, k*x, [A.det()]),
+        (1, 2, {k: 0}, 1, [A.det()*(x*q+y*r)]),
+        (2, 0, {}, 1, [x, y, p-r, s0*g+r*h]),
+        (2, 1, {}, 1, [x]),
+        (2, 1, {x: 0}, z, [y, ell*(p-r), ell*(s0*z+r*j)]),
+        (2, 2, {}, 1, [p-r, s0*z+r*j, x*A.det(), y*r*A.det()]),
+    ):
+        assert_localized_implications(equations, sub(i, t, extra), invert, conclusions)
+
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    for i, t, factor in (
+        (0, 1, (u+ell*v)*(x*u**2+(y+z)*u*v+j*v**2)),
+        (1, 0, (u+k*v)*(x*u**2+z*u*v-g*v**2)),
+        (1, 1, (u+ell*v)*(u+k*v)*(x*u+z*v)),
+        (1, 2, v*(u+k*v)*(x*u+z*v)),
+        (2, 0, v*(x*u**2+z*u*v-g*v**2)),
+        (2, 1, v*(u+ell*v)*(x*u+z*v)),
+        (2, 2, v**2*(x*u+z*v)),
+    ):
+        assert s.expand(determinant.xreplace(sub(i, t))-w**2*factor) == 0
+
+    L, M, N, O, C0, C1, D0, D1 = s.symbols("L M N O C0 C1 D0 D1")
+    for family in (
+        sub(1, 0, {x: 0, y: 0, g: 0, p: r, h: 0}),
+        sub(1, 0, {x: 0, y: 0, g: 0, p: 0, r: 0}),
+        sub(1, 1, {z: k*x, j: k*y, ell: 0, q: 0, p: 0, r: 0}),
+        sub(1, 1, {z: k*x, j: k*y, ell: 0, q: (k-1)*y*r/x, p: r, h: g*y/x}),
+        sub(1, 1, {k: 0, z: 0, j: 0, q: -y*r/x, p: r}),
+        sub(1, 1, {x: 0, y: 0, ell: 0, p: r, h: g*j/z}),
+        sub(1, 1, {x: 0, y: 0, ell: 0, p: 0, r: 0}),
+        sub(1, 2, {z: 0, p: 0, r: 0, f: e*y/x}),
+        sub(1, 2, {z: 0, p: r, j: 0, f: e*y/x}),
+        sub(2, 0, {x: 0, y: 0, p: L*N, r: L*N, s0: L*M, g: -O*N, h: O*M}),
+        sub(2, 1, {x: 0, y: 0, p: r, s0: -r*j/z}),
+        sub(2, 2, {p: L*N, r: L*N, s0: L*M, z: -O*N, j: O*M,
+                   **dict(zip(A, s.Matrix([C0, C1])*s.Matrix([[D0, D1]])))}),
+    ):
+        assert all(s.cancel(poly.xreplace(family)) == 0 for poly in equations)
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert tuple(bound for bound, _ in endomorphisms) == (2, 9, 13, 4)
+    for fixed in (
+        sub(0, 1, {ell: 0, y: 0, z: 0, g: 0, j: 0, q: 0}),
+        sub(0, 1, {ell: 0, x: 0, y: 0, z: 0, g: 0, p: 0}),
+        sub(1, 1, {k: 0, ell: 0, z: 0, j: 0, g: 0, q: -y*r/x}),
+        sub(1, 2, {k: 0, z: 0, p: 0, r: 0, q: 0}),
+        sub(1, 2, {k: 0, z: 0, p: r, j: 0, q: -y*r/x}),
+        sub(2, 1, {ell: 0, x: 0, y: 0}),
+        sub(2, 2, {x: 0, p: 0, r: 0, s0: 0}),
+    ):
+        assert any(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(fixed)).rank() < bound
+                   for bound, rows in endomorphisms)
+    print("rank-two middle arrow companion: moving determinants or Schur obstructions")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -2302,3 +2397,4 @@ if __name__ == "__main__":
     check_dual_full_w_cubic()
     check_jordan_complement_cubic()
     check_middle_rank_two_cubic()
+    check_middle_rank_two_companion()
