@@ -2811,6 +2811,50 @@ def check_both_bordered_rank_two_proportional_tail():
     print("rank-two both-bordered proportional tails: all nonzero branches excluded")
 
 
+def check_last_cubic_invertible_first_endpoint():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 1, 2, 2)
+    u, v, w = s.symbols("u v w")
+    for ranks in ((0, 3, 7, 6, 2), (0, 4, 7, 6, 1)):
+        constrained = ranks[1] == 4
+        _, _, (U, V, _), W, _, equations = chart((x, y, (1, 1), ranks))
+        assert W.todok() == {(0, 2): 1, (3, 4): 1}
+        A, B = U[1:3, :2], V[1:3, :2]
+        C, D = U[0, :2], V[0, :2]
+        a, f, c, e = U[3, 2], U[3, 3], U[4, 2], U[4, 3]
+        b, g, d, k = V[3, 2], V[3, 3], V[4, 2], V[4, 3]
+        determinant = (u*U+v*V+w*W).det(method="domain-ge")
+        assert s.expand(determinant+w**2*(e*u+k*v)*(u*A+v*B).det()) == 0
+        if constrained:
+            other_endpoint = dict(zip(B, s.eye(2)))
+            assert_localized_implications(equations, {**other_endpoint, e: 1}, 1, [1])
+            assert_localized_implications(equations, {**other_endpoint, e: 0, k: 1}, 1, [1])
+        top = dict(zip(A, s.eye(2)))
+        matched = dict(zip(D, C*B))
+        minors = [B.det(), D.col_join(B[0, :]).det(), D.col_join(B[1, :]).det()]
+        mixed = {g: f*k, b: a-f*(c-d)} if constrained else {
+            g: f*k, d: c*k, b: a+f*c*(k-1)
+        }
+        zero_k = {g: 0, b: a-f*(c-d)} if constrained else {g: 0, d: 0, b: a-f*c}
+        branches = (
+            ({**top, e: 1}, k, {**matched, **mixed}, [B.det()] if constrained else []),
+            ({**top, e: 1, k: 0}, 1, zero_k, minors if constrained else []),
+            ({**top, e: 0, k: 1}, 1, matched if constrained else {**matched, c: 0},
+             [B.det(), f*c] if constrained else []),
+        )
+        for base, invert, substitutions, relations in branches:
+            assert_localized_implications(equations, base, invert,
+                                          [*(key-value for key, value in substitutions.items()),
+                                           *relations])
+            reduced = [s.expand(eq.xreplace({**base, **substitutions})) for eq in equations]
+            if relations:
+                variables = sorted(set().union(*(eq.free_symbols for eq in reduced+relations)), key=str)
+                ideal = s.groebner(relations, *variables)
+                assert all(ideal.reduce(eq)[1] == 0 for eq in reduced)
+            else:
+                assert not any(reduced)
+    print("last cubic layout: both rank profiles excluded at the invertible first endpoint")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -2860,3 +2904,4 @@ if __name__ == "__main__":
     check_both_bordered_rank_two_boundary()
     check_both_bordered_rank_two_zero_tail()
     check_both_bordered_rank_two_proportional_tail()
+    check_last_cubic_invertible_first_endpoint()

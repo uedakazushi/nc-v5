@@ -6103,3 +6103,57 @@ $\ell\ne0$ なら $p=0$ であり、表の代入だけで上限階数式を満�
 接合微分階数は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[残る三次配置の第一端点が可逆な二層]
+\label{prop:cross-vw-u-w-square-last-cubic-first-endpoint}
+重み配置 $(0,0,1,1,2),(1,1,1,2,2)$ の正規化 $(1,1)$ で、
+接合階数 $(0,3,7,6,2)$ または $(0,4,7,6,1)$ の点を考える。
+$N_u$ の第二・第三行と第一・第二列の小行列 $A$ が可逆なら、
+非零行列式点は第二方向の剛性を持たない。
+階数 $(0,4,7,6,1)$ の非零行列式点では、$N_v$ の対応する小行列 $B$ は特異である。
+\end{proposition}
+\begin{proof}
+$N_w$ の非零位置は $(1,3),(4,5)$ である。$N_v$ の対応する小行列を
+$B$、$N_u,N_v$ の第一行の最初の二成分を $C,D$ とする。
+両行列の末端の二行、第三・第四列をそれぞれ
+$\left(\begin{smallmatrix}a&f\\c&e\end{smallmatrix}\right)$,
+$\left(\begin{smallmatrix}b&g\\d&k\end{smallmatrix}\right)$
+と書く。第二行列式は
+\[
+ -w^2(eu+kv)\det(uA+vB)
+\]
+である。$N_w$ が消す第一・第二列の基底を変えて $A=I$ とし、
+同じく $N_w$ が消す第四列をスカラー倍して、$e\ne0$ なら $e=1$、
+$e=0$ なら行列式非零より $k=1$ とする。
+
+$(0,3,7,6,2)$ の上限階数式は、各枝で次の条件と同値である。
+\[
+\begin{array}{c|l}
+e=1,\ k\ne0 & D=CB,\ g=fk,\ d=ck,\ b=a+fc(k-1)\\
+e=1,\ k=0 & g=d=0,\ b=a-fc\\
+e=0,\ k=1 & D=CB,\ c=0
+\end{array}
+\]
+従って $D$ を必要に応じて $CB$ に合わせ、$B$ を自由に動かせる。
+$(0,4,7,6,1)$ の対応する条件は
+\[
+\begin{array}{c|l}
+e=1,\ k\ne0 & D=CB,\ g=fk,\ b=a-f(c-d),\ \det B=0\\
+e=1,\ k=0 & g=0,\ b=a-f(c-d),\ \operatorname{rank}\binom{D}{B}\le1\\
+e=0,\ k=1 & D=CB,\ fc=0,\ \det B=0
+\end{array}
+\]
+である。各条件の必要性は局所化したイデアルで、十分性は代入後の
+上限階数式を表示された関係で簡約して確認する。
+
+後者の三枝では、階数一以下の $B$ または $\binom{D}{B}$ を
+列と行の積で表示する。行を非零に選び（零行列の場合は列を零とする）、
+列のうち $B$ に対応する二成分を変えると $\operatorname{tr} B$ が動く。
+前者の自由な $B$ でも跡を動かせる。$e,k$ を固定すると
+$\det(uI+vB)$ の $u^2$ の係数は一、$uv$ の係数は $\operatorname{tr} B$
+なので、いずれも第二行列式の射影類が動く。各変形で接合階数下限は
+開条件である。最後に $(0,4,7,6,1)$ で $B$ が可逆なら、同じ基底変換で
+$B=I$ とできる。$e=1$ と $e=0,k=1$ の両方で上限階数式は単位イデアルを
+生成する。式の帰結、逆向きの簡約と行列式は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}
