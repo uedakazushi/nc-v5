@@ -13813,6 +13813,35 @@ $\lambda$ を変数に含む有理数上の多項式環で行うので、
 二十四正規形のすべてで必要条件が破れる。
 \end{proof}
 
+\begin{proposition}\label{prop:cross-nodal-three-root-quartic-factors}
+節点値非零の三根族で第二行列式の重みが四の場合、
+残るチャートの第二行列式は、ある非零定数 $c$ に対して
+\[
+cv(w^2-u^2)(w^2-4u^2)
+\]
+と書ける。
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:cross-nodal-three-root-quartic-parameter-open} により
+接合階数列 $(0,10,7,1)$、零重みブロック階数 $(2)$ のチャートを取る。
+$(u,w)=(1,t)$、$t=1,-1,2,-2$ のそれぞれで、可逆評価の区間正規形は一つである。
+$\lambda(\lambda-1)$ を可逆化した圧縮接合条件のもとで
+各正規形の必要階数を検査すると、四場合とも排除される。
+従って $\det N=vH_4(u,w)$ では $H_4(1,t)$ がこの四点で消える。
+各一次因子は相異なり、斉次化で所望の分解を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:cross-nodal-three-root-quartic-empty}
+節点値非零の三根族で第二行列式の重みが四である場合は空である。
+\end{corollary}
+
+\begin{proof}
+命題~\ref{prop:cross-nodal-three-root-quartic-factors} の非零行列式は
+$(u,v,w)=(1,1,3)$ で非零である。
+この評価でも区間正規形は一つであり、$\lambda(\lambda-1)$ を可逆化した
+圧縮接合条件のもとで必要階数が不足する。
+\end{proof}
+
 \subsection{節点値が零で二つの異なる根を持つ非分裂型}
 \label{subsec:cross-coupled-distinct-roots}
 

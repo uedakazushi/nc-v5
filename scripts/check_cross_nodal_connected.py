@@ -148,14 +148,17 @@ def interval_incidence_possible(
 
 def pencil_interval_possible(
     case, layout, profile, ranks, *, degree, zero, higher_ranks=False, open_parameter=False, schur_weights=None,
+    points=None,
 ):
     schur_data = (layout, schur_weights) if schur_weights is not None else None
+    if points is None:
+        points = PENCIL_EVALUATION_POINTS[:degree+1]
     return any(
         interval_incidence_possible(
             case, profile, substitutions, higher_ranks=higher_ranks, open_parameter=open_parameter,
             schur_data=schur_data,
         )
-        for point in PENCIL_EVALUATION_POINTS[:degree+1]
+        for point in points
         for substitutions in pencil_interval_charts(layout, ranks, point, zero=zero)
     )
 
@@ -426,7 +429,7 @@ DOUBLE_ROOT_CUBIC_SCHUR_INTERVAL_CHARTS = {
 }
 
 
-LAST_DOUBLE_ROOT_QUARTIC_INTERVAL_CHART = (
+LAST_FIRST_QUARTIC_INTERVAL_CHART = (
     ((0, 1, 1, 1, 1), (1, 1, 2, 2, 2)), (0, 10, 7, 1), (2,),
 )
 
@@ -866,8 +869,14 @@ def check(*, degrees=None, model_names=None, localized=False):
                     higher_ranks=True, open_parameter=True,
                 ):
                     continue
-            if name == "double root" and degree == 4 and chart == LAST_DOUBLE_ROOT_QUARTIC_INTERVAL_CHART:
+            if name == "double root" and degree == 4 and chart == LAST_FIRST_QUARTIC_INTERVAL_CHART:
                 if not last_double_quartic_interval_possible(case, layout, profile, ranks):
+                    continue
+            if name == "three roots" and degree == 4 and chart == LAST_FIRST_QUARTIC_INTERVAL_CHART:
+                if not pencil_interval_possible(
+                    case, layout, profile, ranks, degree=degree, zero=weights.index(0),
+                    higher_ranks=True, open_parameter=True, points=((1, 1), (1, -1), (1, 2), (1, -2), (1, 3)),
+                ):
                     continue
             ideal, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=4)
             if projected_obstruction(case, profile, substitutions, ideal) is not None:
@@ -1133,7 +1142,7 @@ def check_empty_minor():
 
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (2, 2, 3), 4: (0, 0, 0), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (3, 4, 6), 4: (1, 1, 1), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (3, 4, 6), 4: (0, 0, 0), 5: (0, 0, 0)},
     "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
 }
 
