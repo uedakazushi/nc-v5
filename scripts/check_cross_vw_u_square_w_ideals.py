@@ -934,6 +934,36 @@ RECTANGULAR_STAIRCASE_FOUR = (*RECTANGULAR_STAIRCASE_SHORT[:2], (1, 3, 4, 6, 3, 
 RECTANGULAR_STAIRCASE_FIVE = (*RECTANGULAR_STAIRCASE_SHORT[:2], (1, 3, 5, 5, 3, 1))
 
 
+RECTANGULAR_STAIRCASE_SIX = (*RECTANGULAR_STAIRCASE_SHORT[:2], (1, 3, 5, 6, 2, 1))
+
+
+def check_rectangular_staircase_six():
+    source, target, ranks = RECTANGULAR_STAIRCASE_SIX
+    _, _, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases
+    a, b, c, d, e, f, g, h, x = s.symbols("a b c d e f g h x")
+    fixed = (
+        ((0, 1), (0, 0), (0, 0, a, b), (1, 0, 0, 1), (1, 0), (0, d), 47),
+        ((0, 1), (0, 0), (a, b, c, f), (1, 0, 0, 1), (0, 0), (d, e), 45),
+        ((1, 0), (1, 0), (0, 0, 1, 0), (0, 0, a, b), (0, h), (d, 0), 47),
+        ((1, 0), (1, 0), (0, 0, 1, 0), (0, 0, a, b), (h, 0), (0, 0), 46),
+        ((1, 0), (1, 0), (0, 0, 1, 0), (a, b, c, f), (0, 0), (0, 0), 45),
+        ((1, 0), (1, 0), (0, 0, 1, 0), (0, 0, a, 0), (0, 1), (d, e), 46),
+        ((0, 0), (1, 0), (0, x, 1, 0), (0, 0, a, b), (0, 0), (d, e), 46),
+        ((0, 0), (1, 0), (0, 0, 1, 0), (a, b, c, f), (0, 0), (d, e), 46),
+        ((0, 0), (1, 0), (0, 0, 1, 0), (0, 0, a, b), (0, 1), (d, e), 45),
+        ((0, 0), (1, 0), (0, x, 1, 0), (0, 0, d, e), (0, 1), (d, e), 46),
+        ((0, 0), (1, 0), (0, 0, 1, 0), (a, b, d, e), (1, 0), (d, e), 47),
+    )
+    for r, bcol, t, a_mat, hcol, drow, rank in fixed:
+        u = s.SparseMatrix(5, 5, {(0, 1): r[0], (1, 1): r[1], (4, 4): 1,
+                                   **dict(zip(product((2, 3), repeat=2), a_mat))})
+        v = s.SparseMatrix(5, 5, {(0, 0): 1, (2, 1): bcol[0], (3, 1): bcol[1], (4, 2): drow[0], (4, 3): drow[1]})
+        w = s.SparseMatrix(5, 5, {**dict(zip(product((0, 1), (2, 3)), t)), (2, 4): hcol[0], (3, 4): hcol[1]})
+        assert net_schur_rank((u, v, w)) == rank
+    print("rectangular staircase rank six: eleven Schur rank bounds verified")
+
+
 def check_rectangular_staircase_five():
     source, target, ranks = RECTANGULAR_STAIRCASE_FIVE
     _, _, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1391,7 +1421,7 @@ def census():
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
-                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE):
+                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1427,6 +1457,7 @@ if __name__ == "__main__":
     check_staircase_final()
     check_rectangular_staircase_two()
     check_rectangular_staircase_five()
+    check_rectangular_staircase_six()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -1438,8 +1469,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 31, "remaining second rigidity deferred": 17,
-        "geometric exclusion": 28,
-        "remaining layouts": 19, "remaining rank distributions": 31,
+        "remaining first rigidity deferred": 30, "remaining second rigidity deferred": 16,
+        "geometric exclusion": 29,
+        "remaining layouts": 19, "remaining rank distributions": 30,
     }, counts
     print(dict(counts), flush=True)
