@@ -16175,3 +16175,56 @@ $\operatorname{tr}(B_\epsilon)=\operatorname{tr}(B)+\epsilon$ なので剛性に
 最後に $\operatorname{rank}P=4$ なら $W,K$ はともに四次元であり，
 $W=K$ は $L\cap W=0$ と両立しない。
 \end{proof}
+
+\begin{corollary}[貼合せ型 $(vw,uw(w-u))$ の正則束の全排除]
+\label{cor:cross-product-distinct-roots-regular-pencil-excluded}
+貼合せ型 $(vw,uw(w-u))$ の非零行列式の rigid Schur completion では
+$\det N(u,0,w)$ は恒等的に零である。
+\end{corollary}
+\begin{proof}
+正則束と仮定して $s=0$ に正規化する。
+系~\ref{cor:cross-product-distinct-roots-rank-three-all-excluded} により
+$\operatorname{rank}B=2$、$\operatorname{rank}(BP)=1$ である。
+系~\ref{cor:cross-product-distinct-roots-rank-two-noninvariant-regular-excluded} により
+$P$ は $E=\ker B$ を保つ。$K=\ker(BP)$、$J=\operatorname{im}[P,B]$ と置く。
+$B$ と $P$ が $E$ を保つので，商 $V/E$ への射影を $\pi$、
+そこに誘導される $P$ を $T$ とする。$T$ は階数一である。
+
+$\ker T=\langle q_1\rangle$ とし，$q_2$ を補基底に選ぶ。
+$B$ は単射 $\mathcal B:V/E\to V$ と $\pi$ の合成であり，
+$b=\mathcal B q_1$、$c=\mathcal B q_2$ と置く。
+$K=\pi^{-1}\langle q_1\rangle$ なので，圧縮接合の $B$ による評価は
+$b$ だけで決まる。
+純粋な $a_0,a_1$ 方向の剛性により $Bb$ と $b$ は一次独立でなければならない。
+従って $\pi b$ の $q_2$ 成分は非零である。
+
+まず $T$ が冪零なら $Tq_2=q_1$ とできる。
+交換子の像 $J$ は $Pb,Pc-b$ で張られる。
+$c$ を $c+\epsilon b$ に動かし，$P,E,b$ を固定して $B$ を定め直すと，
+積の階数と核，交換子像，および $K$ 上での $B$ の値が保たれる。
+従って圧縮接合とその階数も保たれる。
+一方 $\pi b$ の $q_2$ 成分が非零なので $B$ の跡は一次で変化し，
+第二方向の剛性に反する。
+
+次に $Tq_2=\beta q_2$、$\beta\ne0$ とできる場合を考える。
+$J$ は $Pb,(P-\beta I)c$ で張られる。
+従って $c$ を $(1+\epsilon)c$ に動かすと，やはり積の階数と核，交換子像，
+および圧縮接合の値を保つ。
+$\pi c$ の $q_2$ 成分が非零であればこの変形で $B$ の跡が変わる。
+また $\pi b,\pi c$ が独立なら $V/E$ 上の $B$ の行列式が変わる。
+これらは正規化点を保つ基底変換の不変量であるから，
+第二方向の剛性により $\pi c$ の $q_2$ 成分は零で，
+$\pi b,\pi c$ は従属しなければならない。
+$\pi b$ の $q_2$ 成分が非零なので，従って $\pi c=0$ である。
+
+$\pi b=xq_1+yq_2$ と書く。$x=0$ なら，$V/E$ 上の $B$ の二乗が零なので
+$B^3=0$ となり，既出の冪零枝の排除に反する。従って $x\ne0$ である。
+一方 $\pi J=\langle q_2\rangle$ である。
+実際 $\pi Pb=T\pi b=\beta yq_2$ であり，
+$\pi(P-\beta I)c=0$ である。
+$P(K)\subseteq E$ で $E$ は $P$ 不変なので，
+圧縮接合の核に属する元 $v$ について $Bv\in E+J$ となる。
+もし $v\notin E$ なら $Bv$ は $b$ の非零倍であり，$x\ne0$ に矛盾する。
+従って $\ker\delta\subseteq E$ となる。
+すると純粋な $a_0,a_1$ 方向はともに $\ker\delta$ 上で零になり，剛性に反する。
+\end{proof}
