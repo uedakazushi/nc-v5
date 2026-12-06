@@ -9284,3 +9284,71 @@ $Q$ は階数一なので $Q$ の第3行第1成分は零である。
 必要階数二十六に達しない。これを
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} で検算する。
 \end{proof}
+
+\begin{proposition}[階数二正規化の共通核基底における圧縮式]
+\label{prop:cross-vw-u-w-square-quartic-final-layout-rank-two-blocks}
+階数二正規化の残る五層の Schur 点では、
+下側の共通核を中間三列の第1座標に取れる。
+上側の係数を $P=(X_0;A;X),Q=(Y_0;B;Y)$ と一行ずつに分け、
+下側の係数を $(0\mid C),(0\mid D)$、
+$C=(c\mid p),D=(d\mid q)$ と書く。このとき第二行列式は
+\[
+ w\det\bigl(u(A;X)+v(B;Y)\bigr)\det(uC+vD)
+\]
+である。圧縮第三ブロックの階数は
+[
+ 3+\operatorname{rank}\begin{pmatrix}X&0\\-dA&q\end{pmatrix}.
+\]
+\end{proposition}
+\begin{proof}
+$N_w$ の右上ブロックは $J=\operatorname{diag}(1,1,0)$ である。
+下側の共通核生成元 $z$ は、非零行列式から $Jz\ne0$ である。
+$\ker J$ の基底と $z$ を含む中間三列の基底を選び、
+上側三行の基底を連動させれば、$J$ を固定して $z$ を第1座標に取れる。
+この零列で行列式を展開すると主張の積を得る。
+
+圧縮第二ブロックは、列を $1,1,2,1,1,1$ に分けると
+\[
+ \begin{pmatrix}
+ 0&0&Y&0&0&0\\
+ 0&0&-X&0&0&0\\
+ -q&p&cB-dA&0&d&0\\
+ 0&0&0&0&c&p
+ \end{pmatrix}
+\]
+である。
+圧縮第三ブロックの最初の三行の第1～4列は
+$(-Y,X)$、$(Y_0,-X_0)$、$(B,-A)$ であり、補題
+\ref{lem:cross-vw-u-w-square-quartic-final-layout-direct-summand} により
+これらは独立である。
+第4行は第5・6列の $X$ であり、末尾二行から第3行の $d$ による
+線型結合を引けば、残り三列に $(-dA\mid q)$ が現れる。
+従って階数公式が従う。第四ブロックは $Q$ である。
+\end{proof}
+
+\begin{proposition}[階数二正規化の第三ブロック階数三の層の排除]
+\label{prop:cross-vw-u-w-square-quartic-final-layout-rank-two-third-three}
+階数二正規化の $(2,9,5,2)$ に第二方向に剛な非零行列式
+Schur 点はない。
+\end{proposition}
+\begin{proof}
+前命題の記号を用いる。圧縮第三ブロックの指定階数三から
+$X=0,q=0,dA=0$ である。上側因子の非消滅から $Y\ne0$ である。
+圧縮第二ブロックの階数五は、$X=0$ であるため
+$1+\operatorname{rank}C+2$ 以下であり、$C$ は可逆となる。
+
+$d\ne0$ なら $A=0$ である。このとき $d$ を動かすと第一・第三・第四
+ブロックは指定階数を保ち、第二ブロックの指定階数五は開条件として
+保たれる。下側因子は $u(u\det C+v\det(d,p))$ であり、
+$p\ne0$ なので射影類が動く。
+
+$d=0$ なら $D=0$ である。$X=0,D=0,C$ 可逆を保ち、
+上側の行 $A,B,Y$ を動かす。第一・第三ブロックの階数は
+像の和が三次元である限り保たれ、第二・第四ブロックの指定階数は
+開条件として保たれる。
+上側因子は $v(u\det(A;Y)+v\det(B;Y))$ である。$Y\ne0$ を固定すれば、
+$A,B$ のアフィン空間でこの射影類は非定数であり、
+元の点を含む開部分でも動く。
+以上の圧縮式は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} で検算する。
+\end{proof}

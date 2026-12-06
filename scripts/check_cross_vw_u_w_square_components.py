@@ -5015,6 +5015,46 @@ def check_quartic_final_layout_rank_three_final():
     print("quartic final layout rank three final: differential rank 20 verified")
 
 
+def check_quartic_final_layout_rank_two_blocks():
+    x, y = (0, 0, 1, 1, 1), (1, 1, 1, 2, 2)
+    u, v, w = s.symbols("u v w")
+    for profile, ranks in (
+        ((2, 7, 7, 2), (2, 3, 5, 2)),
+        ((2, 8, 6, 2), (2, 4, 4, 2)),
+        ((2, 8, 7, 1), (2, 4, 5, 1)),
+        ((2, 9, 5, 2), (2, 5, 3, 2)),
+        ((2, 9, 6, 1), (2, 5, 4, 1)),
+    ):
+        _, compressed, (U, V, _), W, _, _ = chart((x, y, (2,), profile))
+        P, Q = U[:3, :2], V[:3, :2]
+        X0, A, X = P[:1, :], P[1:2, :], P[2:, :]
+        Y0, B, Y = Q[:1, :], Q[1:2, :], Q[2:, :]
+        C, D = U[3:, 3:], V[3:, 3:]
+        c, p, d, q = C[:, 0], C[:, 1], D[:, 0], D[:, 1]
+        normal = dict.fromkeys(U[3:, 2].col_join(V[3:, 2]), 0)
+        first, second, third, fourth = [dense(block).xreplace(normal) for block, _ in compressed]
+        assert W.todok() == {(0, 2): 1, (1, 3): 1}
+        assert tuple(rank for _, rank in compressed) == ranks
+        assert first == s.zeros(4, 1).row_join(D.col_join(-C))
+        assert second == (
+            s.zeros(2, 2).row_join(Y.col_join(-X)).row_join(s.zeros(2, 3))
+            .col_join((-q).row_join(p).row_join(c*B-d*A).row_join(s.zeros(2, 1)).row_join(d)
+                      .row_join(s.zeros(2, 1)))
+            .col_join(s.zeros(2, 5).row_join(C))
+        )
+        assert third == (
+            (-Y).row_join(X).row_join(s.zeros(1, 3))
+            .col_join(Y0.row_join(-X0).row_join(X0).row_join(s.zeros(1, 1)))
+            .col_join(B.row_join(-A).row_join(A).row_join(s.zeros(1, 1)))
+            .col_join(s.zeros(1, 4).row_join(X).row_join(s.zeros(1, 1)))
+            .col_join((d*B).row_join(-d*A).row_join(s.zeros(2, 2)).row_join(q))
+        )
+        assert fourth == Q
+        pencil = (u*U+v*V+w*W).xreplace(normal)
+        assert s.expand(pencil.det(method="domain-ge")-w*(u*P[1:, :]+v*Q[1:, :]).det()*(u*C+v*D).det()) == 0
+    print("quartic final layout rank two: normalized formulas for five strata verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -5118,3 +5158,4 @@ if __name__ == "__main__":
     check_quartic_final_layout_common_kernel()
     check_quartic_final_layout_second_two()
     check_quartic_final_layout_rank_three_final()
+    check_quartic_final_layout_rank_two_blocks()
