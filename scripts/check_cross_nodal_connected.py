@@ -261,16 +261,11 @@ SPLIT_CUBIC_DERIVATIVE_CHARTS = {
     (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 2, 7, 6, 3), (2, 1)),
     (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 3, 6, 7, 2), (1, 1)),
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 3, 7, 5, 2), (2, 1)),
-}
-
-
-SPLIT_CUBIC_DERIVATIVE_CHARTS = {
-    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 2, 7, 6, 3), (2, 1)),
-    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 3, 6, 7, 2), (1, 1)),
-    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 3, 7, 5, 2), (2, 1)),
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 6, 6, 1), (1, 1)),
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 7, 4, 2), (1, 2)),
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 5, 6, 4, 2), (1, 1)),
+    (((0, 0, 1, 1, 2), (0, 1, 1, 2, 3)), (1, 3, 5, 5, 4, 0), (1, 1, 1)),
+    (((0, 1, 2, 2, 3), (1, 2, 2, 3, 3)), (0, 3, 5, 6, 3, 1), (1, 1, 1)),
 }
 
 
@@ -285,16 +280,20 @@ SPLIT_CUBIC_RANK_FACTOR_CHARTS = {
 }
 
 
+SPLIT_CUBIC_COMBINED_CHARTS = {
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 5, 6, 4, 2), (1, 2)),
+    (((0, 0, 1, 1, 2), (0, 1, 1, 2, 3)), (1, 3, 5, 6, 3, 0), (1, 1, 1)),
+    (((0, 0, 1, 1, 2), (0, 1, 1, 2, 3)), (1, 4, 5, 5, 3, 0), (1, 1, 1)),
+}
+
+
 FIRST_CUBIC_EIGHT_TERM_CHARTS = {
     (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 6, 9, 2), (2, 1)),
     (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 7, 8, 2), (2, 1)),
 }
 
 
-def cubic_incidence_factor_open(entries, required, base):
-    assert required == 2
-    a, b, c, d = s.symbols("n1_24 n2_23 n1_23 n2_24")
-    factor = a*b-c*d
+def cubic_incidence_factor_open(entries, required, base, factor):
     ring, reduce = normal_forms(base)
     ring_factor = ring.from_expr(factor)
     minors = tuple(block_minors(entries, required, ring, reduce))
@@ -361,6 +360,21 @@ def schur_minor_open(layout, weights, substitutions, base):
 LAST_WEIGHT_TWO_CHART = (
     ((0, 1, 1, 2, 3), (1, 1, 2, 2, 3)), (0, 2, 4, 6, 4, 2), (1, 1, 1),
 )
+
+
+def split_cubic_combined_open(layout, weights, profile, substitutions, compressed, base):
+    opened = square_schur_open(layout, weights, substitutions, base)
+    if opened is None:
+        return None
+    if profile == (1, 5, 6, 4, 2):
+        a, b, c, d = s.symbols("n1_0 n2_5 n1_5 n2_0")
+        opened = cubic_incidence_factor_open(*compressed[1], opened, a*b-c*d)
+    if profile == (1, 4, 5, 5, 3, 0):
+        a, b, c, d, u, v = s.symbols("n1_18 n2_17 n1_17 n2_18 n1_24 n2_24")
+        opened = cubic_incidence_factor_open(*compressed[-2], opened, v*(u-v)*(a*b-c*d))
+    if opened is None:
+        return None
+    return schur_minor_open(layout, weights, substitutions, opened)
 
 
 def last_weight_two_possible(case, layout, weights, profile, substitutions, base):
@@ -466,9 +480,21 @@ def check(*, degrees=None, model_names=None, localized=False):
             if degree == 3 and name == "split quadratic" and (
                 layout, profile, ranks
             ) in SPLIT_CUBIC_RANK_FACTOR_CHARTS:
-                opened = cubic_incidence_factor_open(*compressed[-3], ideal)
+                a, b, c, d = s.symbols("n1_24 n2_23 n1_23 n2_24")
+                opened = cubic_incidence_factor_open(*compressed[-3], ideal, a*b-c*d)
                 if opened is None or not pencil_open_possible(
                     case, layout, weights, profile, substitutions, degree=3, base=opened,
+                ):
+                    continue
+            if degree == 3 and name == "split quadratic" and (
+                layout, profile, ranks
+            ) in SPLIT_CUBIC_COMBINED_CHARTS:
+                opened = split_cubic_combined_open(
+                    layout, weights, profile, substitutions, compressed, ideal,
+                )
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=3, base=opened,
+                    compressed_derivatives=True,
                 ):
                     continue
             if degree == 3 and (layout, profile, ranks) in eight_term_charts[name]:
@@ -625,7 +651,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 20, 28), 4: (10, 18, 21), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 20, 28), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (8, 22, 30), 4: (12, 26, 31), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (7, 17, 25), 4: (12, 26, 31), 5: (0, 0, 0)},
 }
 
 
