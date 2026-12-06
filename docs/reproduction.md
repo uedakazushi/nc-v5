@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.299。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.300。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.300 の命題 `prop:cross-vw-u-w-square-middle-rank-two-cubic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。末端二列の標準形で接合条件、第二行列式の変動と固定境界の接合微分階数20・22を確認する。
 
 v0.299 の命題 `prop:cross-vw-u-w-square-jordan-complement-cubic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。三次補行列束の可逆端点と両端特異の Jordan 標準形で、接合条件・第二行列式の変動・自己準同型階数を確認する。
 

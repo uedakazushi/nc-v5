@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    JORDAN_COMPLEMENT_CUBIC_PROFILE, DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    MIDDLE_RANK_TWO_CUBIC_PROFILE, JORDAN_COMPLEMENT_CUBIC_PROFILE, DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -2196,6 +2196,73 @@ def check_jordan_complement_cubic():
     print("cubic Jordan complement: moving determinants or Schur obstructions")
 
 
+def check_middle_rank_two_cubic():
+    profile = MIDDLE_RANK_TWO_CUBIC_PROFILE
+    blocks, _, (U, V, _), W, _, equations = chart(profile)
+    P, Q = U[1:3, 0], V[1:3, 0]
+    X, Y = U[1:3, 1], V[1:3, 1]
+    A, B = U[3:5, 2:4], V[3:5, 2:4]
+    R, T = U[3:5, 4], V[3:5, 4]
+    x, y = A[1, :]
+    z, j = B[1, :]
+    g = B[0, 0]
+    e, f = A[0, :]
+    p = P[1]
+    q, r = Q
+    ell, u, v, w = s.symbols("ell u v w")
+    assert W.todok() == {(0, 0): 1, (1, 2): 1, (2, 3): 1}
+    assert_localized_implications(equations, {}, 1, list(Y))
+    head = {X[0]: 1, X[1]: 0, **dict.fromkeys(Y, 0), P[0]: 0}
+    tails = (
+        {R[0]: 1, R[1]: 0, T[0]: 0, T[1]: 1, e: 0, f: 0},
+        {R[0]: 1, R[1]: 0, T[0]: ell, T[1]: 0, e: 0, f: 0},
+        {R[0]: 0, R[1]: 0, T[0]: 1, T[1]: 0, **dict.fromkeys(B[0, :], 0)},
+    )
+
+    def sub(i, extra=None):
+        extra = extra or {}
+        base = {**head, **tails[i]}
+        return {**{a: s.sympify(b).xreplace(extra) for a, b in base.items()}, **extra}
+
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    for i, factor in enumerate((u*(x*u**2+z*u*v-g*v**2), u*(u+ell*v)*(x*u+z*v),
+                                u*v*(x*u+z*v))):
+        assert s.expand(determinant.xreplace(sub(i))-w**2*factor) == 0
+    tail_condition = p*j-x*q-y*r
+    for i, invert, conclusions in (
+        (0, 1, [x, y, g*(p-r)]),
+        (1, x, [z, j, x*q+y*r]),
+        (1, z, [x, y, ell*(p-r)]),
+        (2, z, [p-r, A.det()]),
+        (2, 1, [A.det()*tail_condition]),
+    ):
+        assert_localized_implications(equations, sub(i), invert, conclusions)
+
+    c0, c1, d0, d1 = s.symbols("c0 c1 d0 d1")
+    for family in (
+        sub(0, {x: 0, y: 0, r: p}),
+        sub(1, {z: 0, j: 0, q: -y*r/x}),
+        sub(1, {x: 0, y: 0, r: p}),
+        sub(2, {**dict(zip(A, s.Matrix([c0, c1])*s.Matrix([[d0, d1]]))), r: p}),
+    ):
+        assert all(s.cancel(poly.xreplace(family)) == 0 for poly in equations)
+
+    non_schur = sub(2, {z: 0, f: e*y/x})
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert any(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(non_schur)).rank() < bound
+               for bound, rows in endomorphisms)
+    for fixed, rank in (
+        (sub(0, {x: 0, y: 0, g: 0}), 20),
+        (sub(1, {x: 0, y: 0, ell: 0}), 20),
+        (sub(2, {z: 0, q: (p*j-y*r)/x}), 22),
+    ):
+        assert all(s.cancel(poly.xreplace(fixed)) == 0 for poly in equations)
+        assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(fixed)).rank()
+                     for block in blocks) == profile[3]
+        assert second_differential_rank([N.xreplace(fixed) for N in (U, V, W)]) == rank
+    print("rank-two middle arrow cubic: moving determinants, non-Schur branch or differential rank at most 22")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -2234,3 +2301,4 @@ if __name__ == "__main__":
     check_full_w_cubic()
     check_dual_full_w_cubic()
     check_jordan_complement_cubic()
+    check_middle_rank_two_cubic()

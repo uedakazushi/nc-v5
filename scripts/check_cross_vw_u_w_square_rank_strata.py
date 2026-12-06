@@ -66,6 +66,7 @@ BORDERED_COMPLEMENT_CUBIC_PROFILE = ((0, 0, 0, 1, 1), (0, 1, 1, 1, 2), (1, 1), (
 FULL_W_CUBIC_PROFILE = ((0, 1, 1, 1, 1), (1, 1, 1, 2, 2), (3,), (3, 9, 5, 1))
 DUAL_FULL_W_CUBIC_PROFILE = ((0, 0, 1, 1, 1), (1, 1, 1, 1, 2), (3,), (1, 8, 7, 2))
 JORDAN_COMPLEMENT_CUBIC_PROFILE = ((0, 1, 1, 1, 1), (0, 1, 2, 2, 2), (1, 1), (4, 7, 6, 1, 0))
+MIDDLE_RANK_TWO_CUBIC_PROFILE = ((0, 0, 1, 1, 1), (0, 1, 1, 2, 2), (1, 2), (3, 7, 7, 1, 0))
 
 
 def extension_positions(source, target, degrees, arrows):
@@ -1540,6 +1541,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             COMPLEMENT_QUADRATIC_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE,
                             BORDERED_COMPLEMENT_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE,
                             DUAL_FULL_W_CUBIC_PROFILE, JORDAN_COMPLEMENT_CUBIC_PROFILE,
+                            MIDDLE_RANK_TWO_CUBIC_PROFILE,
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1632,7 +1634,7 @@ def main():
             "Laurent joint support": 1,
             "Schur localized incidence": 2,
             "a1 open condition": 4,
-            "both deferred": 15,
+            "both deferred": 14,
             "bounded ideal": 5,
             "cofactor pairings": 7,
             "compressed second rigidity": 2,
@@ -1654,7 +1656,7 @@ def main():
             "low-degree rank": 7,
             "lower rank": 10,
             "reduced extension support": 13,
-            "geometric component exclusion": 13,
+            "geometric component exclusion": 14,
             "second support": 8,
         }, {2: 3, 3: 3}, 3, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
