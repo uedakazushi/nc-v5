@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.361。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.362。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.362 の命題 `prop:cross-vw-u-w-square-quartic-final-layout-rank-one` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_final_layout_rank_one; check_quartic_final_layout_rank_one()'`
+で、階数一正規化の全圧縮ブロックと二つの二次因子への行列式の分解を検算する。
 
 v0.361 の命題 `prop:cross-vw-u-w-square-quartic-bordered-two-final` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_bordered_two_final; check_quartic_bordered_two_final()'`

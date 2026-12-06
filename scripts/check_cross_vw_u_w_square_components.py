@@ -4910,6 +4910,34 @@ def check_quartic_bordered_two_final():
     print("quartic bordered two final: six fixed branch differential ranks verified")
 
 
+def check_quartic_final_layout_rank_one():
+    x, y = (0, 0, 1, 1, 1), (1, 1, 1, 2, 2)
+    _, compressed, (U, V, _), W, _, _ = chart((x, y, (1,), (2, 7, 7, 2)))
+    X, Y = U[:1, :2], V[:1, :2]
+    A, B = U[1:3, :2], V[1:3, :2]
+    p, q = U[3:5, 2], V[3:5, 2]
+    C, D = U[3:5, 3:5], V[3:5, 3:5]
+    first, second, third, fourth = [dense(block) for block, _ in compressed]
+    assert W.todok() == {(0, 2): 1}
+    assert tuple(rank for _, rank in compressed) == (2, 5, 6, 2)
+    assert first == q.row_join(D).col_join((-p).row_join(-C))
+    second_top = s.zeros(4, 4).row_join(B.col_join(-A)).row_join(s.zeros(4, 3))
+    second_middle = ((-D).row_join(C).row_join(p*Y-q*X).row_join(q).row_join(s.zeros(2, 2)))
+    second_bottom = s.zeros(2, 6).row_join(p).row_join(C)
+    assert second == second_top.col_join(second_middle).col_join(second_bottom)
+    assert third == (
+        (-B).row_join(A).row_join(s.zeros(2, 4))
+        .col_join(Y.row_join(-X).row_join(X).row_join(s.zeros(1, 2)))
+        .col_join(s.zeros(2, 4).row_join(A).row_join(s.zeros(2, 2)))
+        .col_join((q*Y).row_join(-q*X).row_join(s.zeros(2, 2)).row_join(D))
+    )
+    assert fourth == Y.col_join(B)
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant-w*(u*A+v*B).det()*(u*C+v*D).det()) == 0
+    print("quartic final layout rank one: all compressed block formulas verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -5009,3 +5037,4 @@ if __name__ == "__main__":
     check_quartic_bordered_two_second_third_two()
     check_quartic_bordered_two_second_three_third_two()
     check_quartic_bordered_two_final()
+    check_quartic_final_layout_rank_one()
