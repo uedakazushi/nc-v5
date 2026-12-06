@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.381。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.382。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.382 の命題 `prop:cross-vw-u-square-w-two-row-tail-five` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_two_row_tail_five; check_two_row_tail_five()'`
+で次数零の接合ブロックと固定境界の自己準同型階数を検算する。
 
 v0.381 の命題 `prop:cross-vw-u-square-w-three-row-tail` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_three_row_tail; check_three_row_tail()'`
