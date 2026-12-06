@@ -4495,6 +4495,27 @@ def check_quartic_double_pencil_one_one_zero_row():
     print("quartic double pencil zero row: both projected block formulas verified")
 
 
+def check_quartic_double_pencil_one_one_third_four():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 2, 2, 2)
+    _, compressed, (U, V, _), _, _, _ = chart((x, y, (1, 1), (0, 4, 7, 5, 2)))
+    A, B = U[:2, :2], V[:2, :2]
+    C, D = U[3:5, 2:4], V[3:5, 2:4]
+    X, Y = U[2:3, 2:4], V[2:3, 2:4]
+    normal = {**dict.fromkeys(A[1:2, :], 0), **dict(zip(B, s.eye(2)))}
+    third = dense(compressed[2][0]).xreplace(normal)
+    projected = third[2:5, [0, 1, 2, 4, 5]]
+    projected = (-projected[2:3, :]).col_join(projected[:2, :])
+    M, N = Y.col_join(D), X.col_join(C)
+    e = s.Matrix([1, 0, 0])
+    n1, n2 = s.symbols("n1 n2")
+    n = s.Matrix([n1, n2])
+    quotient = projected[:, :3].row_join(projected[:, 3:]*n)
+    formula = (-M[:, 1]).row_join(N[:, 1]).row_join(N[:, 0]-A[0, 0]*M[:, 0])
+    formula = formula.row_join(n1*M[:, 0]-e*(X*n)[0])
+    assert (quotient-formula).applyfunc(s.expand) == s.zeros(3, 4)
+    print("quartic double pencil third four: kernel quotient formula verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4577,3 +4598,4 @@ if __name__ == "__main__":
     check_quartic_double_pencil_one_one_fourth()
     check_quartic_double_pencil_one_one_fourth_three()
     check_quartic_double_pencil_one_one_zero_row()
+    check_quartic_double_pencil_one_one_third_four()

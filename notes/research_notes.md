@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-06 / v0.343。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-06 / v0.344。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1642,3 +1642,9 @@ $(0,4,8,4,2)$ の $c=0$ の枝を、$C$ の階数に応じた行列式の変形�
 命題 `prop:cross-vw-u-w-square-quartic-double-pencil-one-one-zero-row` は
 $(0,4,8,5,1)$ の $c=0$ の枝を全排除し、$(0,4,7,5,2)$ の
 $c=0$ の枝では $C$ の階数を一に限る。
+
+命題 `prop:cross-vw-u-w-square-quartic-double-pencil-one-one-row-motion` と
+`prop:cross-vw-u-w-square-quartic-double-pencil-one-one-third-four` は
+$(0,4,7,5,2)$ を全排除する。同配置の残余は $(0,4,8,5,1)$ だけで、
+$c,d$ が独立なら $A$ は階数一で $C$ は特異、従属なら $d=0$ に限る。
+四次候補全体は4配置・8正規化・27層。
