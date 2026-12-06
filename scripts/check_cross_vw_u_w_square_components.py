@@ -5000,6 +5000,21 @@ def check_quartic_final_layout_second_two():
     print("quartic final layout second two: five fixed differential ranks verified")
 
 
+def check_quartic_final_layout_rank_three_final():
+    x, y = (0, 0, 1, 1, 1), (1, 1, 1, 2, 2)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (3,), (2, 9, 6, 1)))
+    h = s.Symbol("h")
+    normal = {
+        **dict(zip(U[3:, 2:], [1, 0, 0, 0, 0, 0])),
+        **dict(zip(V[3:, 2:], [0, 0, 0, 0, 1, 0])),
+        **dict(zip(U[:2, :2], [1, 0, 0, 0])),
+        **dict(zip(V[:2, :2], [0, h, 0, 1])),
+        V[2, 0]: 0,
+    }
+    assert second_differential_rank([matrix.xreplace(normal) for matrix in (U, V, W)]) == 20
+    print("quartic final layout rank three final: differential rank 20 verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -5102,3 +5117,4 @@ if __name__ == "__main__":
     check_quartic_final_layout_rank_one()
     check_quartic_final_layout_common_kernel()
     check_quartic_final_layout_second_two()
+    check_quartic_final_layout_rank_three_final()

@@ -9231,3 +9231,56 @@ $M=\operatorname{diag}(1,0)$、$N=\left(\begin{smallmatrix}0&h\\0&1\end{smallmat
 以上の五つの微分階数上界はいずれも必要階数二十六を下回り、
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} で検算する。
 \end{proof}
+
+\begin{lemma}[共通核が切り出す直和因子]
+\label{lem:cross-vw-u-w-square-quartic-final-layout-direct-summand}
+最後の重み配置の階数二・三の正規化で、第二行列式が非零かつ
+$\operatorname{rank}(F;-E)=2$ なら、$\operatorname{rank}(Q\mid-P)=2$ の点は
+非 Schur である。
+\end{lemma}
+\begin{proof}
+共通核の生成元を $z$、$P,Q$ の像の和を $L$ とする。
+第二行列式の因子 $\det(uP+vQ\mid Jz)$ が非零なので
+$\mathbb{k}^3=L\oplus\mathbb{k}Jz$ である。
+最後の三列の空間は $J^{-1}(L)\oplus\mathbb{k}z$ と分解する。
+実際、$Jz\notin L$ なので $J^{-1}(L)$ は余次元一である。
+この行・列の分解で、$z$ から $Jz$ への $w$ 矢一本が直和因子になる。
+$E,F$ は $z$ を消し、$P,Q$ の像は $L$ に入るためである。
+この直和因子への射影は非スカラー自己準同型である。
+\end{proof}
+
+\begin{proposition}[最後の四次配置の階数三正規化の全排除]
+\label{prop:cross-vw-u-w-square-quartic-final-layout-rank-three-final}
+階数三の正規化に残る二層 $(2,9,5,2)$、$(2,9,6,1)$ に
+第二方向に剛な非零行列式 Schur 点はない。
+\end{proposition}
+\begin{proof}
+前の補題により $\operatorname{rank}(Q\mid-P)=3$ としてよい。
+従って圧縮第三ブロックの指定階数二を持つ $(2,9,5,2)$ は排除される。
+残る $(2,9,6,1)$ では第三ブロックの階数三から $DM=0$ であり、
+第四ブロックより $Q$ は階数一である。上側行列束の正則性より
+$N$ は階数一で、$M$ は非零である。
+
+$D=0$ なら $C$ は可逆である。第二ブロックの階数三は $N$ の階数一から
+成り立ち、$P$ を自由に動かせる。像の和の階数三は開条件である。
+可逆な $M$ で $\operatorname{tr}(M^{-1}N)$ は非定数なので、
+上側二次因子が動く。
+$D$ が可逆なら $DM=0$ により $M=0$ となり矛盾する。
+従って $D$ は階数一である。
+
+$C$ が可逆なら $C=I$ とし、$M$ の像直線を核とする範囲で $D$ を動かせる。
+この変形で $DM=0$ を保ち、第二ブロックの階数三も $N$ の階数一より保たれる。
+$D$ の跡はその核を固定しても非定数なので、下側二次因子が動く。
+$C$ も階数一なら、下側行列束の正則性から
+$C=\operatorname{diag}(1,0)$、$D=\operatorname{diag}(0,1)$ とできる。
+$DM=0$ より $M$ の第2行は零である。
+第二ブロックの階数三より $CN\ne0$ であり、
+上側行列束の正則性より $N$ の第2行も非零である。
+従って $S=(I\mid0)$ とし、上側列基底で
+$M=\operatorname{diag}(1,0)$、
+$N=\left(\begin{smallmatrix}0&h\\0&1\end{smallmatrix}\right)$ とできる。
+$Q$ は階数一なので $Q$ の第3行第1成分は零である。
+この正規形の全係数方向での第二接合微分は階数二十以下であり、
+必要階数二十六に達しない。これを
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} で検算する。
+\end{proof}
