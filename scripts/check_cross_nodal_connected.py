@@ -302,9 +302,20 @@ SPLIT_QUARTIC_SIX_TERM_DERIVATIVE_CHARTS = {
 }
 
 
-SPLIT_CUBIC_COMPRESSED_PROJECTION_CHART = (
-    ((0, 0, 1, 1, 2), (0, 1, 1, 2, 3)), (1, 3, 6, 5, 3, 0), (1, 2, 1),
-)
+SPLIT_CUBIC_COMPRESSED_PROJECTION_CHARTS = {
+    (((0, 0, 1, 1, 2), (0, 1, 1, 2, 3)), (1, 3, 6, 5, 3, 0), (1, 2, 1)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 2, 6, 7, 3), (1, 1)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 2, 6, 7, 3), (2, 1)),
+    (((0, 1, 1, 1, 2), (1, 1, 2, 2, 2)), (0, 3, 8, 5, 2), (2, 1)),
+    (((0, 1, 2, 2, 2), (1, 1, 2, 3, 3)), (2, 5, 6, 3, 2), (1, 1)),
+}
+
+SPLIT_CUBIC_JOINT_DERIVATIVE_CHARTS = {
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 6, 5, 2), (1, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 7, 4, 2), (1, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 7, 4, 2), (2, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 7, 4, 2), (2, 2)),
+}
 
 
 SPLIT_CUBIC_LOCAL_INCIDENCE_CHARTS = {
@@ -667,17 +678,18 @@ def check(*, degrees=None, model_names=None, localized=False):
                     compress_projection=True,
                 ):
                     continue
+            chart = layout, profile, ranks
             if degree == 3 and name == "split quadratic" and (
-                layout, profile, ranks
-            ) == SPLIT_CUBIC_COMPRESSED_PROJECTION_CHART:
+                chart in SPLIT_CUBIC_COMPRESSED_PROJECTION_CHARTS
+                or chart in SPLIT_CUBIC_JOINT_DERIVATIVE_CHARTS
+            ):
                 base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
                 opened = square_schur_open(layout, weights, substitutions, base)
                 if opened is None or not pencil_open_possible(
                     case, layout, weights, profile, substitutions, degree=3, base=opened,
-                    compress_projection=True,
+                    compress_projection=True, compressed_derivatives=chart in SPLIT_CUBIC_JOINT_DERIVATIVE_CHARTS,
                 ):
                     continue
-            chart = layout, profile, ranks
             local_incidence = (
                 name == "split quadratic" and (
                     degree == 3 and chart in SPLIT_CUBIC_LOCAL_INCIDENCE_CHARTS
@@ -833,7 +845,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (8, 15, 18), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (8, 15, 18), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (6, 14, 20), 4: (7, 10, 14), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (4, 9, 12), 4: (7, 10, 14), 5: (0, 0, 0)},
 }
 
 
