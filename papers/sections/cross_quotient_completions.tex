@@ -5814,3 +5814,43 @@ $uX_2+vY_2$ の射影類を動かせる。
 上限階数式の帰結と因数分解は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[中間の重み零の矢が階数一の別の三次層の排除]
+\label{prop:cross-vw-u-w-square-rank-one-middle-companion-cubic}
+前命題と同じ重み配置と正規化で、接合階数 $(3,7,6,2,0)$ の
+非零行列式点には第二方向の剛性を持つ Schur 点がない。
+残余は十三重み配置、二十四正規化、六十階数候補であり、
+$r=3$ が十一、$r=4$ が四十九である。
+\end{proposition}
+\begin{proof}
+末端 block の記号は前命題と同じとし、$P=(p,q)^\mathsf{t}$ とする。
+上側の重み一の二次 block を
+$\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$、
+$\left(\begin{smallmatrix}e&f\\g&h\end{smallmatrix}\right)$ と書く。
+第二行列式は $-w^2(du+hv)\det(uA+vB)$ なので、$(d,h)\ne(0,0)$。
+中間の $N_w$ の像の直線を保つ行変換と、最初の重み空間で
+$N_w$ が定める共変ベクトルを保つ列変換により、
+$d\ne0$ なら $b=c=0,d=1$ とでき、$d=0$ なら $f=g=0,h=1$
+とできる。末端については前命題と同様に、$A=I,P=0$、
+$B=I,Q=0$、または両端が特異で
+$A=\operatorname{diag}(1,0),B=\operatorname{diag}(0,1),P+Q=0$
+の三形を取る。
+
+$d=1$ の場合、$B=I,Q=0$ は上限階数式に反する。
+他の二形では上限階数イデアルは $h=0$ で特殊化した式が生成する
+イデアルに等しく、$h$ を自由に動かせる。
+
+$d=0,h=1$ とする。$A=I,P=0$ なら $c=0$ と $(a-e)\det B=0$
+が従う。$b\ne0$ では $(Q\mid B)$ の階数が一以下であり、
+列と行の積で表示する族で $\det(uI+vB)$ の射影類が動く。
+$b=0$ では $a=e$ と $\det B=0$ のそれぞれで $B$ を動かせる。
+$B=I,Q=0$ なら $c=0,a=e,b=0$ が従い、$A$ を自由に動かせる。
+両端が特異なら $bp=cb=cq=0$ となる。
+従って $c=p=0$、$b=q=0$、$b=c=0$ の三枝で覆え、
+いずれでも自己準同型階数が不足する。
+
+各変形で上限階数式が成り立ち、第二行列式の射影類が動く。
+イデアルの等号、上限階数式の帰結、変形の代入と
+自己準同型階数は \nolinkurl{scripts/check_cross_vw_u_w_square_components.py}
+が検算する。
+\end{proof}

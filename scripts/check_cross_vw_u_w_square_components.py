@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    RANK_ONE_MIDDLE_MOVING_CUBIC_PROFILE, MIDDLE_RANK_TWO_COMPANION_PROFILE, MIDDLE_RANK_TWO_CUBIC_PROFILE, JORDAN_COMPLEMENT_CUBIC_PROFILE, DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    RANK_ONE_MIDDLE_COMPANION_CUBIC_PROFILE, RANK_ONE_MIDDLE_MOVING_CUBIC_PROFILE, MIDDLE_RANK_TWO_COMPANION_PROFILE, MIDDLE_RANK_TWO_CUBIC_PROFILE, JORDAN_COMPLEMENT_CUBIC_PROFILE, DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -2122,8 +2122,11 @@ def check_dual_full_w_cubic():
     for i in (1, 2):
         upper = {s.expand(poly.xreplace(sub(i, 1))) for poly in equations}
         variables = sorted(set().union(*(poly.free_symbols for poly in upper)), key=str)
-        basis = s.groebner([poly.xreplace({ell: 0}) for poly in upper], *variables)
+        fixed = [poly.xreplace({ell: 0}) for poly in upper]
+        basis = s.groebner(fixed, *variables, order="grevlex")
+        original = s.groebner(upper, *variables, order="grevlex")
         assert all(basis.reduce(poly)[1] == 0 for poly in upper)
+        assert all(original.reduce(poly)[1] == 0 for poly in fixed)
 
     m, n, x, y, g, h = s.symbols("m n x y g h")
     S = s.Matrix([[0, x, y]])
@@ -2400,6 +2403,63 @@ def check_rank_one_middle_moving_cubic():
     print("rank-one middle arrow cubic: all regular pencils lie in moving determinant families")
 
 
+def check_rank_one_middle_companion_cubic():
+    profile = RANK_ONE_MIDDLE_COMPANION_CUBIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    A, B = U[3:5, 3:5], V[3:5, 3:5]
+    P, Q = U[3:5, 2], V[3:5, 2]
+    a, b, c, d = U[1:3, :2]
+    e, f, g, h = V[1:3, :2]
+    p, q = P
+    assert W.todok() == {(0, 0): 1, (1, 2): 1}
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant+w**2*(d*u+h*v)*(u*A+v*B).det()) == 0
+
+    first = {b: 0, c: 0, d: 1}
+    second = {d: 0, f: 0, g: 0, h: 1}
+    unit_a = {**dict(zip(A, s.eye(2))), **dict.fromkeys(P, 0)}
+    unit_b = {**dict(zip(B, s.eye(2))), **dict.fromkeys(Q, 0)}
+    split = {**dict(zip(A, s.diag(1, 0))), **dict(zip(B, s.diag(0, 1))),
+             **dict(zip(Q, -P))}
+    assert_localized_implications(equations, {**first, **unit_b}, 1, [1])
+    for tail in (unit_a, split):
+        upper = {s.expand(poly.xreplace({**first, **tail})) for poly in equations}
+        variables = sorted(set().union(*(poly.free_symbols for poly in upper)), key=str)
+        fixed = [poly.xreplace({h: 0}) for poly in upper]
+        basis = s.groebner(fixed, *variables, order="grevlex")
+        original = s.groebner(upper, *variables, order="grevlex")
+        assert all(basis.reduce(poly)[1] == 0 for poly in upper)
+        assert all(original.reduce(poly)[1] == 0 for poly in fixed)
+
+    assert_localized_implications(equations, {**second, **unit_a}, 1,
+                                  [c, (a-e)*B.det()])
+    joined = Q.row_join(B)
+    minors = [joined[:, [i, j]].det() for i, j in ((0, 1), (0, 2), (1, 2))]
+    assert_localized_implications(equations, {**second, **unit_a}, b, minors)
+    assert_localized_implications(equations, {**second, **unit_b}, 1, [c, a-e, b])
+    assert_localized_implications(equations, {**second, **split}, 1, [b*p, c*b, c*q])
+
+    x, y, z, r, t = s.symbols("x y z r t")
+    column = s.Matrix([r, t])
+    for family in (
+        {**second, **unit_a, c: 0, **dict(zip(joined, column*s.Matrix([[x, y, z]])))},
+        {**second, **unit_a, c: 0, b: 0, e: a},
+        {**second, **unit_a, c: 0, b: 0, **dict(zip(B, column*s.Matrix([[x, y]])))},
+        {**second, **unit_b, c: 0, e: a, b: 0},
+    ):
+        assert all(s.expand(poly.xreplace(family)) == 0 for poly in equations)
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert tuple(bound for bound, _ in endomorphisms) == (2, 9, 15, 7)
+    for zero in ({c: 0, p: 0}, {b: 0, q: 0}, {b: 0, c: 0}):
+        fixed = {**{key: s.sympify(value).xreplace(zero) for key, value in split.items()},
+                 **second, **zero}
+        assert any(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(fixed)).rank() < bound
+                   for bound, rows in endomorphisms)
+    print("rank-one middle arrow companion: moving determinants or Schur obstructions")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -2441,3 +2501,4 @@ if __name__ == "__main__":
     check_middle_rank_two_cubic()
     check_middle_rank_two_companion()
     check_rank_one_middle_moving_cubic()
+    check_rank_one_middle_companion_cubic()
