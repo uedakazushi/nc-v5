@@ -3833,3 +3833,26 @@ $C$ の相手として用いる。
 特殊化した点の階数も四十九に達しない。よって Schur 性に反する。
 検査は \texttt{scripts/check\_coincident\_basepoint\_five\_weights.py} で再現できる。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-coincident-basepoint-singular-lower-chains}
+同基点型の零第二行列式枝で、三・四重みの接合階数候補は、
+対角一般型ではそれぞれ $13,19$、非半単純型では $15,23$、
+$t=-1$ では $13,17$ に限られる。
+一般の加法持上げの区間対と接合階数候補の組は、
+同じ順に $(20,70),(25,85),(20,60)$ 個である。
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:quadratic-coincident-basepoint-singular-five-empty} と同じく、
+一般の $\lambda$ で $B'=B+\lambda C$ の持上げを区間分解する。
+$B'$ は各隣接重み間で非零で、その階数は対応する $B,C$ の個別階数以上である。
+従って持上げの源と標的の少なくとも一方に、各隣接重み間を横切る区間が必要である。
+区間対を固定した線形空間 $U\in\ker\partial^2$ 上で
+$U_i,\partial U_i$ の関数体階数を上界として求める。
+前の係数階数表のどの割当ても、この二つの上界と両立しなければ
+その区間対を排除できる。
+また $C$ の持上げを、固定した区間表示と可換な重み一の作用として加えた
+線形空間の次元が、区間表示を固定する Schur 軌道次元に満たない場合も排除する。
+これらの検査を三・四重みについて実行すると主張の個数を得る。
+列挙は \texttt{scripts/check\_coincident\_basepoint\_lower\_weights.py} で再現できる。
+\end{proof}
