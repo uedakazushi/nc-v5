@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.370。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.371。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.371 の命題 `prop:cross-vw-u-square-w-rank-one-tail-five` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_rank_one_tail_five; check_rank_one_tail_five()'`
+で階数矛盾に使う五つの接合ブロックを検算する。
 
 v0.370 の命題 `prop:cross-vw-u-square-w-two-dimensional-ends` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_two_dimensional_ends; check_two_dimensional_ends()'`

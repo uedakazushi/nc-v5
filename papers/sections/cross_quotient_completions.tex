@@ -9665,3 +9665,51 @@ $H=(0,1)^{\mathsf t}(1,0)$、$b=(0,1)^{\mathsf t}$ とする。
 圧縮式および標準形の階数は
 \nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py} で検算する。
 \end{proof}
+
+\begin{proposition}[下端階数一・第二接合階数五の配置]
+\label{prop:cross-vw-u-square-w-rank-one-tail-five}
+$(vw,u^2w)$ 型の重み配置 $(0,1,1,2,2)\to(1,2,2,3,3)$ に残る
+接合階数候補 $(1,5,6,4,2,0)$ は実現しない。
+\end{proposition}
+\begin{proof}
+この配置の第二行列束を、列幅・行高をともに $1,2,2$ として
+\[
+ \begin{pmatrix}
+ ur&wt&0\\
+ vp&uA&wH\\
+ 0&vB&uL
+ \end{pmatrix}
+\]
+と書く。$-2$ ブロックから $\operatorname{rank}L=1$、
+$2$ ブロックから $r,p$ は非零である。$-1$ ブロックは
+\[
+ \begin{pmatrix}0&B&0\\H&-A&H\\0&0&L\end{pmatrix}
+\]
+である。階数五を得るには $B$ が可逆でなければならない。
+$B$ の行を消去すると中段は $(H\mid H)$ となるので、
+$H$ も可逆でなければならない。
+
+$1$ ブロックは列幅を $1,2,1,2$ として
+\[
+ \begin{pmatrix}
+ 0&-t&0&t\\-p&A&0&0\\0&0&r&t\\0&0&0&B
+ \end{pmatrix}
+\]
+である。$r$ と $B$ を消去した後の階数が一となるため、
+$(-p\mid A)$ の行と $(0\mid -t)$ は同じ直線上にある。
+$p\ne0$ なので $t=0$ となる。
+
+このとき $0$ ブロックは、列幅を $2,2,1,2,2$ として
+\[
+ \begin{pmatrix}
+ 0&-H&p&0&H\\
+ 0&0&-r&0&0\\
+ -B&L&0&0&0\\
+ 0&0&0&A&H
+ \end{pmatrix}
+\]
+となる。$r$ と $B$ および末尾の $H$ を消去した後、
+上端の二行には第2列組の可逆な $-H$ が残る。
+従って $0$ ブロックは階数七であり、指定階数六と矛盾する。
+この証明は $A$ の階数および $L$ の階数一層の全点に適用できる。
+\end{proof}
