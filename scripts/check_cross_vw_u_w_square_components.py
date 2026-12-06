@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -953,6 +953,73 @@ def check_proportional_quartic():
     print("proportional quartic rows: moving cases, Schur obstructions and differential rank 24 verified")
 
 
+def check_proportional_companion():
+    profile = PROPORTIONAL_COMPANION_PROFILE
+    _, compressed, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[0, 0], V[0, 0]
+    P, Q = U[1:3, 1:3], V[1:3, 1:3]
+    A, B, C, D = P[0, :], P[1, :], Q[0, :], Q[1, :]
+    e, c, f, d = U[3, 3], U[4, 3], V[3, 3], V[4, 3]
+    k, h, ell = s.symbols("k h ell")
+    delta, epsilon = P.det(), Q.det()
+    mu = s.Matrix.vstack(C, B).det()
+    cross = s.Matrix.vstack(A, D).det()
+
+    def assign(row, values):
+        return dict(zip(row, values))
+
+    assert dense(compressed[-1][0]) == s.Matrix([[b]])
+    assert compressed[-1][1] == 1
+    assert {s.expand(poly) for poly in (a*b*epsilon, c*s.Matrix.vstack(B, D).det(),
+                                       d*s.Matrix.vstack(B, D).det())} <= equations | {-g for g in equations}
+
+    parallel = assign(D, k*B)
+    zero_b = dict.fromkeys(B, 0)
+    zero_d = dict.fromkeys(D, 0)
+    for sub, invert, conclusions in (
+        (parallel, c, [c*mu-d*delta, e*mu-f*delta]),
+        ({**parallel, c: 0}, d, [e*(delta-mu)]),
+    ):
+        assert_localized_implications(equations, sub, invert, conclusions)
+    assert_localized_implications(equations, {**parallel, a: 0}, b*d, [delta])
+    assert_localized_implications(
+        equations, {**parallel, k: 0, **zero_d}, a*b*d*delta*mu,
+        [a*mu-b*delta, C[1], a*B[1]*C[0]-b*delta],
+    )
+    assert_localized_implications(
+        equations, {**parallel, c: 0}, b*d*delta,
+        [a*k*mu, B[1]*(C[1]-k*A[1]), a*(k*B[0]*A[1]-B[1]*C[0])+b*delta],
+    )
+    assert_localized_implications(equations, zero_b, c, [d*cross-c*epsilon, e*epsilon-f*cross])
+    assert_localized_implications(equations, {**zero_b, c: 0}, d, [e*(cross-epsilon)])
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    required = tuple(bound for bound, _ in endomorphisms)
+    assert required == (1, 4, 8, 9, 5, 1)
+    for sub in (
+        {**zero_d, b: h*a, d: h*c, f: h*e, C[0]: h*delta/B[1], C[1]: 0},
+        {**zero_d, c: 0, e: 0, b: h*a, C[0]: h*delta/B[1], C[1]: 0},
+        {**zero_d, c: 0, b: a, C[0]: delta/B[1], C[1]: 0},
+        {c: 0, e: 0, b: k*a, B[1]: 0, C[1]: 0, D[0]: k*B[0], D[1]: 0},
+        {**zero_b, a: 0, c: 0, **assign(C, A+ell*D)},
+    ):
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert any(actual < bound for actual, bound in zip(ranks, required))
+
+    for sub in (
+        {**parallel, d: 0, f: 0, **assign(C, ell*B)},
+        {**zero_d, c: 0, e: 0, **assign(A, ell*B)},
+        {**parallel, a: 0, c: 0, e: 0, **assign(A, ell*B)},
+        {**zero_b, d: 0, f: 0, **assign(C, ell*D)},
+        {**zero_b, a: 0, **assign(C, d/c*A+ell*D), f: d/c*e},
+        {**zero_b, c: 0, e: 0, **assign(C, ell*D)},
+        {**zero_b, a: 0, c: 0, e: 0},
+    ):
+        assert all(s.cancel(poly.xreplace(sub)) == 0 for poly in equations)
+    print("proportional quartic companion: moving cases and all Schur obstructions verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -970,3 +1037,4 @@ if __name__ == "__main__":
     check_reverse_mixed_cubic()
     check_single_rank_cubic()
     check_proportional_quartic()
+    check_proportional_companion()

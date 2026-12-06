@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.278。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.279。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.279 の命題 `prop:cross-vw-u-w-square-proportional-companion` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。最後の圧縮ブロック、局所化した上限階数条件、各変形と五枝の自己準同型階数を確認する。
 
 v0.278 の命題 `prop:cross-vw-u-w-square-proportional-quartic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。局所化した上限階数式、変形、自己準同型階数と最終枝の接合微分階数24を確認する。
 

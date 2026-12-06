@@ -47,6 +47,7 @@ REVERSE_MIXED_CUBIC_PROFILES = tuple(
 )
 SINGLE_RANK_CUBIC_PROFILE = (*DOUBLE_RANK_TWO_CUBIC_PROFILE[:2], (1, 1), (1, 5, 7, 4, 1))
 PROPORTIONAL_QUARTIC_PROFILE = ((0, 1, 1, 2, 3), (1, 2, 2, 3, 3), (1, 1, 1), (0, 3, 5, 6, 4, 0))
+PROPORTIONAL_COMPANION_PROFILE = (*PROPORTIONAL_QUARTIC_PROFILE[:3], (0, 3, 5, 6, 3, 1))
 
 
 def extension_positions(source, target, degrees, arrows):
@@ -1511,7 +1512,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             MOVING_PENCIL_COMPANION_PROFILE, MOVING_CUBIC_PROFILE,
                             PARALLEL_TAIL_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MIXED_RANK_CUBIC_PROFILE,
                             *REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
-                            PROPORTIONAL_QUARTIC_PROFILE,
+                            PROPORTIONAL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE,
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1648,7 +1649,7 @@ def main():
             "factor localization extension support": 6,
             "factor localization first rigidity": 2,
             "first direction open conditions": 10,
-            "geometric component exclusion": 9,
+            "geometric component exclusion": 10,
             "graded Schur support blocks": 4,
             "incidence support": 85,
             "joint differential open conditions": 3,
@@ -1660,9 +1661,9 @@ def main():
             "lower rank": 2,
             "reduced extension support": 15,
             "second pairings": 1,
-            "second pairings deferred": 5,
+            "second pairings deferred": 4,
             "second support": 14,
-        }, {1: 2, 2: 14, 3: 10}, 16, 68, 0, {}),
+        }, {1: 2, 2: 14, 3: 9}, 15, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,

@@ -4676,3 +4676,62 @@ $[uv^2(u+v)]$ に固定される。
 $26$ に達しない。局所化した上限階数条件、代入、階数の検算は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} に収めた。
 \end{proof}
+
+\begin{proposition}[中間ブロックの比例条件による最後の四次階数層の排除]
+\label{prop:cross-vw-u-w-square-proportional-companion}
+前命題と同じ重み配置と正規化で接合階数 $(0,3,5,6,3,1)$ の層は
+排除される。従ってこの重み配置は全排除される。
+残余は二十四配置・三十七正規化場合で、階数候補は
+$r=3$ が二十一、$r=4$ が六十一である。
+\end{proposition}
+\begin{proof}
+前命題の記号を使う。この層では最後の圧縮 block が $(b)$ で
+指定階数一なので $b\ne0$ である。上限階数式には
+$ab\det Q,c[B,D],d[B,D]$ が含まれる。第二行列式が非零なので
+$[B,D]=0$ である。
+
+まず $B\ne0$ とし、$D=kB$、$\Delta=[A,B]$、$\mu=[C,B]$
+と置く。前命題と同様に、$c\ne0$ なら
+$c\mu=d\Delta$、$e\mu=f\Delta$、$c=0$ なら
+$d\ne0$ と $e(\Delta-\mu)=0$ が必要である。
+$a=0$、$d\ne0$ なら、上限階数式から $b\Delta=0$ を得る。
+
+$\Delta\mu\ne0$ なら $d\ne0$、従って $a\ne0$ である。
+$\det Q=k\mu=0$ により $k=0$ となる。この代入で
+$a\mu=b\Delta$、$C_2=0$、$aB_2C_1=b\Delta$ を得る。
+$h=b/a$ として $C_1=h\Delta/B_2$ と書ける。
+$c\ne0$ なら $d=hc$、$f=he$ であり、$c=0$ なら
+$e=0$ または $h=1$ である。この三枝の自己準同型階数が不足する。
+
+$\Delta=0$ なら $\mu\ne0$ なので $c=e=0$ であり、
+$A$ は $B$ に比例する。$a=0$ なら $k$ を動かせる。
+$a\ne0$ なら $k=0$ なので $D=0$ とし、$a$ を動かせる。
+$\mu=0$ なら $\Delta\ne0$ である。$c\ne0$ では
+$d=f=0$、$C$ は $B$ に比例するので $k$ を動かせる。
+$c=0$ では $e=0$ であり、$d\ne0$ から $a\ne0$ である。
+このとき上限階数式には
+\[
+ B_2(C_2-kA_2)=0,\qquad a(kB_1A_2-B_2C_1)+b\Delta=0
+\]
+がある。$B_2\ne0$ なら $C_2=kA_2$ と $[C,B]=0$ を第二式に
+代入すると $b\Delta=0$ となり矛盾する。
+従って $B_2=C_2=0$、$b=ak$ となり、この枝は自己準同型階数で排除する。
+
+$B=0$ の場合は $D\ne0$ であり、$\xi=[A,D]$、$\epsilon=\det Q$
+と置く。$c\ne0$ なら $d\xi=c\epsilon$、$e\epsilon=f\xi$ から
+$\xi\ne0$、$C=(d/c)A+\ell D$、$f=ed/c$ となる。
+$a=0$ なら $d/c$ を動かせる。$a\ne0$ なら $\epsilon=0$ なので
+$d=f=0$、$C=\ell D$ となり、$a$ を動かせる。
+$c=0$ なら $e(\xi-\epsilon)=0$ である。
+$e=0$、$a\ne0$ なら $\epsilon=0$ の下で $a$ を、
+$e=a=0$ なら $\xi,\epsilon$ の比を動かせる。
+$e\ne0$ なら $\xi=\epsilon\ne0$、$a=0$、
+$C=A+\ell D$ の枝となり、自己準同型階数で排除する。
+
+以上の変形では上限階数式を保ったまま射影行列式が動くので、
+指定階数・非零行列式・Schur 性の開部分に剛性点はない。
+残る五枝で自己準同型階数を、各表示の分数体上で計算すると
+いずれも必要値 $(1,4,8,9,5,1)$ に達しない。
+必要条件、変形の代入と階数計算は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}
