@@ -15,7 +15,7 @@ v0.458 の補題 `lem:cross-product-distinct-roots-invertible-kernel` と系 `co
 
 v0.457 の命題 `prop:cross-product-distinct-roots-nilpotent-three-one` は手計算で再現する。積像の上段を交換子の行空間で排除し、下段では巡回跡と共通自己準同型を使う。
 
-v0.456 の系 `cor:cross-product-distinct-roots-nilpotent-four-excluded` は手計算で再現する。四次鎖における積の像を三位置に分け、圧縮接合と共通自己準同型の不存在を適用する。
+v0.456 の系 `cor:cross-product-distinct-roots-nilpotent-rank-three-excluded` は手計算で再現する。四次鎖における積の像を三位置に分け、圧縮接合と共通自己準同型の不存在を適用する。
 
 v0.455 の系 `cor:cross-product-distinct-roots-nilpotent-three-two-excluded` は手計算で再現する。積の像を三つの位置に分け、共通自己準同型と圧縮接合を照合する。
 
