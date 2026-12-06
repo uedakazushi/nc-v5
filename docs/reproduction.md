@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.414。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.415。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.415 の命題 `prop:cross-nodal-value-torus-cover` は
+`python scripts/check_cross_nodal_torus.py` で再現する。
+v0.414 の全配置の再集計も正常終了し、残余が零であることを確認した。
 
 v0.414 の命題 `prop:cross-vw-u-square-w-final-layout-complete` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_final_layout_complete; check_final_layout_complete()'`
