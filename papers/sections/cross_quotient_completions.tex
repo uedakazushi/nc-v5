@@ -7553,3 +7553,41 @@ $A=\operatorname{diag}(1,0)$、$X=(x,0)$、$D=I$ とできる。
 係数行列は階数六以下である。これらの階数上界を
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} で検算する。
 \end{proof}
+
+\begin{proposition}[最小第三階数を持つ二次因子配置の一層の排除]
+\label{prop:cross-vw-u-w-square-quartic-double-pencil-minimal-third}
+前命題の階数層 $(0,4,7,5,2)$ に第二方向の剛性を持つ
+非零行列式 Schur 点はない。
+\end{proposition}
+\begin{proof}
+前命題より $C$ は階数一である。第三ブロックの右側二列は
+行列束 $uC+vD$ の正則性から階数二であるため、第三ブロック全体の
+階数二は左側二列が右側二列の線型結合になることと同値である。
+従ってある $T$ が存在して $CB=D(A+T)$, $CT=0$ を満たす。
+$D$ が特異なら $B$ の可逆性より $\operatorname{im}C\subseteq
+\operatorname{im}D$ となり、下側行列束が恒等的に特異となる。
+よって $D$ は可逆である。
+
+$N_w$ を保って $B=D=I$ にでき、その後も $A,C$ の同時相似変換が可能である。
+このとき $T=C-A$ なので、第三ブロックの階数条件は
+\[
+ C^2=CA,\qquad YC=X(I+C-A)
+\]
+となる。第四ブロックの階数三は $\operatorname{rank}A=1$ に等しい。
+
+$\operatorname{tr}C=c\ne0$ なら $C=\operatorname{diag}(c,0)$ とし、
+$C^2=CA$ と階数一から $A=\left(\begin{smallmatrix}c&0\\a&0\end{smallmatrix}\right)$
+と書ける。$Y=(y_1,y_2)$ とすると $X=(cy_1,0)$ であり、
+$a,Y$ を固定して $c$ を非零の範囲で動かすと両接合階数は不変で、
+二つの二次因子の積 $v^2(v+cu)^2$ の射影類が動く。
+
+$\operatorname{tr}C=0$ なら
+$C=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ とでき、
+$CA=0$ から $A=\left(\begin{smallmatrix}a&b\\0&0\end{smallmatrix}\right)$
+となる。$X=(x_1,x_2)$ とすると第三ブロックの条件は
+$x_1(1-a)=0$ と $x_2=y_1-x_1(1-b)$ である。
+$x_1=0$ なら $a$ を動かすと階数が保たれ、因子 $v+au$ が動く。
+残りは $a=1$ であり、重み $-1$ の自己準同型方程式の階数は九以下、
+必要階数は十である。これは上の正規形を代入して
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} で検算する。
+\end{proof}

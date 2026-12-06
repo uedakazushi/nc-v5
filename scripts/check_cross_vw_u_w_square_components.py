@@ -4329,6 +4329,24 @@ def check_quartic_double_pencil_lower_rank():
     print("quartic double pencil: both strata require lower first coefficient of rank one")
 
 
+def check_quartic_double_pencil_minimal_third():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 2, 2, 2)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (2, 1), (0, 4, 7, 5, 2)))
+    b, z, y1, y2 = s.symbols("b z y1 y2")
+    normal = {
+        **dict(zip(U[:2, :2], [1, b, 0, 0])),
+        **dict(zip(V[:2, :2], s.eye(2))),
+        **dict(zip(U[3:5, 2:4], [0, 1, 0, 0])),
+        **dict(zip(V[3:5, 2:4], s.eye(2))),
+        **dict(zip(U[2:3, 2:4], [z, y1-z*(1-b)])),
+        **dict(zip(V[2:3, 2:4], [y1, y2])),
+    }
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=-1)
+    assert bound == 10
+    assert DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(normal)).rank() == 9
+    print("quartic double pencil: minimal third block fixed branch is non-Schur")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4404,3 +4422,4 @@ if __name__ == "__main__":
     check_quartic_proportional_tail_invertible()
     check_quartic_proportional_tail_final()
     check_quartic_double_pencil_lower_rank()
+    check_quartic_double_pencil_minimal_third()

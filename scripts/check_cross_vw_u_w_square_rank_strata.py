@@ -101,6 +101,7 @@ QUARTIC_TWO_LINEAR_TAIL_PROFILE = ((0, 0, 1, 2, 2), (1, 1, 2, 2, 3), (1, 1), (1,
 QUARTIC_PROPORTIONAL_TAIL_RANK_TWO_PROFILE = (QUARTIC_TWO_LINEAR_TAIL_PROFILE[0], QUARTIC_TWO_LINEAR_TAIL_PROFILE[1], (1, 2), (1, 6, 6, 4, 1))
 QUARTIC_PROPORTIONAL_TAIL_INVERTIBLE_PROFILE = (*QUARTIC_PROPORTIONAL_TAIL_RANK_TWO_PROFILE[:3], (1, 5, 6, 4, 2))
 QUARTIC_PROPORTIONAL_TAIL_FINAL_PROFILE = (*QUARTIC_PROPORTIONAL_TAIL_INVERTIBLE_PROFILE[:3], (1, 5, 6, 5, 1))
+QUARTIC_DOUBLE_PENCIL_MINIMAL_THIRD_PROFILE = ((0, 0, 1, 1, 2), (1, 1, 2, 2, 2), (2, 1), (0, 4, 7, 5, 2))
 
 
 def extension_positions(source, target, degrees, arrows):
@@ -1590,6 +1591,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             QUARTIC_BORDERED_TERMINAL_COMPANION_PROFILE, QUARTIC_BORDERED_TERMINAL_RANK_ONE_PROFILE,
                             QUARTIC_TWO_LINEAR_TAIL_PROFILE, QUARTIC_PROPORTIONAL_TAIL_RANK_TWO_PROFILE,
                             QUARTIC_PROPORTIONAL_TAIL_INVERTIBLE_PROFILE, QUARTIC_PROPORTIONAL_TAIL_FINAL_PROFILE,
+                            QUARTIC_DOUBLE_PENCIL_MINIMAL_THIRD_PROFILE,
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1710,7 +1712,7 @@ def main():
             "Laurent joint support": 8,
             "Schur localized incidence": 4,
             "a1 open condition": 8,
-            "both deferred": 30,
+            "both deferred": 29,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1724,7 +1726,7 @@ def main():
             "factor localization extension support": 6,
             "factor localization first rigidity": 2,
             "first direction open conditions": 10,
-            "geometric component exclusion": 39,
+            "geometric component exclusion": 40,
             "graded Schur support blocks": 4,
             "incidence support": 85,
             "joint differential open conditions": 3,
