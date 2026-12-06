@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -1020,6 +1020,74 @@ def check_proportional_companion():
     print("proportional quartic companion: moving cases and all Schur obstructions verified")
 
 
+def check_rank_one_pencil_quartic():
+    profile = RANK_ONE_PENCIL_QUARTIC_PROFILE
+    blocks, _, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[0, 0], V[0, 0]
+    A, B = U[4, 3:5], V[4, 3:5]
+    X, Y = U[1:4, 1:3], V[1:4, 1:3]
+    L, M, R = (X[i, :] for i in range(3))
+    P, N, T = (Y[i, :] for i in range(3))
+    assert W.todok() == {(0, 1): 1, (1, 3): 1, (2, 4): 1}
+
+    def assign(row, values):
+        return dict(zip(row, values))
+
+    def bracket(row1, row2):
+        return s.Matrix.vstack(row1, row2).det()
+
+    necessary = [b, bracket(A, B)]
+    necessary.extend(a**2*bracket(S, H) for S, H in ((P, N), (P, T), (N, T)))
+    necessary.extend(z*bracket(R, T) for z in (*A, *B))
+    assert set(map(s.expand, necessary)) <= equations | {-g for g in equations}
+
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant -
+                    w*(a*u+b*v)*bracket(u*(A*X[:2, :])+v*(A*Y[:2, :]),
+                                         u*R+v*T)*u -
+                    w*(a*u+b*v)*bracket(u*(B*X[:2, :])+v*(B*Y[:2, :]),
+                                         u*R+v*T)*v) == 0
+
+    k, h, ell, m, n = s.symbols("k h ell m n")
+    zero_a = {b: 0, **assign([*A, *B], (0, 0, 1, 0))}
+    nonzero_a = {b: 0, **assign([*A, *B], (1, 0, k, 0))}
+    zero_k = {b: 0, **assign([*A, *B], (1, 0, 0, 0))}
+    zero_r, zero_t, zero_p = (dict.fromkeys(row, 0) for row in (R, T, P))
+    assert_localized_implications(equations, nonzero_a, a, [bracket(R, P-k*L)])
+    assert_localized_implications(equations, {**nonzero_a, **zero_r}, a, [k*bracket(L, T)])
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    required = tuple(bound for bound, _ in endomorphisms)
+    assert required == (3, 10, 11, 4)
+    for sub in (
+        {**zero_a, **zero_t, **assign(N, m*P)},
+        {**zero_a, **zero_t, **zero_p},
+        {**zero_k, **assign(T, ell*R), **assign(P, h*R), **assign(N, m*R)},
+        {**nonzero_a, **assign(L, n*R), **assign(T, ell*R), **assign(P, h*R), **assign(N, m*R)},
+        {**nonzero_a, **zero_t, **assign(P, k*L+h*R), **assign(N, m*(k*L+h*R))},
+        {**nonzero_a, **zero_t, **zero_p, **assign(L, m*R)},
+        {**zero_k, **zero_t, **zero_p},
+        {**nonzero_a, **zero_r, **assign(L, ell*T), **assign(P, h*T), **assign(N, m*T)},
+        {**zero_k, **zero_r, **assign(P, h*T), **assign(N, m*T)},
+    ):
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert any(actual < bound for actual, bound in zip(ranks, required))
+
+    moving = {**zero_a, **assign(T, ell*R), **assign(P, h*R), **assign(N, m*R)}
+    assert all(s.expand(poly.xreplace(moving)) == 0 for poly in equations)
+    assert s.expand(determinant.xreplace(moving) - a*u**2*v*w*(u+ell*v)*bracket(L, R)) == 0
+    for direction in ((0, 1), (1, 0)):
+        fixed = {**zero_a, a: 1, **zero_r, **assign(T, direction),
+                 **assign(P, h*s.Matrix([direction])), **assign(N, m*s.Matrix([direction]))}
+        assert all(poly.xreplace(fixed) == 0 for poly in equations)
+        assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(fixed)).rank()
+                     for block in blocks) == profile[3]
+        assert second_differential_rank([N.xreplace(fixed) for N in (U, V, W)]) == 16
+    print("rank-one quartic pencil: moving case, Schur obstructions and differential rank 16 verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -1038,3 +1106,4 @@ if __name__ == "__main__":
     check_single_rank_cubic()
     check_proportional_quartic()
     check_proportional_companion()
+    check_rank_one_pencil_quartic()
