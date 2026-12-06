@@ -3374,6 +3374,63 @@ def check_last_cubic_final_stratum():
     print("last cubic rank (0,4,8,5,1): all row forms excluded")
 
 
+def check_quartic_rank_two_quotient_rows():
+    x, y = (0, 0, 0, 1, 1), (1, 1, 1, 1, 2)
+    ell, u, v, w = s.symbols("ell u v w")
+    for ranks in ((1, 7, 7, 3), (1, 7, 8, 2)):
+        _, _, (U, V, _), W, _, equations = chart((x, y, (2,), ranks))
+        assert W.todok() == {(0, 3): 1, (1, 4): 1}
+        A, B = U[2:4, :3], V[2:4, :3]
+        keys = (*U[4, 3:5], *V[4, 3:5])
+        first_full = dict(zip(A, (1, 0, 0, 0, 1, 0)))
+        second_full = dict(zip(B, (1, 0, 0, 0, 1, 0)))
+        both_small = dict(zip((*A, *B), (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0)))
+
+        def ideal(sub):
+            polys = {s.expand(eq.xreplace(sub)) for eq in equations}-{0}
+            variables = sorted(set().union(*(eq.free_symbols for eq in polys)), key=str)
+            return s.groebner(polys, *variables, order="grevlex")
+
+        for top in (first_full, second_full, both_small):
+            assert ideal({**top, **dict(zip(keys, (1, 0, 0, 1)))}).exprs == [1]
+        p, r = U[0, 2], V[0, 2]
+        for top, remaining in ((first_full, B), (second_full, A)):
+            for values in ((1, 0, ell, 0), (0, 0, 1, 0)):
+                sub = {**top, **dict(zip(keys, values))}
+                basis = ideal(sub)
+                consequences = list(remaining[:, 2])
+                if ranks == (1, 7, 7, 3) and top is first_full:
+                    consequences.extend((r-ell*p, p*r) if values[0] else (p**2,))
+                if ranks == (1, 7, 8, 2) and top is second_full:
+                    consequences.extend((r, V[1, 2]))
+                    if values[0]:
+                        consequences.append(ell*p)
+                assert all(basis.reduce(entry)[1] == 0 for entry in consequences)
+    zero_columns = dict.fromkeys((*A[:, 2], *V[0:2, 2]), 0)
+    for values in ((1, 0, 0, 0), (0, 0, 1, 0)):
+        sub = {**second_full, **dict(zip(keys, values)), **zero_columns}
+        polys = [s.expand(eq.xreplace(sub)) for eq in equations]
+        if values[0]:
+            assert not any(polys)
+            continue
+        q = U[1, 2]
+        quotient = A[:, :2]
+        row = p*U[1, :2]-q*U[0, :2]-(p*V[1, :2]-q*V[0, :2])*quotient
+        delta = quotient.det()
+        assert_localized_implications(equations, sub, p*delta, list(row))
+        generators = sorted(set(delta.free_symbols).union(*(eq.free_symbols for eq in polys)), key=str)
+        basis = s.groebner([delta], *generators)
+        assert all(basis.reduce(eq)[1] == 0 for eq in polys)
+        matched = dict(zip(U[1, :2], (q*U[0, :2]+(p*V[1, :2]-q*V[0, :2])*quotient)/p))
+        assert all(s.cancel(eq.xreplace(matched)) == 0 for eq in polys)
+    quotient = A[:, :2]*u+B[:, :2]*v
+    upper = (u*U+v*V)[0:2, 2]
+    lower = (u*U+v*V)[4, 3:5]
+    net = (u*U+v*V+w*W).xreplace(dict.fromkeys((*A[:, 2], *B[:, 2]), 0))
+    assert s.expand(net.det(method="domain-ge")+w*quotient.det()*(lower*upper)[0]) == 0
+    print("quartic rank-two quotient: independent terminal rows and the second full-rank branch excluded")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3431,3 +3488,4 @@ if __name__ == "__main__":
     check_last_cubic_rank_two_rank_seven()
     check_last_cubic_rank_two_rank_eight()
     check_last_cubic_final_stratum()
+    check_quartic_rank_two_quotient_rows()
