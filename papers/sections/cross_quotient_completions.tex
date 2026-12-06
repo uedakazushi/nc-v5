@@ -13276,3 +13276,40 @@ $S|_L$ の左固有汎関数は $e_3^{\mathsf t}|_L$ の倍数に限られる。
 $Pe_1=Pe_2=0$、$\ker P=\langle e_1,e_2\rangle$ となる。
 $q|_E\ne0$ と $q(e_1)=0$ から $q(f)\ne0$ である。
 \end{proof}
+
+\begin{corollary}[型 $(4,1)$ と貼合せ型 $(v^2,uw(w-u))$ の非零行列式枝の全排除]
+\label{cor:cross-coupled-distinct-roots-excluded}
+貼合せ型 $(v^2,uw(w-u))$ は非零行列式の rigid Schur completion を持たない。
+\end{corollary}
+\begin{proof}
+系~\ref{cor:cross-coupled-distinct-roots-three-two-excluded} と
+命題~\ref{prop:cross-coupled-distinct-roots-four-product} により，
+$B$ の型は $(4,1)$ で $BP=e_jq$（$j=1,2$）である。
+$E=\ker B=\langle e_1,f\rangle$、$L=\operatorname{im}B$、
+$K=\ker(BP)$、$C=[P,B]$ と置く。前命題の通り $q|_E\ne0$ である。
+
+$j=2$ では $\operatorname{im}P=\langle e_1,e_3,f\rangle$、
+$Pe_1=0$、$\operatorname{im}C=\langle e_2,Pe_3\rangle$ である。
+$Pf=u e_1+v e_3+w f$ と書けば
+$(P^2-wP)f=vPe_3$ であり，同じ演算子は $e_1$ を消す。
+従って $P(K)\subseteq E$ により
+$(P^3-wP^2)K\subseteq\operatorname{im}C$ である。
+この非零多項式は三つの純粋な $b$ 方向の線型結合であり，
+第一方向の微分に余分な核を与える。よって $j=2$ は排除される。
+
+$j=1$ とする。$W=\operatorname{im}P=\langle e_1,e_2,f\rangle$ であり，
+$\operatorname{im}C\subseteq W$ である。
+もし $\operatorname{rank}C=2$ なら，三つの純粋な $b$ 方向は
+$P:K\to E$ を経て $W/\operatorname{im}C$ に値を取る。
+$\operatorname{Hom}(E,W/\operatorname{im}C)$ は二次元なので，
+この三方向は線型従属となり，第一方向の剛性に反する。
+従って $\operatorname{rank}C=1$、$\operatorname{rank}\delta=1$ である。
+$C|_E=-e_1q|_E\ne0$ から $\operatorname{im}C=\langle e_1\rangle$ となり，
+$PB=C+BP$ より $P(L)\subseteq\langle e_1\rangle$ である。
+従って $q|_L=0$ であり，$L\subseteq K$ である。
+$L$ 上では $PQ(Q-P)$ も $B^2Q$ も $\langle e_1\rangle$ に値を取るので，
+$L\subseteq\ker\delta$ である。$\dim L=3$、$\dim K=4$、
+$\operatorname{rank}\delta=1$ から $L=\ker\delta$ を得る。
+純粋な $a_0$ 方向の評価 $B^2Q$ はこの核上で $\operatorname{im}C$ に入り，
+接合微分が零となるので，第一方向の剛性に反する。
+\end{proof}
