@@ -1756,3 +1756,48 @@ $W$ 上で選び、同じように延長できる。
 $-1$ 側の次元は少なくとも二なので、両側の次元と Jordan 型が決まる。
 正規化された第二行列式は $\det(uI+vP)=u^3(u-v)^2$ である。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e22-saturated-endpoints-empty}
+$E_{22}$ 型の非零第二行列式枝で、圧縮行列の右下ブロックが階数三なら、
+剛性 Schur 補完の $N_u,N_v$ はともに特異である。
+\end{proposition}
+
+\begin{proof}
+まず $N_u=I$ と正規化できる場合を考える。
+前命題により $P=D\oplus(-I_W)$ で、$D$ は三次元空間 $V_0$ 上の
+階数一、平方零の作用であり、$\dim W=2$ である。
+$L_0=\operatorname{im}D$、$\pi:V_0\to V_0/L_0$ と置き、
+$B=\left(\begin{smallmatrix}K&F\\J&G\end{smallmatrix}\right)$ と書く。
+系~\ref{cor:quadratic-distinct-e22-saturated-third-root} の証明で得た
+$\ker P$ の $B$ 不変性から $J(\ker D)=0$ となる。また $P$ の左核から
+$C=I+P$ の左核への単射と $\pi K(I+D)=0$ から、
+$\pi F$ は同型で $\operatorname{im}K\subseteq L_0$ である。
+$L_0$ は $B$ 不変であり、$B$ は冪零だから $K(L_0)=0$ となる。
+
+圧縮行列の右五列が全像を張る。その上側の像は $\operatorname{im}P$ に入るので、
+左上ブロック $-B^2$ の上側を $V_0/L_0$ に射影すると零となる。
+従って $\pi FJ=\pi FG=0$ となり、$J=G=0$ である。
+このとき左下ブロック $[P,B]-B$ の像は $L_0$ にある。
+右五列の像は $(PBz,Pz)$ であり、$Pz\in L_0$ なら $z\in V_0$、
+従って $PBz=DKz=0$ である。
+従って $B^2=0$ であり、特に $KF=0$ である。
+$V_0=L_0\oplus F(W)$ と $K(L_0)=0$ から $K=0$ を得る。
+
+$F(W)$ 上で直線 $F(W)\cap\ker D$ への射影を取り、
+$L_0$ 上で零、$W$ 上では $F$ を通じて同じ射影として延長する。
+この射影は $P$ と $B$ に可換で、階数二なので Schur 性に反する。
+
+最後に、$M=M(u,v,w)$ を前命題と同じ行順の第一 net とする。
+$X M(u,v,w)=M(v,u,w)^tY$ は次の可逆定数行列で成立する。
+\[
+X=\begin{pmatrix}
+0&0&-1&0&0\\0&0&0&1&0\\0&1&0&0&0\\0&1&0&0&-1\\-1&0&0&0&0
+\end{pmatrix},\qquad
+Y=\begin{pmatrix}
+0&0&0&0&1\\0&0&-1&-1&0\\1&0&0&0&0\\0&-1&0&0&0\\0&0&0&1&0
+\end{pmatrix}.
+\]
+両 net の転置と同時の $u,v$ 交換は接合階数、Schur 性、接合微分の階数を保存する。
+また右下ブロックの階数は $5-\dim\ker N_u-\dim\ker N_v$ である。
+従って $N_v$ 可逆の枝も、既に排除した $N_u$ 可逆の枝へ移る。
+\end{proof}

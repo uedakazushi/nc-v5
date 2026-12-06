@@ -372,6 +372,13 @@ def check_basepoint_parabolic_action(q, rows, left_syzygies):
     from sympy.matrices.normalforms import smith_normal_form
 
     e22 = rows[[0, 2, 4, 5], :].col_join(rows.row(1) + rows.row(3))
+    left = s.Matrix([[0, 0, -1, 0, 0], [0, 0, 0, 1, 0], [0, 1, 0, 0, 0],
+                     [0, 1, 0, 0, -1], [-1, 0, 0, 0, 0]])
+    right = s.Matrix([[0, 0, 0, 0, 1], [0, 0, -1, -1, 0], [1, 0, 0, 0, 0],
+                      [0, -1, 0, 0, 0], [0, 0, 0, 1, 0]])
+    assert left.det() != 0 and right.det() != 0
+    assert left*e22 == e22.T.xreplace({U: V, V: U})*right
+
     t = s.Symbol("t")
     for u, v in ((1, t), (t, 1)):
         pencil = e22.subs({U: u, V: v, W: 0})
