@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.309。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.310。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.310 の命題 `prop:cross-vw-u-w-square-both-bordered-rank-two-proportional-tail` は同じ成分検算で確認する。残る五枝の局所化、変形の代入、固定三枝の微分階数を検査する。階数候補の集計は `python scripts/check_cross_vw_u_w_square_rank_strata.py`。
 
 v0.309 の命題 `prop:cross-vw-u-w-square-both-bordered-rank-two-zero-tail` は同じスクリプトで検算する。変形の代入と固定二枝の第二方向の接合微分階数を確認する。
 

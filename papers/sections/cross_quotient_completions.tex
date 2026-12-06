@@ -6064,3 +6064,42 @@ $e=r=0$ を課す。$j=0$ なら行列式非零から $r\ne0$ であり、
 二十六に達しない。上限階数式の帰結、各代入と階数は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[両縁付き三次配置の最後の階数層の排除]
+\label{prop:cross-vw-u-w-square-both-bordered-rank-two-proportional-tail}
+正規化 $(2,1)$ の接合階数層 $(0,4,8,5,1)$ に、
+非零行列式で Schur 性と第二方向の剛性をともに持つ点はない。
+従ってこの重み配置は全て排除される。
+\end{proposition}
+\begin{proof}
+前二命題により $(X,Y)=(e_1,e_2)$、$(P,Q)=(e_1,\ell e_1)$
+とする。前命題までの記号を用い、第二行列式を
+\[
+  w^2(u+\ell v)\bigl(ru^2+(d+z)uv+jv^2\bigr)
+\]
+と書く。$r=0$ なら上限階数式は $d=0$ を強制する。
+行列式非零の点は次の五枝で尽くされる。表の右欄は各枝での
+上限階数式の帰結である。
+\[
+\begin{array}{c|l}
+\text{枝} & \text{帰結}\\ \hline
+rz\ne0 & \ell=b=0,\ d=z,\ j=z^2/r,\ h=gz/r,\ n=ag+p,\ m=n+(p-q)r/z\\
+r\ne0,\ z=0 & d=j=h=0,\ q=p,\ n=ag+p,\ b=a\ell,\ \ell p=0\\
+r=d=0,\ jz\ne0 & m=p,\ \ell=b=0,\ g=hz/j,\ n=p+(q-p)z/j\\
+r=d=z=0,\ j\ne0 & m=n=p,\ g=0,\ b=a\ell,\ \ell p=0\\
+r=d=j=0,\ z\ne0 & m=p=q,\ \ell=b=h=0
+\end{array}
+\]
+第一・第三枝では表の式を代入すると上限階数式は恒等的に成り立ち、
+$z$ を変えると第二行列式の射影類が動く。第二・第四枝で
+$\ell\ne0$ なら $p=0$ であり、表の代入だけで上限階数式を満たす。
+このとき $\ell$ を変えると第二行列式の射影類が動く。
+いずれも接合階数下限は開条件である。
+
+第二・第四枝で $\ell=0$ の場合と第五枝では、表の代入は
+それぞれ線型部分空間を定める。各空間の指定接合階数の開部分で
+第二方向の接合微分の一般階数は順に二十一、十九、二十一であり、
+必要階数二十六に達しない。局所化した帰結、変形の代入、指定階数と
+接合微分階数は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}

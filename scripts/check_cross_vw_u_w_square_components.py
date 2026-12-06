@@ -10,6 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
+    BOTH_BORDERED_RANK_TWO_FINAL_CUBIC_PROFILE,
     BOTH_BORDERED_RANK_TWO_CUBIC_PROFILE, BOTH_BORDERED_COMPANION_CUBIC_PROFILE, BOTH_BORDERED_CUBIC_PROFILE, RANK_ONE_MIDDLE_FINAL_CUBIC_PROFILE, RANK_ONE_MIDDLE_COMPANION_CUBIC_PROFILE, RANK_ONE_MIDDLE_MOVING_CUBIC_PROFILE, MIDDLE_RANK_TWO_COMPANION_PROFILE, MIDDLE_RANK_TWO_CUBIC_PROFILE, JORDAN_COMPLEMENT_CUBIC_PROFILE, DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
@@ -2683,8 +2684,7 @@ def check_both_bordered_rank_two_cubic():
 
 
 def check_both_bordered_rank_two_boundary():
-    x, y, w_ranks, _ = BOTH_BORDERED_RANK_TWO_CUBIC_PROFILE
-    profile = (x, y, w_ranks, (0, 4, 8, 5, 1))
+    profile = BOTH_BORDERED_RANK_TWO_FINAL_CUBIC_PROFILE
     _, _, (U, V, _), W, _, equations = chart(profile)
     X, Y = U[:2, 0], V[:2, 0]
     P, Q = U[3:5, 3], V[3:5, 3]
@@ -2706,7 +2706,7 @@ def check_both_bordered_rank_two_boundary():
         {**put(P, (1, 0)), **put(Q, (ell, 0)), **dict.fromkeys(F, 0)},
         {**dict.fromkeys(P, 0), **put(Q, (1, 0)), **dict.fromkeys(G, 0)},
     )
-    bound, rows = tuple(graded_endomorphism_equations(x, y, W))[-1]
+    bound, rows = tuple(graded_endomorphism_equations(*profile[:2], W))[-1]
     assert bound == 3
     for head, tail in product(heads, tails):
         assert DomainMatrix.from_Matrix(s.Matrix(rows).xreplace({**head, **tail})).rank() == 2
@@ -2725,8 +2725,7 @@ def check_both_bordered_rank_two_boundary():
 
 
 def check_both_bordered_rank_two_zero_tail():
-    x, y, w_ranks, _ = BOTH_BORDERED_RANK_TWO_CUBIC_PROFILE
-    profile = (x, y, w_ranks, (0, 4, 8, 5, 1))
+    profile = BOTH_BORDERED_RANK_TWO_FINAL_CUBIC_PROFILE
     blocks, _, (U, V, _), W, _, equations = chart(profile)
     e, f = U[3, 1:3]
     r, d = U[4, 1:3]
@@ -2757,6 +2756,59 @@ def check_both_bordered_rank_two_zero_tail():
                      for block in blocks) == profile[3]
         assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == 22
     print("rank-two both-bordered zero first tail: moving determinants or differential rank 22")
+
+
+def check_both_bordered_rank_two_proportional_tail():
+    profile = BOTH_BORDERED_RANK_TWO_FINAL_CUBIC_PROFILE
+    blocks, _, (U, V, _), W, _, equations = chart(profile)
+    m, p, a = U[2, 1:4]
+    n, q, b = V[2, 1:4]
+    r, d = U[4, 1:3]
+    g, h = V[3, 1:3]
+    z, j = V[4, 1:3]
+    ell, u, v, w = s.symbols("ell u v w")
+    keys = (*U[:2, 0], *V[:2, 0], *U[3:5, 3], *V[3:5, 3], *U[3, 1:3])
+    base = dict(zip(keys, (1, 0, 0, 1, 1, 0, ell, 0, 0, 0)))
+    determinant = (u*U+v*V+w*W).xreplace(base).det(method="domain-ge")
+    assert s.expand(determinant-w**2*(u+ell*v)*(r*u**2+(d+z)*u*v+j*v**2)) == 0
+    assert_localized_implications(equations, {**base, r: 0}, d, [1])
+    rr = {d: z, n: a*g+p}
+    jj = {r: 0, d: 0, m: p}
+    zz = {**jj, j: 0, ell: 0, b: 0, h: 0, m: q, p: q}
+    rr_zero = {**rr, z: 0, d: 0, j: 0, h: 0, q: p, b: a*ell}
+    jj_zero = {**jj, z: 0, g: 0, n: p, b: a*ell}
+    rr_moving = {**rr, ell: 0, b: 0, j: z**2/r, h: g*z/r,
+                 m: a*g+p+(p-q)*r/z}
+    jj_moving = {**jj, ell: 0, b: 0, g: h*z/j, n: p+(q-p)*z/j}
+
+    def normalize(extra):
+        return {**{key: s.sympify(value).xreplace(extra) for key, value in base.items()}, **extra}
+
+    for initial, invert, solutions, additional in (
+        ({}, r*z, rr_moving, ()),
+        ({z: 0}, r, rr_zero, (ell*p,)),
+        ({r: 0, d: 0}, j*z, jj_moving, ()),
+        ({r: 0, d: 0, z: 0}, j, jj_zero, (ell*p,)),
+        ({r: 0, d: 0, j: 0}, z, zz, ()),
+    ):
+        conclusions = [s.fraction(s.together(key-value))[0]
+                       for key, value in solutions.items() if key not in initial]
+        assert_localized_implications(equations, normalize(initial), invert,
+                                      [*conclusions, *additional])
+
+    for extra in (rr_moving, jj_moving, {**rr_zero, p: 0, q: 0, n: a*g},
+                  {**jj_zero, p: 0, m: 0, n: 0}):
+        assert all(s.cancel(equation.xreplace(normalize(extra))) == 0 for equation in equations)
+
+    for extra, rank in ((rr_zero, 21), (jj_zero, 19), (zz, 21)):
+        fixed = {ell: 0}
+        sub = normalize({**{key: s.sympify(value).xreplace(fixed)
+                            for key, value in extra.items()}, **fixed})
+        assert all(s.expand(equation.xreplace(sub)) == 0 for equation in equations)
+        assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                     for block in blocks) == profile[3]
+        assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == rank
+    print("rank-two both-bordered proportional tails: all nonzero branches excluded")
 
 
 if __name__ == "__main__":
@@ -2807,3 +2859,4 @@ if __name__ == "__main__":
     check_both_bordered_rank_two_cubic()
     check_both_bordered_rank_two_boundary()
     check_both_bordered_rank_two_zero_tail()
+    check_both_bordered_rank_two_proportional_tail()
