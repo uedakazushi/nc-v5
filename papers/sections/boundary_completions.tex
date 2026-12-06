@@ -3139,3 +3139,28 @@ $18,386,1536,1667,873,137,2$ 個である。
 余次元が Schur 軌道を含める上限を超えることを確認する。
 検査は \texttt{scripts/check\_e21\_singular\_extreme\_weights.py} で再現できる。
 \end{proof}
+
+\begin{theorem}\label{thm:quadratic-distinct-e21-empty}
+異基点 $E_{21}$ 型の第一 net に対し、剛性 Schur 補完は存在しない。
+\end{theorem}
+
+\begin{proof}
+非零第二行列式枝は命題~\ref{prop:quadratic-distinct-e21-regular-empty} で排除した。
+零第二行列式枝に対し、命題~\ref{prop:quadratic-distinct-e21-transpose-symmetry} の
+転置と矢の交換は行列式の恒等消滅を保つ。
+従って命題~\ref{prop:quadratic-distinct-e21-singular-profiles} の候補 $(a,b,r)$ のうち、
+交換した $(b,a,r)$ も残るものだけを考えればよい。
+これで入力と出力の重み次元が等しい四重みの四候補を得る。
+共通の重み次元が $(1,1,2,1)$ の場合、階数列は
+$(1,1,4,4,4,3,1)$ または $(1,1,4,5,3,3,1)$ である。
+共通の重み次元が $(1,2,1,1)$ の場合は
+$(1,1,4,5,4,2,1)$ または $(1,2,4,4,4,2,1)$ である。
+
+四候補に係数階数層での自己準同型検査を課し、
+残る四割当てについて接合階数の上界を課す小行列式を取る。
+命題~\ref{prop:quadratic-distinct-e21-rank-chart-codimension} と同様に、
+各割当てで小行列式の初項の台から、接合階数条件の余次元が
+係数階数層の次元と Schur 軌道次元との差を超えることを確認する。
+このため所要の軌道は存在しない。
+有限検査は \texttt{scripts/check\_e21\_singular\_empty.py} で再現できる。
+\end{proof}

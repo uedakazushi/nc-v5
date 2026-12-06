@@ -1,6 +1,8 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.589。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.590。[研究方針](../00_research_plan.md) が再開の入口。
+
+v0.590 の定理 `thm:quadratic-distinct-e21-empty` の零第二行列式枝は `python scripts/check_e21_singular_empty.py` で再現する。転置閉包の有限表を全生成し、その四残余を小行列式による余次元で排除した。
 
 v0.588–0.589 の三重み・六重みの排除は `python scripts/check_e21_singular_extreme_weights.py` で再現する。三重みは一般 Schur 検査で4割当て、小行列式の余次元下界で1割当て、六重みは小行列式と Gröbner 基底の余次元下界で各3割当てを排除する。
 
