@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Verify geometric exclusions and boundary reductions for rank strata."""
 
+from itertools import product
+
 import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
 from check_cross_vw_u_w_square_rank_strata import (
-    MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, graded_endomorphism_equations, graded_layouts,
+    MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
 
@@ -284,9 +286,38 @@ def check_singular_quartic_tails():
     print("singular tails: four localized ideals and the Schur obstructions verified")
 
 
+def check_fixed_quartic_tail():
+    profile = (*MOVING_QUARTIC_PROFILE[:3], (0, 4, 6, 5, 3, 0))
+    blocks, _, (U, V, _), W, _, equations = chart(profile)
+    branch = {U[0, 0]: 1, V[0, 0]: 0, U[1, 1]: 0, V[1, 1]: 1,
+              U[3, 2]: 1, U[3, 3]: 0, U[4, 2]: 0, U[4, 3]: 0, V[4, 3]: 0}
+    assert all(g.xreplace(branch) == 0 for g in equations)
+    net = [M.xreplace(branch) for M in (U, V, W)]
+    assert len(set().union(*(M.free_symbols for M in net))) == 7
+    assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(branch)).rank()
+                 for block in blocks) == profile[3]
+    first = first_coefficients()
+    first_net = [s.SparseMatrix(5, 5, {(i, j): c for i, j, c in group}) for group in first]
+    tensor = sum((s.kronecker_product(M, N) for M, N in zip(first_net, net)), s.zeros(25))
+    matrix = DomainMatrix.from_Matrix(tensor)
+    left = matrix.transpose().nullspace().to_list()
+    right = matrix.nullspace().to_list()
+    assert len(left) == len(right) == 7
+
+    rows = [
+        [sum((coefficient * l[5*i+r] * h[5*j+c] for i, j, coefficient in support),
+             matrix.domain.zero)
+         for support in first for r, c in product(range(5), repeat=2)]
+        for l, h in product(left, right)
+    ]
+    assert DomainMatrix.from_list(rows, matrix.domain).rank() == 22
+    print("fixed quartic tail: generic second differential rank 22, below the required 26")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
     check_moving_quartic()
     check_free_linear_factor()
     check_singular_quartic_tails()
+    check_fixed_quartic_tail()

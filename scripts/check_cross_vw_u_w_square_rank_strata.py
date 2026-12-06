@@ -1493,6 +1493,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                         elif (source, target, ranks, profile) in (
                             NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, MOVING_QUARTIC_PROFILE,
                             (*MOVING_QUARTIC_PROFILE[:3], (0, 4, 6, 5, 2, 1)),
+                            (*MOVING_QUARTIC_PROFILE[:3], (0, 4, 6, 5, 3, 0)),
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1628,7 +1629,7 @@ def main():
             "factor localization extension support": 6,
             "factor localization first rigidity": 2,
             "first direction open conditions": 10,
-            "geometric component exclusion": 4,
+            "geometric component exclusion": 5,
             "graded Schur support blocks": 4,
             "incidence support": 85,
             "joint differential open conditions": 3,
@@ -1641,9 +1642,9 @@ def main():
             "reduced extension support": 15,
             "remaining": 1,
             "second pairings": 1,
-            "second pairings deferred": 7,
+            "second pairings deferred": 6,
             "second support": 14,
-        }, {1: 2, 2: 14, 3: 13}, 19, 68, 0, {}),
+        }, {1: 2, 2: 14, 3: 12}, 18, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,
