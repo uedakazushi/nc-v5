@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    BOTH_BORDERED_COMPANION_CUBIC_PROFILE, BOTH_BORDERED_CUBIC_PROFILE, RANK_ONE_MIDDLE_FINAL_CUBIC_PROFILE, RANK_ONE_MIDDLE_COMPANION_CUBIC_PROFILE, RANK_ONE_MIDDLE_MOVING_CUBIC_PROFILE, MIDDLE_RANK_TWO_COMPANION_PROFILE, MIDDLE_RANK_TWO_CUBIC_PROFILE, JORDAN_COMPLEMENT_CUBIC_PROFILE, DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    BOTH_BORDERED_RANK_TWO_CUBIC_PROFILE, BOTH_BORDERED_COMPANION_CUBIC_PROFILE, BOTH_BORDERED_CUBIC_PROFILE, RANK_ONE_MIDDLE_FINAL_CUBIC_PROFILE, RANK_ONE_MIDDLE_COMPANION_CUBIC_PROFILE, RANK_ONE_MIDDLE_MOVING_CUBIC_PROFILE, MIDDLE_RANK_TWO_COMPANION_PROFILE, MIDDLE_RANK_TWO_CUBIC_PROFILE, JORDAN_COMPLEMENT_CUBIC_PROFILE, DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -2641,6 +2641,47 @@ def check_both_bordered_companion_cubic():
     print("both-bordered cubic companion: moving determinants or Schur obstructions")
 
 
+def check_both_bordered_rank_two_cubic():
+    profile = BOTH_BORDERED_RANK_TWO_CUBIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    X, Y = U[:2, 0], V[:2, 0]
+    P, Q = U[3:5, 3], V[3:5, 3]
+    A, B = U[3:5, 1:3], V[3:5, 1:3]
+    F, R, G, T = A[0, :], A[1, :], B[0, :], B[1, :]
+    N = V[2, 1:4]
+    k, ell = s.symbols("k ell")
+    assert W.todok() == {(0, 1): 1, (1, 2): 1, (2, 4): 1}
+
+    def put(entries, values):
+        return dict(zip(entries, values))
+
+    independent = {**put(X, (1, 0)), **put(Y, (0, 1))}
+    proportional = {**put(X, (1, 0)), **put(Y, (k, 0))}
+    zero_x = {**dict.fromkeys(X, 0), **put(Y, (1, 0))}
+    independent_tail = {**put(P, (1, 0)), **put(Q, (0, 1)), **dict.fromkeys(F, 0)}
+    proportional_tail = {**put(P, (1, 0)), **put(Q, (ell, 0)), **dict.fromkeys(F, 0)}
+    zero_p = {**dict.fromkeys(P, 0), **put(Q, (1, 0)), **dict.fromkeys(G, 0)}
+    assert_localized_implications(equations, {**independent, **independent_tail}, 1, [1])
+    assert_localized_implications(equations, {**independent, **zero_p}, 1, [1])
+    mixed = {**independent, **proportional_tail}
+    common = [ell, N[0], N[2], G[0], T[0]]
+    assert_localized_implications(equations, mixed, 1, common)
+    assert_localized_implications(equations, mixed, R[0], [G[1], T[1]])
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert tuple(bound for bound, _ in endomorphisms) == (1, 10, 14, 3)
+    for head, tail in product((proportional, zero_x),
+                              (independent_tail, proportional_tail, zero_p)):
+        matrix = s.Matrix(endomorphisms[-1][1]).xreplace({**head, **tail})
+        assert DomainMatrix.from_Matrix(matrix).rank() == 2
+
+    independent_fixed = {**mixed, **dict.fromkeys(common, 0), Q[0]: 0}
+    for extra, expected in (({G[1]: 0, T[1]: 0}, 12), ({R[0]: 0}, 13)):
+        matrix = s.Matrix(endomorphisms[2][1]).xreplace({**independent_fixed, **extra})
+        assert DomainMatrix.from_Matrix(matrix).rank() == expected
+    print("rank-two both-bordered cubic: every head and tail form violates the Schur condition")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -2686,3 +2727,4 @@ if __name__ == "__main__":
     check_rank_one_middle_final_cubic()
     check_both_bordered_cubic()
     check_both_bordered_companion_cubic()
+    check_both_bordered_rank_two_cubic()
