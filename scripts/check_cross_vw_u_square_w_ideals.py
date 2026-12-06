@@ -474,6 +474,52 @@ RECTANGULAR_RANK_ONE_TAIL = ((0, 1, 1, 1, 2), (1, 2, 2, 3, 3), (1, 4, 6, 5, 2, 0
 TWO_ROW_HEAD = ((0, 1, 1, 1, 2), (1, 1, 2, 3, 3), (1, 4, 5, 6, 2, 0))
 
 
+THREE_ROW_MIDDLE = ((0, 0, 1, 2, 2), (1, 2, 2, 2, 3), (1, 3, 6, 5, 3, 0))
+
+
+def check_three_row_middle():
+    source, target, ranks = THREE_ROW_MIDDLE
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases
+    n = s.Matrix(5, 5, s.symbols("n:25"))
+    r, t = n[:1, :2], n[:1, 2:3]
+    c, a, h = n[1:4, :2], n[1:4, 2:3], n[1:4, 3:]
+    b, l = n[4:, 2:3], n[4:, 3:]
+    z = s.zeros
+    expected = {
+        -2: -l,
+        -1: s.BlockMatrix([[z(1, 2), b, z(1, 2)], [h, -a, h], [z(1, 2), z(1), l]]).as_explicit(),
+        0: s.BlockMatrix([
+            [z(3, 1), -h, c, z(3, 1), h],
+            [t, z(1, 2), -r, t, z(1, 2)],
+            [-b, l, z(1, 2), z(1), z(1, 2)],
+            [z(3, 1), z(3, 2), z(3, 2), a, h],
+        ]).as_explicit(),
+        1: s.BlockMatrix([
+            [z(1, 2), -t, z(1, 2), t],
+            [-c, a, z(3, 2), z(3, 1)],
+            [z(1, 2), z(1), r, t],
+            [z(1, 2), z(1), z(1, 2), b],
+        ]).as_explicit(),
+        2: s.diag(r, c),
+    }
+    for degree, matrix in expected.items():
+        block = blocks[degree]
+        rows = sorted({row for row, _ in block})
+        cols = sorted({col for _, col in block})
+        assert s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows]) == matrix
+    u, v, w = s.symbols("u v w")
+    g, j = h[:, 0], h[:, 1]
+    pencil = s.BlockMatrix([
+        [u*s.Matrix([[1, 0]]), w*t, z(1, 2)],
+        [v*s.eye(3)[:, :2], u*a, w*h],
+        [z(1, 2), v*b, u*s.Matrix([[1, 0]])],
+    ]).as_explicit()
+    formula = -u*v*w*(u**2*(j[0]*a[2]-a[0]*j[2]) + v*w*(t[0]*j[2]+b[0]*(g[0]*j[2]-j[0]*g[2])))
+    assert s.expand(pencil.det(method="domain-ge")-formula) == 0
+    print("three-row middle: graded blocks and determinant verified")
+
+
 def check_rank_one_tail_five(profile=RANK_ONE_TAIL_FIVE):
     source, target, ranks = profile
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -697,7 +743,7 @@ def census():
                 continue
             if support is None:
                 counts["torus support deferred"] += 1
-            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD):
+            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -716,6 +762,7 @@ if __name__ == "__main__":
     check_rank_one_tail_five()
     check_rank_one_tail_five(RECTANGULAR_RANK_ONE_TAIL)
     check_rank_one_tail_five(TWO_ROW_HEAD)
+    check_three_row_middle()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -727,8 +774,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 55, "remaining second rigidity deferred": 38,
-        "geometric exclusion": 4,
-        "remaining layouts": 28, "remaining rank distributions": 55,
+        "remaining first rigidity deferred": 54, "remaining second rigidity deferred": 37,
+        "geometric exclusion": 5,
+        "remaining layouts": 27, "remaining rank distributions": 54,
     }, counts
     print(dict(counts), flush=True)
