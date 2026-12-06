@@ -3489,6 +3489,104 @@ def check_quartic_rank_two_quotient_companion():
     print("quartic companion: all remaining endpoint ranks excluded by moving determinants")
 
 
+def check_quartic_rank_two_quotient_final():
+    x, y = (0, 0, 0, 1, 1), (1, 1, 1, 1, 2)
+    ranks = (1, 7, 7, 3)
+    blocks, _, (U, V, _), W, _, equations = chart((x, y, (2,), ranks))
+    A, B = U[2:4, :3], V[2:4, :3]
+    p, q, r, z = U[0, 2], U[1, 2], V[0, 2], V[1, 2]
+    ell = s.Symbol("ell")
+    tail = (*U[4, 3:5], *V[4, 3:5])
+    first_full = {**dict(zip(A, (1, 0, 0, 0, 1, 0))), **dict.fromkeys(B[:, 2], 0)}
+    second_full = {**dict(zip(B, (1, 0, 0, 0, 1, 0))), **dict.fromkeys(A[:, 2], 0)}
+    both_small = dict(zip((*A, *B), (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0)))
+    p_one = {p: 1, q: 0}
+    r_one = {p: 0, r: 1, z: 0}
+
+    def ideal(sub, invert=1):
+        polys = [s.expand(eq.xreplace(sub)) for eq in equations]
+        if invert != 1:
+            polys.append(s.Symbol("witness")*invert-1)
+        variables = sorted(set().union(*(eq.free_symbols for eq in polys)), key=str)
+        return s.groebner(polys, *variables, order="grevlex")
+
+    def require(sub, facts, invert=1):
+        basis = ideal(sub, invert)
+        assert all(basis.reduce(fact)[1] == 0 for fact in facts)
+
+    def family(sub, relations=(), expected=None):
+        polys = [s.expand(eq.xreplace(sub)) for eq in equations]
+        if relations:
+            variables = sorted(set().union(*(eq.free_symbols for eq in [*polys, *relations])), key=str)
+            basis = s.groebner(relations, *variables, order="grevlex")
+            assert all(basis.reduce(eq)[1] == 0 for eq in polys)
+        else:
+            assert not any(polys)
+        if expected is not None:
+            generic = tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                            for block in blocks)
+            if expected == 0:
+                assert any(actual < required for actual, required in zip(generic, ranks))
+            else:
+                assert generic == ranks
+                assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == expected
+
+
+    for tail_values in ((1, 0, ell, 0), (0, 0, 1, 0)):
+        tail_form = dict(zip(tail, tail_values))
+        base = {**first_full, **tail_form}
+        match = dict(zip(V[1, :2], U[1, :2]*B[:, :2]))
+        facts = [key-value for key, value in match.items()]
+        if tail_values[0]:
+            assert ideal({**base, **r_one}).exprs == [1]
+            require({**base, **p_one}, [ell, r, z, *facts])
+            family({**base, **p_one, tail[2]: 0, r: 0, z: 0, **match})
+        else:
+            assert ideal({**base, **p_one}).exprs == [1]
+            require({**base, **r_one}, [q, *facts])
+            family({**base, **r_one, q: 0, **match})
+
+        base = {**second_full, **tail_form}
+        M = A[:, :2]
+        match = dict(zip(U[1, :2], V[1, :2]*M))
+        facts = [key-value for key, value in match.items()]
+        delta = M.det()
+        if tail_values[0]:
+            assert ideal({**base, **r_one}).exprs == [1]
+            require({**base, **p_one}, [r-ell])
+            require({**base, **p_one}, [delta], r)
+            for entry in M:
+                require({**base, **p_one}, [z, *facts], r*entry)
+            family({**base, **p_one, r: ell, z: 0, **match}, [delta])
+            family({**base, **p_one, r: ell, **dict.fromkeys(M, 0)})
+            at_zero = {**base, **p_one, tail[2]: 0, r: 0}
+            require(at_zero, [z, *facts], delta)
+            family({**at_zero, z: 0, **match})
+            family(at_zero, [delta])
+        else:
+            assert all(r not in f.free_symbols for f in ideal({**base, **p_one}).exprs)
+            stacked = U[0, :2].col_join(M)
+            minors = [stacked[list(pair), :].det() for pair in combinations(range(3), 2)]
+            for minor in minors:
+                require({**base, **r_one}, [q, *facts], minor)
+            family({**base, **r_one}, minors)
+            family({**base, **r_one, q: 0, **match})
+
+        base = {**both_small, **tail_form}
+        if tail_values[0]:
+            assert ideal({**base, **r_one}).exprs == [1]
+            require({**base, **p_one}, [r-ell])
+            require({**base, **p_one}, [U[1, 1], V[1, 0], z], r)
+            family({**base, **p_one, r: ell, U[1, 1]: 0, V[1, 0]: 0, z: 0})
+            family({**base, **p_one, tail[2]: 0, r: 0}, expected=21)
+        else:
+            assert all(r not in f.free_symbols for f in ideal({**base, **p_one}).exprs)
+            require({**base, **r_one}, [U[1, 1], q, V[1, 0]], U[0, 1])
+            family({**base, **r_one, U[0, 1]: 0}, expected=19)
+            family({**base, **r_one, U[1, 1]: 0, q: 0, V[1, 0]: 0}, expected=0)
+    print("quartic common-kernel final stratum: moving determinants or differential obstructions")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3548,3 +3646,4 @@ if __name__ == "__main__":
     check_last_cubic_final_stratum()
     check_quartic_rank_two_quotient_rows()
     check_quartic_rank_two_quotient_companion()
+    check_quartic_rank_two_quotient_final()
