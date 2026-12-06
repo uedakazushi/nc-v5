@@ -16455,3 +16455,85 @@ $M\subseteq P(K)$ を起点とする巡回部分空間は $K$ に含まれるの
 純粋な三つの $b$ 方向が従属して剛性に反する。
 従ってこのとき $M$ 自身が $P$ 不変直線である。
 \end{proof}
+
+\begin{corollary}[貼合せ型 $(vw,uw(w-u))$ の非零行列式枝の全排除]
+\label{cor:cross-product-distinct-roots-excluded}
+貼合せ型 $(vw,uw(w-u))$ は非零行列式の rigid Schur completion を持たない。
+\end{corollary}
+\begin{proof}
+系~\ref{cor:cross-product-distinct-roots-rank-three-all-excluded} と
+系~\ref{cor:cross-product-distinct-roots-rank-two-invariant-excluded} により，
+$\operatorname{rank}B=2$、$\operatorname{rank}(BP)=1$ で核非不変な場合だけが残る。
+命題~\ref{prop:cross-product-distinct-roots-rank-two-noninvariant-primary} の記号を用いる。
+従って $B$ の核 $E$ は三次元，$Bw=c+h$、$Bh=(1/s)h$ であり，
+$V=E\oplus\langle w,h\rangle$、$0\ne c\in E$ である。
+$M=P(\operatorname{im}B)=\langle m_0\rangle$ と置くと
+$M$ は $\operatorname{im}B$ と交わらず，$P(U)\subseteq E$ かつ $U\subseteq K$ である。
+ここで $U=\operatorname{im}B$、$K=\ker(BP)$ である。
+従って $F=E\cap K=\langle c,m_0\rangle$ である。
+$Pc=\alpha m_0$、$Ph=\beta m_0$ と書け，$\alpha,\beta$ の少なくとも一方は非零である。
+また前命題の巡回部分空間の制約により
+$Pm_0=\gamma c+\rho m_0$ で，$F$ は $P$ 不変である。
+
+$W_0=E+\langle w\rangle$ と置くと $P(V)\subseteq W_0$ であり，
+$J=\operatorname{im}[P,B]=\langle c+h,m_0\rangle$、
+$B(I-sB)=c\,\omega$ である。ただし $\omega$ は $w$ 成分を取る線型形式である。
+$g(X)=1+\ell X+mX^2=(1-tX)(1-(t+1)X)$ と書く。
+圧縮接合は
+\[
+ g(P)P x\equiv \omega(x)c\pmod M\qquad(x\in K)
+\]
+と同値である。これは $J\cap W_0=M$ による。
+$x=c,h$ での評価から $g(P)m_0\in M$ となる。
+
+$\varphi=\omega P$ と置く。$P(E)\nsubseteq E$ により $z\in E$ を
+$\varphi(z)=1$ となるように取る。
+$\varphi(w)=\sigma$、$k=w-\sigma z$ と置くと，
+$K=F\oplus\langle h,k\rangle$ である。
+$W_0/F$ 上の $P$ を基底 $(z,w)$ で
+$A_0=\left(\begin{smallmatrix}p&q\\1&\sigma\end{smallmatrix}\right)$ と書き，
+$Pk$ の $z$ 成分を $\theta=q-\sigma p$ とする。
+$\theta=0$ なら $P(K)\subseteq F$ であり，三つの純粋な $b$ 方向は
+二次元の $P$ 不変空間 $F$ 上の二次以下の多項式を介するため従属し，矛盾する。
+従って $\theta\ne0$ である。
+$k$ の接合を $W_0/F$ に射影すると $\theta g(A_0)z=0$ となる。
+$z$ は $A_0$ の巡回ベクトルなので $g(A_0)=0$ であり，
+\[
+ m\ne0,\qquad p+\sigma=-\ell/m,\qquad
+ \det A_0=1/m,\qquad \theta=-1/m
+\]
+を得る。
+
+$W_0$ の分解 $F\oplus\langle z,w\rangle$ に関して
+$P|_F=F_0=\left(\begin{smallmatrix}0&\gamma\\\alpha&\rho\end{smallmatrix}\right)$ と書き，
+$Pz,Pw$ の $F$ 成分をそれぞれ $d_z,d_w$ とする。
+$u_F=d_w-\sigma d_z$ と置く。
+$g(A_0)=0$ により $g(P)k\in F$ であり，
+その値は
+\[
+ g(P)k=\ell u_F+mF_0u_F-d_z
+\]
+である。これは $A_0 k=\theta z$ を用いた block 計算である。
+もし $\gamma=0$ なら $P(F)\subseteq M$ であり，
+$g(P)Pk=P g(P)k$ は $M$ に入って $k$ の接合条件に反する。
+従って $\gamma\ne0$ である。
+$g(P)m_0\in M$ の $c$ 成分から $\ell+m\rho=0$ を得る。
+Cayley--Hamilton により $F_0^2-\rho F_0=\alpha\gamma I$ であり，
+\[
+ g(P)Pk=m\alpha\gamma u_F-F_0d_z .
+\]
+従って残る接合条件は
+\[
+ \gamma\bigl(m\alpha(u_F)_c-(d_z)_{m_0}\bigr)=1
+\]
+である。ここで下付き添字は $F$ の基底成分を表す。
+
+そこで $\alpha$ を動かしながら $(d_z)_{m_0}$ だけを調整して
+この等式を保つ。$(u_F)_c$ とそれ以外の係数は固定する。
+この変形は $K,L,J$、積階数一，交換子階数二を保ち，
+$c,m_0,h,k$ の四本についての圧縮接合も保つ。
+$B$ を固定し $Q=I-tP-sB$ とすれば正規化点も固定される。
+一方 $\operatorname{tr}(P^2)=\rho^2+2\alpha\gamma+\operatorname{tr}(A_0^2)$ は
+$\gamma\ne0$ により一次で変化する。
+従って第二方向の剛性に反し，残余は全排除される。
+\end{proof}
