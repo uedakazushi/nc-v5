@@ -1635,6 +1635,63 @@ def check_gap_high_target():
     print("gap high target:", ranks)
 
 
+GAP_DOUBLE_LAST_SOURCE = ((0, 1, 2, 3, 3), (1, 2, 3, 3, 5), (0, 1, 3, 5, 4, 3, 2, 0))
+
+
+def check_gap_double_last_source():
+    source, target, profile = GAP_DOUBLE_LAST_SOURCE
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert profile in cases
+    a, b, c, f, j, k, l, m, r, t, x = s.symbols("a b c f j k l m r t x")
+    n = s.Matrix(5, 5, s.symbols("n:25"))
+    normal = {n[i]: value for i, value in {
+        (0, 0): 1, (0, 1): x, (1, 0): 1, (1, 1): r, (1, 2): t,
+        (2, 1): b, (3, 1): c, (2, 2): a, (3, 2): f, (2, 3): j, (3, 3): k,
+        (2, 4): l, (3, 4): m, (4, 3): 0, (4, 4): 1,
+    }.items()}
+    matrices = {}
+    for degree in (-1, 0, 1):
+        block = blocks[degree]
+        rows = sorted({row for row, _ in block})
+        cols = sorted({col for _, col in block})
+        matrices[degree] = s.Matrix([
+            [block.get((row, col), 0) for col in cols] for row in rows
+        ]).xreplace(normal)
+    x_minor, y_minor, z_minor = a*k-f*j, b*k-c*j, j*m-k*l
+    for matrix, size, expected in (
+        (matrices[-1], 6, (r*x_minor*z_minor, t*x_minor*y_minor, t*x_minor*z_minor)),
+        (matrices[0], 5, (t*(r-x)*(a*c-b*f),)),
+        (matrices[1], 4, (x*b, x*c)),
+    ):
+        minors = {
+            sign * s.expand(matrix.extract(rows, cols).det())
+            for rows in combinations(range(matrix.rows), size)
+            for cols in combinations(range(matrix.cols), size)
+            for sign in (-1, 1)
+        }
+        assert all(s.expand(value) in minors for value in expected)
+    assert matrices[0].subs({r: 0, t: 0, b: 0, c: 0}).rank() == 3
+
+    ranks = []
+    for a_col, b_col, j_col, k_col, r_entry, s_entry, t_entry in (
+        ((0, 0), (b, c), (1, 0), (0, 1), r, 0, t),
+        ((a, 0), (b, c), (1, 0), (0, 1), 0, 0, t),
+        ((1, 0), (0, 0), (0, 1), (0, m), r, x, t),
+        ((1, 0), (0, c), (0, 1), (0, m), r, r, t),
+        ((1, 0), (b, c), (0, 1), (0, m), r, x, 0),
+    ):
+        u = s.diag(1, r_entry, 0, 0, 0)
+        u[2:4, 2] = s.Matrix(a_col)
+        v = s.SparseMatrix(5, 5, {(1, 0): 1, (2, 1): b_col[0], (3, 1): b_col[1], (4, 4): 1})
+        w = s.SparseMatrix(5, 5, {
+            (0, 1): s_entry, (1, 2): t_entry, (2, 3): j_col[0], (3, 3): j_col[1],
+            (2, 4): k_col[0], (3, 4): k_col[1],
+        })
+        ranks.append(net_schur_rank((u, v, w)))
+    assert ranks == [47, 47, 47, 48, 48], ranks
+    print("gap double last source:", ranks)
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1941,7 +1998,7 @@ def census():
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
-                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL, ISOLATED_LOW_ROW, DOUBLED_LOW_MIDDLE, DOUBLED_LOW_SOURCE, DOUBLED_LOW_TARGET, DOUBLED_UPPER_TARGETS, DOUBLED_END_TARGETS, GAP_LOW_SOURCE, GAP_DOUBLED_SOURCE_FOUR, GAP_DOUBLED_SOURCE_FIVE, GAP_HIGH_TARGET):
+                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL, ISOLATED_LOW_ROW, DOUBLED_LOW_MIDDLE, DOUBLED_LOW_SOURCE, DOUBLED_LOW_TARGET, DOUBLED_UPPER_TARGETS, DOUBLED_END_TARGETS, GAP_LOW_SOURCE, GAP_DOUBLED_SOURCE_FOUR, GAP_DOUBLED_SOURCE_FIVE, GAP_HIGH_TARGET, GAP_DOUBLE_LAST_SOURCE):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1989,6 +2046,7 @@ if __name__ == "__main__":
     check_gap_low_source()
     check_gap_doubled_source()
     check_gap_high_target()
+    check_gap_double_last_source()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -2000,8 +2058,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 17, "remaining second rigidity deferred": 11,
-        "geometric exclusion": 42,
-        "remaining layouts": 7, "remaining rank distributions": 17,
+        "remaining first rigidity deferred": 16, "remaining second rigidity deferred": 11,
+        "geometric exclusion": 43,
+        "remaining layouts": 6, "remaining rank distributions": 16,
     }, counts
     print(dict(counts), flush=True)
