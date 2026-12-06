@@ -51,6 +51,7 @@ PROPORTIONAL_COMPANION_PROFILE = (*PROPORTIONAL_QUARTIC_PROFILE[:3], (0, 3, 5, 6
 RANK_ONE_PENCIL_QUARTIC_PROFILE = ((0, 1, 1, 2, 2), (1, 2, 2, 2, 3), (1, 2), (1, 6, 8, 3, 0))
 RANK_ONE_COMPANION_PROFILE = (*RANK_ONE_PENCIL_QUARTIC_PROFILE[:3], (1, 7, 7, 3, 0))
 TAIL_NORMAL_FORM_QUARTIC_PROFILE = (*RANK_ONE_PENCIL_QUARTIC_PROFILE[:3], (1, 6, 7, 4, 0))
+ZERO_COLUMN_QUARTIC_PROFILE = (*RANK_ONE_PENCIL_QUARTIC_PROFILE[:3], (1, 7, 7, 2, 1))
 
 
 def extension_positions(source, target, degrees, arrows):
@@ -1517,7 +1518,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             *REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
                             PROPORTIONAL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE,
                             RANK_ONE_PENCIL_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE,
-                            TAIL_NORMAL_FORM_QUARTIC_PROFILE,
+                            TAIL_NORMAL_FORM_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE,
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1654,7 +1655,7 @@ def main():
             "factor localization extension support": 6,
             "factor localization first rigidity": 2,
             "first direction open conditions": 10,
-            "geometric component exclusion": 13,
+            "geometric component exclusion": 14,
             "graded Schur support blocks": 4,
             "incidence support": 85,
             "joint differential open conditions": 3,
@@ -1666,7 +1667,7 @@ def main():
             "lower rank": 2,
             "reduced extension support": 15,
             "second pairings": 1,
-            "second pairings deferred": 4,
+            "second pairings deferred": 3,
             "second support": 14,
         }, {1: 2, 2: 14, 3: 9}, 15, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {

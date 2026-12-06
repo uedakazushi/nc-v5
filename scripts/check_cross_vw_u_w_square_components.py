@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -1269,6 +1269,39 @@ def check_tail_normal_form_quartic():
     print("quartic tail normal forms: moving cases, Schur obstructions and differential ranks 20 and 22 verified")
 
 
+def check_zero_column_quartic():
+    profile = ZERO_COLUMN_QUARTIC_PROFILE
+    _, compressed, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[0, 0], V[0, 0]
+    A, B = U[4, 3:5], V[4, 3:5]
+    X, Y = U[1:4, 1:3], V[1:4, 1:3]
+    assert dense(compressed[-1][0]) == s.Matrix([[b]])
+    assert compressed[-1][1] == 1
+    necessary = {A.col_join(B).det(), *(b*z for z in Y[:, 1]), *(a*a*z for z in Y[:, 0])}
+    assert set(map(s.expand, necessary)) <= equations | {-poly for poly in equations}
+
+    reduced = {poly.xreplace(dict.fromkeys(Y, 0)) for poly in equations}
+    assert all(a not in s.sympify(poly).free_symbols for poly in reduced)
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    first_row = (u*A+v*B)*X[:2, :]
+    expected = w*u**2*(a*u+b*v)*s.Matrix.vstack(first_row, X[2, :]).det()
+    assert s.expand(determinant.xreplace(dict.fromkeys(Y, 0))-expected) == 0
+
+    assert W.todok() == {(0, 1): 1, (1, 3): 1, (2, 4): 1}
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert tuple(bound for bound, _ in endomorphisms) == (3, 10, 11, 4)
+    k = s.Symbol("k")
+    moving = {a: 0, b: 1, **dict.fromkeys(Y[:, 1], 0), **dict(zip([*A, *B], (1, 0, k, 0)))}
+    assert all(len(s.Poly(poly.xreplace(moving), k).monoms()) <= 1 for poly in equations)
+    for tail, expected in (((0, 0, 1, 0), (2, 10, 11, 4)), ((1, 0, 0, 0), (3, 9, 11, 4))):
+        sub = {a: 0, b: 1, **dict.fromkeys(Y[:, 1], 0), **dict(zip([*A, *B], tail))}
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert ranks == expected, (ranks, expected)
+    print("zero-column quartic: moving linear head factor or failure of the Schur condition")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -1290,3 +1323,4 @@ if __name__ == "__main__":
     check_rank_one_pencil_quartic()
     check_rank_one_companion()
     check_tail_normal_form_quartic()
+    check_zero_column_quartic()
