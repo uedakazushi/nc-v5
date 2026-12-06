@@ -4223,6 +4223,25 @@ def check_quartic_proportional_tail_open():
     print("quartic proportional tail: normalized blocks and determinant verified")
 
 
+def check_quartic_proportional_tail_rank_two():
+    x, y = (0, 0, 1, 2, 2), (1, 1, 2, 2, 3)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (1, 2), (1, 6, 6, 4, 1)))
+    alpha, beta, p, q, e, f = s.symbols("alpha beta p q e f")
+    normal = {
+        **dict(zip(U[:2, :2], [alpha, 0, 1, 0])),
+        **dict(zip(V[:2, :2], [0, beta, 0, 1])),
+        **dict(zip(U[2:4, 2], [p, q])),
+        **dict(zip(V[2:4, 2], [p, q])),
+        **dict(zip(U[4, 3:5], [e, f])),
+        **dict.fromkeys(V[4, 3:5], 0),
+    }
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=-2)
+    equations = s.Matrix(rows).xreplace(normal)
+    assert bound == equations.cols == 6
+    assert DomainMatrix.from_Matrix(equations).rank() == 5
+    print("quartic proportional tail rank two: boundary has a nonzero weight -2 endomorphism")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4294,3 +4313,4 @@ if __name__ == "__main__":
     check_quartic_bordered_rank_one_terminal()
     check_quartic_two_linear_tail()
     check_quartic_proportional_tail_open()
+    check_quartic_proportional_tail_rank_two()
