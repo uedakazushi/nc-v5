@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.428。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.429。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.429 の系 `cor:cross-coupled-distinct-roots-mixed-excluded` と命題 `prop:cross-coupled-distinct-roots-bottom-product` は手計算で再現する。長さ三の鎖の底のベクトルを $P$ で逆像に持ち上げて接合条件と加法持上げを比較し、零枝では交換子の像と積の像を比較する。
 
 v0.428 の系 `cor:cross-coupled-distinct-roots-product-kernel` は手計算で再現する。左固有汎関数の式で共通核直線を得て、接合条件と階数一の共通自己準同型の排除から像を決める。
 

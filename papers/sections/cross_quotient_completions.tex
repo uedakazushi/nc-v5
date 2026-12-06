@@ -12909,3 +12909,48 @@ $B^2x=B^2Qx\in PQ(Q-P)x+\operatorname{im}[P,B]$ である。
 $W=\ker e_2^{\mathsf t}$ となる。これで核と像が決まり，
 $e_1\in W\cap\ker P$ から零固有値の Jordan 鎖の主張も従う。
 \end{proof}
+
+\begin{corollary}[型 $(3,1,1)$ の $B^2P$ 非零枝の排除]
+\label{cor:cross-coupled-distinct-roots-mixed-excluded}
+型 $(3,1,1)$ の非零行列式枝では $B^2P=0$ である。
+\end{corollary}
+\begin{proof}
+$B^2P\ne0$ と仮定して命題~\ref{prop:cross-coupled-distinct-roots-product-line}
+と系~\ref{cor:cross-coupled-distinct-roots-product-kernel} の基底を用いる。
+$e_1\in\operatorname{im}P$ なので $Px=e_1$ となる $x$ が存在し，
+$x\in\ker(BP)$ である。$Pe_1=0$ により $PQ(Q-P)x=e_1$ であり，
+$B^2Qx=B^2x=x_3 e_1$ である。
+圧縮接合写像が零であることから $(1-x_3)e_1\in\operatorname{im}[P,B]$ を得る。
+もし $e_1$ が交換子の像に入れば，$B^2Q$ の像もそこに入り
+純粋な $a_0$ 方向の接合微分が零となる。従って $x_3=1$ である。
+
+一方 $[S,P]x=BPx=0$ と $Se_1=se_1$ により
+$(S-sI)x\in\ker P=\langle e_1\rangle$ である。
+命題~\ref{prop:cross-coupled-distinct-roots-product-line} の証明では
+$(S-sI)e_2=2e_1$、$(S-sI)e_3=e_2+ue_1+f$（$f\in F$）であった。
+また $S$ は $\ker B=\langle e_1\rangle\oplus F$ を保つ。
+従って $(S-sI)x$ の第二成分は $x_3=1$ であり，矛盾する。
+\end{proof}
+
+\begin{proposition}[型 $(3,1,1)$ の残る積の形]
+\label{prop:cross-coupled-distinct-roots-bottom-product}
+型 $(3,1,1)$ の非零行列式枝で $Be_3=e_2$、$Be_2=e_1$ と取ると，
+$BP=e_1q$、$q=q_2e_2^{\mathsf t}+q_3e_3^{\mathsf t}$、$q_2\ne0$ であり，
+$\operatorname{rank}(PB)=2$ である。
+この基底上，$Se_1=se_1$、$Se_2=se_2+e_1$ である。
+\end{proposition}
+\begin{proof}
+前系により $B^2P=0$ なので，$BP$ の像は $\langle e_1\rangle$ である。
+第一方向の剛性により $e_1$ は $C=[P,B]$ の像に入らない。
+$PB$ が消す $\langle e_1,e_4,e_5\rangle$ 上では $C=-e_1q$ だから，
+そこでは $q$ が零である。もし $q_2=0$ なら
+$B^2$ は $\ker(BP)$ を消して純粋な $a_0$ 方向の剛性に反する。
+$\operatorname{rank}(PB)\le1$ なら，$\operatorname{rank}C=2$ から
+$\operatorname{im}C=\operatorname{im}(PB)+\langle e_1\rangle$ となり矛盾する。
+従って $\operatorname{rank}(PB)=2$ である。
+
+$[S,BP]=2B^2P=0$ と $Se_1=se_1$ から $qS=sq$ である。
+$Se_2=se_2+re_1$ と書くと $[S,B]=B^2$ より
+$Se_3=se_3+(r-1)e_2+ue_1+f$（$f\in F$）である。
+これに $q$ を評価すると $(r-1)q_2=0$ であり，$r=1$ を得る。
+\end{proof}
