@@ -1184,6 +1184,41 @@ def check_staircase_independent_top():
     print("staircase: compressed blocks and six fixed Schur rank bounds verified")
 
 
+GAP_SPLIT_TAIL = ((0, 2, 2, 3, 4), (2, 3, 3, 4, 4), (0, 2, 5, 4, 5, 1, 1))
+
+
+def check_gap_split_tail():
+    source, target, ranks = GAP_SPLIT_TAIL
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases
+    n = s.Matrix(5, 5, s.symbols("n:25"))
+    t, q, b, c = n[:1, 1:3], n[1:3, 3:4], n[3:4, 1:3], n[4:, 1:3]
+    normal = dict(zip(
+        (n[i] for i in ((1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 3), (3, 4), (4, 4))),
+        (1, 0, 0, 1, 1, 0, 0, 1),
+    ))
+    for degree, pivots, residual in (
+        (-2, ((4, 5, 1), (4, 5, 1)), s.BlockMatrix([
+            [s.zeros(1), b], [q, -s.eye(2)],
+        ]).as_explicit()),
+        (-1, ((3, 5, 6), (2, 3, 4)), s.BlockMatrix([
+            [-q*b, q], [t, -t*q], [-c, s.zeros(1)],
+        ]).as_explicit()),
+    ):
+        block = blocks[degree]
+        rows = sorted({row for row, _ in block})
+        cols = sorted({col for _, col in block})
+        matrix = s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows]).xreplace(normal)
+        pivot_rows, pivot_cols = pivots
+        keep_rows = [i for i in range(matrix.rows) if i not in pivot_rows]
+        keep_cols = [i for i in range(matrix.cols) if i not in pivot_cols]
+        assert residual == matrix.extract(keep_rows, keep_cols) - (
+            matrix.extract(keep_rows, pivot_cols) * matrix.extract(pivot_rows, pivot_cols).inv()
+            * matrix.extract(pivot_rows, keep_cols)
+        )
+    print("gap with split tail: both negative-degree compressions verified")
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1490,7 +1525,7 @@ def census():
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
-                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS):
+                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1529,6 +1564,7 @@ if __name__ == "__main__":
     check_rectangular_staircase_six()
     check_rectangular_staircase_final()
     check_three_top_rows()
+    check_gap_split_tail()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -1540,8 +1576,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 28, "remaining second rigidity deferred": 15,
-        "geometric exclusion": 31,
-        "remaining layouts": 17, "remaining rank distributions": 28,
+        "remaining first rigidity deferred": 27, "remaining second rigidity deferred": 14,
+        "geometric exclusion": 32,
+        "remaining layouts": 16, "remaining rank distributions": 27,
     }, counts
     print(dict(counts), flush=True)

@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.396。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.397。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.397 の命題 `prop:cross-vw-u-square-w-gap-split-tail` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_gap_split_tail; check_gap_split_tail()'`
+で次数マイナス二・マイナス一の圧縮式を検算する。
 
 v0.396 の命題 `prop:cross-vw-u-square-w-three-top-rows` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_three_top_rows; check_three_top_rows()'`
