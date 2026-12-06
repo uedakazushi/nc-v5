@@ -462,6 +462,48 @@ def exact_torus_point(positions, values, source, target, first):
     return second_rigidity_rank(coefficients, swapped) == 26
 
 
+TWO_DIMENSIONAL_ENDS = ((0, 0, 1, 2, 2), (1, 2, 2, 3, 3), (2, 4, 6, 4, 2, 0))
+
+
+def check_two_dimensional_ends():
+    source, target, ranks = TWO_DIMENSIONAL_ENDS
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases
+    r, q, t, C, D, a, h, i, E, F, b, J, K, c, M, N, P, Q, R = (
+        s.symbols("n0 n1 n2 n5 n6 n7 n8 n9 n10 n11 n12 n13 n14 n17 n18 n19 n22 n23 n24")
+    )
+    expected = (
+        [[-M, -N], [-Q, -R]],
+        [[0, 0, c, 0, 0], [0, 0, P, 0, 0], [h, i, -a, h, i],
+         [J, K, -b, J, K], [0, 0, 0, M, N], [0, 0, 0, Q, R]],
+        [[0, -h, -i, C, D, 0, h, i], [0, -J, -K, E, F, 0, J, K],
+         [t, 0, 0, -r, -q, t, 0, 0], [-c, M, N, 0, 0, 0, 0, 0],
+         [-P, Q, R, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, a, h, i], [0, 0, 0, 0, 0, b, J, K]],
+        [[0, 0, -t, 0, 0, t], [-C, -D, a, 0, 0, 0], [-E, -F, b, 0, 0, 0],
+         [0, 0, 0, r, q, t], [0, 0, 0, 0, 0, c], [0, 0, 0, 0, 0, P]],
+        [[r, q, 0, 0], [0, 0, C, D], [0, 0, E, F]],
+        [],
+    )
+    for block, rows in zip(blocks.values(), expected):
+        row_indices = sorted({row for row, _ in block})
+        col_indices = sorted({col for _, col in block})
+        assert s.Matrix([[block.get((row, col), 0) for col in col_indices]
+                         for row in row_indices]) == s.Matrix(rows)
+
+    k, t, b, c = s.symbols("k t b c")
+    fixed = (
+        ((0, 1), (1, k), (0, 0), 1, 44),
+        ((0, 1), (1, 0), (b, c), t, 45),
+        ((1, 1), (0, 1), (0, 1), t, 47),
+    )
+    for a, h, b, t, rank in fixed:
+        u = s.SparseMatrix(5, 5, {(0, 0): 1, (1, 2): a[0], (2, 2): a[1], (3, 3): 1, (4, 4): 1})
+        v = s.SparseMatrix(5, 5, {(1, 1): 1, (3, 2): b[0], (4, 2): b[1]})
+        w = s.SparseMatrix(5, 5, {(0, 2): t, (1, 3): h[0], (2, 3): h[1]})
+        assert net_schur_rank((u, v, w)) == rank
+    print("two-dimensional ends: graded blocks and Schur rank bounds 44, 45, 47 verified")
+
+
 def census():
     first = first_coefficients()
     counts = Counter()
@@ -609,6 +651,9 @@ def census():
                 continue
             if support is None:
                 counts["torus support deferred"] += 1
+            if (source, target, ranks) == TWO_DIMENSIONAL_ENDS:
+                counts["geometric exclusion"] += 1
+                continue
             if first_result is None:
                 counts["remaining first rigidity deferred"] += 1
             if result is None:
@@ -621,6 +666,7 @@ def census():
 
 
 if __name__ == "__main__":
+    check_two_dimensional_ends()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -632,7 +678,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 59, "remaining second rigidity deferred": 42,
-        "remaining layouts": 32, "remaining rank distributions": 59,
+        "remaining first rigidity deferred": 58, "remaining second rigidity deferred": 41,
+        "geometric exclusion": 1,
+        "remaining layouts": 31, "remaining rank distributions": 58,
     }, counts
     print(dict(counts), flush=True)

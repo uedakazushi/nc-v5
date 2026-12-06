@@ -9585,3 +9585,83 @@ $c,q$ は独立となる。従って $b=0$ であり、$Y$ を $X$ の方向に
 非零行列式枝では上の全排除により第二方向の剛性が成立しない。
 特異第二 net は系 \ref{cor:linear-kernel-partner-nonsingular} により排除される。
 \end{proof}
+
+\subsection{\texorpdfstring{$(vw,u^2w)$}{(vw,u2w)} 型の残余階数層}
+
+\begin{proposition}[両端に二次元重み空間を持つ階数層]
+\label{prop:cross-vw-u-square-w-two-dimensional-ends}
+$(vw,u^2w)$ 型の第二 net の重みが
+$(0,0,1,2,2)\to(1,2,2,3,3)$、次数 $-2$ から $3$ の
+接合階数が $(2,4,6,4,2,0)$ である層に rigid Schur completion はない。
+\end{proposition}
+\begin{proof}
+重み順に第二行列束を
+\[
+ \begin{pmatrix}
+ ur&wt&0\\ vC&ua&wH\\ 0&vb&uL
+ \end{pmatrix}
+\]
+と書く。列幅は $2,1,2$、行高は $1,2,2$ である。
+$-2$ ブロックから $L$ は可逆なので $L=I$ としてよい。
+$2$ ブロックから $\operatorname{rank}r+\operatorname{rank}C=2$ である。
+$-1$ ブロックで末尾二列の $L$ を消すと、残余の階数二は
+\[
+ \operatorname{rank}\begin{pmatrix}0&b\\H&-a\end{pmatrix}=2
+\]
+と同値である。特に $b\ne0$ なら $\operatorname{rank}H=1$、
+$b=0$ なら $\operatorname{rank}(a\mid H)=2$ である。
+
+$r=0$ なら $C$ は可逆であり、非零行列式から $t\ne0$ である。
+$0$ ブロックで中段の $C$、下段の $L$ を消すと、
+$t$ が残る一行と、互いに列が分離した $(a\mid H)$ の二行が残る。
+従って階数六から $\operatorname{rank}(a\mid H)=1$ となる。
+$-1$ ブロックの条件と合わせて $H$ は階数一で、
+$a$ はその像に含まれる。中段出側の $\operatorname{im}H$ の補直線と
+その $C$ による逆像は $v$ 一本の直和因子を与える。
+
+$r\ne0$ なら $C$ は階数一である。$r$ が $C$ の行空間に入ると
+行列束は共通右核を持つため、$r=(1,0)$、
+$C=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ と正規化できる。
+$0$ ブロックで $L,C,r$ の四つのピボットを消すと、残余は
+\[
+ \begin{pmatrix}
+ -(Hb)_2&0&H_{2,*}\\
+ 0&a&H
+ \end{pmatrix}
+\]
+となり、その階数は二である。$1$ ブロックの階数四は、
+$b=0$ または $t=0$ のとき $a_2\ne0$ を要求し、
+$b=0$ ならさらに $t\ne0$ を要求する。
+実際、$1$ ブロックの先頭行は第3・6列で $(-t,t)$、
+次の二行は第1～3列の $(-C\mid a)$、最後の三行は
+末尾三列の $(r\mid t)$ と第6列の $b$ である。
+行列式は符号を除き $u^2v\,(u^2a_2-vw(Hb)_2)$ である。
+
+$b=0$ なら $\operatorname{rank}(a\mid H)=2$ である。
+$H$ が可逆なら $0$ ブロックの残余の先頭行が末尾二行に入らない
+（$a_2\ne0$）ので、$H$ は階数一である。
+$a$ と $H$ の像は独立である。$a=(0,1)^{\mathsf t}$、
+$H=(1,k)^{\mathsf t}(1,0)$、$t=1$ とできる。
+
+$b\ne0$ なら $H=zh$ と階数一に分解する。
+$a$ が $z$ に比例する場合は $a=\alpha z$ と書く。
+行列式から $z_2\ne0$ である。$\alpha$ と $hb$ を独立に動かすと
+行列式の射影類が動く。実際、$0$ ブロックの残余は
+$\operatorname{rank}(a\mid H)=1$ のもとで高々二で、
+階数二は開条件である。$1$ ブロックの階数四も、
+$t$ の零・非零を固定して $a,b$ を動かす範囲では開条件であり、
+残るブロックの階数は変わらない。
+
+$a,z$ が独立なら $0$ ブロックから $z_2hb=0$ である。
+$z_2=0$ のときは $a_2\ne0$ で、
+$a=(0,1)^{\mathsf t}$、$H=(1,0)^{\mathsf t}(1,0)$ とし、
+$b,t$ を任意のまま残せる。$z_2\ne0$ のときは $hb=0$ で、
+非零行列式から $a_2\ne0$。$z$ と $\operatorname{im}C$ を基底に取って
+$a=(1,1)^{\mathsf t}$ とできる。下端の基底を連動させ、
+$H=(0,1)^{\mathsf t}(1,0)$、$b=(0,1)^{\mathsf t}$ とする。
+
+これら三つの固定標準形における自己準同型方程式の一般階数は
+順に $44,45,47$ で、いずれも Schur 条件の $49$ に達しない。
+圧縮式および標準形の階数は
+\nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py} で検算する。
+\end{proof}
