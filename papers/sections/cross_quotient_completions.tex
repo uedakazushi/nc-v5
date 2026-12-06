@@ -11312,3 +11312,76 @@ $L$ の入側と $\mathbb CL$ を組み合わせると、
 その $A$ による像、および下端出側の $\mathbb CH$ を取れる。
 よって Schur 性に反する。
 \end{proof}
+
+\begin{proposition}
+\label{prop:cross-vw-u-square-w-isolated-low-row}
+$(vw,u^2w)$ 型で入側重み $(0,1,2,2,3)$、出側重み
+$(0,2,3,3,4)$ の配置の階数列 $(1,3,5,4,3,2,0,0)$ は、
+第二行列式が非零なら Schur 性に反する。
+\end{proposition}
+\begin{proof}
+第二行列束の重みブロックは
+\[
+\begin{pmatrix}
+ws&0&0&0\\ vp&ur&wt&0\\0&vb&uA&wH\\0&0&vD&uL
+\end{pmatrix},
+\]
+ここで $A$ は二次正方行列、$b,H$ は列、$t,D$ は行である。
+行列式と次数 $-3$ の階数より $s,L$ は非零であり、ともに一にする。
+次数一の階数三から、$b=0$ かつ $(p,r)\ne(0,0)$、または
+$b\ne0$ かつ $p=r=0$ である。次数 $-2$ では $L$ を消去した
+$\bigl(\begin{smallmatrix}0&D\\H&-A\end{smallmatrix}\bigr)$ の階数が二である。
+
+$b=0$ なら行列式から $r\ne0$ であり、$r=1$ とする。
+行列式の非零性は $u^2A-vwHD$ の行列式の非零性に帰着する。
+$H,D$ の一方が零なら $A$ は可逆である。ともに非零なら
+次数 $-2$ の条件から $A(\ker D)\subseteq\mathbb CH$ である。
+階数一の $A$ は、この制限が非零なら像が $\mathbb CH$ であり、
+零なら $HD$ と共通核を持つ。階数零も行列式条件に反する。
+よって $A=I$ にでき、次数 $-2$ の条件は $DH=0$ となる。
+次数 $-1$ は $L,r,A$ を消去すると残りが $(-HD,H)$ となるので、
+階数五から $H\ne0$ である。$H=(1,0)^t$ とする。
+次数零の階数は $3+\operatorname{rank}
+\bigl(\begin{smallmatrix}p&t\\0&D\end{smallmatrix}\bigr)$ である。
+従って $p\ne0,D=0$、$p=0,D\ne0,t\in\mathbb CD$、
+$p=0,D=0$ の三場合を得る。
+
+$b\ne0$ なら行列式から $t\ne0$ であり、$t=(1,0)$ とする。
+$A=(a_0\mid a)$、$D=(d,e)$ と書く。行列式の非零性は
+$u^2\det(b,a)-vw e\det(b,H)\ne0$ に同値である。
+次数零の階数は
+\[
+\operatorname{rank}\begin{pmatrix}0&t\\-b&A\end{pmatrix}
++\operatorname{rank}\begin{pmatrix}t\\D\end{pmatrix}=4 .
+\]
+次数 $-1$ で $L,t$ を消去した残りは
+\[
+\begin{pmatrix}-eH&b&dH&0&H\\0&0&a_0&a&H\end{pmatrix}
+\]
+であり、階数は三である。
+$e\ne0$ なら次数零の式から $a\in\mathbb Cb$、従って行列式から
+$b,H$ は独立である。次数 $-2$ の条件より
+$A=\tau b D+H(\lambda,0)$ となる。次数 $-1$ の残りの最初の二列に
+上段の二行のピボットがあるので、下段は階数一であり、$\tau=0$ となる。
+
+$e=0$ なら $b,a$ は独立である。$b,H$ が独立で $d\ne0$ なら、
+次数 $-2$ の条件より $a\in\mathbb CH$ である。
+次数 $-1$ の残りでは上段二方向に加え、下段の $H$ 方向が
+第四列の非零成分によって独立である。下段の $b$ 方向は第三列
+だけに成分を持ち、その成分が非零なら第四の独立方向になる。
+よって $a_0\in\mathbb CH$ である。
+$b,H$ が独立で $D=0$ なら、上段の $H$ 方向は最終列だけに現れ、
+$\operatorname{rank}(A,H)=2$ より、その方向が下段の行空間に
+入らなければならない。従って $A$ の階数は一である。
+最後に $H\in\mathbb Cb$ なら、$H,D$ がともに非零の場合は
+$a\in\mathbb CH$ となり矛盾する。従って $D=0$ または $H=0$ である。
+
+以上の順に、$b=0$ の三場合と $b\ne0$ の五場合の
+自己準同型方程式の係数行列の階数上界はそれぞれ
+$44,45,43,45,46,44,45,45$ である。
+実際、$b,H$ が独立な場合は標準列に取り、$D=0$ で $A$ が
+階数一の場合は列と行の積で表す。残る自由係数を独立変数として
+有理関数体上で階数を計算する
+（\texttt{check\_isolated\_low\_row}）。特殊化で階数は増えないので、
+いずれも Schur 性に必要な階数四十九に達しない。
+\end{proof}

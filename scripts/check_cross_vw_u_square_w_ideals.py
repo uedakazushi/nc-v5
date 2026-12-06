@@ -1219,6 +1219,33 @@ def check_gap_split_tail():
     print("gap with split tail: both negative-degree compressions verified")
 
 
+ISOLATED_LOW_ROW = ((0, 1, 2, 2, 3), (0, 2, 3, 3, 4), (1, 3, 5, 4, 3, 2, 0, 0))
+
+
+def check_isolated_low_row():
+    source, target, profile = ISOLATED_LOW_ROW
+    _, _, cases = graded_rank_cases(source, target, first_coefficients())
+    assert profile in cases
+    a, b, c, d, e, f, h, t = s.symbols('a b c d e f h t')
+    ranks = []
+    for p, r, B, T, A, H, D in [
+        (a, 1, (0, 0), (b, c), (1, 0, 0, 1), (1, 0), (0, 0)),
+        (0, 1, (0, 0), (0, t), (1, 0, 0, 1), (1, 0), (0, d)),
+        (0, 1, (0, 0), (b, c), (1, 0, 0, 1), (1, 0), (0, 0)),
+        (0, 0, (1, 0), (1, 0), (0, 0, a, 0), (0, 1), (d, e)),
+        (0, 0, (1, 0), (1, 0), (0, 0, a, b), (0, 1), (d, 0)),
+        (0, 0, (1, 0), (1, 0), (a*c, a*d, b*c, b*d), (0, 1), (0, 0)),
+        (0, 0, (1, 0), (1, 0), (a, b, c, f), (h, 0), (0, 0)),
+        (0, 0, (1, 0), (1, 0), (a, b, c, f), (0, 0), (d, 0)),
+    ]:
+        U = s.SparseMatrix(5, 5, {(1, 1): r, (4, 4): 1, **dict(zip(product((2, 3), repeat=2), A))})
+        V = s.SparseMatrix(5, 5, {(1, 0): p, (2, 1): B[0], (3, 1): B[1], (4, 2): D[0], (4, 3): D[1]})
+        W = s.SparseMatrix(5, 5, {(0, 0): 1, (1, 2): T[0], (1, 3): T[1], (2, 4): H[0], (3, 4): H[1]})
+        ranks.append(net_schur_rank((U, V, W)))
+    assert ranks == [44, 45, 43, 45, 46, 44, 45, 45], ranks
+    print("isolated lowest row:", ranks)
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1525,7 +1552,7 @@ def census():
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
-                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL):
+                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL, ISOLATED_LOW_ROW):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1565,6 +1592,7 @@ if __name__ == "__main__":
     check_rectangular_staircase_final()
     check_three_top_rows()
     check_gap_split_tail()
+    check_isolated_low_row()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -1576,8 +1604,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 27, "remaining second rigidity deferred": 14,
-        "geometric exclusion": 32,
-        "remaining layouts": 16, "remaining rank distributions": 27,
+        "remaining first rigidity deferred": 26, "remaining second rigidity deferred": 13,
+        "geometric exclusion": 33,
+        "remaining layouts": 15, "remaining rank distributions": 26,
     }, counts
     print(dict(counts), flush=True)
