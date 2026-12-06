@@ -9,6 +9,7 @@ import sympy as s
 from sympy import QQ
 from sympy.polys.rings import ring
 
+from check_coupled_cross_incidence import normal_forms
 from check_coupled_cross_weight_supports import groebner
 from check_cross_nodal_torus import census, first_models, projected_coordinate_test
 from check_cross_nodal_weight_three import normalized_obstruction, zero_weight_charts
@@ -99,7 +100,7 @@ LAST_WEIGHT_FIVE_CHART = (
 )
 
 
-def last_weight_five_schur_possible(case, layout, weights, profile, substitutions):
+def schur_equations(layout, weights, substitutions, *, weight_only=None):
     source, target = layout
     arrows = tuple(
         s.Matrix(5, 5, lambda i, j: (
@@ -109,20 +110,67 @@ def last_weight_five_schur_possible(case, layout, weights, profile, substitution
         for arrow, weight in enumerate(weights)
     )
     zero = weights.index(0)
-    remaining_arrows = arrows[:zero] + arrows[zero+1:]
-    (needed, rows), = graded_endomorphism_equations(
-        source, target, arrows[zero], weight_only=-3, arrows=remaining_arrows,
+    return graded_endomorphism_equations(
+        source, target, arrows[zero], weight_only=weight_only,
+        arrows=arrows[:zero] + arrows[zero+1:],
     )
-    assert (needed, len(rows), len(rows[0])) == (4, 4, 4)
-    determinant = s.Matrix(rows).det(method="domain-ge")
 
+
+def square_schur_open(layout, weights, substitutions, base, *, weight_only=None):
+    factors = set()
+    for needed, rows in schur_equations(layout, weights, substitutions, weight_only=weight_only):
+        if needed == 1 and not any(base.reduce(entry)[1] for row in rows for entry in row):
+            return None
+        if not rows or len(rows) != needed or len(rows[0]) != needed:
+            continue
+        determinant = s.Matrix(rows).det(method="domain-ge")
+        if not base.reduce(determinant)[1]:
+            return None
+        factors.update(factor for factor, _ in s.factor_list(determinant)[1])
+    if not factors:
+        return base
+    inverses = s.symbols(f"schur_inverse:{len(factors)}")
+    result = groebner(
+        [*base, *(1-z*factor for z, factor in zip(inverses, sorted(factors, key=str)))],
+        [*inverses, *base.gens],
+    )
+    return None if result.contains(s.Integer(1)) else result
+
+
+LAST_WEIGHT_TWO_CHART = (
+    ((0, 1, 1, 2, 3), (1, 1, 2, 2, 3)), (0, 2, 4, 6, 4, 2), (1, 1, 1),
+)
+
+
+def last_weight_two_possible(case, layout, weights, profile, substitutions, base):
+    a, b, c, d = s.symbols("n1_0 n2_5 n1_5 n2_0")
+    factor = a*b - c*d
+    ((needed, rows),) = schur_equations(layout, weights, substitutions, weight_only=2)
+    assert needed == 2
+    ring, reduce = normal_forms(base)
+    entries = {
+        (i, j): value.as_expr()
+        for i, row in enumerate(rows) for j, entry in enumerate(row)
+        if (value := reduce(ring.from_expr(entry)))
+    }
+    minors = tuple(block_minors(entries, needed, ring, reduce))
+    assert minors and all(not minor.rem(ring.from_expr(factor)) for minor in minors)
+    # The compressed upper-rank equations all hold on this chart.
+    full, *_ = compressed_ideal(case[0], profile, substitutions)
+    inverse = s.Symbol("schur_factor_inverse")
+    gens = [inverse, *base.gens, *(gen for gen in full.gens if gen not in base.gens)]
+    opened = groebner([*base, *full, 1-inverse*factor], gens)
+    return not opened.contains(s.Integer(1)) and pencil_open_possible(
+        case, layout, weights, profile, substitutions, degree=2, base=opened,
+    )
+
+
+def last_weight_five_schur_possible(case, layout, weights, profile, substitutions):
     base, *_ = compressed_ideal(case[0], profile, substitutions)
-    inverse = s.Symbol("schur_inverse")
-    schur_open = groebner([*base, 1-inverse*determinant], [inverse, *base.gens])
-    if schur_open.contains(s.Integer(1)):
-        return False
-    return pencil_open_possible(case, layout, weights, profile, substitutions, degree=5,
-                                base=schur_open)
+    schur_open = square_schur_open(layout, weights, substitutions, base, weight_only=-3)
+    return schur_open is not None and pencil_open_possible(
+        case, layout, weights, profile, substitutions, degree=5, base=schur_open,
+    )
 
 
 def check(*, degrees=None, model_names=None, localized=False):
@@ -187,6 +235,18 @@ def check(*, degrees=None, model_names=None, localized=False):
                 case, layout, weights, profile, substitutions, ideal,
             ):
                 continue
+            if degree == 2:
+                schur_open = square_schur_open(layout, weights, substitutions, ideal)
+                if schur_open is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=2, base=schur_open,
+                ):
+                    continue
+                if name == "split quadratic" and (
+                    layout, profile, ranks
+                ) == LAST_WEIGHT_TWO_CHART and not last_weight_two_possible(
+                    case, layout, weights, profile, substitutions, schur_open,
+                ):
+                    continue
             ranks_left.append(ranks)
         if ranks_left:
             remaining[name, degree, layout, profile] = tuple(ranks_left)
@@ -247,9 +307,9 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (2, 2, 3), 3: (8, 22, 32), 4: (12, 21, 24), 5: (0, 0, 0)},
-    "three roots": {2: (2, 2, 3), 3: (8, 22, 32), 4: (12, 21, 24), 5: (0, 0, 0)},
-    "split quadratic": {2: (3, 4, 7), 3: (11, 33, 49), 4: (13, 32, 39), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (8, 22, 32), 4: (12, 21, 24), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (8, 22, 32), 4: (12, 21, 24), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (11, 33, 49), 4: (13, 32, 39), 5: (0, 0, 0)},
 }
 
 
