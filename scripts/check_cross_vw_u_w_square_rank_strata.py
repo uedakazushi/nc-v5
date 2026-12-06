@@ -41,6 +41,10 @@ MOVING_CUBIC_PROFILE = ((0, 1, 1, 2, 3), (1, 2, 2, 2, 3), (1, 1, 1), (0, 2, 5, 7
 PARALLEL_TAIL_CUBIC_PROFILE = ((0, 1, 2, 2, 3), (1, 2, 2, 3, 3), (1, 2, 1), (0, 3, 6, 5, 3, 1))
 DOUBLE_RANK_TWO_CUBIC_PROFILE = ((0, 1, 1, 2, 2), (1, 1, 2, 2, 3), (2, 2), (1, 5, 7, 4, 1))
 MIXED_RANK_CUBIC_PROFILE = (*DOUBLE_RANK_TWO_CUBIC_PROFILE[:2], (1, 2), (1, 5, 7, 4, 1))
+REVERSE_MIXED_CUBIC_PROFILES = tuple(
+    (*DOUBLE_RANK_TWO_CUBIC_PROFILE[:2], (2, 1), ranks)
+    for ranks in ((1, 4, 8, 4, 1), (1, 5, 7, 4, 1))
+)
 
 
 def extension_positions(source, target, degrees, arrows):
@@ -1504,6 +1508,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             NON_SCHUR_QUARTIC_PROFILE, MOVING_PENCIL_QUARTIC_PROFILE,
                             MOVING_PENCIL_COMPANION_PROFILE, MOVING_CUBIC_PROFILE,
                             PARALLEL_TAIL_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MIXED_RANK_CUBIC_PROFILE,
+                            *REVERSE_MIXED_CUBIC_PROFILES,
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1596,7 +1601,7 @@ def main():
             "Laurent joint support": 1,
             "Schur localized incidence": 2,
             "a1 open condition": 4,
-            "both deferred": 22,
+            "both deferred": 21,
             "bounded ideal": 5,
             "cofactor pairings": 7,
             "compressed second rigidity": 2,
@@ -1618,10 +1623,10 @@ def main():
             "low-degree rank": 7,
             "lower rank": 10,
             "reduced extension support": 13,
-            "geometric component exclusion": 4,
-            "second pairings deferred": 2,
+            "geometric component exclusion": 6,
+            "second pairings deferred": 1,
             "second support": 8,
-        }, {2: 6, 3: 8}, 10, 23, 0, {}),
+        }, {2: 6, 3: 7}, 10, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
             "Schur localized incidence": 4,

@@ -10,6 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
+    REVERSE_MIXED_CUBIC_PROFILES,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -735,6 +736,88 @@ def check_mixed_rank_cubic():
     print("mixed cubic ranks: moving cases, Schur obstructions and differential rank 21 verified")
 
 
+def check_reverse_mixed_cubic():
+    first, second = REVERSE_MIXED_CUBIC_PROFILES
+    _, _, (U, V, _), W, _, first_eq = chart(first)
+    _, _, _, _, _, second_eq = chart(second)
+    X, Y = U[:2, 0], V[:2, 0]
+    P, Q = U[2:4, 1:3], V[2:4, 1:3]
+    A, B = U[4, 3:5], V[4, 3:5]
+    p, q, r, t = tuple(P)
+    e, f, g, j = tuple(Q)
+    h, k, ell = s.symbols("h k ell")
+    assert W.todok() == {(0, 1): 1, (1, 2): 1, (2, 3): 1}
+    for equations in (first_eq, second_eq):
+        assert A.col_join(B).det() in equations | {-poly for poly in equations}
+
+    def pair(keys, values):
+        return dict(zip(keys, values))
+
+    independent = pair([*X, *Y], (1, 0, 0, 1))
+    proportional = pair([*X, *Y], (1, 0, h, 0))
+    zero_x = pair([*X, *Y], (0, 0, 1, 0))
+    zero_a = pair([*A, *B], (0, 0, 0, 1))
+    zero_b = pair([*A, *B], (0, 1, 0, 0))
+    nonzero_a = pair([*A, *B], (0, 1, 0, k))
+    assert_localized_implications(first_eq, nonzero_a, 1, [r, t, g, j])
+    assert all(len(s.Poly(poly.xreplace(nonzero_a), k).monoms()) <= 1 for poly in second_eq)
+
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant-w**2*(A[1]*u+B[1]*v)*(u*P[1, :]+v*Q[1, :]).dot(u*X+v*Y)) == 0
+
+    def non_schur(sub):
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert any(actual < bound for actual, bound in zip(ranks, required))
+
+    endomorphisms = tuple(graded_endomorphism_equations(*first[:2], W))
+    required = tuple(bound for bound, _ in endomorphisms)
+    assert required == (4, 8, 10, 5, 1)
+    fixed = (
+        {**independent, e: 0, g: 0, t: 0, j: 0},
+        {**independent, e: 0, g: 0, t: 0, r: 0},
+        {**zero_x, r: 0, t: 0},
+    )
+    for eqs, tail in ((first_eq, zero_a), (second_eq, zero_b)):
+        for head, local, conclusions in (
+            (independent, 1, [e, g, r*j, t*(p*t-q*r+r*f)]),
+            ({**proportional, r: 0}, g, [t]),
+            (proportional, r, [r*j-t*g, (h*r-g)*(p*t-q*r+r*f-t*e)]),
+            ({**zero_x, r: 0}, g, [t]),
+            (zero_x, r, [r*j-t*g, p*t-q*r+r*f-t*e]),
+        ):
+            assert_localized_implications(eqs, {**head, **tail}, local, conclusions)
+        for head in fixed:
+            non_schur({**head, **tail})
+        for head in (
+            {**independent, e: 0, g: 0, j: 0, f: q-p*t/r},
+            {**independent, e: 0, g: 0, r: 0, p: 0},
+            {**proportional, g: h*r, j: h*t},
+            {**proportional, g: ell*r, j: ell*t, f: q+(e-p)*t/r},
+            {**proportional, r: 0, t: 0},
+            {**zero_x, g: ell*r, j: ell*t, f: q+(e-p)*t/r},
+        ):
+            assert all(s.cancel(poly.xreplace({**head, **tail})) == 0 for poly in eqs)
+
+    for head, invert, conclusions in (
+        (independent, 1, [e, g, t, r*j]),
+        (proportional, r, [g-h*r, j-h*t, e-h*p, r*(f-q)+(1-h)*p*t]),
+        ({**proportional, r: 0}, g, [t, (h-1)*p, (p-e)*j+g*(f-q)]),
+        (zero_x, 1, [r]),
+        ({**zero_x, r: 0}, g, [t]),
+    ):
+        assert_localized_implications(second_eq, {**head, **zero_a}, invert, conclusions)
+    for head in (
+        *fixed,
+        {**proportional, e: h*p, f: q-(1-h)*p*t/r, g: h*r, j: h*t},
+        {**proportional, r: 0, t: 0, p: 0, f: q+e*j/g},
+        {**pair([*X, *Y], (1, 0, 1, 0)), r: 0, t: 0, f: q+(e-p)*j/g},
+    ):
+        non_schur({**head, **zero_a})
+    print("reverse mixed cubic chart: both strata fail rigidity or Schur conditions")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -749,3 +832,4 @@ if __name__ == "__main__":
     check_parallel_tail_cubic()
     check_double_rank_two_cubic()
     check_mixed_rank_cubic()
+    check_reverse_mixed_cubic()

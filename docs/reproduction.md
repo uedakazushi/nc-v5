@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.275。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.276。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.276 の命題 `prop:cross-vw-u-w-square-reverse-mixed-cubic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。正規化 $(2,1)$ の二層について、局所化条件、行列式を動かす代入と自己準同型階数を確認する。
 
 v0.275 の命題 `prop:cross-vw-u-w-square-mixed-rank-cubic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。正規化 $(1,2)$ の局所化条件、自己準同型階数と最終枝の接合微分階数21を確認する。
 
