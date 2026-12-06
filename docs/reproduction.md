@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.416。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.417。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.417 の命題 `prop:cross-nodal-value-projected-polynomial` は
+`python scripts/check_cross_nodal_torus.py` で再現する。核・余核の座標別支持と
+小行列式イデアルによる行列式係数の余りを検査する。
 
 v0.416 の命題 `prop:cross-nodal-value-determinant-support` は
 `python scripts/check_cross_nodal_torus.py` で再現する。接合小行列式から

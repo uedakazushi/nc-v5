@@ -2,6 +2,7 @@
 """Weighted rank covers for nodal-value nonzero crossing extensions."""
 
 from collections import Counter, defaultdict
+from functools import lru_cache
 from itertools import permutations, product
 
 import sympy as s
@@ -58,7 +59,7 @@ def derivative_patterns(first, first_source, first_target, source, target, weigh
     return first_pattern, second_pattern
 
 
-def derivative_support_possible(pattern, required, kernel, cokernel):
+def derivative_support_possible(pattern, required, kernel, cokernel, projected=None):
     for degree, rank in required.items():
         if rank <= 0:
             continue
@@ -66,7 +67,8 @@ def derivative_support_possible(pattern, required, kernel, cokernel):
         entries = {}
         for column, direction in enumerate(pattern[degree]):
             for source, target, row, col in direction:
-                if kernel.get(source, 0) and cokernel.get(target, 0):
+                if (kernel.get(source, 0) and cokernel.get(target, 0)
+                        and (projected is None or (projected(source, col, 1) and projected(target, row, 0)))):
                     key = ((row, col), column)
                     entries[key] = pieces[source, target][key] = 1
         if matching_bound(entries) < rank:
@@ -91,6 +93,55 @@ def determinant_support(source, target, weights):
         for permutation in permutations(range(5))
         for term in product(*(arrows[row, col] for row, col in enumerate(permutation)))
     ]
+
+
+def determinant_coefficients(source, target, weights):
+    slots = defaultdict(list)
+    for arrow, weight in enumerate(weights):
+        entries = s.symbols(f"n{arrow}_:25")
+        for row, col in product(range(5), repeat=2):
+            if target[row] - source[col] == weight:
+                slots[row, col].append((arrow, entries[5*row+col]))
+    coefficients = defaultdict(list)
+    for permutation in permutations(range(5)):
+        sign = (-1)**sum(permutation[i] > permutation[j] for i in range(5) for j in range(i+1, 5))
+        for term in product(*(slots[row, col] for row, col in enumerate(permutation))):
+            arrows, values = zip(*term)
+            coefficients[tuple(sorted(arrows))].append(sign*s.prod(values))
+    return [s.Add(*terms) for terms in coefficients.values()]
+
+
+def polynomial_filter(blocks, coefficients):
+    variables = sorted({symbol for entries in blocks.values() for value in entries.values()
+                        for symbol in value.free_symbols}
+                       | {symbol for value in coefficients for symbol in value.free_symbols}, key=str)
+    ring, identity = normal_forms(groebner([], variables))
+
+    @lru_cache(None)
+    def equations(degree, rank):
+        entries = blocks[degree]
+        if rank > 3 or rank == matching_bound(entries):
+            return ()
+        return tuple({
+            minor.as_expr() for minor in block_minors(entries, rank+1, ring, identity)
+            if len(minor) <= 2
+        })
+
+    def test(profile, masks):
+        # A bounded subset suffices for exclusions and keeps elimination small.
+        generators = {s.prod(mask) for mask in masks}
+        candidates = {f for degree, rank in zip(blocks, profile) for f in equations(degree, rank)}
+        generators.update(sorted(candidates, key=lambda f: (s.count_ops(f), str(f)))[:12])
+        basis = groebner(generators, variables)
+        reduced_ring, reduce = normal_forms(basis)
+        if not any(reduce(reduced_ring.from_expr(value)) for value in coefficients):
+            return "polynomial determinant exclusions"
+        for entries, rank in zip(blocks.values(), profile):
+            if 0 < rank <= 2 and next(block_minors(entries, rank, reduced_ring, reduce), None) is None:
+                return "polynomial rank exclusions"
+        return None
+
+    return test
 
 
 def forbidden_monomials(blocks, profiles, parameter):
@@ -161,6 +212,13 @@ def census():
             target_sizes = Counter(a - b for a, b in product(first_target, y))
             support = determinant_support(x, y, weights)
             forbidden = forbidden_monomials(blocks, profiles, s.Symbol("lambda"))
+            @lru_cache(None)
+            def deleted_bound(degree, coordinate, side):
+                entries = blocks[degree]
+                return matching_bound({key: value for key, value in entries.items()
+                                       if key[side] != coordinate})
+
+            test_polynomial = polynomial_filter(blocks, determinant_coefficients(x, y, weights))
             accepted = 0
             for profile in profiles:
                 masks = set().union(*(forbidden[d, k] for d, k in zip(blocks, profile)))
@@ -172,6 +230,19 @@ def census():
                 if not all(derivative_support_possible(pattern, required, kernel, cokernel)
                            for pattern, required in zip(patterns, (req1, req2))):
                     statuses["derivative support exclusions"] += 1
+                    continue
+                by_degree = dict(zip(blocks, profile))
+
+                def projected(degree, coordinate, side):
+                    return by_degree[degree] <= deleted_bound(degree, coordinate, side)
+
+                if not all(derivative_support_possible(pattern, required, kernel, cokernel, projected)
+                           for pattern, required in zip(patterns, (req1, req2))):
+                    statuses["projected derivative exclusions"] += 1
+                    continue
+                obstruction = test_polynomial(profile, masks)
+                if obstruction:
+                    statuses[obstruction] += 1
                     continue
                 accepted += 1
             if accepted:
@@ -187,14 +258,16 @@ if __name__ == "__main__":
     result = census()
     common = (
         {"graded rigidity exclusion": 63, "graded Schur exclusion": 20, "remaining": 43,
-         "derivative support exclusions": 3, "determinant support exclusions": 59},
-        {2: 4, 3: 16, 4: 16, 5: 3},
-        {2: 6, 3: 59, 4: 70, 5: 9},
+         "derivative support exclusions": 3, "determinant support exclusions": 59,
+         "projected derivative exclusions": 14, "polynomial determinant exclusions": 3},
+        {2: 4, 3: 13, 4: 16, 5: 3},
+        {2: 5, 3: 50, 4: 64, 5: 8},
     )
     assert result["double root"] == result["three roots"] == common
     assert result["split quadratic"] == (
         {"graded rigidity exclusion": 48, "graded Schur exclusion": 20, "remaining": 58,
-         "determinant support exclusions": 110},
-        {2: 7, 3: 22, 4: 23, 5: 6},
-        {2: 15, 3: 123, 4: 117, 5: 23},
+         "determinant support exclusions": 110, "projected derivative exclusions": 58,
+         "polynomial determinant exclusions": 14},
+        {2: 6, 3: 16, 4: 22, 5: 5},
+        {2: 8, 3: 95, 4: 88, 5: 15},
     )
