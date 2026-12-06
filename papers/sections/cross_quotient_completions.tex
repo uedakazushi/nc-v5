@@ -12954,3 +12954,28 @@ $Se_2=se_2+re_1$ と書くと $[S,B]=B^2$ より
 $Se_3=se_3+(r-1)e_2+ue_1+f$（$f\in F$）である。
 これに $q$ を評価すると $(r-1)q_2=0$ であり，$r=1$ を得る。
 \end{proof}
+
+\begin{corollary}[Jordan 型 $(3,1,1)$ の全排除]
+\label{cor:cross-coupled-distinct-roots-three-excluded}
+命題~\ref{prop:cross-coupled-distinct-roots} の非零行列式枝では
+$B$ の Jordan 型は $(4,1)$ または $(3,2)$ である。
+残る候補は各型について $\operatorname{rank}(BP)=1,2$ の四組である。
+\end{corollary}
+\begin{proof}
+型 $(3,1,1)$ を仮定する。
+系~\ref{cor:cross-coupled-distinct-roots-mixed-excluded} により $B^2P=0$ である。
+命題~\ref{prop:cross-coupled-distinct-roots-bottom-product} の基底で
+$E=\ker B=\langle e_1,e_4,e_5\rangle$、
+$H=\ker B^2=\langle e_1,e_2,e_4,e_5\rangle$ と置く。
+$BP$ は $E$ を消すので $P(E)\subseteq E$ であり，
+$B^2P=0$ により $P$ の像は $H$ に入る。また $H/E$ 上の $P$ は
+$BP e_2=q_2e_1$ により非零 scalar $q_2$ である。
+
+$P|_E$ に非零の核ベクトル $z$ があれば，$Pz=Bz=0$ である。
+一方 $e_3^{\mathsf t}$ は $H$ を消すので $P,B$ の両方の像を消す。
+従って $ze_3^{\mathsf t}$ は非 scalar な共通自己準同型となり，Schur 性に反する。
+よって $P|_E$ は可逆であり，$q_2\ne0$ と合わせて $P|_H$ も可逆となる。
+しかし $\operatorname{im}P\subseteq H$ なので $\ker P$ は非零である。
+系~\ref{cor:cross-coupled-distinct-roots-kernel} は $\ker P\subseteq H$ を与えるため，
+$P|_H$ の可逆性と矛盾する。
+\end{proof}
