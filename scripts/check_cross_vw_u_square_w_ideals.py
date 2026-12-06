@@ -468,29 +468,34 @@ TWO_DIMENSIONAL_ENDS = ((0, 0, 1, 2, 2), (1, 2, 2, 3, 3), (2, 4, 6, 4, 2, 0))
 RANK_ONE_TAIL_FIVE = ((0, 1, 1, 2, 2), (1, 2, 2, 3, 3), (1, 5, 6, 4, 2, 0))
 
 
-def check_rank_one_tail_five():
-    source, target, ranks = RANK_ONE_TAIL_FIVE
+RECTANGULAR_RANK_ONE_TAIL = ((0, 1, 1, 1, 2), (1, 2, 2, 3, 3), (1, 4, 6, 5, 2, 0))
+
+
+def check_rank_one_tail_five(profile=RANK_ONE_TAIL_FIVE):
+    source, target, ranks = profile
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
     assert ranks in cases
+    m, n = source.count(1), source.count(2)
+    split = 1 + m
     entries = s.Matrix(5, 5, s.symbols("n:25"))
-    r, t = entries[:1, :1], entries[:1, 1:3]
-    p, a, h = entries[1:3, :1], entries[1:3, 1:3], entries[1:3, 3:]
-    b, l = entries[3:, 1:3], entries[3:, 3:]
+    r, t = entries[:1, :1], entries[:1, 1:split]
+    p, a, h = entries[1:3, :1], entries[1:3, 1:split], entries[1:3, split:]
+    b, l = entries[3:, 1:split], entries[3:, split:]
     z = s.zeros
     expected = {
         -2: -l,
-        -1: s.BlockMatrix([[z(2), b, z(2)], [h, -a, h], [z(2), z(2), l]]).as_explicit(),
+        -1: s.BlockMatrix([[z(2, n), b, z(2, n)], [h, -a, h], [z(2, n), z(2, m), l]]).as_explicit(),
         0: s.BlockMatrix([
-            [z(2), -h, p, z(2), h],
-            [t, z(1, 2), -r, t, z(1, 2)],
-            [-b, l, z(2, 1), z(2), z(2)],
-            [z(2), z(2), z(2, 1), a, h],
+            [z(2, m), -h, p, z(2, m), h],
+            [t, z(1, n), -r, t, z(1, n)],
+            [-b, l, z(2, 1), z(2, m), z(2, n)],
+            [z(2, m), z(2, n), z(2, 1), a, h],
         ]).as_explicit(),
         1: s.BlockMatrix([
             [z(1), -t, z(1), t],
-            [-p, a, z(2, 1), z(2)],
-            [z(1), z(1, 2), r, t],
-            [z(2, 1), z(2), z(2, 1), b],
+            [-p, a, z(2, 1), z(2, m)],
+            [z(1), z(1, m), r, t],
+            [z(2, 1), z(2, m), z(2, 1), b],
         ]).as_explicit(),
         2: s.diag(r, p),
     }
@@ -688,7 +693,7 @@ def census():
                 continue
             if support is None:
                 counts["torus support deferred"] += 1
-            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE):
+            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -705,6 +710,7 @@ def census():
 if __name__ == "__main__":
     check_two_dimensional_ends()
     check_rank_one_tail_five()
+    check_rank_one_tail_five(RECTANGULAR_RANK_ONE_TAIL)
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -716,8 +722,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 57, "remaining second rigidity deferred": 40,
-        "geometric exclusion": 2,
-        "remaining layouts": 30, "remaining rank distributions": 57,
+        "remaining first rigidity deferred": 56, "remaining second rigidity deferred": 39,
+        "geometric exclusion": 3,
+        "remaining layouts": 29, "remaining rank distributions": 56,
     }, counts
     print(dict(counts), flush=True)
