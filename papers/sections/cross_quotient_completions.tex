@@ -15890,3 +15890,83 @@ $T=(A-\mu I)/\beta$、$Y=-bf-A^{-1}b fN$ を更新すれば，
 正規化点は $Q=I-tP-sB$ により固定されるが $B$ の跡は変化するので，
 第二方向の剛性に反する。
 \end{proof}
+
+\begin{proposition}[半単純零固有値枝の交換子像と非零側スペクトル]
+\label{prop:cross-product-distinct-roots-three-two-semisimple-structure}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ とし，
+零固有値部分を半単純とする。
+$H=\operatorname{im}B$、$A=B|_H$、$L=\operatorname{im}[P,B]$ と置く。
+このとき $L$ が $A$ の作用で生成する部分空間の次元は高々二である。
+また $L$ が $A$ 不変なら $A$ は対角化できず，その固有値は重複根である。
+\end{proposition}
+\begin{proof}
+$E=\ker B$ とすると $V=E\oplus H$ であり，
+命題~\ref{prop:cross-product-distinct-roots-product-two-invariant} により
+\[
+ B=0\oplus A,\quad P=\begin{pmatrix}S&0\\X&T\end{pmatrix},\quad
+ [P,B]=a f,\quad L=\langle a\rangle\subset H,\quad
+ X=-A^{-1}a f|_E\ne0 .
+\]
+また $\dim(\operatorname{im}T+\operatorname{im}X)=2$、$\delta=0$ である。
+$K=\ker(BP)$ と置く。純粋な $a$ 方向の剛性から
+$B^2,B$ の $K\to V/L$ での評価は一次独立であり，
+$x\in\ker T\subseteq\ker P$ なら $A(I-sA)x\in L$ である。
+
+もし $a$ が $A$ の巡回ベクトルなら，$H$ への射影とその $B,B^2$ 倍による巡回跡から
+$f(a)=f(Aa)=f(A^2a)=0$ であり，従って $T$ は $A$ と可換である。
+$\operatorname{im}T$ は $A$ 不変なので $A^{-1}a$ を含むことができない。
+従って積階数二から $T$ は階数一であり，
+$K=\ker X\oplus\ker T$ となる。
+$A(I-sA)(\ker T)$ は $A$ 不変で $L$ に含まれるから零である。
+また $\ker X\subseteq E$ であるため，純粋な $a_1$ 方向の評価は零となり矛盾する。
+従って $L$ の巡回部分空間は二次元以下である。
+
+次に $L$ が $A$ 不変であるとする。このとき $\operatorname{im}X=L$ である。
+もし $T$ が $L$ を保つなら，$H/L$ 上で $A,T$ は可換であり，
+$T$ の誘導写像は階数一である。
+$K$ の $H/L$ への像はその核に入るので，
+一次元の不変直線上で $B^2,B$ の評価は比例して矛盾する。
+従って $T$ は $L$ を保たない。
+$Aa=\lambda a$ とすれば $[T,A]a\in L$ より
+$Ta$ の $H/L$ での非零像は固有値 $\lambda$ の固有ベクトルである。
+従って $\lambda$ は重複根である。
+
+$A$ が対角化可能と仮定する。$A$ が scalar ならば，特異束の条件から $I-sA=0$ であり，
+$B(I-sB)=0$ が剛性に反する。よって $H=H_\lambda\oplus H_\mu$ と書ける。
+ここで $L\subset H_\lambda$、$\dim H_\lambda=2$、$\dim H_\mu=1$、$\mu\ne\lambda$ である。
+$[T,A]$ の像が $L$ なので $H_\lambda$ は $T$ 不変であり，
+$H_\mu$ から $H_\lambda$ への $T$ の成分は $L$ に値を取る。
+$T$ が $L$ を保たないので $T(H_\lambda)+L=H_\lambda$ であり，
+積階数二から $T$ の像は $H_\lambda$ に入る。
+従って $K$ の $H_\mu$ への射影は全射である。
+一方 $P(K)\subset E$ かつ $E+H_\lambda$ は $P$ 不変なので，
+圧縮接合の $H_\mu$ 成分から $s\mu=1$ を得る。
+
+$T_\lambda=T|_{H_\lambda}$ が特異なら，
+任意の $x\in\ker T_\lambda$ について
+$\lambda(1-s\lambda)x\in L$ であるから，$\ker T_\lambda$ は $L$ に等しい。
+これは $T$ が $L$ を保たないことに反する。よって $T_\lambda$ は可逆である。
+$x_\mu\in H_\mu$ に対し
+$x=x_\mu-T_\lambda^{-1}T x_\mu\in K$、$Px=0$ となる。
+従って $\lambda(1-s\lambda)T_\lambda^{-1}Tx_\mu\in L$ である。
+$T x_\mu\in L$ かつ $T_\lambda$ は $L$ を保たないので，
+$T x_\mu=0$ でなければならない。
+
+$X=a f_E$ と書く。$K$ の元は
+$(x,-T_\lambda^{-1}a f_E(x),h)$ ($x\in E$、$h\in H_\mu$) であり，
+その $P$ による像は $(Sx,0,0)$ である。
+$g(X)=1+\ell X+mX^2=(1-tX)(1-(t+1)X)$ とすると，
+圧縮接合を $E$ と $H_\lambda/L$ に射影して
+\[
+ g(S)S=0,\qquad m f_E S=\frac{\lambda(1-s\lambda)}{\det T_\lambda}\,f_E
+\]
+を得る。後式では $[T_\lambda^{-1}a]=-[T_\lambda a]/\det T_\lambda$ と
+$[T_\lambda a]\ne0$ を使う。
+そこで $\lambda$ を $\lambda'$ に動かし，
+$T_\lambda$ を $uT_\lambda$ に変え，
+$u^2=\lambda'(1-s\lambda')/(\lambda(1-s\lambda))$、初期値 $u=1$ とすれば，
+両式は保たれる。$Q=I-tP-sB$ により正規化点を固定した変形で，
+積と交換子の階数も保たれるが $B$ の跡が一次で変化する。
+第二方向の剛性に反するので，$A$ は対角化可能でない。
+\end{proof}
