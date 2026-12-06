@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -1648,6 +1648,28 @@ def check_cubic_factor_quartic():
     print("quartic with a cubic factor: Schur obstructions or moving determinant")
 
 
+def check_invariant_line_quartic():
+    profile = INVARIANT_LINE_QUARTIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    A, B = U[:3, :3], V[:3, :3]
+    a, b = U[3:5, 3]
+    c, d = V[3:5, 3]
+    assert W.todok() == {(0, 3): 1, (3, 4): 1}
+    u, v, w, t = s.symbols("u v w t")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant+w*(b*u+d*v)*(u*A+v*B).det()) == 0
+
+    normalize_pencil = dict(zip(A, s.eye(3)-t*B))
+    for tail in ({a: 0, b: 1}, {a: 0, b: 0, c: 0, d: 1},
+                 {a: 1, b: 0, c: 0, d: 1}):
+        upper = {s.expand(poly.xreplace({**tail, **normalize_pencil})) for poly in equations}
+        variables = sorted(set().union(*(poly.free_symbols for poly in upper)), key=str)
+        low = [poly for poly in upper if s.Poly(poly, *variables).total_degree() <= 3]
+        basis = s.groebner(low, *variables, order="grevlex")
+        assert all(basis.reduce(entry)[1] == 0 for entry in B[1:, 0])
+    print("quartic invariant line: all three tail forms force B to preserve the W image")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -1676,3 +1698,4 @@ if __name__ == "__main__":
     check_rank_one_w_quartic()
     check_two_quadratics_quartic()
     check_cubic_factor_quartic()
+    check_invariant_line_quartic()

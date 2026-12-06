@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.289。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.290。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.290 の命題 `prop:cross-vw-u-w-square-invariant-line-quartic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。三つの標準形で $A+tB=I$ とし、次数三以下の接合式から $B$ が $N_w$ の像の直線を保つことを確認する。
 
 v0.289 の命題 `prop:cross-vw-u-w-square-cubic-factor-quartic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。三次行列束の可逆端点での自己準同型階数と、両端が特異な積の上限階数式および第二行列式の変動を確認する。
 
