@@ -14298,3 +14298,66 @@ Schur 性により $P|_E$ は単射，従って可逆である。
 $B^2P=0$ なので，これも排除される。
 階数和から交換子階数二と $\delta=0$ が従う。
 \end{proof}
+
+\begin{proposition}[残る冪零枝における $P$ の階数]
+\label{prop:cross-product-distinct-roots-nilpotent-three-one-p-rank}
+系~\ref{cor:cross-product-distinct-roots-nilpotent-three-one-upper} の残る枝では，
+$B$ と可換な基底変換により $BP=e_2q$ とでき，
+$\operatorname{rank}P=4$、$\operatorname{im}P=\ker e_2^{\mathsf t}$ である。
+さらに $\operatorname{rank}(PB)=1$ なら $\ker P=\langle e_1\rangle$ である。
+$\operatorname{rank}(PB)=2$ なら $E=\ker B$ は $P$ 不変であり，
+$P|_E$ は相異なる三固有値 $0,1/t,1/(t+1)$ を持つ。
+\end{proposition}
+\begin{proof}
+$s=0$ の正規化で考える。$B^2P\ne0$ なので
+$B$ の多項式による共役で $BP=e_2q$ と書ける。
+$W=\operatorname{im}P$、$L=\operatorname{im}B=\langle e_1,e_2\rangle$、
+$K=\ker(BP)$、$C=[P,B]$、$T=PR(R-P)$ と置く。
+$W\subseteq\ker e_2^{\mathsf t}$ であり，
+$\operatorname{im}C\subseteq W+\langle e_2\rangle$ である。
+$\delta=0$ により $B(K)\subseteq W+\langle e_2\rangle$、
+$B(\ker P)\subseteq\operatorname{im}C$ である。
+また純粋な $a_0$ 方向の剛性により $e_1\notin\operatorname{im}C$、
+$K\nsubseteq\ker B^2$ である。
+
+まず $PB$ が階数一なら $\operatorname{im}C=P(L)+\langle e_2\rangle$ である。
+従って $B(\ker P)\subseteq L\cap\operatorname{im}C=\langle e_2\rangle$ となり，
+$\ker P$ の各元の第二成分は零である。
+$P|_L$ が階数一であることから $Pe_1=0$ を得る。
+Schur 性により $W+L$ は全空間である。実際，さもなければ
+$e_1$ と $W+L$ の消滅汎関数から共通自己準同型が生じる。
+もし $\operatorname{rank}P=3$ なら $W\cap L=0$ なので，
+$B(K)\subseteq W+\langle e_2\rangle$ から
+$B(K)\subseteq\langle e_2\rangle\subseteq\operatorname{im}C$ となる。
+すると $T(K)\subseteq\operatorname{im}C$ となり，
+純粋な $b$ 方向の非自明な結合が接合微分の核に入って矛盾する。
+従って $\operatorname{rank}P=4$ かつ $\ker P=\langle e_1\rangle$ である。
+
+次に $PB$ が階数二とする。$C$ の行空間は
+$PB$ の行空間と $\langle q\rangle$ の和なので，
+$q=q_2e_2^{\mathsf t}+q_3e_3^{\mathsf t}$ である。
+$K\nsubseteq\ker B^2$ により $q_2\ne0$ である。
+従って $P(E)\subseteq E$ である。また $C e_2=Pe_1-q_2e_2$ と
+$C e_3=Pe_2-q_3e_2$ の第二・第三成分により $\operatorname{im}C\cap E=0$ となる。
+$A=P|_E$、$g(X)=(1-tX)(1-(t+1)X)$ とすれば，
+$E\subseteq K$ 上の接合条件より $A g(A)=0$ である。
+一方 $e_3-(q_3/q_2)e_2\in K$ で接合を評価すると，
+その $T$ による像は $(Pe_1-q_3e_1)/q_2$ である。
+実際，$T$ の値は $E$ に入り，$B$ の値と
+$C e_2$ の倍数との差を $\operatorname{im}C\cap E=0$ によって決められる。
+この $T$ の値は $g(A)P(K)\subseteq\ker A$ に入る。
+従って $A(Pe_1-q_3e_1)=0$ である。
+もし $q_3=0$ なら $Pe_1\in\operatorname{im}A\cap\ker A=0$ となる。
+この交差の消滅は $A g(A)=0$ と $g(0)=1$ に従うが，
+$\operatorname{rank}(PB)=2$ に反する。従って $q_3\ne0$ である。
+
+補題~\ref{lem:cross-product-distinct-roots-invertible-kernel} により $A$ は特異である。
+よって $E\cap\ker P$ は非零で，Schur 性から $W+L$ は全空間である。
+もし $\operatorname{rank}P=3$ なら $W\cap L=0$ となり，
+$B(K)\subseteq W+\langle e_2\rangle$ は $B(K)\subseteq\langle e_2\rangle$ を意味するが，
+$q_3\ne0$ と矛盾する。
+従って $\operatorname{rank}P=4$ で，$W=\ker e_2^{\mathsf t}$ である。
+最後に $A$ の最小多項式の次数が二以下なら，
+三つの純粋な $b$ 方向が $P:K\to E$ を経て従属する。
+従って最小多項式は三次であり，$A g(A)=0$ による三根を全て持つ。
+\end{proof}
