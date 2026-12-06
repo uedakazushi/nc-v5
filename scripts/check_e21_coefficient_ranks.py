@@ -148,7 +148,7 @@ def second_capacity_bound(source, target, patterns, kernel, cokernel, shift, ran
     return flow_bound(sizes, target_sizes, edges, capacities)
 
 
-def check_profile(source, target, incidence_ranks):
+def check_profile(source, target, incidence_ranks, accept_assignment=None):
     width = len(source)
     net_edges = {(i, k): (i, k) for i, k in product(range(width), repeat=2)
                  if source[i] and target[k] and abs(i-k) <= 1}
@@ -232,6 +232,8 @@ def check_profile(source, target, incidence_ranks):
             witness = rank_stratum_witness(source, target, tuple(ranks.items()))
             if any(found > required for found, required in zip(witness, incidence_ranks)):
                 continue
+        if accept_assignment is not None and not accept_assignment(source, target, tuple(ranks.items())):
+            continue
         return True
     return False
 

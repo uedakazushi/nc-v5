@@ -2857,3 +2857,33 @@ $X$ は第一側の行の重みを列の重みへ、$Y$ は列の重みを行の
 行列恒等式と有限表の検査は
 \texttt{scripts/check\_e21\_transpose\_symmetry.py} で再現できる。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e21-rank-stratum-endomorphism-bounds}
+$E_{21}$ 型の非零第二行列式枝で、前段階の対称性を用いた候補に
+固定係数階数層での共通自己準同型方程式の階数上界を課すと、
+四十四配置・二百四十八階数代表が残る。
+\end{proposition}
+
+\begin{proof}
+入力重み $i$ から出力重み $k$ への第二係数ブロックを $N_{ki}$ とし、
+その階数を $\rho_{ki}$ とする。範囲外の次元や成分は零とする。
+重み差 $t$ の共通自己準同型を入力側 $X_i:V_i\to V_{i+t}$、
+出力側 $Y_k:W_k\to W_{k+t}$ と書く。その方程式の $(i,k)$ 成分は
+\[
+ Y_k N_{ki}-N_{k+t,i+t}X_i=0
+ \qquad (|k-i|\le1)
+\]
+である。第一項は $\ker N_{ki}$ を消す写像の空間に属し、
+第二項は像が $\operatorname{im}N_{k+t,i+t}$ に入る写像の空間に属する。
+二つの空間の交わりは両条件を課した写像である。
+従ってこの成分の方程式の階数は高々
+\[
+ b_{k+t}\rho_{ki}+a_i\rho_{k+t,i+t}-\rho_{ki}\rho_{k+t,i+t}
+\]
+となる。全成分について和を取れば、重み差 $t$ の自己準同型方程式の階数上界となる。
+Schur 性には、この上界が $E_t-\mathbf 1_{t=0}$ 以上であることが必要である。
+
+前段階の四百二十一代表ごとに、接合と係数の階数条件を通る割当てに
+この上界を課す。三、四、五重みの順に $37,152,59$ 階数代表が残る。
+検査は \texttt{scripts/check\_e21\_rank\_stratum\_bounds.py} で再現できる。
+\end{proof}
