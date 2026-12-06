@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.423。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.424。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.424 の系 `cor:cross-coupled-distinct-roots-three-square` は手計算で再現する。中心化代数との巡回跡で階数一の交換子を第二行に絞り、二次部分空間への制限と純粋な拡大方向を照合する。
 
 v0.423 の系 `cor:cross-coupled-distinct-roots-zero-product` は手計算で再現する。$BP=0$ のとき圧縮接合写像の像が $\ker B/\operatorname{im}[P,B]$ を満たすことと、純粋な $b_0$ 方向も同じ商に入ることを確認する。
 
