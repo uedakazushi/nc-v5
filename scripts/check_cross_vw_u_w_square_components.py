@@ -2998,6 +2998,99 @@ def check_last_cubic_rank_two_independent_rows():
     print("last cubic rank-two normalization: independent tail or specified independent head excluded")
 
 
+def check_last_cubic_rank_two_proportional_rows():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 1, 2, 2)
+    ranks = (0, 3, 8, 6, 1)
+    blocks, _, (U, V, _), W, _, equations = chart((x, y, (2, 1), ranks))
+    a, b, c, d = (*U[0, :2], *U[1, :2])
+    A, B, C, D = (*V[0, :2], *V[1, :2])
+    f, F, g = V[3, 3], U[3, 3], V[3, 2]
+    k, ell, u, v, w = s.symbols("k ell u v w")
+    net = u*U+v*V+w*W
+    head_keys = (*U[2, :2], *V[2, :2])
+    tail_keys = (*U[4, 2:4], *V[4, 2:4])
+    delta, L, M = a*d-b*c, b*g+d*f, F-f
+
+    def normalize(base, extra):
+        return {**{key: s.sympify(value).xreplace(extra) for key, value in base.items()}, **extra}
+
+    def implications(base, extra, invert, conclusions):
+        assert_localized_implications(equations, normalize(base, extra), invert, conclusions)
+
+    def family(base, extra, expected=None, active=1):
+        sub = normalize(base, extra)
+        if active != 1:
+            reduced = [s.fraction(s.cancel(eq.xreplace(sub)))[0] for eq in equations]
+            variables = sorted(set().union(*(eq.free_symbols for eq in reduced+[active])), key=str)
+            ideal = s.groebner([active], *variables)
+            assert all(ideal.reduce(eq)[1] == 0 for eq in reduced)
+            return
+        assert all(s.cancel(eq.xreplace(sub)) == 0 for eq in equations)
+        if expected is not None:
+            generic = tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                            for block in blocks)
+            if expected == 0:
+                assert any(actual < required for actual, required in zip(generic, ranks))
+            else:
+                assert generic == ranks
+                assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == expected
+
+    for proportional, tail in ((True, (1, 0, ell, 0)), (False, (0, 0, 1, 0))):
+        base = {**dict(zip(head_keys, (0, 0, 1, 0))), **dict(zip(tail_keys, tail))}
+        linear = u+ell*v if proportional else v
+        determinant = net.xreplace(base).det(method="domain-ge")
+        assert s.expand(determinant-w**2*v*linear*(b*u+B*v)) == 0
+        implications(base, {}, 1, [B, D])
+        zero = {B: 0, D: 0}
+        if proportional:
+            implications(base, zero, ell*b, [M, f*delta])
+            family(base, {**zero, F: 0, f: 0})
+            family(base, {**zero, F: f, c: a*d/b})
+            family(base, {**zero, ell: 0}, 20)
+        else:
+            implications(base, zero, 1, [f*delta])
+            family(base, {**zero, f: 0}, 20)
+            family(base, {**zero, c: a*d/b}, 0)
+
+        base = {**dict(zip(head_keys, (1, 0, k, 0))), **dict(zip(tail_keys, tail))}
+        determinant = net.xreplace(base).det(method="domain-ge")
+        assert s.expand(determinant-w**2*(u+k*v)*linear*(b*u+B*v)) == 0
+        incidence = A*d-C*b-k*delta
+        implications(base, {}, k*b, [B, D])
+        moving_k = {B: 0, D: 0, C: (A*d-k*delta)/b}
+        if proportional:
+            implications(base, {}, k*b*ell, [incidence, M])
+            implications(base, {}, k*b*L, [incidence])
+            family(base, {**moving_k, F: f})
+            family(base, {**moving_k, ell: 0})
+            family(base, {B: 0, D: 0, ell: 0, g: -d*f/b})
+        else:
+            implications(base, {}, k*b, [incidence])
+            family(base, moving_k)
+
+        k_zero = {k: 0}
+        aligned = {C: A*d/b, D: B*d/b}
+        implications(base, {**k_zero, b: 0}, B, [B*C-A*D, d*f] + ([M] if proportional else []))
+        if proportional:
+            for active in (ell, L):
+                implications(base, k_zero, b*active, [b*C-A*d, b*D-B*d, (B-b*ell)*M])
+            family(base, {**k_zero, **aligned, F: f})
+            family(base, {**k_zero, **aligned, B: b*ell, D: ell*d})
+            flat = {**k_zero, ell: 0, g: -d*f/b}
+            implications(base, flat, b, [A*D-B*C, B*M])
+            family(base, {**flat, F: f}, active=A*D-B*C)
+            family(base, {**flat, B: 0, A: 0}, 23)
+            family(base, {**flat, B: 0, D: 0}, 19)
+            for extra in ({d: 0}, {f: 0, F: 0}):
+                family(base, {**k_zero, b: 0, C: A*D/B, F: f, **extra})
+        else:
+            implications(base, k_zero, b, [b*C-A*d, b*D-B*d])
+            family(base, {**k_zero, **aligned})
+            family(base, {**k_zero, b: 0, C: A*D/B, d: 0}, 0)
+            family(base, {**k_zero, b: 0, C: A*D/B, f: 0}, 20)
+    print("last cubic rank-two normalization: proportional rows excluded in rank (0,3,8,6,1)")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3051,3 +3144,4 @@ if __name__ == "__main__":
     check_last_cubic_singular_endpoints()
     check_last_cubic_invertible_second_endpoint()
     check_last_cubic_rank_two_independent_rows()
+    check_last_cubic_rank_two_proportional_rows()

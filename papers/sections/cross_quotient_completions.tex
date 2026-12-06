@@ -6277,3 +6277,50 @@ $H\ne0$ で $L=v$ なら $b=df=0$ が従い、同様に $d\ne0,f=0$
 局所化、逆代入と接合微分階数は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[比例する行対を持つ三次階数層の排除]
+\label{prop:cross-vw-u-w-square-last-cubic-proportional-rows}
+前命題の正規化 $(2,1)$ の階数層 $(0,3,8,6,1)$ は、
+非零行列式点に第二方向の剛性を持つものを含まない。
+\end{proposition}
+\begin{proof}
+前命題の記号を用い、$F=(N_u)_{44}$、$\Delta=ad-bc$ とする。
+先頭行対は $(0,e_1)$ または $(e_1,ke_1)$、末端行対は
+$(e_1,\ell e_1)$ または $(0,e_1)$ である。
+第二行列式は $w^2HL(bu+Bv)$ であり、先頭形に従い
+$H=v$ または $u+kv$、末端形に従い $L=u+\ell v$ または $v$ である。
+
+先頭形 $(0,e_1)$ では $B=D=0$ が必要で、行列式非零なら $b\ne0$。
+末端形 $L=u+\ell v$ で $\ell\ne0$ なら $F=f,f\Delta=0$ が従う。
+$f=0$ または $c=ad/b$ として全上限階数式を満たし、$\ell$ を動かせる。
+$\ell=0$ の族では接合微分の一般階数は二十である。
+末端形 $L=v$ では $f\Delta=0$ であり、$f=0$ の族の微分階数は
+高々二十、$c=ad/b$ の族は指定接合階数に達しない。
+
+先頭形 $(e_1,ke_1)$ で $k\ne0$ なら $B=D=0$ なので $b\ne0$ である。
+$L=v$ では $C=(Ad-k\Delta)/b$ が従う。この代入で $k$ を動かせる。
+$L=u+\ell v$ でも $\ell\ne0$ なら同じ $C$ と $F=f$、
+$\ell=0,bg+df\ne0$ なら同じ $C$ が従う。
+$\ell=0,bg+df=0$ では $g=-df/b$ を代入する。
+いずれの代入も上限階数式を満たし、$k$ を動かせる。
+
+$k=0,b\ne0$ とする。$L=v$ では $C=Ad/b,D=Bd/b$ が従い、
+この代入で $B$ を動かせる。
+$L=u+\ell v$ でも $\ell$ または $bg+df$ が非零なら同じ $C,D$ と
+$(B-b\ell)(F-f)=0$ が従う。$F=f$ なら $B$、$B=b\ell$ なら
+$\ell$ を動かせる。$\ell=0,bg+df=0$ では
+$AD-BC=B(F-f)=0$ となる。$F=f$ では階数一以下の
+$\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ を列と行の積で表し、
+両因子を変えて $B$ を動かせる。$F\ne f$ なら $B=0$、
+$AD=0$ であり、$A=0$ と $D=0$ の族の微分階数は高々二十三と十九である。
+
+最後に $k=b=0$ なら $B\ne0$ であり、$C=AD/B,df=0$ が従う。
+$L=u+\ell v$ ではさらに $F=f$ であり、$d=0$ と $f=0$ の両枝で
+$\ell$ を動かせる。$L=v$ では $d=0$ の枝は指定接合階数に達せず、
+$f=0$ の枝では微分階数が高々二十である。
+
+以上の変形は全上限階数式を満たし、階数下限は開条件である。
+微分階数の一般上界は各族の指定接合階数部分に及び、
+剛性に必要な二十六に達しない。各局所化、逆代入、行列式と階数は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}
