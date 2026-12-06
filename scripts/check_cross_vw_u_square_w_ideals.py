@@ -1067,6 +1067,49 @@ def check_rectangular_staircase_two():
     print("rectangular staircase: compressed blocks, determinant and Schur rank bounds verified")
 
 
+THREE_TOP_ROWS = ((0, 1, 2, 2, 3), (2, 2, 2, 3, 4), (1, 2, 5, 6, 3, 1))
+
+
+def check_three_top_rows():
+    source, target, ranks = THREE_TOP_ROWS
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases
+    n = s.Matrix(5, 5, s.symbols("n:25"))
+    t1, t2, t3 = (n[i:i+1, 2:4] for i in range(3))
+    a, d = n[3:4, 2:4], n[4:5, 2:4]
+    b, h = n[3, 1], n[3, 4]
+    normal = dict(zip((n[i, j] for i, j in ((0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (4, 4))),
+                      (1, 0, 0, 0, 1, 0, 1)))
+    z = s.zeros
+    expected = {
+        -1: ((4, 2), (2, 3), s.BlockMatrix([
+            [-h*d+b*t2, b*t2, s.Matrix([[h]])],
+            [t1, t1, z(1)], [t3, t3, z(1)], [z(1, 2), a, s.Matrix([[h]])],
+        ]).as_explicit()),
+        0: ((0, 5, 3), (3, 4, 0), s.BlockMatrix([
+            [-t2, t2], [-t3, t3], [z(1, 2), t1], [z(1, 2), t3], [z(1, 2), d],
+        ]).as_explicit()),
+    }
+    for degree, (pivot_rows, pivot_cols, residual) in expected.items():
+        block = blocks[degree]
+        rows = sorted({row for row, _ in block})
+        cols = sorted({col for _, col in block})
+        matrix = s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows]).xreplace(normal)
+        keep_rows = [i for i in range(matrix.rows) if i not in pivot_rows]
+        keep_cols = [i for i in range(matrix.cols) if i not in pivot_cols]
+        assert residual == matrix.extract(keep_rows, keep_cols) - (
+            matrix.extract(keep_rows, pivot_cols) * matrix.extract(pivot_rows, pivot_cols).inv()
+            * matrix.extract(pivot_rows, keep_cols)
+        )
+    a, b, c, d = s.symbols("a b c d")
+    u = s.SparseMatrix(5, 5, {(1, 1): 1, (3, 3): 1, (4, 4): 1})
+    for top, low, rank in (((a, b, c, 0, 1, 0), d, 47), ((a, 0, b, c, 1, 0), 0, 46)):
+        v = s.SparseMatrix(5, 5, {(0, 0): 1, (3, 1): 1, (4, 3): low})
+        w = s.SparseMatrix(5, 5, dict(zip(product((0, 1, 2), (2, 3)), top)))
+        assert net_schur_rank((u, v, w)) == rank
+    print("three top rows: compressed blocks and Schur rank bounds 47, 46 verified")
+
+
 def check_staircase_final():
     source, target, ranks = STAIRCASE_FINAL
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1447,7 +1490,7 @@ def census():
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
-                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL):
+                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1485,6 +1528,7 @@ if __name__ == "__main__":
     check_rectangular_staircase_five()
     check_rectangular_staircase_six()
     check_rectangular_staircase_final()
+    check_three_top_rows()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -1496,8 +1540,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 29, "remaining second rigidity deferred": 15,
-        "geometric exclusion": 30,
-        "remaining layouts": 18, "remaining rank distributions": 29,
+        "remaining first rigidity deferred": 28, "remaining second rigidity deferred": 15,
+        "geometric exclusion": 31,
+        "remaining layouts": 17, "remaining rank distributions": 28,
     }, counts
     print(dict(counts), flush=True)

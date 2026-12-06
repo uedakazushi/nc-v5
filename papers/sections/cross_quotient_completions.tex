@@ -11224,3 +11224,50 @@ $\tau=0$ なら中央行が新しい方向を加えるために $x\ne0$ を要�
 これらの階数は \nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py}
 で検算する。
 \end{proof}
+
+\begin{proposition}[上端出側が三次元の階段状配置]
+\label{prop:cross-vw-u-square-w-three-top-rows}
+$(vw,u^2w)$ 型の重み配置 $(0,1,2,2,3)\to(2,2,2,3,4)$ の
+唯一の残余階数層 $(1,2,5,6,3,1)$ に非零行列式 Schur 点はない。
+\end{proposition}
+\begin{proof}
+階段状の行列束を列幅 $1,1,2,1$、行高 $3,1,1$ で
+\[
+ \begin{pmatrix}vp&ur&wT&0\\0&vb&uA&wH\\0&0&vD&uL\end{pmatrix}
+\]
+と書く。$A,D$ は行、$b,H,L$ はスカラーである。
+次数 $-3,1$ から $L=1,\ p=e_1,r=e_2$ とでき、$b\ne0$ である。
+$T$ の行を $t_1,t_2,t_3$ とする。第二行列式は単項式と符号を除き
+\[
+ u^2\det(t_3;A)-vw\,H\det(t_3;D)
+\]
+となる。次数 $-2$ の階数二から、$D\ne0$ なら $H=0$、
+$A\parallel D$ である。従って常に $HD=0$ であり、
+正則性から $A,t_3$ は独立である。
+
+次数 $-1$ で $L,r$ を消した残余は
+\[
+ (bt_2,bt_2,H),\qquad(t_1,t_1,0),\qquad(t_3,t_3,0),\qquad(0,A,H)
+\]
+である。$(0,A,H)$ は、前の三行の間の二つの二列組の一致を
+破るので独立である。$b\ne0$ なので残余の階数は
+$1+\operatorname{rank}T+{\bf1}_{H\ne0}$ であり、指定階数は三である。
+また、次数零で $p,r,b$ を消した残余は
+\[
+ (-t_2,t_2),\qquad(-t_3,t_3),\qquad(0,t_1),\qquad(0,t_3),\qquad(0,D)
+\]
+であり、元の階数は $3+\operatorname{rank}(t_2;t_3)+
+\operatorname{rank}(t_1;t_3;D)$ である。
+
+$H\ne0$ なら $D=0$、$\operatorname{rank} T=1$ となり、
+次数零は階数五なので矛盾する。従って $H=0$、
+$\operatorname{rank}T=2$ である。
+次数零の指定階数六から、
+$t_2\parallel t_3$ か、$t_1,D$ がともに $t_3$ に比例する。
+後者では $D$ は $A$ にも比例するため $D=0$ である。
+$A,t_3$ を座標行に選び $b=1$ としてよい。
+この二形の自己準同型方程式の一般階数は順に $47,46$ である。
+特殊化で階数は増えないので、どちらも Schur 条件に反する。
+圧縮式と階数は
+\nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py} で検算する。
+\end{proof}

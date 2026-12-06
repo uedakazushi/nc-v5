@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.395。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.396。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.396 の命題 `prop:cross-vw-u-square-w-three-top-rows` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_three_top_rows; check_three_top_rows()'`
+で次数マイナス一・零の圧縮式と固定二形の自己準同型階数を検算する。
 
 v0.395 の命題 `prop:cross-vw-u-square-w-rectangular-staircase-final` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_rectangular_staircase_final; check_rectangular_staircase_final()'`
