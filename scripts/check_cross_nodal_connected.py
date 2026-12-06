@@ -101,6 +101,22 @@ def evaluated_pencil_factors(layout, weights, substitutions, point):
     return tuple(sorted(set(factors), key=str))
 
 
+def split_quartic_column_rank_obstructed(compressed, ideal):
+    """Bound three columns of the degree -1 block by the degree -2 rank."""
+    entries, required = compressed[-1]
+    upper_entries, upper_rank = compressed[-2]
+    columns = {j for _, j in entries}
+    selected = {2, 3, 4}
+    if not selected <= columns or upper_rank + len(columns-selected) >= required:
+        return False
+    ring, reduce = normal_forms(ideal)
+    block = {key: f for key, f in entries.items() if key[1] in selected}
+    order = upper_rank+1
+    minors = {minor.monic() for minor in block_minors(block, order, ring, reduce)}
+    upper_minors = {minor.monic() for minor in block_minors(upper_entries, order, ring, reduce)}
+    return minors <= upper_minors
+
+
 def compressed_rank_obstructed(entries, required, ideal):
     ring, reduce = normal_forms(ideal)
     reduce = lru_cache(maxsize=8192)(reduce)
@@ -284,8 +300,20 @@ SPLIT_QUARTIC_SIX_TERM_DERIVATIVE_CHARTS = {
 }
 
 
-SPLIT_CUBIC_LOCAL_INCIDENCE_CHART = (
-    ((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (2, 6, 7, 3, 0), (1, 1),
+SPLIT_CUBIC_LOCAL_INCIDENCE_CHARTS = {
+    (((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (2, 6, 7, 3, 0), (1, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 3, 7, 5, 2), (1, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 6, 5, 2), (1, 2)),
+}
+
+
+SPLIT_QUARTIC_COLUMN_RANK_CHART = (
+    ((0, 0, 1, 1, 1), (1, 1, 1, 2, 2)), (2, 8, 6, 2), (3,),
+)
+
+
+FIRST_QUARTIC_LOCAL_INCIDENCE_CHART = (
+    ((0, 1, 2, 3, 3), (1, 2, 3, 3, 4)), (0, 4, 6, 4, 3, 1), (1, 1, 2),
 )
 
 
@@ -601,6 +629,12 @@ def check(*, degrees=None, model_names=None, localized=False):
                 continue
             if degree == 4 and name == "split quadratic" and (
                 layout, profile, ranks
+            ) == SPLIT_QUARTIC_COLUMN_RANK_CHART and split_quartic_column_rank_obstructed(
+                compressed, ideal,
+            ):
+                continue
+            if degree == 4 and name == "split quadratic" and (
+                layout, profile, ranks
             ) in SPLIT_QUARTIC_DERIVATIVE_CHARTS | {SPLIT_QUARTIC_SCHUR_CHART}:
                 opened = square_schur_open(layout, weights, substitutions, ideal)
                 zero_weight_schur = (layout, profile, ranks) == SPLIT_QUARTIC_SCHUR_CHART
@@ -612,11 +646,14 @@ def check(*, degrees=None, model_names=None, localized=False):
                     continue
             chart = layout, profile, ranks
             local_incidence = (
-                degree == 3 and chart == SPLIT_CUBIC_LOCAL_INCIDENCE_CHART
-                or degree == 4 and chart in SPLIT_QUARTIC_LOCAL_INCIDENCE_CHARTS
+                name == "split quadratic" and (
+                    degree == 3 and chart in SPLIT_CUBIC_LOCAL_INCIDENCE_CHARTS
+                    or degree == 4 and chart in SPLIT_QUARTIC_LOCAL_INCIDENCE_CHARTS
+                )
+                or name != "split quadratic" and degree == 4 and chart == FIRST_QUARTIC_LOCAL_INCIDENCE_CHART
             )
-            if name == "split quadratic" and (
-                local_incidence or degree == 4 and chart in SPLIT_QUARTIC_SIX_TERM_DERIVATIVE_CHARTS
+            if local_incidence or (
+                name == "split quadratic" and degree == 4 and chart in SPLIT_QUARTIC_SIX_TERM_DERIVATIVE_CHARTS
             ):
                 base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
                 opened = square_schur_open(layout, weights, substitutions, base)
@@ -759,9 +796,9 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (7, 17, 24), 4: (7, 11, 15), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (9, 17, 20), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (9, 17, 20), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (7, 16, 22), 4: (7, 10, 14), 5: (0, 0, 0)},
 }
 
 

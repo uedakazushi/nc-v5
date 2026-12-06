@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.524。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.525。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 構造研究の再現と検証範囲（2026-12-06 / 第1版）
@@ -37,6 +37,12 @@ v0.504 の命題 `prop:cross-nodal-weight-three-schur` は `python scripts/check
 v0.505 の命題 `prop:cross-nodal-weight-four-normalized` は `python scripts/check_cross_nodal_weight_four.py` で再現する。重み四の被覆を再集計し、零重み係数を正規化した接合ブロックと微分を簡約して、最初の二型・族の各八プロファイルおよび第三型の六プロファイルを排除する。
 
 v0.505 の命題 `prop:cross-nodal-weight-five-normalized` は `python scripts/check_cross_nodal_weight_five.py` で再現する。重み五の零重み係数の全隣接ブロックを正階数に限定し、第一・第二型の残余が空で第三型が五配置・六プロファイルであることを照合する。
+
+v0.525 の命題 `prop:cross-nodal-cross-degree-rank-bound` は
+`python scripts/check_cross_nodal_connected.py --weight 3 --weight 4 --model "split quadratic"` と
+`python scripts/check_cross_nodal_connected.py --weight 4` で再現する。
+分裂二次型の重み三と四は順に `(7, 16, 22)`、`(7, 10, 14)`。二重根型と三根族の重み四は各 `(9, 17, 20)`。
+重み四の分裂二次型では、次数−1のブロックの三列に関する三次小行列式を次数−2の上限条件と直接照合する。
 
 v0.524 の命題 `prop:cross-nodal-split-six-term-local` は
 `python scripts/check_cross_nodal_connected.py --weight 3 --weight 4 --model "split quadratic"` で再現する。
