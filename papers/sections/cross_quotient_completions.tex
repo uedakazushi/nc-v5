@@ -10480,3 +10480,54 @@ $a_1$ および $t$ は $b$ の非零倍となる。
 四つの標準形の階数は
 \nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py} で検算する。
 \end{proof}
+
+\begin{proposition}[従属する末端列の最後の階数層]
+\label{prop:cross-vw-u-square-w-two-row-tail-four}
+前二命題と同じ配置の階数候補 $(0,1,4,6,5,2,0)$ に
+rigid Schur completion はない。これで末端二列が従属する層は尽きる。
+\end{proposition}
+\begin{proof}
+前二命題と同じ記号・正規化を用いる。
+次数 $-1$ の階数四から $A|_{\ker b}$ は $q$ に比例し、
+$a=\delta b$ となる。第二行列式の非消滅から
+$P\ne0$ で $t,b$ は独立である。
+従って $p=e_2$ とし、$t,b$ を座標行とする。
+下端出側の基底を変えて $c=\mu t$ とし、
+$a_1=xt+yb$ と書く。
+次数零の三つのピボットの後、さらに $t,b$ による二つの
+ピボットを消すと、指定階数六は
+\[
+ \operatorname{rank}
+ \begin{pmatrix}\lambda x-\mu&\lambda y\\0&\delta\end{pmatrix}=1
+\]
+と同値になる。
+
+$B$ が階数一なら $\mu=0$ であり、次数一の階数五は
+$a_1\ne0$ と同値である。実際、$r,b$ を消した後の先頭行は
+右側に $t\bmod\mathbb Cb\ne0$ を持ち、そこに $(-p\mid A)$ の
+二行の階数を加える。上の式から $\delta\ne0$ なら
+$\lambda=0$ または $x=0$ であり、$\delta=0$ なら
+$\lambda a_1\ne0$ である。
+
+$B$ が可逆なら $\mu\ne0$ であり、次数一で $r,B$ を消した残余の
+階数二は、$t$ が $(-p\mid A)$ の行空間における
+第1座標零の行から得られることと同値である。
+従って $y=0,\ x\ne0$ である。
+上の式から $\delta\ne0$ なら $\mu=\lambda x$、
+$\delta=0$ なら $\mu\ne\lambda x$ となる。
+
+以上の順に、固定標準形は
+\[
+ (\lambda,\mu)=(0,0),\quad
+ (x,\mu)=(0,0),\quad
+ (\delta,\mu)=(0,0),\quad
+ y=0,\ \mu=\lambda x,\quad
+ y=\delta=0
+\]
+の五形で覆われる。第1、第2、第5形の自己準同型方程式の
+一般階数はそれぞれ $47,48,47$ であり、
+第3、第4形の第二接合微分の一般階数はそれぞれ $20,22$ である。
+特殊化で階数は増えないため、Schur 性と第二方向の剛性は両立しない。
+これらの階数は \nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py}
+で検算する。
+\end{proof}
