@@ -121,6 +121,22 @@ def determinant_coefficients(source, target, weights):
 
 
 
+def projected_coordinate_test(blocks, ranks, ring, reduce):
+    """Return the possible nonzero coordinate projections at prescribed ranks."""
+    @lru_cache(None)
+    def projected(degree, coordinate, side):
+        entries = {key: value for key, value in blocks[degree].items()
+                   if key[side] != coordinate}
+        rank = ranks[degree]
+        if matching_bound(entries) < rank:
+            return False
+        if rank <= 4:
+            return next(block_minors(entries, rank, ring, reduce), None) is not None
+        return True
+
+    return projected
+
+
 def polynomial_filter(blocks, coefficients, columns, rows, *, extended=False, expanded=False, compressed=False):
     variables = sorted({symbol for entries in blocks.values() for value in entries.values()
                         for symbol in value.free_symbols}
@@ -165,16 +181,7 @@ def polynomial_filter(blocks, coefficients, columns, rows, *, extended=False, ex
             for d, entries in blocks.items()
         }
 
-        @lru_cache(None)
-        def projected(degree, coordinate, side):
-            entries = {key: value for key, value in reduced_blocks[degree].items()
-                       if key[side] != coordinate}
-            rank = ranks[degree]
-            if matching_bound(entries) < rank:
-                return False
-            if rank <= 4:
-                return next(block_minors(entries, rank, reduced_ring, reduce), None) is not None
-            return True
+        projected = projected_coordinate_test(reduced_blocks, ranks, reduced_ring, reduce)
 
         if not all(derivative_support_possible(pattern, required, kernel, cokernel, projected)
                    for pattern, required in zip(patterns, requirements)):

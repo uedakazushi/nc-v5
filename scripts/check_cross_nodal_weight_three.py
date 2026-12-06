@@ -17,14 +17,14 @@ LONG_PROFILES = ((1, 4, 6, 5, 2), (1, 4, 6, 6, 1), (1, 5, 5, 5, 2), (1, 5, 6, 5,
 LONG_REMAINING = (1, 5, 5, 5, 2)
 
 
-def zero_weight_charts(source, target, arrow=1):
+def zero_weight_charts(source, target, arrow=1, *, minimum_rank=2):
     groups = [
         ([i for i, weight in enumerate(target) if weight == degree],
          [j for j, weight in enumerate(source) if weight == degree])
         for degree in sorted(set(source) & set(target))
     ]
     for ranks in product(*(range(min(len(rows), len(cols))+1) for rows, cols in groups)):
-        if sum(ranks) < 2:
+        if sum(ranks) < minimum_rank:
             continue
         substitutions = {
             s.Symbol(f"n{arrow}_{5*i+j}"): int(r == c and r < rank)

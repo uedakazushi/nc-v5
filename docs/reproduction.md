@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.504。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.505。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 構造研究の再現と検証範囲（2026-12-06 / 第1版）
@@ -33,6 +33,10 @@ v0.500 の命題 `prop:cross-nodal-split-weight-three-normalized` は同じス�
 v0.501 の命題 `prop:cross-nodal-weight-three-localized` は `python scripts/check_cross_nodal_weight_three_localized.py` で再現する。行列式の各係数を順に可逆化して接合階数を検査し、最初の二型・族の各一配置と、第三型の正規化四場合を排除する。v0.502 では第三型の正規化17場合に同じ検査を適用し、五場合の排除と残る12場合の配置・プロファイル・ブロック階数を照合する。v0.503 は最初の二型・族の重み三の各一候補を、四項以下の圧縮小行列式による部分イデアルの局所化で追加排除する。入力の候補は上記の重み三のスクリプトが検証する。
 
 v0.504 の命題 `prop:cross-nodal-weight-three-schur` は `python scripts/check_cross_nodal_weight_three_schur.py` で再現する。零重み係数との可換条件の解空間に残る二矢の次数一の自己準同型方程式を課し、上側接合小行列式による簡約で正規化16場合を排除する。
+
+v0.505 の命題 `prop:cross-nodal-weight-four-normalized` は `python scripts/check_cross_nodal_weight_four.py` で再現する。重み四の被覆を再集計し、零重み係数を正規化した接合ブロックと微分を簡約して、最初の二型・族の各八プロファイルおよび第三型の六プロファイルを排除する。
+
+v0.505 の命題 `prop:cross-nodal-weight-five-normalized` は `python scripts/check_cross_nodal_weight_five.py` で再現する。重み五の零重み係数の全隣接ブロックを正階数に限定し、第一・第二型の残余が空で第三型が五配置・六プロファイルであることを照合する。
 
 v0.498 の系 `cor:cross-nodal-value-weight-two-excluded` は `python scripts/check_cross_nodal_weight_two.py` で再現する。先頭列の比例と比例定数の条件を有理数上で検算し、前段に残った配置の全二十場合を排除する。
 
