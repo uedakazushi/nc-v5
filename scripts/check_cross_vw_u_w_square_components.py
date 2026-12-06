@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Verify the full rank stratum containing the nonrigid Schur family."""
+"""Verify both remaining rank strata on the moving-family chart."""
 
 import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
 from check_cross_vw_u_w_square_rank_strata import (
-    NONRIGID_SCHUR_PROFILE, arrow_matrix, block_minors, graded_endomorphism_equations, graded_layouts,
+    NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
 
@@ -16,8 +16,8 @@ def dense(block):
     return s.Matrix([[block.get((i, j), s.S.Zero) for j in cols] for i in rows])
 
 
-def main():
-    source, target, selected_w_ranks, ranks = NONRIGID_SCHUR_PROFILE
+def chart(profile):
+    source, target, selected_w_ranks, ranks = profile
     blocks, profiles = next((b, ps) for x, y, b, ps in graded_layouts(4)
                             if (x, y) == (source, target))
     assert ranks in profiles
@@ -36,6 +36,12 @@ def main():
         for f in block_minors(block, rank+1, ring, identity)
     }
 
+    return blocks, compressed, arrows, W, variables, equations
+
+
+def check_moving_family():
+    source, target, _, ranks = NONRIGID_SCHUR_PROFILE
+    blocks, compressed, arrows, W, variables, equations = chart(NONRIGID_SCHUR_PROFILE)
     U, V, _ = arrows
     c, d, e, f, h = U[4, 4], V[3, 3], U[3, 3], V[4, 4], V[2, 1]
     delta = U[1, 1]*U[2, 2] - U[1, 2]*U[2, 1]
@@ -137,5 +143,40 @@ def main():
     print("two 12-dimensional moving-determinant branches; all complementary cases are non-Schur")
 
 
+def check_companion():
+    source, target, _, ranks = NON_SCHUR_COMPANION_PROFILE
+    blocks, compressed, arrows, W, variables, equations = chart(NON_SCHUR_COMPANION_PROFILE)
+    U, V, _ = arrows
+    c, d, e, f = U[4, 4], V[3, 3], U[3, 3], V[4, 4]
+    assert tuple(rank for _, rank in compressed) == (1, 1, 2, 3, 2, 0)
+    assert s.expand(dense(compressed[1][0]).det() - c*(c*d-e*f)) == 0
+    assert dense(compressed[4][0]) == V.extract([1, 2], [1, 2])
+
+    p, q = s.symbols("p q")
+    domain = s.QQ.frac_field(*variables, p, q)
+    def rank(matrix, substitutions):
+        return DomainMatrix.from_Matrix(matrix.xreplace(substitutions)).convert_to(domain).rank()
+
+    proportional = {U[2, j]: p*V[2, j] for j in range(3)}
+    zero_u = {U[2, j]: s.S.Zero for j in range(3)}
+    forced_top = {U[1, j]: (e*V[1, j]+q*V[2, j])/d for j in range(3)}
+    proportional_top = {U[1, j]: q*V[2, j] for j in range(3)}
+    matrices = [dense(block) for block in blocks]
+    endomorphisms = tuple(graded_endomorphism_equations(source, target, W))
+    assert tuple(required for required, _ in endomorphisms) == (1, 5, 6, 11, 3, 2)
+    for substitutions, expected in (
+        ({**zero_u, **forced_top, c: 0}, (1, 4, 6, 9, 3, 2)),
+        ({**zero_u, **forced_top, c: e*f/d}, (1, 4, 5, 9, 3, 2)),
+        ({**proportional, **proportional_top, e: 0, c: 0}, (1, 4, 5, 9, 3, 2)),
+        ({**zero_u, e: 0, c: 0}, (1, 4, 6, 10, 3, 2)),
+        ({**proportional, f: 0, d: 0}, (1, 5, 6, 10, 3, 2)),
+    ):
+        assert all(s.cancel(g.xreplace(substitutions)) == 0 for g in equations)
+        assert tuple(rank(matrix, substitutions) for matrix in matrices) == ranks
+        assert tuple(rank(s.Matrix(rows), substitutions) for _, rows in endomorphisms) == expected
+    print("companion stratum: all five cases are non-Schur")
+
+
 if __name__ == "__main__":
-    main()
+    check_moving_family()
+    check_companion()
