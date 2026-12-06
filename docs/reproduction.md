@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.467。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.468。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.468 の系 `cor:cross-product-distinct-roots-three-one-regular-excluded` は手計算で再現する。正則束で $B(\ker(BP))$ が $\operatorname{im}B$ に等しいことを使い、交換子像と二次元商を決めて純粋な $b$ 方向を消す。
 
 v0.467 の系 `cor:cross-product-distinct-roots-three-one-excluded` は手計算で再現する。係数像の交わりが交換子像だけの場合は純粋な $a_1$ 方向を、それより大きい場合は二次元商の特性多項式で純粋な $b$ 方向を消す。
 

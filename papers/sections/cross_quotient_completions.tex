@@ -14782,3 +14782,43 @@ Cayley--Hamilton により $\bar P^2-\tau\bar P=0$ である。
 このベクトルと独立である。第一方向の剛性に矛盾する。
 従って $C$ は階数二であり，階数和から $\delta=0$ を得る。
 \end{proof}
+
+\begin{corollary}[正則束の係数階数三・積階数一の全排除]
+\label{cor:cross-product-distinct-roots-three-one-regular-excluded}
+貼合せ型 $(vw,uw(w-u))$ の正則 $(u,w)$ 束では
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=1$ は起こらない。
+\end{corollary}
+\begin{proof}
+正則束では $s=0$ に正規化する。
+$C=[P,B]$、$J=\operatorname{im}C$、$K=\ker(BP)$、
+$E=\ker B$、$U=\operatorname{im}B$、$W=\operatorname{im}P$、
+$L=\operatorname{im}(BP)$ と置く。
+系~\ref{cor:cross-product-distinct-roots-three-one-excluded} により
+$\dim J=2$、$\delta=0$ である。
+命題~\ref{prop:cross-product-distinct-roots-three-one-image} により
+$\dim W=3$、$P(K)=E$、$P(E)\nsubseteq E$ である。
+特に $C(E)=L$ なので $J=L+P(U)$ であり，
+$BP|_E$ の階数一から $\dim(K\cap E)=1$、従って $B(K)=U$ である。
+
+圧縮接合が零なので $U\subseteq W+J=W+L$ である。
+もし $L\subseteq W$ なら $U=W$ となり，
+$B^2(V)=B(U)=L\subseteq J$ なので $a_0$ 方向の微分が零になる。
+従って $L\cap W=0$ であり，
+$\dim(W\cap U)=2$、$\dim(W+U)=4$ となる。
+さらに $P(U)\subset W$ かつ $J=L+P(U)$ なので，
+$M=P(U)$ は一次元である。
+
+Schur 性により $E\cap\ker P=0$ である。
+実際，共通核の非零ベクトルと $W+U$ を消す非零汎関数から
+階数一の共通自己準同型が得られる。
+$\ker P\subseteq K$ 上では $\delta=[-B]$ なので
+$B(\ker P)\subseteq U\cap J$ である。
+$B$ は二次元の $\ker P$ 上で単射であるから，
+$J\subseteq U$、特に $M\subseteq W\cap U$ となる。
+
+従って $P$ は $W/M$ に作用し，非零な $(W\cap U)/M$ を消す。
+系~\ref{cor:cross-product-distinct-roots-three-one-excluded} と同じ
+Cayley--Hamilton の計算により，$W/M$ 上の $P$ の跡を $\tau$ とすると
+$(P^3-\tau P^2)(V)\subseteq M\subseteq J$ である。
+この非零の純粋な $b$ 方向は第一方向の剛性に反する。
+\end{proof}
