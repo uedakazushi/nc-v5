@@ -53,6 +53,84 @@ def connected_zero_weight_charts(source, target, arrow, *, minimum_rank):
             yield ranks, substitutions
 
 
+@lru_cache(None)
+def even_interval_decompositions(dimensions, first_end=0):
+    """Multisets of even-length intervals with the prescribed dimensions."""
+    start = next((i for i, dimension in enumerate(dimensions) if dimension), None)
+    if start is None:
+        return ((),)
+    results = []
+    for end in range(start+1, len(dimensions), 2):
+        if not all(dimensions[start:end+1]):
+            break
+        if end < first_end:
+            continue
+        rest = tuple(dimension - int(start <= i <= end) for i, dimension in enumerate(dimensions))
+        results.extend(
+            ((start, end), *other)
+            for other in even_interval_decompositions(rest, end if rest[start] else 0)
+        )
+    return tuple(results)
+
+
+def split_pencil_interval_charts(layout, ranks, point):
+    """Normalize the zero arrow and an invertible evaluation of the split pencil."""
+    source, target = layout
+    low, high = min(min(source), min(target)), max(max(source), max(target))
+    nodes = [
+        tuple(i for i, weight in enumerate(side) if weight == degree)
+        for degree in range(low, high+1) for side in (target, source)
+    ]
+    ranks_by_weight = dict(zip(sorted(set(source) & set(target)), ranks))
+    for parts in even_interval_decompositions(tuple(map(len, nodes))):
+        counts = Counter(low+edge//2 for start, end in parts for edge in range(start, end) if edge%2 == 0)
+        if any(counts[degree] != rank for degree, rank in ranks_by_weight.items()):
+            continue
+        offsets = [0]*len(nodes)
+        zero, linear = set(), set()
+        for start, end in parts:
+            path = [nodes[node][offsets[node]] for node in range(start, end+1)]
+            for node in range(start, end+1):
+                offsets[node] += 1
+            for edge, (left, right) in enumerate(zip(path, path[1:]), start):
+                if edge%2:
+                    linear.add((right, left))
+                else:
+                    zero.add((left, right))
+        a, b = point
+        substitutions = {}
+        for i, target_weight in enumerate(target):
+            for j, source_weight in enumerate(source):
+                slot = 5*i+j
+                if target_weight == source_weight:
+                    substitutions[s.Symbol(f"n0_{slot}")] = s.Integer((i, j) in zero)
+                elif target_weight == source_weight+1:
+                    x, y = s.symbols(f"n1_{slot} n2_{slot}")
+                    value = s.Integer((i, j) in linear)
+                    if a:
+                        substitutions[x] = (value-b*y)/a
+                    else:
+                        substitutions[y] = value/b
+        yield substitutions
+
+
+def split_cubic_interval_possible(case, layout, profile, ranks):
+    for point in ((1, 0), (0, 1), (1, 1), (1, -1)):
+        for substitutions in split_pencil_interval_charts(layout, ranks, point):
+            base, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
+            if base.contains(s.Integer(1)) or projected_obstruction(
+                case, profile, substitutions, base, compress_projection=True,
+            ) is not None:
+                continue
+            full = complete_compressed_ideal(compressed, base)
+            if full.contains(s.Integer(1)) or projected_obstruction(
+                case, profile, substitutions, full, compress_projection=True,
+            ) is not None or compressed_derivative_obstruction(case, profile, substitutions, full) is not None:
+                continue
+            return True
+    return False
+
+
 def localized_projected_possible(case, layout, weights, profile, substitutions, ideal):
     inverse = s.Symbol("det_inverse")
     for coefficient in case[1]:
@@ -319,6 +397,16 @@ SPLIT_CUBIC_JOINT_DERIVATIVE_CHARTS = {
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 7, 4, 2), (1, 1)),
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 7, 4, 2), (2, 1)),
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 7, 4, 2), (2, 2)),
+}
+
+
+SPLIT_CUBIC_INTERVAL_CHARTS = {
+    (((0, 0, 0, 1, 1), (0, 1, 1, 1, 2)), (2, 5, 7, 4, 0), (1, 1)),
+    (((0, 0, 0, 1, 1), (0, 1, 1, 1, 2)), (2, 5, 7, 4, 0), (1, 2)),
+    (((0, 0, 0, 1, 1), (0, 1, 1, 1, 2)), (2, 6, 6, 4, 0), (1, 2)),
+    (((0, 1, 1, 1, 2), (1, 1, 2, 2, 2)), (0, 3, 7, 6, 2), (1, 1)),
+    (((0, 1, 1, 1, 2), (1, 1, 2, 2, 2)), (0, 3, 7, 6, 2), (2, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (2, 5, 6, 4, 1), (1, 2)),
 }
 
 
@@ -596,6 +684,10 @@ def check(*, degrees=None, model_names=None, localized=False):
                 layout, profile, ranks
             ) == CUBIC_EVALUATION_CHART:
                 continue
+            chart = layout, profile, ranks
+            if degree == 3 and name == "split quadratic" and chart in SPLIT_CUBIC_INTERVAL_CHARTS:
+                if not split_cubic_interval_possible(case, layout, profile, ranks):
+                    continue
             ideal, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=4)
             if projected_obstruction(case, profile, substitutions, ideal) is not None:
                 continue
@@ -687,7 +779,6 @@ def check(*, degrees=None, model_names=None, localized=False):
                     compress_projection=True,
                 ):
                     continue
-            chart = layout, profile, ranks
             if degree == 3 and name == "split quadratic" and (
                 chart in SPLIT_CUBIC_COMPRESSED_PROJECTION_CHARTS
                 or chart in SPLIT_CUBIC_JOINT_DERIVATIVE_CHARTS
@@ -862,7 +953,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (8, 15, 18), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (8, 15, 18), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (4, 5, 7), 4: (7, 10, 14), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (1, 1, 1), 4: (7, 10, 14), 5: (0, 0, 0)},
 }
 
 

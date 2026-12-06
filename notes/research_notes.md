@@ -2163,3 +2163,5 @@ v0.530 の命題 `prop:cross-nodal-split-cubic-weight-one-derivative` は、三�
 v0.531 の命題 `prop:cross-nodal-split-cubic-two-middle-profiles` では、同じ四評価の微分階数検査を別配置の二つの接合階数列に適用して全排除した。残りは4配置・5階数列・8チャート。
 
 v0.532 の命題 `prop:cross-nodal-split-cubic-full-derivative` は、全圧縮小行列式を課すことで一チャートを排除する。同じ接合階数列では零重みブロック階数 $(1,2)$ が残る。全体は4配置・5階数列・7チャート。
+
+v0.533 の命題 `prop:cross-nodal-split-cubic-interval-cover` は、可逆な行列式評価で零重み矢と評価した重み一の矢を道型の偶数区間に同時正規化する。六チャートの全48正規形を排除し、重み三の分裂二次型は接合階数列 $(3,6,6,3,0)$、零重み階数 $(1,2)$ の一チャートが残る。

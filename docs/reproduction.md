@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.532。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.533。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 構造研究の再現と検証範囲（2026-12-06 / 第1版）
@@ -37,6 +37,11 @@ v0.504 の命題 `prop:cross-nodal-weight-three-schur` は `python scripts/check
 v0.505 の命題 `prop:cross-nodal-weight-four-normalized` は `python scripts/check_cross_nodal_weight_four.py` で再現する。重み四の被覆を再集計し、零重み係数を正規化した接合ブロックと微分を簡約して、最初の二型・族の各八プロファイルおよび第三型の六プロファイルを排除する。
 
 v0.505 の命題 `prop:cross-nodal-weight-five-normalized` は `python scripts/check_cross_nodal_weight_five.py` で再現する。重み五の零重み係数の全隣接ブロックを正階数に限定し、第一・第二型の残余が空で第三型が五配置・六プロファイルであることを照合する。
+
+v0.533 の命題 `prop:cross-nodal-split-cubic-interval-cover` は同じ重み三のコマンドで再現する。
+可逆な各評価で $N_0$ と評価した重み一の矢を道型の偶数区間の直和に同時正規化する。
+追加排除は六チャートの四評価、各二区間正規形の全48場合で、SymPy と Singular の有理数上の計算で照合した。
+残る被覆上界は `(1, 1, 1)`。
 
 v0.532 の命題 `prop:cross-nodal-split-cubic-full-derivative` は同じ重み三のコマンドで再現する。
 圧縮接合小行列式をすべて課した追加の一チャートについて、三つの評価では重み一の圧縮接合微分が零、
