@@ -14884,3 +14884,51 @@ $P(H\cap K)\subseteq E\cap J$ である。
 の $K\to V/J$ での評価が零となり，剛性に反する。
 従って $\dim(H\cap K)=1$ である。
 \end{proof}
+
+\begin{corollary}[特異束の逆順積と固有直線]
+\label{cor:cross-product-distinct-roots-three-one-reverse-and-kernel}
+貼合せ型 $(vw,uw(w-u))$ の特異 $(u,w)$ 束の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=1$ とする。
+$A=I-sB$、$D=BA$、$U=\operatorname{im}B$、$W=\operatorname{im}P$、
+$L=\operatorname{im}(BP)$、$M=\operatorname{im}(PB)$、
+$J=\operatorname{im}[P,B]$ と置く。このとき
+\[
+ \dim\ker A=1,\qquad \dim M=1,\qquad J=L\oplus M,\qquad
+ J\cap U=L,\qquad J\cap W=M .
+\]
+さらに $D(\ker P)\subseteq L$ であり，
+$1\le\dim(W\cap U)\le2$ である。
+$\dim(W\cap U)=1$ の場合は $\operatorname{im}D=(W\cap U)\oplus L$ となる。
+\end{corollary}
+\begin{proof}
+$E=\ker B$、$K=\ker(BP)$ と置く。
+命題~\ref{prop:cross-product-distinct-roots-three-one-image} と
+系~\ref{cor:cross-product-distinct-roots-three-one-excluded} より
+$P(K)=E$、$\dim W=3$、$[P,B](E)=L$、$\dim J=2$、$\delta=0$ である。
+従って $J=L+P(U)=L+M$ である。
+もし $J\subseteq W$ なら，純粋な三つの $b$ 方向は
+$P:K\to E$ を経由し，$\operatorname{Hom}(E,W/J)$ に値を取る。
+この空間は二次元なので，第一方向の剛性に反する。
+よって $J\nsubseteq W$ であり，$M\subseteq W$ から
+$\dim M=1$、$L\cap W=0$、$J\cap W=M$ となる。
+
+$H=\ker A$ と置く。$H\subseteq U$ なので $P(H)\subseteq M$ である。
+命題~\ref{prop:cross-product-distinct-roots-three-one-pencil-kernel} により
+$\dim H=2$ なら $P|_H$ は単射であり，$\dim M=1$ に矛盾する。
+従って $\dim H=1$ であり，$\ker D=E\oplus H$ から $\operatorname{rank}D=2$ である。
+
+$[P,B](E)=L$ から $\dim(K\cap E)=1$ なので $K+E=V$ であり，
+$D(K)=D(V)$ である。$\delta=0$ により $D(K)\subseteq W+J=W+L$ となる。
+$Z=W\cap U$ と置くと $D(V)\subseteq Z\oplus L$ である。
+従って $1\le\dim Z\le2$ であり，$\dim Z=1$ なら
+$D(V)=Z\oplus L$ である。
+
+もし $M\subseteq U$ なら $M\subseteq Z$ である。
+$\dim Z=1$ の場合は $D(V)=J$ となり，純粋な $a_1$ 方向が零になる。
+$\dim Z=2$ の場合は $P$ が $W/M$ に作用して $Z/M$ を消すので，
+$W/M$ 上の $P$ の跡を $\tau$ とすれば Cayley--Hamilton により
+$(P^3-\tau P^2)(V)\subseteq M$ である。
+この純粋な $b$ 方向も剛性に反する。従って $M\cap U=0$ であり，
+$J\cap U=L$ を得る。最後に $\ker P\subseteq K$ 上では
+$\delta=[-D]$ なので $D(\ker P)\subseteq J\cap U=L$ である。
+\end{proof}
