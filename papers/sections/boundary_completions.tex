@@ -1953,3 +1953,42 @@ $R=(0,2,4)$、$S=(1,3,4)$ では $(C_0)_{R,S}=\operatorname{diag}(1,-1,-1)$
 \]
 を与える。この行列の $(1,3)$ 成分は $-2b_9b_{22}$ であり、矛盾する。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e22-rank-zero-empty}
+$E_{22}$ 型の非零第二行列式枝で、圧縮行列の右下ブロックの階数が零である
+剛性 Schur 補完は存在しない。
+\end{proposition}
+
+\begin{proof}
+$PA=P(I-sP)=0$ である。$s=0$ なら $P=0$ であり、非零第二行列式が
+一つの一次形式の冪となるので
+命題~\ref{prop:quadratic-distinct-e22-pencil-bound} に反する。
+$s\ne0$ なら、$P$ は固有値 $0,d=1/s$ を持つ半単純行列である。
+同じ一因子排除によって両固有空間 $V_0,V_1$ は非零である。
+この順で $B=\left(\begin{smallmatrix}K&F\\J&G\end{smallmatrix}\right)$ と書くと、
+圧縮行列の右上と左下のブロックはそれぞれ
+\[
+ U=\begin{pmatrix}0&F\\dJ&dG\end{pmatrix},\qquad
+ V=\begin{pmatrix}-K&-dF\\dJ&0\end{pmatrix}
+\]
+となる。右下ブロックが零なので、圧縮行列の階数は少なくとも
+$\operatorname{rank}U+\operatorname{rank}V$ である。
+各行列の階数は $\operatorname{rank}F+\operatorname{rank}J$ 以上なので、
+階数三の接合条件は $\operatorname{rank}F+\operatorname{rank}J\le1$ を与える。
+両方が零なら固有空間への射影が Schur 性に反する。
+
+$J=0$ の場合、$B$ の冪零性から $K,G$ は冪零である。
+もし $[K\ F]$ が $V_0$ への全射でなければ、$K,F$ を消す非零の共変ベクトルと
+$\ker K$ の非零ベクトルの外積を $V_0$ 上に置くことで、
+$P,B$ に可換な階数一写像を得る。
+同様に、$\left(\begin{smallmatrix}F\\G\end{smallmatrix}\right)$
+が単射でなければ、その核のベクトルと $G$ を消す共変ベクトルの外積を
+$V_1$ 上に置くことで Schur 性に反する。
+従って $\operatorname{rank}V\ge\dim V_0$、
+$\operatorname{rank}U\ge\dim V_1$ であり、圧縮行列の階数は少なくとも五となる。
+
+$F=0$ の場合にも同じ外積の議論から $[J\ G]$ は全射、
+$\left(\begin{smallmatrix}K\\J\end{smallmatrix}\right)$ は単射である。
+今度は $\operatorname{rank}U\ge\dim V_1$、
+$\operatorname{rank}V\ge\dim V_0$ となる。いずれの場合も接合階数三に矛盾する。
+\end{proof}
