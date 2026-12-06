@@ -127,7 +127,7 @@ def polynomial_filter(blocks, coefficients):
             if len(minor) <= 2
         })
 
-    def test(profile, masks):
+    def test(profile, masks, patterns, requirements, kernel, cokernel):
         # A bounded subset suffices for exclusions and keeps elimination small.
         generators = {s.prod(mask) for mask in masks}
         candidates = {f for degree, rank in zip(blocks, profile) for f in equations(degree, rank)}
@@ -139,6 +139,27 @@ def polynomial_filter(blocks, coefficients):
         for entries, rank in zip(blocks.values(), profile):
             if 0 < rank <= 2 and next(block_minors(entries, rank, reduced_ring, reduce), None) is None:
                 return "polynomial rank exclusions"
+        ranks = dict(zip(blocks, profile))
+        reduced_blocks = {
+            d: {key: value.as_expr() for key, entry in entries.items()
+                if (value := reduce(reduced_ring.from_expr(entry)))}
+            for d, entries in blocks.items()
+        }
+
+        @lru_cache(None)
+        def projected(degree, coordinate, side):
+            entries = {key: value for key, value in reduced_blocks[degree].items()
+                       if key[side] != coordinate}
+            rank = ranks[degree]
+            if matching_bound(entries) < rank:
+                return False
+            if rank <= 4:
+                return next(block_minors(entries, rank, reduced_ring, reduce), None) is not None
+            return True
+
+        if not all(derivative_support_possible(pattern, required, kernel, cokernel, projected)
+                   for pattern, required in zip(patterns, requirements)):
+            return "polynomial projected derivative exclusions"
         return None
 
     return test
@@ -240,7 +261,7 @@ def census():
                            for pattern, required in zip(patterns, (req1, req2))):
                     statuses["projected derivative exclusions"] += 1
                     continue
-                obstruction = test_polynomial(profile, masks)
+                obstruction = test_polynomial(profile, masks, patterns, (req1, req2), kernel, cokernel)
                 if obstruction:
                     statuses[obstruction] += 1
                     continue
@@ -259,15 +280,16 @@ if __name__ == "__main__":
     common = (
         {"graded rigidity exclusion": 63, "graded Schur exclusion": 20, "remaining": 43,
          "derivative support exclusions": 3, "determinant support exclusions": 59,
-         "projected derivative exclusions": 14, "polynomial determinant exclusions": 3},
-        {2: 4, 3: 13, 4: 16, 5: 3},
-        {2: 5, 3: 50, 4: 64, 5: 8},
+         "projected derivative exclusions": 14, "polynomial determinant exclusions": 3,
+         "polynomial projected derivative exclusions": 64},
+        {2: 2, 3: 5, 4: 13, 5: 3},
+        {2: 3, 3: 20, 4: 34, 5: 6},
     )
     assert result["double root"] == result["three roots"] == common
     assert result["split quadratic"] == (
         {"graded rigidity exclusion": 48, "graded Schur exclusion": 20, "remaining": 58,
          "determinant support exclusions": 110, "projected derivative exclusions": 58,
-         "polynomial determinant exclusions": 14},
-        {2: 6, 3: 16, 4: 22, 5: 5},
-        {2: 8, 3: 95, 4: 88, 5: 15},
+         "polynomial determinant exclusions": 14, "polynomial projected derivative exclusions": 84},
+        {3: 6, 4: 12, 5: 5},
+        {3: 39, 4: 68, 5: 15},
     )
