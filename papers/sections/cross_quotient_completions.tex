@@ -13459,3 +13459,58 @@ $PBx=Cx\in W\cap\operatorname{im}C=0$ となる。
 $B^2Q|_K=B^2|_K$ なので，純粋な $a_0$ 方向が接合微分の余分な核を与え，
 第一方向の剛性に反する。
 \end{proof}
+
+\begin{proposition}[特異な $(u,w)$ 束を含む混合正規化]
+\label{prop:cross-product-distinct-roots-mixed}
+貼合せ型 $(vw,uw(w-u))$ の非零行列式の rigid Schur completion は，
+$t,s\in\{0,1,2,3,4,5\}$ のいずれかを使って
+$R=I-tP$、$Q=R-sB$ と正規化できる。
+この表示で $K=\ker(BP)$、$C=[P,B]$ と置くと圧縮接合写像は
+\[
+ \delta:K\longrightarrow\operatorname{coker}C,\qquad
+ \delta=[PR(R-P)-BR^2+sB^2R].
+\]
+さらに $\operatorname{rank}C+\operatorname{rank}(BP)+\operatorname{rank}\delta=3$、
+$\operatorname{rank}P\ge3$、$2\le\operatorname{rank}B\le4$ である。
+$(u,w)$ 束が特異な枝では $s\ne0$ であり，
+$\det(I-sB+xP)$ は $x$ の恒等零多項式となる。
+\end{proposition}
+\begin{proof}
+$\det N(u,v,1)$ は各変数で次数高々五の非零多項式なので，
+六点ずつの格子のどこかで零でない。
+$N(t,s,1)=I$ と正規化して $Q=I-tP-sB$ を得る。
+
+標準交代 block の左核の成分を $(x,y,z)$ とすれば
+$xQ=zP$、$xB=yP$、$yQ=zB$ である。
+$\xi=tx+sy+z$ と置くと，三式と $tP+sB+Q=I$ により
+$(x,y,z)=(\xi P,\xi B,\xi Q)$ となる。
+逆にこの表示で $\xi C=0$ なら $[P,Q]=-sC$、$[B,Q]=tC$ によって
+三式を満たす。商 block の右核は $(x',y')$ で
+$Px'+Qy'=0$、$By'=0$ を満たすので，第一式の $Q$ を $R$ で置き換えられる。
+$z'=ty'-x'$ とすれば $(x',y')=(-Rz',Pz')$、$z'\in K$ である。
+従って二つの block の階数は $10+\operatorname{rank}C$ と
+$5+\operatorname{rank}(BP)$ である。
+
+六つの拡大方向の評価は
+$(-B^2R,-BQR,-Q^2R,P^3,PQP,Q^2P)$ である。
+$K$ 上で $QP=RP$ であり，$Q^2P=R^2P+stBP^2$ である。
+さらに $BP^2|_K=-CP|_K$ なので，三つの純粋な $b$ 方向は余核で
+$P^3,P^2R,PR^2$ と評価できる。
+$a_1=b_2=1$、$b_1=-1$ を代入して表示の $\delta$ を得る。
+階数十八の式により主張の階数和となる。
+
+もし $\operatorname{rank}P\le2$ なら，$P$ の最小多項式の次数は三以下であり，
+$P$ は特異なので定数項は零である。
+従ってこの最小多項式は $P^3,P^2R,PR^2$ の非自明な線型結合となり，
+純粋な $b$ 方向の余分な微分核を与える。よって $\operatorname{rank}P\ge3$ である。
+
+$B^2R|_K=B^2|_K$ であるから，$B=0$ は剛性に反する。
+$B=ab^{\mathsf t}$ が階数一なら，$BP=0$ の場合は
+$BQR=B-sB^2$ と $B^2R=B^2$ が従属する。
+$BP\ne0$ の場合，$b^{\mathsf t}P$ と $b^{\mathsf t}$ が比例すれば
+$K=\ker B$ となり，比例しなければ $\operatorname{im}B\subseteq\operatorname{im}C$
+となる。両場合で純粋な $a_0$ 方向が微分で零になる。
+従って階数一も排除され，階数五の排除は
+命題~\ref{prop:cross-product-distinct-roots-initial} による。
+最後に $N(t+x,0,1)=I-sB+xP$ なので特異束の主張が従う。
+\end{proof}
