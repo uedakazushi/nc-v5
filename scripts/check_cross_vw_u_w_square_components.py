@@ -4470,6 +4470,31 @@ def check_quartic_double_pencil_one_one_fourth_three():
     print("quartic double pencil fourth three: projected rank formula verified")
 
 
+def check_quartic_double_pencil_one_one_zero_row():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 2, 2, 2)
+    k = s.Symbol("k")
+    cases = (
+        ((0, 4, 8, 5, 1), s.Matrix([[0, k], [0, 1]]), 5, False),
+        ((0, 4, 7, 5, 2), s.eye(2), 4, True),
+    )
+    for profile, head, rank, invertible in cases:
+        _, compressed, (U, V, _), _, _, _ = chart((x, y, (1, 1), profile))
+        A, B = U[:2, :2], V[:2, :2]
+        C, D = U[3:5, 2:4], V[3:5, 2:4]
+        X, Y = U[2:3, 2:4], V[2:3, 2:4]
+        assert tuple(r for _, r in compressed) == (0, 2, rank, 4, profile[-1])
+        normal = {**dict.fromkeys(A[1:2, :], 0), **dict(zip(B, head))}
+        third = dense(compressed[2][0]).xreplace(normal)
+        assert third[:2, :] == s.Matrix([[0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0]])
+        projected = third[2:, [0, 1, 2, 4, 5]]
+        assert projected[-2:, :] == s.zeros(2, 3).row_join(C)
+        N, M = X.col_join(C), Y.col_join(D)
+        reduced = (-projected[2:3, :3]).col_join(projected[:2, :3])
+        expected = (-M[:, 1]).row_join(N[:, 1]).row_join(int(invertible)*N[:, 0]-A[0, 0]*M[:, 0])
+        assert reduced == expected
+    print("quartic double pencil zero row: both projected block formulas verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4551,3 +4576,4 @@ if __name__ == "__main__":
     check_quartic_double_pencil_last()
     check_quartic_double_pencil_one_one_fourth()
     check_quartic_double_pencil_one_one_fourth_three()
+    check_quartic_double_pencil_one_one_zero_row()
