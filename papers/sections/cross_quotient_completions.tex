@@ -15736,3 +15736,74 @@ $\operatorname{tr}B=\lambda+\mu$ が一次で動くため，第二方向の剛�
 命題~\ref{prop:cross-product-distinct-roots-three-two-zero-pair-mixed} により
 $s=0$ では起こらない。
 \end{proof}
+
+\begin{corollary}[零固有値部分 $(2,1)$ の混合交換子像の全排除]
+\label{cor:cross-product-distinct-roots-three-two-zero-pair-mixed-excluded}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ とし，
+零側の型を $(2,1)$ とする。このとき交換子像は非零一般化固有空間に含まれる。
+\end{corollary}
+\begin{proof}
+系~\ref{cor:cross-product-distinct-roots-three-two-zero-pair-invariant-excluded} により，
+零側だけに含まれる交換子像は排除済みである。
+混合交換子像 $L=\langle e_1+a\rangle$ が残ると仮定する。
+命題~\ref{prop:cross-product-distinct-roots-three-two-zero-pair-mixed} と
+系~\ref{cor:cross-product-distinct-roots-three-two-zero-pair-mixed-vanishing} により，
+$C=[P,B]=(e_1+a)f$ は $H$ を消し，
+$T=P|_H$ は $B|_H$ と可換で像が $\langle a\rangle$ の階数一写像である。
+$Ba=\lambda a$ と置く。
+同命題の証明と同様に $Be_2=e_1$、$Bz=Be_1=0$、
+$f(e_1)=f(e_2)=0$、$f(z)=1$ とすると，
+\[
+ Pe_1=p e_1,\qquad Pe_2=u e_1+p e_2+v z,\qquad
+ Pz=w e_1-e_2+rz-\lambda^{-1}a
+\]
+と書ける。$T$ の核は固有値 $1/s$ の固有直線である。
+実際，$\ker T$ 上の圧縮接合は $B(I-sB)(\ker T)\subset L\cap H=0$ を与える。
+
+$d\ne0$ と $k\in H$ を $Tk=d a$ となるように取る。
+$K=\ker(BP)$ は $e_1,\ker T,x=e_2+pz+(p/(\lambda d))k$ で張られる。
+$Px=(u+pw)e_1+Jz$、$J=v+pr$ である。
+$J=0$ なら $P(K)$ は一次元の $P$ 不変空間 $\langle e_1\rangle$ に含まれ，
+純粋な $b$ 方向の剛性に反する。
+$g(X)=1+\ell X+mX^2=(1-tX)(1-(t+1)X)$ と置くと，
+$x$ の圧縮接合の $e_2,z$ 成分から
+\[
+ \ell+m(p+r)=0,\qquad mJ=1
+\]
+を得る。$Ta=d_a a$ と書くと，
+これらの等式により $g(P)Px$ の $e_1,a$ 成分はそれぞれ
+$(u+pw)g(p)-u$、$-(d_a-p)/\lambda$ となる。
+$B(I-sB)x=e_1+\kappa a$ と書けば，
+残る接合条件は
+\[
+ pg(p)=0,\qquad
+ (u+pw)g(p)-u-1+(d_a-p)/\lambda+\kappa=0 .
+\]
+
+まず $\ker T\ne\langle a\rangle$ とする。
+$H=\langle a\rangle\oplus\ker T$ の基底で $B|_H$ は固有値
+$\lambda,1/s$ の対角行列であり，$k=a$、$d_a=d$ とできる。
+このとき $\kappa=p(1-s\lambda)/d$ である。
+$p=0$ なら最後の接合式は $d=\lambda$ を与えるので，
+この等式を保って $\lambda,d$ を動かせる。
+$p\ne0$ なら $g(p)=0$ なので，$d$ を固定して $\lambda$ を動かし，
+\[
+ u=-1+(d-p)/\lambda+p(1-s\lambda)/d
+\]
+により接合を保てる。どちらも正規化点と接合階数十八を保つが
+$B$ の跡を変えるので，第二方向の剛性に反する。
+
+次に $\ker T=\langle a\rangle$ とする。
+このとき $d_a=0$、$\lambda=1/s$ であり，
+$k$ を補ベクトルとして $Bk=b a+\lambda k$ と書ける。
+これは可換性 $BT=TB$ により $H/\langle a\rangle$ の固有値も $\lambda$ であるためである。
+従って $\kappa=-pb/(\lambda d)$ となる。
+最後の接合式から $p=0$ は不可能であり，
+$g(p)=0$ と $u=-1-p/\lambda-pb/(\lambda d)$ を得る。
+$d,\lambda$ を固定して $b$ を動かし，この式で $u$ を調整すれば，
+正規化点と接合階数十八が保たれる。
+ところが $B|_H-\lambda I=(b/d)P|_H$ の比例係数は
+同時共役で不変であり，この変形では一次で変化する。
+従ってこの場合も第二方向の剛性に反する。
+\end{proof}
