@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Verify the full rank stratum containing the nonrigid Schur family."""
+
+import sympy as s
+from sympy.polys.matrices import DomainMatrix
+
+from check_cross_vw_u_w_square_rank_strata import (
+    NONRIGID_SCHUR_PROFILE, arrow_matrix, block_minors, graded_endomorphism_equations, graded_layouts,
+    groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
+)
+
+
+def dense(block):
+    rows = sorted({i for i, _ in block})
+    cols = sorted({j for _, j in block})
+    return s.Matrix([[block.get((i, j), s.S.Zero) for j in cols] for i in rows])
+
+
+def main():
+    source, target, selected_w_ranks, ranks = NONRIGID_SCHUR_PROFILE
+    blocks, profiles = next((b, ps) for x, y, b, ps in graded_layouts(4)
+                            if (x, y) == (source, target))
+    assert ranks in profiles
+    arrows = [arrow_matrix(source, target, a) for a in range(3)]
+    W = next(normal for w_ranks, _, normal, _ in rank_charts(source, target, arrows, 4)
+             if w_ranks == selected_w_ranks)
+    normalization = {value: W[i, j] for (i, j), value in arrows[2].todok().items()}
+    blocks = [{key: value for key, f in block.items() if (value := f.xreplace(normalization))}
+              for block in blocks.values()]
+    variables = sorted(arrows[0].free_symbols | arrows[1].free_symbols, key=str)
+    assert len(variables) == 16
+    ring, identity = normal_forms(groebner([], variables))
+    compressed = [remove_constant_pivots(block, rank, ring) for block, rank in zip(blocks, ranks)]
+    equations = {
+        f.as_expr() for block, rank in compressed if rank < matching_bound(block)
+        for f in block_minors(block, rank+1, ring, identity)
+    }
+
+    U, V, _ = arrows
+    c, d, e, f, h = U[4, 4], V[3, 3], U[3, 3], V[4, 4], V[2, 1]
+    delta = U[1, 1]*U[2, 2] - U[1, 2]*U[2, 1]
+    a = U[2, 1]*V[2, 2] - U[2, 2]*h
+    b = h*V[1, 0] - V[2, 0]*V[1, 1]
+    q = h*V[1, 2] - V[2, 2]*V[1, 1]
+    assert dense(compressed[1][0]) == s.Matrix([[-e*f+c*d, f], [0, c]])
+    assert dense(compressed[2][0]) == s.Matrix([
+        [V[2, 0], V[2, 1], V[2, 2], 0],
+        [-U[2, 0], -U[2, 1], -U[2, 2], 0],
+        [-e*V[1, j]+d*U[1, j] for j in range(3)] + [e-d],
+        [-e*f*V[1, j]+d*f*U[1, j] for j in range(3)] + [-d*f],
+    ])
+    assert dense(compressed[3][0]) == s.Matrix([
+        [-V[2, 1], -V[2, 2], U[2, 1], U[2, 2], V[2, 0], 0, 0],
+        [V[1, 1], V[1, 2], -U[1, 1], -U[1, 2], U[1, 0]-V[1, 0], U[1, 1], U[1, 2]],
+        [0, 0, 0, 0, U[2, 0], U[2, 1], U[2, 2]],
+        [d*V[1, 1], d*V[1, 2], -d*U[1, 1], -d*U[1, 2], -d*V[1, 0], 0, 0],
+    ])
+
+    assert len(equations) == 25
+    for generator in (c*(e*f-c*d), d*delta**2, q):
+        assert s.expand(generator) in equations or s.expand(-generator) in equations
+
+    reduced_c = {s.expand(value) for equation in equations
+                 if (value := equation.xreplace({d: s.S.Zero, f: s.S.Zero}))}
+    assert reduced_c in ({s.expand(q)}, {s.expand(-q)})
+    mixed_minor = s.Matrix.vstack(V[1, :3], V[2, :3], s.Matrix([[0, U[2, 1], U[2, 2]]])).det()
+    reduced_ab = {s.expand(value) for equation in equations
+                  if (value := equation.xreplace({c: s.S.Zero, d: s.S.Zero}))}
+    assert {s.expand(q), s.expand(e**2*f*(mixed_minor - U[2, 0]*q))} <= (
+        reduced_ab | {-value for value in reduced_ab}
+    )
+    assert len(reduced_ab) == 2
+
+    common = {c: s.S.Zero, d: s.S.Zero, V[1, 2]: V[2, 2]*V[1, 1]/h}
+    reduced = {value for equation in equations if (value := s.factor(equation.xreplace(common)))}
+    remaining = s.factor(e**2*f*a*b/h)
+    assert reduced in ({remaining}, {-remaining})
+    branch_a = {**common, U[2, 2]: U[2, 1]*V[2, 2]/h}
+    branch_b = {**common, V[1, 0]: V[2, 0]*V[1, 1]/h}
+    intersection = {**branch_a, **branch_b}
+
+    p, v_ratio = s.symbols("p v_ratio")
+    domain = s.QQ.frac_field(*variables, p, v_ratio)
+    def rank(matrix, substitutions):
+        return DomainMatrix.from_Matrix(matrix.xreplace(substitutions)).convert_to(domain).rank()
+
+    matrices = [dense(block) for block in blocks]
+    endomorphisms = tuple(graded_endomorphism_equations(source, target, W))
+    assert tuple(q for q, _ in endomorphisms) == (1, 5, 6, 11, 3, 2)
+    for substitutions, expected in (
+        (branch_a, (1, 5, 6, 11, 3, 2)),
+        (branch_b, (1, 5, 6, 11, 3, 2)),
+        (intersection, (1, 5, 6, 10, 3, 2)),
+    ):
+        assert tuple(rank(matrix, substitutions) for matrix in matrices) == ranks
+        assert tuple(rank(s.Matrix(rows), substitutions) for _, rows in endomorphisms) == expected
+        assert s.cancel((e*f*h*delta).xreplace(substitutions)) != 0
+
+    branch_c = {d: s.S.Zero, f: s.S.Zero, V[1, 2]: V[2, 2]*V[1, 1]/h}
+    assert tuple(rank(matrix, branch_c) for matrix in matrices) == ranks
+    assert tuple(rank(s.Matrix(rows), branch_c) for _, rows in endomorphisms) == (1, 4, 6, 11, 3, 2)
+
+    # The charts using a nonzero bottom row are dense in the corresponding
+    # rank-one matrix varieties. The zero U bottom row is a separate case.
+    rank_one_u = {U[1, j]: p*U[2, j] for j in range(3)}
+    zero_u = {U[2, j]: s.S.Zero for j in range(3)}
+    rank_one_v_tail = {V[1, j]: v_ratio*V[2, j] for j in (1, 2)}
+    rank_one_v = {**rank_one_v_tail, V[1, 0]: v_ratio*V[2, 0]}
+    for substitutions, expected in (
+        ({**rank_one_u, **rank_one_v_tail, e: 0, c: 0}, (1, 4, 6, 11, 3, 2)),
+        ({**rank_one_u, **rank_one_v, c: 0}, (1, 4, 6, 10, 3, 2)),
+        ({**rank_one_u, **rank_one_v, c: e*f/d}, (1, 5, 6, 10, 3, 2)),
+        ({**zero_u, **rank_one_v_tail, c: 0}, (1, 4, 6, 10, 3, 2)),
+        ({**zero_u, **rank_one_v_tail, c: e*f/d}, (1, 5, 6, 10, 3, 2)),
+    ):
+        assert all(s.cancel(g.xreplace(substitutions)) == 0 for g in equations)
+        assert tuple(rank(s.Matrix(rows), substitutions) for _, rows in endomorphisms) == expected
+
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U + v*V + w*W).det(method="domain-ge")
+    ratio_a = (U[2, 1]/h).xreplace(branch_a)
+    determinant_scale = e*f*(U[1, 1]*V[2, 2] - U[1, 2]*h)
+    assert s.cancel(determinant.xreplace(branch_a) -
+                    determinant_scale*u**2*v*w*(ratio_a*u+v)) == 0
+    assert s.cancel(determinant.xreplace(intersection) - determinant.xreplace(branch_a)) == 0
+    assert ratio_a.free_symbols and determinant_scale != 0
+    assert determinant.xreplace(branch_c) != 0
+    lambda_coefficient = U[2, 2]*V[1, 1] - U[2, 1]*V[1, 2] + U[1, 1]*V[2, 2] - U[1, 2]*h
+    assert s.expand(determinant -
+                    w*(e*u+d*v)*(c*u+f*v)*(delta*u**2+lambda_coefficient*u*v-q*v**2)) == 0
+    parameter = s.Symbol("t")
+    family = dict.fromkeys(variables, s.S.Zero)
+    family.update({U[1, 1]: parameter, U[1, 2]: 1, U[2, 0]: -1, U[2, 2]: 1,
+                   e: 1, h: -1, f: 1})
+    assert all(s.cancel(g.xreplace(family) - family[z]) == 0 for z, g in branch_b.items())
+    assert (e*f*h*delta).xreplace(family) == -parameter
+    print("two 12-dimensional moving-determinant branches; all complementary cases are non-Schur")
+
+
+if __name__ == "__main__":
+    main()

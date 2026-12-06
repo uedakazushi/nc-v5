@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.262。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.263。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.263 の命題 `prop:cross-vw-u-w-square-family-stratum-exclusion`は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。圧縮接合 block の式、二つの12次元成分上の階数と行列式、交わりと他の境界分岐での自己準同型行列の階数を有理数の分数体上で確認する。指定した階数層を全排除し、残余は98階数候補。
 
 v0.262 の命題 `prop:cross-vw-u-w-square-augmented-determinant`の小行列式の検査は `python scripts/check_cross_vw_u_w_square_rank_strata.py --determinant-tangent` で実行する。既存の99候補からの再計算では追加排除0件。系 `cor:cross-vw-u-w-square-moving-determinant-component`は、第二行列式の projective 類が非定数の既約成分から第二方向の剛性点を排除する。
 
