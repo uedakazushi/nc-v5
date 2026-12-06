@@ -14060,3 +14060,54 @@ $\Phi(M,(0,E_{11},0))$ をその左右核で評価すると七次の零行列に
 $\operatorname{tr}E_{11}=1$ なので上の非零微分核は基底変換から来ず，
 第二方向の剛性に反する。
 \end{proof}
+
+\begin{corollary}[冪零階数三における交換子階数一の排除]
+\label{cor:cross-product-distinct-roots-nilpotent-three-commutator}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$B$ が冪零で階数三なら
+\[
+ \operatorname{rank}(BP)=1,qquad
+ \operatorname{rank}[P,B]=2,qquad \delta=0
+\]
+である。
+\end{corollary}
+\begin{proof}
+系~\ref{cor:cross-product-distinct-roots-nilpotent-four-excluded} により
+$\operatorname{rank}(BP)=1$ である。$C=[P,B]$ が階数一と仮定する。
+$E=\ker B$ が $P$ 不変なら，三つの純粋な $b$ 方向は $P:K\to E$ を経由する。
+$\dim E=2$ なので $P|_E$ を消す高々二次の多項式により
+三方向は従属し，第一方向の剛性に反する。
+従って $C|_E=-BP|_E\ne0$ である。
+
+型 $(3,2)$ では系~\ref{cor:cross-product-distinct-roots-three-two-square} の
+中心化代数の議論により，$C|_E=0$ または $\operatorname{im}C=\operatorname{im}B^2$
+である。後者では純粋な $a_0$ 方向が余核で零になり，両場合とも排除される。
+
+型 $(4,1)$ では同系の中心化代数の議論により，
+$C=e_k b^{\mathsf t}$（$1\le k\le3$）と正規化でき，
+$\beta=b^{\mathsf t}f\ne0$ である。
+命題~\ref{prop:cross-coupled-distinct-roots-four-position} の証明と同じ成分式により，
+$P$ の四次鎖上の block は上三角で，
+一番下の行の最初の三成分は零であり，
+$P f$ の四次鎖への射影は $-\beta e_{k+1}$ と $e_1$ の倍数の和である。
+$BP$ の階数は一なので，$P$ の第二・第三・第四行のうち，
+$f$ 成分 $-\beta$ を持つ第 $k+1$ 行以外は零である。
+
+$k=3$ なら第二・第三行が零なので，交換子の第一行が零であることと合わせて
+$Pe_1=Pe_2=Pe_3=0$ となる。
+$k=2$ なら第二・第四行が零であり，
+交換子の第一・第三行が零であることからやはり $Pe_1=Pe_2=Pe_3=0$ となる。
+実際，第一行から $P_{11}=P_{12}=P_{13}=0$、
+第三行から $P_{33}=P_{44}=0$ を得る。
+両場合とも $\operatorname{rank}P\le2$ となるので矛盾する。
+
+残る $k=1$ では第三・第四行が零であり，
+$P e_1$ と $P e_2$ は $\langle e_1\rangle=\operatorname{im}C$ に入る。
+ここで $P_{22}=P_{33}=0$ は交換子の第二行から従う。
+$P f=d e_1-\beta e_2+\omega f$ と書けば
+$(P^2-\omega P)f\in\langle e_1\rangle$ であり，この演算子は $e_1$ も
+$\langle e_1\rangle$ に送る。
+従って $(P^3-\omega P^2)K\subseteq\operatorname{im}C$ であり，
+純粋な $b$ 方向の非自明な結合が微分の核に入る。
+これも剛性に反する。以上から $\operatorname{rank}C=2$、$\delta=0$ となる。
+\end{proof}

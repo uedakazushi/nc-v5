@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.453。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.454。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.454 の系 `cor:cross-product-distinct-roots-nilpotent-three-commutator` は手計算で再現する。階数一交換子を二つの冪零 Jordan 型で調べ、四次鎖の場合は積の階数が一であることを各行に適用する。
 
 v0.453 の系 `cor:cross-product-distinct-roots-nilpotent-four-excluded` の有限計算は `python scripts/check_cross_nilpotent_four_tangent.py` で再現する。十正規形で接合階数と、跡が非零の係数変形の左右核評価を有理数上で確認する。
 
