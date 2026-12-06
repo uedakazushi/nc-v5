@@ -272,7 +272,21 @@ SPLIT_QUARTIC_RANK_CHART = (
 SPLIT_QUARTIC_LOCAL_INCIDENCE_CHARTS = {
     (((0, 1, 2, 2, 3), (1, 2, 2, 3, 4)), (1, 3, 5, 5, 3, 1), (1, 2, 1)),
     (((0, 1, 1, 2, 3), (1, 1, 2, 3, 4)), (1, 3, 4, 5, 4, 1), (2, 1, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 3, 3)), (2, 5, 6, 4, 1), (2, 1)),
+    (((0, 1, 1, 1, 2), (1, 1, 2, 2, 3)), (1, 3, 7, 6, 1), (2, 1)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 3)), (1, 2, 6, 7, 2), (2, 1)),
 }
+
+
+SPLIT_QUARTIC_SIX_TERM_DERIVATIVE_CHARTS = {
+    (((0, 1, 2, 2, 2), (1, 2, 2, 3, 3)), (2, 6, 7, 2, 1), (1, 2)),
+    (((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (1, 5, 8, 3, 1), (1, 2)),
+}
+
+
+SPLIT_CUBIC_LOCAL_INCIDENCE_CHART = (
+    ((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (2, 6, 7, 3, 0), (1, 1),
+)
 
 
 SPLIT_QUARTIC_SCHUR_CHART = (
@@ -596,14 +610,19 @@ def check(*, degrees=None, model_names=None, localized=False):
                     schur_weight=0 if zero_weight_schur else 1,
                 ):
                     continue
-            if degree == 4 and name == "split quadratic" and (
-                layout, profile, ranks
-            ) in SPLIT_QUARTIC_LOCAL_INCIDENCE_CHARTS:
+            chart = layout, profile, ranks
+            local_incidence = (
+                degree == 3 and chart == SPLIT_CUBIC_LOCAL_INCIDENCE_CHART
+                or degree == 4 and chart in SPLIT_QUARTIC_LOCAL_INCIDENCE_CHARTS
+            )
+            if name == "split quadratic" and (
+                local_incidence or degree == 4 and chart in SPLIT_QUARTIC_SIX_TERM_DERIVATIVE_CHARTS
+            ):
                 base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
                 opened = square_schur_open(layout, weights, substitutions, base)
                 if opened is None or not pencil_open_possible(
-                    case, layout, weights, profile, substitutions, degree=4, base=opened,
-                    compressed_derivatives=True, local_incidence=True,
+                    case, layout, weights, profile, substitutions, degree=degree, base=opened,
+                    compressed_derivatives=True, local_incidence=local_incidence,
                 ):
                     continue
             if degree == 4 and name != "split quadratic" and (
@@ -742,7 +761,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (10, 18, 21), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (7, 17, 25), 4: (8, 16, 20), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (7, 17, 24), 4: (7, 11, 15), 5: (0, 0, 0)},
 }
 
 
