@@ -104,6 +104,7 @@ QUARTIC_PROPORTIONAL_TAIL_FINAL_PROFILE = (*QUARTIC_PROPORTIONAL_TAIL_INVERTIBLE
 QUARTIC_DOUBLE_PENCIL_MINIMAL_THIRD_PROFILE = ((0, 0, 1, 1, 2), (1, 1, 2, 2, 2), (2, 1), (0, 4, 7, 5, 2))
 QUARTIC_DOUBLE_PENCIL_FOURTH_TWO_PROFILE = (*QUARTIC_DOUBLE_PENCIL_MINIMAL_THIRD_PROFILE[:3], (0, 4, 8, 4, 2))
 QUARTIC_DOUBLE_PENCIL_LAST_PROFILE = (*QUARTIC_DOUBLE_PENCIL_FOURTH_TWO_PROFILE[:3], (0, 4, 8, 5, 1))
+QUARTIC_DOUBLE_PENCIL_ONE_ONE_FOURTH_THREE_PROFILE = (*QUARTIC_DOUBLE_PENCIL_LAST_PROFILE[:2], (1, 1), (0, 4, 8, 4, 2))
 
 
 def extension_positions(source, target, degrees, arrows):
@@ -1594,6 +1595,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             QUARTIC_TWO_LINEAR_TAIL_PROFILE, QUARTIC_PROPORTIONAL_TAIL_RANK_TWO_PROFILE,
                             QUARTIC_PROPORTIONAL_TAIL_INVERTIBLE_PROFILE, QUARTIC_PROPORTIONAL_TAIL_FINAL_PROFILE,
                             QUARTIC_DOUBLE_PENCIL_MINIMAL_THIRD_PROFILE, QUARTIC_DOUBLE_PENCIL_FOURTH_TWO_PROFILE, QUARTIC_DOUBLE_PENCIL_LAST_PROFILE,
+                            QUARTIC_DOUBLE_PENCIL_ONE_ONE_FOURTH_THREE_PROFILE,
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1714,7 +1716,7 @@ def main():
             "Laurent joint support": 8,
             "Schur localized incidence": 4,
             "a1 open condition": 8,
-            "both deferred": 27,
+            "both deferred": 26,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1728,7 +1730,7 @@ def main():
             "factor localization extension support": 6,
             "factor localization first rigidity": 2,
             "first direction open conditions": 10,
-            "geometric component exclusion": 42,
+            "geometric component exclusion": 43,
             "graded Schur support blocks": 4,
             "incidence support": 85,
             "joint differential open conditions": 3,

@@ -4452,6 +4452,24 @@ def check_quartic_double_pencil_one_one_fourth():
     print("quartic double pencil one-one: compressed blocks verified")
 
 
+def check_quartic_double_pencil_one_one_fourth_three():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 2, 2, 2)
+    _, compressed, (U, V, _), _, _, _ = chart((x, y, (1, 1), (0, 4, 8, 4, 2)))
+    A, B = U[:2, :2], V[:2, :2]
+    C, D = U[3:5, 2:4], V[3:5, 2:4]
+    X, Y = U[2:3, 2:4], V[2:3, 2:4]
+    alpha = A[0, 0]
+    normal = {**dict.fromkeys(A[1:2, :], 0), **dict(zip(B, s.eye(2)))}
+    third = dense(compressed[2][0]).xreplace(normal)
+    assert third[:2, :] == s.Matrix([[0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0]])
+    projected = third[2:, [0, 1, 2, 4, 5]]
+    assert projected[-2:, :] == s.zeros(2, 3).row_join(C)
+    reduced = (-projected[2:3, :3]).col_join(projected[:2, :3])
+    N, M = X.col_join(C), Y.col_join(D)
+    assert reduced == (-M[:, 1]).row_join(N[:, 1]).row_join(N[:, 0]-alpha*M[:, 0])
+    print("quartic double pencil fourth three: projected rank formula verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4532,3 +4550,4 @@ if __name__ == "__main__":
     check_quartic_double_pencil_last_lower_rank()
     check_quartic_double_pencil_last()
     check_quartic_double_pencil_one_one_fourth()
+    check_quartic_double_pencil_one_one_fourth_three()
