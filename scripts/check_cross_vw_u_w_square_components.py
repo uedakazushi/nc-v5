@@ -3278,6 +3278,102 @@ def check_last_cubic_rank_two_rank_eight():
     print("last cubic rank (0,3,8,5,2): all row forms excluded")
 
 
+def check_last_cubic_final_stratum():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 1, 2, 2)
+    ranks = (0, 4, 8, 5, 1)
+    blocks, _, (U, V, _), W, _, equations = chart((x, y, (2, 1), ranks))
+    a, b, c, d = (*U[0, :2], *U[1, :2])
+    A, B, C, D = (*V[0, :2], *V[1, :2])
+    f, F, g, h = V[3, 3], U[3, 3], V[3, 2], U[3, 2]
+    k, ell, u, v, w = s.symbols("k ell u v w")
+    head = (*U[2, :2], *V[2, :2])
+    tail = (*U[4, 2:4], *V[4, 2:4])
+    independent = (1, 0, 0, 1)
+    proportional = (1, 0, k, 0)
+    zero = (0, 0, 1, 0)
+    net = u*U+v*V+w*W
+    delta = a*d-b*c
+
+    def form(head_values, tail_values):
+        return dict(zip((*head, *tail), (*head_values, *tail_values)))
+
+    def normalize(base, extra):
+        return {**{key: s.sympify(value).xreplace(extra) for key, value in base.items()}, **extra}
+
+    def require(base, extra, invert, facts):
+        assert_localized_implications(equations, normalize(base, extra), invert, facts)
+
+    def family(base, extra, deficient=False):
+        sub = normalize(base, extra)
+        assert all(s.cancel(eq.xreplace(sub)) == 0 for eq in equations)
+        if deficient:
+            generic = tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                            for block in blocks)
+            assert any(actual < required for actual, required in zip(generic, ranks))
+
+    def determinant(base, expected):
+        computed = net.xreplace(base).det(method="domain-ge")
+        assert s.expand(computed-expected) == 0
+
+    require(form(independent, independent), {}, 1, [1])
+    for tail_values, factor in (((1, 0, ell, 0), u+ell*v), (zero, v)):
+        base = form(independent, tail_values)
+        determinant(base, w**2*factor*(b*u**2+(B-a)*u*v-A*v**2))
+        require(base, {}, 1, [A, C, F-f])
+        if tail_values[0]:
+            require(base, {}, b, [ell, b*(D-c)-(B-a)*d, b*g+d*f])
+            family(base, {ell: 0, A: 0, C: 0, F: f, D: c+(B-a)*d/b, g: -d*f/b})
+        else:
+            require(base, {}, b, [1])
+        require(base, {b: 0}, B-a, [d])
+        family(base, {b: 0, d: 0, A: 0, C: 0, F: f}, deficient=not tail_values[0])
+
+        base = form(proportional, tail_values)
+        determinant(base, w**2*factor*(u+k*v)*(b*u+B*v))
+        if tail_values[0]:
+            require(base, {}, b, [ell, B*k, B*(F-f), b*D-B*d,
+                                   b*(C-k*c)-(A-k*a)*d, b*g+d*f])
+            family(base, {ell: 0, B: 0, D: 0, C: k*c+(A-k*a)*d/b, g: -d*f/b})
+            family(base, {ell: 0, k: 0, F: f, C: A*d/b, D: B*d/b, g: -d*f/b})
+        else:
+            require(base, {}, b, [1])
+        require(base, {b: 0}, B, [k, d, B*C-A*D]+([F-f] if tail_values[0] else []))
+        family(base, {b: 0, k: 0, d: 0, C: A*D/B, **({F: f} if tail_values[0] else {})},
+               deficient=not tail_values[0])
+
+        base = form(zero, tail_values)
+        determinant(base, w**2*factor*v*(b*u+B*v))
+        require(base, {}, 1, [B, D])
+        if tail_values[0]:
+            require(base, {}, b*ell, [delta, F-f])
+            family(base, {B: 0, D: 0, c: a*d/b, F: f})
+            require(base, {ell: 0}, b*delta, [f, g])
+            family(base, {ell: 0, B: 0, D: 0, c: a*d/b}, deficient=True)
+            family(base, {ell: 0, B: 0, D: 0, f: 0, g: 0}, deficient=True)
+        else:
+            require(base, {}, b, [delta])
+            family(base, {B: 0, D: 0, c: a*d/b}, deficient=True)
+
+    base = form(proportional, independent)
+    determinant(base, w**2*(u+k*v)*(b*u**2+(d+B)*u*v+D*v**2))
+    require(base, {}, b, [d, D, g, C-k*c, B*k, B*C, B*(F-f+h)])
+    family(base, {d: 0, D: 0, g: 0, B: 0, C: k*c})
+    family(base, {d: 0, D: 0, g: 0, k: 0, C: 0, F: f-h})
+    require(base, {b: 0}, B, [k, d, B*C-A*D, B*(F-f+h)+D*F])
+    family(base, {b: 0, k: 0, d: 0, C: A*D/B, h: f-F-D*F/B})
+    require(base, {b: 0, B: 0}, D, [k, d, A, F])
+    family(base, {b: 0, k: 0, d: 0, A: B*C/D, F: B*(f-h)/(B+D)})
+
+    base = form(zero, independent)
+    determinant(base, w**2*v*(b*u**2+(d+B)*u*v+D*v**2))
+    require(base, {}, 1, [B, D, F*d+b*g])
+    require(base, {}, b, [delta])
+    require(base, {b: 0}, d, [a, F])
+    family(base, {B: 0, D: 0, c: a*d/b, g: -F*d/b})
+    family(base, {B: 0, D: 0, a: b*c/d, F: -b*g/d})
+    print("last cubic rank (0,4,8,5,1): all row forms excluded")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3334,3 +3430,4 @@ if __name__ == "__main__":
     check_last_cubic_rank_two_proportional_rows()
     check_last_cubic_rank_two_rank_seven()
     check_last_cubic_rank_two_rank_eight()
+    check_last_cubic_final_stratum()
