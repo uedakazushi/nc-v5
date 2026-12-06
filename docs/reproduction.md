@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.296。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.297。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.297 の命題 `prop:cross-vw-u-w-square-full-w-cubic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。先頭と末端の列を各三形に正規化し、行列式の因子、局所化した接合条件と自己準同型階数を確認する。
 
 v0.296 の命題 `prop:cross-vw-u-w-square-bordered-complement-cubic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。縁付き二次行列束の正規形で、接合の上限階数式の帰結、第二行列式を動かす代入および自己準同型階数を確認する。
 
