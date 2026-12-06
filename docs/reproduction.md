@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.450。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.451。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.451 の命題 `prop:cross-product-distinct-roots-nilpotent-four` は手計算で再現する。四次鎖上の交換子の位置を分け、積の階数と二次商上の巡回ベクトルで絞る。系 `cor:cross-product-distinct-roots-nilpotent-four-nonzero` では接合を保つ変形と基底変換の接方向を比較する。
 
 v0.450 の系 `cor:cross-product-distinct-roots-nilpotent-rank-two` は手計算で再現する。三次 Jordan 鎖で積の核を求め、二つの純粋な拡大方向が交換子の余核で従属することを確認する。系 `cor:cross-product-distinct-roots-nilpotent-three-two` では型 $(3,2)$ の中心化代数に関する既出の議論を適用する。
 

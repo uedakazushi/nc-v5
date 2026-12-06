@@ -13872,3 +13872,93 @@ $P$ は $B$ の核を保つが，命題~\ref{prop:cross-product-distinct-roots-p
 に反する。後者では純粋な $a_0$ 方向 $-B^2R$ の評価が $\operatorname{coker}C$ で
 零となり，第一方向の剛性に反する。
 \end{proof}
+
+\begin{proposition}[冪零型 $(4,1)$ の積階数二の正規形]
+\label{prop:cross-product-distinct-roots-nilpotent-four}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で $B$ の冪零 Jordan 型が
+$(4,1)$ かつ $\operatorname{rank}(BP)=2$ なら，
+$B$ と可換な基底変換により
+$[P,B]=e_2b^{\mathsf t}$ とできる。四次鎖と一次鎖 $f$ の順に
+$P$ は
+\[
+ \begin{pmatrix}
+ p&r&u&v&d\\
+ 0&p&r&u&0\\
+ 0&0&q&w&-\beta\\
+ 0&0&0&q&0\\
+ 0&0&0&z&\omega
+ \end{pmatrix},
+ \qquad \beta=b^{\mathsf t}f\ne0
+\]
+と書ける。$q\ne0$ なら $p=r=0$ であり，
+$q,\omega$ は相異なる二つの根 $1/t,1/(t+1)$ に限られる。
+この場合は特に $t(t+1)\ne0$ である。
+\end{proposition}
+\begin{proof}
+系~\ref{cor:cross-coupled-distinct-roots-three-two-square} の型 $(4,1)$ で用いた
+中心化代数の議論と
+命題~\ref{prop:cross-product-distinct-roots-product-two-invariant} から，
+階数一の交換子の像は最初の三段に含まれ，その行汎関数は $f$ を消さない。
+命題~\ref{prop:cross-coupled-distinct-roots-four-position} と同じ共役により，
+$[P,B]=e_kb^{\mathsf t}$（$1\le k\le3$）とできる。
+同命題の $k=1$ の排除は持上げ方程式を使わない。
+そこで得られる $B^2\ker(BP)\subseteq\operatorname{im}[P,B]$ は
+この型でも $B^2R|_K=B^2|_K$ により第一方向の剛性に反する。
+
+$k=3$ なら成分式から $BP$ の非零となりうる三行は
+\[
+ p e_2^{\mathsf t}+r e_3^{\mathsf t}+u e_4^{\mathsf t},\quad
+ p e_3^{\mathsf t}+r e_4^{\mathsf t},\quad
+ q e_4^{\mathsf t}-\beta f^{\mathsf t}
+\]
+となる。$\beta\ne0$ と階数二から，最初の二行は従属なので
+$p=r=0$、$u\ne0$ である。
+従って $K=\ker(BP)=\langle e_1,e_2,e_3\rangle$ となり，
+$P|_K=u e_1e_3^{\mathsf t}|_K$ なので純粋な $b_0$ 方向が消える。
+よって $k=2$ であり，成分式から上の行列を得る。
+
+$q\ne0$ なら $P$ の第三・第四行は独立であり，第二行は $f$ 成分を持たないので
+階数条件 $\operatorname{rank}(BP)=2$ より第四行の倍数になる。
+従って $p=r=0$ である。
+$x=\beta e_3+q f$ と置くと $K=\langle e_1,e_2,x\rangle$ である。
+$L=\langle e_1,e_3,f\rangle$ は $P$ 不変で，
+$\overline P$ を $L/\langle e_1\rangle$ 上の誘導行列とする。
+$P$ は $e_1,e_2$ を消し，$\overline P\,\overline x=q\omega\overline f$ である。
+もし $\omega=0$ なら $P^2$ が $K$ を消し，純粋な $b_0$ 方向が消える。
+従って $\omega\ne0$ である。
+圧縮接合が零なので，$x$ 上では
+$PR(R-P)x-(B-sB^2)x\in\langle e_2\rangle$ である。
+後半の項は $\langle e_1,e_2\rangle$ に入るので，
+$L/\langle e_1\rangle$ では
+$(I-t\overline P)(I-(t+1)\overline P)\overline f=0$ である。
+$\beta\ne0$ により $\overline f$ は $\overline P$ の巡回ベクトルである。
+従って $\overline P$ の二次特性多項式の根 $q,\omega$ は，
+上の多項式の相異なる二根でなければならない。
+\end{proof}
+
+\begin{corollary}[冪零型 $(4,1)$ の末端対角非零枝の排除]
+\label{cor:cross-product-distinct-roots-nilpotent-four-nonzero}
+命題~\ref{prop:cross-product-distinct-roots-nilpotent-four} の正規形で $q=0$ である。
+\end{corollary}
+\begin{proof}
+$q\ne0$ と仮定する。正規形の成分 $z=P_{f,4}$ だけを動かし，
+$B$ を固定して $Q=I-tP-sB$ を保つ。
+$P$ の変化 $E_{f,4}$ は $B$ と可換で，$BE_{f,4}=0$ なので，
+$[P,B]$ と $BP$ は不変である。
+また $K=\langle e_1,e_2,\beta e_3+qf\rangle$ を含む部分空間
+$L=\langle e_1,e_3,f\rangle$ および直線 $\langle e_2\rangle$ 上では，
+$P$ の作用が変わらず，$L$ は $P$ 不変である。
+従って圧縮接合式の $K$ 上の値も変わらず，接合階数十八を保つ。
+
+この変形が基底変換の接方向なら，
+正規化点の単位行列を保つことから左右の変換は同一であり，
+ある $H$ により $[H,B]=0$、$[H,P]=E_{f,4}$ となる。
+$B$ の中心化代数は四次鎖上で $B$ の多項式からなり，
+一次鎖との非対角成分は $H_{1,f}$、$H_{f,4}$ だけである。
+四次鎖の共通対角成分を $h$、一次鎖の対角成分を $k$ とすると，
+$[H,P]_{3,4}=\beta H_{f,4}$、
+$[H,P]_{3,f}=-\beta(h-k)$ である。
+従って $H_{f,4}=0$、$h=k$ となるが，
+その場合 $[H,P]_{f,4}=(q-\omega)H_{f,4}+(k-h)z=0$ である。
+これは所望の接方向に反し，第二方向の剛性に矛盾する。
+\end{proof}
