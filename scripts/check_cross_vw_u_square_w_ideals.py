@@ -1520,6 +1520,54 @@ def check_gap_low_source():
     print("gap low source:", ranks)
 
 
+GAP_DOUBLED_SOURCE_FOUR = ((0, 2, 2, 3, 4), (2, 3, 3, 4, 5), (1, 2, 4, 5, 4, 1, 1))
+GAP_DOUBLED_SOURCE_FIVE = ((0, 2, 2, 3, 4), (2, 3, 3, 4, 5), (1, 2, 5, 4, 4, 1, 1))
+
+
+def check_gap_doubled_source():
+    source, target, profile = GAP_DOUBLED_SOURCE_FOUR
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert profile in cases and GAP_DOUBLED_SOURCE_FIVE[2] in cases
+    a, b, d, e, h, k, q = s.symbols("a b d e h k q")
+    n = s.Matrix(5, 5, s.symbols("n:25"))
+    normal = {n[i]: value for i, value in {
+        (0, 0): 1, (0, 1): a, (0, 2): b,
+        (1, 1): 1, (1, 2): 0, (2, 1): 0, (2, 2): 0, (1, 3): 0, (2, 3): 1,
+        (3, 1): 0, (3, 2): 1, (3, 3): k, (3, 4): h, (4, 3): q, (4, 4): 1,
+    }.items()}
+    matrices = {}
+    for degree in (-2, -1):
+        block = blocks[degree]
+        rows = sorted({row for row, _ in block})
+        cols = sorted({col for _, col in block})
+        matrices[degree] = s.Matrix([
+            [block.get((row, col), 0) for col in cols] for row in rows
+        ]).xreplace(normal)
+    assert matrices[-1].extract((1, 2, 3, 4, 5), (0, 1, 2, 3, 5)).det() == a
+    matrix = matrices[-2]
+    keep_rows, keep_cols = (0, 1, 2, 4), (0, 2, 3, 4, 5)
+    residual = matrix.extract(keep_rows, keep_cols) - (
+        matrix.extract(keep_rows, (1,)) * matrix.extract((3,), keep_cols)
+    )
+    residual = residual.xreplace({h*q: 0, -h*q: 0})
+    assert residual[:, :4].det() == k
+    assert residual.extract(range(4), (0, 1, 2, 4)).det() == h
+
+    ranks = []
+    u = s.diag(0, 1, 1, k, 1)
+    for t, d_row, s_row in (
+        (0, (d, e), (a, b)),
+        (1, (0, d), (0, b)),
+        (1, (d, 0), (b, 0)),
+        (1, (0, 0), (a, b)),
+    ):
+        v = s.SparseMatrix(5, 5, {(0, 0): 1, (3, 1): d_row[0], (3, 2): d_row[1], (4, 3): q})
+        w = s.SparseMatrix(5, 5, {(0, 1): s_row[0], (0, 2): s_row[1], (1, 3): t, (3, 4): h})
+        ranks.append(net_schur_rank((u, v, w)))
+    assert ranks == [48, 48, 48, 48], ranks
+    print("gap doubled source:", ranks)
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1826,7 +1874,7 @@ def census():
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
-                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL, ISOLATED_LOW_ROW, DOUBLED_LOW_MIDDLE, DOUBLED_LOW_SOURCE, DOUBLED_LOW_TARGET, DOUBLED_UPPER_TARGETS, DOUBLED_END_TARGETS, GAP_LOW_SOURCE):
+                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL, ISOLATED_LOW_ROW, DOUBLED_LOW_MIDDLE, DOUBLED_LOW_SOURCE, DOUBLED_LOW_TARGET, DOUBLED_UPPER_TARGETS, DOUBLED_END_TARGETS, GAP_LOW_SOURCE, GAP_DOUBLED_SOURCE_FOUR, GAP_DOUBLED_SOURCE_FIVE):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1872,6 +1920,7 @@ if __name__ == "__main__":
     check_doubled_low_target()
     check_two_doubled_targets()
     check_gap_low_source()
+    check_gap_doubled_source()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -1883,8 +1932,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 20, "remaining second rigidity deferred": 13,
-        "geometric exclusion": 39,
-        "remaining layouts": 9, "remaining rank distributions": 20,
+        "remaining first rigidity deferred": 18, "remaining second rigidity deferred": 11,
+        "geometric exclusion": 41,
+        "remaining layouts": 8, "remaining rank distributions": 18,
     }, counts
     print(dict(counts), flush=True)

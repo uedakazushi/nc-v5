@@ -11716,3 +11716,60 @@ $A=a' D+b(\lambda,0)$ と書ける。各係数空間の有理関数体上で
 （\texttt{check\_gap\_low\_source}）。
 特殊化で階数は増えず、Schur 性に必要な四十九に達しない。
 \end{proof}
+
+\begin{proposition}
+\label{prop:cross-vw-u-square-w-gap-doubled-source}
+$(vw,u^2w)$ 型で入側重み $(0,2,2,3,4)$、出側重み
+$(2,3,3,4,5)$ の配置の二階数列
+$(1,2,4,5,4,1,1)$ と $(1,2,5,4,4,1,1)$ は、
+第二行列式が非零なら Schur 性に反する。
+\end{proposition}
+\begin{proof}
+重みブロックを
+\[
+\begin{pmatrix}
+vp&ws&0&0\\0&uA&wT&0\\0&vD&uk&wh\\0&0&vq&uL
+\end{pmatrix}
+\]
+と書く。$A$ は二次正方行列、$s,D$ は行、$T$ は列である。
+$p=L=1$ に正規化する。次数 $-3$ で $L$ を消去した
+$\bigl(\begin{smallmatrix}0&q\\h&-k\end{smallmatrix}\bigr)$
+の階数一より $hq=0$ である。非零行列式の条件は
+$u^2 k\det A-vw D\operatorname{adj}(A)T\ne0$ であり、
+特に $A$ の階数は一または二である。
+次数零で $p$ を消去すると残りは $A$ と
+$\bigl(\begin{smallmatrix}s\\D\end{smallmatrix}\bigr)$ の直和なので
+\[
+\operatorname{rank} A+
+\operatorname{rank}\begin{pmatrix}s\\D\end{pmatrix}=3.
+\]
+
+$A$ が可逆なら $A=I$ とし、$s,D$ は従属である。
+$T=0$ の枝は $s,D$ を自由に動かす係数空間で覆う。
+$T\ne0$ なら $T=(1,0)^t$ とし、$D\ne0$ かつ $DT=0$ の場合は
+$D=(0,d)$、$s=(0,b)$ となる。$DT\ne0$ の場合は第二基底を
+$\ker D$ に取り、$D=(d,0)$、$s=(b,0)$ となる。
+最後に $T\ne0,D=0$ なら $s$ を自由に動かす。
+以上四つの係数空間の有理関数体上で自己準同型方程式の階数は
+いずれも四十八であり、特殊化で階数は増えない
+（\texttt{check\_gap\_doubled\_source}）。
+
+$A$ が階数一なら $D\operatorname{adj}(A)T\ne0$ であるため
+$D$ は $\ker A$ 上非零で、$T\notin\operatorname{im} A$ である。
+入側の基底を $\ker D,\ker A$、出側の基底を
+$\operatorname{im} A,\mathbb CT$ から選ぶと
+$A=\operatorname{diag}(1,0)$、$T=(0,1)^t$、$D=(0,1)$ とできる。
+$s=(a,b)$ と書くと $a\ne0$ である。
+このとき次数 $-1$ の行列には行番号 $2,3,4,5,6$、列番号
+$1,2,3,4,6$ の五次小行列式 $a$ がある。
+従って次数 $-1$ の階数四の層は排除される。
+他方の層では次数 $-2$ の階数が四であり、$L$ の消去後の
+\[
+C=\begin{pmatrix}0&D&0&h\\T&-A&T&0\\0&0&k&h\end{pmatrix}
+\]
+の階数は三である。$C$ の最初の四列の行列式が $k$、
+第一・第二・第三・第五列の行列式が $h$ なので両者は零である。
+すると元の行列束の第四・第五列は第三・第五行にのみ成分を持ち、
+それらの行には他の列の成分がない。従ってこの部分は真の直和因子である。
+いずれの枝も Schur 性に反する。
+\end{proof}
