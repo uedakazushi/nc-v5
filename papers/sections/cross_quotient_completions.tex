@@ -10531,3 +10531,46 @@ $\delta=0$ なら $\mu\ne\lambda x$ となる。
 これらの階数は \nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py}
 で検算する。
 \end{proof}
+
+\begin{proposition}[独立な末端列と次数マイナス一階数四の層]
+\label{prop:cross-vw-u-square-w-two-row-tail-independent-four}
+前命題と同じ配置の階数候補 $(0,2,4,6,5,1,0)$ に
+非零行列式 Schur 点はない。
+\end{proposition}
+\begin{proof}
+前命題と同じ行列束の記号を用いる。次数 $-2$ の階数二から
+$L=e_1,H=e_2$ とできる。下側の係数を $B=(b;c)$ と書く。
+次数 $-1$ の階数は
+\[
+ 3+\operatorname{rank}\begin{pmatrix}0&b\\q&-A\end{pmatrix}
+\]
+である。実際、$L,H$ で末尾二列を消去し、上端に現れる $H$ の
+ピボットでさらに一行を消去する。そのため指定階数四は、
+$b\ne0$ なら $q=0,\ A=zb$ を要求し、
+$b=0$ なら $\operatorname{rank}(A\mid q)=1$ を要求する。
+
+次数二の階数一から $r,p$ の一方だけが非零である。
+$r\ne0$、$p=0$ なら、第二行列式は単項式を除き
+$\det(u^2A-vwqb)$ である。上の二枝ではいずれも $qb=0$ かつ
+$\operatorname{rank}A\le1$ であるため、行列式が零となる。
+従って $r=0,p\ne0$ である。
+
+$b\ne0$ の場合、次数零で $L$ を消去した残余は、
+$p$ の列、$t$ の行、$c$ の行、末尾の $A$ の行空間からなるので
+階数は高々四である。元のブロックの階数は高々五であり、
+指定階数六に反する。
+
+$b=0$ の場合は、非零行列式から $A=za$ と書くと
+$p,z$ は独立であり、$t,a$ は独立である。
+さらに $q=0$ なら、次数零で $L$ を消した残余は
+$p$ の列、$t,c$ の二行、末尾の $A$ の一方向からなり、
+元の階数は高々五となる。よって $q=h z$ で $h\ne0$ である。
+中間出側で $p,z$ を基底に選び、中央入側で $t,a$ を座標行に取ると
+\[
+ p=e_1,\quad A=(0;a),\quad q=h e_2,\quad B=(0;c)
+\]
+となる。この標準形の自己準同型方程式の一般階数は $47$ である。
+特殊化によって階数は増えないので、全点で Schur 性に反する。
+標準形の階数は \nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py}
+で検算する。
+\end{proof}
