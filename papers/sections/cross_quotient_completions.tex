@@ -12979,3 +12979,51 @@ $P|_E$ に非零の核ベクトル $z$ があれば，$Pz=Bz=0$ である。
 系~\ref{cor:cross-coupled-distinct-roots-kernel} は $\ker P\subseteq H$ を与えるため，
 $P|_H$ の可逆性と矛盾する。
 \end{proof}
+
+\begin{lemma}[二次元の核を保つ場合の第一方向の剛性障害]
+\label{lem:cross-coupled-distinct-roots-small-invariant-kernel}
+命題~\ref{prop:cross-coupled-distinct-roots} の非零行列式枝で
+$\dim\ker B=2$ なら $P$ は $\ker B$ を保たない。
+\end{lemma}
+\begin{proof}
+$E=\ker B$ が $P$ 不変なら，$P|_E$ は非零な高々二次の多項式 $h$ で消える。
+$K=\ker(BP)$ では $P(K)\subseteq E$ なので，$h(P)P|_K=0$ である。
+$Q=I-tP$ に対して $P^2,PQ,Q^2$ は $P$ の高々二次の多項式の基底を与える。
+従ってこれは $P^3,P^2Q,PQ^2$ の三つの拡大方向の非自明な線型結合であり，
+圧縮接合の微分の核に入る。この方向は元の拡大 class の直線と独立で，
+第一方向の剛性に反する。
+\end{proof}
+
+\begin{corollary}[型 $(3,2)$ の積階数二の排除]
+\label{cor:cross-coupled-distinct-roots-three-two-square}
+型 $(3,2)$ では $\operatorname{rank}(BP)=1$ である。
+型 $(4,1)$ において $\operatorname{rank}(BP)=2$ の場合は，
+四次鎖 $e_1,\ldots,e_4$ と一次鎖 $f$ の基底で，
+$[P,B]=ab^{\mathsf t}$ の因子は
+$a\in\langle e_1,e_2,e_3\rangle$、$b^{\mathsf t}e_1=0$、
+$b^{\mathsf t}f\ne0$ を満たす。
+\end{corollary}
+\begin{proof}
+$\operatorname{rank}(BP)=2$ と仮定する。接合階数式から $[P,B]=ab^{\mathsf t}$
+は階数一であり，任意の $Z$ で $[Z,B]=0$ なら $b^{\mathsf t}Za=0$ である。
+補題~\ref{lem:cross-coupled-distinct-roots-small-invariant-kernel} により
+$[P,B]|_{\ker B}\ne0$ が必要なので，中心化代数が $a$ に作用して張る空間は
+$\ker B$ 全体を含むことができない。
+
+型 $(3,2)$ で，三次鎖を $e_1,e_2,e_3$、二次鎖を $f_1,f_2$ とする。
+$a$ の三次鎖成分の最上位の非零成分が $e_2$ または $e_3$ なら，
+射影と $B$ の冪で $e_1$ を得る。さらに三次鎖から二次鎖への準同型
+$e_3\mapsto f_2$ とその $B$ 倍から $f_1$ も得られる。
+$a$ の二次鎖成分が非零なら，射影と $B$ の冪で $f_1$ を得る。
+二次鎖から三次鎖への準同型 $f_2\mapsto e_2$ とその $B$ 倍から
+$e_1$ も得られる。従って残る可能性は $a\in\langle e_1\rangle$ だけである。
+しかしこの場合は $\operatorname{im}B^2=\langle e_1\rangle=\operatorname{im}[P,B]$ なので，
+純粋な $a_0$ 方向の接合微分が零となって矛盾する。
+
+型 $(4,1)$ で $a$ の $e_4$ 成分が非零なら，四次鎖への射影と $B$ の冪で
+$e_1$ を，準同型 $e_4\mapsto f$ で $f$ を得る。
+$a$ の $f$ 成分が非零の場合も，$f$ への射影と準同型 $f\mapsto e_1$ から
+両方を得る。従って $a\in\langle e_1,e_2,e_3\rangle$ であり，
+$B$ の適切な冪で $e_1$ を得るので $b^{\mathsf t}e_1=0$ である。
+補題により $b^{\mathsf t}$ は $\ker B$ を消さないため，$b^{\mathsf t}f\ne0$ である。
+\end{proof}
