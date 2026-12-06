@@ -3106,3 +3106,21 @@ $18,386,1536,1667,873,137,2$ 個である。
 この検査の残余が主張の三十二配置、百五候補である。
 有限検査は \texttt{scripts/check\_e21\_singular\_profiles.py} で再現できる。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e21-singular-three-empty}
+異基点 $E_{21}$ 型の零第二行列式枝で、占有重み数三の剛性 Schur 補完は存在しない。
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:quadratic-distinct-e21-singular-profiles} の三重みの五候補に対し、
+係数ブロック階数をすべて列挙すると、各候補に一つの割当てが残る。
+そのうち四つでは、固定階数層の関数体上で
+自己準同型方程式の核が一次元を超える。
+核次元の半連続性により、その階数層の全点で Schur 性が排除される。
+残る一つでは、接合の階数上界を課す小行列式から得られる余次元下界が、
+階数層の次元と Schur 軌道次元との差を超える。
+ここでは命題~\ref{prop:quadratic-distinct-e21-rank-chart-codimension} と同じ固定階数座標と
+初項の台を用いる。従ってこの場合も所要の Schur 軌道は存在しない。
+有理関数体上の階数と小行列式の検査は
+\texttt{scripts/check\_e21\_singular\_three\_weights.py} で再現できる。
+\end{proof}
