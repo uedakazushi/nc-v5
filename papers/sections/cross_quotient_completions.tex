@@ -13514,3 +13514,39 @@ $K=\ker B$ となり，比例しなければ $\operatorname{im}B\subseteq\operat
 命題~\ref{prop:cross-product-distinct-roots-initial} による。
 最後に $N(t+x,0,1)=I-sB+xP$ なので特異束の主張が従う。
 \end{proof}
+
+\begin{corollary}[特異 $(u,w)$ 束における積階数零の排除]
+\label{cor:cross-product-distinct-roots-mixed-zero}
+貼合せ型 $(vw,uw(w-u))$ の非零行列式枝では，
+命題~\ref{prop:cross-product-distinct-roots-mixed} の混合正規化において
+$1\le\operatorname{rank}(BP)\le2$ である。
+\end{corollary}
+\begin{proof}
+$BP=0$ と仮定する。$E=\ker B$ と置けば
+$\operatorname{im}P\subseteq E$、$\operatorname{im}C=\operatorname{im}(PB)\subseteq E$ である。
+前命題の階数制約から $\operatorname{rank}B=2$、$\operatorname{im}P=E$ となる。
+$D=B(I-sB)$、$T=PR(R-P)$ と置く。$BP=0$ なので圧縮接合は
+$\delta=[T-D]$ であり，純粋な $a_1$ 方向の評価は $-D$ である。
+$x\in\ker\delta$ なら $Dx\in E$ である。
+もし $I-sB$ が可逆なら，$B^2(I-sB)x=0$ から $B^2x=0$ となり，
+純粋な $a_0$ 方向が微分の核に入って矛盾する。
+従って $s\ne0$ かつ $I-sB$ は特異であり，$1/s$ は $B$ の非零固有値である。
+このとき $B$ の零固有値部分が半単純なら $V=E\oplus\operatorname{im}B$ である。
+$x\in\ker\delta$ なら $Dx\in E$ であり，一方 $Dx\in\operatorname{im}B$ なので $Dx=0$ である。
+これにより純粋な $a_1$ 方向は微分の核に入る。
+元の拡大 class は $b_2$ 成分を持つので，これは剛性に反する。
+
+零固有値部分が半単純でなければ，$B$ の全階数が二で非零固有値部分が存在するため，
+零固有値部分の冪零係数は階数一で，非零固有値部分は一次元である。
+この非零固有値は $1/s$ なので $D$ はその部分を消し，
+零固有値部分では $D=B$ で像が $E$ に入る。
+従って $\operatorname{im}\delta\subseteq E/\operatorname{im}C$ である。
+両辺の次元は接合階数式より $3-\operatorname{rank}C$ なので等しい。
+純粋な $b_0$ 方向 $P^3$ は $E$ に値を取るため，
+その微分は $\operatorname{coker}\delta$ において零である。
+これも剛性に反する。
+
+以上により $BP\ne0$ である。
+また $P,B$ が可換なら Schur 性に反するため $\operatorname{rank}C\ge1$ であり，
+階数和から $\operatorname{rank}(BP)\le2$ を得る。
+\end{proof}
