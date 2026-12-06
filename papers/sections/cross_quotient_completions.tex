@@ -13226,3 +13226,53 @@ $PB|_E=0$ だから $q|_E=0$ となる。
 従って $P$ は $E$ を保ち，補題~\ref{lem:cross-coupled-distinct-roots-small-invariant-kernel}
 に反する。
 \end{proof}
+
+\begin{proposition}[型 $(4,1)$ の積像の三段目の排除]
+\label{prop:cross-coupled-distinct-roots-four-product}
+型 $(4,1)$ の非零行列式枝では，$B$ と可換な基底変換により
+$BP=e_jq$（$j=1,2$）と書ける。ここで $e_1,e_2,e_3,e_4$ は四次鎖，
+$f$ は一次鎖である。
+$j=2$ ではさらに
+\[
+ \operatorname{rank}[P,B]=2,\qquad
+ \operatorname{rank}(PB)=1,\qquad
+ \ker P=\langle e_1,e_2\rangle,\qquad q(f)\ne0
+\]
+が必要である。
+\end{proposition}
+\begin{proof}
+$BP$ の階数は一である。その像は $\operatorname{im}B$ に含まれるので，
+$B$ の可逆な多項式による共役で $BP=e_jq$（$1\le j\le3$）と書ける。
+$E=\ker B$、$L=\operatorname{im}B$ と置く。
+$W=\operatorname{im}P$ は $B^{-1}(\langle e_j\rangle)=E+\langle e_{j+1}\rangle$
+に含まれ，$\operatorname{rank}P\ge3$ なので等しい。
+補題~\ref{lem:cross-coupled-distinct-roots-small-invariant-kernel} により
+$q|_E\ne0$ である。
+
+$j\ge2$ では $e_j\notin W$ なので，$C=[P,B]=PB-e_jq$ の行空間は
+$PB$ の行空間と $\langle q\rangle$ の和である。
+$PB$ は $E$ を消すのでこの和は直和であり，$\operatorname{rank}C\le2$ から
+$\operatorname{rank}(PB)\le1$ となる。
+$\dim L=3$ かつ $\dim\ker P=2$ なので $P(L)\ne0$ であり，
+$\operatorname{rank}(PB)=1$、$\operatorname{rank}C=2$、$\delta=0$ を得る。
+そこで $P(L)=\langle a\rangle$ と書けば $\operatorname{im}C=\langle a,e_j\rangle$ である。
+$j=3$ なら $e_2$ は $W+\langle e_3\rangle$ に属さない。
+圧縮接合が零なので $x\in\ker(BP)$ では
+$B^2x=B^2Qx\in W+\operatorname{im}C$ であり，$B^2x=x_3e_1+x_4e_2$ により
+$x_4=0$ となる。従って $q$ は $e_4^{\mathsf t}$ に比例するが，
+$q|_E\ne0$ に反する。
+
+最後に $j=2$ とし，$P|_L=a\ell$ と書く。
+$[S,BP]=2B^2P$ より $(S-2B)e_2$ は $\langle e_2\rangle$ に入り，
+$S_{12}=2$、$S_{23}=1$ を得る。
+$S$ は $L$ を保ち，その対角は一定値 $s$ なので，
+$S|_L$ の左固有汎関数は $e_3^{\mathsf t}|_L$ の倍数に限られる。
+持上げ方程式を $L$ に制限すると
+\[
+ (Sa-e_2 e_3^{\mathsf t}(a))\ell=a(\ell S|_L).
+\]
+ここで $B a=e_2 e_3^{\mathsf t}(a)$ を使った。
+従って $\ell$ は $S|_L$ の左固有汎関数であり，
+$Pe_1=Pe_2=0$、$\ker P=\langle e_1,e_2\rangle$ となる。
+$q|_E\ne0$ と $q(e_1)=0$ から $q(f)\ne0$ である。
+\end{proof}
