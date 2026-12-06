@@ -369,6 +369,14 @@ def check_basepoint_parabolic_action(q, rows, left_syzygies):
     assert rows.subs({U: 1, V: 0, W: 0}).columnspace() == [
         s.eye(6).col(i) for i in (0, 2, 4)
     ]
+    from sympy.matrices.normalforms import smith_normal_form
+
+    e22 = rows[[0, 2, 4, 5], :].col_join(rows.row(1) + rows.row(3))
+    t = s.Symbol("t")
+    for u, v in ((1, t), (t, 1)):
+        pencil = e22.subs({U: u, V: v, W: 0})
+        assert smith_normal_form(pencil, domain=s.QQ.poly_ring(t)) == s.diag(1, 1, 1, t, 0)
+
     print("Quadratic base-point orbit action: parabolic generators and trace-zero rank drop verified.")
 
 
