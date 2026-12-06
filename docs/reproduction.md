@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.517。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.518。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 構造研究の再現と検証範囲（2026-12-06 / 第1版）
@@ -37,6 +37,11 @@ v0.504 の命題 `prop:cross-nodal-weight-three-schur` は `python scripts/check
 v0.505 の命題 `prop:cross-nodal-weight-four-normalized` は `python scripts/check_cross_nodal_weight_four.py` で再現する。重み四の被覆を再集計し、零重み係数を正規化した接合ブロックと微分を簡約して、最初の二型・族の各八プロファイルおよび第三型の六プロファイルを排除する。
 
 v0.505 の命題 `prop:cross-nodal-weight-five-normalized` は `python scripts/check_cross_nodal_weight_five.py` で再現する。重み五の零重み係数の全隣接ブロックを正階数に限定し、第一・第二型の残余が空で第三型が五配置・六プロファイルであることを照合する。
+
+v0.518 の命題 `prop:cross-nodal-cubic-incidence-factor` は
+`python scripts/check_cross_nodal_connected.py --weight 3` で再現する。
+配置・接合階数列・正規化チャートの数は二重根型と三根族で各 `(8, 20, 28)`、分裂二次型で `(8, 25, 36)`。
+分裂二次型の二チャートでは、次数−3の圧縮接合ブロックの必要階数の小行列式に共通する因子の割り切りを実行時に確認する。
 
 v0.517 の命題 `prop:cross-nodal-cubic-compressed-derivative` は
 `python scripts/check_cross_nodal_connected.py --weight 3` で再現する。

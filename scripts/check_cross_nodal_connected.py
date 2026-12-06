@@ -262,6 +262,31 @@ SPLIT_CUBIC_RANK_CHART = (
 )
 
 
+SPLIT_CUBIC_RANK_FACTOR_CHARTS = {
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (2, 4, 6, 5, 1), (2, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (2, 4, 7, 4, 1), (2, 1)),
+}
+
+
+FIRST_CUBIC_EIGHT_TERM_CHARTS = {
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 6, 9, 2), (2, 1)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 7, 8, 2), (2, 1)),
+}
+
+
+def cubic_incidence_factor_open(entries, required, base):
+    assert required == 2
+    a, b, c, d = s.symbols("n1_24 n2_23 n1_23 n2_24")
+    factor = a*b-c*d
+    ring, reduce = normal_forms(base)
+    ring_factor = ring.from_expr(factor)
+    minors = tuple(block_minors(entries, required, ring, reduce))
+    assert minors and all(not minor.rem(ring_factor) for minor in minors)
+    inverse = s.Symbol("incidence_inverse")
+    opened = groebner([*base, 1-inverse*factor], [inverse, *base.gens])
+    return None if opened.contains(s.Integer(1)) else opened
+
+
 SPLIT_CUBIC_EIGHT_TERM_CHARTS = {
     (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 3, 6, 7, 2), (2, 1)),
     (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 3, 7, 6, 2), (2, 1)),
@@ -357,6 +382,11 @@ def check(*, degrees=None, model_names=None, localized=False):
     cases = {}
     remaining = {}
     additional_exclusions = {name: additional_localized_exclusions(name) for name in models}
+    eight_term_charts = {
+        "double root": FIRST_CUBIC_EIGHT_TERM_CHARTS,
+        "three roots": FIRST_CUBIC_EIGHT_TERM_CHARTS,
+        "split quadratic": SPLIT_CUBIC_EIGHT_TERM_CHARTS,
+    }
     weight_two_exclusions = {OTHER, *((SOURCE, TARGET, 2, profile) for profile in PROFILES)}
 
     def track(name, source, target, degree, profile):
@@ -412,7 +442,13 @@ def check(*, degrees=None, model_names=None, localized=False):
                     continue
             if degree == 3 and name == "split quadratic" and (
                 layout, profile, ranks
-            ) in SPLIT_CUBIC_EIGHT_TERM_CHARTS:
+            ) in SPLIT_CUBIC_RANK_FACTOR_CHARTS:
+                opened = cubic_incidence_factor_open(*compressed[-3], ideal)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=3, base=opened,
+                ):
+                    continue
+            if degree == 3 and (layout, profile, ranks) in eight_term_charts[name]:
                 base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=8)
                 opened = square_schur_open(layout, weights, substitutions, base)
                 if opened is None or not pencil_open_possible(
@@ -566,9 +602,9 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (8, 21, 30), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (8, 21, 30), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (8, 26, 38), 4: (12, 26, 31), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (8, 20, 28), 4: (10, 18, 21), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (8, 20, 28), 4: (10, 18, 21), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (8, 25, 36), 4: (12, 26, 31), 5: (0, 0, 0)},
 }
 
 
