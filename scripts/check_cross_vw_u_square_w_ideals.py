@@ -1692,6 +1692,41 @@ def check_gap_double_last_source():
     print("gap double last source:", ranks)
 
 
+GAP_FINAL_SOURCE_MIDDLE = ((0, 1, 2, 2, 4), (1, 2, 3, 3, 4), (0, 1, 4, 4, 5, 3, 1, 0))
+GAP_FINAL_SOURCE_EARLY = ((0, 1, 1, 2, 4), (1, 2, 2, 3, 4), (0, 1, 3, 4, 5, 4, 1, 0))
+
+
+def check_gap_final_source_two():
+    n = s.Matrix(5, 5, s.symbols("n:25"))
+    for source, target, profile in (GAP_FINAL_SOURCE_MIDDLE, GAP_FINAL_SOURCE_EARLY):
+        _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+        assert profile in cases
+        block = blocks[-2]
+        rows = sorted({row for row, _ in block})
+        cols = sorted({col for _, col in block})
+        matrix = s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows])
+        if source == GAP_FINAL_SOURCE_MIDDLE[0]:
+            assert s.expand(matrix.det() + n[4, 4]**2 * n[2:4, 2:4].det()) == 0
+
+    a, b, c, j, t, z, f, g, d, e, r, q, s_entry = s.symbols("a b c j t z f g d e r q s")
+    ranks = []
+    for p, b_entry, s_coeff in ((1, 0, s_entry), (0, 1, 1)):
+        u = s.diag(p, r, 1, 1, 0)
+        v = s.SparseMatrix(5, 5, {(1, 0): b_entry, (2, 1): f, (3, 1): g, (4, 2): d, (4, 3): e})
+        w = s.SparseMatrix(5, 5, {(0, 1): s_coeff, (1, 2): t, (1, 3): z, (4, 4): 1})
+        ranks.append(net_schur_rank((u, v, w)))
+    for p, b_col in ((1, (0, 0)), (0, (1, 0))):
+        u = s.diag(p, 0, 0, r, 0)
+        u[1:3, 1:3] = s.Matrix([[a, b], [c, j]])
+        v = s.SparseMatrix(5, 5, {
+            (1, 0): b_col[0], (2, 0): b_col[1], (3, 1): d, (3, 2): e, (4, 3): q,
+        })
+        w = s.SparseMatrix(5, 5, {(0, 1): t, (0, 2): z, (1, 3): f, (2, 3): g, (4, 4): 1})
+        ranks.append(net_schur_rank((u, v, w)))
+    assert ranks == [48, 48, 48, 48], ranks
+    print("gap final source:", ranks)
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1998,7 +2033,7 @@ def census():
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
-                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL, ISOLATED_LOW_ROW, DOUBLED_LOW_MIDDLE, DOUBLED_LOW_SOURCE, DOUBLED_LOW_TARGET, DOUBLED_UPPER_TARGETS, DOUBLED_END_TARGETS, GAP_LOW_SOURCE, GAP_DOUBLED_SOURCE_FOUR, GAP_DOUBLED_SOURCE_FIVE, GAP_HIGH_TARGET, GAP_DOUBLE_LAST_SOURCE):
+                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL, ISOLATED_LOW_ROW, DOUBLED_LOW_MIDDLE, DOUBLED_LOW_SOURCE, DOUBLED_LOW_TARGET, DOUBLED_UPPER_TARGETS, DOUBLED_END_TARGETS, GAP_LOW_SOURCE, GAP_DOUBLED_SOURCE_FOUR, GAP_DOUBLED_SOURCE_FIVE, GAP_HIGH_TARGET, GAP_DOUBLE_LAST_SOURCE, GAP_FINAL_SOURCE_MIDDLE, GAP_FINAL_SOURCE_EARLY):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -2047,6 +2082,7 @@ if __name__ == "__main__":
     check_gap_doubled_source()
     check_gap_high_target()
     check_gap_double_last_source()
+    check_gap_final_source_two()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -2058,8 +2094,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 16, "remaining second rigidity deferred": 11,
-        "geometric exclusion": 43,
-        "remaining layouts": 6, "remaining rank distributions": 16,
+        "remaining first rigidity deferred": 14, "remaining second rigidity deferred": 9,
+        "geometric exclusion": 45,
+        "remaining layouts": 4, "remaining rank distributions": 14,
     }, counts
     print(dict(counts), flush=True)
