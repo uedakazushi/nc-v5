@@ -1,6 +1,8 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.590。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.591。[研究方針](../00_research_plan.md) が再開の入口。
+
+v0.591 の異基点 E22 型の零第二行列式枝の重み候補表と転置恒等式は `python scripts/check_e22_singular_profiles.py` で再現する。全計算と最新版の組版は未確認。
 
 v0.590 の定理 `thm:quadratic-distinct-e21-empty` の零第二行列式枝は `python scripts/check_e21_singular_empty.py` で再現する。転置閉包の有限表を全生成し、その四残余を小行列式による余次元で排除した。
 
