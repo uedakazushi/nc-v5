@@ -15263,3 +15263,30 @@ $e_3,z$ にそれぞれ $e_1$ の倍数を加えると，
 $a,u$ の変化を決める二次行列の行列式は $qw-kj=1/m\ne0$ なので，
 両係数を零にできる。これで表示を得る。
 \end{proof}
+
+\begin{corollary}[零固有値部分 $(3,1)$ の交換子像の中段の全排除]
+\label{cor:cross-product-distinct-roots-three-two-middle-excluded}
+命題~\ref{prop:cross-product-distinct-roots-three-two-middle-normal} の正規形は
+第二方向の剛性を持たない。
+従って零固有値部分 $(3,1)$ の残余では，正則束・特異束を通じて，
+交換子像は零・非零の固有直線の双方に非零成分を持つ直線に限られる。
+\end{corollary}
+\begin{proof}
+命題~\ref{prop:cross-product-distinct-roots-mixed} では
+$t,s\in\{0,1,2,3,4,5\}$ であり，前命題の $m=t(t+1)\ne0$ と
+$s\lambda=1$ により $1\le t,s\le5$ である。
+前命題の基底順で $E_{ij}$ を行列単位とし，
+\[
+ \dot B=E_{11},\qquad \dot P=E_{11}+s^2 E_{15},\qquad
+ \dot Q=-t\dot P-s\dot B
+\]
+と置く。全二十五組で接合行列の階数は十八であり，
+この変化の接合行列を右核に制限し左核で評価すると零になる。
+これは \texttt{scripts/check\_cross\_singular\_middle\_tangent.py} の
+有理数上の検査で確認する。従って接合階数条件の接方向である。
+$N(t,s,1)=I$ を保つ基底変換の接方向なら $\operatorname{tr}\dot B=0$ だが，
+表示では $\operatorname{tr}\dot B=1$ であり，第二方向の剛性に反する。
+中段成分はこれで排除され，
+系~\ref{cor:cross-product-distinct-roots-three-two-zero-triple} から
+残る二成分はともに非零となる。
+\end{proof}
