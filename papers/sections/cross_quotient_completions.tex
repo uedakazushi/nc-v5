@@ -13663,3 +13663,42 @@ $\langle e\rangle+\operatorname{im}(P|_U)$ は二次元の $P$ 不変空間で�
 三つの純粋な $b$ 方向は $P:K\to E$ を経てこの二次元空間に値を取る。
 従って従属となり，第一方向の剛性に反する。
 \end{proof}
+
+\begin{corollary}[階数四で二次の零一般化固有空間の全排除]
+\label{cor:cross-product-distinct-roots-zero-block-two-excluded}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で $\operatorname{rank}B=4$ なら，
+$B$ の零一般化固有空間は一次元である。
+\end{corollary}
+\begin{proof}
+零一般化固有空間が二次元と仮定し，その Jordan 基底を $e_1,e_2$ とする。
+$U$ は三次元で，$A=P|_U$、$D=B|_U$ と書く。
+系~\ref{cor:cross-product-distinct-roots-zero-block-invertible} により
+$Pe_1=v\in U$、$Pe_2=e_1+w$（$w\in U$）である。
+$C=[P,B]$ と置く。$v\ne0$ である。実際，$v=0$ なら
+$P(\ker(BP))=\langle e_1\rangle$ により純粋な $b_0$ 方向が零になる。
+$Ce_1=-Dv$ なので $\operatorname{im}C=\langle Dv\rangle$ であり，
+$Ce_2=v-Dw$ は同じ直線に属する。
+従って $w-D^{-1}v\in\langle v\rangle$ である。
+
+三つの純粋な $b$ 方向は，$P:K\to\langle e_1\rangle$ を経由し，
+$e_1,v,Av$ の $\operatorname{coker}C$ における像の線型結合として評価される。
+実際，混合正規化の評価 $P^3,P^2R,PR^2$ は $P^3,P^2,P$ と同じ方向を張る。
+従って第一方向の剛性により $v,Av,Dv$ は $U$ の基底となる。
+
+$W=\langle v\rangle+\operatorname{im}A$ と置く。
+$P$ の像は $W$ に $e_1+w$ を加えて張られるので，
+$\operatorname{rank}P=3$ より $W=\langle v,Av\rangle$ である。
+$P(K)=\langle e_1\rangle$ により $Px=e_1$ となる $x$ が存在する。
+$x$ の零一般化固有空間成分は $e_2+\alpha e_1$ なので $w\in W$ である。
+従って $D^{-1}v\in W$ であり，$Dv,v$ が独立なので
+$D^{-1}v$ と $v$ は独立である。
+以上から $D^{-1}v,v,Dv$ は $U$ を張る。特に $Dv$ は $D$ の巡回ベクトルである。
+
+$C=(Dv)b^{\mathsf t}$ と書くと，巡回跡から
+$b^{\mathsf t}B^k Dv=0$ がすべての $k\ge0$ で成り立つ。
+従って $b^{\mathsf t}|_U=0$ であり，$[A,D]=0$ である。
+これにより $\operatorname{im}A$ は $D^{-1}$ 不変で，
+$D^{-1}v\in W$ と合わせて $W$ は $D^{-1}$ 不変である。
+有限次元性と $D$ の可逆性から $W$ は $D$ 不変でもある。
+しかし $v$ は $D$ の巡回ベクトルなので二次元の $W$ に含まれることは矛盾する。
+\end{proof}
