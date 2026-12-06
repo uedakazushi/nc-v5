@@ -1,8 +1,13 @@
 """Check E21 incidence profiles using the ranks of individual coefficient blocks."""
 
 from collections import Counter, deque
+from functools import lru_cache
 from itertools import product
 
+import sympy as s
+from sympy.polys.matrices import DomainMatrix
+
+from check_e21_seven_weights import FIRST
 from check_e21_weighted_profiles import (
     FIRST_ARROWS, FIRST_SOURCE, FIRST_TARGET, differential_rank_bound,
     differential_support, enumerate_profiles, required_tangent_rank,
@@ -80,6 +85,31 @@ def connected_nonzero(source, target, nonzero):
         reached = expanded
 
 
+@lru_cache(maxsize=4096)
+def rank_stratum_witness(source, target, assignments):
+    """Incidence ranks at one rational point of the exact coefficient-rank stratum."""
+    blocks = {}
+    for (i, k), rho in assignments:
+        seed = 1+7*i+11*k
+        left = s.Matrix(target[k], rho, lambda j, r: (1+(seed+13*j) % 37)*(2+seed+j)**r)
+        right = s.Matrix(rho, source[i], lambda r, l: (1+(3*seed+11*l) % 41)*(3+2*seed+l)**r)
+        blocks[i, k] = left*right
+    a = [(i, q) for i, n in enumerate(source) for q in range(n)]
+    b = [(k, p) for k, n in enumerate(target) for p in range(n)]
+    incidence_ranks = []
+    for grade in range(-3, len(source)):
+        cols = [(c, i, q) for c, (i, q) in product(range(5), a) if i-FIRST_SOURCE[c] == grade]
+        rows = [(r, k, p) for r, (k, p) in product(range(5), b) if k-FIRST_TARGET[r] == grade]
+        block = s.Matrix(
+            len(rows), len(cols),
+            lambda r, c: FIRST[rows[r][0], cols[c][0]]
+            * blocks[cols[c][1], rows[r][1]][rows[r][2], cols[c][2]]
+            if (rows[r][0], cols[c][0]) in FIRST_ARROWS else 0,
+        )
+        incidence_ranks.append(DomainMatrix.from_Matrix(block).rank())
+    return tuple(incidence_ranks)
+
+
 def check_profile(source, target, incidence_ranks):
     width = len(source)
     net_edges = {(i, k): (i, k) for i, k in product(range(width), repeat=2)
@@ -114,7 +144,8 @@ def check_profile(source, target, incidence_ranks):
         if any(sum(ranks[block] for block in diagonal) > required
                for _, _, _, diagonals, required in patterns for diagonal in diagonals):
             continue
-        if sum(rho*(source[i]+target[k]-rho) for (i, k), rho in ranks.items()) < orbit_dimension:
+        stratum_dimension = sum(rho*(source[i]+target[k]-rho) for (i, k), rho in ranks.items())
+        if stratum_dimension < orbit_dimension:
             continue
         if flow_bound(source, target, net_edges, ranks) < 5:
             continue
@@ -147,6 +178,10 @@ def check_profile(source, target, incidence_ranks):
                for diagonals_at_grade, required in zip(diagonals, incidence_ranks)
                for diagonal in diagonals_at_grade):
             continue
+        if stratum_dimension == orbit_dimension:
+            witness = rank_stratum_witness(source, target, tuple(ranks.items()))
+            if any(found > required for found, required in zip(witness, incidence_ranks)):
+                continue
         return True
     return False
 
@@ -163,7 +198,7 @@ if __name__ == "__main__":
             counts[len(source)] += 1
 
     enumerate_profiles(check)
-    assert len(profiles) == 188
-    assert counts == {3: 140, 4: 450, 5: 395}, counts
+    assert len(profiles) == 139
+    assert counts == {3: 100, 4: 359, 5: 275}, counts
     print("Remaining dimension profiles:", len(profiles))
     print("Remaining incidence-rank profiles:", dict(sorted(counts.items())))
