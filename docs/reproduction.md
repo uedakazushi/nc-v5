@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.551。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.552。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 構造研究の再現と検証範囲（2026-12-06 / 第1版）
@@ -32,7 +32,7 @@ v0.546 の命題 `prop:quadratic-basepoint-parabolic-orbits` の矢作用と基�
 有理数上の多項式恒等式として検査する。軌道分類と同一基点での非零行列式枝の排除は本文の証明による。
 
 
-v0.547 の命題 `prop:quadratic-distinct-e22-pencil-bound` の二つの局所 Smith 形も同じ検査で確認する。階数下界と Schur 性による一因子の場合の排除は本文で証明する。v0.548 の命題 `prop:quadratic-distinct-e22-compression` の接合圧縮式は、同じ検査で独立な二次ブロックの有理多項式恒等式として照合する。任意のブロック次元での消去は本文で証明する。v0.549 の系 `cor:quadratic-distinct-e22-saturated-third-root` に用いる二つのブロック恒等式も同じ検査で確認する。核への単射は本文で証明する。v0.550 の命題 `prop:quadratic-distinct-e22-saturated-invertible-u` は三次元補空間上の自己準同型を構成する解析的証明による。v0.551 の命題 `prop:quadratic-distinct-e22-saturated-endpoints-empty` の転置対称性も同じ検査で確認する。残る Jordan 型の自己準同型は本文で構成する。全計算・組版の再実行は行っていない。
+v0.547 の命題 `prop:quadratic-distinct-e22-pencil-bound` の二つの局所 Smith 形も同じ検査で確認する。階数下界と Schur 性による一因子の場合の排除は本文で証明する。v0.548 の命題 `prop:quadratic-distinct-e22-compression` の接合圧縮式は、同じ検査で独立な二次ブロックの有理多項式恒等式として照合する。任意のブロック次元での消去は本文で証明する。v0.549 の系 `cor:quadratic-distinct-e22-saturated-third-root` に用いる二つのブロック恒等式も同じ検査で確認する。核への単射は本文で証明する。v0.550 の命題 `prop:quadratic-distinct-e22-saturated-invertible-u` は三次元補空間上の自己準同型を構成する解析的証明による。v0.551 の命題 `prop:quadratic-distinct-e22-saturated-endpoints-empty` の転置対称性も同じ検査で確認する。残る Jordan 型の自己準同型は本文で構成する。v0.552 の命題 `prop:quadratic-distinct-e22-simple-endpoints` は圧縮行列の二成分と直和分解による解析的証明である。全計算・組版の再実行は行っていない。
 
 v0.499 の命題 `prop:cross-nodal-value-weight-three-normalized` は `python scripts/check_cross_nodal_weight_three.py` で再現する。重み三の二配置について零重み係数を正規化し、圧縮接合小行列式と微分で全五十六場合を排除する。
 

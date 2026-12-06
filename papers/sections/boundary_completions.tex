@@ -1801,3 +1801,51 @@ Y=\begin{pmatrix}
 また右下ブロックの階数は $5-\dim\ker N_u-\dim\ker N_v$ である。
 従って $N_v$ 可逆の枝も、既に排除した $N_u$ 可逆の枝へ移る。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e22-simple-endpoints}
+$E_{22}$ 型の非零第二行列式枝で圧縮行列の右下ブロックが階数三とする。
+第二行列式の因子 $u,v$ がともに単純なら、剛性 Schur 補完の第二行列式は
+$(u-v)^2$ で割り切れる。
+\end{proposition}
+
+\begin{proof}
+両端の固有値は半単純で、対応する空間はそれぞれ一次元である。
+命題~\ref{prop:quadratic-distinct-e22-compression} の正規化を使う。
+系~\ref{cor:quadratic-distinct-e22-saturated-third-root} により $s\ne0,1$ である。
+$P=0,1/s$ の固有直線を $V_0,V_1$、残る一般化固有空間の和を $W$ とする。
+$C=A+P$ の零固有値は $W$ 上の $P$ の固有値 $c=-1/(1-s)$ に対応する。
+$K_{12}$ が $\ker(PA)$ を消し、$K_{21}$ の像が $\operatorname{im}(PA)$ に
+入ることから、順序 $(V_0,W,V_1)$ に関して
+\[
+ B=\begin{pmatrix}0&F&0\\0&G&H\\0&0&0\end{pmatrix},
+ \qquad FP_W=cF,\qquad P_WH=cH
+\]
+となる。実際 $B$ は $V_0$ を保ち、$V_0$ への行は $C$ を消す。
+また $B(V_1)\subseteq\ker C$ であり、$V_1$ への行は $A$ を消す。
+これらから表示の零ブロックと固有値条件が従う。
+前の系で示した単射により $F\ne0$ かつ $H\ne0$ である。
+
+右下ブロックの $W$ 成分 $P_W A_W$ は可逆であり、圧縮行列の階数を尽くす。
+従って左上ブロック $K_{11}$ は
+$K_{12}|_W(P_WA_W)^{-1}\operatorname{pr}_W K_{21}$ に等しい。
+この等式の $(V_0,W)$ 成分は
+\[
+ -FG L_W=s F A_W^{-1}(P_WG L_W-G C_W)
+\]
+である。$F A_W^{-1}=(1-sc)^{-1}F$ と $L_W-sC_W=A_W$ を用いると
+$FG A_W=0$、従って $FG=0$ となる。
+$(W,V_1)$ 成分は、$L|_{V_1}=1$ と
+$(P_W A_W)^{-1}(P_W-s^{-1}I)H=-(sc)^{-1}H$ から
+\[
+ -A_WGH=-(sc)^{-1}(P_WG+s A_WG P_W)H
+\]
+となり、$P_WGH=0$、従って $GH=0$ である。
+
+もし $FH\ne0$ なら、$W=H(V_1)\oplus\ker F$ と分解する。
+両部分空間は $P_W$ 不変であり、$GH=FG=0$ なので
+$V_0\oplus H(V_1)\oplus V_1$ と $\ker F$ はともに $P,B$ 不変である。
+対応する射影は Schur 性に反する。よって $FH=0$ である。
+$c$ の代数的重複度が一なら、非零の左・右固有ベクトルの組合せ $FH$ は
+非零なので矛盾する。従って $c$ の重複度は二以上であり、
+$\det(uA+vP)$ は $(u-v)^2$ で割り切れる。
+\end{proof}
