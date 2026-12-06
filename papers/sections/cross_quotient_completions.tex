@@ -15652,3 +15652,87 @@ $S,f,\tau,\nu$ を固定して $T,Y$ を上の式で更新すれば，
 $Q=I-tP$ により正規化点も保たれる。
 この変形は $B$ の特性多項式を一次で変えるため，第二方向の剛性に反する。
 \end{proof}
+
+\begin{corollary}[零固有値部分 $(2,1)$ の混合交換子像の追加排除]
+\label{cor:cross-product-distinct-roots-three-two-zero-pair-mixed-vanishing}
+命題~\ref{prop:cross-product-distinct-roots-three-two-zero-pair-mixed} の仮定のもとで，
+零側と非零側の両方に成分を持つ交換子像は $[P,B](H)=0$ を満たす。
+従って正則 $(u,w)$ 束の $s=0$ 正規化では
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ は起こらない。
+\end{corollary}
+\begin{proof}
+$C=[P,B]$ が $H$ 上で非零であると仮定する。
+前命題により $C=(e_1+a)f$ と書き，
+$H=\langle a,h\rangle$ で
+$Ba=\lambda a$、$Bh=b a+\mu h$ とできる。
+零側の基底は $Be_2=e_1$、$Be_1=Bz=0$ とし，
+巡回跡と $C(\ker B)\ne0$ により
+$f(e_1)=f(a)=0$、$f(e_2)=0$、$f(z)=f(h)=1$ としてよい。
+$C|_H$ の $H$ 成分が非零なので $B|_H$ は scalar ではない。
+$H$ 上の $P$ の対角成分は $\langle a\rangle$ を保つ。
+実際，左下成分を $v$ とすると交換子の下段から
+$(\lambda-\mu)v=bv=0$ となる。
+$P$ の零側と非零側の間の成分を交換子の式から求めると
+\[
+\begin{aligned}
+ Pe_1&=p e_1,& Pa&=d a,\\
+ Pe_2&=u e_1+p e_2+v_0z,&
+ Pz&=w e_1-e_2+rz-\lambda^{-1}a,\\
+ Ph&=\mu^{-1}e_1+y a+e h,&
+ (d-e)b+(\mu-\lambda)y&=1 .
+\end{aligned}
+\]
+例えば $P$ の $V_0$ から $H$ への成分は $-\lambda^{-1} a f|_{V_0}$，
+$H$ から $V_0$ への成分は $\mu^{-1}e_1 f|_H$ である。
+$L=\langle e_1+a\rangle$、$K=\ker(BP)$、
+$D=B(I-sB)$、$g(X)=1+\ell X+mX^2=(1-tX)(1-(t+1)X)$ と置く。
+
+$e\ne0$ なら $BP h$ と $BPz=-(e_1+a)$ が独立であり，
+$BPe_2=p e_1$、$BPa=\lambda d a$ から，積の階数二により $p=d=0$ となる。
+このとき $K=\langle e_1,e_2,a\rangle$ である。
+もし $v_0=0$ なら $P^2(K)=0$ なので剛性に反する。
+$e_2$ の圧縮接合の $e_2,z$ 成分により
+$\ell+mr=0$、$mv_0=1$ となる。
+すると $g(P)Pe_2$ の $e_1$ 成分は
+$u+v_0(\ell w+m(rw-u))=0$ であり，
+非零側の成分も $-(v_0/\lambda)(\ell+mr+md)a=0$ である。
+従って $g(P)Pe_2-D e_2=-e_1$ は $L$ に入らず矛盾する。
+よって $e=0$ である。
+
+さらに $d=0$ と仮定する。交換子の条件から $y\ne0$、
+$\mu\ne\lambda$ である。$a\in\ker P$ の接合条件から $s\lambda=1$ となる。
+もし $p=0$ なら $K=\langle e_1,e_2,a\rangle$ となり，
+直前と同じ $e_2$ の評価で矛盾する。
+従って $p\ne0$ であり，
+$x=e_2+pz+(p/(\lambda y))h\in K$ と置くことができる。
+$Px\in\langle e_1,z\rangle$ で，この空間から $P$ を反復しても
+$h$ 成分は生じない。従って $g(P)Px-Dx\in L$ の $h$ 成分から
+$s\mu=1$ となり，$\mu\ne\lambda$ に矛盾する。よって $d\ne0$ である。
+
+$h_0=h-(y/d)a$ と置くと $h_0\in K$ かつ $Ph_0=\mu^{-1}e_1$ である。
+$h_0$ の接合条件の $h$ 成分から $s\mu=1$ となる。
+さらに $db+(\mu-\lambda)y=1$ により $D h_0=-(\lambda/(\mu d))a$ である。
+従って接合から $g(p)=\lambda/d$、$e_1$ の接合から $pg(p)=0$ を得る。
+よって $p=0$、$d=\lambda$ であり，$K$ は $e_1,e_2,h_0$ で張られる。
+$P^2(K)=0$ を避けるには $v_0\ne0$ が必要であり，
+$e_2$ の接合から再び $\ell+mr=0$、$mv_0=1$ を得る。
+これらの条件で $g(P)Pe_2-D e_2=-e_1-a$ となり，
+三本の基底での接合は全て保たれる。
+
+そこで $\lambda$ を動かし，$d=\lambda$ と
+$b=(1-(\mu-\lambda)y)/\lambda$ を保ち，ほかのパラメータを固定する。
+上の三本の接合条件，積階数二と交換子階数一は保たれ，
+$Q=I-tP-sB$ によって正規化点も固定される。
+$\operatorname{tr}B=\lambda+\mu$ が一次で動くため，第二方向の剛性に反する。
+従って $C(H)=0$ である。
+
+最後に正則束の係数階数三・積階数二では
+系~\ref{cor:cross-product-distinct-roots-three-two-zero-triple-regular} により
+零側は $(2,1)$ である。不変な交換子像は
+系~\ref{cor:cross-product-distinct-roots-three-two-zero-pair-invariant-excluded}，
+非零側だけの交換子像は
+系~\ref{cor:cross-product-distinct-roots-three-two-zero-pair-nonzero-regular} で排除される。
+残る混合交換子像は今回の結論と
+命題~\ref{prop:cross-product-distinct-roots-three-two-zero-pair-mixed} により
+$s=0$ では起こらない。
+\end{proof}

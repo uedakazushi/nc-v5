@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.483。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.484。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 構造研究の再現と検証範囲（2026-12-06 / 第1版）
@@ -25,6 +25,8 @@ python3 scripts/check_global_recognition.py
 このChatの初期環境にはLaTeX formatと日本語依存がなかったため、既存の互換LuaHBTeX 1.18用format・LuaTeX-ja・HaranoAjiを含む汎用TeX資産を、TEXMF/TEXFORMATSとフォント探索変数で選択した。キャッシュ・出力はrepoのbuild以下に置き、リポジトリのエンジン・ビルド設定は変更していない。通常の整合したTeX Live環境では下記の標準手順を使う。VS CodeのUI操作および形式証明器による確認は実施していない。
 
 ## 境界解析の再現資産
+
+v0.484 の系 `cor:cross-product-distinct-roots-three-two-zero-pair-mixed-vanishing` は手計算で再現する。非零側の二つの対角成分で分岐し、積の核の基底で圧縮接合を評価する。最後の枝で非零固有値を変形し跡を動かす。
 
 v0.483 の系 `cor:cross-product-distinct-roots-three-two-zero-pair-nonzero-regular` は手計算で再現する。非零側の交換子像を法として圧縮接合を評価し、跡と行列式の一次条件に沿って特性多項式を変形する。
 
