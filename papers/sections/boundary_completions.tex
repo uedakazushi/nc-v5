@@ -2909,3 +2909,64 @@ $a_i\rho_{k+t,i+t}+b_{k+t}\rho_{ki}-\rho_{ki}\rho_{k+t,i+t}$ とする。
 三、四、五重みの順に $2,45,32$ 階数代表が残る。
 検査は \texttt{scripts/check\_e21\_rank\_stratum\_bounds.py} で再現できる。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e21-three-weights-empty}
+$E_{21}$ 型の非零第二行列式枝に三重みの剛性 Schur 補完は存在しない。
+\end{proposition}
+
+\begin{proof}
+前命題で残る二階数代表について、係数ブロックの階数割当ては各一通りである。
+この列挙と以下の固定形の検算は
+\texttt{scripts/check\_e21\_three\_weights.py} で再現できる。
+
+第一の配分は入力 $(0,3,2)$、出力 $(1,2,2)$ である。
+第二 net を
+\[
+ \begin{pmatrix}ua&0\\vC&uB\\wE&vD\end{pmatrix}
+\]
+と書く。$B$ は可逆、$a$ は階数一、$C,E$ は全射で、$D$ は階数一である。
+接合の重み $-2$ のブロックは $C$ と $a$ の縦結合であり、指定階数二から
+$\ker C\subseteq\ker a$ となる。
+重み零では $a,C,B$ をピボットに取ると、指定階数六から
+$\dim(E(\ker a)+E(\ker C))=1$ となる。従って $E(\ker a)$ は直線である。
+また重み $-1$ では $B$ を消去すると
+$\left(\begin{smallmatrix}a\\ E+DB^{-1}C\end{smallmatrix}\right)$ の階数は二となる。
+これにより $(E+DB^{-1}C)(\ker a)$ は高々一次元である。
+もし $E$ が $\ker C$ を消せば、共通核を持つので第二行列式は零となる。
+そうでなければ $E(\ker C)$ は $E(\ker a)$ と同じ直線であり、
+$(E+DB^{-1}C)(\ker a)$ もその直線に一致する。
+従って $DB^{-1}C(\ker a)$ も同じ直線に入る。
+$u\ne0$ で $uB$ を消去すると、第二 net の核を求める残りの条件は、
+$x\in\ker a$ と $(wE-v^2u^{-1}DB^{-1}C)x=0$ である。
+後者の写像は二次元の $\ker a$ 上で階数高々一なので、第二行列式は恒等的に零である。
+
+第二の配分は入力 $(1,3,1)$、出力 $(2,1,2)$ である。
+第二 net を
+\[
+ \begin{pmatrix}vP&uR&0\\wQ&vS&uU\\0&wT&vV\end{pmatrix}
+\]
+と書く。$P,V$ は非零列、$Q,U$ は非零スカラー、$R,T$ は全射である。
+$Q=U=1$、$P=V=e_0$ に正規化する。
+重み $-2$ の接合ブロックで $-Q$ を消去すると
+$\operatorname{rank}(R+PS)=1$ を得る。従って $S$ は $R$ の行空間に入り、
+$R=(I_2\;0)$ とすれば $S=(-1,s,0)$ となる。
+$P$ を保つ出力基底変換と対応する入力変換で $s=0$ とできる。
+重み $-1$ の接合ブロックでは $Q$ と $P$ のピボットを除くと
+$\left(\begin{smallmatrix}R&0\\-T&V\end{smallmatrix}\right)$ の階数が三である。
+従って $T(\ker R)\subseteq\mathbb C V$ であり、
+$T=\left(\begin{smallmatrix}a&b&c\\d&e&0\end{smallmatrix}\right)$ と書ける。
+
+重み零の接合ブロックでは $Q,U$ の消去後に
+\[
+ (y,z)\longmapsto(Ry-PSz,\ -Ty+(VS-T)z)
+\]
+の階数が三となる。その上二行は $y_0+z_0,y_1$ である。
+これらを除いた下二行のうち末行は $-e z_1$ であり、他方の行には
+$-z_0$ が係数として現れる。従って $e=0$ である。
+非零第二行列式には $c,d\ne0$ が必要である。実際この標準形の行列式は
+$c d\,u^2 v w^2$ である。
+$\ker R$ のベクトルを入力の初めの二列に加えれば $a,b$ を消せる。
+残る二つのスカラー倍で $c=d=1$ とする。
+この固定形の接合階数は十八、第二方向の接合微分階数は二十二であり、
+剛性に必要な二十六に達しない。
+\end{proof}
