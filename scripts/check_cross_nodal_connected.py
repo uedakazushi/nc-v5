@@ -73,7 +73,7 @@ def even_interval_decompositions(dimensions, first_end=0):
     return tuple(results)
 
 
-def split_pencil_interval_charts(layout, ranks, point):
+def pencil_interval_charts(layout, ranks, point, *, zero=0):
     """Normalize the zero arrow and an invertible evaluation of the split pencil."""
     source, target = layout
     low, high = min(min(source), min(target)), max(max(source), max(target))
@@ -87,7 +87,7 @@ def split_pencil_interval_charts(layout, ranks, point):
         if any(counts[degree] != rank for degree, rank in ranks_by_weight.items()):
             continue
         offsets = [0]*len(nodes)
-        zero, linear = set(), set()
+        zero_edges, linear = set(), set()
         for start, end in parts:
             path = [nodes[node][offsets[node]] for node in range(start, end+1)]
             for node in range(start, end+1):
@@ -96,16 +96,17 @@ def split_pencil_interval_charts(layout, ranks, point):
                 if edge%2:
                     linear.add((right, left))
                 else:
-                    zero.add((left, right))
+                    zero_edges.add((left, right))
         a, b = point
+        first, second = (arrow for arrow in range(3) if arrow != zero)
         substitutions = {}
         for i, target_weight in enumerate(target):
             for j, source_weight in enumerate(source):
                 slot = 5*i+j
                 if target_weight == source_weight:
-                    substitutions[s.Symbol(f"n0_{slot}")] = s.Integer((i, j) in zero)
+                    substitutions[s.Symbol(f"n{zero}_{slot}")] = s.Integer((i, j) in zero_edges)
                 elif target_weight == source_weight+1:
-                    x, y = s.symbols(f"n1_{slot} n2_{slot}")
+                    x, y = s.symbols(f"n{first}_{slot} n{second}_{slot}")
                     value = s.Integer((i, j) in linear)
                     if a:
                         substitutions[x] = (value-b*y)/a
@@ -114,9 +115,10 @@ def split_pencil_interval_charts(layout, ranks, point):
         yield substitutions
 
 
-def split_cubic_interval_possible(case, layout, profile, ranks, *, higher_ranks=False):
-    for point in ((1, 0), (0, 1), (1, 1), (1, -1)):
-        for substitutions in split_pencil_interval_charts(layout, ranks, point):
+def pencil_interval_possible(case, layout, profile, ranks, *, degree, zero, higher_ranks=False):
+    points = ((1, 0), (0, 1), (1, 1), (1, -1), (1, 2), (1, -2))
+    for point in points[:degree+1]:
+        for substitutions in pencil_interval_charts(layout, ranks, point, zero=zero):
             base, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
             if base.contains(s.Integer(1)) or projected_obstruction(
                 case, profile, substitutions, base, compress_projection=True,
@@ -424,6 +426,24 @@ SPLIT_CUBIC_INTERVAL_CHARTS = {
 }
 
 
+SPLIT_QUARTIC_INTERVAL_CHARTS = {
+    (((0, 0, 0, 1, 1), (1, 1, 1, 1, 2)), (1, 6, 8, 3), (2,)),
+    (((0, 0, 1, 1, 1), (1, 1, 1, 2, 2)), (2, 6, 8, 2), (1,)),
+    (((0, 0, 1, 1, 1), (1, 1, 1, 2, 2)), (2, 6, 8, 2), (2,)),
+    (((0, 0, 1, 1, 1), (1, 1, 1, 2, 2)), (2, 6, 8, 2), (3,)),
+    (((0, 0, 1, 1, 1), (1, 1, 1, 2, 2)), (2, 7, 7, 2), (2,)),
+    (((0, 0, 1, 1, 1), (1, 1, 1, 2, 2)), (2, 7, 7, 2), (3,)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 3)), (1, 3, 6, 6, 2), (2, 1)),
+    (((0, 1, 1, 1, 1), (1, 1, 2, 2, 2)), (3, 7, 7, 1), (2,)),
+    (((0, 1, 1, 1, 1), (1, 1, 2, 2, 2)), (3, 8, 6, 1), (2,)),
+    (((0, 1, 1, 1, 2), (1, 1, 2, 2, 3)), (1, 4, 7, 5, 1), (2, 1)),
+    (((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (1, 4, 8, 4, 1), (1, 2)),
+    (((0, 1, 2, 2, 2), (1, 2, 2, 3, 3)), (2, 5, 7, 3, 1), (1, 1)),
+    (((0, 1, 2, 2, 2), (1, 2, 2, 3, 3)), (2, 5, 7, 3, 1), (1, 2)),
+    (((0, 1, 2, 2, 2), (1, 2, 2, 3, 3)), (2, 6, 6, 3, 1), (1, 2)),
+}
+
+
 LAST_SPLIT_CUBIC_INTERVAL_CHART = (
     ((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (3, 6, 6, 3, 0), (1, 2),
 )
@@ -704,11 +724,13 @@ def check(*, degrees=None, model_names=None, localized=False):
             ) == CUBIC_EVALUATION_CHART:
                 continue
             chart = layout, profile, ranks
-            if degree == 3 and name == "split quadratic" and (
-                chart in SPLIT_CUBIC_INTERVAL_CHARTS or chart == LAST_SPLIT_CUBIC_INTERVAL_CHART
+            if name == "split quadratic" and (
+                degree == 3 and (chart in SPLIT_CUBIC_INTERVAL_CHARTS or chart == LAST_SPLIT_CUBIC_INTERVAL_CHART)
+                or degree == 4 and chart in SPLIT_QUARTIC_INTERVAL_CHARTS
             ):
-                if not split_cubic_interval_possible(
-                    case, layout, profile, ranks, higher_ranks=chart == LAST_SPLIT_CUBIC_INTERVAL_CHART,
+                if not pencil_interval_possible(
+                    case, layout, profile, ranks, degree=degree, zero=weights.index(0),
+                    higher_ranks=degree == 4 or chart == LAST_SPLIT_CUBIC_INTERVAL_CHART,
                 ):
                     continue
             ideal, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=4)
@@ -976,7 +998,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (8, 15, 18), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (8, 15, 18), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (7, 10, 14), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
 }
 
 
