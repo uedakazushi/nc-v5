@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.471。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.472。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.472 の系 `cor:cross-product-distinct-roots-three-two-zero-double` は手計算で再現する。$B^2$ が階数一なら交換子像がその像と一致し、純粋な $a_0$ 方向の微分が零になる。
 
 v0.471 の二つの系 `cor:cross-product-distinct-roots-three-one-left-kernel` と `cor:cross-product-distinct-roots-three-one-all-excluded` は手計算で再現する。圧縮接合式で積像を $I-sB$ の像に入れ、共通左核を強制する。逆順積と共通核の情報から積像の $B$ 不変性を得て矛盾を導く。
 

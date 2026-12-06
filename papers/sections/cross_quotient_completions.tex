@@ -14991,3 +14991,31 @@ $B(L)\subseteq L$ は $L\subseteq W$ を強制し，
 系~\ref{cor:cross-product-distinct-roots-three-one-reverse-and-kernel} の
 $L\cap W=0$ に矛盾する。
 \end{proof}
+
+\begin{corollary}[積階数二における零固有値部分 $(2,2)$ の排除]
+\label{cor:cross-product-distinct-roots-three-two-zero-double}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ なら，
+$\operatorname{rank}(B^2)\ge2$ である。
+従って零固有値の Jordan 型は $(1,1)$、$(2,1)$、$(3,1)$ に限られ，
+正則束では $(2,1)$ と $(3,1)$ に限られる。
+\end{corollary}
+\begin{proof}
+$E=\ker B$、$U=\operatorname{im}B$、$C=[P,B]$ と置く。
+命題~\ref{prop:cross-product-distinct-roots-product-two-invariant} により
+$P(U)\subseteq U$、$P(E)\nsubseteq E$、$\operatorname{rank}C=1$ である。
+$\operatorname{rank}(B^2)\le1$ と仮定すると，
+$\dim(U\cap E)=3-\operatorname{rank}(B^2)\ge2$ なので
+$\operatorname{rank}(B^2)=1$ かつ $E\subseteq U$ である。
+このとき $C(E)=-BP(E)$ は非零で $B(U)$ に含まれるから，
+$\operatorname{im}C=B(U)=\operatorname{im}(B^2)$ となる。
+従って純粋な $a_0$ 方向の評価 $-B^2$ は $V/\operatorname{im}C$ において
+零となり，第一方向の剛性に反する。
+
+$\dim E=2$ と $\dim(E\cap U)\le1$ により，零側の Jordan 鎖は二本で，
+長さ二以上は高々一本である。冪零な $B$ はすでに
+系~\ref{cor:cross-product-distinct-roots-nilpotent-excluded} で排除されているので，
+その一本があれば長さは高々三である。
+正則束の $(1,1)$ は系~\ref{cor:cross-product-distinct-roots-rank-three-semisimple-zero}
+により排除されている。
+\end{proof}
