@@ -4610,6 +4610,27 @@ def check_quartic_two_linear_head_rank_two():
     print("quartic two linear head rank two: five compressed profiles verified")
 
 
+def check_quartic_two_linear_head_third_one_fixed():
+    x, y = (0, 1, 2, 2, 2), (1, 2, 2, 3, 3)
+    a, i1, i2, i3, j1, j2, j3 = s.symbols("a i1 i2 i3 j1 j2 j3")
+    for profile, b, p, low_u, low_v in (
+        ((3, 7, 5, 3, 0), 0, 0, [i1, i2, 1, 0, 0, 0], [0, j1, 0, 1, j2, 0]),
+        ((2, 7, 5, 3, 1), a, 1, [i1, i2, i3, 0, 0, 0], [0, 0, 0, j2, j3, 1]),
+    ):
+        _, _, (U, V, _), W, _, _ = chart((x, y, (1, 2), profile))
+        normal = {
+            U[0, 0]: a, V[0, 0]: b,
+            U[1, 1]: p, V[1, 1]: 1,
+            U[2, 1]: 0, V[2, 1]: 0,
+            **dict(zip(U[3:, 2:], low_u)),
+            **dict(zip(V[3:, 2:], low_v)),
+        }
+        ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=0)
+        assert bound == 12
+        assert DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(normal)).rank() == 11
+    print("quartic two linear head third one: both fixed branches are non-Schur")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4696,3 +4717,4 @@ if __name__ == "__main__":
     check_quartic_double_pencil_one_one_final()
     check_quartic_two_linear_head()
     check_quartic_two_linear_head_rank_two()
+    check_quartic_two_linear_head_third_one_fixed()
