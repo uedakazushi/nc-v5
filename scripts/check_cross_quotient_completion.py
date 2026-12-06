@@ -405,6 +405,9 @@ def check_basepoint_parabolic_action(q, rows, left_syzygies):
     expected = block([[-a*b**2*linear, p*b+t*a*b*p],
                       [p*b*linear-b*(a+p), p*a]]).as_explicit()
     assert (complement-expected).applyfunc(s.expand) == s.zeros(4)
+    c = a+p
+    assert (expected[:2, 2:]-(c*b-a*b*a)).applyfunc(s.expand) == zero
+    assert (t*expected[2:, :2]-(b*a-a*b*linear)).applyfunc(s.expand) == zero
 
     print("Quadratic base-point orbit action: parabolic generators and trace-zero rank drop verified.")
 

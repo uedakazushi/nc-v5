@@ -1679,3 +1679,39 @@ $A=N_u=I-sP$、$L=(1+s)I-s^2P$ と置く。このとき
 残る第四式と最後の式を $(x',z)$ に代入すれば表示した行列になる。
 この三つの消去の各ピボットは単位行列なので、階数差は十五である。
 \end{proof}
+
+\begin{corollary}\label{cor:quadratic-distinct-e22-saturated-third-root}
+命題~\ref{prop:quadratic-distinct-e22-compression} の階数三の接合条件の下で
+右下ブロック $PA$ も階数三なら、Schur 性から
+\[
+ \dim\ker N_u+\dim\ker N_v=2,\qquad
+ \dim\ker(N_u+N_v)\ \ge \max\{\dim\ker N_u,\dim\ker N_v\}
+\]
+が従う。特に第二行列式は $u-v$ を因子に持つ。
+\end{corollary}
+
+\begin{proof}
+$C=A+P$ と置く。圧縮行列の右五列だけで階数三を達成しているので、
+その右上ブロック $K_{12}$ は $\ker(PA)$ を消す。
+同様に左下ブロック $K_{21}$ の像は $\operatorname{im}(PA)$ に含まれる。
+$A,P$ は可換かつ $A+sP=I$ なので
+$\ker(PA)=\ker A\oplus\ker P$ であり、最初の等式を得る。
+
+右上ブロックを $\ker P$ に制限すると $PB$ となるので、
+$B$ は $\ker P$ を保つ。左から $P$ を消す共変ベクトル $\phi$ について
+$\phi K_{21}=0$ は $\phi BC=0$ を与える。
+従って $\phi\mapsto\phi B$ は $P$ の左核から $C$ の左核への写像である。
+この写像の核に非零の $\phi$ があれば、$\ker P$ 上の $B$ の冪零性から
+$Pv=Bv=0$ となる非零の $v$ を選べる。外積 $v\phi$ は $P,B$ と可換し、
+階数一なので Schur 性に反する。従って写像は単射である。
+ここで $B$ の冪零性は $w$ の対角作用の持ち上げから従う。
+
+$\ker A\ne0$ の場合には $s\ne0$ である。
+$K_{12}=CB-ABA$ より、$B$ は $\ker A$ を $\ker C$ に写す。
+また $sK_{21}=BA-ABL$ より、$A$ の左核は右からの $B$ の作用で保たれる。
+従って $v\in\ker A$ に対して $Bv=0$ なら、$A$ の左核から
+$\phi B=0$ となる非零の $\phi$ を取れる。$P$ は $v$ と $\phi$ に同じ
+固有値 $1/s$ で作用するので、再び外積 $v\phi$ が Schur 性に反する。
+従って $B:\ker A\to\ker C$ も単射であり、二つの単射から不等式を得る。
+$\det(N_u+N_v)=0$ と二変数性から、第二行列式に $u-v$ が現れる。
+\end{proof}
