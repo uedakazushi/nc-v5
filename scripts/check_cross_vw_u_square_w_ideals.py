@@ -846,6 +846,41 @@ def check_two_row_tail_five():
     print("two-row tail: zero-degree block and Schur rank bound 48 verified")
 
 
+ONE_MIDDLE_FOUR = ((0, 0, 1, 2, 3), (1, 2, 2, 3, 3), (0, 2, 4, 4, 5, 3, 0))
+ONE_MIDDLE_FIVE = (*ONE_MIDDLE_FOUR[:2], (0, 2, 4, 5, 4, 3, 0))
+
+
+def check_one_middle_two_profiles():
+    source, target, ranks = ONE_MIDDLE_FOUR
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases and ONE_MIDDLE_FIVE[2] in cases
+    n = s.symbols("n:25")
+    t, a, d, q, h, b, c = (n[i] for i in (2, 7, 12, 8, 13, 17, 22))
+    normal = dict(zip((n[i] for i in (0, 1, 5, 6, 10, 11, 18, 23, 19, 24)), (1, 0, 1, 0, 0, 1, 1, 0, 0, 1)))
+    block = blocks[0]
+    rows = sorted({row for row, _ in block})
+    cols = sorted({col for _, col in block})
+    raw = s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows])
+    assert raw.xreplace(normal) == s.Matrix([
+        [0, -q, 1, 0, 0, q], [0, -h, 0, 1, 0, h],
+        [t, 0, -1, 0, t, 0], [-b, 1, 0, 0, 0, 0], [-c, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, a, q], [0, 0, 0, 0, d, h],
+    ])
+    u, v, w = s.symbols("u v w")
+    pencil = s.Matrix([[u, 0, w*t, 0, 0], [v, 0, u*a, w*q, 0],
+                       [0, v, u*d, w*h, 0], [0, 0, v*b, u, 0], [0, 0, v*c, 0, w]])
+    assert s.expand(pencil.det(method="domain-ge") + u*v*w*(u**2*a-v*w*(t+b*q))) == 0
+
+    for a1, a2, b1, b2, top, rank in (
+        (0, 0, b, 0, t, 46), (a, d, b, c, 0, 47), (a, d, 0, c, 0, 46),
+    ):
+        u = s.SparseMatrix(5, 5, {(0, 0): 1, (1, 2): a1, (2, 2): a2, (3, 3): 1})
+        v = s.SparseMatrix(5, 5, {(1, 0): 1, (2, 1): 1, (3, 2): b1, (4, 2): b2})
+        w = s.SparseMatrix(5, 5, {(0, 2): top, (4, 4): 1})
+        assert net_schur_rank((u, v, w)) == rank
+    print("one middle column: zero-degree block, determinant and Schur rank bounds 46, 47, 46 verified")
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1151,7 +1186,7 @@ def census():
             if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
-                                          TWO_ROW_TAIL_INDEPENDENT_SIX):
+                                          TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1181,6 +1216,7 @@ if __name__ == "__main__":
     check_two_row_tail_independent_four()
     check_two_row_tail_independent_five()
     check_two_row_tail_independent_six()
+    check_one_middle_two_profiles()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -1192,8 +1228,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 40, "remaining second rigidity deferred": 24,
-        "geometric exclusion": 19,
-        "remaining layouts": 21, "remaining rank distributions": 40,
+        "remaining first rigidity deferred": 38, "remaining second rigidity deferred": 22,
+        "geometric exclusion": 21,
+        "remaining layouts": 21, "remaining rank distributions": 38,
     }, counts
     print(dict(counts), flush=True)
