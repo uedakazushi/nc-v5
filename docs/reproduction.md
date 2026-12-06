@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.437。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.438。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.438 の命題 `prop:cross-product-distinct-roots-initial` は手計算で再現する。商 block の右核と拡大 block の第二列を比較し、正則な $(u,w)$ 行列束では六拡大方向を圧縮して評価する。
 
 v0.437 の系 `cor:cross-coupled-distinct-roots-excluded` は手計算で再現する。残る二つの積像の位置で拡大微分の余分な核をそれぞれ構成する。
 

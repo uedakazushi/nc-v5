@@ -13313,3 +13313,53 @@ $\operatorname{rank}\delta=1$ から $L=\ker\delta$ を得る。
 純粋な $a_0$ 方向の評価 $B^2Q$ はこの核上で $\operatorname{im}C$ に入り，
 接合微分が零となるので，第一方向の剛性に反する。
 \end{proof}
+
+系~\ref{cor:cross-coupled-distinct-roots-excluded} と
+定理~\ref{thm:cross-smooth-no-singular-completion} を合わせると，
+貼合せ型 $(v^2,uw(w-u))$ は行列式零の枝も含めて
+rigid Schur completion を持たない。
+
+\subsection{貼合せ型 $(vw,uw(w-u))$ の初期制約}
+\label{subsec:cross-product-distinct-roots}
+
+\begin{proposition}[第二 net の $v$ 係数と可逆な $(u,w)$ 行列束]
+\label{prop:cross-product-distinct-roots-initial}
+非分裂な交差二直線商の rigid Schur completion
+$N=uP+vB+wQ$ では $B$ は特異である。
+さらに貼合せ型 $(vw,uw(w-u))$ において $\det N(u,0,w)$ が恒等零でなければ，
+ある $t\in\{0,1,2,3,4,5\}$ で $Q=I-tP$ と正規化でき，
+$P$ の最小多項式の次数は四以上である。
+$c=\operatorname{rank}[P,B]$、$d=\operatorname{rank}(BP)$ と置けば，
+\[
+ c+d+\gamma=3,\qquad c\ge1,
+\]
+ただし $\gamma$ は $PQ(Q-P)-BQ^2$ の
+$\ker(BP)\to\operatorname{coker}[P,B]$ への誘導写像の階数である。
+特に $\operatorname{rank} B=4$ の場合は
+$\operatorname{rank}P=3$、$d=2$、$c=1$、$\gamma=0$ である。
+\end{proposition}
+\begin{proof}
+商 block の評価は $\left(\begin{smallmatrix}P&Q\\0&B\end{smallmatrix}\right)$
+である。$B$ が可逆なら，この block の右核の第二成分は零である。
+式~\eqref{eq:cross-conic-canonical-extension} における三つの純粋な $b$ 方向は
+第二列だけを変えるため，右核上の圧縮接合写像の変化はすべて零である。
+拡大空間でこれらは独立な三方向であり，元の拡大 class の直線には収まらない。
+命題~\ref{prop:linear-kernel-extension-tangent-obstruction} により，
+第一方向の剛性に反する。
+
+$\det N(u,0,1)$ が非零なら次数は高々五なので，上記六点のいずれかで
+$N(t,0,1)$ は可逆であり，これを単位行列にできる。
+命題~\ref{prop:cross-coupled-distinct-roots} と同じ左右核の評価を使うと，
+交代 block と商 block の階数は $10+c,5+d$ となる。
+この型の六係数は $a_1=b_2=1$、$b_1=-1$ で他は零なので，
+六つの拡大方向の評価を足して $PQ(Q-P)-BQ^2$ を得る。
+従って階数十八の式は $c+d+\gamma=3$ である。また $P,B$ が可換なら
+両者の中心化代数は scalar だけではないため Schur 性に反し，$c\ge1$ である。
+
+$P$ の最小多項式の次数が三以下なら，
+$-Q^3,P^3,P^2Q,PQ^2$ の間の線型関係は $a_0=a_1=0$ の非零拡大方向となる。
+この方向は元の class と独立で微分の核に入るので，剛性に反する。
+従って $\operatorname{rank}P\ge3$ である。
+$\operatorname{rank}B=4$ なら $d\ge\operatorname{rank}P-1$ と $d\le2$ から
+$\operatorname{rank}P=3$、$d=2$ を得る。残りは階数式から従う。
+\end{proof}
