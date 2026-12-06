@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -2068,6 +2068,84 @@ def check_full_w_cubic():
     print("cubic with rank-three W: all head and tail forms violate the Schur condition")
 
 
+def check_dual_full_w_cubic():
+    profile = DUAL_FULL_W_CUBIC_PROFILE
+    blocks, _, (original_u, original_v, _), original_w, _, equations = chart(profile)
+    reverse = s.eye(5)[:, ::-1]
+    original_net = (original_u, original_v, original_w)
+    U, V, W = [(reverse*M.T*reverse)[:, [0, 2, 3, 4, 1]] for M in original_net]
+    assert W.todok() == {(0, 1): 1, (1, 2): 1, (2, 3): 1}
+    X, Y = U[:3, 0], V[:3, 0]
+    A, B = U[3:5, 1:4], V[3:5, 1:4]
+    P, Q = U[3:5, 4], V[3:5, 4]
+    F, R, G, T = A[0, :], A[1, :], B[0, :], B[1, :]
+    k, ell, u, v, w = s.symbols("k ell u v w")
+
+    def put(entries, values):
+        return dict(zip(entries, values))
+
+    heads = [
+        {**put(X, (1, 0, 0)), **put(Y, (0, 1, 0))},
+        {**put(X, (1, 0, 0)), **put(Y, (k, 0, 0))},
+        {**dict.fromkeys(X, 0), **put(Y, (1, 0, 0))},
+    ]
+    tails = [
+        {**put(P, (1, 0)), **put(Q, (0, 1)), **dict.fromkeys(F, 0)},
+        {**put(P, (1, 0)), **put(Q, (ell, 0)), **dict.fromkeys(F, 0)},
+        {**dict.fromkeys(P, 0), **put(Q, (1, 0)), **dict.fromkeys(G, 0)},
+    ]
+
+    def sub(i, j, extra=None):
+        extra = extra or {}
+        base = {**heads[i], **tails[j]}
+        return {**{x: s.sympify(y).xreplace(extra) for x, y in base.items()}, **extra}
+
+    minor = F.col_join(R).col_join(T).det()
+    for i, j, invert, conclusions in (
+        (0, 0, 1, [1]), (0, 1, 1, [1]), (0, 2, 1, [1]),
+        (1, 0, 1, [1]), (2, 0, 1, [1]),
+        (1, 2, 1, [T[0]-k*R[0]]),
+        (1, 2, k*R[0], [minor]),
+        (2, 2, R[0], [minor]),
+        (2, 2, F[0], [minor]),
+    ):
+        assert_localized_implications(equations, sub(i, j), invert, conclusions)
+
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    for i, j, factor in (
+        (1, 1, -(u+k*v)*(u+ell*v)*(u*R[0]+v*T[0])),
+        (2, 1, -v*(u+ell*v)*(u*R[0]+v*T[0])),
+        (1, 2, -v*(u+k*v)*(u*R[0]+v*T[0])),
+        (2, 2, -v**2*(u*R[0]+v*T[0])),
+    ):
+        assert s.expand(determinant.xreplace(sub(i, j))-w**2*factor) == 0
+    for i in (1, 2):
+        upper = {s.expand(poly.xreplace(sub(i, 1))) for poly in equations}
+        variables = sorted(set().union(*(poly.free_symbols for poly in upper)), key=str)
+        basis = s.groebner([poly.xreplace({ell: 0}) for poly in upper], *variables)
+        assert all(basis.reduce(poly)[1] == 0 for poly in upper)
+
+    m, n, x, y, g, h = s.symbols("m n x y g h")
+    S = s.Matrix([[0, x, y]])
+    moving = sub(1, 2, {**put(F, m*R+n*S), **put(T, k*R+S)})
+    assert all(s.expand(poly.xreplace(moving)) == 0 for poly in equations)
+    moving_zero = sub(1, 2, {**put(F, m*R+s.Matrix([[0, x, y]])), **put(T, k*R)})
+    assert all(s.expand(poly.xreplace(moving_zero)) == 0 for poly in equations)
+    independent_rows = sub(2, 2, put(F, g*R+h*T))
+    assert all(s.expand(poly.xreplace(independent_rows)) == 0 for poly in equations)
+    # The upper equations vanish on all matrices of rank at most two.
+    for row, others in ((R, (F, T)), (T, (F, R))):
+        family = sub(2, 2, put(row, g*others[0]+h*others[1]))
+        assert all(s.expand(poly.xreplace(family)) == 0 for poly in equations)
+
+    for fixed in (sub(1, 2, {k: 0, T[0]: 0}), sub(2, 2, {F[0]: 0, R[0]: 0})):
+        assert all(s.expand(poly.xreplace(fixed)) == 0 for poly in equations)
+        assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(fixed)).rank()
+                     for block in blocks) == profile[3]
+        assert second_differential_rank([M.xreplace(fixed) for M in original_net]) == 20
+    print("dual cubic with rank-three W: moving determinants or differential rank 20")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -2104,3 +2182,4 @@ if __name__ == "__main__":
     check_two_column_complement_cubic()
     check_bordered_complement_cubic()
     check_full_w_cubic()
+    check_dual_full_w_cubic()
