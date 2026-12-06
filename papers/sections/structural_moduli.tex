@@ -1,0 +1,334 @@
+% !TeX root = ../nc-v5.tex
+% 2026-12-06 / 構造研究 第1版
+\section{古典 fiber の周囲の構造と粗商}
+\label{sec:structural-moduli}
+
+\subsection{古典 fiber の周囲の成分と特異点}
+
+古典点での形式比較は，古典 fiber 自身の分類だけでなく，その全点における
+周囲のテンソル空間の特異性を制御する．以下の飽和近傍は Zariski 開近傍である．
+AS locus の Zariski 開性や，連結成分全体の被覆は仮定しない．
+
+\begin{lemma}[閉軌道の局所特異集合と飽和近傍]
+\label{lem:isolated-transverse-singularity-saturation}
+連結還元群 $G$ が有限型 affine 複素 scheme $X$ に作用し，
+$q_X:X\to X/\!/G$ をその商，$O=Gx$ を閉軌道とする．
+$x$ における $\operatorname{Sing}(X)$ の germ の台が $O$ の germ の台と
+一致すると仮定する．このとき $q_X(x)$ の開近傍 $V$ が存在して
+\[
+ \operatorname{Sing}\bigl(q_X^{-1}(V)\bigr)=O
+\]
+が台の等式として成り立つ．
+また，$x$ を含まない $X_{\mathrm{red}}$ の既約成分は
+$q_X^{-1}(q_X(x))$ と交わらない．$V$ をさらに縮めれば，
+$q_X^{-1}(V)$ の既約成分は $x$ を含む成分だけになる．
+\end{lemma}
+\begin{proof}
+有限型複素 scheme の正則 locus は開であり，特異 locus は閉である
+\cite[Tag 07R2]{StacksProject}．
+$G$ の連結性から，その各既約成分は $G$ 不変である．
+$O$ は閉であり，仮定より特異 locus の一つの既約成分であって，
+他の成分と交わらない．実際，別の不変成分が $O$ と交われば $x$ を含み，
+その germ に $O$ 以外の枝を与えるか，$O$ 自身と一致する．
+後者は別の成分であることに反する．
+
+他の特異成分の有限和を $E$ とする．affine reductive 商は閉不変集合を
+閉集合へ送り，各 fiber は唯一の閉軌道を持つ
+\cite[\S I.1, pp.~83--84]{Luna1973Slices}．
+$E$ が古典 fiber と交われば，その交点の軌道閉包は $O$ を含むので
+$E\cap O\ne\varnothing$ となって矛盾する．
+従って $V=(X/\!/G)\setminus q_X(E)$ が第一の結論を与える．
+
+$x$ を含まない既約成分の和 $E'$ についても，連結性により不変である．
+同じ軌道閉包の議論により $E'$ は指定 fiber と交わらない．
+さらに $q_X(E')$ を除けば最後の主張を得る．
+\end{proof}
+
+第\ref{sec:equivariant-germ}節の $f,a,T$ と $G_{\mathrm s}$ を用い，
+\[
+ q_T:T\longrightarrow T/\!/G_{\mathrm s},\qquad
+ c=q_T(w_{\mathrm{cl}}),\qquad O_{\mathrm{cl}}=G_{\mathrm s}w_{\mathrm{cl}}
+\]
+と置く．$q_T^{-1}(c)=\mathcal F_{\mathrm{cl}}$ である．
+
+\begin{theorem}[古典 fiber の飽和近傍]
+\label{thm:classical-fiber-saturated-neighborhood}
+$c$ の Zariski 開近傍 $V\subset T/\!/G_{\mathrm s}$ を，次を満たすように取れる．
+\begin{enumerate}
+ \item $T_V=q_T^{-1}(V)$ は $\mathcal D^\circ\cap T$ に含まれる．
+ \item $(T_V)_{\mathrm{red}}$ の既約成分はちょうど二つであり，
+       次元は $112$ と $103$ である．これらはそれぞれ
+       Grassmann 成分と Jordanian 成分に含まれる．
+ \item $\operatorname{Sing}(T_V)=O_{\mathrm{cl}}$ が台の等式として成り立つ．
+\end{enumerate}
+特に $\mathcal F_{\mathrm{cl}}\setminus O_{\mathrm{cl}}$ の全点は
+$\mathcal D^\circ$ の滑らかな点である．Grassmann 側では局所次元 $113$，
+Jordanian 側では局所次元 $104$ である．
+また $\mathcal D^\circ$ の第三の既約成分は
+$\mathcal F_{\mathrm{cl}}$ のどの点にも交わらない．
+\end{theorem}
+\begin{proof}
+命題~\ref{prop:equivariant-jacobi-slice} により，$w_{\mathrm{cl}}$ における
+$T$ の Luna slice $Y$ の固定点 $y$ での完備局所環は，
+自然な Jacobi scheme の原点での完備局所環に同型である．
+定理~\ref{thm:projective-jacobi-reduced} より，Jacobi scheme は原点以外で
+滑らかであり，原点は特異点である．従って $y$ は $Y$ の孤立特異点である．
+ここでは有限型複素局所環の excellence を用いている．すなわち Jacobi
+局所環の完備化は punctured spectrum 上で正則であり，これを同型で移し，
+忠実平坦な完備化から正則性を降下させる．特異 locus の閉性によって，
+$y$ のある開近傍内の特異集合は $\{y\}$ だけとなる．
+
+Luna slice の作用写像は \'etale であり，
+$G_{\mathrm s}\times^H Y$ は滑らかな $G_{\mathrm s}/H$ の上の付随束である．
+従って $T$ の特異 locus の $w_{\mathrm{cl}}$ における germ の台は，
+古典軌道 $O_{\mathrm{cl}}$ の germ と一致する．
+補題~\ref{lem:isolated-transverse-singularity-saturation} を適用する．
+二つの局所成分の次元は $101+11=112$ と $101+2=103$ であり，
+代数的成分も正確に二つである．この点では形式枝の数だけを使わない．
+実際，$A=\mathcal O_{T,w_{\mathrm{cl}}}$ は excellent なので universally catenary である．
+Ratliff の定理により，各 $\mathfrak p\in\operatorname{Min}A$ に対して
+$\widehat A/\mathfrak p\widehat A=\widehat{A/\mathfrak p}$ は
+$\dim(A/\mathfrak p)$ 次元の equidimensional ring である
+\cite[Tags 0AW2, 0AW6]{StacksProject}．従って同じ代数的成分の形式枝は
+同じ次元を持つ．今回の二枝は次元が異なるので異なる成分に属し，
+忠実平坦な完備化による最小素 ideal の縮約の全射性から他の成分はない．
+
+さらに $T\setminus\mathcal D^\circ$ は閉不変集合であり，
+系~\ref{cor:classical-git-fiber-as} により $\mathcal F_{\mathrm{cl}}$ を避ける．
+この集合の商像も除けば第一の主張を同時に満たす．
+
+定理~\ref{thm:classical-git-fiber-four-components} により，非零 Grassmann
+nullcone の点は Grassmann 成分に属する．上の滑らかさによりその ambient
+成分は一意である．scalar 方向を戻すことは局所的に滑らかな一次元因子を戻すことになる．
+より明示的には，$d=\deg f$ とすれば
+\[
+ \mathbb G_m\times T\longrightarrow (\mathcal D_{\le})_f,
+ \qquad (s,w)\longmapsto sw
+\]
+は $f/a$ の $d$ 乗根を添加する有限 \'etale 基底変換である．
+従って $T$ と $\mathcal D^\circ$ の正則性は対応し，局所次元は一増える．
+
+最後に，$\mathcal D_{\le}$ の既約成分は $G_{\mathrm s}$ 不変であり，
+指定 fiber の点を含めばその軌道閉包にある古典点も含む．
+古典点を含む成分は二つだけなので，第三の成分は指定 fiber と交わらない．
+$\mathcal D^\circ$ は $\mathcal D_{\le}$ の開部分であるから同じ結論となる．
+\end{proof}
+
+\begin{corollary}[古典 fiber の Grassmann 点の全変形]
+\label{cor:classical-fiber-all-grassmann-hh}
+$w\in\mathcal F_{\mathrm{cl}}(\mathbb C)$ が非零 Grassmann nullcone の点に
+対応し，$B_w$ をその有限 thread とする．
+定理~\ref{thm:classical-fiber-normal-forms} の標準形 $(m,n)$ に対し
+\[
+ h_w=\begin{cases}
+ 1,&(m,n)=(1,0),\\
+ 0,&(m,n)\ne(1,0)
+ \end{cases}
+\]
+と置く．このとき
+\[
+ \begin{gathered}
+ \bigl(\dim\HH^0(B_w),\dim\HH^1(B_w),
+       \dim\HH^2(B_w),\dim\HH^3(B_w)\bigr)
+  =(1,h_w,8+h_w,13),\\
+ \HH^{\ge4}(B_w)=0.
+ \end{gathered}
+\]
+圏論的変形の miniversal base は滑らかな $(8+h_w)$ 次元形式円板である．
+これは九つの標準形族の\emph{全ての複素点}についての主張であり，
+非常に一般の点への制限を要しない．
+\end{corollary}
+\begin{proof}
+まず nullcone 点の $\operatorname{PGL}_2$ 安定化群の次元を求める．
+不安定点の一意性により，安定化群は $z\mapsto cz+b$ の affine 群に入る．
+$(m,n)\ne(1,0)$ の八行では，標準形の中心化条件により translation は
+一意に零となる．具体的には $m>n+1$ の場合は $F$ の $z^{m-1}$ 係数を，
+$m=n+1$ かつ $n\ge1$ の場合は $G$ の $z^{n-1}$ 係数を使う．
+それぞれの係数は translation に関して非零係数 $m,n$ を持つので，
+他の係数の特殊化にかかわらず安定化元では $b=0$ である．
+残る $c$ は $c^{6-m-n}=1$ を満たす．従って安定化群は有限であり，
+その有限群が特殊点で大きくなることはあっても Lie 代数次元は零である．
+$(m,n)=(1,0)$ では $F=z,G=1$ なので translation 全体が bivector を保ち，
+$c^5=1$ が残る．従って安定化群の次元は一である．
+
+定理~\ref{thm:classical-git-fiber-algebraic} の同変同型により，
+$G_{\mathrm s}$ 安定化群も同じ次元 $h_w$ を持つ．
+scalar 方向の微分は $df(w)(w)=da\ne0$ なので $G_{\mathrm s}$ 軌道方向と独立であり，
+$\mathcal G$ 軌道の次元は $105-h_w$ となる．
+前定理による ambient の滑らかさと局所次元 $113$ を用いると，
+軌道方向への形式横断面は滑らかな $(8+h_w)$ 次元形式円板となる．
+
+系~\ref{cor:classical-git-fiber-as} により全ての $w$ が左右 Noetherian AS 点である．
+従って命題~\ref{prop:generic-grassmann-hh} の証明で用いた，任意の
+左右 Noetherian AS 点における Artin 変形比較を適用できる．
+これにより $\dim\HH^1=h_w$，$\dim\HH^2=8+h_w$ と，形式基底の主張を得る．
+正規化 Hochschild 複体の項の次元は $(4,233,750,525)$ で Euler 標数は $-4$，
+連結 directed thread の中心は $\mathbb C$ なので
+\[
+ 1-h_w+(8+h_w)-\dim\HH^3=-4
+\]
+から $\dim\HH^3=13$ を得る．同複体の長さは三である．
+\end{proof}
+
+\begin{corollary}[四つの相異なる導来圏]
+\label{cor:four-derived-types-classical-fiber}
+古典 GIT fiber だけでも，標準型 AS 代数の tails の導来圏には
+少なくとも四つの $\mathbb C$ 線型三角同値類がある．
+代表には古典型，非零 Jordanian 型，九標準形の $(1,0)$ 行，
+および他の八行の任意の点を取れる．
+\end{corollary}
+\begin{proof}
+順に Hochschild 次元は
+\[
+ (1,3,21,23),\quad (1,1,0,4),\quad
+ (1,1,9,13),\quad (1,0,8,13)
+\]
+であり，相異なる．定理~\ref{thm:as-tails-tilting} と
+Hochschild cohomology の導来不変性を使う．
+\end{proof}
+
+以上は，既知の二成分以外の成分が接合するとしても，その接合点は古典 fiber と
+その上の飽和近傍の外にある，という具体的な制約を与える．
+飽和近傍を連結成分全体と同一視することはできず，近傍の全点の AS 性も
+本定理からは従わない．また $\mathcal F_{\mathrm{cl}}$ 自身は四つの被約成分を
+持つ一方，その非古典点の\emph{周囲のテンソル空間}が滑らかであることに矛盾はない．
+
+\subsection{粗商で残る一成分と二次元の冪零部分}
+
+前節までの成分数はテンソル空間と添字付き同型類に関するものであり，
+閉軌道を同一視する affine GIT 商の成分数とは異なる．ここでは
+scalar を $f=a$ に正規化した $T$ の商を扱う．
+$\mathcal R=S/I$ を自然な Jacobi 環，$N=\sqrt I/I$ をその nilradical とし，
+\[
+ L=\operatorname{PGL}_2,\qquad
+ B_G=\mathbb C[\operatorname{cone}\Gr(2,F_6)]^L,
+ \qquad \mathfrak n=(B_G)_{>0}
+\]
+と置く．この $B_G$ は四対象の有限 thread $B$ とは別の可換環である．
+以下の不変式に関する一般論は線型還元性の適用であり，
+具体的な冪零部分の計算の新規性は未確認である．
+
+\begin{proposition}[被約商の一成分性]
+\label{prop:reduced-classical-coarse-quotient}
+制限は自然な同型
+\[
+ (\mathcal R/N)^L\xrightarrow{\sim}B_G
+\]
+を誘導する．$B_G$ は次元八の整域である．
+従って古典点での被約粗商の完備局所環は
+$\widehat{(B_G)}_{\mathfrak n}$ である．Jordanian 成分は
+この粗商では古典点と同じ一点に写る．
+\end{proposition}
+\begin{proof}
+式~\eqref{eq:jacobi-reduced-fiber-product} に $L$ 不変式を取る．
+線型還元性によりこの操作は完全である．conic 錐の正次数部分は
+次数 $d>0$ で $F_{2d}$ なので，不変環は $\mathbb C$ である．
+二錐の交差の環は，命題~\ref{prop:jacobi-cones-intersection} により
+次数零の $\mathbb C$ と次数一の $F_2$ からなり，その不変環も
+$\mathbb C$ である．したがって不変式の完全列は
+\[
+ 0\longrightarrow(\mathcal R/N)^L
+ \longrightarrow B_G\oplus\mathbb C
+ \longrightarrow\mathbb C\longrightarrow0
+\]
+となる．最後の写像は $(b,c)\mapsto b(0)-c$ なので，核は $B_G$ である．
+交差を被約な一点に置き換える議論はしていない．
+
+Grassmann 錐の座標環は整域なので不変環も整域である．
+その非空な開部分に，有限安定化群を持つ閉軌道が存在する．例えば
+$\langle x^6+y^6,x^3y^3\rangle$ の Wronskian は非零 scalar を除いて
+$x^2y^2(x^6-y^6)$ であり，根の重複度は高々二である．
+命題~\ref{prop:pencil-stability-wronski} によりこの pencil は安定である．
+したがって十一次元の錐を三次元群で割った商の次元は八である．
+同変形式 slice，補題~\ref{lem:invariant-completion-fixed-point}，
+および線型還元性を適用すると，古典点での被約商の完備環の記述を得る．
+\end{proof}
+
+\begin{theorem}[粗商の冪零部分]
+\label{thm:classical-coarse-nilradical}
+$\mathcal R^L$ の nilradical は $N^L$ であり，
+\[
+ H_{N^L}(t)=2t^4.
+\]
+この ideal は二乗零で，商の原点の極大 ideal によって消される．
+さらに，非標準的な graded 環同型
+\begin{equation}\label{eq:classical-coarse-trivial-extension}
+ \mathcal R^L\simeq B_G\ltimes\mathbb C^2(-4)
+\end{equation}
+が存在する．右辺で $B_G$ は $\mathbb C^2$ に原点での評価を通じて作用し，
+二つの付加元の積はすべて零である．
+したがって $c\in T/\!/G_{\mathrm s}$ での完備局所環は
+\begin{equation}\label{eq:classical-coarse-complete-ring}
+ \widehat{\mathcal O}_{T/\!/G_{\mathrm s},c}
+ \simeq \widehat{(B_G)}_{\mathfrak n}\ltimes\mathbb C^2
+\end{equation}
+である．特に，粗商は古典点でも被約ではないが，その被約形式 germ は
+八次元の一つの既約成分からなる．
+\end{theorem}
+\begin{proof}
+完全列 $0\to N\to\mathcal R\to\mathcal R/N\to0$ に不変式を取り，
+前命題を使うと
+\[
+ 0\longrightarrow N^L\longrightarrow\mathcal R^L
+ \longrightarrow B_G\longrightarrow0
+\]
+を得る．右辺は被約，左辺は冪零なので，$N^L$ は正確に nilradical である．
+
+定理~\ref{thm:jacobi-nilradical-complete} より $N_d=0$ for $d\ge6$ である．
+残る次数では $\SL_2$ 表現の自明成分の重複度が
+重み零の次元から重み二の次元を引くことで得られる．
+$p_{ij}$ の重みを $12-2(i+j)$ とする．次の表の各組は重み $0,2$ の順であり，
+$I_d$ の列だけを有理数上の Macaulay 行列の階数で計算する：
+\[
+\begin{array}{c|rrrrr}
+ d&\dim(S_d)_\bullet&\dim(I_d)_\bullet
+  &\dim(S/\sqrt I)_{d,\bullet}&\dim N_{d,\bullet}&\dim N_d^L\\\hline
+ 2&(25,22)&(3,2)&(21,19)&(1,1)&0\\
+ 3&(147,147)&(43,43)&(91,91)&(13,13)&0\\
+ 4&(768,744)&(394,382)&(343,333)&(31,29)&2\\
+ 5&(3346,3325)&(2279,2260)&(1065,1063)&(2,2)&0
+\end{array}
+\]
+被約環の character は別に
+$\mathbb S_{(d,d)}F_6\oplus F_{2d}$ から計算する．
+前者には Jacobi--Trudi の恒等式
+$s_{(d,d)}=h_d^2-h_{d-1}h_{d+1}$ を用いる．
+交差の寄与は次数零と一だけなので，この表の範囲では現れない．
+\texttt{scripts/check\_jacobi\_quotient.py} は行列と character を再生成し，
+表の全数値を有理数上で検算する．
+高次消滅の証明書は既存の
+\texttt{scripts/check\_jacobi\_nilpotents.py} が担う．
+これで $H_{N^L}(t)=2t^4$ を得る．
+次数だけから $(N^L)^2=0$ と $(\mathcal R^L)_{>0}N^L=0$ も従う．
+
+環としての分裂も確認する．同じ character 計算から
+\[
+ (B_G)_1=(B_G)_3=0,\quad
+ \dim(B_G)_2=2,\quad\dim(B_G)_4=10,\quad\dim(B_G)_5=2
+\]
+である．$(B_G)_2$ の独立な二元 $a,b$ は代数的独立である．
+実際，二元の斉次関係があれば $a/b$ は $\mathbb C$ 上代数的となり，
+$\mathbb C$ の代数閉性から定数となって線型独立性に反する．
+従って $B_G$ の最小斉次生成元に関する多項式表示には，
+重み五以下の関係はない．この範囲であり得る関係は，
+最小生成元間の線型関係と，次数二の二元の二次関係だけだからである．
+各最小生成元を $\mathcal R^L$ の同次数の元へ持ち上げる．
+全関係は次数六以上であり，その像は $N^L$ の同次数部分に入るので零である．
+よって環の section $B_G\to\mathcal R^L$ を得る．
+これが式~\eqref{eq:classical-coarse-trivial-extension} を与える．
+
+$H=\operatorname{PGL}_2\times\mu_5$ の有限因子は自明に作用する．
+命題~\ref{prop:equivariant-jacobi-slice} と不変式・完備化の比較から
+式~\eqref{eq:classical-coarse-complete-ring} を得る．
+被約環の完備化が整域であることも直接確認できる．
+有限生成な正次数付き環 $B_G$ では，斉次生成元の次数が有限個なので，
+$\mathfrak n$ 進位相と次数 filtration の位相は同値である．
+その完備環は次数ごとの直積として記述され，二つの非零元の最低次数の
+斉次成分の積は，$B_G$ が整域であることから零でない．
+従って完備環も整域である．
+\end{proof}
+
+ここでの粗商は $T/\!/G_{\mathrm s}$ であり，添字付き代数の同型類を
+分離する空間ではない．古典 fiber 内の九つの Grassmann 族と Jordanian 型は
+すべて同じ粗商点へ写る．従って粗商の被約成分が一つであることを，
+元の変形空間の二成分が一つになったという分類上の同一視としては扱わない．

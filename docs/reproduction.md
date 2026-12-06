@@ -1,7 +1,30 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.479。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.480。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+## 構造研究の再現と検証範囲（2026-12-06 / 第1版）
+
+証明の正本は `papers/sections/structural_moduli.tex`、`brill_noether_completion.tex`、`serre_finiteness.tex`。飽和近傍と全九族のHH、粗商の分裂、有限認識の補題、二netの導来コホモロジー・Petri・小さいHH複体について、別担当による論理点検を実施した。これは形式証明器による検証ではなく、既存原稿の全結果を今回再検証したという意味でもない。
+
+repo直下で、Python 3・SymPy・python-flintを用いて実行する。
+
+```sh
+python3 scripts/check_jacobi_quotient.py
+python3 scripts/check_jacobi_nilpotents.py
+python3 scripts/check_petri_hochschild.py
+python3 scripts/check_global_recognition.py
+```
+
+最初の二本はこの構造研究で有理数上の計算を完走した。`check_jacobi_quotient.py` は次数2–5の重み0・2のMacaulay階数と、独立なSchur character計算から不変nilradicalのHilbert級数 `2t^4` を確認する。`check_jacobi_nilpotents.py` は既存の全重みの階数23/483/5060/33707、六次標準単項式60997、長さ385・冪零指数3の証明書を再検証する。六次以降の消滅への移行には本文のradical生成定理を合わせて使う。
+
+`check_petri_hochschild.py` は古典・Jordanian・二次Frobenius非Koszul境界の三例について、複体の項の次元(4,59,100,49)、二つの複体恒等式、微分階数、および最後のKoszul微分と全接合微分の49×150行列の完全一致を基底変換と全体符号を含めて有理数上で検証する。検証結果は順に微分階数(3,53,26)/(3,55,45)/(3,52,26)、HH=(1,3,21,23)/(1,1,0,4)/(1,4,22,23)。この検算は一般定理の代わりではなく、証明で用いる対応・符号・数値の独立した照合である。既存の `check_global_recognition.py` も分担側で再実行し成功した。一般Grassmannの全Petri階数36は本文のHH定理から従い、今回一般点を数値生成した検算ではない。
+
+構造三節と境界解析コミット `c7f3c66` までを統合した主稿（組版時の表示v0.478）に対し、既存設定の `latexmk papers/nc-v5.tex` が終了コード0で完了した。PDFは616頁、SyncTeXを生成しgzip整合も確認した。未定義参照・未定義引用・文字欠落・TeXエラー・underfullは零で、新三節には組版警告もない。既存 `cross_quotient_completions.tex` にはoverfull hbox七件、旧bf一件・hyperref二件の警告が残る。以後に通常統合した並行境界更新はこの通し組版の確認対象に含めない。
+
+このChatの初期環境にはLaTeX formatと日本語依存がなかったため、既存の互換LuaHBTeX 1.18用format・LuaTeX-ja・HaranoAjiを含む汎用TeX資産を、TEXMF/TEXFORMATSとフォント探索変数で選択した。キャッシュ・出力はrepoのbuild以下に置き、リポジトリのエンジン・ビルド設定は変更していない。通常の整合したTeX Live環境では下記の標準手順を使う。VS CodeのUI操作および形式証明器による確認は実施していない。
+
+## 境界解析の再現資産
 
 v0.479 の命題 `prop:cross-product-distinct-roots-three-two-zero-pair-invariant` は手計算で再現する。不変な交換子像に沿う商に微分を射影し、特異束では非零固有値を動かしてから元の混合点で正規化し直す。
 

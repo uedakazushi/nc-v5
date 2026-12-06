@@ -1,9 +1,23 @@
 # nc-v5：現行研究ノート
 
-2026-12-06 / v0.367。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-06 / v0.480。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
+
+## 構造研究の現在地（2026-12-06 / 第1版）
+
+証明は主稿の `structural_moduli.tex`、`brill_noether_completion.tex`、`serre_finiteness.tex` を正本とする。
+
+- `thm:classical-fiber-saturated-neighborhood`：scalarを固定したTの古典商点の飽和開近傍で、成分は112/103次元の二つ、特異集合の台は古典Gs軌道。scalarを戻すと非古典fiber点はambientで滑らか、局所次元113/104。第三成分の接合はこのfiber全体と適切な飽和近傍の外に限られる。
+- `cor:classical-fiber-all-grassmann-hh`：九標準形の八行は全点HH=(1,0,8,13)、(1,0)行だけHH=(1,1,9,13)。後者はGa stabilizerを持つが形式横断面は滑らかな9次元。非還元安定化群にLuna sliceを再適用したわけではない。古典・Jordanianを含む四つの導来非同値型がある。
+- `thm:classical-coarse-nilradical`：Rを自然Jacobi環、B_GをGrassmann錐のPGL2不変環とすると、R^PGL2は非標準的に `B_G ⋉ C²(-4)`。nilradicalの不変部分は次数4に二次元だけで、極大idealが消す。被約完備粗商は八次元の整域。古典fiberの全軌道を一つの粗商点へ潰すため、二成分というindexed問題と混同しない。
+- `prop:serre-constructibility-criterion`：ASの構成可能性、開性、一様有限Serre停止は同値。有限étale候補の個数上界だけではこのどれも従わない。全次数flatな族で有界Koszul複体のhomologyを有限生成と示すことが具体的な短縮目標（`lem:graded-homology-finite-test`）。右graded coherentは十分条件だが、各fiberのNoetherian性から共通開近傍のcoherenceを自動的にspreadしない。
+- `prop:incidence-as-brill-noether`：P²=P(B*)上の `F=[R O(-2)→A O(-1)]`, `E=[U O(-1)→W Ω¹(1)]` に対し、RΓ(F⊗ᴸE)は接合行列Φの二項複体。detM=0でもperfect objectとして成立する。MとNの行列式曲線は互いに双対な平面上にあり、EをdetNの余核線束とはしない。
+- `thm:petri-hochschild-formula`：Koszul HH複体は全incidence上で次元(4,59,100,49)。両netがSchurなら正次数部分は `pgl₃→Ext¹(F,F)⊕Ext¹(E,E)→Hom(K,Q)` の(8,52,49)に縮約できる。全Petri微分βの階数をr、残余安定化Lie代数の次元をhとするとHH=(1,h,44−r+h,49−r)、特にHH³=cokerβ。両方向が剛なら、二つの26次元Petri像の交わりIに対して `0→HH¹→pgl₃→I→HH²→0`。これはcochain複体の同定であり、dg Lie構造の比較は主張しない。
+- `thm:two-petri-completion-tests`：滑らかな五次曲線Cとacyclicな次数5線束L、rank5・c₁=0・c₂=5の束Eに対し、G=L⊗E|Cはχ=0、h⁰=h¹=7。第二剛性はboundary-Petriの49→26の全射性と同値。第一剛性にはtrace-Petriの49→6の全射性が必要で、これはPicard方向の剛性との同値に限る。二写像の個別の全射性から直和への全射性を結論しない。評価像の直交や全切断を含むH¹=0の部分束がある場合は排除できるが、実際のnet由来の新しい非空stratumの全排除はまだ実施していない。
+
+古典点での非被約構造、有限candidate、二つのknown componentsを保持して進める。飽和近傍の全点がASであるとは証明しておらず、一般AS/Noetherian認識と連結成分全体の被覆は未解決。
 
 ## 1. 添字・双対・変形の規約
 
@@ -1065,14 +1079,18 @@ rank18、支持、両方向rank49/26、巡回次数3–5の二次性、第一net
 新反例は `--demo quadratic-boundary --first-serre` で再現でき、
 両Θ49・巡回quad全通過と両Ψ15/20・Ext1=19を同時に検査する基準入力にする。
 候補数の一様上界からSerre停止段数の上界を推論しない。
-まず各具体的な候補族でgeometric helixの構成、古典モデルへのfiltration、
+`serre_finiteness.tex` によりAS構成可能性は一様有限停止と同値である。全次数flatなchartで
+Koszul障害加群の有限生成・生成次数を調べる。局所環上のNoetherian性だけから
+共通開近傍のflatness/coherenceが従うとは仮定しない。
+各具体的な候補族でgeometric helixの構成、古典モデルへのfiltration、
 または全反復を伝播させる補題を狙う。左右Noetherian性は独立に確認する。
 
 #### P3：大域的な完全性を閉じる
 
 古典GIT fiber内の全軌道は九つの標準形族と古典・Jordanianで確定した。
 任意のAS閉軌道代表からも同じfiber全体のAS認識が得られるので、他fiberでは閉軌道代表をまず調べる。
-次は、この既知の全分類と他の商fiberを比較し、どの候補がその外にあるかを決める。
+`structural_moduli.tex` により古典fiber全体と適切な飽和近傍には第三成分が接合できない。
+次は、その近傍の外の既知成分の特異locusと他の閉軌道を調べ、追加成分の接合が可能かを決める。
 全AS点のG_s半安定性と、その閉軌道代表へのAS性の特殊化は別々の未解決問題である。
 非標準的な同変模型のテンソル係数表示は、他fiberの認識に必要な範囲で計算する。
 古典第一netを保つ不安定非AS境界は二次性を失う。新しいM_cycの非Koszul例は二次性を保つが、

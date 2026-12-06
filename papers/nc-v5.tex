@@ -1,4 +1,4 @@
-% 主原稿。日本語 LuaLaTeX / 2026-12-06 / v0.479
+% 主原稿。日本語 LuaLaTeX / 2026-12-06 / v0.480
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -43,7 +43,7 @@
 非可換 quintic del Pezzo 三次元多様体\\
 \large 大域的な有限還元，古典 GIT fiber と形式構成}
 \author{}
-\date{2026年12月6日\quad v0.479\quad 研究草稿}
+\date{2026年12月6日\quad v0.480\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -77,6 +77,11 @@ scalar 商の二型と非分裂二直線商の六型は rigid Schur completion �
 $\operatorname{PGL}_2$ の nullcone 軌道で記述される．
 既存の形式分類・冪零構造の計算，古典および Jordanian 第一関係上の一意性，
 代数的成分，曲面量子化の形式 Cartier 拡張と中心商も統合する．
+古典 fiber 全体の飽和開近傍で二成分と特異 locus を決定し，非古典九族全点の
+Hochschild 次元と，八次元の被約粗商に残る二次元の二乗零 ideal を求める．
+一般の AS 有限認識を構成可能性および Koszul 障害加群の有限生成へ結び付ける．
+また接合条件を射影平面上の導来コホモロジーで表し，二つの Petri 写像と，
+項の次元 $(4,59,100,49)$ の小さい Hochschild 複体へ帰着する．
 一般候補の全次数 AS 認識，左右 Noetherian 性，他の商 fiber・成分・境界の被覆は残る．
 一般理論は既知であり，具体的帰結の新規性の最終確認は未了である．
 \end{abstract}
@@ -344,6 +349,52 @@ ambient の可逆両側 Cartier ideal による商として構成する．
 一般候補の有効な AS・Noetherian 認識，古典点を通らない成分，
 全退化境界および標識忘却後の全分類は未完成である．
 
+\subsection{成分・粗商・Petri 写像と有限認識の構造}
+
+第~\ref{sec:structural-moduli}節では，古典点の形式 Jacobi 模型を
+古典 GIT fiber 全体の周囲へ広げる．scalar を固定した商点の飽和開近傍で，
+既約成分は Grassmann と Jordanian の二つだけであり，特異集合の台は古典軌道である．
+従って第三成分はこの fiber のどの点にも接合できない．
+非零 Grassmann 九標準形の八行の全点で Hochschild 次元は $(1,0,8,13)$，
+最後の $(1,0)$ 行で $(1,1,9,13)$，miniversal base はそれぞれ滑らかな
+八・九次元である．古典と Jordanian を加えると，この fiber 内だけで
+少なくとも四つの導来非同値な tails が得られる．
+
+一方，正規化した GIT 粗商の被約形式 germ は
+$\mathbb C[\operatorname{cone}\Gr(2,F_6)]^{\operatorname{PGL}_2}$ の原点での完備化で，
+一成分・八次元である．自然な Jacobi 環の長さ $385$ の nilradical のうち，
+粗商に残る不変部分は次数四の二次元だけであり，原点の極大 ideal に消される．
+その粗商環はこの被約環と二次元 square-zero ideal の非標準的な自明拡大となる．
+この計算は，添字付き同型類と affine GIT 粗商とで成分を区別すべきことを示す．
+
+第~\ref{sec:brill-noether-completion}節では，二つの net を射影平面の
+例外対による perfect object $\mathcal F_M,\mathcal E_N$ として表し，
+接合行列を $\mathbf R\Gamma(\mathcal F_M\otimes^{\mathbf L}\mathcal E_N)$
+の微分と同定する．相対剛性は二つの二十六次元変形空間から
+$\Hom(K,Q)$ への Petri 写像の単射性となる．
+全 incidence の有限 thread に対して，Koszul bimodule 解消による
+Hochschild 複体の項の次元は $(4,59,100,49)$ である．
+両 net が Schur なら，正次数部分はさらに次元 $(8,52,49)$ の複体
+\[
+ \mathfrak{pgl}_3\longrightarrow
+ \Ext^1(\mathcal F_M,\mathcal F_M)\oplus
+ \Ext^1(\mathcal E_N,\mathcal E_N)
+ \xrightarrow{\beta}\Hom(K,Q)
+\]
+に縮約でき，$\HH^3\simeq\operatorname{coker}\beta$ となる．
+この同定は AS 性を必要としない．滑らかな五次曲線上では，第二方向の剛性を
+boundary-Petri 写像の全射性，第一方向の必要条件を trace-Petri 写像の
+全射性として記述する．Petri 接空間の一般原理は既知
+\cite[\S5.1]{Hitching2017BrillNoether} であり，
+二 net と Hochschild 複体の対応を本稿の数値型で直接証明する．
+
+第~\ref{sec:serre-finiteness}節では，AS locus の構成可能性・開性・
+一様有限 Serre 停止が同値であることを Noetherian 位相の一般論から示す．
+さらに，全次数で flat な族において長さ四の Koszul 複体の homology が
+有限生成なら，その生成次数までの有限判定で全 Koszul--AS 性を認識できる．
+全候補での flatness・有限生成，停止段数の実効的上界，左右 Noetherian 認識は未解決である．
+また，古典 fiber の飽和近傍が可換点を含む連結成分全体を覆うとは主張しない．
+
 \subsection{先行研究と本稿の位置付け}
 
 Orlov の exceptional collection と Faenzi の対角解消
@@ -473,6 +524,7 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 \input{sections/jordanian_completion}
 \input{sections/net_geometry}
 \input{sections/determinantal_sheaves}
+\input{sections/brill_noether_completion}
 \input{sections/first_net_stability}
 \input{sections/linear_kernel_extensions}
 \input{sections/smooth_quotient_completions}
@@ -481,6 +533,7 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 \input{sections/finite_candidate_space}
 \input{sections/as_recognition}
 \input{sections/serre_corner_reduction}
+\input{sections/serre_finiteness}
 
 \part{形式分類と古典 GIT fiber}
 \input{sections/local_classification}
@@ -497,6 +550,7 @@ Higher zigzag の一般構成 \cite{Grant2019Zigzag} と本稿の trace tensor �
 \input{sections/wronski_geometry}
 \input{sections/serre_obstruction}
 \input{sections/equivariant_germ}
+\input{sections/structural_moduli}
 
 \part{曲面からの補助構成}
 \input{sections/surface_ambient}
@@ -567,8 +621,9 @@ Wronski の次数四十二を量子化モジュライの次数と同一視せず
 従って曲面拡張のこれらの問題を解くこと自体を，全分類の完了条件とはしない．
 
 最後に，添字付き AS 代数の全分類を得た後で，標識を忘れた Abel 圏・導来圏の
-同値関係を決める．一般 Grassmann 型，非零 Jordanian 型，古典型は
-Hochschild cohomology によって区別できるが，同じ型の全パラメーターの
+同値関係を決める．古典 GIT fiber 内だけでも，古典型，非零 Jordanian 型，
+Grassmann の $(1,0)$ 標準形と他の八族は Hochschild cohomology によって
+四つの導来型に区別できるが，同じ型の全パラメーターの
 同一視は未決である．Euler degree 四十だけを仮定する非可換 minifold の
 内在的認識も，本稿の標準型の分類とは別に残る．
 

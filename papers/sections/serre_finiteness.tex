@@ -1,0 +1,135 @@
+% !TeX root = ../nc-v5.tex
+% 2026-12-06 / 構造研究 第1版
+\section{AS 有限認識の構造的条件}
+\label{sec:serre-finiteness}
+
+\subsection{一様有限判定と構成可能性}
+
+以下は Noetherian 位相の一般論の適用であり，AS locus の
+構成可能性そのものを証明する主張ではない．
+
+\begin{proposition}[一様停止の構成可能性による言い換え]
+\label{prop:serre-constructibility-criterion}
+$Z$ を有限型の準分離な複素代数空間とし，
+$U_1\supset U_2\supset\cdots$ をその Zariski 開集合列とする．
+$E=\bigcap_{m\geq1}U_m$ と置くと，次は同値である．
+\begin{enumerate}
+\item $E$ は \'etale 局所的に構成可能である．
+\item $E$ は Zariski 開集合である．
+\item ある $m_0$ について $E=U_{m_0}$ である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+有限個の affine scheme の非交和からの全射 \'etale 表示
+$q:Z'\to Z$ を取る．$Z'$ は Noetherian で，$q^{-1}(E)$ は
+開集合の共通部分だから一般化に関して安定である．
+第一条件から $q^{-1}(E)$ は構成可能であり，
+\cite[Tag 0542]{StacksProject} により開である．
+全射 \'etale 射は開写像なので $E$ も開となる．
+
+第二条件を仮定する．閉集合 $Z'\setminus q^{-1}(E)$ の有限個の
+既約成分の一般点を $\eta_1,\ldots,\eta_r$ とする．
+各 $\eta_i$ はある $q^{-1}(U_{m_i})$ に属さない．
+その補集合は閉なので，$\overline{\{\eta_i\}}$ 全体を含む．
+$m_0=\max_i m_i$ とすれば
+$Z'\setminus q^{-1}(E)=Z'\setminus q^{-1}(U_{m_0})$ であり，
+全射性から $E=U_{m_0}$ を得る．補集合が空なら $m_0=1$ とする．
+第三条件から第一条件は明らかである．
+\end{proof}
+
+この命題を候補空間 $\mathcal C^{\mathrm{inc}}$ と
+命題~\ref{prop:as-countable-open-tests} の開条件に適用すると，
+全候補での一様有限 Serre 判定の存在は AS locus の構成可能性と同値になる．
+したがって，構成可能性を別の仮定として置くことは，
+有限停止の核心を既に仮定することに等しい．
+ここでの $m_0$ の存在は実効的な上界を与えない．
+
+\begin{corollary}[有限個の構成族による認識]
+候補空間への有限個の有限型射 $T_j\to\mathcal C^{\mathrm{inc}}$ があり，
+その像の和がちょうど全 AS 幾何学的点の集合であるとする．
+ここでは任意の代数閉拡大体 $\Omega/\mathbb C$ 上の幾何学的点を意味する．
+このとき一様有限 Serre 判定が存在する．
+\end{corollary}
+\begin{proof}
+\cite[Tag 0ECX]{StacksProject} の Chevalley の定理により像の和は
+\'etale 局所的に構成可能であり，前命題を適用する．
+\end{proof}
+
+有限 \'etale 候補被覆だけではこの仮定は得られない．
+実際，$\mathcal C=X=\mathbb A^1_{\mathbb C}$，$p=1_X$ とし，
+\[
+ U_m=\mathbb A^1\setminus\{1,\ldots,m\}
+\]
+とすれば，$p$ は次数一の有限 \'etale 射で全 fiber の候補数は一であるが，
+点 $n$ が初めて除かれる段数は $n$ であり，一様停止はない．
+各条件は一次式 $t-n$ の可逆性という有限行列の階数条件である．
+これは AS 代数族の反例ではなく，候補被覆の有限性と有限行列条件という
+形式的情報だけでの論証を妨げる例である．
+
+\subsection{Koszul 障害加群の有限生成による十分条件}
+
+次の補題は，構成可能性をどのような代数的入力から得られるかを具体化する．
+全次数の基底 flatness と homology の有限生成は追加仮定であり，
+全候補空間において確認済みという意味ではない．
+
+\begin{lemma}[有限生成 homology の有限次数判定]
+\label{lem:graded-homology-finite-test}
+$R$ を Noetherian 可換環，$A=\bigoplus_{n\geq0}A_n$ を
+$R$ が中心に作用する次数付き代数とし，各 $A_n$ は有限局所自由とする．
+$K_\bullet$ を次数を保つ写像からなる有界な graded 右 $A$-加群複体とし，
+各内部次数 $(K_\bullet)_n$ は有限局所自由 $R$-加群の有界複体とする．
+各 $H_i(K_\bullet)$ が有限生成 graded 右 $A$-加群であると仮定する．
+それらを生成する斉次元の内部次数の上界を $d$ とすれば，
+任意の $s\in\operatorname{Spec}R$ について次は同値である．
+\begin{enumerate}
+\item $K_\bullet\otimes_R\kappa(s)$ は全ての内部次数で完全である．
+\item $K_\bullet\otimes_R\kappa(s)$ は内部次数 $n\leq d$ で完全である．
+\end{enumerate}
+複体の内部次数は一様に下に有界とする．従って第二条件は有限個の
+有限行列の階数で定まる Zariski 開条件である．
+\end{lemma}
+\begin{proof}
+第二条件を仮定し，$R_s$ 上へ局所化する．
+各 $n\leq d$ の有限自由複体は剰余体上で完全なので，
+補題~\ref{lem:split-free-complex} により $R_s$ 上で分裂完全である．
+従って $H_i(K_\bullet)_n\otimes_RR_s=0$ for $n\leq d$ である．
+選んだ斉次生成元は全てこの次数範囲にあるから，
+$H_i(K_\bullet)\otimes_RR_s=0$ for all $i$ となる．
+従って全ての内部次数 $n$ の局所化複体は完全である．
+有界な完全複体の各項は有限自由なので，終端から順に分裂して
+複体全体は分裂完全となる．剰余体への基底変換後も完全であり，
+第一条件を得る．逆向きは自明である．
+\end{proof}
+
+\begin{corollary}[coherent な flat 族上の有限 AS 判定]
+$R$ を有限型可換 $\mathbb C$-代数とし，
+$\operatorname{Spec}R$ 上の四周期二次 Frobenius 族 $D$ と
+$A=D^!$ を考える．$D$ は標準 $V_5$ 型で全成分が有限局所自由とし，
+$A$ の全成分も有限局所自由であるとする．
+さらに，四周期を折り畳んだ $A$ が右 graded coherent であるとする．
+このときある内部次数 $d$ が存在し，各 fiber の Koszul--AS 性は
+その右 Koszul 複体の内部次数 $\leq d$ の完全性で判定できる．
+従って AS locus は開であり，この族上では一様有限 Serre 判定も存在する．
+\end{corollary}
+\begin{proof}
+長さ四の右 Koszul 複体を次数零部分 $R^4$ へ増大する．
+非増大 Koszul 複体の各項は有限生成 graded projective であり，
+graded coherence により正の homology は有限生成である．
+増大後の次数零と増大終端の完全性は定義から自動的である．
+終端 $R^4$ が $A$-projective であるとは仮定しない．
+前補題を適用すると全次数の右 Koszul 完全性を有限次数で判定できる．
+体上では二次双対性から左右 Koszul 性が同値であり，
+有限 Frobenius 双対から標準の左右 AS 条件が従う．
+この Frobenius 族が与える incidence の族へ
+命題~\ref{prop:as-countable-open-tests} の Serre 開条件を引き戻し，
+命題~\ref{prop:serre-constructibility-criterion} を適用すれば，
+一様有限 Serre 判定も得られる．
+\end{proof}
+
+右 Noetherian 性は右 graded coherence の十分条件である．
+ただし，各 AS fiber の Noetherian 性と，基底環上の族の
+coherence は同じ仮定ではない．また，全次数の $R$-flatness を
+低次数の次元条件だけから結論してはいない．
+この結果が示す具体的な研究目標は，適切な有限型 chart 上で
+双対代数の flatness を証明し，長さ四の Koszul 複体の障害加群を
+有限個の斉次元で生成することである．

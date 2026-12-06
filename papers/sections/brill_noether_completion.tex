@@ -1,0 +1,436 @@
+% 2026-12-06 / 構造研究 第1版
+% !TeX root = ../nc-v5.tex
+\section{接合条件の Brill--Noether 表示と二つの Petri 判定}
+\label{sec:brill-noether-completion}
+
+本節では行列の階数条件を，固定した射影平面上の二つの perfect object の
+コホモロジーとして表す．これにより非零行列式域の completion 問題を，
+曲線上の高階数 Brill--Noether 条件と二つの Petri 写像へ移す．
+例外対による線型表示および Brill--Noether 接空間の一般原理は既知である．
+後者のコホモロジー作用と Petri 双対の一般式については
+\cite[\S5.1]{Hitching2017BrillNoether} を参照する．
+以下では本稿の二 net の向き，階数十八条件，二方向の剛性との一致を
+直接証明する．AS 性または Noetherian 性の十分条件を与えるものではなく，
+この適用の新規性の最終確認も未了である．
+
+\subsection{二つの perfect object と接合行列}
+
+$\dim B=3$ とし，$\mathbb P^2=\mathbb P(B^*)$，
+$H^0(\mathcal O(1))=B$ とする．体は $\mathbb C$ で，
+体積形式 $\bigwedge^3B\simeq\mathbb C$ を一つ固定する．これにより
+\[
+ H^0(\Omega^1(2))\simeq\bigwedge^2B\simeq B^*
+\]
+を同定する．第一・第二 net をそれぞれ
+\[
+ M\in\Hom(R,A)\otimes B,\qquad
+ N\in\Hom(U,W)\otimes B^*,
+ \qquad \dim R=\dim A=\dim U=\dim W=5
+\]
+と書く．次の二項複体の非零項は次数 $-1,0$ に置く：
+\begin{equation}\label{eq:bn-two-perfect-objects}
+ \mathcal F_M=[R\otimes\mathcal O(-2)\xrightarrow{M}
+                      A\otimes\mathcal O(-1)],\qquad
+ \mathcal E_N=[U\otimes\mathcal O(-1)\xrightarrow{\eta_N}
+                      W\otimes\Omega^1(1)].
+\end{equation}
+ここで $\eta_N$ は上の $H^0(\Omega^1(2))$ の同定による写像である．
+$M$ の行列式曲線は $\mathbb P(B^*)$ 上，$N$ の行列式曲線は双対平面
+$\mathbb P(B)$ 上にある．$\mathcal E_N$ は後者の曲線の余核層ではなく，
+同じ net を前者の平面の例外対で表示した perfect object である．
+$\det M\ne0$ なら，$\mathcal F_M$ は
+命題~\ref{prop:determinantal-acyclic-sheaf} の余核層に等しい．
+行列式が恒等的に零でも式~\eqref{eq:bn-two-perfect-objects} の複体は定義される．
+
+\begin{proposition}[接合行列の導来コホモロジー表示]
+\label{prop:incidence-as-brill-noether}
+上の二つの perfect object に対して，次数 $0,1$ の二項複体との同型
+\begin{equation}\label{eq:bn-incidence-complex}
+ \mathbf R\Gamma(\mathbb P^2,
+            \mathcal F_M\otimes^{\mathbf L}\mathcal E_N)
+ \simeq
+ [R\otimes U\xrightarrow{\Phi(M,N)}A\otimes W],
+ \qquad \Phi(M,N)=\sum_{j=0}^2M_j\otimes N_j
+\end{equation}
+がある．一次元コホモロジーの生成元の選択による全体の非零 scalar は，
+右辺の同型に吸収する．この表示は係数の基底変換と基底環の変更に両立する．
+従って本稿の階数十八条件は正確に
+\[
+ \dim\mathbb H^0(\mathcal F_M\otimes^{\mathbf L}\mathcal E_N)
+ =\dim\mathbb H^1(\mathcal F_M\otimes^{\mathbf L}\mathcal E_N)=7
+\]
+である．
+\end{proposition}
+\begin{proof}
+二項複体を tensor した三項複体の項は
+\[
+ R\otimes U\otimes\mathcal O(-3),\qquad
+ (R\otimes W\otimes\Omega^1(-1))\oplus
+ (A\otimes U\otimes\mathcal O(-2)),\qquad
+ A\otimes W\otimes\Omega^1.
+\]
+中央の二束は acyclic であり，両端で残るコホモロジーは
+$H^2(\mathcal O(-3))\simeq\mathbb C$ と
+$H^1(\Omega^1)\simeq\mathbb C$ だけである．
+従って hypercohomology の微分は
+$R\otimes U\to A\otimes W$ という二項複体を与える．
+この微分は $M,N$ に双線型で，$\SL(B)$ 同変である．
+唯一の不変 pairing $B\otimes B^*\to\mathbb C$ により，
+非零 scalar を除いて $\sum_jM_j\otimes N_j$ でなければならない．
+
+Scalar が非零であることは一次元の係数空間で確認できる．
+$M=z_0$，$N$ を $z_0$ に双対な元とする．
+$\mathcal F_M=\mathcal O_{\{z_0=0\}}(-1)$ であり，
+$\eta_N$ の余核は $p=(1:0:0)$ の ideal sheaf $\mathcal I_p$ となる．
+$p\notin\{z_0=0\}$ だから tensor 積は acyclic であり，
+二つの一次元空間の間の微分は非零である．
+生成元の正規化により式~\eqref{eq:bn-incidence-complex} を得る．
+Euler 列と線束のコホモロジーによる上の消去は定数の複体について行えるので，
+係数環を変更しても同じ表示を与える．
+\end{proof}
+
+\begin{proposition}[第二 net の束表示]
+\label{prop:second-net-bundle-locus}
+$\eta_N$ が全ての点で階数五ならば，$\mathcal E_N$ は局所自由層 $E_N$ であり，
+\[
+ \rank E_N=5,\qquad c_1(E_N)=0,\qquad c_2(E_N)=5,
+ \qquad H^i(\mathbb P^2,E_N)=0\quad\text{for all }i.
+\]
+この全階数条件は，ある $0\ne u\in U$ と $0\ne b^*\in B^*$ に対して
+$N(u)\in W\otimes\mathbb Cb^*$ となることがない，という条件と同値である．
+特に Kronecker 表現 $N$ が安定なら成立する．
+また $\det N$ が非零かつ既約なら $N$ は安定なので，この束表示が成立する．
+\end{proposition}
+\begin{proof}
+点 $[b^*]\in\mathbb P(B^*)$ における評価写像
+$H^0(\Omega^1(2))\to\Omega^1(2)|_{[b^*]}$ の核は，
+体積形式による同定の下で $\mathbb Cb^*$ である．
+従って $\eta_N$ の fiber が単射でないことは，記載した $u,b^*$ の存在と同値である．
+安定な Kronecker 表現には次元 $(1,0)$ または $(1,1)$ の部分表現はない．
+
+$\det N$ が非零なら，ある $N(b)$ は可逆である．
+従って任意の部分表現の次元 $(s,t)$ は $s\leq t$ を満たす．
+安定性が破れるなら $0<s=t<5$ の部分表現が存在する．
+その部分表現に適合する基底で行列を block 上三角にすると，
+$\det N$ は次数 $s$ と $5-s$ の二つの非零斉次多項式の積になる．
+既約性に反するので $N$ は安定である．
+
+全階数条件の下では
+$0\to\mathcal O(-1)^5\to\Omega^1(1)^5\to E_N\to0$
+はベクトル束の完全列である．
+$\ch(\Omega^1(1))=2-H-H^2/2$ と
+$\ch(\mathcal O(-1))=1-H+H^2/2$ から $\ch E_N=5-5H^2$ を得る．
+両方の束の acyclic 性は Euler 列から従い，$E_N$ も acyclic である．
+\end{proof}
+
+\subsection{相対剛性の Petri 写像}
+
+\begin{proposition}[二十六方向のコホモロジー作用]
+\label{prop:rigidity-as-petri}
+$M,N$ が Schur net で $\rank\Phi(M,N)=18$ とする．
+$K=\ker\Phi$，$Q=\operatorname{coker}\Phi$ と置く．
+第二 net に関する相対剛性は，コホモロジーに対する自然な作用
+\begin{equation}\label{eq:bn-second-cup}
+ \beta_N:\Ext^1(\mathcal E_N,\mathcal E_N)
+             \longrightarrow\Hom(K,Q)
+\end{equation}
+の単射性と同値である．始域の次元は二十六，終域の次元は四十九である．
+第一方向についても $\mathcal F_M$ を用いた同じ主張が成立する．
+\end{proposition}
+\begin{proof}
+$(\mathcal O(-1),\Omega^1(1))$ は強い例外対であり，順方向の Hom は
+$H^0(\Omega^1(2))=B^*$，逆方向の全 Ext は零である．
+これは Euler 列から直接計算できる．従って
+\[
+ \mathbf R\Hom(\mathcal E_N,\mathcal E_N)
+ \simeq[\End(U)\oplus\End(W)
+          \xrightarrow{\Theta_N}\Hom(U,W)\otimes B^*]
+\]
+で，項は次数 $0,1$ にある．Schur 性から
+$\dim\Ext^1=75-49=26$，$\Ext^2=0$ となる．
+同じ計算は例外対 $(\mathcal O(-2),\mathcal O(-1))$ と $M$ にも適用できる．
+
+一次変形 $\delta N$ に対する $\Phi$ の一次変化は
+$\delta\Phi=\sum_jM_j\otimes\delta N_j$ であり，
+階数十八の determinantal locus の接空間条件は
+\[
+ K\xrightarrow{\delta\Phi}A\otimes W\twoheadrightarrow Q
+ \quad\text{が零}
+\]
+である．これは既存の $\Psi_{R,N}$ であり，軌道方向
+$\im\Theta_N$ を零に送る．式~\eqref{eq:bn-incidence-complex} を
+一次変形上で適用すると，誘導写像は変形 class の tensor と連結射による
+コホモロジー作用，すなわち $\beta_N$ に一致する．
+従って $\rank\Psi_{R,N}=26$ と $\beta_N$ の単射性は同値である．
+\end{proof}
+
+\subsection{小さい Hochschild 複体と全 Petri 微分}
+
+\begin{proposition}[全 incidence 上の Koszul Hochschild 複体]
+\label{prop:small-thread-hochschild-complex}
+$(R,S)\in\mathcal I$ の有限 thread を $\Lambda=B_{R,S}$ とする．
+このとき $\HH^*(\Lambda)$ は，次の四項複体のコホモロジーである：
+\begin{equation}\label{eq:small-thread-hochschild-complex}
+ \begin{split}
+ C^0&=\mathbb C^4,\\
+ C^1&=\End(V_0)\oplus\End(V_1)\oplus\End(V_2),\\
+ C^2&=\Hom(R,\Lambda_{02})\oplus\Hom(S,\Lambda_{13}),\\
+ C^3&=\Hom(K,\Lambda_{03}).
+ \end{split}
+\end{equation}
+各項の次元は $(4,59,100,49)$ で，$\rank d^0=3$ である．
+これは項の次元が $(4,233,750,525)$ の normalized relative bar 複体とは
+異なる，小さい Koszul 解消から得た同じ Hochschild cohomology の計算模型である．
+$K=(R\otimes V_2)\cap(V_0\otimes S)$ の二つの包含を使い，
+最後の微分は，全体の符号の正規化の後で
+\begin{equation}\label{eq:small-hochschild-last-map}
+ d^2(f,g)=\operatorname{mult}(f\otimes1)|_K
+              -\operatorname{mult}(1\otimes g)|_K
+\end{equation}
+と書ける．この結果は無限 AS 代数の AS 性・Noetherian 性を仮定しない．
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:incidence-thread-koszul} により $\Lambda$ は Koszul である．
+半単純部分 $S_0=\mathbb C^4$ に関する Koszul syzygy は
+\[
+ K_0=S_0,\quad K_1=V_0\oplus V_1\oplus V_2,\quad
+ K_2=R\oplus S,\quad K_3=K,
+ \qquad K_n=0\ (n\geq4)
+\]
+である．従って通常の Koszul bimodule resolution
+$\Lambda\otimes_{S_0}K_\bullet\otimes_{S_0}\Lambda$
+に $\Hom_{\Lambda^e}(-,\Lambda)$ を適用できる．
+これは Koszul 性による標準の両側解消であり，
+第~\ref{sec:as-recognition} 節で用いる解消と同じものである．
+項は $\Hom_{S_0^e}(K_n,\Lambda)$ となり，頂点を合わせれば
+式~\eqref{eq:small-thread-hochschild-complex} になる．
+道の長さは始点と終点から一意に決まるので，ここで次数零部分を取ることによる
+Hochschild cohomology の脱落はない．全ての $S_0$-両側写像がこの内部次数を持つ．
+
+次元は $4$，$5^2+3^2+5^2=59$，$5\cdot10+10\cdot5=100$，$7^2=49$ である．
+端点で矢を掛ける Koszul 微分を双対化すると，最後の微分は
+式~\eqref{eq:small-hochschild-last-map} である．
+$d^0$ は頂点の scalar を隣接矢上の差へ送る．
+四頂点は三組の非零の隣接矢で連結されるので，その核は共通 scalar のみ，
+従って階数は三である．特に $\HH^0(\Lambda)=\mathbb C$ である．
+\end{proof}
+
+\begin{theorem}[全 Petri 微分による Hochschild 空間の計算]
+\label{thm:petri-hochschild-formula}
+上の pair の $M,N$ がともに Schur であるとする．
+二つの cohomology 作用を足した写像を
+\begin{equation}\label{eq:total-petri-map}
+ \beta:\Ext^1(\mathcal F_M,\mathcal F_M)
+       \oplus\Ext^1(\mathcal E_N,\mathcal E_N)
+       \longrightarrow\Hom(K,Q),\qquad
+ \beta(\xi,\eta)=\beta_M(\xi)+\beta_N(\eta)
+\end{equation}
+とし，$r=\rank\beta$ とする．始域は五十二次元，終域は四十九次元である．
+自然な矢空間の作用を $\alpha$ と書くと，三項複体
+\begin{equation}\label{eq:reduced-petri-hochschild-complex}
+ \mathfrak{pgl}(B)\xrightarrow{\alpha}
+ \Ext^1(\mathcal F_M,\mathcal F_M)\oplus
+ \Ext^1(\mathcal E_N,\mathcal E_N)
+ \xrightarrow{\beta}\Hom(K,Q)
+\end{equation}
+の次数 $1,2,3$ のコホモロジーは，それぞれ
+$\HH^1(\Lambda),\HH^2(\Lambda),\HH^3(\Lambda)$ である．
+項の次元は $(8,52,49)$ である．
+$h$ を，二つの net の source・target の基底変換を除いた後の
+$\operatorname{PGL}(B)$ 安定化群の Lie 代数の次元とする．このとき
+\begin{equation}\label{eq:petri-hochschild-dimensions}
+ \left(\dim\HH^0(\Lambda),\dim\HH^1(\Lambda),
+       \dim\HH^2(\Lambda),\dim\HH^3(\Lambda)\right)
+   =(1,h,44-r+h,49-r)
+\end{equation}
+であり，$n\geq4$ で $\HH^n(\Lambda)=0$ である．
+さらに最後の空間には，次の自然な同型がある：
+\begin{equation}\label{eq:petri-hochschild-cokernel}
+ \HH^3(\Lambda)\simeq\operatorname{coker}\beta.
+\end{equation}
+これも全 incidence 上の Schur pair の主張で，AS 性を仮定しない．
+標準 AS pair では相対剛性から $r\geq26$，従って
+$\dim\HH^3(\Lambda)\leq23$ となる．
+\end{theorem}
+\begin{proof}
+$W=(V_1\otimes V_2)/S$ とすると
+\[
+ Q=\operatorname{coker}\Phi
+ \simeq(V_0\otimes V_1\otimes V_2)/(R\otimes V_2+V_0\otimes S)
+ =\Lambda_{03}.
+\]
+同時に $M\otimes1$ は $\ker\Phi$ を overlap $K$ と同定する．
+第一 net の一次変位 $\delta M$ は $f=\delta M\bmod R$ を与える．
+第二 net の変位 $N+\epsilon\delta N$ の kernel を graph として書くと，
+その relation の変位は $g=-\delta N|_S$ である．
+従って式~\eqref{eq:small-hochschild-last-map} は
+\begin{equation}\label{eq:total-petri-explicit}
+ (\delta M,\delta N)\longmapsto
+ \left.\pi\left(\sum_j\delta M_j\otimes N_j
+                       +M_j\otimes\delta N_j\right)\right|_{\ker\Phi}
+\end{equation}
+に一致する．ここで $\pi:A\otimes W\twoheadrightarrow Q$ である．
+
+Raw な net の変位は百五十次元である．$R,W$ の frame を変える五十方向を
+割ると，$C^2$ の百次元になる．さらに $A,U$ の基底変換の方向を割ると，
+二つの Schur 条件により四十八方向を取り除き，
+$\Ext^1(\mathcal F_M,\mathcal F_M)\oplus
+ \Ext^1(\mathcal E_N,\mathcal E_N)$ の五十二次元を得る．
+これらの方向はすべて式~\eqref{eq:total-petri-explicit} の核に入るので，
+$d^2$ と $\beta$ の像は同じである．四項複体の最後であることから
+式~\eqref{eq:petri-hochschild-cokernel} を得る．
+
+$C^1$ の外側二つの項 $\End(A)\oplus\End(U)$ の作用の核は，
+両 Schur 条件により二つの scalar だけである．これらは $\im d^0$ に入る．
+その核と像を対応する acyclic 部分複体として除けば，$C^2$ に五十二次元が残る．
+さらに中央の $\End(B)$ の scalar も $\im d^0$ によって除かれ，
+$\mathfrak{pgl}(B)$ が残る．残る $\ker d^0=\mathbb C$ は次数零の $\HH^0$ である．
+これで式~\eqref{eq:reduced-petri-hochschild-complex} が正次数の Hochschild
+cohomology を計算することを得る．$\alpha$ は中央の矢空間を動かす作用
+$\delta M=(1\otimes h)M$，$\delta N=-N(h\otimes1)$ の，二つの Ext への像である．
+中央の scalar の作用は各 net の基底変換に吸収されるため，$\mathfrak{pgl}(B)$
+上で定義される．
+
+$C^1$ の中で $A,U$ の基底変換は，二つの net の Schur 性により
+四十八次元の軌道方向を与える．残りは $\operatorname{PGL}(B)$ の作用であり，
+その軌道方向は八引く $h$ 次元である．従って
+\[
+ \rank d^1=48+(8-h)=56-h.
+\]
+前命題の $\rank d^0=3$ と合わせると
+\[
+ \dim\HH^1=59-3-(56-h)=h,\qquad
+ \dim\HH^2=100-(56-h)-r=44-r+h.
+\]
+残る主張も四項複体から従う．AS pair の第二方向の剛性は
+$\beta_N$ の階数二十六を与えるので，全写像の階数も二十六以上である．
+\end{proof}
+
+\begin{corollary}[二つの剛な Petri 像の交わり]
+\label{cor:rigid-petri-intersection}
+前定理の仮定に加え，第一・第二方向がともに相対剛性を持つとする．
+$I=\im\beta_M\cap\im\beta_N\subset\Hom(K,Q)$ と置くと，完全列
+\[
+ 0\longrightarrow\HH^1(\Lambda)\longrightarrow\mathfrak{pgl}(B)
+ \longrightarrow I\longrightarrow\HH^2(\Lambda)\longrightarrow0
+\]
+がある．従って $\dim I=52-r$ であり，
+$\dim\HH^2=\dim I-8+h$ となる．
+\end{corollary}
+\begin{proof}
+両写像が単射なので，$\ker\beta$ から $I$ への写像
+$(\xi,\eta)\mapsto\beta_M(\xi)=-\beta_N(\eta)$ は同型である．
+式~\eqref{eq:reduced-petri-hochschild-complex} のコホモロジーの定義が
+完全列を与える．
+\end{proof}
+
+$\HH^3$ は障害の値を取る空間であり，その非零性だけから実際の変形が
+妨げられるとはいえない．また $\beta$ の階数だけでは二方向それぞれの剛性を
+判定できない．例えば古典 pair と本稿の二次 Frobenius 非 Koszul pair は，
+いずれも $r=26$ だが，後者の二つの部分写像の階数は $15,20$ である．
+全 Petri 写像の階数は，既知の古典点で二十六，非零 Jordanian 点で四十五，
+一般の Grassmann AS 点で三十六となる．最後の値は
+命題~\ref{prop:generic-grassmann-hh} と式~\eqref{eq:petri-hochschild-dimensions} による．
+
+\subsection{滑らかな五次曲線上の二つの Petri 判定}
+
+以下でも $M,N$ が Schur net で $\rank\Phi(M,N)=18$ であることを
+引き続き仮定する．さらに $C=V(\det M)$ が滑らかで，
+$\mathcal F_M=i_*L$，$L\in\operatorname{Pic}^5(C)\setminus\Theta_C$，
+かつ $\mathcal E_N=E$ がベクトル束であるとする．
+命題~\ref{prop:second-net-bundle-locus} が束条件の明示的な十分条件を与える．
+$G=L\otimes E|_C$ と置くと
+\[
+ \rank G=5,\qquad\deg G=25,\qquad g(C)=6,\qquad
+ h^0(C,G)=h^1(C,G)=7.
+\]
+したがって接合条件は，$\chi(G)=0$ の高階数 Brill--Noether 条件そのものである．
+
+\begin{theorem}[曲線上の二つの Petri 判定]
+\label{thm:two-petri-completion-tests}
+上の仮定の下で，次が成立する．
+\begin{enumerate}
+\item $M$ を固定した第二方向の相対剛性は，次の写像の全射性と同値である：
+\begin{equation}\label{eq:bn-boundary-petri}
+ \begin{split}
+ H^0(C,G)\otimes H^0(C,G^*\otimes K_C)
+ &\xrightarrow{\ \mu_E\ }
+ H^0(C,\End(E|_C)\otimes K_C)\\
+ &\xrightarrow{\ \partial_C\ }
+ H^1(\mathbb P^2,\End(E)(-3)).
+ \end{split}
+\end{equation}
+ここで $\mu_E(s\otimes t)=s\otimes t$ は点ごとの endomorphism 積であり，
+$\partial_C$ は $f_C=\det M$ による完全列
+\[
+ 0\to\End(E)(-3)\xrightarrow{f_C}\End(E)(2)
+ \to i_*(\End(E|_C)\otimes K_C)\to0
+\]
+の連結写像である．右端の次元は二十六である．
+\item $N$ を固定した第一方向の相対剛性には，trace-Petri 写像
+\begin{equation}\label{eq:bn-trace-petri}
+ \mu_{\mathrm{tr}}:
+ H^0(C,G)\otimes H^0(C,G^*\otimes K_C)
+ \longrightarrow H^0(C,K_C),\qquad
+ s\otimes t\longmapsto t(s)
+\end{equation}
+の全射性が必要である．右端の次元は六である．
+この全射性は，支持曲線 $C$ を固定した Picard 方向に関して
+接合条件を保つ非自明な一次変形が存在しないことと同値である．
+全ての第一方向の剛性との同値は主張しない．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+第二方向の変形は $H^1(\mathbb P^2,\End E)$ で表され，
+式~\eqref{eq:bn-second-cup} は $C$ への制限と，$G$ の切断への cup 作用の合成である．
+曲線上の Serre 双対により cup 作用の双対は $\mu_E$ である．
+制限写像の双対は，曲面上の Serre 双対と $K_C=\mathcal O_C(2)$ により
+表示した $\partial_C$ である．従って
+式~\eqref{eq:bn-boundary-petri} は $\beta_N$ の双対に一致する．
+命題~\ref{prop:rigidity-as-petri} が (1) を与える．
+
+第一 net の変形空間には，支持を固定した線束の変形
+\[
+ H^1(C,\mathcal O_C)=\Ext^1_C(L,L)
+ \hookrightarrow\Ext^1_{\mathbb P^2}(i_*L,i_*L)
+\]
+が入る．単射性は Cartier 埋込みに関する local-to-global Ext の完全列から従う．
+この六次元部分空間上の接合微分は
+\[
+ H^1(\mathcal O_C)\longrightarrow\Hom(H^0(G),H^1(G)),
+ \qquad a\longmapsto(s\mapsto a\cup s)
+\]
+である．曲線上の Serre 双対により，その双対は
+$\mu_{\mathrm{tr}}$ となる．従ってこの部分空間上の単射性と
+式~\eqref{eq:bn-trace-petri} の全射性が同値であり，第一方向全体の剛性は
+これを必要とする．
+\end{proof}
+
+\begin{corollary}[Picard 方向からの一括排除条件]
+\label{cor:picard-geometric-exclusions}
+定理~\ref{thm:two-petri-completion-tests} の仮定の下で，次のいずれかが起これば
+第一方向の相対剛性は成立せず，標準 AS completion ではない．
+\begin{enumerate}
+\item ある $p\in C$ において，二つの評価像
+\[
+ \im(H^0(G)\to G_p),\qquad
+ \im(H^0(G^*\otimes K_C)\to G_p^*\otimes K_{C,p})
+\]
+が互いに零 pairing を持つ．特に，いずれかの束の全切断が $p$ で零になる場合．
+\item ある部分束 $G'\subset G$ が
+$H^0(G')=H^0(G)$ および $H^1(G')=0$ を満たす．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) では trace-Petri の像は $H^0(K_C(-p))$ に含まれる．
+滑らかな種数六の曲線の標準系は基点を持たないので，これは $H^0(K_C)$ の
+真部分空間である．(2) では全切断への Picard cup 作用が $H^1(G')=0$ を経由するので
+零である．いずれも定理の必要条件に反する．
+\end{proof}
+
+この表示から得られる具体的な次の課題は，五次曲線と次数五線束の族の上で
+trace-Petri の階数六と boundary-Petri の階数二十六を調べ，その像が同時に
+必要階数を持ち得ない幾何的 strata を排除することである．
+二つの Petri 条件を通過しても，支持条件，二次性，残りの Serre 条件と
+Noetherian 性は別に必要である．また特異・可約・非被約曲線は最初の perfect-object
+表示に含まれるが，滑らかな曲線の線束を仮定した後半の判定をそのまま適用しない．

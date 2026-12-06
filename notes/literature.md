@@ -1,8 +1,15 @@
 # nc-v5：文献と適用範囲
 
-2026-12-05 / v0.12。一次資料の確認日：2026-12-05。
+2026-12-06 / 構造研究 第1版。追加一次資料の確認日：2026-12-06。
 
 本ノートは書誌、参照箇所、適用条件、実際の確認範囲を管理する。証明は `papers/nc-v5.tex` とその分割原稿、研究の優先順位は `00_research_plan.md` を正本とする。「本文確認済み」は使用する定理の記述と仮定を確認したことを意味し、原典の全証明を独立に再証明したことや形式証明器による検証を意味しない。
+
+## 構造研究で用いる一次資料
+
+- **Luna, “Slices étales” (1973), §I.1, pp.83–84**：[一次PDF](https://www.numdam.org/item/10.24033/msmf.110.pdf)。非被約affine schemeも含む還元群作用、不変式の完全性、閉不変集合の商像の閉性、fiber内の唯一の閉軌道を本文確認。`structural_moduli.tex`では既存の同変Jacobi形式模型と組み合わせ、古典fiberの飽和近傍を制御する。
+- **Stacks Project, [07R2](https://stacks.math.columbia.edu/tag/07R2)、[0AW2](https://stacks.math.columbia.edu/tag/0AW2)、[0AW6](https://stacks.math.columbia.edu/tag/0AW6)**：有限型複素schemeの正則locusの開性、形式鎖状性、Ratliffの同値を本文確認。次元の異なる二形式枝が同じ代数的既約成分に属し得ないことに使う。一般に形式枝の数と代数的成分数が一致すると仮定しない。
+- **Stacks Project, [0542](https://stacks.math.columbia.edu/tag/0542)、[0ECX](https://stacks.math.columbia.edu/tag/0ECX)**：Noetherian空間の構成可能・一般化安定集合の開性、および代数空間のChevalleyを本文確認。`serre_finiteness.tex`のAS構成可能性と一様有限停止の同値に適用する。AS locusの構成可能性自体は未証明。
+- **George H. Hitching, “A Riemann–Kempf singularity theorem for higher rank Brill–Noether loci” (2017), [arXiv:1711.02370v1](https://arxiv.org/abs/1711.02370), §5.1, p.15**：[一次PDF](https://arxiv.org/pdf/1711.02370)。Brill–Noether接空間をcup作用の核とし、その双対をPetri写像とする式を本文確認。`brill_noether_completion.tex`は本稿の二netの向き、階数18、26次元変形空間、および小さいKoszul HH複体との一致を直接証明する。一般のPetri原理は既知であり、この具体的な組合せと数値型への適用の新規性は未確認。
 
 ## 1. 文献を使う場所
 
