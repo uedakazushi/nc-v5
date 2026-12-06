@@ -10033,3 +10033,55 @@ $H=0$、$B=0,A$ 階数一を代入した自己準同型方程式の一般階数�
 $48,47,46$ である。特殊化で階数は増えないので、すべて Schur 条件に反する。
 標準形の計算は \nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py} で検算する。
 \end{proof}
+
+\begin{proposition}[最低重みと中央入側の間に空白がある配置]
+\label{prop:cross-vw-u-square-w-gap-weight}
+$(vw,u^2w)$ 型の重み配置 $(0,2,2,3,3)\to(2,3,3,4,4)$ の
+唯一の残余階数候補 $(1,5,6,4,1,1)$ に rigid Schur completion はない。
+\end{proposition}
+\begin{proof}
+第二行列束を
+\[
+ \begin{pmatrix}
+ vr&wt&0\\0&uA&wH\\0&vB&uL
+ \end{pmatrix}
+\]
+と書く。列幅と行高はともに $1,2,2$ である。
+次数 $1,2$ から $r\ne0$、次数 $-3$ から $\operatorname{rank}L=1$。
+次数 $-2$ のブロックは
+\[
+ \begin{pmatrix}0&B&0\\H&-A&H\\0&0&L\end{pmatrix}
+\]
+である。指定階数五は $B$ を可逆にする。
+その行を消去すると、中段は $(H\mid H)$ となるので $H$ も可逆である。
+両者を恒等行列に正規化する。
+次数零で $r$ を消すと、残余の階数は
+$\operatorname{rank} A+\operatorname{rank}(t;B)$ であり、
+指定階数四から $\operatorname{rank}A=1$ を得る。
+
+次数 $-1$ では、元のブロックは
+\[
+ \begin{pmatrix}
+ 0&-H&0&H\\ t&0&t&0\\-B&L&0&0\\0&0&A&H
+ \end{pmatrix}
+\]
+である。$B,H$ の四つのピボットを消すと、
+残余は $(-I,-A)$ の二行と $(tL,t)$ の一行である。
+従って指定階数六は $t=tLA$ と同値である。
+行列式は
+\[
+ vr\,\det(u^2LA-vwI)=vr\,vw\{vw-u^2\operatorname{tr}(LA)\}.
+\]
+$t=0$ なら階数一の $A,L$ を動かして全指定階数を保てる。
+この族で $\operatorname{tr}(LA)$ は非定数なので、元の点を含む
+開部分でも第二行列式の射影類が動く。
+
+$t\ne0$ なら、階数高々一の $LA$ は固有値一を持つ。
+$LA$ と $AL$ はそれぞれ固有値一と零の直線に分解し、
+$A,L$ はこの二つの分解で対応する固有空間を保つ。
+中央入側と下端出側の二空間を $B=I$ で同一視し、
+下端入側と中央出側の二空間を $H=I$ で同一視する。
+前者を $LA$、後者を $AL$ の固有空間で分解すれば、
+$t$ は $LA$ の零固有空間で消えるので、零固有空間に対応する
+部分が真の直和因子となる。従って Schur 性に反する。
+\end{proof}

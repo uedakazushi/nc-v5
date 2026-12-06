@@ -533,6 +533,45 @@ def check_doubled_weight_final():
     print("doubled weight: Schur rank bounds 48, 47, 46 verified")
 
 
+GAP_WEIGHT = ((0, 2, 2, 3, 3), (2, 3, 3, 4, 4), (1, 5, 6, 4, 1, 1))
+
+
+def check_gap_weight():
+    source, target, ranks = GAP_WEIGHT
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases
+    entries = s.Matrix(5, 5, s.symbols("n:25"))
+    r, t = entries[:1, :1], entries[:1, 1:3]
+    a, h = entries[1:3, 1:3], entries[1:3, 3:]
+    b, l = entries[3:, 1:3], entries[3:, 3:]
+    z = s.zeros
+    expected = {
+        -3: -l,
+        -2: s.BlockMatrix([[z(2), b, z(2)], [h, -a, h], [z(2), z(2), l]]).as_explicit(),
+        -1: s.BlockMatrix([
+            [z(2), -h, z(2), h], [t, z(1, 2), t, z(1, 2)],
+            [-b, l, z(2), z(2)], [z(2), z(2), a, h],
+        ]).as_explicit(),
+        0: s.BlockMatrix([
+            [-t, r, t], [a, z(2, 1), z(2)],
+            [z(1, 2), z(1), t], [z(2), z(2, 1), b],
+        ]).as_explicit(),
+        1: -r,
+        2: r,
+    }
+    for degree, matrix in expected.items():
+        block = blocks[degree]
+        rows = sorted({row for row, _ in block})
+        cols = sorted({col for _, col in block})
+        assert s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows]) == matrix
+    u, v, w = s.symbols("u v w")
+    pencil = s.BlockMatrix([
+        [v*r, w*t, z(1, 2)], [z(2, 1), u*a, w*s.eye(2)], [z(2, 1), v*s.eye(2), u*l],
+    ]).as_explicit()
+    assert s.expand(pencil.det(method="domain-ge") - v*r[0]*(u**2*l*a-v*w*s.eye(2)).det()) == 0
+    print("gap weight: graded blocks and determinant verified")
+
+
 def check_three_row_middle():
     source, target, ranks = THREE_ROW_MIDDLE
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -799,7 +838,7 @@ def census():
                 continue
             if support is None:
                 counts["torus support deferred"] += 1
-            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL):
+            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -820,6 +859,7 @@ if __name__ == "__main__":
     check_rank_one_tail_five(TWO_ROW_HEAD)
     check_three_row_middle()
     check_doubled_weight_final()
+    check_gap_weight()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -831,8 +871,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 52, "remaining second rigidity deferred": 35,
-        "geometric exclusion": 7,
-        "remaining layouts": 26, "remaining rank distributions": 52,
+        "remaining first rigidity deferred": 51, "remaining second rigidity deferred": 35,
+        "geometric exclusion": 8,
+        "remaining layouts": 25, "remaining rank distributions": 51,
     }, counts
     print(dict(counts), flush=True)

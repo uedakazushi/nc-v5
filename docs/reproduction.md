@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.376。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.377。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.377 の命題 `prop:cross-vw-u-square-w-gap-weight` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_gap_weight; check_gap_weight()'`
+で接合ブロックと正規化後の第二行列式を検算する。
 
 v0.376 の命題 `prop:cross-vw-u-square-w-doubled-weight-final` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_doubled_weight_final; check_doubled_weight_final()'`
