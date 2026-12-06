@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.455。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.456。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.456 の系 `cor:cross-product-distinct-roots-nilpotent-four-excluded` は手計算で再現する。四次鎖における積の像を三位置に分け、圧縮接合と共通自己準同型の不存在を適用する。
 
 v0.455 の系 `cor:cross-product-distinct-roots-nilpotent-three-two-excluded` は手計算で再現する。積の像を三つの位置に分け、共通自己準同型と圧縮接合を照合する。
 

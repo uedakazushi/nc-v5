@@ -14158,3 +14158,52 @@ $\dim H=4$、$\dim\ker P=2$ から $P(H)=P(E)=\operatorname{im}C$ となる。
 すると $P(K)=E$ より $P^3(K)\subseteq\operatorname{im}C$ であり，
 純粋な $b_0$ 方向が微分の余分な核を与える。これも剛性に反する。
 \end{proof}
+
+\begin{corollary}[冪零階数三の全排除]
+\label{cor:cross-product-distinct-roots-nilpotent-four-excluded}
+貼合せ型 $(vw,uw(w-u))$ の非零行列式枝で混合正規化の $B$ が冪零なら，
+その型は $(3,1,1)$ であり，$\operatorname{rank}(BP)=1$ である。
+\end{corollary}
+\begin{proof}
+系~\ref{cor:cross-product-distinct-roots-nilpotent-three-two-excluded} により，
+冪零階数三で残る型は $(4,1)$ である。これを仮定し，$s=0$ の正規化を取る。
+系~\ref{cor:cross-product-distinct-roots-nilpotent-three-commutator} により
+$\operatorname{rank}(BP)=1$、$\operatorname{rank}[P,B]=2$、$\delta=0$ である。
+$E=\ker B$、$U=\operatorname{im}B$、$W=\operatorname{im}P$、
+$K=\ker(BP)$、$C=[P,B]$ と置く。$\operatorname{rank}P=3$、$P(K)=E$ である。
+$P$ は二次元空間 $E$ を保つことができない。保てば三つの純粋な $b$ 方向は
+$P:K\to E$ を経て従属するからである。
+従って $C|_E=-BP|_E\ne0$ であり，
+$\operatorname{im}(BP)\subseteq\operatorname{im}C$ となる。
+
+前と同様に $B$ の可逆な多項式による共役で
+$\operatorname{im}(BP)=\langle e_j\rangle$（$1\le j\le3$）と正規化できる。
+このとき $W=B^{-1}(\langle e_j\rangle)=E+\langle e_{j+1}\rangle$ である。
+$j=1$ なら $\operatorname{im}C\subseteq W$ なので
+三つの純粋な $b$ 方向は $P:K\to E$ を経て一次元商 $W/\operatorname{im}C$ に値を取る。
+そのような写像の空間は二次元なので，剛性に反する。
+
+$j=2,3$ なら $e_j\notin W$ であり，$PB=BP+C$ により
+$P(U)$ は $W\cap\operatorname{im}C$ に入る。
+$\dim U=3$、$\dim\ker P=2$ なので $P(U)$ は非零であり，
+$P(U)=W\cap\operatorname{im}C$ は一次元である。
+従って $\ker P\subseteq U$、$\operatorname{im}C=\langle e_j\rangle+P(U)$ である。
+
+$j=3$ では接合条件から $B(K)\subseteq W+\operatorname{im}C=W+\langle e_3\rangle$
+である。この空間は $e_2$ 成分を持たないので $K\subseteq\ker e_3^{\mathsf t}$ である。
+両空間は四次元なので等しく，$E\subseteq K$、すなわち $P(E)\subseteq E$ となって矛盾する。
+
+$j=2$ では $W+U$ が $e_4^{\mathsf t}$ に消されるので，
+$E\cap\ker P$ が非零なら階数一の共通自己準同型が生じる。
+従って $Pe_1\ne0$ であり，$P(U)=\langle Pe_1\rangle$ である。
+$\ker P$ 上での圧縮接合により
+$B(\ker P)\subseteq\operatorname{im}C$ であり，
+$\ker P\subseteq U$ から $B(\ker P)\subseteq\langle e_1,e_2\rangle$ でもある。
+もし $Pe_1$ が $e_1$ に比例しなければ，
+$\operatorname{im}C=\langle e_2,Pe_1\rangle$ と $W\cap\langle e_1,e_2\rangle=\langle e_1\rangle$
+により，$B(\ker P)\subseteq\langle e_2\rangle$ となる。
+すると二次元の $\ker P$ と $\ker B$ の交差が非零になって矛盾する。
+よって $Pe_1$ は $e_1$ に比例するが，この場合
+$\operatorname{im}C=\langle e_1,e_2\rangle=\operatorname{im}B^2$ となり，
+純粋な $a_0$ 方向が微分の核に入る。これも剛性に反する。
+\end{proof}
