@@ -2443,3 +2443,46 @@ $N_v=I$ と対角作用の持上げから $A$ の重みは $-1$、$B$ の重み�
 $\dim V_1+\operatorname{rank}(AB|_{V_0})+\operatorname{rank}(I+AB|_{V_0})\ge5$
 であり、階数三に反する。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e21-v-pivot-empty}
+異基点 $E_{21}$ 型の第一 net に対し、中央係数 $N_v$ が可逆な
+剛性 Schur 補完は存在しない。
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:quadratic-distinct-e21-v-pivot} の正規化と圧縮行列を使う。
+$V_0,\ldots,V_h$ を重み空間とし、$A_i:V_{i+1}\to V_i$、
+$B_i:V_i\to V_{i+1}$ を係数の成分とする。範囲外の成分は零とする。
+$D_i=B_{i-1}A_{i-1}$、$n_i=\dim V_i$ と置く。
+圧縮行列は入力の $V_i\oplus V_{i+1}$ と出力の $V_i\oplus V_{i+1}$ を
+対応させると、端のブロック $I_{V_0}+A_0B_0$、$-D_h$ と
+次の $h$ 個のブロックに分かれる。
+\[
+ \begin{pmatrix}
+ -D_i&A_i\\-B_i(I+D_i)&I_{V_{i+1}}+A_{i+1}B_{i+1}
+ \end{pmatrix}
+ \ \sim\
+ G_i=\begin{pmatrix}
+ -D_i&A_i\\-B_i&I_{V_{i+1}}+A_{i+1}B_{i+1}-B_iA_i
+ \end{pmatrix}
+ \qquad (0\le i<h).
+\]
+ここで同値は上のブロック行の $B_i$ 倍を下から引く操作による。
+各隣接重みの間には非零の $A_i$ または $B_i$ が必要であり、
+なければ重み列が直和に分かれる。従って $\operatorname{rank}G_i\ge1$ である。
+
+$D_0=0$ なので $\operatorname{rank}G_0\ge\operatorname{rank}A_0+\operatorname{rank}B_0$ である。
+他方、$\operatorname{rank}(I_{V_0}+A_0B_0)\ge n_0-\operatorname{rank}(A_0B_0)$ なので、
+この端のブロックと $G_0$ の階数の和は
+$n_0+\max\{\operatorname{rank}A_0,\operatorname{rank}B_0\}\ge n_0+1$ である。
+従って圧縮階数は少なくとも $n_0+h$ となる。
+接合条件は圧縮階数三を要求するため、$h\ge3$ は不可能である。
+
+前命題により残るのは $h=2$ の場合である。このとき $n_0=1$ であり、
+$\operatorname{rank}G_1=1$、$D_2=0$ が必要である。
+すると $G_1$ の右下は $I_{V_2}$ になり、$n_2=1$ を得る。
+従って $n_1=3$ である。しかし $V_1$ から出る二つの係数の共通核は非零であり、
+$V_1$ に入る二つの係数の像の和を消す非零共変ベクトルも存在する。
+両者の外積を $V_1$ 上に置き、他の重み空間で零とすれば、
+$A,B$ に可換な階数一自己準同型を得る。これは Schur 性に反する。
+\end{proof}
