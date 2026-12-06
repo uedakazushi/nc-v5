@@ -13787,3 +13787,45 @@ $v,k$ 成分を比較すると $a(r-\lambda)=-a\lambda$、すなわち $r=0$ で
 その一次元商における $D$ の係数 $r$ は零でありえない。
 これで階数四は排除され，残る階数は前の階数制約から従う。
 \end{proof}
+
+\begin{proposition}[積階数二における係数の像と核]
+\label{prop:cross-product-distinct-roots-product-two-invariant}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で $\operatorname{rank}(BP)=2$ とする。
+$E=\ker B$、$U=\operatorname{im}B$ と置けば，
+$P$ は $E$ を保たず，$U$ を保つ。
+また $\operatorname{im}[P,B]\subseteq U$ である。
+さらに $B$ が階数二の冪零行列なら，三次鎖 $e_1,e_2,e_3$ と
+二本の一次鎖があり，$B$ と可換な基底変換により
+\[
+ \operatorname{im}[P,B]=\langle e_2\rangle,\qquad
+ P|_U=pI+rB|_U,\qquad p(1-tp)(1-(t+1)p)=0
+\]
+とできる。
+\end{proposition}
+\begin{proof}
+$K=\ker(BP)$、$C=[P,B]$ と置く。
+接合階数式，Schur 性，階数制約により $\dim K=3$、
+$\operatorname{rank}C=1$、$\delta=0$ である。
+もし $P(E)\subseteq E$ なら $E\subseteq K$ である。
+$B$ が階数二のときは $\dim E=3$ より $K=E$ となる。
+すると純粋な $a_0$ 方向 $-B^2R$ が $K$ 上で零になり，剛性に反する。
+$B$ が階数三のときは $\dim E=2$ である。
+三つの純粋な $b$ 方向 $P^3,P^2R,PR^2$ は $P:K\to E$ を経て
+$P$ 不変な二次元空間 $E$ 上の高々二次の多項式を評価する。
+$P|_E$ の最小多項式により三方向は従属し，やはり剛性に反する。
+従って $P(E)\nsubseteq E$ であり，
+$C|_E=-BP|_E$ が非零なので階数一の交換子の像は $U$ に含まれる。
+$PB=BP+C$ により $P(U)\subseteq U$ となる。
+
+次に $B$ が階数二の冪零行列なら，最小多項式の次数は三以上なので
+その Jordan 型は $(3,1,1)$ である。
+$U=\langle e_1,e_2\rangle$ で，もし $\operatorname{im}C=\langle e_1\rangle$ なら
+$\operatorname{im}B^2=\langle e_1\rangle$ により純粋な $a_0$ 方向が
+余核への射影で零となる。従って $B$ の可逆な多項式による共役で
+$C=e_2b^{\mathsf t}$ とできる。$[Z,B]=0$ であれば
+$b^{\mathsf t}Ze_2=0$ なので $Z=I,B$ により $b^{\mathsf t}|_U=0$ を得る。
+従って $P|_U$ は $B|_U$ と可換で，表示の形になる。
+最後に $e_1\in K$ で $Pe_1=pe_1$ なので，
+$\delta(e_1)=0$ を用いると $p(1-tp)(1-(t+1)p)e_1\in\operatorname{im}C$
+を得る。$e_1,e_2$ は独立なので積は零である。
+\end{proof}
