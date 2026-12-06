@@ -14502,3 +14502,56 @@ $W\cap U=0$ より $Dx\in L$ となる。
 従って純粋な $a_1$ 方向が微分の核に入り，剛性に反する。
 以上により $\operatorname{rank}C=2$、$\delta=0$ である。
 \end{proof}
+
+\begin{proposition}[係数階数二の核非不変枝における逆順積]
+\label{prop:cross-product-distinct-roots-rank-two-noninvariant}
+命題~\ref{prop:cross-product-distinct-roots-rank-two-product} の
+$\operatorname{rank}B=2$、$P(\ker B)\nsubseteq\ker B$ の場合を考える。
+$U=\operatorname{im}B$、$L=\operatorname{im}(BP)$、
+$C=[P,B]$、$D=B(I-sB)$、$Z=U\cap\ker P$ と置く。このとき
+\[
+ \operatorname{rank}(PB)=1,\qquad
+ P(U)\cap U=0,\qquad
+ \operatorname{im}C\cap U=L,\qquad D(Z)\subseteq L.
+\]
+$I-sB$ が可逆なら $\operatorname{rank}P=4$ である。さらに $D|_U$ が階数一なら $Z=\ker(D|_U)$ である。
+特に正則 $(u,w)$ 束の $s=0$ 正規化で $B|_U$ が特異なら
+$Z=U\cap\ker B$ であり，特異 $(u,w)$ 束で $B|_U$ が可逆なら
+$Z=\ker(I_U-sB|_U)$ である。
+\end{proposition}
+\begin{proof}
+前命題により $L=C(\ker B)\subseteq\operatorname{im}C$、
+$B(L)\nsubseteq L$、$\operatorname{rank}C=2$、$\delta=0$ である。
+$PB=BP+C$ より $P(U)\subseteq\operatorname{im}C$ である。
+もし $PB$ が階数二なら $P(U)=\operatorname{im}C$ であり，
+$L\subseteq P(U)$ となる。これと $BP(U)\subseteq L$ は $B(L)\subseteq L$
+を意味し，矛盾する。$PB$ が零でも $C$ が階数一になるので矛盾する。
+従って $\operatorname{rank}(PB)=1$ である。
+
+もし $P(U)\subseteq U$ なら
+$\operatorname{im}C=L+P(U)=U$ であり，純粋な $a_0$ 方向が余核で零になる。
+従って $P(U)\cap U=0$、$\operatorname{im}C\cap U=L$ である。
+$\ker P$ 上で圧縮接合は $-[Dx]$ なので
+$D(Z)\subseteq\operatorname{im}C\cap U=L$ となる。
+$D|_U$ が階数一ならその像は $B$ 不変な直線であり，
+$B$ 不変でない $L$ と交わらない。従って $D(Z)=0$ で，
+$\dim Z=1$ から $Z=\ker(D|_U)$ である。
+
+$I-sB$ が可逆なら $\ker D=E$、$\operatorname{im}D=U$ である。
+$BP|_E$ は階数一なので $\dim(K\cap E)=2$、$\dim K=4$ から $D(K)=U$ となる。
+$W=\operatorname{im}P$ と置くと，接合式より
+$U=D(K)\subseteq W+\operatorname{im}C=W+L$ である。
+もし $\operatorname{rank}P=3$ なら $\dim\ker P=2$ で，
+$D(\ker P)\subseteq L$ と $\ker D=E$ から $\ker P\cap E\ne0$ となる。
+一方 $W+U=W+L$ は高々四次元なので，共通核の非零ベクトルと
+その消滅汎関数が Schur 性に反する。
+従って $\operatorname{rank}P\ge4$ であり，
+$\operatorname{rank}P\le\dim E+\operatorname{rank}(BP)=4$ なので等号である。
+
+正則束の $s=0$ 正規化では $D=B$ である。
+$B|_U$ が特異なら，すでに冪零係数は排除されているため $B|_U$ の階数は一であり，
+$Z=U\cap\ker B$ となる。特異束で $B|_U$ が可逆なら，
+$I-sB$ の特異性から $I_U-sB|_U$ も特異である。
+もし $D|_U=0$ なら $B|_U=(1/s)I$ となり $L$ の非不変性に反する。
+従って $D|_U$ の階数は一であり，$Z=\ker(I_U-sB|_U)$ を得る。
+\end{proof}

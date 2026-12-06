@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.461。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.462。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.462 の命題 `prop:cross-product-distinct-roots-rank-two-noninvariant` は手計算で再現する。積像の非不変性と $P$ の核への接合制限から逆順積の階数と核を求め、共通自己準同型から $P$ の階数を制限する。
 
 v0.461 の命題 `prop:cross-product-distinct-roots-rank-two-product` は手計算で再現する。二つの純粋な拡大方向の始域と値域を比較し、積像の非不変性から交換子階数一を排除する。
 
