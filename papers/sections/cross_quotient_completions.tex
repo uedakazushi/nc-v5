@@ -14822,3 +14822,65 @@ Cayley--Hamilton の計算により，$W/M$ 上の $P$ の跡を $\tau$ とす�
 $(P^3-\tau P^2)(V)\subseteq M\subseteq J$ である。
 この非零の純粋な $b$ 方向は第一方向の剛性に反する。
 \end{proof}
+
+\begin{proposition}[特異束の係数階数三・積階数一における固有空間の制約]
+\label{prop:cross-product-distinct-roots-three-one-pencil-kernel}
+貼合せ型 $(vw,uw(w-u))$ の特異 $(u,w)$ 束の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=1$ とする。
+$A=I-sB$、$H=\ker A$、$K=\ker(BP)$、$W=\operatorname{im}P$ と置く。
+$\dim H$ は一または二であり，次が成り立つ。
+\begin{enumerate}
+\item $\dim H=1$ なら，$W\subseteq\operatorname{im}A$ と $H\subseteq\ker P$
+のちょうど一方が成り立つ。
+\item $\dim H=2$ なら，$P|_H$ は単射であり，
+$H\cap K$ は一次元，$P(H\cap K)\subseteq \ker B\cap\operatorname{im}[P,B]$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$E=\ker B$、$J=\operatorname{im}[P,B]$、$\lambda=1/s$ と置く。
+命題~\ref{prop:cross-product-distinct-roots-mixed} より $s\ne0$ である。
+命題~\ref{prop:cross-product-distinct-roots-three-one-image} と
+系~\ref{cor:cross-product-distinct-roots-three-one-excluded} により
+$P(K)=E$、$\dim W=3$、$P(E)\nsubseteq E$、$\dim J=2$、$\delta=0$ である。
+$A$ は $E$ 上で恒等写像なので $\ker(BA)=E\oplus H$ である。
+純粋な $a_1$ 方向の剛性より $BA\ne0$ であり，$\dim H\le 2$ となる。
+
+$w\in W\setminus E$ を選び，$P=P_0+w f$ と書く。
+ここで $P_0$ の像は $E$ に含まれ，線型形式 $f$ の核は $K$ であり，
+$P(E)\nsubseteq E$ なので $f|_E\ne0$ である。
+$\dim H=1$ とし，$H=\langle h\rangle$ と置く。
+$A+xP_0$ は $k(x)$ 上で階数四を保ち，像は $\operatorname{im}A$ のスカラー拡大である。
+実際，$P_0$ の像は $E\subseteq\operatorname{im}A$ に入り，$x=0$ で階数四である。
+その核は
+\[
+ h(x)=h-x(I_E+xP_0|_E)^{-1}P_0 h
+\]
+で生成される。従って $w\notin\operatorname{im}A$ なら，
+$A+xP=A+xP_0+xwf$ が特異であるためには $f(h(x))=0$ が必要である。
+実際，この和の核は，値域を $\operatorname{im}A$ で割ると $f$ の核に入るため，
+$A+xP_0$ の核との共通部分である。
+
+$x=0$ における展開から $f(h)=f(P_0h)=f(P_0^2h)=0$ を得る。
+従って $h\in K$、$y=Ph=P_0h\in E\cap K$ である。
+もし $y\ne0$ なら $E\cap K=\langle y\rangle$ であり，
+$f(P_0y)=0$ により $P$ はこの直線を保つ。
+さらに $[P,B]h=\lambda Ph$ なので $y\in J$ である。
+純粋な三つの $b$ 方向は $P:K\to E$ を経由し，
+$E/\langle y\rangle$ から $W/(W\cap J)$ への写像として評価される。
+その空間は高々二次元なので，三方向は従属し，第一方向の剛性に反する。
+よって $y=0$ であり，$H\subseteq\ker P$ である。
+一方 $W\subseteq\operatorname{im}A$ と $H\subseteq\ker P$ が同時に成り立つなら，
+$\operatorname{im}A$ を消す非零線型形式と $h$ の積は
+$P,B$ と可換な階数一写像となり，Schur 性に反する。
+
+$\dim H=2$ の場合，$B$ の固有値 $\lambda$ の左固有空間も二次元である。
+その線型形式は全て $E$ を消し，$\dim W/E=1$ なので $W$ を消す非零左固有形式が存在する。
+$H\cap\ker P$ が非零なら，この形式とその非零ベクトルの積が
+$P,B$ と可換な階数一写像となる。Schur 性により $P|_H$ は単射である。
+$h'\in H\cap K$ に対し $Ph'\in E$ かつ $[P,B]h'=\lambda Ph'$ なので
+$P(H\cap K)\subseteq E\cap J$ である。
+もし $H\subseteq K$ なら単射性から $P(H)=E\subseteq J$ となる。
+このとき純粋な $b$ 方向の一つである $P=P R^2+2tP^2R+t^2P^3$
+の $K\to V/J$ での評価が零となり，剛性に反する。
+従って $\dim(H\cap K)=1$ である。
+\end{proof}

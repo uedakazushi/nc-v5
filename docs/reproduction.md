@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.468。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.469。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.469 の命題 `prop:cross-product-distinct-roots-three-one-pencil-kernel` は手計算で再現する。$P$ を $\ker B$ に値を取る項と階数一項に分け、特異束の有理関数体上の核を求める。固有空間が二次元の場合は左右の固有ベクトルと Schur 性を使う。
 
 v0.468 の系 `cor:cross-product-distinct-roots-three-one-regular-excluded` は手計算で再現する。正則束で $B(\ker(BP))$ が $\operatorname{im}B$ に等しいことを使い、交換子像と二次元商を決めて純粋な $b$ 方向を消す。
 
