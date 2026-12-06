@@ -927,6 +927,66 @@ STAIRCASE_TOP_SIX = (*STAIRCASE_TOP_FIVE[:2], (1, 3, 6, 4, 3, 1))
 STAIRCASE_FINAL = (*STAIRCASE_TOP_FIVE[:2], (1, 3, 6, 5, 2, 1))
 
 
+RECTANGULAR_STAIRCASE_SHORT = ((0, 1, 2, 2, 3), (2, 2, 3, 3, 4), (1, 2, 5, 6, 3, 1))
+RECTANGULAR_STAIRCASE_FOUR = (*RECTANGULAR_STAIRCASE_SHORT[:2], (1, 3, 4, 6, 3, 1))
+
+
+def check_rectangular_staircase_two():
+    source, target, ranks = RECTANGULAR_STAIRCASE_SHORT
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases and RECTANGULAR_STAIRCASE_FOUR[2] in cases
+    n = s.Matrix(5, 5, s.symbols("n:25"))
+    t, a, h, b, d = n[:2, 2:4], n[2:4, 2:4], n[2:4, 4:], n[2:4, 1:2], n[4:, 2:4]
+    z = s.zeros
+    normal = dict(zip((n[i] for i in (0, 1, 5, 6, 24)), (1, 0, 0, 1, 1)))
+    expected = {
+        -2: ((3,), (3,), s.BlockMatrix([[z(1), d], [h, -a]]).as_explicit()),
+        -1: ((4, 3), (2, 3), s.BlockMatrix([
+            [-h*d+b*t[1:2, :], b*t[1:2, :], h],
+            [t[:1, :], t[:1, :], z(1)],
+            [z(2), a, h],
+        ]).as_explicit()),
+        0: ((0, 5), (3, 4), s.BlockMatrix([
+            [z(1), -t[1:2, :], t[1:2, :]],
+            [-b, a, z(2)],
+            [z(1), z(1, 2), t[:1, :]],
+            [z(1), z(1, 2), d],
+        ]).as_explicit()),
+    }
+    for degree, (pivot_rows, pivot_cols, residual) in expected.items():
+        block = blocks[degree]
+        rows = sorted({row for row, _ in block})
+        cols = sorted({col for _, col in block})
+        matrix = s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows]).xreplace(normal)
+        keep_rows = [i for i in range(matrix.rows) if i not in pivot_rows]
+        keep_cols = [i for i in range(matrix.cols) if i not in pivot_cols]
+        assert residual == matrix.extract(keep_rows, keep_cols) - (
+            matrix.extract(keep_rows, pivot_cols) * matrix.extract(pivot_rows, pivot_cols).inv()
+            * matrix.extract(pivot_rows, keep_cols)
+        )
+    u, v, w = s.symbols("u v w")
+    pencil = s.BlockMatrix([
+        [s.Matrix([[v, 0], [0, u]]), w*t, z(2, 1)],
+        [z(2, 1).row_join(v*b), u*a, w*h],
+        [z(1, 2), v*d, s.Matrix([[u]])],
+    ]).as_explicit()
+    assert s.expand(pencil.det(method="domain-ge") - v*(u**2*a-v*w*(h*d+b*t[1:2, :])).det()) == 0
+
+    a, b, c, d, g, h = s.symbols("a b c d g h")
+    fixed = (
+        ((0, c, 0, 1), (0, h), (0, 0), 46),
+        ((a, c, 0, 1), (0, 0), (0, 0), 46),
+        ((a, 0, 0, 1), (0, 0), (1, 0), 46),
+        ((0, c, 0, 1), (0, 0), (d, g), 47),
+    )
+    u = s.SparseMatrix(5, 5, {(1, 1): 1, (3, 2): 1, (4, 4): 1})
+    for top, hcol, drow, rank in fixed:
+        v = s.SparseMatrix(5, 5, {(0, 0): 1, (2, 1): 1, (4, 2): drow[0], (4, 3): drow[1]})
+        w = s.SparseMatrix(5, 5, {**dict(zip(product((0, 1), (2, 3)), top)), (2, 4): hcol[0], (3, 4): hcol[1]})
+        assert net_schur_rank((u, v, w)) == rank
+    print("rectangular staircase: compressed blocks, determinant and Schur rank bounds verified")
+
+
 def check_staircase_final():
     source, target, ranks = STAIRCASE_FINAL
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1306,7 +1366,8 @@ def census():
             if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
-                                          TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL):
+                                          TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
+                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1340,6 +1401,7 @@ if __name__ == "__main__":
     check_one_middle_final()
     check_staircase_independent_top()
     check_staircase_final()
+    check_rectangular_staircase_two()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -1351,8 +1413,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 34, "remaining second rigidity deferred": 20,
-        "geometric exclusion": 25,
-        "remaining layouts": 19, "remaining rank distributions": 34,
+        "remaining first rigidity deferred": 32, "remaining second rigidity deferred": 18,
+        "geometric exclusion": 27,
+        "remaining layouts": 19, "remaining rank distributions": 32,
     }, counts
     print(dict(counts), flush=True)
