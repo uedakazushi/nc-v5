@@ -15,7 +15,7 @@ from check_cross_vw_u_square_w_ideals import block_minors
 from check_cross_vw_u_w_square_rank_strata import graded_endomorphism_equations
 
 
-def schur_obstruction(layout, weights, substitutions, ideal):
+def schur_obstruction(layout, weights, substitutions, ideal, *, max_rank=6):
     source, target = layout
     arrows = tuple(
         s.Matrix(5, 5, lambda i, j: (
@@ -32,7 +32,7 @@ def schur_obstruction(layout, weights, substitutions, ideal):
         *layout, arrows[zero], weight_only=1, arrows=remaining_arrows,
     )
     for required, rows in equations:
-        if required > 6:
+        if required > max_rank:
             continue
         entries = {
             (i, j): value.as_expr()

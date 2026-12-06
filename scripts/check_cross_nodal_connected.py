@@ -136,7 +136,7 @@ def compressed_derivative_obstruction(case, profile, substitutions, ideal):
 
 
 def pencil_open_possible(case, layout, weights, profile, substitutions, *, degree, max_terms=2, base=None,
-                        compressed_derivatives=False):
+                        compressed_derivatives=False, schur_max_rank=6):
     if base is None:
         base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=max_terms)
 
@@ -159,7 +159,9 @@ def pencil_open_possible(case, layout, weights, profile, substitutions, *, degre
             case, profile, substitutions, localized,
         ) is not None:
             continue
-        if schur_obstruction(layout, weights, substitutions, localized) is None:
+        if schur_obstruction(
+            layout, weights, substitutions, localized, max_rank=schur_max_rank,
+        ) is None:
             return True
     return False
 
@@ -237,6 +239,14 @@ SPLIT_QUARTIC_RANK_CHART = (
 )
 
 
+SPLIT_QUARTIC_DERIVATIVE_CHARTS = {
+    (((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (1, 5, 7, 4, 1), (1, 1)),
+    (((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (1, 5, 7, 4, 1), (1, 2)),
+    (((0, 0, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 6, 5, 2), (1, 2)),
+    (((0, 0, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 7, 4, 2), (1, 2)),
+}
+
+
 SPLIT_QUARTIC_SIX_TERM_CHART = (
     ((0, 0, 1, 2, 2), (0, 1, 2, 3, 3)), (2, 4, 6, 3, 3, 0), (1, 1, 1),
 )
@@ -250,6 +260,14 @@ SPLIT_QUARTIC_CHARTS = {
     (((0, 1, 1, 2, 3), (1, 1, 2, 3, 4)), (1, 2, 5, 5, 4, 1), (2, 1, 1)),
     (((0, 1, 1, 2, 3), (1, 1, 2, 3, 4)), (1, 3, 4, 4, 5, 1), (2, 1, 1)),
 }
+
+
+FIRST_CUBIC_LOWEST_DERIVATIVE_PROFILE = (
+    ((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 4, 6, 6, 2),
+)
+FIRST_CUBIC_SCHUR_CHART = (
+    ((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 3, 7, 7, 1), (1, 1),
+)
 
 
 FIRST_CUBIC_DERIVATIVE_PROFILE = (
@@ -420,8 +438,14 @@ def check(*, degrees=None, model_names=None, localized=False):
     }
     first_derivative_charts = {(*FIRST_CUBIC_DERIVATIVE_PROFILE, ranks) for ranks in ((1, 1), (1, 2))}
     derivative_charts = {
-        "double root": first_derivative_charts,
-        "three roots": first_derivative_charts,
+        "double root": first_derivative_charts | {
+            (*FIRST_CUBIC_LOWEST_DERIVATIVE_PROFILE, (1, 1)), FIRST_CUBIC_SCHUR_CHART,
+        },
+        "three roots": first_derivative_charts | {
+            (*FIRST_CUBIC_LOWEST_DERIVATIVE_PROFILE, (1, 1)),
+            (*FIRST_CUBIC_LOWEST_DERIVATIVE_PROFILE, (1, 2)),
+            FIRST_CUBIC_SCHUR_CHART,
+        },
         "split quadratic": SPLIT_CUBIC_DERIVATIVE_CHARTS,
     }
     weight_two_exclusions = {OTHER, *((SOURCE, TARGET, 2, profile) for profile in PROFILES)}
@@ -509,12 +533,22 @@ def check(*, degrees=None, model_names=None, localized=False):
                 if opened is None or not pencil_open_possible(
                     case, layout, weights, profile, substitutions, degree=3, base=opened,
                     compressed_derivatives=True,
+                    schur_max_rank=7 if (layout, profile, ranks) == FIRST_CUBIC_SCHUR_CHART else 6,
                 ):
                     continue
             if degree in (4, 5) and not pencil_open_possible(
                 case, layout, weights, profile, substitutions, degree=degree,
             ):
                 continue
+            if degree == 4 and name == "split quadratic" and (
+                layout, profile, ranks
+            ) in SPLIT_QUARTIC_DERIVATIVE_CHARTS:
+                opened = square_schur_open(layout, weights, substitutions, ideal)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=4, base=opened,
+                    compressed_derivatives=True,
+                ):
+                    continue
             if degree == 4 and name != "split quadratic" and (
                 layout, profile, ranks
             ) == FIRST_QUARTIC_SCHUR_CHART:
@@ -649,9 +683,9 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (8, 20, 28), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (8, 20, 28), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (7, 17, 25), 4: (12, 26, 31), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (10, 18, 21), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (10, 18, 21), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (7, 17, 25), 4: (11, 23, 27), 5: (0, 0, 0)},
 }
 
 
