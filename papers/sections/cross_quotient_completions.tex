@@ -14600,3 +14600,50 @@ $\ker A=Z$ と $\dim W_1=2$ により $A|_{W_1}$ は階数一の冪零行列で�
 これらは純粋な $a_0,a_1$ 方向の評価なので，
 第一方向の剛性に反する。
 \end{proof}
+
+\begin{proposition}[係数階数三・積階数一における像の制約]
+\label{prop:cross-product-distinct-roots-three-one-image}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=1$ とする。
+$E=\ker B$、$U=\operatorname{im}B$、$L=\operatorname{im}(BP)$ と置く。
+このとき $\operatorname{rank}P=3$、$P(\ker(BP))=E$ であり，$P$ は $E$ を保たない。
+さらに $\operatorname{rank}[P,B]=1$ なら
+\[
+ P(U)=L,\qquad \ker P\subseteq U,\qquad B(L)\subseteq L,
+ \qquad \dim(E\cap U)\le1 .
+\]
+加えて $I-sB$ が可逆であれば $\dim(E\cap U)=1$ である。
+従って零固有値部分が $(2,2)$ の場合と，$s=0$ で零固有値が半単純な場合には，
+交換子の階数は二であり，圧縮接合写像は零である。
+\end{proposition}
+\begin{proof}
+$\dim E=2$ と $\operatorname{rank}(BP)=1$ より
+$\operatorname{rank}P\le3$ であり，前の下限から等号を得る。
+$K=\ker(BP)$ と置くと $P(K)=E$ である。
+もし $P$ が $E$ を保てば，三つの純粋な $b$ 方向は
+$P:K\to E$ を経由し，$P|_E$ を消す高々二次の多項式により従属する。
+よって第一方向の剛性から $P(E)\nsubseteq E$ である。
+
+$C=[P,B]$ が階数一なら $C(E)=-BP(E)$ は非零なので
+$\operatorname{im}C=L$ である。
+従って $PB=BP+C$ より $P(U)\subseteq L$ であり，
+$\dim U=3$、$\dim\ker P=2$ により $P(U)=L$、$\ker P\subseteq U$ となる。
+$BP(U)\subseteq L$ によって $B(L)\subseteq L$ も得る。
+
+もし $\dim(E\cap U)=2$ なら $E\subseteq U$ であり，
+$\ker P\subseteq U$ と $\dim\ker P=2$ により $E\cap\ker P$ は非零となる。
+一方 $P(K)=E$ なので，$W=\operatorname{im}P$ と置くと $E\subseteq W\cap U$ であり，
+$\dim(W+U)\le4$ である。
+共通核の非零ベクトルと $W+U$ の非零消滅汎関数の積は
+非 scalar な共通自己準同型となり，Schur 性に反する。
+
+最後に $I-sB$ が可逆とする。
+$BP|_E$ は階数一なので $\dim(K\cap E)=1$ であり，
+$\dim K=4$ から $B(I-sB)(K)=U$ である。
+圧縮接合を $V/W$ に射影すると，$\operatorname{im}C=L\subseteq W$ であるから
+その像の次元は $\dim U-\dim(U\cap W)$ となる。
+$\operatorname{rank}\delta=1$ により $\dim(U\cap W)\ge2$ である。
+もし $E\cap U=0$ なら $E\subseteq W$ と $P(U)=L$ から $W=E\oplus L$ となり，
+$\dim(U\cap W)=1$ となって矛盾する。
+従って $\dim(E\cap U)=1$ である。最後の主張は接合階数式から従う。
+\end{proof}
