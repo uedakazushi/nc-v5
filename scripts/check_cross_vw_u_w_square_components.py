@@ -7,7 +7,7 @@ import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
 from check_cross_vw_u_w_square_rank_strata import (
-    MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
+    NON_SCHUR_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
 
@@ -30,7 +30,6 @@ def chart(profile):
     blocks = [{key: value for key, f in block.items() if (value := f.xreplace(normalization))}
               for block in blocks.values()]
     variables = sorted(arrows[0].free_symbols | arrows[1].free_symbols, key=str)
-    assert len(variables) == 16
     ring, identity = normal_forms(groebner([], variables))
     compressed = [remove_constant_pivots(block, rank, ring) for block, rank in zip(blocks, ranks)]
     equations = {
@@ -314,6 +313,54 @@ def check_fixed_quartic_tail():
     print("fixed quartic tail: generic second differential rank 22, below the required 26")
 
 
+def check_non_schur_quartic():
+    profile = NON_SCHUR_QUARTIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    X, Y = U[:2, :2], V[:2, :2]
+    A, B, C, D = X[0, :], X[1, :], Y[0, :], Y[1, :]
+    x, y, a, b, c, d = U[2, 2], V[2, 2], U[3, 3], V[3, 3], U[4, 3], V[4, 3]
+    assert W.todok() == {(0, 2): 1, (2, 3): 1, (3, 4): 1}
+
+    def pair(P, Q):
+        return s.Matrix.vstack(P, Q).det()
+
+    delta = X.det()
+    necessary = [c*(x*d-c*y), c*(x*b-a*y), a*d*(y-x)+c*y*(a-b),
+                 y*delta**2, (x-y)*pair(B, D)]
+    for t in (b, d):
+        necessary.extend([y*t*pair(B, D),
+                          x*t*(y*delta-x*pair(C, B)),
+                          x*t*(y*pair(A, D)-x*Y.det())])
+    assert {s.expand(g) for g in necessary} <= equations | {-g for g in equations}
+    u, v, w = s.symbols("u v w")
+    assert s.expand((u*U+v*V+w*W).det(method="domain-ge") +
+                    w*(x*u+y*v)*(c*u+d*v)*(u*X+v*Y).det()) == 0
+
+    ell, h = s.symbols("ell h")
+    def assign(row, values):
+        return dict(zip(row, values))
+
+    zero_b = assign(B, s.zeros(1, 2))
+    rank_one_bd = assign(B, ell*D)
+    linked_c = assign(C, y/x*A+ell*D)
+    cases = (
+        ({y: 0, b: 0, d: 0, **rank_one_bd}, (2, 5, 5, 8, 3, 3)),
+        ({y: 0, c: 0, a: 0, **rank_one_bd, **assign(C, h*D)}, (2, 5, 5, 8, 3, 3)),
+        ({x: 0, c: 0, a: 0, **zero_b}, (2, 4, 5, 8, 3, 3)),
+        ({x: 0, c: 0, a: 0, **assign(A, ell*B), **assign(D, h*B)}, (2, 4, 4, 8, 3, 3)),
+        ({**zero_b, **linked_c, b: a*y/x, d: c*y/x}, (2, 4, 4, 8, 3, 3)),
+        ({**zero_b, **linked_c, c: 0, a: 0}, (2, 4, 5, 8, 3, 3)),
+        ({**zero_b, **assign(C, A+ell*D), c: 0, y: x}, (2, 4, 5, 9, 3, 3)),
+    )
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert tuple(required for required, _ in endomorphisms) == (2, 5, 5, 10, 3, 3)
+    for substitutions, expected in cases:
+        actual = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(substitutions)).rank()
+                       for _, rows in endomorphisms)
+        assert actual == expected
+    print("quartic layout: all seven cases fail the Schur rank condition")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -321,3 +368,4 @@ if __name__ == "__main__":
     check_free_linear_factor()
     check_singular_quartic_tails()
     check_fixed_quartic_tail()
+    check_non_schur_quartic()
