@@ -16130,3 +16130,48 @@ $U=(A_M-\mu I)/\beta$、$Ah_0=\mu h_0+k\beta b+n$ を保てば，
 以上で係数階数三を全排除した。階数二では
 命題~\ref{prop:cross-product-distinct-roots-rank-two-product} により積階数一である。
 \end{proof}
+
+\begin{corollary}[係数階数二の核非不変枝における階数一変形]
+\label{cor:cross-product-distinct-roots-rank-two-noninvariant-regular-excluded}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で $\operatorname{rank}B=2$ とし，
+$P(\ker B)\nsubseteq\ker B$ とする。
+このとき $(u,w)$ 束は特異であり，
+$\operatorname{im}(BP)\subseteq \operatorname{im}P+\ker(BP)$ である。
+特に $\operatorname{rank}P=4$ なら $\operatorname{im}P\ne\ker(BP)$ となる。
+\end{corollary}
+\begin{proof}
+$W=\operatorname{im}P$、$U=\operatorname{im}B$、$K=\ker(BP)$、
+$L=\operatorname{im}(BP)$、$M=P(U)$、$J=\operatorname{im}[P,B]$ と置く。
+命題~\ref{prop:cross-product-distinct-roots-rank-two-product} と
+命題~\ref{prop:cross-product-distinct-roots-rank-two-noninvariant} により
+$\dim L=\dim M=1$、$J=L\oplus M$、$\delta=0$ であり，$L$ は $B$ 不変でない。
+$B(W)=L$ だから $L\cap W=0$ である。
+$a\in L\setminus\{0\}$ を取る。
+
+$s=0$ の場合は $W$ を消し $\eta(a)=1$ を満たす線型形式 $\eta$ を取る。
+また $s$ が任意で $a\notin W+K$ なら，$W+K$ を消し $\eta(a)=1$ を満たす
+線型形式 $\eta$ を取る。いずれも
+\[
+ B_\epsilon=B+\epsilon a\eta,\qquad
+ Q_\epsilon=I-tP-sB_\epsilon
+\]
+と置く。$\eta P=0$ なので $B_\epsilon P=BP$ であり，$K$ は固定される。
+また $Pa\in M$ なので $[P,B_\epsilon]-[P,B]=\epsilon(Pa)\eta$ の像は $M$ に含まれる。
+従って $\epsilon=0$ の近傍では交換子の階数は二，像は $J$ のままである。
+$B_\epsilon$ の像も $U$ に含まれ，階数二が保たれる。
+
+$s=0$ なら $B_\epsilon-B$ の像が $L\subset J$ に含まれるため，
+圧縮接合は変わらない。$s$ が任意で $\eta(K)=0$ なら
+\[
+ \bigl(B_\epsilon(I-sB_\epsilon)-B(I-sB)\bigr)|_K
+ =-s\epsilon\,a(\eta B)|_K
+\]
+であり，やはり圧縮接合は零に保たれる。
+従ってどちらの場合も接合階数十八を保つ変形となる。
+正規化点を固定した基底変換は $B$ の跡を保つが，
+$\operatorname{tr}(B_\epsilon)=\operatorname{tr}(B)+\epsilon$ なので剛性に反する。
+正則束は $s=0$ に正規化できるため排除され，
+特異束では $L\subseteq W+K$ が必要である。
+最後に $\operatorname{rank}P=4$ なら $W,K$ はともに四次元であり，
+$W=K$ は $L\cap W=0$ と両立しない。
+\end{proof}
