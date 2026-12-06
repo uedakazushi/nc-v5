@@ -14207,3 +14207,56 @@ $\operatorname{im}C=\langle e_2,Pe_1\rangle$ と $W\cap\langle e_1,e_2\rangle=\l
 $\operatorname{im}C=\langle e_1,e_2\rangle=\operatorname{im}B^2$ となり，
 純粋な $a_0$ 方向が微分の核に入る。これも剛性に反する。
 \end{proof}
+
+\begin{proposition}[冪零型 $(3,1,1)$ の交換子階数一の制約]
+\label{prop:cross-product-distinct-roots-nilpotent-three-one}
+貼合せ型 $(vw,uw(w-u))$ において $B$ が冪零型 $(3,1,1)$ で
+交換子階数一の場合，$s=0$ の正規化で $B^2P=0$ である。
+また $H=\ker B^2$ に対して $P|_H$ は可逆であり，
+三次鎖の底の基底ベクトル $e_1$ 上では $Pe_1=p e_1$、
+$p\ne0$、$(1-tp)(1-(t+1)p)=0$ である。
+\end{proposition}
+\begin{proof}
+冪零性により $s=0$ を選べる。
+この正規化変更では $F=(I-sB)^{-1}$ に対して係数は $(FP,FB)$ となり，
+$[FP,FB]=F^2[P,B]F$ なので交換子の階数を保つ。
+三次鎖を $e_1,e_2,e_3$ とし，二本の一次鎖が張る空間を $J$ と書く。
+$C=[P,B]$、$E=\ker B$、$K=\ker(BP)$、$L=\operatorname{im}B$ と置く。
+積の階数は一で，圧縮接合写像 $\delta$ の階数も一である。
+
+まず $B^2P\ne0$ と仮定する。$B$ と可換な基底変換で
+$BP=e_2q$ と書け，$P$ の第二行は零である。
+$C=PB-e_2q$ の行空間は $PB$ の行空間と $\langle q\rangle$ の和である。
+もし $PB\ne0$ なら，その行空間は $\langle e_2^{\mathsf t},e_3^{\mathsf t}\rangle$ 内で
+$q$ が張る直線に等しい。$q(e_2)=0$ なら $q$ は $e_3^{\mathsf t}$ に比例し，
+$B^2|_K=0$ となって剛性に反する。
+一方 $q(e_2)\ne0$ なら，$q(e_1)=0$ と合わせて，
+$C e_2=Pe_1-q(e_2)e_2$ および $C e_3=Pe_2-q(e_3)e_2$ の
+第二・第三成分により両者は独立であり，階数一に反する。
+従って $PB=0$、$P|_L=0$、$\operatorname{im}C=\langle e_2\rangle$ である。
+このとき $\delta(e_2)=-[e_1]$ なので，
+一次元の $\operatorname{im}\delta$ は $[e_1]$ により張られる。
+従って純粋な $a_0$ 方向 $-B^2R$ は微分の余核において零となり，
+剛性に反する。よって $B^2P=0$ である。
+
+次に $BP=e_1q$ と書く。この場合 $\operatorname{im}P\subseteq H$ である。
+$C=ab^{\mathsf t}$ と書くと $C$ の第三行は零なので $a_3=0$ であり，
+純粋な $a_0$ 方向の剛性により $a$ は $e_1$ に比例しない。
+もし $a_2\ne0$ なら，$C$ の第二行の $J$ 成分は零なので
+$b^{\mathsf t}|_J=0$ であり，巡回跡 $b^{\mathsf t}Ba=0$ より $b^{\mathsf t}e_1=0$ である。
+もし $a_2=0$ なら $a_J\ne0$ であり，
+$J$ の自己準同型と $J\to\langle e_1\rangle$ の写像を巡回跡条件に使って
+同じ結論を得る。従って $C$ は $E$ を消し，$P$ は $E$ を保つ。
+$e_3^{\mathsf t}$ が両係数の像を消すので Schur 性から $P|_E$ は可逆である。
+ここで $q$ は $E$ を消し，純粋な $a_0$ 方向の剛性により
+$e_3^{\mathsf t}$ に比例しない。従って $p=q(e_2)\ne0$ である。
+$H/E$ 上の $P$ は $p$ 倍なので $P|_H$ は可逆となる。
+
+最後に $Ce_3$ の第二成分は $p$ であり，
+$Ce_2=Pe_1-p e_1$ は $E$ に入る。
+$C$ が階数一なので $Ce_2=0$，従って $Pe_1=p e_1$ である。
+$e_1\in K$ での接合写像の値は
+$p(1-tp)(1-(t+1)p)[e_1]$ である。
+$[e_1]$ は $\operatorname{im}\delta$ に属せば純粋な $a_0$ 方向が微分で零になるので，
+この値は零でなければならない。これで主張を得る。
+\end{proof}
