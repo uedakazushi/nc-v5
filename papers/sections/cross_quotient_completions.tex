@@ -16373,3 +16373,85 @@ $-\beta(\rho-\beta)^{-1}c_0-c_0$ に取れば，この等式は保たれる。
 接合階数十八を保ったまま $P$ の跡を動かせる。
 これも第二方向の剛性に反する。
 \end{proof}
+
+\begin{proposition}[係数階数二の核非不変枝における零側と巡回空間]
+\label{prop:cross-product-distinct-roots-rank-two-noninvariant-primary}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で $\operatorname{rank}B=2$ とし，
+$P(\ker B)\nsubseteq\ker B$ とする。
+$E=\ker B$、$U=\operatorname{im}B$、$K=\ker(BP)$ と置く。
+このとき $B$ の零側の Jordan 型は $(2,1,1)$ であり，
+$P(U)$ が $P$ の作用で生成する部分空間は $E\cap K$ に含まれる。
+特に $\operatorname{rank}P=3$ の場合，$P(U)$ は $P$ 不変直線である。
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:cross-product-distinct-roots-rank-two-noninvariant} と
+系~\ref{cor:cross-product-distinct-roots-rank-two-noninvariant-regular-excluded} により
+$(u,w)$ 束は特異である。
+$L=\operatorname{im}(BP)$、$M=P(U)$ と置くと，
+交換子像は $J=L\oplus M$ であり，$L$ は $B$ 不変でない。
+$\mu=1/s$ の固有ベクトル $h\in U$ を取り，$a\in L\setminus\{0\}$ を選ぶ。
+
+まず $B|_U$ が可逆とする。$w=(B|_U)^{-1}a$ と置くと
+$V=E\oplus\langle w,h\rangle$ で，
+$a=\lambda w+\zeta h$ と書ける。ただし $\lambda\ne0$ である。
+$P(V)\subseteq E+\langle w\rangle$，また
+命題~\ref{prop:cross-product-distinct-roots-rank-two-noninvariant} により $Ph=0$ である。
+一方 $B|_U$ が特異なら，$U$ 上の固有値は $0,\mu$ であり，
+$w$ を $Bw=a$ となるように取ると，再び $V=E\oplus\langle w,h\rangle$、
+$P(V)\subseteq E+\langle w\rangle$ である。
+この場合は $a=c+\zeta h$、$c\in E$、$c,\zeta\ne0$ である。
+必要なら $h$ をスカラー倍して $\zeta=1$ とする。
+
+両場合で，$B$, $s$ を次のように変える。
+$E$ 上で $B'$ は零，$B'w=a$、$B'h=\mu' h$ と置き，$s'=1/\mu'$ とする。
+$P$ は固定し $Q'=I-tP-s'B'$ とする。
+積 $B'P$ は固定され，交換子の変化は $P h$ の直線に値を取るので
+交換子像は $J$ のままである。
+また $B'(I-s'B')w$ の $J$ を法とした値は $-\zeta h$ で一定であり，
+$E$ と $\langle h\rangle$ 上では零である。
+従って圧縮接合は保たれ，接合階数は十八のままである。
+元の混合点で正規化し直すには
+左から $(I+(s-s')B')^{-1}$ を掛ける。
+可逆な $B|_U$ の場合，正規化後の非零固有値は
+$\mu$ および $\lambda/(1+(s-s')\lambda)$ であり，
+後者が一次で動くため第二方向の剛性に反する。
+従って $B|_U$ は特異で，零側の型は $(2,1,1)$ である。
+
+この場合 $a=c+h$ とし，$r=\mu/\mu'$ と書く。
+上の左正規化に続けて $h$ のみを $r h$ に替える同時共役を行うと，
+$B$ が元に戻る。$w,h$ 成分を取る線型形式をそれぞれ $\omega,\eta$ とし，
+$\varphi=\omega P$ と置く。$r=1+\epsilon$ における $P$ の一次変化は
+\[
+ \dot P=s\,a\varphi+(Ph)\eta .
+\]
+実際，左正規化は $w$ を $w-(s-s')(c+r h)$ に送り，
+基底変換は $P$ の $h$ 列に $r$ を掛け，出力の $h$ 成分を $r$ で割る。
+ここで $\ker\varphi=K$ である。
+
+非零固有直線への $B$ の固有射影は $\Pi=h\ell$、
+$\ell=\eta+s\omega$ である。
+従って $\operatorname{tr}\dot P=s\varphi(a)$、
+$\operatorname{tr}(\Pi\dot P)=2s\varphi(h)$ である。
+$B$ を固定する同時共役は $P$ の跡と $\Pi P$ の跡を保つので，
+第二方向の剛性により $\varphi(a)=\varphi(h)=0$ となる。
+$U=\langle a,h\rangle$ だから $M=P(U)\subseteq E$ であり，$U\subseteq K$ である。
+
+$M=\langle m_0\rangle$、$Pa=\alpha m_0$、$Ph=\beta m_0$ と書く。
+もし $\varphi(P^j m_0)\ne0$ となる $j\ge0$ があれば，$j$ を最小に取る。
+$\operatorname{tr}(P^{j+2})$ の微分は
+$(j+2)s\alpha\varphi(P^j m_0)$ である。ここで $\eta P=0$ を用いた。
+一方 $\operatorname{tr}(\Pi P^{j+2})=\ell P^{j+2}h$ の微分は
+$2s\beta\varphi(P^j m_0)$ である。
+実際積の微分のうち，$s\,a\varphi$ を左端に挿入した項と
+$(Ph)\eta$ を右端に挿入した項が同じ値を与え，
+他の項は $\eta P=0$ と $j$ の最小性により消える。
+$\alpha,\beta$ の少なくとも一方が非零なので，いずれかの不変量が一次で変化し矛盾する。
+従って全ての $P^j m_0$ は $K$ に入り，
+$M\subset E$ と $P(K)\subset E$ によって $E\cap K$ に含まれる。
+
+最後に $\operatorname{rank}P=3$ なら $\dim P(K)=2$ である。
+$M\subseteq P(K)$ を起点とする巡回部分空間は $K$ に含まれるので $P(K)$ にも含まれる。
+もし二次元なら $P(K)$ 全体が $P$ 不変となり，
+純粋な三つの $b$ 方向が従属して剛性に反する。
+従ってこのとき $M$ 自身が $P$ 不変直線である。
+\end{proof}
