@@ -112,6 +112,8 @@ QUARTIC_TWO_LINEAR_HEAD_COMPANION_PROFILE = (*QUARTIC_TWO_LINEAR_HEAD_PROFILE[:3
 QUARTIC_TWO_LINEAR_HEAD_THIRD_ONE_FIXED_PROFILE = (*QUARTIC_TWO_LINEAR_HEAD_COMPANION_PROFILE[:2], (1, 2), (3, 7, 5, 3, 0))
 QUARTIC_TWO_LINEAR_HEAD_THIRD_ONE_FINAL_PROFILE = (*QUARTIC_TWO_LINEAR_HEAD_THIRD_ONE_FIXED_PROFILE[:3], (2, 7, 5, 3, 1))
 QUARTIC_TWO_LINEAR_HEAD_SECOND_TWO_PROFILE = (*QUARTIC_TWO_LINEAR_HEAD_THIRD_ONE_FINAL_PROFILE[:3], (2, 6, 6, 3, 1))
+QUARTIC_TWO_LINEAR_HEAD_FINAL_A_PROFILE = (*QUARTIC_TWO_LINEAR_HEAD_SECOND_TWO_PROFILE[:3], (2, 7, 6, 2, 1))
+QUARTIC_TWO_LINEAR_HEAD_FINAL_B_PROFILE = (*QUARTIC_TWO_LINEAR_HEAD_SECOND_TWO_PROFILE[:3], (2, 7, 6, 3, 0))
 
 
 def extension_positions(source, target, degrees, arrows):
@@ -1605,6 +1607,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             QUARTIC_DOUBLE_PENCIL_ONE_ONE_FOURTH_THREE_PROFILE, QUARTIC_DOUBLE_PENCIL_ONE_ONE_THIRD_FOUR_PROFILE, QUARTIC_DOUBLE_PENCIL_ONE_ONE_FINAL_PROFILE,
                             QUARTIC_TWO_LINEAR_HEAD_PROFILE, QUARTIC_TWO_LINEAR_HEAD_COMPANION_PROFILE,
                             QUARTIC_TWO_LINEAR_HEAD_THIRD_ONE_FIXED_PROFILE, QUARTIC_TWO_LINEAR_HEAD_THIRD_ONE_FINAL_PROFILE, QUARTIC_TWO_LINEAR_HEAD_SECOND_TWO_PROFILE,
+                            QUARTIC_TWO_LINEAR_HEAD_FINAL_A_PROFILE, QUARTIC_TWO_LINEAR_HEAD_FINAL_B_PROFILE,
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1725,7 +1728,7 @@ def main():
             "Laurent joint support": 8,
             "Schur localized incidence": 4,
             "a1 open condition": 8,
-            "both deferred": 19,
+            "both deferred": 18,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1739,7 +1742,7 @@ def main():
             "factor localization extension support": 6,
             "factor localization first rigidity": 2,
             "first direction open conditions": 10,
-            "geometric component exclusion": 50,
+            "geometric component exclusion": 52,
             "graded Schur support blocks": 4,
             "incidence support": 85,
             "joint differential open conditions": 3,
@@ -1751,9 +1754,9 @@ def main():
             "lower rank": 2,
             "reduced extension support": 15,
             "second pairings": 1,
-            "second pairings deferred": 2,
+            "second pairings deferred": 1,
             "second support": 14,
-        }, {1: 1, 2: 2, 3: 3}, 3, 68, 0, {}),
+        }, {1: 1, 2: 2, 3: 2}, 2, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,

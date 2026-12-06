@@ -4672,6 +4672,27 @@ def check_quartic_two_linear_head_second_two():
     print("quartic two linear head second two: three fixed branches are non-Schur")
 
 
+def check_quartic_two_linear_head_final_two():
+    x, y = (0, 1, 2, 2, 2), (1, 2, 2, 3, 3)
+    t = s.Symbol("t")
+    for profile in ((2, 7, 6, 2, 1), (2, 7, 6, 3, 0)):
+        _, compressed, (U, V, _), _, _, _ = chart((x, y, (1, 2), profile))
+        a, b = U[0, 0], V[0, 0]
+        p, q, r, z = U[1, 1], V[1, 1], U[2, 1], V[2, 1]
+        E, F = U[3:, 2:], V[3:, 2:]
+        second, third = [dense(block) for block, _ in compressed[1:3]]
+        q_vector = s.Matrix([q, z])
+        proportional = {p: t*q, r: t*z}
+        assert second[:2, 2].xreplace(proportional).applyfunc(s.expand) == (
+            (E[:, :2]-t*F[:, :2])*q_vector
+        ).applyfunc(s.expand)
+        lower = third[2:, :2].xreplace(proportional)
+        top = s.Matrix([[a-b*t, t-1]])
+        residual = top[0, 0]*lower[:, 1]-top[0, 1]*lower[:, 0]
+        assert (residual+t*(a-b*t)*F[:, :2]*q_vector).applyfunc(s.expand) == s.zeros(2, 1)
+    print("quartic head final two: proportional coefficient and quotient equations verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4761,3 +4782,4 @@ if __name__ == "__main__":
     check_quartic_two_linear_head_third_one_fixed()
     check_quartic_two_linear_head_third_one_final()
     check_quartic_two_linear_head_second_two()
+    check_quartic_two_linear_head_final_two()
