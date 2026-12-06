@@ -4976,6 +4976,30 @@ def check_quartic_final_layout_common_kernel():
     print("quartic final layout: common kernel and rank-three normalization formulas verified")
 
 
+def check_quartic_final_layout_second_two():
+    x, y = (0, 0, 1, 1, 1), (1, 1, 1, 2, 2)
+    h = s.Symbol("h")
+    zero, identity, nilpotent = s.zeros(2), s.eye(2), s.Matrix([[0, 1], [0, 0]])
+    first, second = s.diag(1, 0), s.diag(0, 1)
+    for profile, C, D, M, N, expected in (
+        ((2, 8, 6, 2), zero, identity, zero, identity, 17),
+        ((2, 8, 6, 2), nilpotent, identity, zero, identity, 23),
+        ((2, 8, 6, 2), first, second, first, second, 20),
+        ((2, 8, 7, 1), zero, identity, first, second, 20),
+        ((2, 8, 7, 1), nilpotent, identity, first, s.Matrix([[0, h], [0, 1]]), 22),
+    ):
+        _, _, (U, V, _), W, _, _ = chart((x, y, (3,), profile))
+        normal = {
+            **dict(zip(U[3:, 2:], C.row_join(s.zeros(2, 1)))),
+            **dict(zip(V[3:, 2:], D.row_join(s.zeros(2, 1)))),
+            **dict(zip(U[:2, :2], M)), **dict(zip(V[:2, :2], N)),
+        }
+        if profile[-1] == 1:
+            normal[V[2, 0]] = 0
+        assert second_differential_rank([matrix.xreplace(normal) for matrix in (U, V, W)]) == expected
+    print("quartic final layout second two: five fixed differential ranks verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -5077,3 +5101,4 @@ if __name__ == "__main__":
     check_quartic_bordered_two_final()
     check_quartic_final_layout_rank_one()
     check_quartic_final_layout_common_kernel()
+    check_quartic_final_layout_second_two()

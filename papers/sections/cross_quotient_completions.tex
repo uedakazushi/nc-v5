@@ -9177,3 +9177,57 @@ $\operatorname{tr}D=r M^{-1}Sb'$ は非零線型形式なので、
 下側二次因子の射影類が動く。上側二次因子は定数倍を除いて
 同じ二次式であり、積も動く。
 \end{proof}
+
+\begin{proposition}[階数三正規化の第二ブロック階数二の二層の排除]
+\label{prop:cross-vw-u-w-square-quartic-final-layout-second-two}
+階数三の正規化の $(2,8,6,2)$ と $(2,8,7,1)$ に、
+第二方向に剛な非零行列式点はない。
+\end{proposition}
+\begin{proof}
+前命題より $C$ は特異である。$R=\operatorname{rank}(Q\mid-P)$ とおく。
+上側行列束の正則性から $R\ge2$ である。
+$D$ が特異なら $C,D$ はともに階数一で、下側行列束の正則性から
+像直線および核直線が互いに異なる。従って $S$ の基底と下側行基底で
+$C=\operatorname{diag}(1,0),D=\operatorname{diag}(0,1)$ とできる。
+第二ブロックの右側二列が階数二なので、指定階数二は
+$CN=DM=0$ を要求する。従って第三ブロックの階数は $R\le3$ であり、
+$(2,8,7,1)$ には反する。残る $(2,8,6,2)$ では、$M$ の第2行と
+$N$ の第1行が零であるため、上側の列基底で
+$M=\operatorname{diag}(1,0),N=\operatorname{diag}(0,1)$ とできる。
+$S$ の核の基底を加え、$S=(I\mid0)$ としたこの正規形の
+第二接合微分の階数は高々二十である。
+
+$D$ が可逆なら $D=I$ とする。第二ブロックの階数二は
+$C(CN-M)=0$ と同値であり、第三ブロックの階数は $R+\operatorname{rank}M$
+である。$C$ が階数一で $\operatorname{tr}C\ne0$ なら、$C,P$ を
+同時に非零倍すればこの等式と全指定階数を保ち、下側二次因子
+$v(v+u\operatorname{tr}C)$ が動く。
+残る $C$ は零か階数一の冪零行列であり、$CM=0$ が必要十分である。
+
+$(2,8,6,2)$ では $Q$ は階数二で、$R+\operatorname{rank}M=3$ である。
+$R=2$ の場合、$P,Q$ の像の和への $S$ の制限は、上側行列束の
+正則性から同型であり、$N$ は可逆である。
+$M$ を階数一の範囲で、冪零の場合は $\operatorname{im}M\subseteq\ker C$
+を保って動かし、その同型で $P$ を連動させる。
+固定した非零像ベクトルに対して行係数を動かすと、
+$\operatorname{tr}(N^{-1}M)$ は非定数なので上側因子が動く。
+$R=3$ の場合は $M=0$ なので $N=I$ としてよい。
+$S=(I\mid0)$ とした正規形の第二接合微分の階数は
+$C=0$ と $C$ が階数一の冪零行列の場合で、それぞれ高々十七、二十三である。
+
+$(2,8,7,1)$ では $Q$ は階数一で、$R+\operatorname{rank}M=4$ である。
+$R=2$ なら $M$ は可逆なので $C=0$ である。
+上と同じ二次元像空間上で $S$ は同型なので、
+$N$ を階数一のまま動かして $Q$ を連動させると上側因子が動く。
+$R=3$ なら $M,N$ はともに階数一で、行空間は独立である。
+$C=0$ なら上側二行の基底と列基底で
+$M=\operatorname{diag}(1,0),N=\operatorname{diag}(0,1)$ とできる。
+$C$ が冪零なら $C=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$
+としたとき $CM=0$ なので、残る列基底で
+$M=\operatorname{diag}(1,0)$、$N=\left(\begin{smallmatrix}0&h\\0&1\end{smallmatrix}\right)$
+と書ける。どちらも $S=(I\mid0)$ とすれば、$Q$ の階数一より
+その第3行第1成分が零である。
+両正規形の第二接合微分の階数は高々二十、二十二である。
+以上の五つの微分階数上界はいずれも必要階数二十六を下回り、
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} で検算する。
+\end{proof}

@@ -123,6 +123,8 @@ QUARTIC_BORDERED_TWO_SECOND_THIRD_TWO_PROFILE = (*QUARTIC_BORDERED_TWO_ZERO_D_PR
 QUARTIC_BORDERED_TWO_SECOND_THREE_THIRD_TWO_PROFILE = (*QUARTIC_BORDERED_TWO_SECOND_THIRD_TWO_PROFILE[:3], (1, 5, 7, 4, 1))
 QUARTIC_BORDERED_TWO_FINAL_PROFILE = (*QUARTIC_BORDERED_TWO_SECOND_THREE_THIRD_TWO_PROFILE[:3], (1, 4, 8, 4, 1))
 QUARTIC_FINAL_LAYOUT_RANK_ONE_PROFILE = ((0, 0, 1, 1, 1), (1, 1, 1, 2, 2), (1,), (2, 7, 7, 2))
+QUARTIC_FINAL_LAYOUT_SECOND_TWO_A_PROFILE = (*QUARTIC_FINAL_LAYOUT_RANK_ONE_PROFILE[:2], (3,), (2, 8, 6, 2))
+QUARTIC_FINAL_LAYOUT_SECOND_TWO_B_PROFILE = (*QUARTIC_FINAL_LAYOUT_SECOND_TWO_A_PROFILE[:3], (2, 8, 7, 1))
 QUARTIC_BORDERED_TWO_ONE_ONE_FINAL_B_PROFILE = (*QUARTIC_BORDERED_TWO_ZERO_HEAD_PROFILE[:3], (1, 5, 7, 4, 1))
 
 
@@ -1621,6 +1623,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             QUARTIC_BORDERED_TWO_THIRD_THREE_PROFILE, QUARTIC_BORDERED_TWO_ZERO_HEAD_PROFILE,
                             QUARTIC_BORDERED_TWO_ONE_ONE_FINAL_A_PROFILE, QUARTIC_BORDERED_TWO_ONE_ONE_FINAL_B_PROFILE,
                             QUARTIC_BORDERED_TWO_FOURTH_ONE_PROFILE, QUARTIC_BORDERED_TWO_ZERO_D_PROFILE, QUARTIC_BORDERED_TWO_SECOND_THIRD_TWO_PROFILE, QUARTIC_BORDERED_TWO_SECOND_THREE_THIRD_TWO_PROFILE, QUARTIC_BORDERED_TWO_FINAL_PROFILE, QUARTIC_FINAL_LAYOUT_RANK_ONE_PROFILE,
+                            QUARTIC_FINAL_LAYOUT_SECOND_TWO_A_PROFILE, QUARTIC_FINAL_LAYOUT_SECOND_TWO_B_PROFILE,
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1741,7 +1744,7 @@ def main():
             "Laurent joint support": 8,
             "Schur localized incidence": 4,
             "a1 open condition": 8,
-            "both deferred": 8,
+            "both deferred": 6,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1755,7 +1758,7 @@ def main():
             "factor localization extension support": 6,
             "factor localization first rigidity": 2,
             "first direction open conditions": 10,
-            "geometric component exclusion": 62,
+            "geometric component exclusion": 64,
             "graded Schur support blocks": 4,
             "incidence support": 85,
             "joint differential open conditions": 3,
