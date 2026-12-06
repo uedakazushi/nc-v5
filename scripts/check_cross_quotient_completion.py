@@ -321,6 +321,57 @@ def check_universal_block_bounds():
 
 
 
+def check_basepoint_parabolic_action(q, rows, left_syzygies):
+    """Check the base-point stabilizer on the six-dimensional row quotient."""
+    def coefficients(matrix):
+        return s.Matrix([s.expand(entry).coeff(variable) for entry in matrix for variable in VARIABLES])
+
+    basis = s.Matrix.hstack(*(coefficients(rows.row(i)) for i in range(6)))
+    _, pivot = basis.T.rref()
+    extract = basis[list(pivot), :].inv()
+    coordinate = s.Matrix.vstack(*(
+        syzygy.diff(variable).T for syzygy in left_syzygies for variable in VARIABLES
+    ))
+    assert coordinate.det() != 0
+
+    k1, k2, a11, a12, a21, a22 = s.symbols("k1 k2 a11 a12 a21 a22")
+    column = s.Matrix([k1, k2])
+    matrix = s.Matrix([[a11, a12], [a21, a22]])
+
+    def pack(column, matrix):
+        return s.Matrix([column[0], matrix[0, 0], matrix[0, 1],
+                         column[1], matrix[1, 0], matrix[1, 1]])
+
+    def verify(images, expected_column, expected_matrix):
+        substitutions = dict(zip(VARIABLES, images))
+        quadric_change = s.Matrix([
+            [s.Poly(entry, *VARIABLES).coeff_monomial(monomial) for monomial in q]
+            for entry in q.subs(substitutions, simultaneous=True)
+        ])
+        transformed = rows.subs(substitutions, simultaneous=True)*quadric_change
+        action = s.Matrix.vstack(*(
+            (extract*coefficients(transformed.row(i))[list(pivot), :]).T for i in range(6)
+        ))
+        assert (action*rows-transformed).applyfunc(s.expand) == s.zeros(6, 5)
+        result = coordinate*action*coordinate.inv()*pack(column, matrix)
+        assert (result-pack(expected_column, expected_matrix)).applyfunc(s.expand) == s.zeros(6, 1)
+
+    a, b, c, d, e, f, g = s.symbols("a b c d e f g")
+    d_matrix = s.Matrix([[d, e], [f, g]])
+    verify((U+b*V+c*W, V, W), column, matrix-column*s.Matrix([[b, c]]))
+    verify((a*U, V, W), column, a*matrix)
+    verify((U, d*V+e*W, f*V+g*W),
+           d_matrix.det()*d_matrix*column, d_matrix*matrix*d_matrix.adjugate())
+
+    a00, a01, a10, a11 = s.symbols("A00 A01 A10 A11")
+    line = coordinate.inv()*pack(s.zeros(2, 1), s.Matrix([[a00, a01], [a10, a11]]))
+    assert tuple(line[i] for i in (1, 3, 5)) == (-a00-a11, 0, 0)
+    assert rows.subs({U: 1, V: 0, W: 0}).columnspace() == [
+        s.eye(6).col(i) for i in (0, 2, 4)
+    ]
+    print("Quadratic base-point orbit action: parabolic generators and trace-zero rank drop verified.")
+
+
 def check_two_basepoint_net():
     n=s.Matrix([[-V,U,0,0,0],[-W,0,V,0,0],[-W,0,0,U,0],
                 [0,-W,W,V,-U],[0,0,0,-W,V]])
@@ -359,6 +410,7 @@ def check_two_basepoint_net():
     for i,j in enumerate([0,1,2,3,5]): h[i,j]=1
     h[3,4]=-1
     assert h*r==n
+    check_basepoint_parabolic_action(q, r, (l1, l2))
     # The rank-two dual quadratic hyperplane has five syzygies and
     # a primitive linear left kernel, so it cannot have two quadratic kernels.
     q2=s.Matrix([U**2,V**2,U*W,V*W,W**2])

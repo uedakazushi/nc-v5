@@ -1493,3 +1493,113 @@ AS 点では第一 net が Schur であり，completion は剛 Schur 条件を�
 これは第一 net を固定したまま第二 net だけを転置する操作とは異なる．
 その操作では一般に $\Phi$ の階数は変わるため，上の候補表では両方向を別々に検算した．
 \end{remark}
+
+
+\subsection{五成分二次核の基点境界の軌道}
+
+\begin{proposition}\label{prop:quadratic-basepoint-parabolic-orbits}
+一般階数四の全支持を持つ $5\times5$ net で、左右の原始核がともに
+独立な五成分からなる二次核とする。右核の成分空間が一点に基点を持つ場合、
+矢と左右の定数基底変換による軌道は、次の表で尽くされる。
+$k,A$ は証明で定める二次元ベクトルと二次正方行列である。
+\[
+\begin{array}{c|c|c}
+k&A&\text{パラメータの同一視}\\\hline
+0&\operatorname{diag}(1,t)&t\ne0,\ t\sim t^{-1}\\
+0&\begin{pmatrix}1&1\\0&1\end{pmatrix}&\\
+e_1&E_{21}&\\
+e_1&E_{22}&
+\end{array}
+\]
+ここでは二次正方行列の添字を一から数える。
+左右の核の基点が一致するのは $k=0$ の場合である。
+その基点で階数二になる唯一の軌道は、$t=-1$ の $M_{\mathrm{cyc}}$ である。
+\end{proposition}
+
+\begin{proof}
+右基点を $[1:0:0]$ に置き、五成分の核を
+$q=(uv,v^2,uw,vw,w^2)^t$ に取る。
+全一次 syzygy の基底を行に持つ行列を
+\[
+ R=\begin{pmatrix}
+ -v&u&0&0&0\\
+ -w&0&v&0&0\\
+ -w&0&0&u&0\\
+ 0&-w&0&v&0\\
+ 0&0&-w&0&u\\
+ 0&0&0&-w&v
+ \end{pmatrix}
+\]
+とする。五行の net は $HR$ と書け、$\operatorname{rank}H=5$ である。
+左基底変換を除けば $\ker H=\mathbb C\ell$ がこれを決める。
+$R$ の左関数体核は
+\[
+ L_1=(w,0,-v,u,0,0)^t,\qquad
+ L_2=(0,-w,w,0,-v,u)^t
+\]
+で生成される。$\alpha=\ell^tL_1,\ \beta=\ell^tL_2$ とすると、
+$\ell\mapsto(\alpha,\beta)$ は線型同型であり、
+左核は $H^tp=\beta L_1-\alpha L_2$ から得られる。
+右辺の成分は $S_1\langle\alpha,\beta\rangle$ を張るので、
+左核が五成分独立の二次核である条件は $\alpha,\beta$ の独立性である。
+左基点は $\alpha=\beta=0$ である。
+\[
+ \binom{\alpha}{\beta}=u k+A\binom{v}{w}
+\]
+と置くと、独立性は $\operatorname{rank}[k\mid A]=2$ となる。
+
+右基点を保つ矢変換は、$u\mapsto a u$、$u\mapsto u+b_1v+b_2w$、
+$(v,w)^t\mapsto D(v,w)^t$ で生成される。
+$q(gx)=C_g q(x)$ および $R(gx)C_g=S_gR(x)$ で $S_g$ を求めると、
+行超平面の作用は $\ell\mapsto S_g^{-1}\ell$ になる。
+軌道は作用を逆に取っても同じなので、$S_g$ の作用を使う。
+$(k,A)$ に対し、三つの作用はそれぞれ
+\[
+ (k,A)\longmapsto(k,aA),\qquad
+ (k,A-k(b_1,b_2)),\qquad
+ (Dk,DAD^{-1})
+\]
+である。最後の式では共通因子 $\det D$ を射影化で除いた。
+これらの行列恒等式は $R$ の線型係数の比較で検算できる。
+
+$k=0$ なら $A$ は可逆で、共役と非零スカラー倍による
+二次正方行列の分類から表の最初の二行を得る。
+$k\ne0$ なら $k=e_1$ とし、加算作用で $A$ の第一行を零にできる。
+第二行を $(x,y)$ と書く。$k$ の直線を保つ $D$ は上三角であり、
+同じ加算で第一行を再び零にすると、第二行に対して
+$x$ の非零倍と $y$ への $x$ の定数倍の加算が可能である。
+従って $x\ne0$ は $(1,0)$ に、$x=0$ は階数二条件により $(0,1)$ に
+正規化でき、両場合は同値でない。
+また $R(1,0,0)$ の像は $\langle e_0,e_2,e_4\rangle$ である
+（この六次元空間では添字を零から数える）。
+従って右基点で $HR$ の階数が二となるのは
+$\ell_1=\ell_3=\ell_5=0$、すなわち $k=0$ かつ $\operatorname{tr} A=0$ の場合に限る。
+例~\ref{ex:cycle-rank-four-net} の $M_{\mathrm{cyc}}$ がこの条件を満たす。
+\end{proof}
+
+\begin{corollary}\label{cor:quadratic-coincident-basepoint-nonsingular-empty}
+命題~\ref{prop:quadratic-basepoint-parabolic-orbits} の対象のうち、
+左右基点が一致する第一 net には、非零第二行列式を持つ剛性 Schur 補完が存在しない。
+\end{corollary}
+
+\begin{proof}
+$k=0$ の場合は、第一 net に $v\partial_u,w\partial_u$ と
+$u$ の独立なスケーリングが持ち上がる。
+第二方向の剛性により双対の矢作用が第二 net に持ち上がる
+（式~\ref{eq:cross-completion-lie-lift} の議論）。
+従って $u\partial_v,u\partial_w$ は第二行列式を消し、
+非零ならその行列式は $cu^5$ となる。
+第二 net の $u$ の係数を単位行列にすると、持ち上げた対角作用に関して
+残りの二係数はいずれも同じ非零重みを持つ。
+この重みを $1$ に取れば、両係数は一般固有空間の重みを一つ上げる。
+最低側の一般固有空間から最高側への非零階数一写像を取り、他の空間上で零とすれば、
+この写像は両係数と可換し、第二 net の Schur 性に反する。
+\end{proof}
+
+\begin{remark}
+異なる基点を持つ二軌道でも、表示から第二行列式を制限できる。
+$A=E_{21}$ では第一側の対角重み $(-1,0,1)$ が持ち上がるので、
+第二行列式はこの対角作用に関して一つの重みを持つ。
+$A=E_{22}$ では第一側の変換 $(u,v,w)\mapsto(u+tw,v+tw,w)$ が持ち上がるので、
+第二行列式は $(u+v)\partial_w$ で消え、$w$ に依存しない。
+\end{remark}
