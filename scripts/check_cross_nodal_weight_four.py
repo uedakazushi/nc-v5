@@ -8,7 +8,7 @@ import sympy as s
 
 from check_coupled_cross_incidence import normal_forms
 from check_cross_nodal_torus import (
-    census, derivative_support_possible, first_models, projected_coordinate_test,
+    census, derivative_support_possible, first_models, projected_coordinate_test, projected_dimension_bound,
 )
 from check_cross_nodal_weight_three import zero_weight_charts
 from check_cross_nodal_weight_two import compressed_ideal, prepare_case, specialize_blocks
@@ -62,6 +62,7 @@ def projected_obstruction(case, profile, substitutions, ideal, *, compress_proje
     kernel = {degree: len(col)-ranks[degree] for degree, col in zip(blocks, columns)}
     cokernel = {degree: len(row)-ranks[degree] for degree, row in zip(blocks, rows)}
     projected = projected_coordinate_test(reduced, ranks, ring, reduce, compress=compress_projection)
+    bound = projected_dimension_bound(reduced, ranks, ring, reduce) if compress_projection else None
     for pattern, required in zip(patterns, requirements):
         specialized = {
             degree: [
@@ -71,7 +72,7 @@ def projected_obstruction(case, profile, substitutions, ideal, *, compress_proje
             ]
             for degree, directions in pattern.items()
         }
-        if not derivative_support_possible(specialized, required, kernel, cokernel, projected):
+        if not derivative_support_possible(specialized, required, kernel, cokernel, projected, bound):
             return "projected derivative"
     return None
 

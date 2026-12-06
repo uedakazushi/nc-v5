@@ -302,6 +302,11 @@ SPLIT_QUARTIC_SIX_TERM_DERIVATIVE_CHARTS = {
 }
 
 
+SPLIT_CUBIC_COMPRESSED_PROJECTION_CHART = (
+    ((0, 0, 1, 1, 2), (0, 1, 1, 2, 3)), (1, 3, 6, 5, 3, 0), (1, 2, 1),
+)
+
+
 SPLIT_CUBIC_LOCAL_INCIDENCE_CHARTS = {
     (((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (2, 6, 7, 3, 0), (1, 1)),
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 3, 7, 5, 2), (1, 1)),
@@ -528,7 +533,6 @@ def last_weight_five_schur_possible(case, layout, weights, profile, substitution
 
 def check(*, degrees=None, model_names=None, localized=False):
     models = {name: (extension, weights) for name, extension, weights in first_models()}
-    cases = {}
     remaining = {}
     additional_exclusions = {name: additional_localized_exclusions(name) for name in models}
     eight_term_charts = {
@@ -550,7 +554,7 @@ def check(*, degrees=None, model_names=None, localized=False):
     }
     weight_two_exclusions = {OTHER, *((SOURCE, TARGET, 2, profile) for profile in PROFILES)}
 
-    def track(name, source, target, degree, profile):
+    def track(name, source, target, degree, profile, case):
         layout = source, target
         if name != "split quadratic" and (source, target, degree, profile) in weight_two_exclusions:
             return
@@ -561,11 +565,7 @@ def check(*, degrees=None, model_names=None, localized=False):
                 if (layout, profile) in FIRST_PROFILE_EXCLUSIONS:
                     return
                 excluded_ranks += FIRST_LOCALIZED_EXCLUSIONS.get((layout, profile), ())
-        key = name, layout
-        extension, weights = models[name]
-        if key not in cases:
-            _, cases[key] = prepare_case(*layout, extension, weights)
-        case = cases[key]
+        _, weights = models[name]
         ranks_left = []
         for ranks, substitutions in connected_zero_weight_charts(
             *layout, weights.index(0), minimum_rank=5-degree,
@@ -667,6 +667,16 @@ def check(*, degrees=None, model_names=None, localized=False):
                     compress_projection=True,
                 ):
                     continue
+            if degree == 3 and name == "split quadratic" and (
+                layout, profile, ranks
+            ) == SPLIT_CUBIC_COMPRESSED_PROJECTION_CHART:
+                base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
+                opened = square_schur_open(layout, weights, substitutions, base)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=3, base=opened,
+                    compress_projection=True,
+                ):
+                    continue
             chart = layout, profile, ranks
             local_incidence = (
                 name == "split quadratic" and (
@@ -765,7 +775,7 @@ def check(*, degrees=None, model_names=None, localized=False):
         if ranks_left:
             remaining[name, degree, layout, profile] = tuple(ranks_left)
 
-    census(degrees=degrees, model_names=model_names, survivor=track)
+    census(degrees=degrees, model_names=model_names, prepared_survivor=track)
     return cover_counts(remaining)
 
 
@@ -823,7 +833,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (8, 15, 18), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (8, 15, 18), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (7, 15, 21), 4: (7, 10, 14), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (6, 14, 20), 4: (7, 10, 14), 5: (0, 0, 0)},
 }
 
 

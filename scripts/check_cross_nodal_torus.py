@@ -69,7 +69,9 @@ def derivative_patterns(first, first_source, first_target, source, target, weigh
     return first_pattern, second_pattern, extensions
 
 
-def derivative_support_possible(pattern, required, kernel, cokernel, projected=None):
+def derivative_support_possible(
+    pattern, required, kernel, cokernel, projected=None, projection_bound=None,
+):
     for degree, rank in required.items():
         if rank <= 0:
             continue
@@ -83,10 +85,18 @@ def derivative_support_possible(pattern, required, kernel, cokernel, projected=N
                     entries[key] = pieces[source, target][key] = 1
         if matching_bound(entries) < rank:
             return False
-        if sum(
-            min(matching_bound(local), kernel[source]*cokernel[target])
-            for (source, target), local in pieces.items()
-        ) < rank:
+        upper = 0
+        for (source, target), local in pieces.items():
+            dimension = kernel[source]*cokernel[target]
+            if projection_bound is not None:
+                columns = frozenset(col for (_, col), _ in local)
+                rows = frozenset(row for (row, _), _ in local)
+                dimension = min(
+                    dimension,
+                    projection_bound(source, columns, 1)*projection_bound(target, rows, 0),
+                )
+            upper += min(matching_bound(local), dimension)
+        if upper < rank:
             return False
     return True
 
@@ -146,6 +156,27 @@ def projected_coordinate_test(blocks, ranks, ring, reduce, *, compress=False):
         return True
 
     return projected
+
+
+def projected_dimension_bound(blocks, ranks, ring, reduce):
+    """Bound the dimension of the projection to a set of coordinates."""
+    @lru_cache(None)
+    def bound(degree, coordinates, side):
+        rank = ranks[degree]
+        rest = {key: value for key, value in blocks[degree].items()
+                if key[side] not in coordinates}
+        upper = min(rank, matching_bound(rest))
+        if upper <= rank-len(coordinates):
+            return 0
+        compressed, residual = remove_constant_pivots(rest, upper, ring)
+        rows = len({i for i, _ in compressed})
+        cols = len({j for _, j in compressed})
+        if residual and comb(rows, residual)*comb(cols, residual) <= 400:
+            if next(block_minors(compressed, residual, ring, reduce), None) is None:
+                upper -= 1
+        return max(0, len(coordinates)-rank+upper)
+
+    return bound
 
 
 def polynomial_filter(blocks, coefficients, columns, rows, *, extended=False, expanded=False, compressed=False):
@@ -275,7 +306,7 @@ def forbidden_monomials(blocks, profiles, parameter):
     return forbidden
 
 
-def census(*, degrees=None, model_names=None, survivor=None):
+def census(*, degrees=None, model_names=None, survivor=None, prepared_survivor=None):
     layouts = []
     prefilter = Counter()
     for source, target, dims, edges, degree, _ in candidates():
@@ -326,6 +357,8 @@ def census(*, degrees=None, model_names=None, survivor=None):
             rows = tuple([5*i+j for i, j in product(range(5), repeat=2) if first_target[i]-y[j] == d]
                          for d in blocks)
             coefficients = determinant_coefficients(x, y, weights)
+            requirements = req1, req2, req_extension
+            case = blocks, coefficients, patterns, columns, rows, requirements
             test_polynomial = polynomial_filter(blocks, coefficients, columns, rows)
             test_extended = polynomial_filter(blocks, coefficients, columns, rows, extended=True)
             test_expanded = polynomial_filter(blocks, coefficients, columns, rows, extended=True, expanded=True)
@@ -338,7 +371,7 @@ def census(*, degrees=None, model_names=None, survivor=None):
                 kernel = {d: source_sizes[d] - k for d, k in zip(blocks, profile)}
                 cokernel = {d: target_sizes[d] - k for d, k in zip(blocks, profile)}
                 if not all(derivative_support_possible(pattern, required, kernel, cokernel)
-                           for pattern, required in zip(patterns, (req1, req2, req_extension))):
+                           for pattern, required in zip(patterns, requirements)):
                     statuses["derivative support exclusions"] += 1
                     continue
                 by_degree = dict(zip(blocks, profile))
@@ -347,23 +380,25 @@ def census(*, degrees=None, model_names=None, survivor=None):
                     return by_degree[degree] <= deleted_bound(degree, coordinate, side)
 
                 if not all(derivative_support_possible(pattern, required, kernel, cokernel, projected)
-                           for pattern, required in zip(patterns, (req1, req2, req_extension))):
+                           for pattern, required in zip(patterns, requirements)):
                     statuses["projected derivative exclusions"] += 1
                     continue
-                obstruction = test_polynomial(profile, masks, patterns, (req1, req2, req_extension), kernel, cokernel)
+                obstruction = test_polynomial(profile, masks, patterns, requirements, kernel, cokernel)
                 if obstruction:
                     statuses[obstruction] += 1
                     continue
-                obstruction = test_extended(profile, masks, patterns, (req1, req2, req_extension), kernel, cokernel)
+                obstruction = test_extended(profile, masks, patterns, requirements, kernel, cokernel)
                 if obstruction:
                     statuses[f"extended {obstruction}"] += 1
                     continue
-                obstruction = test_expanded(profile, masks, patterns, (req1, req2, req_extension), kernel, cokernel)
+                obstruction = test_expanded(profile, masks, patterns, requirements, kernel, cokernel)
                 if obstruction:
                     statuses[f"expanded {obstruction}"] += 1
                     continue
                 if survivor is not None:
                     survivor(name, x, y, degree, profile)
+                if prepared_survivor is not None:
+                    prepared_survivor(name, x, y, degree, profile, case)
                 accepted += 1
             if accepted:
                 surviving[degree] += 1
