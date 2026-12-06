@@ -1,6 +1,8 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.592。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.593。[研究方針](../00_research_plan.md) が再開の入口。
+
+v0.593 の異基点 E22 型の零第二行列式枝の五重み排除は `python scripts/check_e22_singular_rank_charts.py` で再現する。五重みは接合余次元と係数支持で全排除し、連結条件後の二から四重みの代表数は6、69、69。最新版の組版と全計算の通し検証は未実施。
 
 v0.592 の命題 `prop:quadratic-distinct-e22-singular-pencil-ranks` は `python scripts/check_e22_singular_pencil_ranks.py` で再現する。行列束、加法持上げ、Schur 条件により159代表が残る。最新版の組版と全計算の通し検証は未実施。
 
