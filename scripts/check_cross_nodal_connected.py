@@ -350,6 +350,27 @@ def square_schur_open(layout, weights, substitutions, base, *, weight_only=None)
     return None if result.contains(s.Integer(1)) else result
 
 
+DOUBLE_ROOT_QUARTIC_INTERVAL_CHARTS = {
+    (((0, 0, 0, 1, 1), (1, 1, 1, 1, 2)), (0, 4, 11, 3), (2,)),
+    (((0, 0, 1, 1, 1), (1, 1, 1, 2, 2)), (0, 7, 9, 2), (1,)),
+    (((0, 0, 1, 1, 1), (1, 1, 1, 2, 2)), (0, 7, 9, 2), (2,)),
+    (((0, 0, 1, 1, 1), (1, 1, 1, 2, 2)), (0, 7, 9, 2), (3,)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 3)), (0, 3, 5, 8, 2), (2, 1)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 3)), (0, 3, 6, 7, 2), (2, 1)),
+    (((0, 0, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 4, 6, 6, 2), (1, 2)),
+    (((0, 0, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 5, 6, 5, 2), (1, 2)),
+    (((0, 1, 1, 1, 1), (1, 1, 2, 2, 2)), (0, 9, 8, 1), (2,)),
+    (((0, 1, 1, 1, 2), (1, 1, 2, 2, 3)), (0, 3, 7, 7, 1), (2, 1)),
+    (((0, 1, 1, 1, 2), (1, 1, 2, 2, 3)), (0, 3, 8, 6, 1), (2, 1)),
+    (((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (0, 4, 8, 5, 1), (1, 1)),
+    (((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (0, 4, 8, 5, 1), (1, 2)),
+    (((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (0, 4, 9, 4, 1), (1, 2)),
+    (((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (0, 5, 8, 4, 1), (1, 2)),
+    (((0, 1, 2, 2, 2), (1, 2, 2, 3, 3)), (0, 6, 7, 4, 1), (1, 2)),
+    (((0, 1, 2, 2, 2), (1, 2, 2, 3, 3)), (0, 7, 7, 3, 1), (1, 2)),
+}
+
+
 FIRST_QUARTIC_SCHUR_CHART = (
     ((0, 1, 2, 2, 3), (1, 2, 2, 3, 4)), (0, 3, 5, 6, 3, 1), (1, 2, 1),
 )
@@ -733,6 +754,11 @@ def check(*, degrees=None, model_names=None, localized=False):
                     higher_ranks=degree == 4 or chart == LAST_SPLIT_CUBIC_INTERVAL_CHART,
                 ):
                     continue
+            if name == "double root" and degree == 4 and chart in DOUBLE_ROOT_QUARTIC_INTERVAL_CHARTS:
+                if not pencil_interval_possible(
+                    case, layout, profile, ranks, degree=degree, zero=weights.index(0), higher_ranks=True,
+                ):
+                    continue
             ideal, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=4)
             if projected_obstruction(case, profile, substitutions, ideal) is not None:
                 continue
@@ -996,7 +1022,7 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (8, 15, 18), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (1, 1, 1), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (8, 15, 18), 5: (0, 0, 0)},
     "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
 }

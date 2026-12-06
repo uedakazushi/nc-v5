@@ -2169,3 +2169,5 @@ v0.533 の命題 `prop:cross-nodal-split-cubic-interval-cover` は、可逆な�
 v0.534 の命題 `prop:cross-nodal-split-cubic-empty` は、その最後のチャートの評価正規形で接合微分の二次・四次小行列式まで検査し、分裂二次型の重み三を全排除する。残る節点値非零型では、同じ同時正規化を分裂二次型の重み四にも適用できる。
 
 v0.535 の命題 `prop:cross-nodal-split-quartic-interval-empty` は、四次行列式の五評価の区間正規形で残り十四チャートの全80場合を排除する。これで節点値非零の分裂二次型の非零行列式枝を覆った。
+
+v0.536 の命題 `prop:cross-nodal-double-quartic-interval` は、零重み矢を $v$ の係数に替えて同じ区間正規化を適用し、二重根型の重み四の十八チャートから十七を排除する。残余は接合階数列 $(0,10,7,1)$、零重みブロック階数 $(2)$。
