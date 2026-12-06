@@ -3322,3 +3322,54 @@ $U,V,B$ は三つの係数行列とする。
 $6,69,69,1$ 代表であり、上の五重みの排除と合わせて主張を得る。
 検査は \texttt{scripts/check\_e22\_singular\_rank\_charts.py} で再現できる。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e22-singular-joint-dimension}
+異基点 $E_{22}$ 型の零第二行列式枝は二、三、四重みの順に
+$4,64,60$ の接合階数代表に限られる。
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:quadratic-distinct-e22-singular-pencil-ranks} と
+命題~\ref{prop:quadratic-distinct-e22-singular-five-empty} の記号を用いる。
+重み $i$ の源・標的の次元を $a,c$ とし、添字を省略して
+$u,v,H,J$ を二矢の階数と水平・垂直の結合階数とする。
+共通核と像の和を選ぶ次元は $J(a-J)+H(c-H)$ である。
+その後、二つの矢は $J$ 次元から $H$ 次元への固定階数行列になり、
+共通核と像の和を実現する条件は開である。従ってこの束の層の次元は、
+空でない限り、
+\[
+ J(a-J)+H(c-H)+u(H+J-u)+v(H+J-v)
+\]
+である。
+
+次に $B_i$ の源・標的次元を $a,b$ とし、次の重みの階数にはプライムを付ける。
+加法持上げは $B_i(\ker U_i)\subset\operatorname{im}U_{i+1}$ と
+$B_i(\ker V_i)\subset\operatorname{im}V_{i+1}$ を強制する。
+この二条件の一次方程式の空間は、それぞれ
+$\ker U_i\otimes(\operatorname{im}U_{i+1})^\perp$ と
+$\ker V_i\otimes(\operatorname{im}V_{i+1})^\perp$ である。
+交わりは両因子の交わりのテンソル積だから、両条件を課した線形空間の次元は
+\[
+ ab-(a-u)(b-u')-(a-v)(b-v')+(a-J)(b-H')
+\]
+である。
+
+さらに、次元 $k$ の固定部分空間を次元 $e$ の固定部分空間へ送る
+階数 $\rho$ の写像の層を考える。像と後者の交わりの次元を $t$ とすると、
+像の選択の次元は $t(e-t)+(\rho-t)(b-\rho)$ である。
+指定した像への射で、制約を満たすものの線形空間の次元は
+$\rho a-k(\rho-t)$ であり、その全射条件は開である。
+従って二つの次元の和を
+\[
+ \max(0,\rho+e-b,\rho-a+k)\le t\le\min(\rho,e)
+\]
+で最大化すれば上界を得る。これを二矢の条件に個別に適用し、
+前段の線形空間の次元も含む三つの上界の最小値を $B_i$ の次元上界とする。
+
+各重みの束の次元と各 $B_i$ の次元上界の和が、重み別基底変換群の次元から
+一を引いた Schur 軌道次元に満たなければ、その階数割当ては排除できる。
+この検査を前述の有限表に施すと、二、三、四重みの順に
+$27,702,446$ の階数割当てが残り、射影した接合階数代表数は
+$4,64,60$ となる。列挙は
+\texttt{scripts/check\_e22\_singular\_joint\_dimensions.py} で再現できる。
+\end{proof}
