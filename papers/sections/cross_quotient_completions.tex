@@ -12519,3 +12519,30 @@ $k$ 行と $k+1$ 列を選んで得る余因子ベクトルで生成される。
 これにより表の上界を得る。検算は
 \nolinkurl{scripts/check_cross_nodal_torus.py} で再現する。
 \end{proof}
+
+\begin{proposition}
+\label{prop:cross-nodal-value-enlarged-minor-ideal}
+命題 \ref{prop:cross-nodal-value-extension-cofactors} の候補に、
+接合小行列式から取る式を増やして再検査すると、次の上界を得る。
+各欄は配置数と階数候補数の組である。
+\[
+\begin{array}{c|rrrr}
+ &r=2&r=3&r=4&r=5\\\hline
+ \text{最初の二型（各型）}&(2,3)&(5,19)&(13,33)&(3,5)\\
+ \text{第三型}&(0,0)&(5,30)&(12,57)&(5,15)
+\end{array}
+\]
+一変数族の上界は全許容パラメータに適用される。
+\end{proposition}
+\begin{proof}
+前命題の検査を通った階数候補に対して別の小行列式イデアルを作る。
+指定階数 $k\le4$ の各接合ブロックで、指定順序の最初の
+高々百二十八個の非零 $(k+1)$ 次小行列式のうち、項数が六以下の式を集める。
+これを演算数と文字列表現で整列し、最初の高々三十六式を零単項式に加える。
+すべての生成元は指定階数の全点で零である。
+このイデアルを法として行列式係数、接合小行列式、射影後の接合微分と
+第一拡大の余因子評価を再検査する。
+最初の二型では行列式により各一候補を、第三型では行列式により
+四候補、余因子評価の階数により一候補を追加排除する。
+計算は \nolinkurl{scripts/check_cross_nodal_torus.py} で再現する。
+\end{proof}

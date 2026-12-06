@@ -3,7 +3,7 @@
 
 from collections import Counter, defaultdict
 from functools import lru_cache
-from itertools import permutations, product
+from itertools import islice, permutations, product
 
 import sympy as s
 from sympy.polys.polyerrors import ExactQuotientFailed
@@ -118,7 +118,7 @@ def determinant_coefficients(source, target, weights):
     return [s.Add(*terms) for terms in coefficients.values()]
 
 
-def polynomial_filter(blocks, coefficients, columns, rows):
+def polynomial_filter(blocks, coefficients, columns, rows, *, extended=False):
     variables = sorted({symbol for entries in blocks.values() for value in entries.values()
                         for symbol in value.free_symbols}
                        | {symbol for value in coefficients for symbol in value.free_symbols}, key=str)
@@ -127,18 +127,20 @@ def polynomial_filter(blocks, coefficients, columns, rows):
     @lru_cache(None)
     def equations(degree, rank):
         entries = blocks[degree]
-        if rank > 3 or rank == matching_bound(entries):
+        if rank > (4 if extended else 3) or rank == matching_bound(entries):
             return ()
         return tuple({
-            minor.as_expr() for minor in block_minors(entries, rank+1, ring, identity)
-            if len(minor) <= 2
+            minor.as_expr() for minor in islice(
+                block_minors(entries, rank+1, ring, identity), 128 if extended else None,
+            )
+            if len(minor) <= (6 if extended else 2)
         })
 
     def test(profile, masks, patterns, requirements, kernel, cokernel):
         # A bounded subset suffices for exclusions and keeps elimination small.
         generators = {s.prod(mask) for mask in masks}
         candidates = {f for degree, rank in zip(blocks, profile) for f in equations(degree, rank)}
-        generators.update(sorted(candidates, key=lambda f: (s.count_ops(f), str(f)))[:12])
+        generators.update(sorted(candidates, key=lambda f: (s.count_ops(f), str(f)))[:36 if extended else 12])
         basis = groebner(generators, variables)
         reduced_ring, reduce = normal_forms(basis)
         reduce = lru_cache(maxsize=8192)(reduce)
@@ -272,7 +274,9 @@ def census():
                             for d in blocks)
             rows = tuple([5*i+j for i, j in product(range(5), repeat=2) if first_target[i]-y[j] == d]
                          for d in blocks)
-            test_polynomial = polynomial_filter(blocks, determinant_coefficients(x, y, weights), columns, rows)
+            coefficients = determinant_coefficients(x, y, weights)
+            test_polynomial = polynomial_filter(blocks, coefficients, columns, rows)
+            test_extended = polynomial_filter(blocks, coefficients, columns, rows, extended=True)
             accepted = 0
             for profile in profiles:
                 masks = set().union(*(forbidden[d, k] for d, k in zip(blocks, profile)))
@@ -298,6 +302,10 @@ def census():
                 if obstruction:
                     statuses[obstruction] += 1
                     continue
+                obstruction = test_extended(profile, masks, patterns, (req1, req2, req_extension), kernel, cokernel)
+                if obstruction:
+                    statuses[f"extended {obstruction}"] += 1
+                    continue
                 accepted += 1
             if accepted:
                 surviving[degree] += 1
@@ -314,16 +322,18 @@ if __name__ == "__main__":
         {"graded rigidity exclusion": 63, "graded Schur exclusion": 20, "remaining": 43,
          "derivative support exclusions": 6, "determinant support exclusions": 59,
          "projected derivative exclusions": 14, "polynomial determinant exclusions": 3,
-         "polynomial projected derivative exclusions": 62, "extension cofactor exclusions": 1},
+         "polynomial projected derivative exclusions": 62, "extension cofactor exclusions": 1,
+         "extended polynomial determinant exclusions": 1},
         {2: 2, 3: 5, 4: 13, 5: 3},
-        {2: 3, 3: 20, 4: 33, 5: 5},
+        {2: 3, 3: 19, 4: 33, 5: 5},
     )
     assert result["double root"] == result["three roots"] == common
     assert result["split quadratic"] == (
         {"graded rigidity exclusion": 48, "graded Schur exclusion": 20, "remaining": 58,
          "determinant support exclusions": 110, "projected derivative exclusions": 94, "derivative support exclusions": 13,
          "polynomial determinant exclusions": 11, "polynomial projected derivative exclusions": 51,
-         "extension cofactor exclusions": 2},
+         "extension cofactor exclusions": 2, "extended polynomial determinant exclusions": 4,
+         "extended extension cofactor exclusions": 1},
         {3: 5, 4: 12, 5: 5},
-        {3: 30, 4: 62, 5: 15},
+        {3: 30, 4: 57, 5: 15},
     )
