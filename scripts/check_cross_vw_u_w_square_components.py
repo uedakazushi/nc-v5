@@ -5055,6 +5055,20 @@ def check_quartic_final_layout_rank_two_blocks():
     print("quartic final layout rank two: normalized formulas for five strata verified")
 
 
+def check_quartic_final_layout_rank_two_fourth_one():
+    x, y = (0, 0, 1, 1, 1), (1, 1, 1, 2, 2)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (2,), (2, 9, 6, 1)))
+    a, b, t, l = s.symbols("a b t l")
+    normal = {
+        **dict(zip(U[3:, 2:], [0, l, 1, 0, 0, 0])),
+        **dict(zip(V[3:, 2:], [0, 0, 0, 0, 1, 0])),
+        **dict(zip(U[1:3, :2], [a, 0, 1, 0])),
+        **dict(zip(V[:3, :2], [0, t, 0, b, 0, 1])),
+    }
+    assert second_differential_rank([matrix.xreplace(normal) for matrix in (U, V, W)]) == 19
+    print("quartic final layout rank-two fourth one: fixed differential rank 19 verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -5159,3 +5173,4 @@ if __name__ == "__main__":
     check_quartic_final_layout_second_two()
     check_quartic_final_layout_rank_three_final()
     check_quartic_final_layout_rank_two_blocks()
+    check_quartic_final_layout_rank_two_fourth_one()

@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.366。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.367。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.367 の命題 `prop:cross-vw-u-w-square-quartic-final-layout-third-four-fourth-one` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_final_layout_rank_two_fourth_one; check_quartic_final_layout_rank_two_fourth_one()'`
+で固定枝の全係数方向の第二接合微分階数を検算する。
 
 v0.366 の命題 `prop:cross-vw-u-w-square-quartic-final-layout-rank-two-blocks` と
 `prop:cross-vw-u-w-square-quartic-final-layout-rank-two-third-three` は
