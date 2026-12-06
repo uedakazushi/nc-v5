@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.462。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.463。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.463 の系 `cor:cross-product-distinct-roots-rank-three-semisimple-zero` は手計算で再現する。積の核を非零固有値部分に射影し、二次元不変部分空間で交換子と拡大方向を評価する。
 
 v0.462 の命題 `prop:cross-product-distinct-roots-rank-two-noninvariant` は手計算で再現する。積像の非不変性と $P$ の核への接合制限から逆順積の階数と核を求め、共通自己準同型から $P$ の階数を制限する。
 

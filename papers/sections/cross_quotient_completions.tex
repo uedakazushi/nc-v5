@@ -14555,3 +14555,48 @@ $I-sB$ の特異性から $I_U-sB|_U$ も特異である。
 もし $D|_U=0$ なら $B|_U=(1/s)I$ となり $L$ の非不変性に反する。
 従って $D|_U$ の階数は一であり，$Z=\ker(I_U-sB|_U)$ を得る。
 \end{proof}
+
+\begin{corollary}[正則束の係数階数三・積階数二における半単純零固有値の排除]
+\label{cor:cross-product-distinct-roots-rank-three-semisimple-zero}
+貼合せ型 $(vw,uw(w-u))$ の $s=0$ 正規化では，
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ かつ
+$B$ の零固有値が半単純となることはない。
+\end{corollary}
+\begin{proof}
+$E=\ker B$、$U=\operatorname{im}B$、$W=\operatorname{im}P$、
+$K=\ker(BP)$、$C=[P,B]$ と置く。仮定により $V=E\oplus U$ である。
+$\delta=0$、$\operatorname{rank}C=1$ で，系~\ref{cor:cross-product-distinct-roots-rank-three-p}
+から $\operatorname{rank}P=4$ である。
+従って $P(K)=E$ であり，$E\subset W$ である。
+命題~\ref{prop:cross-product-distinct-roots-product-two-invariant} により
+$P(U)\subseteq U$、$P(E)\nsubseteq E$、$\operatorname{im}C\subseteq U$ である。
+$A=P|_U$、$D=B|_U$、$X=\operatorname{pr}_U P|_E$ と書く。
+$D$ は可逆，$\operatorname{rank}X=1$ であり，
+$W_1=W\cap U$ は二次元である。
+$P$ の核が一次元なので $\operatorname{rank}A\ge2$ であり，
+$\operatorname{im}A=W_1$ である。また $X(E)\subseteq W_1$ である。
+$C|_E=-DX$ なので $\operatorname{im}C=D X(E)$ である。
+
+$Z=\ker A$ は一次元である。$Z\subseteq\ker P$ 上での圧縮接合の評価により
+$D Z\subseteq\operatorname{im}C$ なので $Z=X(E)$ となる。
+もし $\operatorname{im}C$ が $W_1$ に含まれなければ，
+$[A,D]Z=ADZ\subseteq W_1\cap\operatorname{im}C=0$ となる。
+すると $DZ\subseteq Z\subseteq W_1$ となるが，$DZ=\operatorname{im}C$ に反する。
+従って $\operatorname{im}C\subseteq W_1$ であり，
+$DA=AD-[A,D]$ から $D$ は $W_1$ を保つ。
+
+接合式から $B(K)\subseteq W+\operatorname{im}C=W$ である。
+従って $D$ の可逆性と $W_1$ の不変性により $K$ の $U$ への射影は $W_1$ に含まれる。
+$BP|_E$ が階数一なので $\dim(K\cap E)=1$ であり，
+$\dim K=3$ から射影は $W_1$ に等しい。
+$K$ 上の $U$ 成分の方程式 $A u=-X e$ から $A(W_1)\subseteq Z$ であり，
+$\ker A=Z$ と $\dim W_1=2$ により $A|_{W_1}$ は階数一の冪零行列である。
+その Jordan 基底で $D|_{W_1}$ が $Z$ を保たない場合，
+二次行列 $[A|_{W_1},D|_{W_1}]$ は階数二となる。
+実際 $A|_{W_1}=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ なら
+交換子の行列式は $-D_{21}^2$ である。
+従って $D$ は $Z$ を保ち，$\operatorname{im}C=D Z=Z$ となる。
+しかし $B^2,B$ の $K$ 上の評価は一次元の $W_1/Z$ で比例する。
+これらは純粋な $a_0,a_1$ 方向の評価なので，
+第一方向の剛性に反する。
+\end{proof}
