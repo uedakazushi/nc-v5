@@ -4824,6 +4824,23 @@ def check_quartic_bordered_two_fourth_one():
     print("quartic bordered two fourth one: projected block and fixed branch verified")
 
 
+def check_quartic_bordered_two_zero_d_final():
+    x, y = (0, 1, 1, 1, 2), (1, 1, 2, 2, 3)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (2, 1), (1, 5, 8, 4, 0)))
+    t = s.Symbol("t")
+    head = {**dict(zip(U[:2, 0], [1, 0])), **dict.fromkeys(V[:2, 0], 0), U[4, 4]: 0}
+    proportional = dict(zip(V[2:4, 1], t*V[2:4, 3]))
+    zero_first_end = {**head, **dict.fromkeys(U[2:4, 3], 0), **proportional}
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=-1)
+    assert bound == 10
+    assert DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(zero_first_end)).rank() == 9
+    lower = {**head, **dict.fromkeys(U[2:3, 1:4], 0), U[3, 3]: 1}
+    for boundary in (proportional, dict.fromkeys(V[2:4, 3], 0)):
+        normal = {**lower, **boundary}
+        assert second_differential_rank([matrix.xreplace(normal) for matrix in (U, V, W)]) == 19
+    print("quartic bordered two zero d: fixed branch ranks verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4919,3 +4936,4 @@ if __name__ == "__main__":
     check_quartic_bordered_two_two_one_ranks()
     check_quartic_bordered_two_zero_central()
     check_quartic_bordered_two_fourth_one()
+    check_quartic_bordered_two_zero_d_final()
