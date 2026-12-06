@@ -1710,6 +1710,57 @@ def check_rectangular_pencil_invertible_ends():
     print("rectangular quartic pencil: both invertible-end branches are excluded")
 
 
+def check_rectangular_pencil_cyclic_rows():
+    profile = ((0, 1, 1, 1, 2), (1, 2, 2, 2, 2), (1, 1), (0, 5, 8, 4, 1))
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[0, 0], V[0, 0]
+    X, Y = U[1, 1:4], V[1, 1:4]
+    A, B = U[2:, 1:4], V[2:, 1:4]
+    z, r, q = s.symbols("z r q")
+    y0, _, y2 = Y
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+
+    def substitution(t, matrix, head, extra):
+        matrix = matrix.xreplace(extra)
+        return {**head, **dict(zip(A, s.eye(3)-t*matrix)), **dict(zip(B, matrix)),
+                **{x: (-t*y).xreplace(extra) for x, y in zip(X, Y)}, **extra}
+
+    def basis(sub):
+        polys = {s.expand(poly.xreplace(sub)) for poly in equations}
+        variables = sorted(set().union(*(poly.free_symbols for poly in polys)), key=str)
+        return s.groebner(polys, *variables, order="grevlex")
+
+    def assert_non_schur(sub):
+        assert any(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank() < bound
+                   for bound, rows in endomorphisms)
+
+    for t in (1, 2):
+        one = s.Rational(1, t)
+        roots = (s.S.Zero, one, z)
+        companion = s.Matrix([[0, 1, 0], [0, 0, 1], [0, -one*z, z+one]])
+        for head in ({a: 1}, {a: 0, b: 1}):
+            cyclic = basis(substitution(t, companion, head, {}))
+            assert all(cyclic.reduce(entry)[1] == 0 for entry in Y)
+            assert_non_schur(substitution(t, companion, head, dict.fromkeys(Y, 0)))
+            for index, last in enumerate(roots):
+                alpha, beta = [root for j, root in enumerate(roots) if j != index]
+                matrix = s.Matrix([[0, 1, 0], [-alpha*beta, alpha+beta, 0], [r, q, last]])
+                quadratic = basis(substitution(t, matrix, head, {}))
+                assert_non_schur(substitution(t, matrix, head, {y2: 0}))
+                if index == 0:
+                    assert quadratic.reduce(y2)[1] == 0
+                    continue
+                assert all(quadratic.reduce(poly)[1] == 0 for poly in
+                           (y2*(z-one), y2*(q+t*r)))
+                collision = {z: one, q: -t*r}
+                if head[a] == 1:
+                    specialized = basis(substitution(t, matrix, head, collision))
+                    assert specialized.reduce(y0-t*r*y2)[1] == 0
+                    collision[y0] = t*r*y2
+                assert_non_schur(substitution(t, matrix, head, collision))
+    print("rectangular quartic pencil: cyclic row dimensions two and three are excluded")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -1740,3 +1791,4 @@ if __name__ == "__main__":
     check_cubic_factor_quartic()
     check_invariant_line_quartic()
     check_rectangular_pencil_invertible_ends()
+    check_rectangular_pencil_cyclic_rows()

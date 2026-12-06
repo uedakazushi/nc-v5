@@ -5283,3 +5283,38 @@ $\det(uA+vB)\not\equiv0$ の枝である。この枝では
 $\det(A+tB)=t(c_1+c_2t)$ であり、$t=1,2$ の少なくとも一方で
 $A+tB$ が可逆となる。従って残りの境界は二つの標準化
 $(X+tY;A+tB)=(0;I)$ で覆える。
+
+\begin{proposition}[両端特異な四次層の巡回部分空間]
+\label{prop:cross-vw-u-w-square-rectangular-cyclic-rows}
+前命題の両端特異な枝を $(X+tY;A+tB)=(0;I)$、$t\in\{1,2\}$
+で正規化する。$N_w$ が始域の重み一に定める第一座標の
+共変ベクトルを $e$ とすると、Schur 点には
+$\dim\langle e,eB,eB^2\rangle=1$ が必要である。
+\end{proposition}
+\begin{proof}
+$B$ の固有値は重複度込みで $0,1/t,z$ と書ける。
+$e$ を保つ始域の基底変換と対応する終域の基底変換を使って
+$A+tB=I$ を保つ。$a=1$ または $a=0,b=1$ とする。
+
+巡回部分空間の次元が三なら、共変ベクトルの基底
+$e,eB,eB^2$ によって $B$ の行は $(0,1,0)$、$(0,0,1)$、
+$(0,-z/t,z+1/t)$ となる。上限階数式から $Y=0$ が従い、
+自己準同型階数が不足する。
+
+次元が二なら、$e,eB$ を延長した共変ベクトルの基底で
+\[
+ B=\begin{pmatrix}0&1&0\\ -\alpha\beta&\alpha+\beta&0\\
+ r&q&\gamma\end{pmatrix},
+ \qquad
+ \{\alpha,\beta,\gamma\}=\{0,1/t,z\}.
+\]
+$Y=(y_0,y_1,y_2)$ とする。$y_2=0$ では三つの $\gamma$ の選択
+すべてで自己準同型階数が不足する。$\gamma=0$ では上限階数式から
+$y_2=0$ である。残る二つの選択では
+$y_2(z-1/t)=y_2(q+tr)=0$ となる。
+従って $y_2\ne0$ なら $z=1/t$、$q=-tr$ である。
+この枝で $a=1$ ならさらに $y_0=try_2$ が従う。
+$a=0,b=1$ と $a=1$ の各代入で自己準同型階数が不足する。
+各上限階数式の帰結と分数体上の自己準同型階数は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}
