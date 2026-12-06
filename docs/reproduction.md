@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.324。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.325。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.325 の命題 `prop:cross-vw-u-w-square-quartic-three-by-four-rank-one` は成分検算で確認する。$3\times4$ 行列束の共通核、定数ピボット圧縮後のブロックと行列式の分解を検査する。
 
 v0.324 の命題 `prop:cross-vw-u-w-square-quartic-two-pencil-rank-one-boundary` は成分検算で確認する。階数一の中間写像が定める直線を保つ標準形で、局所化、変形の逆代入、固定族の接合階数を検査する。
 

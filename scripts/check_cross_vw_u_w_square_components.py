@@ -3827,6 +3827,39 @@ def check_two_quadratic_pencils_rank_one_boundary():
     print("two quadratic pencils: rank-one boundary verified")
 
 
+def check_quartic_three_by_four_rank_one_arrow():
+    x, y = (0, 1, 1, 1, 1), (1, 1, 2, 2, 2)
+    ranks = (3, 8, 6, 1)
+    _, compressed, (U, V, _), W, _, _ = chart((x, y, (1,), ranks))
+    assert W.todok() == {(0, 1): 1}
+    a, b, c, d = (*U[:2, 0], *V[:2, 0])
+    A, B = U[2:5, 2:5], V[2:5, 2:5]
+    zeros = dict.fromkeys((*U[2:5, 1], *V[2:5, 1]), 0)
+    matrix = [dense(block).xreplace(zeros) for block, _ in compressed]
+    assert tuple(rank for _, rank in compressed) == (3, 6, 5, 1)
+    assert dense(compressed[0][0]) == V[2:5, 1:5].col_join(-U[2:5, 1:5])
+    assert matrix[0] == s.zeros(6, 1).row_join(B.col_join(-A))
+    X = s.Matrix([d, -b])
+    assert matrix[1][:, 7] == s.zeros(8, 1)
+    assert matrix[1][:, [6, 0, 1, 2, 3, 4, 5, 8, 9, 10]] == s.diag(X, (-B).row_join(A), A)
+    head = s.Matrix([[-d, b, 0], [c, -a, a], [0, 0, b]])
+    assert matrix[2] == s.diag(head, B)
+    assert matrix[3] == s.Matrix([c, d])
+    u, v, w = s.symbols("u v w")
+    net = (u*U+v*V+w*W).xreplace(zeros)
+    assert s.expand(net.det(method="domain-ge")+w*(b*u+d*v)*(u*A+v*B).det()) == 0
+    for other in ((3, 8, 6, 1), (3, 9, 5, 1)):
+        _, compressed, (U, V, _), W, _, _ = chart((x, y, (2,), other))
+        assert W.todok() == {(0, 1): 1, (1, 2): 1}
+        assert compressed[0][1] == 3
+        assert dense(compressed[0][0]) == V[2:5, 1:5].col_join(-U[2:5, 1:5])
+        zeros = dict.fromkeys((*U[2:5, 1], *V[2:5, 1]), 0)
+        net = (u*U+v*V+w*W).xreplace(zeros)
+        assert s.expand(net.det(method="domain-ge")
+                        +w*(U[1, 0]*u+V[1, 0]*v)*(u*U[2:5, 2:5]+v*V[2:5, 2:5]).det()) == 0
+    print("quartic three-by-four rank-one arrow: common-kernel block ranks verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3890,3 +3923,4 @@ if __name__ == "__main__":
     check_two_quadratic_pencils_first_endpoints()
     check_two_quadratic_pencils_rank_two_boundary()
     check_two_quadratic_pencils_rank_one_boundary()
+    check_quartic_three_by_four_rank_one_arrow()
