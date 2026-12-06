@@ -11773,3 +11773,62 @@ C=\begin{pmatrix}0&D&0&h\\T&-A&T&0\\0&0&k&h\end{pmatrix}
 それらの行には他の列の成分がない。従ってこの部分は真の直和因子である。
 いずれの枝も Schur 性に反する。
 \end{proof}
+
+\begin{proposition}
+\label{prop:cross-vw-u-square-w-gap-high-target}
+$(vw,u^2w)$ 型で入側重み $(0,1,1,2,3)$、出側重み
+$(1,2,2,3,5)$ の配置の階数列 $(0,1,2,4,5,4,2,0)$ は、
+第二行列式が非零なら Schur 性に反する。
+\end{proposition}
+\begin{proof}
+次数二と $-3$ の階数から、最初の $u$ の係数と最後の $v$ の
+係数が非零であり、また中央二次元出側への $v$ の列が非零である。
+これらを正規化すると第二行列束は
+\[
+N=\begin{pmatrix}
+u&wt&wz&0&0\\v&ua&ub&wf&0\\0&uc&uj&wg&0\\
+0&vd&ve&ur&wh\\0&0&0&0&v
+\end{pmatrix}.
+\]
+$A=\bigl(\begin{smallmatrix}a&b\\c&j\end{smallmatrix}\bigr)$、
+$S=(t,z)$、$D=(d,e)$、$T=(f,g)^t$ とする。
+次数 $-1$ で最後の $v$ の係数を消去すると
+\[
+C=\begin{pmatrix}0&-h&D&0\\T&0&-A&T\\0&0&0&r\end{pmatrix}
+\]
+が残り、その階数は三である。$E=dz-et$、$F=cz-jt$ とすると、
+次数一の五次小行列式に $\det(A)E,cE,jE,dF,eF$ が符号を除いて現れる。
+これらは階数四のため零である。
+
+$T=0$ なら次数零で中央の $v$ の列を消去した残りは、零列を除き
+$\bigl(\begin{smallmatrix}S&S\\-D&0\\0&A\end{smallmatrix}\bigr)$
+である。その階数四には $A$ の可逆性と $S,D$ の独立性が必要で、
+$\det(A)E=0$ に反する。
+
+$T$ が非零で中央の $v$ の列と従属なら $T=(1,0)^t$ にする。
+行列式の非零性から $(c,j)\ne0$ である。
+$r\ne0$ なら $C$ の四次小行列式 $chr,jhr,r(ce-dj)$ の消滅から
+$h=0$ と $D\in\mathbb C(c,j)$ を得る。
+$r=0$ なら行列式より $ce-dj\ne0$ である。
+従って次数一の条件 $cE=jE=dF=eF=0$ は $S=0$ を与える。
+
+残る枝では $T=(0,1)^t$ にする。$\Delta=ae-bd$ とすると行列式は
+\[
+v\bigl(r\det(A)u^4+(rF-\Delta)u^2vw-Ev^2w^2\bigr).
+\]
+$r=0$ では、もし $a=b=0$ なら $C$ の階数が二以下となる。
+従って $(a,b)\ne0$ であり、次数零の六次小行列式 $aE,bE$ から
+$E=0$、行列式から $\Delta\ne0$ を得る。$S=\lambda D$ と書くと、
+次数零の別の六次小行列式は符号を除き $d\lambda\Delta$ と
+$e\lambda\Delta$ だから $\lambda=0$ である。
+$r\ne0$ かつ $(a,b)\ne0$ では、$C$ の四次小行列式
+$ahr,bhr,r\Delta$ の消滅より $h=0$ と $D\in\mathbb C(a,b)$ を得る。
+$r\ne0$ かつ $(a,b)=0$ では、$(c,j)\ne0$ なら $E=0$ であり、
+もし $D\ne0$ なら $F=0$ となって行列式が零になる。
+従ってこの枝は $D=0$ または $A=0$ で覆われる。
+
+以上の順に六場合を得る。自由係数を独立変数とする有理関数体上の
+自己準同型方程式の階数は $48,47,48,48,48,45$ である
+（\texttt{check\_gap\_high\_target}）。
+特殊化で階数は増えず、どの場合も Schur 性に必要な四十九に達しない。
+\end{proof}
