@@ -14024,3 +14024,39 @@ $Pe_1=pe_1$ であり，$P$ の $f$ 行は $z e_4^{\mathsf t}+p f^{\mathsf t}$�
 従って $H$ は $P,B,Q$ の非 scalar な共通自己準同型となり，
 Schur 性に反する。
 \end{proof}
+
+\begin{corollary}[冪零型 $(4,1)$ の積階数二の全排除]
+\label{cor:cross-product-distinct-roots-nilpotent-four-excluded}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で $B$ が冪零なら，
+$\operatorname{rank}(BP)=1$ である。
+\end{corollary}
+\begin{proof}
+未排除の冪零型は $(4,1)$ なので，積階数二を仮定して
+命題~\ref{prop:cross-product-distinct-roots-nilpotent-four-zero} と
+系~\ref{cor:cross-product-distinct-roots-nilpotent-four-equal} の正規形を用いる。
+$s=0$、$p,\omega$ は相異なる二根なので $t\in\{1,2,3,4,5\}$ である。
+
+$B$ と可換な基底変換を順に適用する。
+一次鎖 $f$ のスカラー変換で $\beta=1$ とし，
+$I+c E_{f,4}$ による共役で $w$ を零にできる。
+実際 $P_{3,4}$ は $c\beta$ だけ変わる。
+$I+cB^2$ の共役で $u$ は $-cp$ だけ変わるので零にできる。
+次に $I+cE_{1,f}$ で $d$ は $c(\omega-p)$ だけ変わるので零にでき，
+最後に $I+cB^3$ で $v$ は $-cp$ だけ変わるので零にできる。
+各変換はそれまでに零にした成分を保つ。
+接合条件 $z+(w/\beta)\omega=\omega/\beta$ より，この基底で $z=\omega$ である。
+従って $P=\operatorname{diag}(p,p,0,0,\omega)-E_{3,f}+\omega E_{f,4}$ を得る。
+
+この正規形で $P,Q$ を固定し，$B$ の一次変形を $E_{11}$ とする。
+正規化は $s=0$ なのでこの変形は $N(t,0,1)=I$ を保つ。
+$M$ を標準交代 block，二直線商 block と
+式~\eqref{eq:cross-conic-canonical-extension} の拡大 block からなる第一 net とする。
+接合行列 $\Phi(M,N)$ は階数十八であり，この変形の線型化
+$\Phi(M,(0,E_{11},0))$ をその左右核で評価すると七次の零行列になる。
+この等式は $t$ の五通りと $(p,\omega)$ の二順序の全十場合を
+有理数上で計算する \texttt{scripts/check\_cross\_nilpotent\_four\_tangent.py}
+で検証する。
+一方，正規化を保つ基底変換の $B$ 方向は交換子であり，跡は零である。
+$\operatorname{tr}E_{11}=1$ なので上の非零微分核は基底変換から来ず，
+第二方向の剛性に反する。
+\end{proof}
