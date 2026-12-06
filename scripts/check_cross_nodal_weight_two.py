@@ -49,10 +49,10 @@ def normalized_test(blocks, determinant, patterns, columns, rows, requirements,
     return test(profile, (), specialized_patterns, requirements, kernel, cokernel)
 
 
-def compressed_ideal(blocks, profile, substitutions, *, max_terms=None):
+def compressed_ideal(blocks, profile, substitutions, *, max_terms=None, last_variable=None):
     normalized = specialize_blocks(blocks, substitutions)
     variables = sorted({symbol for block in normalized.values() for value in block.values()
-                        for symbol in value.free_symbols}, key=str)
+                        for symbol in value.free_symbols}, key=lambda symbol: (symbol == last_variable, str(symbol)))
     ring, identity = normal_forms(groebner([], variables))
     compressed = {
         degree: remove_constant_pivots(block, rank, ring)

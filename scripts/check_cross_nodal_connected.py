@@ -118,8 +118,13 @@ def pencil_interval_charts(layout, ranks, point, *, zero=0):
 PENCIL_EVALUATION_POINTS = ((1, 0), (0, 1), (1, 1), (1, -1), (1, 2), (1, -2))
 
 
-def interval_incidence_possible(case, profile, substitutions, *, higher_ranks):
-    base, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
+def interval_incidence_possible(case, profile, substitutions, *, higher_ranks, open_parameter=False):
+    parameter = s.Symbol("lambda") if open_parameter else None
+    base, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6, last_variable=parameter)
+    if parameter is not None:
+        inverse = s.Symbol("lambda_open_inverse")
+        variables = [variable for variable in base.gens if variable != parameter]
+        base = groebner([*base, 1-inverse*parameter*(parameter-1)], [*variables, parameter, inverse])
     if base.contains(s.Integer(1)) or projected_obstruction(
         case, profile, substitutions, base, compress_projection=True,
     ) is not None:
@@ -134,9 +139,11 @@ def interval_incidence_possible(case, profile, substitutions, *, higher_ranks):
     )
 
 
-def pencil_interval_possible(case, layout, profile, ranks, *, degree, zero, higher_ranks=False):
+def pencil_interval_possible(case, layout, profile, ranks, *, degree, zero, higher_ranks=False, open_parameter=False):
     return any(
-        interval_incidence_possible(case, profile, substitutions, higher_ranks=higher_ranks)
+        interval_incidence_possible(
+            case, profile, substitutions, higher_ranks=higher_ranks, open_parameter=open_parameter,
+        )
         for point in PENCIL_EVALUATION_POINTS[:degree+1]
         for substitutions in pencil_interval_charts(layout, ranks, point, zero=zero)
     )
@@ -427,10 +434,12 @@ DOUBLE_ROOT_QUARTIC_INTERVAL_CHARTS = {
 }
 
 
-THREE_ROOTS_QUARTIC_INTERVAL_CHARTS = DOUBLE_ROOT_QUARTIC_INTERVAL_CHARTS - {
+THREE_ROOTS_QUARTIC_PARAMETER_CHARTS = {
     (((0, 0, 0, 1, 1), (1, 1, 1, 1, 2)), (0, 4, 11, 3), (2,)),
     (((0, 0, 1, 1, 1), (1, 1, 1, 2, 2)), (0, 7, 9, 2), (2,)),
 }
+
+THREE_ROOTS_QUARTIC_INTERVAL_CHARTS = DOUBLE_ROOT_QUARTIC_INTERVAL_CHARTS - THREE_ROOTS_QUARTIC_PARAMETER_CHARTS
 
 
 FIRST_QUARTIC_SCHUR_CHART = (
@@ -827,6 +836,12 @@ def check(*, degrees=None, model_names=None, localized=False):
                     case, layout, profile, ranks, degree=degree, zero=weights.index(0), higher_ranks=True,
                 ):
                     continue
+            if name == "three roots" and degree == 4 and chart in THREE_ROOTS_QUARTIC_PARAMETER_CHARTS:
+                if not pencil_interval_possible(
+                    case, layout, profile, ranks, degree=degree, zero=weights.index(0),
+                    higher_ranks=True, open_parameter=True,
+                ):
+                    continue
             if name == "double root" and degree == 4 and chart == LAST_DOUBLE_ROOT_QUARTIC_INTERVAL_CHART:
                 if not last_double_quartic_interval_possible(case, layout, profile, ranks):
                     continue
@@ -1094,7 +1109,7 @@ def check_empty_minor():
 
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (3, 4, 6), 4: (0, 0, 0), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (3, 4, 6), 4: (3, 3, 3), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (3, 4, 6), 4: (1, 1, 1), 5: (0, 0, 0)},
     "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
 }
 
