@@ -4886,6 +4886,30 @@ def check_quartic_bordered_two_second_three_third_two():
     print("quartic bordered two second three third two: fixed ranks 19, 23, 23, 23 verified")
 
 
+def check_quartic_bordered_two_final():
+    x, y = (0, 1, 1, 1, 2), (1, 1, 2, 2, 3)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (2, 1), (1, 4, 8, 4, 1)))
+    t, a = s.symbols("t a")
+    c, d = U[:2, 0], V[:2, 0]
+    X, Z = U[2:3, 1:4], U[3:4, 1:4]
+    F = V[2:4, 1:4]
+    independent = {**dict(zip(c, [1, 0])), **dict(zip(d, [0, 1])),
+                   U[4, 4]: 0, **dict.fromkeys(F[:, [0, 2]], 0)}
+    zero_c = {**dict.fromkeys(c, 0), **dict(zip(d, [1, 0])), U[4, 4]: 0}
+    cases = (
+        (independent, dict.fromkeys(Z, 0), 20),
+        (independent, {F[1, 1]: 0, Z[1]: 0, Z[2]: 0}, 22),
+        (independent, {**dict.fromkeys(F, 0), **dict(zip(U[2:4, 2], t*U[2:4, 3]))}, 20),
+        (independent, {F[1, 1]: 0, **dict(zip(X, a*Z))}, 18),
+        (zero_c, {**dict(zip(X, a*Z)), **dict.fromkeys(F[1:2, :], 0)}, 17),
+        (zero_c, {**dict.fromkeys(Z, 0), X[2]: 0, F[1, 2]: 0}, 19),
+    )
+    for head, boundary, expected in cases:
+        normal = {**head, **boundary}
+        assert second_differential_rank([matrix.xreplace(normal) for matrix in (U, V, W)]) == expected
+    print("quartic bordered two final: six fixed branch differential ranks verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4984,3 +5008,4 @@ if __name__ == "__main__":
     check_quartic_bordered_two_zero_d_final()
     check_quartic_bordered_two_second_third_two()
     check_quartic_bordered_two_second_three_third_two()
+    check_quartic_bordered_two_final()
