@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -1671,7 +1671,7 @@ def check_invariant_line_quartic():
 
 
 def check_rectangular_pencil_invertible_ends():
-    profile = ((0, 1, 1, 1, 2), (1, 2, 2, 2, 2), (1, 1), (0, 5, 8, 4, 1))
+    profile = RECTANGULAR_QUARTIC_PROFILE
     _, _, (U, V, _), W, _, equations = chart(profile)
     a, b = U[0, 0], V[0, 0]
     X, Y = U[1, 1:4], V[1, 1:4]
@@ -1711,7 +1711,7 @@ def check_rectangular_pencil_invertible_ends():
 
 
 def check_rectangular_pencil_cyclic_rows():
-    profile = ((0, 1, 1, 1, 2), (1, 2, 2, 2, 2), (1, 1), (0, 5, 8, 4, 1))
+    profile = RECTANGULAR_QUARTIC_PROFILE
     _, _, (U, V, _), W, _, equations = chart(profile)
     a, b = U[0, 0], V[0, 0]
     X, Y = U[1, 1:4], V[1, 1:4]
@@ -1761,6 +1761,79 @@ def check_rectangular_pencil_cyclic_rows():
     print("rectangular quartic pencil: cyclic row dimensions two and three are excluded")
 
 
+def check_rectangular_pencil_eigenrow():
+    profile = RECTANGULAR_QUARTIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[0, 0], V[0, 0]
+    X, Y = U[1, 1:4], V[1, 1:4]
+    A, B = U[2:, 1:4], V[2:, 1:4]
+    z, r, s0, l, m, n = s.symbols("z r s0 l m n")
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+
+    def substitution(t, matrix, head):
+        return {**head, **dict(zip(A, s.eye(3)-t*matrix)), **dict(zip(B, matrix)),
+                **dict(zip(X, (0, -t, 0))), **dict(zip(Y, (0, 1, 0)))}
+
+    def assert_non_schur(t, matrix, head):
+        sub = substitution(t, matrix, head)
+        assert any(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank() < bound
+                   for bound, rows in endomorphisms)
+
+    def assert_family(t, matrix, head):
+        sub = substitution(t, matrix, head)
+        assert all(s.cancel(poly.xreplace(sub)) == 0 for poly in equations)
+
+    for t in (1, 2):
+        k = s.Rational(1, t)
+        roots = (s.S.Zero, k, z)
+        for index, eigenvalue in enumerate(roots):
+            alpha, beta = [root for j, root in enumerate(roots) if j != index]
+            d = alpha+beta-l
+            matrix = s.Matrix([[eigenvalue, 0, 0], [r, l, m], [s0, n, d]])
+            characteristic = l*d-m*n-alpha*beta
+            for head in ({a: 1}, {a: 0, b: 1}):
+                polys = {s.expand(poly.xreplace(substitution(t, matrix, head)))
+                         for poly in equations} | {characteristic}
+                variables = sorted(set().union(*(poly.free_symbols for poly in polys)), key=str)
+                basis = s.groebner(polys, *variables, order="grevlex")
+                if index == 0 and head[a] == 1:
+                    necessary = [b*(l-k), b*m, b*n, b*r, b*(z-k), m*s0-d*r]
+                elif index == 0:
+                    necessary = [l-k, m, n, z-k]
+                elif index == 1:
+                    necessary = [z-k, l-k, m, r] if head[a] == 1 else [z-k]
+                elif head[a] == 1:
+                    h = b*(t*z-1)+z
+                    necessary = [r*h, (z-k)*h, b*(l-k), b*m, z*(l-k), z*m,
+                                 (l-k)*r+m*s0, m*(-l*s0+n*r)]
+                else:
+                    necessary = [(z-k)**2]
+                assert all(basis.reduce(poly)[1] == 0 for poly in necessary)
+
+        for head in ({a: 0, b: 1}, {a: 1}):
+            assert_non_schur(t, s.Matrix([[0, 0, 0], [r, k, 0], [s0, 0, k]]), head)
+        for lower in (s.Matrix([[0, 1], [0, k]]), s.Matrix([[0, 0], [n, k]]),
+                      s.Matrix([[k, 0], [n, 0]])):
+            matrix = s.Matrix([[k, 0, 0], [r, *lower[0, :]], [s0, *lower[1, :]]])
+            assert_non_schur(t, matrix, {a: 0, b: 1})
+        assert_non_schur(t, s.Matrix([[k, 0, 0], [0, k, 0], [s0, n, 0]]), {a: 1})
+        for matrix in (s.Matrix([[0, 0, 0], [r, k, 0], [s0, n, 0]]),
+                       s.Matrix([[0, 0, 0], [r, 0, 1], [k*r, 0, k]]),
+                       s.Matrix([[0, 0, 0], [0, 0, 0], [s0, n, k]])):
+            assert_non_schur(t, matrix, {a: 1, b: 0})
+
+        d = k+z-l
+        moving_head = {a: 1, b: 0}
+        assert_family(t, s.Matrix([[0, 0, 0], [r, l, m], [d*r/m, (l*d-k*z)/m, d]]),
+                      moving_head)
+        for alpha, beta in ((k, z), (z, k)):
+            assert_family(t, s.Matrix([[0, 0, 0], [0, alpha, 0], [s0, n, beta]]),
+                          moving_head)
+        assert_family(t, s.Matrix([[z, 0, 0], [r, k, 0], [s0, n, 0]]),
+                      {a: 1, b: z/(1-t*z)})
+    print("rectangular quartic pencil: eigenrow branches are non-Schur or move the determinant")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -1792,3 +1865,4 @@ if __name__ == "__main__":
     check_invariant_line_quartic()
     check_rectangular_pencil_invertible_ends()
     check_rectangular_pencil_cyclic_rows()
+    check_rectangular_pencil_eigenrow()

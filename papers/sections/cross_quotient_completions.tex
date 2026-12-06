@@ -5318,3 +5318,62 @@ $a=0,b=1$ と $a=1$ の各代入で自己準同型階数が不足する。
 各上限階数式の帰結と分数体上の自己準同型階数は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[両端特異な長方形四次配置の排除]
+\label{prop:cross-vw-u-w-square-rectangular-eigenrow}
+前命題に残る巡回部分空間が一次元の枝には、第二方向の剛性を
+持つ Schur 点がない。この重み配置は全排除される。
+残余は十九重み配置、三十一正規化、七十階数候補であり、
+$r=3$ が二十一、$r=4$ が四十九である。
+\end{proposition}
+\begin{proof}
+$k=1/t$ とし、$B$ の固有値を $0,k,z$ とする。
+$eB=\lambda e$ である。$Y$ が $e$ に比例するなら
+$P=B-\lambda I$ は非零で $eP=YP=0$ である。$P$ を始域の重み一と
+終域の重み二の下三成分に作用させ、他の成分では零とすると、
+非スカラー自己準同型が得られる。
+
+$Y$ が $e$ と独立なら、共変ベクトルの基底を $e,Y$ から延長し、
+$Y=(0,1,0)$ とする。対応する終域の基底変換で
+$(X+tY;A+tB)=(0;I)$ を保てる。行列を
+\[
+ B=\begin{pmatrix}\lambda&0&0\\r&\ell&m\\s&n&d\end{pmatrix}
+\]
+と書く。下右の二次 block の固有値を $\alpha,\beta$ とすれば、
+$d=\alpha+\beta-\ell$、$\ell d-mn=\alpha\beta$ である。
+以下の上限階数式の帰結は $t=1,2$ の双方で成り立つ。
+
+\emph{$\lambda=0$ の場合。}
+$a=0,b=1$ なら $\ell=z=k,m=n=0$ で、自己準同型階数が不足する。
+$a=1$ なら $b$ と $\ell-k,m,n,r,z-k$ の各積が零であり、
+$m s=d r$ である。$b\ne0$ は先ほどと同じ下右のスカラー block
+となって非 Schur である。$b=0,m\ne0$ では
+$s=d r/m,n=(\ell d-kz)/m$ と置けば $z$ を動かせる。
+$m=0,d\ne0$ では $r=0$、$(\ell,d)=(k,z)$ または $(z,k)$ であり、
+それぞれ $z$ を動かせる。$m=d=0$ なら $z=0,\ell=k$ で、
+自己準同型階数が不足する。
+
+\emph{$\lambda=k$ の場合。}
+$z=k$ が従う。$a=1$ では $\ell=k,m=r=0$ となり非 Schur である。
+$a=0,b=1$ では、$m=0$ なら $\ell=0$ または $k$ である。
+$m\ne0$ なら、下右 block の第一共変ベクトルとその像を基底に取り、
+その block を $\left(\begin{smallmatrix}0&1\\0&k\end{smallmatrix}\right)$
+にできる。三形で自己準同型階数が不足する。
+
+\emph{$\lambda=z$ の場合。}
+$a=0,b=1$ では $(z-k)^2=0$ で、前の場合に含まれる。
+$a=1$ とし、$h=b(tz-1)+z$ と置くと $rh=(z-k)h=0$ である。
+$(b,z)\ne(0,0)$ なら $\ell=k,m=0$ である。
+$z=k$ なら $h=k$、従って $r=0$ で、自己準同型階数が不足する。
+$z\ne k$ なら $b=z/(1-tz)$ と置いて $z$ を動かせる。
+$b=z=0$ では $(\ell-k)r+ms=0$ が成り立つ。
+$m=0$ なら $\ell=0$ または $k$ で、前者は $r=0$ となり非 Schur、
+後者は $b=z/(1-tz)$ の族に含まれる。$m\ne0$ では
+下右 block を先ほどと同じ形にできる。このとき $s=kr$ となり、
+自己準同型階数が不足する。
+
+各変形は上限階数式を満たす。第二行列式は
+$-wk uv(au+bv)((1-tz)u+zv)$ なので、上の各族でその射影類が動き、
+第二方向の剛性が破れる。上限階数式の帰結、自己準同型階数と
+各代入は \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}
