@@ -64,25 +64,48 @@ def localized_projected_possible(case, layout, weights, profile, substitutions, 
     return False
 
 
-def pencil_open_possible(case, layout, weights, profile, substitutions, *, degree, max_terms=2, base=None):
+def pencil_diagonal_blocks(source, target):
+    """Cut where source and shifted target have equal cumulative dimensions."""
+    size = len(source)
+    breaks = [0]
+    for boundary in sorted(set(source) | {weight - 1 for weight in target})[1:]:
+        columns = sum(weight < boundary for weight in source)
+        rows = sum(weight <= boundary for weight in target)
+        if rows == columns and breaks[-1] < rows < size:
+            breaks.append(rows)
+    breaks.append(size)
+    return tuple(zip(breaks, breaks[1:]))
+
+
+def evaluated_pencil_factors(layout, weights, substitutions, point):
     source, target = layout
     zero = weights.index(0)
     linear_arrows = tuple(arrow for arrow in range(3) if arrow != zero)
+    values = {zero: 1, **dict(zip(linear_arrows, point))}
+    factors = []
+    for start, end in pencil_diagonal_blocks(source, target):
+        block = s.Matrix(end-start, end-start, lambda row, col: sum(
+            values[arrow]*s.Symbol(f"n{arrow}_{5*(start+row)+(start+col)}").subs(substitutions)
+            for arrow, weight in enumerate(weights)
+            if target[start+row]-source[start+col] == weight
+        ))
+        determinant = block.det(method="domain-ge")
+        if not determinant:
+            return None
+        factors.extend(factor for factor, _ in s.factor_list(determinant)[1])
+    return tuple(sorted(set(factors), key=str))
+
+
+def pencil_open_possible(case, layout, weights, profile, substitutions, *, degree, max_terms=2, base=None):
     if base is None:
         base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=max_terms)
 
     # A binary form of degree d vanishing at d+1 distinct points is zero.
     points = ((1, 0), (0, 1), (1, 1), (1, -1), (1, 2), (1, -2))
     for point in points[:degree+1]:
-        values = {zero: 1, **dict(zip(linear_arrows, point))}
-        evaluated = s.Matrix(5, 5, lambda i, j: sum(
-            values[arrow]*s.Symbol(f"n{arrow}_{5*i+j}").subs(substitutions)
-            for arrow, weight in enumerate(weights) if target[i]-source[j] == weight
-        ))
-        determinant = evaluated.det(method="domain-ge")
-        if not base.reduce(determinant)[1]:
+        factors = evaluated_pencil_factors(layout, weights, substitutions, point)
+        if factors is None or any(not base.reduce(factor)[1] for factor in factors):
             continue
-        factors = [factor for factor, _ in s.factor_list(determinant)[1]]
         inverses = s.symbols(f"pencil_inverse:{len(factors)}")
         localized = groebner(
             [*base, *(1-z*factor for z, factor in zip(inverses, factors))],
@@ -141,6 +164,11 @@ def square_schur_open(layout, weights, substitutions, base, *, weight_only=None)
 
 FIRST_QUARTIC_SCHUR_CHART = (
     ((0, 1, 2, 2, 3), (1, 2, 2, 3, 4)), (0, 3, 5, 6, 3, 1), (1, 2, 1),
+)
+
+
+SPLIT_QUARTIC_RANK_CHART = (
+    ((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (1, 6, 7, 3, 1), (1, 2),
 )
 
 
@@ -271,7 +299,7 @@ def check(*, degrees=None, model_names=None, localized=False):
                 layout, profile, ranks
             ) == CUBIC_EVALUATION_CHART:
                 continue
-            ideal, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=4)
+            ideal, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=4)
             if projected_obstruction(case, profile, substitutions, ideal) is not None:
                 continue
             if schur_obstruction(layout, weights, substitutions, ideal) is not None:
@@ -300,6 +328,14 @@ def check(*, degrees=None, model_names=None, localized=False):
                 if opened is None or not pencil_open_possible(
                     case, layout, weights, profile, substitutions, degree=4, base=opened,
                 ):
+                    continue
+            if degree == 4 and name == "split quadratic" and (
+                layout, profile, ranks
+            ) == SPLIT_QUARTIC_RANK_CHART:
+                entries, required = compressed[-2]
+                ring, reduce = normal_forms(ideal)
+                assert required == 4
+                if next(block_minors(entries, required, ring, lru_cache(maxsize=8192)(reduce)), None) is None:
                     continue
             if degree == 4 and name == "split quadratic" and (
                 layout, profile, ranks
@@ -401,7 +437,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 22, 32), 4: (11, 20, 23), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 22, 32), 4: (11, 20, 23), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (8, 28, 41), 4: (13, 28, 33), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (8, 28, 41), 4: (13, 27, 32), 5: (0, 0, 0)},
 }
 
 
