@@ -4516,6 +4516,36 @@ def check_quartic_double_pencil_one_one_third_four():
     print("quartic double pencil third four: kernel quotient formula verified")
 
 
+def check_quartic_double_pencil_one_one_final():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 2, 2, 2)
+    _, compressed, (U, V, _), W, _, _ = chart((x, y, (1, 1), (0, 4, 8, 5, 1)))
+    third = dense(compressed[2][0])
+    A, B = U[:2, :2], V[:2, :2]
+    C, D = U[3:5, 2:4], V[3:5, 2:4]
+    X, Y = U[2:3, 2:4], V[2:3, 2:4]
+    M, N = Y.col_join(D), X.col_join(C)
+    n1, n2, a, b = s.symbols("n1 n2 a b")
+    n = s.Matrix([n1, n2])
+    e = s.Matrix([1, 0, 0])
+    independent = {
+        **dict(zip(A, [a, 0, 1, 0])),
+        **dict(zip(B, [0, b, 0, 1])),
+    }
+    projected = third[2:5, [0, 1, 4, 5]].xreplace(independent)
+    projected = (-projected[2:3, :]).col_join(projected[:2, :])
+    quotient = projected[:, :2].row_join(projected[:, 2:]*n)
+    formula = (-M[:, 1]).row_join(N[:, 1]).row_join(n1*M[:, 0]-e*(X*n)[0])
+    assert (quotient-formula).applyfunc(s.expand) == s.zeros(3, 3)
+    d_zero = {**dict(zip(A[1:2, :], [0, 1])), **dict(zip(B, s.diag(1, 0)))}
+    c_zero = {**dict.fromkeys(A[1:2, :], 0), **dict(zip(B, s.eye(2)))}
+    assert third[2:, [0, 1, 2, 4, 5]].xreplace(d_zero) == third[2:, [0, 1, 2, 4, 5]].xreplace(c_zero)
+    fixed = {**independent, **dict.fromkeys(C, 0), **dict(zip(D, s.eye(2)))}
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=-1)
+    assert bound == 10
+    assert DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(fixed)).rank() == 8
+    print("quartic double pencil final: quotient formulas and negative-weight rank verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4599,3 +4629,4 @@ if __name__ == "__main__":
     check_quartic_double_pencil_one_one_fourth_three()
     check_quartic_double_pencil_one_one_zero_row()
     check_quartic_double_pencil_one_one_third_four()
+    check_quartic_double_pencil_one_one_final()
