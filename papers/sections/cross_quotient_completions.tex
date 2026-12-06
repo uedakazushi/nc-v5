@@ -3823,3 +3823,42 @@ $(1,5,6,11,3,2)$ に対して、上記の順に
 従ってこれらは全特殊化での上界であり、どの枝も Schur 性を満たさない。
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が階数を検算する。
 \end{proof}
+
+\begin{proposition}[$(vw,uw^2)$ 型の別の四次接合階数層の排除]
+\label{prop:cross-vw-u-w-square-moving-quartic-exclusion}
+$r=4$、source・target の重みが $(0,1,2,2,3)$ と $(1,2,3,3,3)$、
+$N_w$ の重み別階数が $(1,1,1)$、接合の重み別階数が
+$(0,4,7,5,2,0)$ の層には第二方向の剛性を持つ Schur 点がない。
+残る階数候補は $r=3$ が二十八、$r=4$ が六十八である。
+\end{proposition}
+\begin{proof}
+$W=N_w$ の非零成分を $W_{12}=W_{23}=W_{35}=1$ と正規化する。
+$U,V$ を第二 net の $u,v$ 係数行列として、
+$(a,b,c,d)=(U_{11},V_{11},U_{22},V_{22})$ と置く。
+$P,Q$ は $U,V$ の第4・第5行と第3・第4列の部分行列とする。
+$M$ は第3行から第5行までで $V$ の第3・第4列と
+$U$ の第4列を並べた $3\times3$ 行列とする。このとき
+\[
+ \det(uU+vV+wW)=w(au+bv)(cu+dv)\det(uP+vQ).
+\]
+圧縮した上限階数の小行列式には符号を除き $b,a^2d$ がある。
+非零行列式により $a\ne0$ なので $d=0$、さらに $c\ne0$ である。
+$b=d=0$ を代入すると、非零の上限階数式は符号を除き
+$c\det P\det M$ だけである。
+従ってこの開条件の下で上限階数集合は $\det P=0$ と $\det M=0$
+の二つで覆われる。それぞれ余次元一の行列式多様体と自由座標空間の積の
+開部分であり、各行列の成分は独立な座標なので既約である。
+
+両集合で $a=c=1$、$Q=\operatorname{diag}(t,1)$ とし、
+$V$ の第3行を零とする。$\det P=0$ の集合で
+$P=\operatorname{diag}(1,0)$、$\det M=0$ の集合で $P=I_2$ とすると、
+第二行列式の射影類はそれぞれ
+$[u^2v(u+tv)]$ と $[u^2(u+tv)(u+v)]$ になる。従って各集合で
+射影類は非定数である。指定階数・非零行列式・Schur 性の部分は
+各集合の開部分なので、空でなければ射影類はそこでも非定数である。
+系 \ref{cor:cross-vw-u-w-square-moving-determinant-component} の議論を
+各集合に適用して第二方向の剛性を排除する。交わりと低階数の特殊化も
+上限階数集合に含まれ、指定階数と Schur 性を満たす限り同じ排除が適用される。
+小行列式と行列式の恒等式は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}

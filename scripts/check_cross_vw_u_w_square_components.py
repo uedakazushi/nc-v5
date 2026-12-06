@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Verify both remaining rank strata on the moving-family chart."""
+"""Verify the geometric exclusions for three rank strata."""
 
 import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
 from check_cross_vw_u_w_square_rank_strata import (
-    NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, graded_endomorphism_equations, graded_layouts,
+    MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
 
@@ -177,6 +177,36 @@ def check_companion():
     print("companion stratum: all five cases are non-Schur")
 
 
+def check_moving_quartic():
+    _, _, (U, V, _), W, variables, equations = chart(MOVING_QUARTIC_PROFILE)
+    assert W.todok() == {(0, 1): 1, (1, 2): 1, (2, 4): 1}
+    a, b, c, d = U[0, 0], V[0, 0], U[1, 1], V[1, 1]
+    P, Q = (M.extract([3, 4], [2, 3]) for M in (U, V))
+    mixed = V.extract([2, 3, 4], [2, 3]).row_join(U.extract([2, 3, 4], [3]))
+    u, v, w, t = s.symbols("u v w t")
+    determinant = (u*U + v*V + w*W).det(method="domain-ge")
+    assert s.expand(determinant - w*(a*u+b*v)*(c*u+d*v)*(u*P+v*Q).det()) == 0
+    assert {b, a**2*d} <= equations | {-g for g in equations}
+
+    base = {b: 0, d: 0}
+    reduced = {s.expand(g.xreplace(base)) for g in equations} - {0}
+    product = s.expand(c*P.det()*mixed.det())
+    assert reduced in ({product}, {-product})
+    assert len(P.free_symbols) == 4 and len(mixed.free_symbols) == 9
+    assert not ({a, b, c, d} & (P.free_symbols | mixed.free_symbols))
+
+    for bottom, defining, expected in (
+        (0, P.det(), u**2*v*w*(u+t*v)),
+        (1, mixed.det(), u**2*w*(u+t*v)*(u+v)),
+    ):
+        point = dict.fromkeys(variables, 0)
+        point.update({a: 1, c: 1, U[3, 2]: 1, U[4, 3]: bottom, V[3, 2]: t, V[4, 3]: 1})
+        assert defining.xreplace(point) == 0
+        assert s.expand(determinant.xreplace(point) - expected) == 0
+    print("quartic stratum: two determinantal components with moving projective determinants")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
+    check_moving_quartic()

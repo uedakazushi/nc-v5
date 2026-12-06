@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.264。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.265。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.265 の命題 `prop:cross-vw-u-w-square-moving-quartic-exclusion` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。上限階数式の特殊化と二つの行列式成分上の射影行列式の変化を確認する。
 
 v0.264 の命題 `prop:cross-vw-u-w-square-companion-stratum-exclusion`は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。同じ重み配置に残る階数層を五場合で覆い、各場合の重み別自己準同型方程式の階数上界を有理関数体上で確認する。残余は31配置・47正規化ケース・97階数候補。
 
