@@ -2887,3 +2887,25 @@ Schur 性には、この上界が $E_t-\mathbf 1_{t=0}$ 以上であることが
 この上界を課す。三、四、五重みの順に $37,152,59$ 階数代表が残る。
 検査は \texttt{scripts/check\_e21\_rank\_stratum\_bounds.py} で再現できる。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e21-endomorphism-flow}
+前命題の共通自己準同型方程式を変数ブロックごとに分けると、
+$E_{21}$ 型の非零第二行列式枝は 二十 配置・七十九 階数代表に限定される。
+\end{proposition}
+
+\begin{proof}
+重み差 $t$ を固定して、各 $X_i,Y_k$ を二部ネットワークの入力頂点とし、
+前命題の $(i,k)$ 方程式を出力頂点とする。
+入力容量はそれぞれ $a_i a_{i+t},b_k b_{k+t}$ である。
+$(i,k)$ 方程式に寄与するのは $X_i,Y_k$ だけであり、
+二つの辺容量はそれぞれ $a_i\rho_{k+t,i+t}$ と $b_{k+t}\rho_{ki}$ である。
+出力容量は二つの像の和の次元
+$a_i\rho_{k+t,i+t}+b_{k+t}\rho_{ki}-\rho_{ki}\rho_{k+t,i+t}$ とする。
+
+前の接合階数の上界と同様、任意のカットから
+この重み差の方程式全体の階数上界が得られる。
+従って最大流が $E_t-\mathbf 1_{t=0}$ 未満なら、Schur 条件に反する。
+先の四百二十一代表の各係数階数割当てを検査すると、
+三、四、五重みの順に $2,45,32$ 階数代表が残る。
+検査は \texttt{scripts/check\_e21\_rank\_stratum\_bounds.py} で再現できる。
+\end{proof}
