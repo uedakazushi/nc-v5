@@ -3575,3 +3575,51 @@ $4$ を $B_i$ の小行列式、$69$ を接合小行列式で排除する。
 残る $75,37$ 組を接合階数へ射影すると主張を得る。
 検査は \texttt{scripts/check\_e22\_singular\_lift\_codimension.py} で再現できる。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e22-singular-lift-schur}
+異基点 $E_{22}$ 型の零第二行列式枝は、三重みの二代表と
+四重みの三代表に限られる。区間対と階数の組はそれぞれ六通り残る。
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:quadratic-distinct-e22-singular-lift-chain-codimension}
+で残った区間表示において、加法持上げ $X,Y$ と可換な基底変換の
+自己準同型を重み差ごとに取る。その中で $U,V,B$ と可換なものは
+第二 net の自己準同型を与える。従ってこの部分空間だけでも、
+重み零では次元一、他の重みでは零であることが Schur 性の必要条件になる。
+
+区間表示の係数は固定されているため、$X,Y$ と可換な
+重み別自己準同型の基底は定数係数の線形消去で求まる。
+その基底から $U,V,B$ との可換条件の行列を作る。
+全パラメータに共通する核を係数比較で検査し、それで排除できない場合は
+区間表示の関数体上で階数を求める。重み零ではスカラー恒等写像による
+既知の列関係を除く。関数体上の階数は特殊化した階数の上界なので、
+必要な階数に届かなければ区間表示全体が排除される。
+
+三重みでは共通核で八組、関数体上の階数で六十一組を排除する。
+四重みではそれぞれ三組、二十八組を排除する。
+残る六組ずつの接合階数への射影が主張を与える。
+検査は \texttt{scripts/check\_e22\_singular\_lift\_endomorphisms.py} で再現できる。
+\end{proof}
+
+\begin{corollary}\label{cor:quadratic-distinct-e22-singular-lift-pencil}
+異基点 $E_{22}$ 型の零第二行列式枝において、区間表示上で束の個別階数と
+結合階数を課すと、三・四重みの二十三、九代表に限られる。
+この検査は前命題の自己準同型検査と独立である。
+\end{corollary}
+
+\begin{proof}
+命題~\ref{prop:quadratic-distinct-e22-singular-lift-chain-codimension} の
+各区間表示に対し、命題~\ref{prop:quadratic-distinct-e22-singular-difference} を通過した
+係数階数の割当てのうち、同じ $B_i$ の階数を持つものを列挙する。
+各重みで $U_i,V_i,[U_i\ V_i],[U_i^t\ V_i^t]^t$ を区間表示の線形座標で書く。
+その有理関数体上の階数は当該行列の全点での階数の上界である。
+これが割当てた階数未満なら、その割当てを排除する。
+それ以外については、割当てた階数の一つ上の小行列式を取る。
+これらと $B_i$ および接合の小行列式の初項の台を合わせ、
+命題~\ref{prop:quadratic-distinct-e22-singular-lift-chain-codimension} と同じ
+余次元検査を行う。
+三重みでは九割当てを階数不足、九十七割当てを小行列式で排除し、
+百十四割当てを残す。四重みではそれぞれ二十四、七十七、五十三割当てである。
+検査は \texttt{scripts/check\_e22\_singular\_lift\_pencil\_minors.py} で再現できる。
+\end{proof}

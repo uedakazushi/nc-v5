@@ -1,6 +1,8 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.599。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.600。[研究方針](../00_research_plan.md) が再開の入口。
+
+v0.600 の異基点 E22 型の零第二行列式枝の自己準同型検査は `python scripts/check_e22_singular_lift_endomorphisms.py` で再現する。三・四重みで各6組、接合階数では2、3代表を残す。独立な束の階数検査は `python scripts/check_e22_singular_lift_pencil_minors.py` で再現する。最新版の組版と全計算の通し検証は未実施。
 
 v0.599 の異基点 E22 型の零第二行列式枝の余次元検査は `python scripts/check_e22_singular_lift_codimension.py` で再現する。有理関数体上の階数と初項の台を計算し、三・四重みで75、37の区間対と階数の組、接合階数では26、13代表を残す。最新版の組版と全計算の通し検証は未実施。
 
