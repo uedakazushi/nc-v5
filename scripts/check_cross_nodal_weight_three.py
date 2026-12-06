@@ -68,6 +68,21 @@ def exclude_short(case):
     assert covered == 4
 
 
+def split_normalized_cover():
+    layout = ((0, 1, 1, 2, 2), (1, 1, 2, 2, 3))
+    other = ((0, 0, 1, 1, 2), (0, 1, 1, 2, 3))
+    return {
+        (layout, (1, 3, 7, 5, 2)): ((2, 2),),
+        (layout, (1, 4, 6, 5, 2)): ((1, 1), (1, 2), (2, 1)),
+        (layout, (1, 4, 7, 4, 2)): ((2, 1), (2, 2)),
+        (layout, (1, 4, 7, 5, 1)): ((2, 1), (2, 2)),
+        (layout, (2, 4, 6, 5, 1)): ((1, 1), (1, 2), (2, 1), (2, 2)),
+        (layout, (2, 4, 7, 4, 1)): ((2, 1), (2, 2)),
+        (layout, (2, 5, 6, 4, 1)): ((1, 2),),
+        (other, (1, 3, 6, 5, 3, 0)): ((1, 2, 0), (1, 2, 1)),
+    }
+
+
 def check():
     target_layouts = (SHORT, LONG)
     seen = set()
@@ -92,18 +107,7 @@ def check():
     census(degrees={3}, survivor=track)
     assert len(split) == 29
     split_remaining = {key: ranks for key, ranks in split.items() if ranks}
-    layout = ((0, 1, 1, 2, 2), (1, 1, 2, 2, 3))
-    other = ((0, 0, 1, 1, 2), (0, 1, 1, 2, 3))
-    assert split_remaining == {
-        (layout, (1, 3, 7, 5, 2)): ((2, 2),),
-        (layout, (1, 4, 6, 5, 2)): ((1, 1), (1, 2), (2, 1)),
-        (layout, (1, 4, 7, 4, 2)): ((2, 1), (2, 2)),
-        (layout, (1, 4, 7, 5, 1)): ((2, 1), (2, 2)),
-        (layout, (2, 4, 6, 5, 1)): ((1, 1), (1, 2), (2, 1), (2, 2)),
-        (layout, (2, 4, 7, 4, 1)): ((2, 1), (2, 2)),
-        (layout, (2, 5, 6, 4, 1)): ((1, 2),),
-        (other, (1, 3, 6, 5, 3, 0)): ((1, 2, 0), (1, 2, 1)),
-    }
+    assert split_remaining == split_normalized_cover()
     print("split quadratic: 2 layouts, 8 profiles, 17 normalized charts remain")
     assert seen == {
         (name, *layout, 3, profile)

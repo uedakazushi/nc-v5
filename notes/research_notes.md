@@ -2081,4 +2081,4 @@ $(w(w-v),-w^3)$ に重み零の一矢と重み一の二矢を用いた。
 
 前段を通過した三型・族の各候補に対し、接合の五次以下の小行列式を
 最大三十六式選んだ別のイデアルを用いた。行列式係数と余因子評価を再検査し、
-最初の二型は各23配置・60候補、第三型は22配置・102候補に絞った。命題 `prop:cross-nodal-value-expanded-cofactor` で第三型の行列式重み三の一配置・一候補を追加排除し、21配置・101候補とした。命題 `prop:cross-nodal-value-weight-two-normalized` では最初の二型の重み二の一配置・二候補を排除し、各22配置・58候補とした。系 `cor:cross-nodal-value-weight-two-excluded` で最後の一配置・一候補も排除し、重み二を全排除。命題 `prop:cross-nodal-value-weight-three-normalized` で最初の二型の重み三から各一配置・四候補を排除。命題 `prop:cross-nodal-split-weight-three-normalized` で第三型の重み三を2配置・8候補（正規化後17場合）に絞り、全重みは19配置・80候補。
+最初の二型は各23配置・60候補、第三型は22配置・102候補に絞った。命題 `prop:cross-nodal-value-expanded-cofactor` で第三型の行列式重み三の一配置・一候補を追加排除し、21配置・101候補とした。命題 `prop:cross-nodal-value-weight-two-normalized` では最初の二型の重み二の一配置・二候補を排除し、各22配置・58候補とした。系 `cor:cross-nodal-value-weight-two-excluded` で最後の一配置・一候補も排除し、重み二を全排除。命題 `prop:cross-nodal-value-weight-three-normalized` で最初の二型の重み三から各一配置・四候補を排除。命題 `prop:cross-nodal-split-weight-three-normalized` で第三型の重み三を2配置・8候補（正規化後17場合）に絞り、全重みは19配置・80候補。命題 `prop:cross-nodal-weight-three-localized` で非零行列式の開集合ごとに接合の厳密階数を検査し、最初の二型の重み三を各3配置・14候補、第三型を2配置・7候補（正規化後13場合）に絞った。
