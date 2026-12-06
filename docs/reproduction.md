@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.509。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.510。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 構造研究の再現と検証範囲（2026-12-06 / 第1版）
@@ -38,7 +38,7 @@ v0.505 の命題 `prop:cross-nodal-weight-four-normalized` は `python scripts/c
 
 v0.505 の命題 `prop:cross-nodal-weight-five-normalized` は `python scripts/check_cross_nodal_weight_five.py` で再現する。重み五の零重み係数の全隣接ブロックを正階数に限定し、第一・第二型の残余が空で第三型が五配置・六プロファイルであることを照合する。
 
-v0.506 では零次小行列式を1に修正した。旧版の節点値非零型の候補数を固定したスクリプトの一部は、修正版で旧被覆にない候補が現れるためアサーションが失敗する。旧被覆を使った全排除の再検証が必要である。重み五は再検証済みで、二重根型・三根族の初期被覆は3配置・6候補と3配置・7候補になり、いずれもその後の検査で全排除される。修正済みの被覆と命題 `prop:cross-nodal-connected-blocks` の適用は `python scripts/check_cross_nodal_connected.py` で調べられる。このスクリプトは冒頭で零次小行列式と階数零の座標射影の回帰を検査し、その後に修正済みの被覆を全列挙する。v0.507 は `python scripts/check_cross_nodal_torus.py` の全重みの初期被覆を更新した。重み二は `python scripts/check_cross_nodal_weight_two.py` で従来の個別排除を再証明し、`python scripts/check_cross_nodal_connected.py --weight 2` で訂正後の残余を照合する。v0.508 の命題 `prop:cross-nodal-corrected-connected` は `python scripts/check_cross_nodal_connected.py` で全重みを再計算する。最初の二型・族の重み三の個別排除は `python scripts/check_cross_nodal_weight_three_localized.py` で再検証する。指定した重みや型だけを検算する場合は `--weight`・`--model` を用いる。行列式係数で局所化した追加検査には `--localized` を用いる。v0.509 の命題 `prop:cross-nodal-corrected-localized-three` の指定した39場合は `python scripts/check_cross_nodal_connected.py --verify-localized-three` で再現する。
+v0.506 では零次小行列式を1に修正した。旧版の節点値非零型の候補数を固定したスクリプトの一部は、修正版で旧被覆にない候補が現れるためアサーションが失敗する。旧被覆を使った全排除の再検証が必要である。重み五は再検証済みで、二重根型・三根族の初期被覆は3配置・6候補と3配置・7候補になり、いずれもその後の検査で全排除される。修正済みの被覆と命題 `prop:cross-nodal-connected-blocks` の適用は `python scripts/check_cross_nodal_connected.py` で調べられる。このスクリプトは冒頭で零次小行列式と階数零の座標射影の回帰を検査し、その後に修正済みの被覆を全列挙する。v0.507 は `python scripts/check_cross_nodal_torus.py` の全重みの初期被覆を更新した。重み二は `python scripts/check_cross_nodal_weight_two.py` で従来の個別排除を再証明し、`python scripts/check_cross_nodal_connected.py --weight 2` で訂正後の残余を照合する。v0.508 の命題 `prop:cross-nodal-corrected-connected` は `python scripts/check_cross_nodal_connected.py` で全重みを再計算する。最初の二型・族の重み三の個別排除は `python scripts/check_cross_nodal_weight_three_localized.py` で再検証する。指定した重みや型だけを検算する場合は `--weight`・`--model` を用いる。行列式係数で局所化した追加検査には `--localized` を用いる。v0.509 の命題 `prop:cross-nodal-corrected-localized-three` の指定した39場合は `python scripts/check_cross_nodal_connected.py --verify-localized-three` で再現する。v0.510 の命題 `prop:cross-nodal-higher-pencil-evaluations` は `python scripts/check_cross_nodal_connected.py --weight 4 --weight 5` で再現する。重み四・五の評価をそれぞれ五点・六点で行い、各評価値の因子を可逆化する。分裂二次型の重み五の最後の正規化では、次数−3の自己準同型方程式の行列式も可逆化する。
 
 v0.498 の系 `cor:cross-nodal-value-weight-two-excluded` は `python scripts/check_cross_nodal_weight_two.py` で再現する。先頭列の比例と比例定数の条件を有理数上で検算し、前段に残った配置の全二十場合を排除する。
 

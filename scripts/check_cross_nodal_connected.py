@@ -22,6 +22,7 @@ from check_cross_nodal_weight_two import (
     OTHER, PROFILES, SOURCE, TARGET, compressed_ideal, prepare_case,
 )
 from check_cross_vw_u_square_w_ideals import block_minors
+from check_cross_vw_u_w_square_rank_strata import graded_endomorphism_equations
 
 
 def connected_zero_weight_charts(source, target, arrow, *, minimum_rank):
@@ -60,14 +61,16 @@ def localized_projected_possible(case, layout, weights, profile, substitutions, 
     return False
 
 
-def cubic_pencil_open_possible(case, layout, weights, profile, substitutions):
+def pencil_open_possible(case, layout, weights, profile, substitutions, *, degree, max_terms=2, base=None):
     source, target = layout
     zero = weights.index(0)
     linear_arrows = tuple(arrow for arrow in range(3) if arrow != zero)
-    base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=2)
+    if base is None:
+        base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=max_terms)
 
-    # A binary cubic vanishing at all four distinct points is zero.
-    for point in ((1, 0), (0, 1), (1, 1), (1, -1)):
+    # A binary form of degree d vanishing at d+1 distinct points is zero.
+    points = ((1, 0), (0, 1), (1, 1), (1, -1), (1, 2), (1, -2))
+    for point in points[:degree+1]:
         values = {zero: 1, **dict(zip(linear_arrows, point))}
         evaluated = s.Matrix(5, 5, lambda i, j: sum(
             values[arrow]*s.Symbol(f"n{arrow}_{5*i+j}").subs(substitutions)
@@ -89,6 +92,37 @@ def cubic_pencil_open_possible(case, layout, weights, profile, substitutions):
         ):
             return True
     return False
+
+
+LAST_WEIGHT_FIVE_CHART = (
+    ((0, 0, 1, 2, 3), (1, 1, 2, 3, 4)), (1, 2, 4, 5, 4, 2), (1, 1, 1),
+)
+
+
+def last_weight_five_schur_possible(case, layout, weights, profile, substitutions):
+    source, target = layout
+    arrows = tuple(
+        s.Matrix(5, 5, lambda i, j: (
+            s.Symbol(f"n{arrow}_{5*i+j}").subs(substitutions)
+            if target[i]-source[j] == weight else 0
+        ))
+        for arrow, weight in enumerate(weights)
+    )
+    zero = weights.index(0)
+    remaining_arrows = arrows[:zero] + arrows[zero+1:]
+    (needed, rows), = graded_endomorphism_equations(
+        source, target, arrows[zero], weight_only=-3, arrows=remaining_arrows,
+    )
+    assert (needed, len(rows), len(rows[0])) == (4, 4, 4)
+    determinant = s.Matrix(rows).det(method="domain-ge")
+
+    base, *_ = compressed_ideal(case[0], profile, substitutions)
+    inverse = s.Symbol("schur_inverse")
+    schur_open = groebner([*base, 1-inverse*determinant], [inverse, *base.gens])
+    if schur_open.contains(s.Integer(1)):
+        return False
+    return pencil_open_possible(case, layout, weights, profile, substitutions, degree=5,
+                                base=schur_open)
 
 
 def check(*, degrees=None, model_names=None, localized=False):
@@ -130,6 +164,24 @@ def check(*, degrees=None, model_names=None, localized=False):
             if schur_obstruction(layout, weights, substitutions, ideal) is not None:
                 continue
             if degree == 2 and normalized_obstruction(case, profile, substitutions) is not None:
+                continue
+            if degree in (4, 5) and not pencil_open_possible(
+                case, layout, weights, profile, substitutions, degree=degree,
+            ):
+                continue
+            if degree == 5 and not pencil_open_possible(
+                case, layout, weights, profile, substitutions, degree=degree, max_terms=4,
+            ):
+                continue
+            if degree == 5 and not pencil_open_possible(
+                case, layout, weights, profile, substitutions, degree=degree, max_terms=None,
+            ):
+                continue
+            if degree == 5 and name == "split quadratic" and (
+                layout, profile, ranks
+            ) == LAST_WEIGHT_FIVE_CHART and not last_weight_five_schur_possible(
+                case, layout, weights, profile, substitutions,
+            ):
                 continue
             if (degree == 2 or localized) and not localized_projected_possible(
                 case, layout, weights, profile, substitutions, ideal,
@@ -177,7 +229,7 @@ def verify_localized_weight_three(model_names=None):
             layout, profile, ranks = CUBIC_EVALUATION_CHART
             _, case = prepare_case(*layout, extension, weights)
             charts = dict(connected_zero_weight_charts(*layout, weights.index(0), minimum_rank=2))
-            assert not cubic_pencil_open_possible(case, layout, weights, profile, charts[ranks])
+            assert not pencil_open_possible(case, layout, weights, profile, charts[ranks], degree=3)
             verified += 1
         print(name, verified, "weight-three charts excluded", flush=True)
 
@@ -195,9 +247,9 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (2, 2, 3), 3: (8, 22, 32), 4: (12, 32, 36), 5: (0, 0, 0)},
-    "three roots": {2: (2, 2, 3), 3: (8, 22, 32), 4: (12, 32, 36), 5: (0, 0, 0)},
-    "split quadratic": {2: (3, 4, 7), 3: (11, 33, 49), 4: (14, 40, 51), 5: (5, 6, 6)},
+    "double root": {2: (2, 2, 3), 3: (8, 22, 32), 4: (12, 21, 24), 5: (0, 0, 0)},
+    "three roots": {2: (2, 2, 3), 3: (8, 22, 32), 4: (12, 21, 24), 5: (0, 0, 0)},
+    "split quadratic": {2: (3, 4, 7), 3: (11, 33, 49), 4: (13, 32, 39), 5: (0, 0, 0)},
 }
 
 
