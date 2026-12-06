@@ -16307,3 +16307,69 @@ $y\ne0$ なので $\Delta=0=w$ から $z=0$，すなわち $c\in E$ となる。
 従って $\operatorname{im}(BP)=\langle c\rangle=E\cap\operatorname{im}B$ である。
 零固有値の幾何重複度は三，代数重複度は四なので，零側の型は $(2,1,1)$ となる。
 \end{proof}
+
+\begin{corollary}[係数階数二の核不変枝の全排除]
+\label{cor:cross-product-distinct-roots-rank-two-invariant-excluded}
+貼合せ型 $(vw,uw(w-u))$ の非零行列式 rigid Schur completion では
+$P$ は $\ker B$ を保たない。
+\end{corollary}
+\begin{proof}
+$P$ が $E=\ker B$ を保つと仮定する。
+命題~\ref{prop:cross-product-distinct-roots-rank-two-invariant-singular} により，
+$Bd=c\in E\setminus\{0\}$、$Bh=\mu h$、$\mu=1/s$ として
+$V=E\oplus\langle d,h\rangle$ と書ける。
+同命題の商上の表示では $\bar d$ は $P$ の非零固有値 $\beta$ の固有直線で，
+$\ker\bar P$ は $\bar h,\bar d$ の両成分を持つ直線である。
+実際 $\bar B$ の固有値 $\mu$ の固有直線は
+$\langle (1/s)q_1+yq_2\rangle$ であり $y\ne0$ である。
+従って $d,c$ を同時にスカラー倍して
+\[
+ P|_E=S,\qquad Pd=\beta d+u,\qquad Ph=\beta d+v,\qquad
+ K=\ker(BP)=E\oplus\langle h-d\rangle
+\]
+とできる。ただし $u,v\in E$ である。
+
+$C=[P,B]$ と置くと $C(E)=0$、
+$Cd=(S-\beta I)c=j$、$Ch=\mu\beta d+\mu v-\beta c$ である。
+従って $\operatorname{im} C\cap E=\langle j\rangle$ であり，$j=0$ の場合は零空間を意味する。
+$g(X)=(1-tX)(1-(t+1)X)$、$G=g(S)S$ と置く。
+$B(I-sB)(h-d)=-c$ であるため，圧縮接合は $E$ 内の写像
+\[
+ R|_E=G,\qquad R(h-d)=g(S)(v-u)+c
+\]
+を $\langle j\rangle$ で割った写像と同一視できる。
+
+$j=0$ の場合，$C$ は階数一なので $\delta$ は階数一である。
+純粋な $a$ 方向の剛性により $\ker\delta\nsubseteq E$ であるから，
+$G(E)=R(K)$ は直線である。
+従って $c\in\operatorname{im}g(S)$ であり，
+$Sc=\beta c$、$\beta\ne0$ から $c\in G(E)$ を得る。
+よって $R(K)=\langle c\rangle$ である。
+このとき $\beta$ を動かし $S,u,v,B$ を固定すると，
+$\beta$ が初期値から離れたとき $j$ は $c$ の非零倍になり，
+交換子の階数は二，$\delta$ は零となる。
+接合階数は十八に保たれるが $P$ の跡が変化するため，第二方向の剛性に反する。
+
+$j\ne0$ の場合，$\delta=0$ なので $R(K)\subseteq\langle j\rangle$ である。
+$j$ が $c$ と比例するなら，$\beta$ を動かしても $R$ は一定で
+$\langle j\rangle=\langle c\rangle$ が保たれ，同じ矛盾を得る。
+従って $c,j$ は独立である。
+$G$ の像が非零なら $G(E)=\langle j\rangle$ であり，
+この直線は $S$ 不変である。
+$R(h-d)\in\langle j\rangle$ より $c\in\operatorname{im}g(S)+\langle j\rangle$ なので，
+$Sc\in G(E)+\langle j\rangle=\langle j\rangle$ となる。
+しかし $Sc=\beta c+j$ なので矛盾する。従って $G=0$ である。
+
+$Xg(X)$ は重根を持たないので，
+$E=E_0\oplus E'$ と分解できる。ここで $E_0=\ker S$、
+$E'$ は $g$ の根の固有空間の直和であり，$g(S)$ は $E_0$ 上の恒等射影である。
+$c=c_0+c'$ をこの分解で書く。
+$c'\ne0$ であり，$R(h-d)\in\langle(S-\beta I)c\rangle$ を $E'$ に射影すると，
+$c'$ は $S$ の固有ベクトルで，その固有値 $\rho$ は $\beta$ と異なる。
+従って $R(h-d)=(\rho-\beta)^{-1}(S-\beta I)c$ である。
+$\beta$ を動かしながら $v-u$ の $E_0$ 成分を
+$-\beta(\rho-\beta)^{-1}c_0-c_0$ に取れば，この等式は保たれる。
+また交換子階数二と積階数一も保たれるので，
+接合階数十八を保ったまま $P$ の跡を動かせる。
+これも第二方向の剛性に反する。
+\end{proof}
