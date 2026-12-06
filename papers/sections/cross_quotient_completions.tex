@@ -15019,3 +15019,48 @@ $\dim E=2$ と $\dim(E\cap U)\le1$ により，零側の Jordan 鎖は二本で�
 正則束の $(1,1)$ は系~\ref{cor:cross-product-distinct-roots-rank-three-semisimple-zero}
 により排除されている。
 \end{proof}
+
+\begin{corollary}[零固有値部分 $(3,1)$ における交換子像の非不変性]
+\label{cor:cross-product-distinct-roots-three-two-zero-triple}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ とし，
+$B$ の零固有値部分の Jordan 型を $(3,1)$ とする。
+このとき $\operatorname{im}[P,B]$ は $B$ 不変でない。
+\end{corollary}
+\begin{proof}
+$V_0$ を零一般化固有空間，$H=\langle h\rangle$ を非零固有値 $\lambda$ の固有空間とする。
+$V_0$ に $Be_3=e_2$、$Be_2=e_1$、$Be_1=Bz=0$ を満たす基底を取る。
+$U=\operatorname{im}B$、$C=[P,B]$、$L=\operatorname{im}C$、$K=\ker(BP)$ と置く。
+命題~\ref{prop:cross-product-distinct-roots-product-two-invariant} により
+$P(U)\subseteq U$ かつ $L$ は $U$ 内の直線である。
+$U=\langle e_1,e_2,h\rangle$ 内の $B$ 不変直線は $\langle e_1\rangle$ と $H$ に限られる。
+また純粋な $a_0,a_1$ 方向の剛性により，$B^2,B$ の $K\to V/L$ での評価は
+一次独立でなければならない。実際，元の評価は $-B^2$ と $-B+sB^2$ である。
+
+$L=H$ と仮定する。$P_{00}$ を $P$ の $V_0$ 上の対角成分，
+$N=B|_{V_0}$ とすると $[P_{00},N]=0$ である。
+$C$ の $H$ から $V_0$ への成分も零なので，
+$\lambda I-N$ の可逆性により $P(H)\subseteq H$ となる。
+従って $BP$ の $V_0$ への成分は $NP_{00}$ であり，
+$NP_{00}$ は三次鎖上で $pN+rN^2$、$z$ 上で零である。
+これは $P_{00}e_3$ の三次鎖成分と可換性から従う。
+$NP_{00}=0$ なら $BP$ は階数一以下となるので，$(p,r)\ne(0,0)$ である。
+従って $NP_{00}x=0$ なら $x$ の $e_3$ 成分は零である。
+特に $K$ 上で $B^2$ は $H=L$ に値を取り，剛性に反する。
+
+$L=\langle e_1\rangle$ と仮定する。
+$C$ の $V_0$ から $H$ への成分が零であり，$\lambda I-N$ は可逆なので，
+$P(V_0)\subseteq V_0$ となる。
+同じ可逆性を $C h=(\lambda I-B)Ph\in L$ に使うと
+$P h\in L+H$ である。また $Cz=-BPz\in L$ なので
+$Pz$ は $e_3$ 成分を持たない。
+$P$ は $U$ を保つから，$K$ 上の $BP$ の $e_2$ 成分を決めるのは
+$Pe_3$ の $e_3$ 成分と入力の $e_3$ 成分の積だけである。
+もし $Pe_3$ の $e_3$ 成分が非零なら，
+$K$ の全ての元の $e_3$ 成分は零であり，
+$(B^2-\lambda B)(K)\subseteq L$ となる。これは両方向の独立性に反する。
+よって $Pe_3$ の $e_3$ 成分は零であり，
+$BP(V_0)\subseteq L$、$BP(H)\subseteq H$ である。
+$\operatorname{rank}(BP)=2$ から $BP(H)=H$ であるため $K\subseteq V_0$ となる。
+従って $B^2(K)\subseteq L$ であり，やはり剛性に反する。
+\end{proof}
