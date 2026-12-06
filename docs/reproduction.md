@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.418。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.419。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.419 の命題 `prop:cross-nodal-value-extension-cofactors` は
+`python scripts/check_cross_nodal_torus.py` で再現する。第一拡大の五方向に
+限定した支持と余因子評価の階数を検査する。
 
 v0.418 の命題 `prop:cross-nodal-value-reduced-projection` は
 `python scripts/check_cross_nodal_torus.py` で再現する。イデアル簡約後の

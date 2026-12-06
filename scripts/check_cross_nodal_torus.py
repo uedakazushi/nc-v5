@@ -6,6 +6,7 @@ from functools import lru_cache
 from itertools import permutations, product
 
 import sympy as s
+from sympy.polys.polyerrors import ExactQuotientFailed
 
 from check_coupled_cross_incidence import normal_forms
 from check_coupled_cross_weight_supports import groebner
@@ -13,6 +14,7 @@ from check_cross_vw_u_square_w_ideals import block_minors
 from check_cross_vw_u_square_w import generic_decomposition, reflection_excludes_schur
 from check_cross_vw_u_square_w_graded import graded_rank_cases, matching_bound, required_ranks
 from check_cross_vw_u_w_square import candidates
+from check_cross_vw_u_w_square_rank_strata import second_pairings_possible
 from check_linear_kernel_incidence import K, U, V, W
 
 
@@ -42,21 +44,26 @@ def graded_first(extension, weights):
 
 def derivative_patterns(first, first_source, first_target, source, target, weights):
     """Unprojected derivative supports, grouped by direction and block pair."""
-    first_pattern, second_pattern = defaultdict(list), defaultdict(list)
+    first_pattern, second_pattern, extensions = defaultdict(list), defaultdict(list), defaultdict(list)
+    extension_slots = {(1, 3, 1), (1, 3, 2), (0, 4, 0), (0, 4, 2), (2, 4, 2)}
     for arrow, weight in enumerate(weights):
+        variables = s.symbols(f"n{arrow}_:25")
         for i, j in product(range(5), repeat=2):
             degree = first_target[i] - first_source[j] - weight
-            first_pattern[degree].append([
-                (first_source[j] - source[c], first_target[i] - target[r], 5*i+r, 5*j+c)
+            direction = [
+                (first_source[j] - source[c], first_target[i] - target[r], 5*i+r, 5*j+c, variables[5*r+c])
                 for r, c in product(range(5), repeat=2) if target[r] - source[c] == weight
-            ])
+            ]
+            first_pattern[degree].append(direction)
+            if (i, j, arrow) in extension_slots:
+                extensions[degree].append(direction)
         for r, c in product(range(5), repeat=2):
             degree = weight - target[r] + source[c]
             second_pattern[degree].append([
-                (first_source[j] - source[c], first_target[i] - target[r], 5*i+r, 5*j+c)
+                (first_source[j] - source[c], first_target[i] - target[r], 5*i+r, 5*j+c, value)
                 for i, j, value in first[arrow] if value != 0
             ])
-    return first_pattern, second_pattern
+    return first_pattern, second_pattern, extensions
 
 
 def derivative_support_possible(pattern, required, kernel, cokernel, projected=None):
@@ -66,7 +73,7 @@ def derivative_support_possible(pattern, required, kernel, cokernel, projected=N
         pieces = defaultdict(dict)
         entries = {}
         for column, direction in enumerate(pattern[degree]):
-            for source, target, row, col in direction:
+            for source, target, row, col, _ in direction:
                 if (kernel.get(source, 0) and cokernel.get(target, 0)
                         and (projected is None or (projected(source, col, 1) and projected(target, row, 0)))):
                     key = ((row, col), column)
@@ -111,7 +118,7 @@ def determinant_coefficients(source, target, weights):
     return [s.Add(*terms) for terms in coefficients.values()]
 
 
-def polynomial_filter(blocks, coefficients):
+def polynomial_filter(blocks, coefficients, columns, rows):
     variables = sorted({symbol for entries in blocks.values() for value in entries.values()
                         for symbol in value.free_symbols}
                        | {symbol for value in coefficients for symbol in value.free_symbols}, key=str)
@@ -134,6 +141,7 @@ def polynomial_filter(blocks, coefficients):
         generators.update(sorted(candidates, key=lambda f: (s.count_ops(f), str(f)))[:12])
         basis = groebner(generators, variables)
         reduced_ring, reduce = normal_forms(basis)
+        reduce = lru_cache(maxsize=8192)(reduce)
         if not any(reduce(reduced_ring.from_expr(value)) for value in coefficients):
             return "polynomial determinant exclusions"
         for entries, rank in zip(blocks.values(), profile):
@@ -160,6 +168,26 @@ def polynomial_filter(blocks, coefficients):
         if not all(derivative_support_possible(pattern, required, kernel, cokernel, projected)
                    for pattern, required in zip(patterns, requirements)):
             return "polynomial projected derivative exclusions"
+        indices = {degree: index for index, degree in enumerate(blocks)}
+        variations = [
+            (rank, [
+                [(indices[src], col, indices[dst], row, reduced_ring.from_expr(value))
+                 for src, dst, row, col, value in direction
+                 if kernel[src] and cokernel[dst]
+                 and projected(src, col, 1) and projected(dst, row, 0)]
+                for direction in patterns[2][degree]
+            ])
+            for degree, rank in requirements[2].items() if rank > 0
+        ]
+        try:
+            result = second_pairings_possible(
+                tuple(reduced_blocks.values()), profile, variations, columns, rows, reduced_ring, reduce,
+                compress=False, cofactor_budget=180, max_cofactor_rank=4,
+            )
+        except ExactQuotientFailed:
+            return None
+        if result is False:
+            return "extension cofactor exclusions"
         return None
 
     return test
@@ -228,6 +256,7 @@ def census():
                 continue
             patterns = derivative_patterns(first, first_source, first_target, x, y, weights)
             req1 = required_ranks(first_source, first_target, weights)
+            req_extension = {d: len(directions) for d, directions in patterns[2].items()}
             req2 = {-d: n for d, n in required_ranks(x, y, weights).items()}
             source_sizes = Counter(a - b for a, b in product(first_source, x))
             target_sizes = Counter(a - b for a, b in product(first_target, y))
@@ -239,7 +268,11 @@ def census():
                 return matching_bound({key: value for key, value in entries.items()
                                        if key[side] != coordinate})
 
-            test_polynomial = polynomial_filter(blocks, determinant_coefficients(x, y, weights))
+            columns = tuple([5*i+j for i, j in product(range(5), repeat=2) if first_source[i]-x[j] == d]
+                            for d in blocks)
+            rows = tuple([5*i+j for i, j in product(range(5), repeat=2) if first_target[i]-y[j] == d]
+                         for d in blocks)
+            test_polynomial = polynomial_filter(blocks, determinant_coefficients(x, y, weights), columns, rows)
             accepted = 0
             for profile in profiles:
                 masks = set().union(*(forbidden[d, k] for d, k in zip(blocks, profile)))
@@ -249,7 +282,7 @@ def census():
                 kernel = {d: source_sizes[d] - k for d, k in zip(blocks, profile)}
                 cokernel = {d: target_sizes[d] - k for d, k in zip(blocks, profile)}
                 if not all(derivative_support_possible(pattern, required, kernel, cokernel)
-                           for pattern, required in zip(patterns, (req1, req2))):
+                           for pattern, required in zip(patterns, (req1, req2, req_extension))):
                     statuses["derivative support exclusions"] += 1
                     continue
                 by_degree = dict(zip(blocks, profile))
@@ -258,10 +291,10 @@ def census():
                     return by_degree[degree] <= deleted_bound(degree, coordinate, side)
 
                 if not all(derivative_support_possible(pattern, required, kernel, cokernel, projected)
-                           for pattern, required in zip(patterns, (req1, req2))):
+                           for pattern, required in zip(patterns, (req1, req2, req_extension))):
                     statuses["projected derivative exclusions"] += 1
                     continue
-                obstruction = test_polynomial(profile, masks, patterns, (req1, req2), kernel, cokernel)
+                obstruction = test_polynomial(profile, masks, patterns, (req1, req2, req_extension), kernel, cokernel)
                 if obstruction:
                     statuses[obstruction] += 1
                     continue
@@ -279,17 +312,18 @@ if __name__ == "__main__":
     result = census()
     common = (
         {"graded rigidity exclusion": 63, "graded Schur exclusion": 20, "remaining": 43,
-         "derivative support exclusions": 3, "determinant support exclusions": 59,
+         "derivative support exclusions": 6, "determinant support exclusions": 59,
          "projected derivative exclusions": 14, "polynomial determinant exclusions": 3,
-         "polynomial projected derivative exclusions": 64},
+         "polynomial projected derivative exclusions": 62, "extension cofactor exclusions": 1},
         {2: 2, 3: 5, 4: 13, 5: 3},
-        {2: 3, 3: 20, 4: 34, 5: 6},
+        {2: 3, 3: 20, 4: 33, 5: 5},
     )
     assert result["double root"] == result["three roots"] == common
     assert result["split quadratic"] == (
         {"graded rigidity exclusion": 48, "graded Schur exclusion": 20, "remaining": 58,
-         "determinant support exclusions": 110, "projected derivative exclusions": 58,
-         "polynomial determinant exclusions": 14, "polynomial projected derivative exclusions": 84},
-        {3: 6, 4: 12, 5: 5},
-        {3: 39, 4: 68, 5: 15},
+         "determinant support exclusions": 110, "projected derivative exclusions": 94, "derivative support exclusions": 13,
+         "polynomial determinant exclusions": 11, "polynomial projected derivative exclusions": 51,
+         "extension cofactor exclusions": 2},
+        {3: 5, 4: 12, 5: 5},
+        {3: 30, 4: 62, 5: 15},
     )

@@ -313,7 +313,10 @@ def second_support_possible(blocks, ranks, variations, columns, rows, ring, redu
     return True
 
 
-def second_pairings_possible(blocks, ranks, variations, columns, rows, ring, reduce):
+def second_pairings_possible(
+    blocks, ranks, variations, columns, rows, ring, reduce, *,
+    compress=True, cofactor_budget=350, max_cofactor_rank=None,
+):
     """Check rank bounds of the cofactor evaluations in each variation weight."""
     transposes = tuple({(c, r): f for (r, c), f in entries.items()} for entries in blocks)
 
@@ -331,9 +334,12 @@ def second_pairings_possible(blocks, ranks, variations, columns, rows, ring, red
         for (k, l), entries in pieces.items():
             if ranks[k] == len(columns[k]) or ranks[l] == len(rows[l]):
                 continue
+            if max_cofactor_rank is not None and max(ranks[k], ranks[l]) > max_cofactor_rank:
+                yield None
+                return
             right_count = comb(len(columns[k]), ranks[k]+1)*comb(len(rows[k]), ranks[k])
             left_count = comb(len(rows[l]), ranks[l]+1)*comb(len(columns[l]), ranks[l])
-            if right_count + left_count > 350:
+            if right_count + left_count > cofactor_budget:
                 yield None
                 return
             right = projected(k, frozenset(c for _, c, _, _ in entries), False)
@@ -352,7 +358,7 @@ def second_pairings_possible(blocks, ranks, variations, columns, rows, ring, red
 
     deferred = False
     for required, directions in sorted(variations, key=lambda item: item[0]):
-        status = generic_rank_test(evaluation_rows(directions), required, ring, compress=True)
+        status = generic_rank_test(evaluation_rows(directions), required, ring, compress=compress)
         if status is False:
             return False
         deferred |= status is None
