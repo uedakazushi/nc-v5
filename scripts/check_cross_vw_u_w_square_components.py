@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    MIDDLE_RANK_TWO_COMPANION_PROFILE, MIDDLE_RANK_TWO_CUBIC_PROFILE, JORDAN_COMPLEMENT_CUBIC_PROFILE, DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    RANK_ONE_MIDDLE_MOVING_CUBIC_PROFILE, MIDDLE_RANK_TWO_COMPANION_PROFILE, MIDDLE_RANK_TWO_CUBIC_PROFILE, JORDAN_COMPLEMENT_CUBIC_PROFILE, DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -2358,6 +2358,48 @@ def check_middle_rank_two_companion():
     print("rank-two middle arrow companion: moving determinants or Schur obstructions")
 
 
+def check_rank_one_middle_moving_cubic():
+    profile = RANK_ONE_MIDDLE_MOVING_CUBIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    X, Y = U[2, :2], V[2, :2]
+    A, B = U[3:5, 3:5], V[3:5, 3:5]
+    P, Q = U[3:5, 2], V[3:5, 2]
+    u, v, w = s.symbols("u v w")
+    assert W.todok() == {(0, 0): 1, (1, 2): 1}
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant+w**2*(X[1]*u+Y[1]*v)*(u*A+v*B).det()) == 0
+
+    wedge = X.col_join(Y).det()
+    for unit, other, zero, remaining in ((A, B, P, Q), (B, A, Q, P)):
+        normal = {**dict(zip(unit, s.eye(2))), **dict.fromkeys(zero, 0)}
+        assert_localized_implications(equations, normal, 1, list(remaining))
+        if unit == A:
+            assert_localized_implications(equations, normal, 1, [wedge])
+        else:
+            assert_localized_implications(equations, normal, other.det(), [wedge])
+        normal.update(dict.fromkeys(remaining, 0))
+        reduced = {s.expand(poly.xreplace(normal)) for poly in equations}
+        variables = sorted(set().union(*(poly.free_symbols for poly in reduced)), key=str)
+        det_other = s.Poly(other.det(), *variables)
+        head_wedge = s.Poly(wedge, *variables)
+        for poly in reduced:
+            poly = s.Poly(poly, *variables)
+            if poly.is_zero or not set(other).intersection(poly.as_expr().free_symbols):
+                continue
+            if not poly.rem(head_wedge):
+                if unit == B:
+                    assert not poly.rem(det_other)
+                continue
+            quotient, remainder = poly.div(det_other)
+            assert not remainder and not set(other).intersection(quotient.as_expr().free_symbols)
+
+    split = {**dict(zip(A, s.diag(1, 0))), **dict(zip(B, s.diag(0, 1)))}
+    assert_localized_implications(equations, {**split, **dict(zip(Q, -P))}, 1, list(P))
+    assert all(s.expand(poly.xreplace({**split, **dict.fromkeys([*P, *Q], 0)})) == 0
+               for poly in equations)
+    print("rank-one middle arrow cubic: all regular pencils lie in moving determinant families")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -2398,3 +2440,4 @@ if __name__ == "__main__":
     check_jordan_complement_cubic()
     check_middle_rank_two_cubic()
     check_middle_rank_two_companion()
+    check_rank_one_middle_moving_cubic()
