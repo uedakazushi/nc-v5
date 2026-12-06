@@ -6004,3 +6004,35 @@ block の階数はそれぞれ高々十二、十三である。
 上限階数式の帰結と自己準同型階数は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[両縁付き三次配置の残余層の縮約]
+\label{prop:cross-vw-u-w-square-both-bordered-rank-two-boundary}
+前命題と同じ重み配置の正規化 $(2,1)$ で、接合階数
+$(0,4,8,5,1)$ の非零行列式点が Schur 性と第二方向の剛性を
+ともに持つなら、前命題の標準形で $(X,Y)=(e_1,e_2)$ かつ
+$(P,Q)=(e_1,\ell e_1)$ または $(0,e_1)$ である。
+\end{proposition}
+\begin{proof}
+前命題の標準形と記号を使う。比例する先頭列対の六形では、
+接合階数によらず自己準同型方程式の同じ block の階数が二である。
+従って $(X,Y)=(e_1,e_2)$ としてよい。
+
+$(P,Q)=(e_1,e_2)$ とする。このとき $F=0$ である。
+$N_u,N_v$ の第三行の第二・第三・第四成分をそれぞれ
+$(m,p,a),(n,q,b)$ とし、$G=(g,h),T=(z,j)$ と書く。
+接合の上限階数式から
+\[
+ R=0,\qquad m=p=g=0,\qquad n=bz,\qquad q=ah+bj,\qquad hz=0
+\]
+が従う。逆にこの代入の下で $h=0$ または $z=0$ なら全上限階数式を
+満たす。第二行列式は
+\[
+ w^2v(zu^2+juv-hv^2)
+\]
+である。$h=0$ の枝では $(z,j)$、$z=0$ の枝では $(j,h)$ が
+自由であり、行列式が非零である各点でその射影類を変える変形がある。
+階数下限は開条件なので、この変形は元の点の近傍で接合階数を保つ。
+したがって第二方向の剛性を持たない。上限階数式の帰結と逆代入、
+行列式、自己準同型階数は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}

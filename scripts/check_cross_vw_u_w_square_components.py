@@ -2682,6 +2682,48 @@ def check_both_bordered_rank_two_cubic():
     print("rank-two both-bordered cubic: every head and tail form violates the Schur condition")
 
 
+def check_both_bordered_rank_two_boundary():
+    x, y, w_ranks, _ = BOTH_BORDERED_RANK_TWO_CUBIC_PROFILE
+    profile = (x, y, w_ranks, (0, 4, 8, 5, 1))
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    X, Y = U[:2, 0], V[:2, 0]
+    P, Q = U[3:5, 3], V[3:5, 3]
+    F, R = U[3, 1:3], U[4, 1:3]
+    G, T = V[3, 1:3], V[4, 1:3]
+    m, p, a = U[2, 1:4]
+    n, q, b = V[2, 1:4]
+    g, h = G
+    z, j = T
+    k, ell, u, v, w = s.symbols("k ell u v w")
+
+    def put(entries, values):
+        return dict(zip(entries, values))
+
+    heads = ({**put(X, (1, 0)), **put(Y, (k, 0))},
+             {**dict.fromkeys(X, 0), **put(Y, (1, 0))})
+    tails = (
+        {**put(P, (1, 0)), **put(Q, (0, 1)), **dict.fromkeys(F, 0)},
+        {**put(P, (1, 0)), **put(Q, (ell, 0)), **dict.fromkeys(F, 0)},
+        {**dict.fromkeys(P, 0), **put(Q, (1, 0)), **dict.fromkeys(G, 0)},
+    )
+    bound, rows = tuple(graded_endomorphism_equations(x, y, W))[-1]
+    assert bound == 3
+    for head, tail in product(heads, tails):
+        assert DomainMatrix.from_Matrix(s.Matrix(rows).xreplace({**head, **tail})).rank() == 2
+
+    normalized = {**put(X, (1, 0)), **put(Y, (0, 1)), **tails[0]}
+    zeros = (*R, m, p, g)
+    assert_localized_implications(equations, normalized, 1,
+                                  [*zeros, n-b*z, q-a*h-b*j, h*z])
+    substitution = {**normalized, **dict.fromkeys(zeros, 0), n: b*z, q: a*h+b*j}
+    determinant = (u*U+v*V+w*W).xreplace(substitution).det(method="domain-ge")
+    assert s.expand(determinant - w**2*v*(z*u**2+j*u*v-h*v**2)) == 0
+    for zero in (h, z):
+        assert all(s.expand(equation.xreplace(substitution).subs(zero, 0)) == 0
+                   for equation in equations)
+    print("rank-two both-bordered boundary: proportional heads and independent tails excluded")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -2728,3 +2770,4 @@ if __name__ == "__main__":
     check_both_bordered_cubic()
     check_both_bordered_companion_cubic()
     check_both_bordered_rank_two_cubic()
+    check_both_bordered_rank_two_boundary()
