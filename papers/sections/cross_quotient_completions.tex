@@ -15524,3 +15524,65 @@ $g$ は一次なので $g(P)P(x,h)$ の $H$ 成分は $L$ に入り，
 $B$ を固定した基底変換は $H$ 上の $P$ の跡を保つが，
 この変形では跡が一次で変わる。従って第二方向の剛性に反する。
 \end{proof}
+
+\begin{proposition}[零固有値部分 $(2,1)$ の混合交換子像と非零固有空間]
+\label{prop:cross-product-distinct-roots-three-two-zero-pair-mixed}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ とし，
+零固有値部分の Jordan 型を $(2,1)$ とする。
+$V_0,H$ を零・非零一般化固有空間とし，
+$L=\operatorname{im}[P,B]$ が両側に非零成分を持つとする。
+このとき $L$ の $H$ への射影は $B$ の固有直線である。
+さらに $[P,B](H)=0$ なら，$P(H)$ はこの固有直線と一致し，
+$s=0$ の正規化ではこの場合は起こらない。
+\end{proposition}
+\begin{proof}
+$B=N\oplus D_H'$ と書く。ただし $N=B|_{V_0}$、
+$D_H'=B|_H$ で，$N^2=0$、$\dim H=2$ である。
+$C=[P,B]$ の像は $\operatorname{im}B$ に含まれるので，
+$N e_2=e_1$、$Nz=Ne_1=0$ となる基底を選び，
+$C=(e_1+a)f$ と書ける。ただし $0\ne a\in H$ である。
+巡回跡に零側への射影を使うと $f(e_1)=0$ となる。
+非零側への射影とその $B$ 倍を使うと，$f(a)=f(Ba)=0$ となる。
+従って $a$ が固有ベクトルでなければ $f|_H=0$ であるから，
+以下では $C(H)=0$ の場合を扱えばよい。
+
+$C(H)=0$ により $P(H)\subset H$ であり，$T=P|_H$ は $D_H'$ と可換である。
+$S$ を $P$ の $V_0$ 上の対角成分とし，$b=(D_H')^{-1}a$ と置く。
+$P$ の $V_0$ から $H$ への成分は $-b f|_{V_0}$ である。
+実際，その成分 $Y$ は $YN-D_H'Y= a f|_{V_0}$ を満たし，
+$f(e_1)=0$ と $N^2=0$ から $YN=0$ である。
+$S$ は $\langle e_1\rangle$ を保つので $SN=pN$ と書け，
+$[S,N]=e_1 f|_{V_0}$ から $NS=pN-e_1 f|_{V_0}$ である。
+$C(\ker B)\ne0$ なので $z$ を選んで $f(z)=1$、
+さらに $e_2$ を $z$ で調整して $f(e_2)=0$ とする。
+これらの表示では
+\[
+ BP|_{V_0}=pN-(e_1+a)f|_{V_0},\qquad BP|_H=D_H'T .
+\]
+$BPz$ が $L$ を張り $L\cap H=0$ なので，積階数二から $\operatorname{rank}T\le1$ である。
+$T=0$ と仮定すると，圧縮接合を $H\subseteq\ker P$ に制限して
+$B(I-sB)(H)\subseteq L\cap H=0$ を得る。
+一方，積階数二から $p\ne0$ なので
+$\ker(BP)\cap V_0\subseteq\ker N$ である。
+従って $B(I-sB)$ は $\ker(BP)$ 全体を消し，純粋な $a_1$ 方向の剛性に反する。
+よって $T$ は階数一である。
+特に $\ker T$ 上で $B(I-sB)$ が消えるので，$s=0$ では不可能である。
+
+$G=\operatorname{im}T$ と置くと，$G$ は $D_H'$ の固有直線である。
+$G\ne\langle a\rangle$ と仮定する。
+このとき積の像は $L+G$ であり，$N(V_0)=\langle e_1\rangle$ はこの和と交わらない。
+従って $p=0$ であり，$S e_1=0$、
+$K=\ker(BP)=\langle e_1,e_2\rangle\oplus\ker T$ となる。
+$Pe_2=S e_2=u e_1+wz$、$Sz=v e_1-e_2+jz$ と書く。ただし $w\ne0$ である。
+実際 $w=0$ なら $P(K)\subseteq\langle e_1\rangle$ なので $P^2(K)=0$ となり，剛性に反する。
+
+$g(X)=1+\ell X+mX^2=(1-tX)(1-(t+1)X)$ と置く。
+$e_2$ の圧縮接合条件は $g(P)Pe_2-e_1\in L$ である。
+$e_2,z$ 成分から $\ell+mj=0$、$mw=1$ を得る。
+この二式により $g(P)Pe_2$ の $e_1$ 成分は
+$u+w(\ell v+m(jv-u))=0$ となる。
+その $H$ 成分は $-w(\ell+mj)b-mw T b=-T b$ である。
+従って $-e_1-Tb\in L$、すなわち $Tb=a$ となるが $a\notin G$ に反する。
+よって $G=\langle a\rangle$ であり，主張が従う。
+\end{proof}
