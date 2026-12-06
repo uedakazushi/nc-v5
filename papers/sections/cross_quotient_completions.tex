@@ -13233,6 +13233,28 @@ $n_{1,24}n_{2,23}-n_{1,23}n_{2,24}$ で割り切れる。
 この二チャートも除いて集計すると、主張の上界を得る。
 \end{proof}
 
+
+\begin{proposition}\label{prop:cross-nodal-split-cubic-compressed-derivatives}
+節点値非零の分裂二次型で第二行列式の重みが三の場合、
+補完の候補は $8$ 配置、$22$ 接合階数列、$30$ 正規化チャートに限られる。
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:cross-nodal-cubic-incidence-factor} の被覆から、
+再現スクリプトの \texttt{SPLIT\_CUBIC\_DERIVATIVE\_CHARTS}
+に記した六チャートを調べる。接合小行列式の項数上限は四とする。
+三次行列式の四つの評価値を順に可逆化し、
+命題~\ref{prop:cross-nodal-cubic-compressed-derivative} と同じ
+余因子ベクトルで圧縮した核と左核に微分を評価する。
+階数列 $(0,2,7,6,3)$、$(1,3,7,5,2)$、$(1,4,7,4,2)$
+の三チャートでは、全四開集合で必要階数一の次数一の微分が零になる。
+階数列 $(0,3,6,7,2)$、$(1,4,6,6,1)$、$(1,5,6,4,2)$
+の三チャートでは、最初の三評価で必要階数一の次数二の微分が零になる。
+残る $(1,-1)$ の評価では、射影後に許される座標の支持だけで
+必要階数を満たせない。
+六チャートを除くと三つの接合階数列が消え、主張の上界を得る。
+\end{proof}
+
 \subsection{節点値が零で二つの異なる根を持つ非分裂型}
 \label{subsec:cross-coupled-distinct-roots}
 

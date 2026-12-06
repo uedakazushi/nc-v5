@@ -257,6 +257,23 @@ FIRST_CUBIC_DERIVATIVE_PROFILE = (
 )
 
 
+SPLIT_CUBIC_DERIVATIVE_CHARTS = {
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 2, 7, 6, 3), (2, 1)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 3, 6, 7, 2), (1, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 3, 7, 5, 2), (2, 1)),
+}
+
+
+SPLIT_CUBIC_DERIVATIVE_CHARTS = {
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 2, 7, 6, 3), (2, 1)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 3, 6, 7, 2), (1, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 3, 7, 5, 2), (2, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 6, 6, 1), (1, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 7, 4, 2), (1, 2)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 5, 6, 4, 2), (1, 1)),
+}
+
+
 SPLIT_CUBIC_RANK_CHART = (
     ((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 3, 8, 4, 2), (2, 1),
 )
@@ -387,6 +404,12 @@ def check(*, degrees=None, model_names=None, localized=False):
         "three roots": FIRST_CUBIC_EIGHT_TERM_CHARTS,
         "split quadratic": SPLIT_CUBIC_EIGHT_TERM_CHARTS,
     }
+    first_derivative_charts = {(*FIRST_CUBIC_DERIVATIVE_PROFILE, ranks) for ranks in ((1, 1), (1, 2))}
+    derivative_charts = {
+        "double root": first_derivative_charts,
+        "three roots": first_derivative_charts,
+        "split quadratic": SPLIT_CUBIC_DERIVATIVE_CHARTS,
+    }
     weight_two_exclusions = {OTHER, *((SOURCE, TARGET, 2, profile) for profile in PROFILES)}
 
     def track(name, source, target, degree, profile):
@@ -455,9 +478,7 @@ def check(*, degrees=None, model_names=None, localized=False):
                     case, layout, weights, profile, substitutions, degree=3, base=opened,
                 ):
                     continue
-            if degree == 3 and name != "split quadratic" and (
-                layout, profile
-            ) == FIRST_CUBIC_DERIVATIVE_PROFILE and ranks in {(1, 1), (1, 2)}:
+            if degree == 3 and (layout, profile, ranks) in derivative_charts[name]:
                 opened = square_schur_open(layout, weights, substitutions, ideal)
                 if opened is None or not pencil_open_possible(
                     case, layout, weights, profile, substitutions, degree=3, base=opened,
@@ -604,7 +625,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 20, 28), 4: (10, 18, 21), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 20, 28), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (8, 25, 36), 4: (12, 26, 31), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (8, 22, 30), 4: (12, 26, 31), 5: (0, 0, 0)},
 }
 
 
