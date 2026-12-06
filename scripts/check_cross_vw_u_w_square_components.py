@@ -4748,6 +4748,60 @@ def check_quartic_bordered_two_one_one_final():
     print("quartic bordered two one-one final: fixed branch is non-Schur")
 
 
+def check_quartic_bordered_two_two_one_ranks():
+    x, y = (0, 1, 1, 1, 2), (1, 1, 2, 2, 3)
+    u, v, w = s.symbols("u v w")
+    cases = (
+        ((1, 4, 7, 5, 1), (1, 2, 2, 3, 1)),
+        ((1, 4, 8, 4, 1), (1, 2, 3, 2, 1)),
+        ((1, 5, 7, 4, 1), (1, 3, 2, 2, 1)),
+        ((1, 5, 8, 3, 1), (1, 3, 3, 1, 1)),
+        ((1, 5, 8, 4, 0), (1, 3, 3, 2, 0)),
+    )
+    for profile, ranks in cases:
+        _, compressed, (U, V, _), W, _, _ = chart((x, y, (2, 1), profile))
+        c, d = U[:2, 0], V[:2, 0]
+        X, Z, Y, T = U[2:3, 1:4], U[3:4, 1:4], V[2:3, 1:4], V[3:4, 1:4]
+        E, F = X.col_join(Z), Y.col_join(T)
+        e, f = U[4, 4], V[4, 4]
+        first, second, third, fourth, fifth = [dense(block) for block, _ in compressed]
+        assert W.todok() == {(0, 1): 1, (1, 2): 1, (2, 4): 1}
+        assert tuple(rank for _, rank in compressed) == ranks
+        assert first == s.Matrix([f, -e])
+        assert second == s.Matrix([[*T, 0], [*-Z, 0], [*(e*Y-f*X), f], [0, 0, 0, e]])
+        assert third[:3, :] == s.Matrix([
+            [-T[2], Z[2], (Z[:, :2]*d-T[:, :2]*c)[0], T[0], T[1], 0],
+            [Y[2], -X[2], (Y[:, :2]*c-X[:, :2]*d)[0], X[0]-Y[0], X[1]-Y[1], X[2]],
+            [0, 0, 0, *Z],
+        ])
+        assert (third[3:4, :]-f*third[1:2, :]).applyfunc(s.expand) == s.Matrix([[0, 0, 0, *(-f*X)]])
+        assert fourth == (
+            d.row_join(-c).row_join(c).row_join(s.zeros(2, 1))
+            .col_join((F[:, :2]*d).row_join(-F[:, :2]*c).row_join(s.zeros(2, 1)).row_join(F[:, 2]))
+        )
+        assert fifth == d
+        pencil = s.Matrix([[-u*c[1]-v*d[1], u*c[0]+v*d[0], 0]]).col_join(u*E+v*F)
+        assert s.expand((u*U+v*V+w*W).det(method="domain-ge")-w*(u*e+v*f)*pencil.det()) == 0
+    print("quartic bordered two-two-one: five compressed block formulas verified")
+
+
+def check_quartic_bordered_two_zero_central():
+    x, y = (0, 1, 1, 1, 2), (1, 1, 2, 2, 3)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (2, 1), (1, 4, 7, 5, 1)))
+    t = s.Symbol("t")
+    normal = {
+        **dict(zip(U[:2, 0], [1, 0])),
+        **dict(zip(V[:2, 0], [0, 1])),
+        **dict.fromkeys(U[2:4, 1:4], 0),
+        U[4, 4]: 0,
+        **dict(zip(V[2:4, 1:4], [t, 0, 1, 0, 1, 0])),
+    }
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=-1)
+    assert bound == 10
+    assert DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(normal)).rank() == 9
+    print("quartic bordered two: zero central first coefficient fixed branch is non-Schur")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4840,3 +4894,5 @@ if __name__ == "__main__":
     check_quartic_two_linear_head_final_two()
     check_quartic_bordered_two_third_three()
     check_quartic_bordered_two_one_one_final()
+    check_quartic_bordered_two_two_one_ranks()
+    check_quartic_bordered_two_zero_central()
