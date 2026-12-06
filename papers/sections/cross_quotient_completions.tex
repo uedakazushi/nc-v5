@@ -12664,3 +12664,27 @@ $[P_0,J_4]=0$ であり，$\operatorname{rank}P_0=2$ である。
 $[S_0,P_0]=2xJ_4^3$、一方 $J_4P_0=xJ_4^3$ である。
 これは商または制限での $[S_0,P_0]=J_4P_0$ に反する。
 \end{proof}
+
+\begin{corollary}[積 $BP$ が零の階数層の排除]
+\label{cor:cross-coupled-distinct-roots-zero-product}
+命題~\ref{prop:cross-coupled-distinct-roots} の非零行列式枝では
+$BP\ne0$ である。系~\ref{cor:cross-coupled-distinct-roots-regular} と
+合わせると，残る候補は $B$ の Jordan 型 $(4,1),(3,2),(3,1,1)$ と
+$d\in\{1,2\}$ の六組である。
+\end{corollary}
+\begin{proof}
+$BP=0$ と仮定する。前命題の表により $B$ の型は $(3,1,1)$ なので，
+$E=\ker B$ は三次元である。$\operatorname{im}P\subset E$ かつ
+$\operatorname{rank}P\ge3$ より $\operatorname{im}P=E$ である。
+さらに $\operatorname{im}B^2\subset E$ であり，
+$[P,B]=PB$ なので $\operatorname{im}[P,B]\subset E$ である。
+
+圧縮接合写像 $\delta$ の始域は全空間であり，
+$PQ^2-P^2Q-B^2Q$ の像は $E$ に入る。
+従って $\operatorname{im}\delta\subset E/\operatorname{im}[P,B]$ である。
+両辺は接合階数条件 $c+\gamma=3$ により次元 $3-c$ なので等しい。
+他方，純粋な $b_0$ 方向の行列 $P^3$ も像が $E$ に入る。
+従ってその接合微分は $\ker\delta$ から $\operatorname{coker}\delta$ への
+写像として零である。この方向は $a_0=1$ の元の拡大 class と独立なので，
+第一方向の剛性に反する。
+\end{proof}
