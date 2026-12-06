@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -1935,6 +1935,66 @@ def check_two_column_complement_cubic():
     print("two-column cubic complement: moving determinants or Schur obstructions")
 
 
+def check_bordered_complement_cubic():
+    profile = BORDERED_COMPLEMENT_CUBIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[1, 0], V[1, 0]
+    X, Y = U[1, 1:3], V[1, 1:3]
+    P, Q = U[2:4, 0], V[2:4, 0]
+    A, B = U[2:4, 1:3], V[2:4, 1:3]
+    e, c = U[4, 3:5]
+    f, d = V[4, 3:5]
+    assert W.todok() == {(0, 0): 1, (1, 3): 1}
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant-w**2*(c*u+d*v)*(u*A+v*B).det()) == 0
+
+    first_tail = {e: 0, c: 1}
+    second_tail = {c: 0, f: 0, d: 1}
+    unit_a = {**dict(zip(A, s.eye(2))), **dict.fromkeys([*P, *X], 0)}
+    unit_b = {**dict(zip(B, s.eye(2))), **dict.fromkeys([*Q, *Y], 0)}
+    split = {**dict(zip(A, s.diag(1, 0))), **dict(zip(B, s.diag(0, 1))),
+             **dict(zip(Q, -P)), **dict(zip(Y, -X))}
+    for tail in (first_tail, second_tail):
+        assert_localized_implications(equations, {**unit_b, **tail}, 1, [1])
+    assert_localized_implications(
+        equations, {**unit_a, **first_tail}, 1,
+        [*Q, d*(a-b), *(d*y for y in Y), *(a*f*y for y in Y), B.det(),
+         *(Y.col_join(B[i, :]).det() for i in range(2))],
+    )
+    assert_localized_implications(equations, {**unit_a, **second_tail}, 1,
+                                  [*Y, a-b, B.det(), *(e*q for q in Q)])
+    assert_localized_implications(equations, {**split, **first_tail}, 1, [*P, X[0]])
+    assert_localized_implications(equations, {**split, **second_tail}, 1,
+                                  [X[0], *(e*p for p in P), P[1]*X[1]])
+
+    x, y, h, j, k = s.symbols("x y h j k")
+    row = s.Matrix([[x, y]])
+    rank_one = dict(zip(B, s.Matrix([h, j])*row))
+    zero_yq = dict.fromkeys([*Y, *Q], 0)
+    families = [
+        {**unit_a, **first_tail, **rank_one, **zero_yq, b: a},
+        {**unit_a, **first_tail, **rank_one, **zero_yq, d: 0},
+        {**unit_a, **second_tail, **rank_one, **zero_yq, b: a},
+        {**unit_a, **second_tail, **rank_one, **dict.fromkeys(Y, 0), e: 0, b: a},
+        {**split, **first_tail, **dict.fromkeys([*P, *Q], 0), X[0]: 0, Y[0]: 0},
+    ]
+    for head in ({a: 0}, {f: 0}):
+        families.append({**unit_a, **first_tail, **rank_one, **dict.fromkeys(Q, 0),
+                         **dict(zip(Y, k*row)), d: 0, **head})
+    for sub in families:
+        assert all(s.expand(poly.xreplace(sub)) == 0 for poly in equations)
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert tuple(bound for bound, _ in endomorphisms) == (1, 10, 16, 6)
+    for zero in (dict.fromkeys(P, 0), {e: 0, P[1]: 0}, {e: 0, X[1]: 0}):
+        zero = {**zero, X[0]: 0}
+        sub = {**{key: value.xreplace(zero) for key, value in split.items()}, **second_tail, **zero}
+        assert any(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank() < bound
+                   for bound, rows in endomorphisms)
+    print("bordered cubic complement: moving determinants or Schur obstructions")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -1969,3 +2029,4 @@ if __name__ == "__main__":
     check_rectangular_pencil_eigenrow()
     check_complement_quadratic_cubic()
     check_two_column_complement_cubic()
+    check_bordered_complement_cubic()
