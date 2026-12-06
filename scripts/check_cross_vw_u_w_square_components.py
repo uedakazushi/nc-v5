@@ -3706,6 +3706,127 @@ def check_two_quadratic_pencils_rank_two_boundary():
     print("two quadratic pencils: rank-two boundary verified")
 
 
+def check_two_quadratic_pencils_rank_one_boundary():
+    x, y = (0, 0, 0, 1, 1), (0, 1, 1, 2, 2)
+    ranks = (2, 6, 7, 3, 0)
+    blocks, _, (U, V, _), _, _, equations = chart((x, y, (1, 1), ranks))
+    A, B = U[1:3, 1:3], V[1:3, 1:3]
+    C, D = U[3:5, 3:5], V[3:5, 3:5]
+    X, Y = U[1:3, 0], V[1:3, 0]
+    identity = (1, 0, 0, 1)
+    forms = ((1, 0, 0, 0, 0, 0, 0, 1),
+             (0, 0, 1, 0, 0, 1, 0, 0),
+             (0, 0, 1, 0, 0, 1, 0, 1))
+
+    def family(sub, relations=(), deficient=False):
+        polys = [s.cancel(eq.xreplace(sub)) for eq in equations]
+        if relations:
+            variables = sorted(set().union(*(eq.free_symbols for eq in [*polys, *relations])), key=str)
+            basis = s.groebner(relations, *variables)
+            assert all(basis.reduce(eq)[1] == 0 for eq in polys)
+        else:
+            assert not any(polys)
+        if deficient:
+            generic = tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                            for block in blocks)
+            assert any(actual < required for actual, required in zip(generic, ranks))
+
+    def require(sub, facts, invert=1):
+        assert_localized_implications(equations, sub, invert, facts)
+
+    def transpose_pair(values):
+        return tuple(values[i] for i in (0, 2, 1, 3, 4, 6, 5, 7))
+
+    for i, values in enumerate(forms):
+        bottom = dict(zip((*C, *D), transpose_pair(values)))
+        sub = {**bottom, **dict(zip(A, identity))}
+        a, b, c, d = B
+        if i == 0:
+            relation = a*(X[1]*d-Y[1])-c*(X[1]*b-Y[0])
+            require(sub, [relation])
+            family(sub, [relation])
+        else:
+            require(sub, [c, Y[1]-X[1]*d])
+            family({**sub, c: 0, Y[1]: X[1]*d})
+        sub = {**bottom, **dict(zip(B, identity))}
+        a, b, c, d = A
+        if i == 0:
+            require(sub, [X[1]-c*Y[0]-d*Y[1]])
+            family({**sub, X[1]: c*Y[0]+d*Y[1]})
+        else:
+            require(sub, [c, X[1]-d*Y[1]])
+            family({**sub, c: 0, X[1]: d*Y[1]})
+
+        top = dict(zip((*A, *B), values))
+        sub = {**top, **dict(zip(C, identity))}
+        if i == 0:
+            zeros = (X[1], *D[0, :], Y[0])
+            require(sub, zeros)
+            family({**sub, **dict.fromkeys(zeros, 0)})
+        else:
+            require(sub, [1])
+        sub = {**top, **dict(zip(D, identity))}
+        a, b, c, d = C
+        if i == 0:
+            require(sub, [X[1], C.det()])
+            family({**sub, X[1]: 0}, [C.det()])
+        elif i == 1:
+            require(sub, [X[0], C.det()])
+            require(sub, [a, b, d], Y[1])
+            family({**sub, X[0]: 0, Y[1]: 0}, [C.det()])
+            family({**sub, **dict.fromkeys((X[0], a, b, d), 0)}, deficient=True)
+        else:
+            require(sub, [X[0], b, d])
+            require(sub, [Y[0]-Y[1]], a)
+            family({**sub, X[0]: 0, b: 0, d: 0, Y[0]: Y[1]})
+            family({**sub, **dict.fromkeys((X[0], a, b, d), 0)}, deficient=True)
+
+        for j, lower in enumerate(forms):
+            sub = {**top, **dict(zip((*C, *D), transpose_pair(lower)))}
+            if i == 2 and j:
+                require(sub, [1])
+                continue
+            extra = ({X[1]: 0} if j else {}) if i == 0 else (
+                {Y[1]: 0} if i == 1 else {Y[1]: Y[0]})
+            require(sub, [key-value for key, value in extra.items()])
+            family({**sub, **extra}, deficient=True)
+
+    alpha, beta, parameter = s.symbols("alpha beta parameter")
+    base = dict(zip((*B, *D), identity+identity))
+
+    def varies(sub, coordinate, invert=1):
+        polys = [s.expand(eq.xreplace(sub)) for eq in equations]
+        witness = s.Symbol("inverse")
+        extended = [*polys, witness*invert-1]
+        variables = sorted(set().union(*(eq.free_symbols for eq in extended)), key=str)
+        ideal = s.groebner(extended, *variables, order="grevlex")
+        for eq in polys:
+            coefficients = s.Poly(eq.xreplace({coordinate: parameter}), parameter).all_coeffs()
+            assert all(ideal.reduce(coefficient)[1] == 0 for coefficient in coefficients)
+
+    diagonal = {**base, **dict(zip(C, (alpha, 0, 0, beta)))}
+    aligned = {A[0, 0]: alpha, A[1, 0]: 0, A[1, 1]: 0,
+               X[0]: alpha*Y[0]+A[0, 1]*Y[1], X[1]: 0}
+    require(diagonal, [key-value for key, value in aligned.items()], alpha*beta)
+    family({**diagonal, **aligned})
+    varies({**base, **dict(zip(C, (alpha, 0, 0, 0)))}, alpha, alpha)
+    varies({**base, **dict(zip(C, (0, 0, 0, beta)))}, beta, beta)
+
+    stack = X.row_join(A)
+    minors = [stack[:, list(pair)].det() for pair in combinations(range(3), 2)]
+    for lower in (0, 1):
+        zero = {**base, **dict(zip(C, (0, 0, lower, 0)))}
+        require(zero, minors)
+        family(zero, minors)
+    jordan = {**base, **dict(zip(C, (alpha, 0, 1, alpha)))}
+    require(jordan, [key-value for key, value in aligned.items()], alpha)
+    family({**jordan, **aligned})
+    cyclic = {**base, **dict(zip(C, (0, 1, alpha, beta)))}
+    require(cyclic, [alpha])
+    varies({**base, **dict(zip(C, (0, 1, 0, beta)))}, beta)
+    print("two quadratic pencils: rank-one boundary verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3768,3 +3889,4 @@ if __name__ == "__main__":
     check_quartic_rank_two_quotient_final()
     check_two_quadratic_pencils_first_endpoints()
     check_two_quadratic_pencils_rank_two_boundary()
+    check_two_quadratic_pencils_rank_one_boundary()
