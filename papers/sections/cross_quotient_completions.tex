@@ -15390,3 +15390,67 @@ $\dot P=-spE_{11}$、$\dot B=E_{11}$、$\dot Q=-t\dot P-s\dot B$
 これは \texttt{scripts/check\_cross\_singular\_middle\_tangent.py} で有理数上で検査する。
 $\operatorname{tr}\dot B=1$ なので，この場合も第二方向の剛性に反する。
 \end{proof}
+
+\begin{proposition}[零固有値部分 $(2,1)$ における不変な交換子像の制約]
+\label{prop:cross-product-distinct-roots-three-two-zero-pair-invariant}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ とし，
+零固有値部分の Jordan 型を $(2,1)$ とする。
+$H$ を非零一般化固有空間の直和，$L=\operatorname{im}[P,B]$ と置く。
+$L$ が $B$ 不変なら，$L\subset H$、$B|_H$ は scalar であり，
+$P$ は $H$ を保つが $L$ を保たない。
+さらに $(u,w)$ 束が特異なら $P|_H$ は階数一の冪零行列である。
+\end{proposition}
+\begin{proof}
+$V_0$ を零一般化固有空間，$N=B|_{V_0}$、$F=\operatorname{im}N$、
+$K=\ker(BP)$、$C=[P,B]$ と置く。$N^2=0$、$\dim H=2$ である。
+命題~\ref{prop:cross-product-distinct-roots-product-two-invariant} により
+$L$ は $\operatorname{im}B=F\oplus H$ 内の直線であり，
+$C(\ker B)\ne0$、$\delta=0$ である。
+第一方向の剛性により $B^2,B$ の $K\to V/L$ での評価は一次独立である。
+
+$L$ が不変なら $L=F$ または $L\subset H$ である。
+$L=F$ の場合，$C$ の $V_0$ から $H$ への成分が零なので $P(V_0)\subseteq V_0$ である。
+実際，この成分の方程式は $X N=B|_H X$ であり，$N^2=0$ と $B|_H$ の可逆性から $X=0$ である。
+また $P$ の $H$ から $V_0$ への成分は $F$ に値を取る。
+これは $V_0/F$ への射影で $N$ と $C$ が零になることによる。
+従って $BP$ は $V_0,H$ の分解に関して対角であり，
+$BP(V_0)=F$ は $C(\ker B)\ne0$ から従う。
+積の階数二より $P$ の $H$ 上の対角成分は階数一で，$B|_H$ と可換である。
+従って $K\cap H$ は $B$ 不変な直線で，$K=(K\cap V_0)\oplus(K\cap H)$ である。
+$V/L$ への射影で，$K\cap V_0$ 上の $B^2,B$ は零となり，
+$K\cap H$ 上では比例する。これは剛性に反する。
+
+$L\subset H$ の場合，$C$ の $H$ から $V_0$ への成分が零なので
+$P(H)\subseteq H$ である。また $P$ の $V_0$ から $H$ への成分は $L$ に値を取る。
+前者は可逆な $B|_H$ と $N^2=0$，後者は可逆な $B|_{H/L}$ と $N^2=0$ を使い，
+対応する交換子成分が零であることから従う。
+$P$ の $V_0$ 上の対角成分 $P_{00}$ は $N$ と可換である。
+従って $N P_{00}=pN$ と書ける。
+もし $p\ne0$ なら $K$ の $V_0$ への射影は $\ker N$ に含まれ，
+$B^2,B$ の評価は一次元の $H/L$ 上の $B$ の作用により比例する。
+よって $p=0$ であり，$BP(V_0)\subseteq L$ となる。
+
+$P|_H$ が $L$ を保つと仮定する。
+$H/L$ 上の誘導写像が零なら $BP(V)\subseteq L$ となり積の階数二に反する。
+非零なら $K$ の $H$ への射影は $L$ に含まれ，$B^2(K)\subseteq L$ となって剛性に反する。
+従って $P|_H$ は $L$ を保たない。
+一方，$L$ から始まる $H$ の基底で
+$B|_H=\left(\begin{smallmatrix}\lambda&b\\0&\mu\end{smallmatrix}\right)$ と書く。
+$P|_H$ の左下成分を $v$ とすると，
+交換子の下段が零であることから $(\lambda-\mu)v=bv=0$ となる。
+$P|_H$ が $L$ を保たないので $v\ne0$ であり，$B|_H=\lambda I_H$ を得る。
+
+さらに特異束なら $s\lambda=1$ である。
+$P$ と $N$ を固定し，$B|_H$ を $\lambda'I_H$ に，$s$ を $s'=1/\lambda'$ に動かし，
+$Q'=I-tP-s'B'$ とする。積の核は $BP$ の像が $H$ に入り
+$B'$ が $H$ 上で scalar 倍されるため一定である。
+交換子の像は引き続き $L$ であり，
+$B'(I-s'B')=N\oplus0$ なので圧縮接合の零条件も保たれる。
+元の正規化点で正規化し直すには，全係数に左から
+$(I+(s-s')B')^{-1}$ を掛ければよい。
+これにより $B'$ は元の $B$ に戻り，$H$ 上の $P$ は $(\lambda/\lambda') P|_H$ となる。
+正規化を保つ基底変換は，固定された $B$ と可換なので，$H$ 上の跡と行列式を保つ。
+$P|_H$ の跡または行列式が非零なら，この変形は一次でそれを動かし第二方向の剛性に反する。
+従って $P|_H$ は冪零であり，$L$ を保たないため階数一である。
+\end{proof}

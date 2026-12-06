@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.478。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.479。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.479 の命題 `prop:cross-product-distinct-roots-three-two-zero-pair-invariant` は手計算で再現する。不変な交換子像に沿う商に微分を射影し、特異束では非零固有値を動かしてから元の混合点で正規化し直す。
 
 v0.478 の系 `cor:cross-product-distinct-roots-three-two-zero-triple-all` は二枝を手計算の接合保持変形で排除し、残る正規形を `python scripts/check_cross_singular_middle_tangent.py` で検査する。零でない跡の微分を持つ接方向を混合直線の全百五組で有理数上で確認した。
 
