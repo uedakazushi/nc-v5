@@ -4651,6 +4651,27 @@ def check_quartic_two_linear_head_third_one_final():
     print("quartic two linear head third one: both independent-column branches are non-Schur")
 
 
+def check_quartic_two_linear_head_second_two():
+    x, y = (0, 1, 2, 2, 2), (1, 2, 2, 3, 3)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (1, 2), (2, 6, 6, 3, 1)))
+    a, e, l, t = s.symbols("a e l t")
+    head = {
+        U[0, 0]: a, V[0, 0]: a, U[1, 1]: 1, V[1, 1]: 0,
+        U[2, 1]: 0, V[2, 1]: 1,
+    }
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=0)
+    equations = s.Matrix(rows)
+    assert bound == 12
+    for low_u, low_v, rank in (
+        ([0, 0, 0, 0, e, 0], [0, 1, 0, l, 0, 1], 11),
+        ([e, 0, 0, 0, 0, 0], [0, 0, 0, l, t, 1], 11),
+        ([0, 0, 0, 0, 0, 0], [0, 1, 0, l, 0, 1], 10),
+    ):
+        normal = {**head, **dict(zip(U[3:, 2:], low_u)), **dict(zip(V[3:, 2:], low_v))}
+        assert DomainMatrix.from_Matrix(equations.xreplace(normal)).rank() == rank
+    print("quartic two linear head second two: three fixed branches are non-Schur")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4739,3 +4760,4 @@ if __name__ == "__main__":
     check_quartic_two_linear_head_rank_two()
     check_quartic_two_linear_head_third_one_fixed()
     check_quartic_two_linear_head_third_one_final()
+    check_quartic_two_linear_head_second_two()
