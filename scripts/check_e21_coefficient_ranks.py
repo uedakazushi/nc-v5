@@ -110,6 +110,44 @@ def rank_stratum_witness(source, target, assignments):
     return tuple(incidence_ranks)
 
 
+def second_capacity_patterns(source, target, kernel, cokernel):
+    degrees = sorted({FIRST_TARGET[r]-FIRST_SOURCE[c] for r, c in FIRST_ARROWS})
+    source_weights = {d: {FIRST_SOURCE[c] for r, c in FIRST_ARROWS
+                         if FIRST_TARGET[r]-FIRST_SOURCE[c] == d} for d in degrees}
+    width = len(source)
+    patterns = {}
+    for i, k, d in product(range(width), range(width), degrees):
+        if not source[i] or not target[k]:
+            continue
+        shift = k-i-d
+        entries = []
+        for weight in source_weights[d]:
+            grade = i-weight+3
+            if 0 <= grade+shift < len(cokernel):
+                p = min(source[i], kernel[grade])
+                q = min(target[k], cokernel[grade+shift])
+                if p and q:
+                    entries.append((grade, p, q))
+        patterns.setdefault(shift, []).append((i, k, entries))
+    return patterns
+
+
+def second_capacity_bound(source, target, patterns, kernel, cokernel, shift, ranks=None):
+    sizes = []
+    edges = {}
+    capacities = {}
+    for index, (i, k, reached) in enumerate(patterns.get(shift, ())):
+        rho = min(source[i], target[k]) if ranks is None else ranks[i, k]
+        sizes.append(rho*(source[i]+target[k]-rho))
+        for grade, p, q in reached:
+            edge = index, grade
+            edges[edge] = edge
+            capacities[edge] = p*q-max(0, p-rho)*max(0, q-rho)
+    target_sizes = [n*cokernel[j+shift] if 0 <= j+shift < len(cokernel) else 0
+                    for j, n in enumerate(kernel)]
+    return flow_bound(sizes, target_sizes, edges, capacities)
+
+
 def check_profile(source, target, incidence_ranks):
     width = len(source)
     net_edges = {(i, k): (i, k) for i, k in product(range(width), repeat=2)
@@ -131,6 +169,13 @@ def check_profile(source, target, incidence_ranks):
     orbit_dimension = sum(n*n for n in (*source, *target))-1
     kernel = [sum(a)-r for a, _, _, _, r in patterns]
     cokernel = [sum(b)-r for _, b, _, _, r in patterns]
+    capacity_patterns = second_capacity_patterns(source, target, kernel, cokernel)
+    for t in capacity_patterns:
+        required = required_tangent_rank(source, target, t)
+        if required > 0 and second_capacity_bound(
+            source, target, capacity_patterns, kernel, cokernel, t
+        ) < required:
+            return False
     first_dimensions = (1, 1, 2, 1)
     first_requirements = {
         t: required_tangent_rank(first_dimensions, first_dimensions, t)
@@ -178,6 +223,11 @@ def check_profile(source, target, incidence_ranks):
                for diagonals_at_grade, required in zip(diagonals, incidence_ranks)
                for diagonal in diagonals_at_grade):
             continue
+        required_in_stratum = stratum_dimension-orbit_dimension
+        if required_in_stratum and second_capacity_bound(
+            source, target, capacity_patterns, kernel, cokernel, 0, ranks
+        ) < required_in_stratum:
+            continue
         if stratum_dimension == orbit_dimension:
             witness = rank_stratum_witness(source, target, tuple(ranks.items()))
             if any(found > required for found, required in zip(witness, incidence_ranks)):
@@ -199,6 +249,6 @@ if __name__ == "__main__":
 
     enumerate_profiles(check)
     assert len(profiles) == 139
-    assert counts == {3: 100, 4: 359, 5: 275}, counts
+    assert counts == {3: 94, 4: 359, 5: 275}, counts
     print("Remaining dimension profiles:", len(profiles))
     print("Remaining incidence-rank profiles:", dict(sorted(counts.items())))
