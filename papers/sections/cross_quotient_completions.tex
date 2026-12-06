@@ -12880,6 +12880,45 @@ $(S_i,T_{i+1})$ の少なくとも一方が非零である添字 $i$ は連続�
 直和因子への射影はスカラーでない自己準同型なので，Schur 性に反する。
 \end{proof}
 
+\begin{proposition}[零次小行列式訂正後の初期被覆と重み二の再検証]
+\label{prop:cross-nodal-corrected-census}
+節点値が非零の三型・族について，訂正後の初期被覆の配置数と
+階数プロファイル数は次の表の通りである。表の各欄はその順の組を表す。
+\[
+\begin{array}{c|ccc}
+ & \text{二重根型} & \text{三根族} & \text{分裂二次型}\\ \hline
+2&(4,5)&(4,5)&(4,6)\\
+3&(11,47)&(11,47)&(11,66)\\
+4&(16,61)&(16,61)&(16,62)\\
+5&(3,6)&(3,7)&(5,15)
+\end{array}
+\]
+隣接ブロックの正規化と接合・自己準同型の検査を加えると，
+重み二の残余は最初の二型・族で各二配置・二プロファイル，
+分裂二次型で三配置・四プロファイル以下である。
+\end{proposition}
+\begin{proof}
+初期被覆は空小行列式を一とする
+\nolinkurl{scripts/check_cross_nodal_torus.py} の全列挙による。
+正規化の補助条件として，命題~\ref{prop:cross-nodal-connected-blocks} の各境界で
+\[
+m_i=\sum_{j\ge i}\dim S_j-\sum_{j\ge i}\dim T_{j+1}
+\]
+と置く。非零行列式を与える矢の線型結合を取る。
+この写像は低重み側から高重み側へ成分を持たないので，
+高重み側の商写像は全射で，その核の次元は $m_i$ である。
+核は全写像の単射性から低重み側へ単射で写る。
+高重み側から低重み側へ渡る成分は $S_i\to T_i$ だけなので，
+$m_i\ge 0$ であり，零重み係数の当該ブロックの階数は $m_i$ 以上である。
+Schur 条件も合わせると隣接組についてこの階数は $\max(1,m_i)$ 以上となる。
+
+重み二では，従来の正規化による最初の二型・族の各三プロファイルの
+個別排除を修正版で再検証する。
+残りの正規化には射影微分・余因子検査と非零行列式での局所化を適用する。
+\nolinkurl{scripts/check_cross_nodal_weight_two.py} が個別排除を，
+\nolinkurl{scripts/check_cross_nodal_connected.py} の重み二指定が残余を照合する。
+\end{proof}
+
 \subsection{節点値が零で二つの異なる根を持つ非分裂型}
 \label{subsec:cross-coupled-distinct-roots}
 

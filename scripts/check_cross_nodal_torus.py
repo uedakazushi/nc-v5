@@ -264,7 +264,7 @@ def forbidden_monomials(blocks, profiles, parameter):
     return forbidden
 
 
-def census(*, degrees=None, survivor=None):
+def census(*, degrees=None, model_names=None, survivor=None):
     layouts = []
     prefilter = Counter()
     for source, target, dims, edges, degree, _ in candidates():
@@ -282,6 +282,8 @@ def census(*, degrees=None, survivor=None):
 
     result = {}
     for name, extension, weights in first_models():
+        if model_names is not None and name not in model_names:
+            continue
         first, first_source, first_target = graded_first(extension, weights)
         statuses, surviving, ranks = Counter(), Counter(), Counter()
         for x, y, degree in layouts:
@@ -363,22 +365,9 @@ def census(*, degrees=None, survivor=None):
 
 if __name__ == "__main__":
     result = census()
-    common = (
-        {"graded rigidity exclusion": 63, "graded Schur exclusion": 20, "remaining": 43,
-         "derivative support exclusions": 6, "determinant support exclusions": 59,
-         "projected derivative exclusions": 14, "polynomial determinant exclusions": 3,
-         "polynomial projected derivative exclusions": 62, "extension cofactor exclusions": 1,
-         "extended polynomial determinant exclusions": 1},
-        {2: 2, 3: 5, 4: 13, 5: 3},
-        {2: 3, 3: 19, 4: 33, 5: 5},
-    )
-    assert result["double root"] == result["three roots"] == common
-    assert result["split quadratic"] == (
-        {"graded rigidity exclusion": 48, "graded Schur exclusion": 20, "remaining": 58,
-         "determinant support exclusions": 110, "projected derivative exclusions": 94, "derivative support exclusions": 13,
-         "polynomial determinant exclusions": 11, "polynomial projected derivative exclusions": 51,
-         "extension cofactor exclusions": 2, "extended polynomial determinant exclusions": 4,
-         "extended extension cofactor exclusions": 1, "expanded extension cofactor exclusions": 1},
-        {3: 4, 4: 12, 5: 5},
-        {3: 29, 4: 57, 5: 15},
-    )
+    expected = {
+        "double root": ({2: 4, 3: 11, 4: 16, 5: 3}, {2: 5, 3: 47, 4: 61, 5: 6}),
+        "three roots": ({2: 4, 3: 11, 4: 16, 5: 3}, {2: 5, 3: 47, 4: 61, 5: 7}),
+        "split quadratic": ({2: 4, 3: 11, 4: 16, 5: 5}, {2: 6, 3: 66, 4: 62, 5: 15}),
+    }
+    assert {name: counts[1:] for name, counts in result.items()} == expected

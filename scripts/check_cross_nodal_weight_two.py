@@ -95,7 +95,9 @@ def check():
         for name in ("double root", "three roots")
         for case in (OTHER, *((SOURCE, TARGET, 2, profile) for profile in PROFILES))
     }
-    assert survivors == expected
+    assert expected <= survivors
+    counts = {name: sum(case[0] == name for case in survivors) for name, _, _ in first_models()}
+    assert counts == {"double root": 5, "three roots": 5, "split quadratic": 6}
 
     normalization = {s.Symbol(f"n1_{i}"): value
                      for i, value in {2: 1, 7: 0, 12: 0, 18: 1, 24: 1}.items()}
