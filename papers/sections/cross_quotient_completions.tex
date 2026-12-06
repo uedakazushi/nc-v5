@@ -13401,3 +13401,24 @@ $K=\ker B$ となり，$B^2Q|_K=B^2|_K=0$ であって矛盾する。
 従って $B^2Q$ の像は $\operatorname{im}[P,B]$ に入り，
 やはり純粋な $a_0$ 方向の接合微分が零となる。
 \end{proof}
+
+\begin{corollary}[正則 $(u,w)$ 束における積階数零の排除]
+\label{cor:cross-product-distinct-roots-zero-product}
+貼合せ型 $(vw,uw(w-u))$ で $\det N(u,0,w)$ が恒等零でない
+rigid Schur completion では $1\le\operatorname{rank}(BP)\le2$ である。
+特に $d=2$ なら $c=1$、$\gamma=0$ であり，
+$d=1$ の場合は $(c,\gamma)=(1,1),(2,0)$ に限られる。
+\end{corollary}
+\begin{proof}
+$BP=0$ と仮定する。このとき $Q=I-tP$ より $BQ^2=B$、
+$B^2Q=B^2$ である。
+$E=\ker B$ と置くと $\operatorname{im}P\subseteq E$ であり，
+$C=[P,B]=PB$ なので $\operatorname{im}C\subseteq E$ である。
+圧縮接合写像 $\delta$ は全空間から $\operatorname{coker}C$ への
+$PQ(Q-P)-B$ の誘導写像であるから，
+$x\in\ker\delta$ なら $Bx\in E$ となる。
+従って純粋な $a_0$ 方向の評価 $-B^2Q$ は $\ker\delta$ 上で零である。
+この方向は $a_1=1$ の元の拡大 class と独立なので，
+第一方向の剛性に反する。
+残る階数の範囲は $c+d+\gamma=3$ と $c\ge1$ から従う。
+\end{proof}
