@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.312。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.313。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.313 の命題 `prop:cross-vw-u-w-square-last-cubic-second-endpoint` は成分検算で確認する。第二端点が可逆な場合の三つの相似標準形を局所化と接合微分で検査する。
 
 v0.312 の命題 `prop:cross-vw-u-w-square-last-cubic-singular-endpoints` は成分検算で確認する。両端特異の標準形で局所化、逆代入、接合階数と接合微分階数を検査する。
 

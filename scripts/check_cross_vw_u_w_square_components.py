@@ -2907,6 +2907,55 @@ def check_last_cubic_singular_endpoints():
     print("last cubic layout: both-singular endpoints excluded in two rank profiles")
 
 
+def check_last_cubic_invertible_second_endpoint():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 1, 2, 2)
+    ranks = (0, 3, 7, 6, 2)
+    blocks, _, (U, V, _), W, _, equations = chart((x, y, (1, 1), ranks))
+    A, B = U[1:3, :2], V[1:3, :2]
+    C = U[0, :2]
+    a, f, c, e = U[3, 2], U[3, 3], U[4, 2], U[4, 3]
+    b, g, d, k = V[3, 2], V[3, 3], V[4, 2], V[4, 3]
+    lam = s.Symbol("lambda")
+    for matrix, row, invert, fixed_ranks in (
+        ((lam, 0, 0, 0), C[1], lam, (20, 22, 21)),
+        ((0, 1, 0, 0), C[0], 1, (20, 21, 21)),
+        ((0, 0, 0, 0), None, 1, (None, 19)),
+    ):
+        base = {**dict(zip(A, matrix)), **dict(zip(B, s.eye(2)))}
+        proportional = {g: f*k, d: c*k, b: a+f*c*(k-1)}
+        if row is None:
+            moving = (({e: 1}, k, proportional),)
+        else:
+            moving = (
+                ({e: 1, row: 0}, invert*k, proportional),
+                ({e: 1}, invert*k*row, {g: f*k, d: c*k, a: c*f, b: c*f*k}),
+            )
+        zero_k = {g: 0, d: 0, b: a-f*c}
+        for values, active, solution in moving+(({e: 1, k: 0}, invert, zero_k),):
+            assert_localized_implications(equations, {**base, **values}, active,
+                                          [key-value for key, value in solution.items()])
+            assert all(s.expand(eq.xreplace({**base, **values, **solution})) == 0
+                       for eq in equations)
+        zero_e = [c, row*(b-d*g)] if row is not None else [c]
+        assert_localized_implications(equations, {**base, e: 0, k: 1}, invert, zero_e)
+        fixed = [{e: 1, k: 0, **zero_k}]
+        if row is None:
+            fixed.append({e: 0, k: 1, c: 0})
+        else:
+            fixed.extend(({e: 0, k: 1, c: 0, b: d*g}, {e: 0, k: 1, c: 0, row: 0}))
+        for values, expected in zip(fixed, fixed_ranks, strict=True):
+            sub = {**base, **values}
+            assert all(s.expand(eq.xreplace(sub)) == 0 for eq in equations)
+            generic = tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                            for block in blocks)
+            if expected is None:
+                assert any(actual < required for actual, required in zip(generic, ranks))
+            else:
+                assert generic == ranks
+                assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == expected
+    print("last cubic layout: remaining invertible second endpoint excluded")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -2958,3 +3007,4 @@ if __name__ == "__main__":
     check_both_bordered_rank_two_proportional_tail()
     check_last_cubic_invertible_first_endpoint()
     check_last_cubic_singular_endpoints()
+    check_last_cubic_invertible_second_endpoint()

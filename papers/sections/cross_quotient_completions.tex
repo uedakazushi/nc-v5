@@ -6198,3 +6198,35 @@ $g=fk,b=a-f(c-d)$、$R\ne0$ なら $g=fk,a=cf,b=df$ が従う。
 接合階数と接合微分階数は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[残る三次配置の第二端点が可逆な枝]
+\label{prop:cross-vw-u-w-square-last-cubic-second-endpoint}
+前二命題の重み配置の正規化 $(1,1)$ において、階数層
+$(0,3,7,6,2)$ の残余も排除される。従ってこの正規化の非零行列式点に
+第二方向の剛性を持つものはない。
+\end{proposition}
+\begin{proof}
+残るのは $A$ が特異、$B$ が可逆の場合である。
+前命題と同じ基底変換で $B=I$ とし、
+相似変換で $A$ を $\operatorname{diag}(\lambda,0)$（$\lambda\ne0$）、
+$E_{12}$、零行列のいずれかとする。初めの二形でそれぞれ
+$R=C_2,C_1$ とし、零行列の場合は $R=0$ とおく。
+
+$e=1,k\ne0$ なら、$R=0$ では $g=fk,d=ck,b=a+fc(k-1)$ が従い、
+$R\ne0$ では $g=fk,d=ck,a=cf,b=cfk$ が従う。
+両代入は上限階数式を全て満たすので $k$ を動かせる。
+接合階数下限は開条件であり、第二行列式の一次因子 $u+kv$ の
+変化はその射影類を変える。
+
+$e=1,k=0$ なら $g=d=0,b=a-fc$ が従う。
+$e=0,k=1$ なら $c=0,R(b-dg)=0$ が従う。
+この二場合の全ての代入は上限階数式を満たす。
+第一の二標準形では、$k=0$ の枝、$e=0,b=dg$ の枝、
+$e=0,R=0$ の枝の第二方向の接合微分の一般階数は、
+それぞれ $(20,22,21)$ と $(20,21,21)$ である。
+$A=0$ のとき、$k=0$ の枝は指定接合階数に達せず、
+$e=0$ の枝の微分の一般階数は十九である。
+指定接合階数部分の全点で一般上界が成り立ち、
+剛性に必要な二十六に達しない。局所化、逆代入と階数は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}
