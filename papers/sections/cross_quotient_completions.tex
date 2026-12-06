@@ -13868,6 +13868,50 @@ $\lambda(\lambda-1)$ の可逆性を課す。
 所望の上界を得る。
 \end{proof}
 
+\begin{proposition}\label{prop:cross-nodal-first-cubic-factored}
+節点値非零の二重根型で第二行列式の重みが三である場合は空である。
+同じ重みの三根族では、候補は三配置・三接合階数列・三チャートに限られる。
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:cross-nodal-first-cubic-axis-vanishing} の残余で、
+入側 $(0,0,1,1,2)$、出側 $(1,1,1,2,2)$、
+接合階数列 $(1,6,8,3)$ を取る。
+零重みブロック階数 $(1,1)$ の二重根型については
+二区間正規形で可逆な $(0,1)$ を排除する。
+階数 $(2,1)$ の両型については、同様に両軸の可逆評価を排除する。
+ここでは全圧縮接合条件と自己準同型・微分の必要階数を用いる。
+
+各チャートで残る評価の区間正規形に、確定した軸での行列式の消滅を加え、
+三根族では $\lambda(\lambda-1)$ も可逆化する。
+指定階数の自己準同型小行列式の共通因子を必要に応じて可逆化した上で、
+得られた Gröbner 基底に可約な元 $f=\prod_i f_i^{e_i}$ があれば、
+$f_i=0$ の各閉部分に分岐する。$f$ が零となるすべての点は
+少なくとも一つのこの閉部分に属する。
+各枝で接合階数と微分階数を再検査する。
+四段以内の分岐ですべての葉が排除される。
+従って二重根型の最後の二チャートと三根族の階数 $(2,1)$ の
+一チャートが空である。
+
+さらに三根族の入側 $(0,1,1,1,2)$、出側 $(1,1,2,2,2)$、
+接合階数列 $(1,8,7,2)$、零重みブロック階数 $(2,1)$ には、
+軸での消滅を仮定せず、四評価の八正規形で同じ因子分岐を適用する。
+$\lambda(\lambda-1)$ を可逆化した各枝で必要階数が不足するので、
+このチャートも空である。
+\end{proof}
+
+\begin{corollary}\label{cor:cross-nodal-double-nonsingular-empty}
+貼合せ座標 $(w^2,-w^2(w-u))$ の節点値非零二重根型では、
+非零第二行列式を持つ剛性 Schur 補完は存在しない。
+\end{corollary}
+\begin{proof}
+命題~\ref{prop:cross-nodal-value-torus-cover} の重み二から五を順に、
+命題~\ref{prop:cross-nodal-connected-weight-two-empty}、
+\ref{prop:cross-nodal-first-cubic-factored}、
+\ref{prop:cross-nodal-double-quartic-empty}、
+\ref{prop:cross-nodal-higher-pencil-evaluations} が排除する。
+\end{proof}
+
 \subsection{節点値が零で二つの異なる根を持つ非分裂型}
 \label{subsec:cross-coupled-distinct-roots}
 

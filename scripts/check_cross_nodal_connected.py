@@ -118,8 +118,40 @@ def pencil_interval_charts(layout, ranks, point, *, zero=0):
 PENCIL_EVALUATION_POINTS = ((1, 0), (0, 1), (1, 1), (1, -1), (1, 2), (1, -2))
 
 
+def factored_interval_obstructed(case, profile, substitutions, ideal, depth, schur_data):
+    if ideal.contains(s.Integer(1)) or projected_obstruction(
+        case, profile, substitutions, ideal, compress_projection=True,
+    ) is not None or compressed_derivative_obstruction(
+        case, profile, substitutions, ideal, higher_ranks=True,
+    ) is not None:
+        return True
+    if schur_data is not None:
+        opened = schur_minor_open(*schur_data, substitutions, ideal)
+        if opened is None:
+            return True
+        if opened != ideal:
+            return factored_interval_obstructed(case, profile, substitutions, opened, depth, None)
+    if not depth:
+        return False
+    choices = []
+    for polynomial in ideal:
+        if s.count_ops(polynomial) <= 80:
+            factors = tuple(factor for factor, _ in s.factor_list(polynomial)[1])
+            if len(factors) > 1:
+                choices.append((sum(s.count_ops(factor) for factor in factors), len(factors), str(factors), factors))
+    if not choices:
+        return False
+    factors = min(choices, key=lambda choice: choice[:3])[-1]
+    return all(
+        factored_interval_obstructed(
+            case, profile, substitutions, groebner([*ideal, factor], ideal.gens), depth-1, None,
+        )
+        for factor in factors
+    )
+
+
 def interval_incidence_possible(
-    case, profile, substitutions, *, higher_ranks, open_parameter=False, schur_data=None, equations=(),
+    case, profile, substitutions, *, higher_ranks, open_parameter=False, schur_data=None, equations=(), factor_depth=0,
 ):
     parameter = s.Symbol("lambda") if open_parameter else None
     base, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6, last_variable=parameter)
@@ -137,6 +169,8 @@ def interval_incidence_possible(
     ) is not None:
         return False
     full = complete_compressed_ideal(compressed, base)
+    if factor_depth:
+        return not factored_interval_obstructed(case, profile, substitutions, full, factor_depth, schur_data)
     if full.contains(s.Integer(1)):
         return False
     if schur_data is not None:
@@ -153,7 +187,7 @@ def interval_incidence_possible(
 
 def pencil_interval_possible(
     case, layout, profile, ranks, *, degree, zero, higher_ranks=False, open_parameter=False, schur_weights=None,
-    points=None, zero_points=(),
+    points=None, zero_points=(), factor_depth=0,
 ):
     schur_data = (layout, schur_weights) if schur_weights is not None else None
     if points is None:
@@ -167,7 +201,7 @@ def pencil_interval_possible(
             )
             if interval_incidence_possible(
                 case, profile, substitutions, higher_ranks=higher_ranks, open_parameter=open_parameter,
-                schur_data=schur_data, equations=equations,
+                schur_data=schur_data, equations=equations, factor_depth=factor_depth,
             ):
                 return True
     return False
@@ -186,6 +220,19 @@ def first_cubic_axis_vanishing_possible(case, layout, profile, ranks, weights, *
         return True
     zero_points = (u_axis,) if open_parameter else (u_axis, w_axis)
     return pencil_interval_possible(*args, **options, points=((1, 1), (1, -1)), zero_points=zero_points)
+
+
+def first_cubic_factored_possible(case, layout, profile, ranks, weights, *, open_parameter=False):
+    args = case, layout, profile, ranks
+    options = dict(degree=3, zero=weights.index(0), higher_ranks=True, schur_weights=weights)
+    points = PENCIL_EVALUATION_POINTS[:4]
+    zero_points = ((0, 1),) if ranks == (1, 1) else ((1, 0), (0, 1))
+    if pencil_interval_possible(*args, **options, points=zero_points):
+        return True
+    return pencil_interval_possible(
+        *args, **options, open_parameter=open_parameter, zero_points=zero_points, factor_depth=4,
+        points=tuple(point for point in points if point not in zero_points),
+    )
 
 
 def last_double_quartic_interval_possible(case, layout, profile, ranks):
@@ -444,6 +491,21 @@ FIRST_CUBIC_INTERVAL_CHARTS = {
 
 DOUBLE_ROOT_CUBIC_INTERVAL_CHARTS = FIRST_CUBIC_INTERVAL_CHARTS | {
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 4, 6, 6, 2), (1, 2)),
+}
+
+
+DOUBLE_ROOT_LAST_CUBIC_CHARTS = {
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 6, 8, 3), (1, 1)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 6, 8, 3), (2, 1)),
+}
+
+THREE_ROOTS_CUBIC_FACTORED_CHART = (
+    ((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 6, 8, 3), (2, 1),
+)
+
+
+THREE_ROOTS_CUBIC_FACTORED_WITHOUT_AXES = {
+    (((0, 1, 1, 1, 2), (1, 1, 2, 2, 2)), (1, 8, 7, 2), (2, 1)),
 }
 
 
@@ -893,6 +955,20 @@ def check(*, degrees=None, model_names=None, localized=False):
                     case, layout, profile, ranks, weights, open_parameter=name == "three roots",
                 ):
                     continue
+            if degree == 3 and (
+                name == "double root" and chart in DOUBLE_ROOT_LAST_CUBIC_CHARTS
+                or name == "three roots" and chart == THREE_ROOTS_CUBIC_FACTORED_CHART
+            ):
+                if not first_cubic_factored_possible(
+                    case, layout, profile, ranks, weights, open_parameter=name == "three roots",
+                ):
+                    continue
+            if name == "three roots" and degree == 3 and chart in THREE_ROOTS_CUBIC_FACTORED_WITHOUT_AXES:
+                if not pencil_interval_possible(
+                    case, layout, profile, ranks, degree=degree, zero=weights.index(0),
+                    higher_ranks=True, open_parameter=True, schur_weights=weights, factor_depth=4,
+                ):
+                    continue
             if chart in first_interval_charts.get((name, degree), ()):
                 if not pencil_interval_possible(
                     case, layout, profile, ranks, degree=degree, zero=weights.index(0), higher_ranks=True,
@@ -1176,8 +1252,8 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (1, 1, 2), 4: (0, 0, 0), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (3, 3, 5), 4: (0, 0, 0), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (3, 3, 3), 4: (0, 0, 0), 5: (0, 0, 0)},
     "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
 }
 
