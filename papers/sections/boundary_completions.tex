@@ -1647,3 +1647,35 @@ $P$ の Jordan ブロックごとに分けてこの計算を適用できる。
 18=\operatorname{rank}\Phi(M,N)\ \ge\ 20-\dim\ker N_u-\dim\ker N_v.
 \]
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e22-compression}
+$E_{22}$ 型の第一 net と非零第二行列式を持つ剛性 Schur 補完について、
+$s=0,1,2,3,4,5$ のいずれかで $N_u+sN_v$ が可逆である。
+これを単位行列に正規化し、$N_v=P$、$N_w=B$、
+$A=N_u=I-sP$、$L=(1+s)I-s^2P$ と置く。このとき
+\[
+ \operatorname{rank}\Phi(M,N)=15+\operatorname{rank}
+ \begin{pmatrix}
+ -AB^2L & PB+sABP\\
+ PBL-B(A+P) & PA
+ \end{pmatrix}.
+\]
+特に接合条件はこの十次行列の階数が三であることと同値である。
+この表示は $N_u,N_v$ が共に特異な場合を含む。
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:quadratic-distinct-e22-pencil-bound} により
+第二行列式は $u,v$ のみの非零五次形式なので、六つの点 $(1,s)$
+の少なくとも一つで消えない。
+第一 net を同命題の行順で取ると、接合の核は
+\[
+ -Px+Ay=0,\quad -Bx+At=0,\quad -Bz+Ar=0,\quad
+ -Bt+Pr=0,\quad -B(x+y)+P(z+t)=0
+\]
+で記述できる。$x=x'-sy$ と置けば、第一式は $y=Px'$、従って $x=Ax'$ を与える。
+第二式と最後の式の $s$ 倍の和から $t=BLx'-sPz$ を得る。
+第三式と第四式の $s$ 倍の和から $r=Bz+sBt$ を得る。
+残る第四式と最後の式を $(x',z)$ に代入すれば表示した行列になる。
+この三つの消去の各ピボットは単位行列なので、階数差は十五である。
+\end{proof}

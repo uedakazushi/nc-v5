@@ -377,6 +377,35 @@ def check_basepoint_parabolic_action(q, rows, left_syzygies):
         pencil = e22.subs({U: u, V: v, W: 0})
         assert smith_normal_form(pencil, domain=s.QQ.poly_ring(t)) == s.diag(1, 1, 1, t, 0)
 
+    # Verify compression by an exact Schur complement for generic 2x2 blocks.
+    # The displayed row operations work for arbitrary square block size.
+    identity = s.eye(2)
+    zero = s.zeros(2)
+    p = s.Matrix(2, 2, s.symbols("p0:4"))
+    b = s.Matrix(2, 2, s.symbols("b0:4"))
+    a = identity-t*p
+    linear = (1+t)*identity-t**2*p
+    phi = sum((s.kronecker_product(e22.diff(z), c)
+               for z, c in zip(VARIABLES, (a, p, b))), s.zeros(10))
+    block = s.BlockMatrix
+    out = block([[identity, zero, zero, zero, zero],
+                 [zero, identity, zero, zero, t*identity],
+                 [zero, zero, identity, t*identity, zero],
+                 [zero, zero, zero, identity, zero],
+                 [zero, zero, zero, zero, identity]]).as_explicit()
+    inputs = s.eye(10)
+    inputs[0:2, 2:4] = -t*identity
+    reduced = out*phi*inputs
+    pivots = [2, 3, 6, 7, 8, 9]
+    free = [0, 1, 4, 5]
+    pivot = reduced[:6, pivots]
+    assert pivot.det() == 1
+    complement = (reduced[6:, free]
+                  - reduced[6:, pivots]*pivot.inv()*reduced[:6, free])
+    expected = block([[-a*b**2*linear, p*b+t*a*b*p],
+                      [p*b*linear-b*(a+p), p*a]]).as_explicit()
+    assert (complement-expected).applyfunc(s.expand) == s.zeros(4)
+
     print("Quadratic base-point orbit action: parabolic generators and trace-zero rank drop verified.")
 
 
