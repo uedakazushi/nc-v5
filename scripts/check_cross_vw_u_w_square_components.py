@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    REVERSE_MIXED_CUBIC_PROFILES,
+    REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -818,6 +818,74 @@ def check_reverse_mixed_cubic():
     print("reverse mixed cubic chart: both strata fail rigidity or Schur conditions")
 
 
+def check_single_rank_cubic():
+    profile = SINGLE_RANK_CUBIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    X, Y = U[:2, 0], V[:2, 0]
+    P, Q = U[2:4, 1:3], V[2:4, 1:3]
+    A, B = U[4, 3:5], V[4, 3:5]
+    p, q, r, t = tuple(P)
+    e, f, g, j = tuple(Q)
+    h, k, ell, u, v, w = s.symbols("h k ell u v w")
+    assert W.todok() == {(0, 1): 1, (2, 3): 1}
+    assert A.col_join(B).det() in equations | {-poly for poly in equations}
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant-w**2*(u*X[1]+v*Y[1])*(u*A[1]+v*B[1])*(u*t+v*j)) == 0
+
+    head = [*X, *Y]
+    tail = [*A, *B]
+    independent = dict(zip(head, (0, 1, 1, h)))
+    proportional = dict(zip(head, (0, 1, 0, h)))
+    transverse = dict(zip(head, (1, 0, 0, 1)))
+    zero_x = dict(zip(head, (0, 0, 0, 1)))
+    zero_a = dict(zip(tail, (0, 0, 0, 1)))
+    zero_b = dict(zip(tail, (0, 1, 0, 0)))
+    nonzero_a = dict(zip(tail, (0, 1, 0, k)))
+    assert all(len(s.Poly(poly.xreplace(nonzero_a), k).monoms()) <= 1 for poly in equations)
+
+    def equal_ideals(sub, expected):
+        actual = [poly.xreplace(sub) for poly in equations]
+        variables = sorted(set().union(*(s.sympify(g).free_symbols for g in actual + expected)), key=str)
+        assert s.groebner(actual, *variables) == s.groebner(expected, *variables)
+
+    L = p*t-q*r+q*g-t*e
+    M = p*j-r*f-Q.det()
+    J = q*j-t*f
+    for head_form in (proportional, zero_x):
+        equal_ideals({**head_form, **zero_b}, [r*j-t*g])
+        equal_ideals({**head_form, **zero_a}, [t*L, t*M, r*J, t*J])
+    equal_ideals({**independent, **zero_b}, [f, j, t*g])
+    equal_ideals({**independent, **zero_a}, [f, j, t*L])
+    equal_ideals({**transverse, **zero_b}, [r*j-t*g, Q.det(), g*(r*f-t*e)])
+    assert_localized_implications(equations, {**transverse, **zero_a}, 1,
+                                  [t*L, t*J, r*J, Q.det()])
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    required = tuple(bound for bound, _ in endomorphisms)
+    assert required == (4, 9, 11, 7, 2)
+    for sub in (
+        {**zero_x, **zero_a, t: 0, r: 0},
+        {**zero_x, **zero_a, t: 0, q: 0},
+        {**transverse, **zero_a, t: 0, r: 0, e: f*g/j},
+        {**transverse, **zero_a, t: 0, q: 0, e: f*g/j},
+        {**transverse, **zero_a, j: 0, f: 0, e: p+q*(g-r)/t},
+        {**transverse, **zero_b, g: 0, j: 0},
+    ):
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert any(actual < bound for actual, bound in zip(ranks, required))
+
+    for sub in (
+        {**zero_x, **zero_b, g: r*j/t},
+        {**zero_x, **zero_b, r: g*t/j},
+        {**zero_x, **zero_a, f: q*j/t, e: p+q*(g-r)/t},
+        {**transverse, **zero_b, r: t*g/j, e: f*g/j},
+        {**transverse, **zero_a, p: q*r/t, e: q*g/t, f: q*j/t},
+    ):
+        assert all(s.cancel(poly.xreplace(sub)) == 0 for poly in equations)
+    print("single-rank cubic chart: all upper rank branches verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -833,3 +901,4 @@ if __name__ == "__main__":
     check_double_rank_two_cubic()
     check_mixed_rank_cubic()
     check_reverse_mixed_cubic()
+    check_single_rank_cubic()
