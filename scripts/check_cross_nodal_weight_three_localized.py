@@ -48,22 +48,32 @@ def check_first_families():
 def check_split_quadratic():
     _, extension, weights = tuple(first_models())[2]
     layout = ((0, 1, 1, 2, 2), (1, 1, 2, 2, 3))
-    cover = split_normalized_cover()
-    exclusions = {
-        (1, 3, 7, 5, 2): ((2, 2),),
-        (1, 4, 6, 5, 2): ((2, 1),),
-        (2, 4, 6, 5, 1): ((1, 2), (2, 2)),
+    other = ((0, 0, 1, 1, 2), (0, 1, 1, 2, 3))
+    cases = {}
+    remaining = {}
+    for (current, profile), rank_cover in split_normalized_cover().items():
+        if current not in cases:
+            _, cases[current] = prepare_case(*current, extension, weights)
+        charts = dict(zero_weight_charts(*current, arrow=0))
+        ranks_left = tuple(
+            ranks for ranks in rank_cover
+            if localized_rank_possible(cases[current], profile, charts[ranks])
+        )
+        if ranks_left:
+            remaining[current, profile] = ranks_left
+
+    assert remaining == {
+        (layout, (1, 4, 6, 5, 2)): ((1, 1), (1, 2)),
+        (layout, (1, 4, 7, 4, 2)): ((2, 1), (2, 2)),
+        (layout, (1, 4, 7, 5, 1)): ((2, 1), (2, 2)),
+        (layout, (2, 4, 6, 5, 1)): ((1, 1), (2, 1)),
+        (layout, (2, 4, 7, 4, 1)): ((2, 1),),
+        (layout, (2, 5, 6, 4, 1)): ((1, 2),),
+        (other, (1, 3, 6, 5, 3, 0)): ((1, 2, 0), (1, 2, 1)),
     }
-    assert cover[layout, (1, 3, 7, 5, 2)] == ((2, 2),)
-    _, case = prepare_case(*layout, extension, weights)
-    charts = dict(zero_weight_charts(*layout, arrow=0))
-    for profile, rank_charts in exclusions.items():
-        for ranks in rank_charts:
-            assert ranks in cover[layout, profile]
-            assert not localized_rank_possible(case, profile, charts[ranks]), (profile, ranks)
 
 
 if __name__ == "__main__":
     assert check_first_families() == {"double root": (), "three roots": ()}
     check_split_quadratic()
-    print("Excluded the long layout in both first families and four split quadratic charts")
+    print("Excluded the long layout in both first families and five split quadratic charts")
