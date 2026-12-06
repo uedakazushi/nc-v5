@@ -13702,3 +13702,46 @@ $D^{-1}v\in W$ と合わせて $W$ は $D^{-1}$ 不変である。
 有限次元性と $D$ の可逆性から $W$ は $D$ 不変でもある。
 しかし $v$ は $D$ の巡回ベクトルなので二次元の $W$ に含まれることは矛盾する。
 \end{proof}
+
+\begin{proposition}[階数四における非零固有値部分の核と巡回部分空間]
+\label{prop:cross-product-distinct-roots-rank-four-cyclic}
+命題~\ref{prop:cross-product-distinct-roots-mixed-rank-four} の階数四の場合，
+$0\ne e\in\ker B$ とし，$Pe=pe+v$（$v\in U$）と書く。
+$A=P|_U$、$D=B|_U$、$Z=\langle D^kv:k\ge0\rangle$ と置けば，
+\[
+ \dim Z=2,\qquad \ker A\subseteq\ker(I_U-sD).
+\]
+また $Av$ は $Z$ の外にある $D$ の固有ベクトルである。
+\end{proposition}
+\begin{proof}
+系~\ref{cor:cross-product-distinct-roots-zero-block-two-excluded} により
+$V=\langle e\rangle\oplus U$ であり，
+命題~\ref{prop:cross-product-distinct-roots-zero-block} により
+$p\ne0$、$\operatorname{rank}A=2$ である。
+$K=\ker(BP)$ では $P(K)=\langle e\rangle$ である。
+従って $Px=e$ の $U$ 成分を比較すると $v\in\operatorname{im}A$ となる。
+$C=[P,B]$ と書けば $Ce=-Dv$ である。また三つの純粋な $b$ 方向は
+$e,Pe,P^2e$ の $\operatorname{coker}C$ における像から評価されるので，
+第一方向の剛性により $v,Av,Dv$ は独立である。
+特に $v\ne0$、$\operatorname{im}C=\langle Dv\rangle$ で，
+$\operatorname{im}A=\langle v,Av\rangle$ である。
+
+$C=(Dv)b^{\mathsf t}$ と書く。巡回跡から $b^{\mathsf t}$ は $Z$ を消す。
+ここで $D$ が可逆なので $Dv$ と $v$ の巡回部分空間は同じである。
+もし $b^{\mathsf t}|_U=0$ なら $[A,D]=0$ により $\operatorname{im}A$ は $D$ 不変となるが，
+$v\in\operatorname{im}A$、$Dv\notin\operatorname{im}A$ なので矛盾する。
+従って $2\le\dim Z\le3$ である。
+$[A,D]|_Z=0$ により $D^kAv=AD^kv\in\operatorname{im}A$ である。
+$Av$ の巡回部分空間が二次元なら $\operatorname{im}A$ に等しく，矛盾する。
+従って $Av$ は $D$ の固有ベクトルである。
+
+$y\in\ker A$ において $Py=0$ なので接合条件から
+$D(I-sD)y\in\langle Dv\rangle$、すなわち $(I-sD)y\in\langle v\rangle$ である。
+これを $Ay=0$ と合わせると $ADy$ は $Av$ の倍数であるが，
+$ADy=[A,D]y\in\langle Dv\rangle$ でもある。
+$Av,Dv$ は独立で，$s\ne0$ なので $(I-sD)y=0$ となる。
+最後に $\dim Z=3$ なら $A(Z)=\langle Av\rangle$ により
+$Z\cap\ker A$ は二次元であり，$D|_Z$ の $1/s$ 固有空間に含まれる。
+しかし $D|_Z$ は巡回なので各固有空間は一次元以下である。
+よって $\dim Z=2$ であり，$v,Dv,Av$ の独立性から $Av\notin Z$ である。
+\end{proof}
