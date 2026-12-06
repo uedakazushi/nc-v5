@@ -151,7 +151,7 @@ def determinant_lower_bounds(source, target, width):
     return vectors
 
 
-def enumerate_profiles():
+def enumerate_profiles(on_candidate=None):
     counts, by_width = Counter(), Counter()
     for total in compositions(10):
         width = len(total)
@@ -209,6 +209,8 @@ def enumerate_profiles():
                         lower_bounds = determinant_lower_bounds(source, target, width)
                     if any(all(lo <= rank for lo, rank in zip(bounds, ranks)) for bounds in lower_bounds):
                         determinant_ranks += 1
+                        if on_candidate is not None:
+                            on_candidate(source, target, tuple(ranks))
             if surviving_ranks:
                 counts["rigid profiles"] += 1
                 counts["rigid ranks"] += surviving_ranks
