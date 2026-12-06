@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.293。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.294。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.294 の命題 `prop:cross-vw-u-w-square-complement-quadratic-cubic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。二次補行列束の可逆端点と両端特異の標準形で、上限階数式の帰結、行列式を動かす代入および自己準同型階数を確認する。
 
 v0.293 の命題 `prop:cross-vw-u-w-square-rectangular-eigenrow` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。共変ベクトルの固有値による分岐、自己準同型階数および行列式を動かす族の上限階数式を確認する。
 
