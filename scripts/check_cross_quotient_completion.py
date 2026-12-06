@@ -417,6 +417,18 @@ def check_basepoint_parabolic_action(q, rows, left_syzygies):
     assert (t*expected[2:, :2]-(b*a-a*b*linear)).applyfunc(s.expand) == zero
 
     check_e22_saturated_exclusion()
+    e21 = rows[[0, 1, 2, 5], :].col_join(rows.row(3) + rows.row(4))
+    phi = sum((s.kronecker_product(e21.diff(z), c)
+               for z, c in zip(VARIABLES, (a, identity, b))), s.zeros(10))
+    known = [0, 1, 4, 5, 8, 9]
+    free = [2, 3, 6, 7]
+    pivot_rows = [0, 1, 2, 3, 6, 7]
+    remaining = [4, 5, 8, 9]
+    residual = (phi[remaining, free] - phi[remaining, known]
+                * phi[pivot_rows, known].inv()*phi[pivot_rows, free])
+    expected = s.BlockMatrix([[-b*a, a], [-b-b**2*a, identity+a*b]]).as_explicit()
+    assert (residual-expected).applyfunc(s.expand) == s.zeros(4)
+
     print("Quadratic base-point orbit action: parabolic generators and trace-zero rank drop verified.")
 
 

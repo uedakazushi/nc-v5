@@ -2383,3 +2383,63 @@ $x$ および支持係数に関して恒等的に零となる。
 $P$ の共役方向でなければならない。$\operatorname{tr}P$ の微分が非零であることは
 これに反する。従って第二方向の剛性が成立しない。
 \end{proof}
+
+\subsection{異基点 $E_{21}$ 型の非零第二行列式}
+
+\begin{proposition}\label{prop:quadratic-distinct-e21-determinant}
+$E_{21}$ 型の第一 net の剛性 Schur 補完について、$N_u,N_w$ は特異である。
+第二行列式が非零なら、$\delta\in\{-4,\ldots,4\}$ と置いて
+\[
+ \det N=u^{\max(-\delta,0)} w^{\max(\delta,0)}
+ v^{\epsilon} H(v^2,uw),
+ \qquad \epsilon\equiv 5-|\delta|\pmod 2,\quad 0\le\epsilon\le1,
+\]
+と書ける。$H$ は次数 $\lfloor(5-|\delta|)/2\rfloor$ の二変数斉次式である。
+\end{proposition}
+
+\begin{proof}
+前述の対角作用の持上げにより、第二行列式の各単項式の $w$ 指数と
+$u$ 指数の差は一定である。その差を $\delta$ とすると、次数五から表示を得る。
+$N_u$ が可逆ならそれを単位行列に正規化できる。
+持ち上げた対角作用における残る二係数の相対重みは $1,2$ となる。
+同じ基点の排除で用いた最低重みから最高重みへの非零階数一写像が
+両係数と可換し、Schur 性に反する。$N_w$ についても重みの符号を逆にして同じ議論ができる。
+従って $\delta=\pm5$ の単項式は現れない。
+\end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e21-v-pivot}
+$E_{21}$ 型で $N_v$ が可逆なら、$N=uA+vI+wB$ と正規化でき、接合の階数は
+\[
+ 15+\operatorname{rank}
+ \begin{pmatrix}
+ -BA&A\\
+ -B-B^2A&I+AB
+ \end{pmatrix}
+\]
+となる。剛性 Schur 補完なら $I+AB$ の核次元は少なくとも二である。
+また $A,B$ の重み作用は少なくとも三つの重み空間を持つ。
+\end{proposition}
+
+\begin{proof}
+$k=e_1,A=E_{21}$ の第一 net は、命題~\ref{prop:quadratic-basepoint-parabolic-orbits}
+の $R$ の第 $0,1,2,5$ 行と、第 $3,4$ 行の和で記述できる。
+これに対する接合の核は
+\[
+ -x+Ay=0,\quad -Bx+z=0,\quad -Bx+At=0,\quad
+ -Bt+r=0,\quad -By-Bz+t+Ar=0
+\]
+である。三つの単位ピボットから $x=Ay,z=BAy,r=Bt$ を得る。
+残りの式が表示した行列であり、接合階数十八ならその階数は三となる。
+右下ブロック $I+AB$ の階数も三以下である。
+
+$N_v=I$ と対角作用の持上げから $A$ の重みは $-1$、$B$ の重みは $1$
+である。整数の差を持つ重みをまとめると、Schur 性により一つの連続した重み列だけが残る。
+重みが一つなら $A=B=0$ で Schur 性に反する。
+重みが二つの場合は $A:V_1\to V_0$、$B:V_0\to V_1$ である。
+圧縮行列を重みで分けると、二つの端のブロックは $V_0$ 上の $I+AB$ と $V_1$ 上の $-BA$ であり、
+中間は $\left(\begin{smallmatrix}0&A\\-B&I\end{smallmatrix}\right)$
+である。中間の階数は $\dim V_1+\operatorname{rank}(AB|_{V_0})$ である。
+従って全階数は少なくとも
+$\dim V_1+\operatorname{rank}(AB|_{V_0})+\operatorname{rank}(I+AB|_{V_0})\ge5$
+であり、階数三に反する。
+\end{proof}
