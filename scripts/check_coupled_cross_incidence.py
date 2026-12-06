@@ -20,6 +20,8 @@ def polynomial_matrix(matrix, polynomial_ring):
 def minor_evaluator(entries, zero, reduce):
     @lru_cache(None)
     def determinant(rs, cs):
+        if not rs:
+            return zero.ring.one
         if len(rs) == 1:
             return entries[rs[0]][cs[0]]
         return reduce(sum((

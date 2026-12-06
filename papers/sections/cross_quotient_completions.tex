@@ -12415,6 +12415,16 @@ $(k+1)$ 次小行列式を展開する。第二 net の係数の単一の単項�
 計算は \nolinkurl{scripts/check_cross_nodal_torus.py} で再現する。
 \end{proof}
 
+\paragraph{v0.506 の訂正}
+旧実装では零次小行列式を零としていた。
+空行列の行列式は一であるため，階数零のブロックの核・余核に対する
+座標射影をこの理由で落とすことはできない。
+修正版で重み三の既存被覆の外に候補が現れることを確認した。
+この節の旧版の節点値非零型の被覆数と，そこから導いた全排除の主張は再検証中である。
+以下の旧数値と旧計算は履歴として掲載し，現行の完全な被覆として用いない。
+ただし，命題~\ref{prop:cross-nodal-weight-five-normalized} の重み五は修正版で再計算した。
+命題~\ref{prop:cross-nodal-connected-blocks} の直和分解はこの計算に依存しない。
+
 \begin{proposition}
 \label{prop:cross-nodal-value-projected-polynomial}
 命題 \ref{prop:cross-nodal-value-determinant-support} の三型・族に、
@@ -12831,8 +12841,6 @@ $H_1$ の次元は五，四であり，両場合の全小行列式が零とな�
 \label{prop:cross-nodal-weight-five-normalized}
 行列式重み五は二重根型・三根族では全排除される。
 分裂二次型では五配置・六階数プロファイル以下である。
-全重みでは順に十三配置・三十四プロファイル，
-十三配置・三十二プロファイル，十九配置・六十三プロファイル以下である。
 \end{proposition}
 \begin{proof}
 行列式重み五の各単項式には，重み一の矢だけが現れる。
@@ -12845,8 +12853,8 @@ $H_1$ の次元は五，四であり，両場合の全小行列式が零とな�
 重みの飛びがあるときも同じ直和分解を得る。
 Schur 条件より，正規化で現れるすべての隣接ブロックの階数は正である。
 
-命題~\ref{prop:cross-nodal-value-expanded-cofactor} の重み五の被覆は，
-最初の二型・族について各三配置・五プロファイル，
+零次小行列式を訂正した重み五の被覆は，
+二重根型について三配置・六プロファイル，三根族について三配置・七プロファイル，
 分裂二次型について五配置・十五プロファイルを与える。
 その各配置で正階数のブロックを正規化し，
 命題~\ref{prop:cross-nodal-weight-four-normalized} の接合微分の検査と
@@ -12855,6 +12863,21 @@ Schur 条件より，正規化で現れるすべての隣接ブロックの階�
 分裂二次型の残余は五配置・六プロファイルである。
 \nolinkurl{scripts/check_cross_nodal_weight_five.py} は重み五の被覆，
 正階数の正規化，および残余の配置・階数プロファイルを照合する。
+\end{proof}
+
+\begin{proposition}[零重みブロックの連結性]
+\label{prop:cross-nodal-connected-blocks}
+矢の重みが $(0,1,1)$ の順列である Schur 表現を考える。
+始域・終域の重み空間を $S_i,T_i$ とする。
+$(S_i,T_{i+1})$ の少なくとも一方が非零である添字 $i$ は連続し，
+隣接する二組を結ぶ零重みブロックは正階数を持つ。
+\end{proposition}
+\begin{proof}
+重み一の矢は各組 $(S_i,T_{i+1})$ の内部にとどまり，
+零重みの矢は $S_i$ から $T_i$ への写像として組 $i$ から組 $i-1$ へ作用する。
+添字に飛びがあるか，隣接組を結ぶブロックが零であれば，
+その境界の両側は非零な部分表現となり，全表現がそれらの直和になる。
+直和因子への射影はスカラーでない自己準同型なので，Schur 性に反する。
 \end{proof}
 
 \subsection{節点値が零で二つの異なる根を持つ非分裂型}

@@ -47,23 +47,23 @@ def check_first_families():
     return remaining
 
 
+FIRST_LOCALIZED_EXCLUSIONS = {
+    (((0, 1, 1, 1, 2), (1, 1, 2, 2, 2)), (1, 9, 6, 2)): ((1, 1), (2, 1)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 5, 9, 3)): ((2, 1),),
+}
+
+
 def check_first_family_shorter_layouts():
-    excluded = ((0, 1, 1, 1, 2), (1, 1, 2, 2, 2))
-    reduced = ((0, 0, 1, 1, 2), (1, 1, 1, 2, 2))
-    profiles = {excluded: (1, 9, 6, 2), reduced: (1, 5, 9, 3)}
     for _, extension, weights in islice(first_models(), 2):
-        for layout, profile in profiles.items():
+        for (layout, profile), exclusions in FIRST_LOCALIZED_EXCLUSIONS.items():
             _, case = prepare_case(*layout, extension, weights)
             charts = {
                 ranks: substitutions for ranks, substitutions in zero_weight_charts(*layout)
                 if normalized_obstruction(case, profile, substitutions) is None
             }
             assert tuple(charts) == ((1, 1), (2, 1))
-            remaining = tuple(
-                ranks for ranks, substitutions in charts.items()
-                if localized_rank_possible(case, profile, substitutions, max_terms=4)
-            )
-            assert remaining == (() if layout == excluded else ((1, 1),))
+            for ranks in exclusions:
+                assert not localized_rank_possible(case, profile, charts[ranks], max_terms=4)
 
 
 def split_localized_cover():

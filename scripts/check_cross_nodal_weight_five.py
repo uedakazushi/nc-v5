@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Verify the determinant-weight-five cover after the Schur connectivity test."""
 
+from check_cross_nodal_connected import connected_zero_weight_charts
 from check_cross_nodal_torus import census, first_models
 from check_cross_nodal_weight_four import projected_obstruction
-from check_cross_nodal_weight_three import zero_weight_charts
 from check_cross_nodal_weight_three_schur import schur_obstruction
 from check_cross_nodal_weight_two import compressed_ideal, prepare_case
 
@@ -22,9 +22,9 @@ def check():
         if key not in cases:
             _, cases[key] = prepare_case(*layout, extension, weights)
         case = cases[key]
-        for ranks, substitutions in zero_weight_charts(*layout, arrow=weights.index(0), minimum_rank=1):
-            if not all(ranks):
-                continue
+        for ranks, substitutions in connected_zero_weight_charts(
+            *layout, weights.index(0), minimum_rank=1,
+        ):
             ideal, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=4)
             if projected_obstruction(case, profile, substitutions, ideal) is None and (
                 schur_obstruction(layout, weights, substitutions, ideal) is None
@@ -32,8 +32,8 @@ def check():
                 remaining.add((name, source, target, profile, ranks))
 
     result = census(degrees={5}, survivor=track)
-    for name in ("double root", "three roots"):
-        assert result[name][1:] == ({5: 3}, {5: 5})
+    assert result["double root"][1:] == ({5: 3}, {5: 6})
+    assert result["three roots"][1:] == ({5: 3}, {5: 7})
     assert result["split quadratic"][1:] == ({5: 5}, {5: 15})
     assert remaining == {
         ("split quadratic", source, target, profile, ranks)

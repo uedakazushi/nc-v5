@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.505。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.506。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 構造研究の再現と検証範囲（2026-12-06 / 第1版）
@@ -37,6 +37,8 @@ v0.504 の命題 `prop:cross-nodal-weight-three-schur` は `python scripts/check
 v0.505 の命題 `prop:cross-nodal-weight-four-normalized` は `python scripts/check_cross_nodal_weight_four.py` で再現する。重み四の被覆を再集計し、零重み係数を正規化した接合ブロックと微分を簡約して、最初の二型・族の各八プロファイルおよび第三型の六プロファイルを排除する。
 
 v0.505 の命題 `prop:cross-nodal-weight-five-normalized` は `python scripts/check_cross_nodal_weight_five.py` で再現する。重み五の零重み係数の全隣接ブロックを正階数に限定し、第一・第二型の残余が空で第三型が五配置・六プロファイルであることを照合する。
+
+v0.506 では零次小行列式を1に修正した。旧版の節点値非零型の候補数を固定したスクリプトの一部は、修正版で旧被覆にない候補が現れるためアサーションが失敗する。旧被覆を使った全排除の再検証が必要である。重み五は再検証済みで、二重根型・三根族の初期被覆は3配置・6候補と3配置・7候補になり、いずれもその後の検査で全排除される。修正済みの被覆と命題 `prop:cross-nodal-connected-blocks` の適用は `python scripts/check_cross_nodal_connected.py` で調べられる。このスクリプトは冒頭で零次小行列式と階数零の座標射影の回帰を検査し、その後に旧版の数値や除外表を使わず全列挙する。
 
 v0.498 の系 `cor:cross-nodal-value-weight-two-excluded` は `python scripts/check_cross_nodal_weight_two.py` で再現する。先頭列の比例と比例定数の条件を有理数上で検算し、前段に残った配置の全二十場合を排除する。
 
