@@ -13550,3 +13550,56 @@ $x\in\ker\delta$ なら $Dx\in E$ であり，一方 $Dx\in\operatorname{im}B$ �
 また $P,B$ が可換なら Schur 性に反するため $\operatorname{rank}C\ge1$ であり，
 階数和から $\operatorname{rank}(BP)\le2$ を得る。
 \end{proof}
+
+\begin{proposition}[混合正規化における $B$ の最小多項式と階数四の制約]
+\label{prop:cross-product-distinct-roots-mixed-rank-four}
+命題~\ref{prop:cross-product-distinct-roots-mixed} の仮定の下で，
+$B$ の最小多項式の次数は三以上である。
+$\operatorname{rank}B=4$ なら $I-sB$ は特異であり，
+$\operatorname{rank}P=3$、$\operatorname{rank}(BP)=2$、
+$\operatorname{rank}[P,B]=1$、$\delta=0$ である。
+さらに $B$ の零固有値以外の一般化固有空間の直和を $U$ とすると，
+$P$ は $U$ を保ち，$\operatorname{im}[P,B]\subseteq U$ であり，$\dim U\ge3$ である。
+\end{proposition}
+\begin{proof}
+$K=\ker(BP)$、$C=[P,B]$ と置く。$K$ 上で
+$B^2R=B^2$、$BQR= B-sB^2+t^2 BP^2$ が成り立つ。
+ここで $BP^2|_K=-CP|_K$ なので，純粋な $a_0,a_1$ 方向は
+$\operatorname{coker}C$ では $-B^2$ と $-B+sB^2$ で評価できる。
+$B$ は特異であるから，もし最小多項式の次数が二以下なら $B^2$ は $B$ に比例する。
+すると両方向は従属し，元の拡大 class は $b_2$ 成分を持つので，
+第一方向の剛性に反する。
+
+$\operatorname{rank}B=4$ とする。$\operatorname{rank}P\ge3$ と
+$\operatorname{rank}(BP)\le2$ から $\operatorname{rank}P=3$、
+$\operatorname{rank}(BP)=2$ であり，階数和から
+$\operatorname{rank}C=1$、$\delta=0$ を得る。
+$x\in\ker P$ では $B(I-sB)x\in\operatorname{im}C$ である。
+もし $I-sB$ が可逆なら $\ker B(I-sB)=\ker B$ は一次元なので，
+$\dim\ker P=2$ により $\ker B\subseteq\ker P$ となる。
+このとき $P(K)\subseteq\ker B\subseteq\ker P$ なので
+純粋な $b_0$ 方向が微分の核に入って矛盾する。
+
+$C=ab^{\mathsf t}$ と書く。もし $b^{\mathsf t}$ が $\ker B$ を消すなら，
+$BP|_{\ker B}=-C|_{\ker B}=0$ となり，$P$ は一次元空間 $\ker B$ を保つ。
+この場合 $P^3,P^2R,PR^2$ の三方向は $P:K\to\ker B$ を経て
+この一次元空間に値を取るので，やはり剛性に反する。
+従って $b^{\mathsf t}$ は $\ker B$ 上で非零である。
+巡回跡により $[Z,B]=0$ なら $b^{\mathsf t}Za=0$ である。
+$B$ の零固有値の一般化固有空間 $V_0$ は一本の Jordan 鎖である。
+その射影と $B$ の冪を $Z$ に使うと，$a$ の $V_0$ 成分が非零なら
+$Za$ の一つが $\ker B$ の非零ベクトルとなり，矛盾する。
+従って $a\in U$ である。
+
+最後に $P_{0U}:U\to V_0$ を $P$ の非対角 block とすれば，
+$\operatorname{im}C\subseteq U$ により $P_{0U}B|_U=B|_{V_0}P_{0U}$ である。
+右側の $B|_{V_0}$ は冪零，左側の $B|_U$ は可逆なので
+$P_{0U}=0$ となり，$P(U)\subseteq U$ を得る。
+商 $V/U$ 上では誘導される $P$ と $B$ は可換なので，
+$\ker B$ の像は誘導される $P$ により保たれる。
+実際，$V/U\simeq V_0$ でその像は誘導される $B$ の核である。
+従って $\ker B+U$ は $P$ 不変である。
+三つの純粋な $b$ 方向は $P:K\to\ker B$ を経て
+$(\ker B+U)/\operatorname{im}C$ に値を取り，この値域の次元は $\dim U$ である。
+$\dim U\le2$ なら三方向は従属するので，剛性により $\dim U\ge3$ を得る。
+\end{proof}
