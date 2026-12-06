@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-06 / v0.288。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-06 / v0.289。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1534,4 +1534,4 @@ v0.196 の二系により、$\{1,3\}$ 型で $q|_{\ker L}$ が全射となる残
 
 命題 `prop:cross-vw-u-w-square-zero-column-quartic` は同じ正規化の四次階数層 $(1,7,7,2,1)$ を排除する。零列条件により $U_{11}$ が非零の枝で第二行列式が動き、零の枝では二つの標準形の自己準同型階数が不足する。
 
-命題 `prop:cross-vw-u-w-square-head-boundary-quartic` は同じ正規化の四次階数層 $(1,6,7,3,1)$ を左上係数の境界も含めて排除する。命題 `prop:cross-vw-u-w-square-lower-incidence-quartic` は同じ正規化の四次層 $(1,6,6,4,1)$ を Schur 条件と第二方向の接合微分階数24で排除する。命題 `prop:cross-vw-u-w-square-independent-rows-quartic` は同じ正規化の最後の四次層 $(1,7,6,3,1)$ を下端の独立な二行も含めて排除する。命題 `prop:cross-vw-u-w-square-rank-one-w-quartic` は同じ重み配置の正規化 $(1,1)$ の最後の四次層 $(1,6,7,3,1)$ を二標準形の自己準同型階数で排除する。命題 `prop:cross-vw-u-w-square-two-quadratics-quartic` は第二行列式に二つの二次因子を持つ四次配置を末端行列の列で分岐し、重み零の自己準同型階数で排除する。残余は22配置・34正規化・73階数候補。
+命題 `prop:cross-vw-u-w-square-head-boundary-quartic` は同じ正規化の四次階数層 $(1,6,7,3,1)$ を左上係数の境界も含めて排除する。命題 `prop:cross-vw-u-w-square-lower-incidence-quartic` は同じ正規化の四次層 $(1,6,6,4,1)$ を Schur 条件と第二方向の接合微分階数24で排除する。命題 `prop:cross-vw-u-w-square-independent-rows-quartic` は同じ正規化の最後の四次層 $(1,7,6,3,1)$ を下端の独立な二行も含めて排除する。命題 `prop:cross-vw-u-w-square-rank-one-w-quartic` は同じ重み配置の正規化 $(1,1)$ の最後の四次層 $(1,6,7,3,1)$ を二標準形の自己準同型階数で排除する。命題 `prop:cross-vw-u-w-square-two-quadratics-quartic` は第二行列式に二つの二次因子を持つ四次配置を末端行列の列で分岐し、重み零の自己準同型階数で排除する。命題 `prop:cross-vw-u-w-square-cubic-factor-quartic` は第二行列式に三次因子を持つ四次配置を可逆な端点と両端が特異な場合に分け、Schur 条件と第二行列式の変動で全排除する。残余は21配置・33正規化・72階数候補。
