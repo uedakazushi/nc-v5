@@ -11638,3 +11638,81 @@ $-h(a-dh)(xz-ty)$ と $-eh(ay-bz)$ の消滅より $t=e=0$ となる。
 $47,47,48,45$ である（\texttt{check\_two\_doubled\_targets}）。
 特殊化で階数は増えないので、いずれも Schur 性に必要な四十九に達しない。
 \end{proof}
+
+\begin{proposition}
+\label{prop:cross-vw-u-square-w-gap-low-source}
+$(vw,u^2w)$ 型で入側重み $(0,2,3,3,4)$、出側重み
+$(2,3,4,4,5)$ の配置の階数列 $(1,3,5,5,2,1,1)$ は、
+第二行列式が非零なら Schur 性に反する。
+\end{proposition}
+\begin{proof}
+重みブロックを
+\[
+\begin{pmatrix}
+vp&ws&0&0\\0&ur&wt&0\\0&vb&uA&wH\\0&0&vD&uL
+\end{pmatrix}
+\]
+と書く。$A$ は二次正方行列、$b,H$ は列、$t,D$ は行である。
+$p=L=1$ に正規化する。次数零の階数二より
+$r\ne0$ なら $s=b=0$ である。次数 $-3$ で $L$ を消去した
+$\bigl(\begin{smallmatrix}0&D\\H&-A\end{smallmatrix}\bigr)$
+の階数は二である。
+
+$r\ne0$ なら $r=1$ とする。行列式の非零性は
+$\det(u^2A-vwHD)\ne0$ である。
+$H,D$ の一方が零なら $A$ は可逆である。双方が非零なら
+次数 $-3$ の階数より $A(\ker D)\subseteq\mathbb CH$ である。
+$A$ が階数一であれば、この制限が非零のとき $HD$ と共通像、
+零のとき $HD$ と共通核を持つので行列式は零になる。
+従って $A$ は可逆で、$A=I$ にして $DH=0$ を得る。
+次数 $-2$ で $L,r,A$ を消去した残りは $(-HD,H)$ であり、
+階数五より $H\ne0$ である。$H=(1,0)^t$ とする。
+次数 $-1$ での階数は
+$3+\operatorname{rank}(t)+\operatorname{rank}(D)=5$ なので
+$t,D$ は非零で、$D=(0,d)$ となる。
+
+$r=0$ なら行列式より $b,t$ は非零であり、$t=(1,0)$ とする。
+$A=(a_0\mid a)$、$D=(d,e)$ と書く。行列式の非零性は
+$u^2\det(b,a)-vw e\det(b,H)\ne0$ に同値である。
+次数 $-1$ の階数は
+\[
+\operatorname{rank}\begin{pmatrix}0&t\\-b&A\end{pmatrix}
++\operatorname{rank}\begin{pmatrix}t\\D\end{pmatrix}
++\operatorname{rank}(s)=5.
+\]
+実際、右側の $t$ のピボットにより最上行の右成分を消去し、
+$s$ の行は非零なら残りの行群と独立である。
+次数 $-2$ で $L,t$ を消去した残りは
+\[
+\begin{pmatrix}-eH&b&dH&0&H\\0&0&a_0&a&H\end{pmatrix}
+\]
+であり、その階数は三である。
+
+$e\ne0$ かつ $b,H$ が独立なら、残りの第一・第二列が上段の
+二方向のピボットを与えるので下段は階数一であり、$\operatorname{im}A
+\subseteq\mathbb CH$ である。
+$e\ne0$ かつ $H\in\mathbb Cb$ なら行列式から $a,b$ が独立なので
+次数 $-1$ より $s=0$ である。$H\ne0$ のとき、
+次数 $-3$ より $A(\ker D)\subseteq\mathbb Cb$ となる。
+$H=0$ のときは $A$ を自由に取った係数空間で覆う。
+
+$e=0$ なら $a,b$ は独立である。$b,H$ が独立で $D\ne0$ なら、
+次数 $-3$ より $a\in\mathbb CH$ である。
+次数 $-2$ の残りでは、上段二方向と下段の $H$ 方向が独立である。
+下段の $b$ 方向は第三列にしか成分を持たず、その成分が非零なら
+第四の独立方向となる。従って $a_0\in\mathbb CH$ である。
+$b,H$ が独立で $D=0$ なら、次数 $-3$ より
+$\operatorname{rank}(A\mid H)=2$ である。次数 $-2$ の残りで上段の
+$H$ 方向は最終列だけに現れ、その方向が下段の行空間に入るので
+$\operatorname{rank}A=1$ である。
+$H\in\mathbb Cb$ の場合、$H,D$ がともに非零なら次数 $-3$ より
+$a\in\mathbb CH$ で行列式条件に反する。従って $D=0$ または $H=0$ である。
+
+以上の順に八場合を得る。$b,H$ が独立なら標準列に正規化し、
+$A$ の階数一の枝は列と行の積で表す。
+$e\ne0$、$0\ne H\in\mathbb Cb$ の枝では $b=(1,0)^t$ とし、
+$A=a' D+b(\lambda,0)$ と書ける。各係数空間の有理関数体上で
+自己準同型方程式の階数は $47,47,47,46,47,47,47,47$ である
+（\texttt{check\_gap\_low\_source}）。
+特殊化で階数は増えず、Schur 性に必要な四十九に達しない。
+\end{proof}
