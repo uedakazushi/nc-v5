@@ -5887,3 +5887,47 @@ $P=A=0$ および $b=0$ が従い、自己準同型階数が不足する。
 上限階数イデアルの等号、その帰結、変形の代入と自己準同型階数は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[両縁付き二次行列束を持つ三次階数層の排除]
+\label{prop:cross-vw-u-w-square-both-bordered-cubic}
+重み配置 $((0,1,1,1,2),(1,1,2,2,2))$ の正規化 $(1,1)$ で、
+接合階数 $(0,4,8,5,1)$ の非零行列式点には第二方向の剛性を持つ
+Schur 点がない。残余は十二重み配置、二十三正規化、
+五十八階数候補であり、$r=3$ が九、$r=4$ が四十九である。
+\end{proposition}
+\begin{proof}
+$N_u,N_v$ の先頭列の上二成分を $(a,b)^\mathsf{t},(c,d)^\mathsf{t}$、
+中央の重み一の三次 block を
+$\left(\begin{smallmatrix}m&X\\P&A\end{smallmatrix}\right)$、
+$\left(\begin{smallmatrix}n&Y\\Q&B\end{smallmatrix}\right)$ とする。
+$N_w$ の非零成分は一から数えて $(1,2),(3,5)$ にある。
+第二行列式は $-w^2(bu+dv)\det(uA+vB)$ なので、$(b,d)\ne(0,0)$
+である。上二成分の終域で第一座標線を保つ変換により
+$a=0,b=1$ または $b=c=0,d=1$ とできる。
+
+後ろ二列の始域と下二行の終域を変え、中央 block の第一列への
+列加算・第一行への行加算を行うと、$N_w$ を固定したまま
+$A=I,P=X=0$ または $B=I,Q=Y=0$ にできる。
+両端が特異なら $A+B$ は可逆であり、補空間の基底変換で
+$A=\operatorname{diag}(1,0),B=\operatorname{diag}(0,1)$ とし、
+$P+Q=0,X+Y=0$ とできる。
+
+$a=0,b=1$ の場合、いずれの末端の形でも上限階数イデアルは
+$d=0$ で特殊化した式が生成するイデアルと等しい。
+従って一次因子 $u+dv$ を動かせる。
+
+$b=c=0,d=1$ とする。$A=I,P=X=0$ なら
+$m=n,Y=Q=0,an\det B=0$ である。$a=0$ または $n=0$ の枝では
+$B$ を自由に動かせる。$\det B=0$ の枝では列と行の積で $B$ を
+表示できる。いずれも $\det(uI+vB)$ の射影類が動く。
+$B=I,Q=Y=0$ なら $P=0,an=0$ である。
+$\det A\ne0$ ならさらに $m=n,X=0$ となり $A$ を自由に動かせる。
+$\det A=0$ なら $A$ を列と行の積で表示できる。
+いずれも $\det(uA+vI)$ の射影類が動く。
+両端特異の形では $P=Q=0$ が従い、重み一の自己準同型方程式の
+階数が五で、必要階数六に達しない。
+
+各変形は接合の上限階数式を満たし、第二行列式の射影類を変える。
+イデアルの等号、その帰結、各代入と自己準同型階数は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}
