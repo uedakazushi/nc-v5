@@ -13363,3 +13363,41 @@ $-Q^3,P^3,P^2Q,PQ^2$ の間の線型関係は $a_0=a_1=0$ の非零拡大方向�
 $\operatorname{rank}B=4$ なら $d\ge\operatorname{rank}P-1$ と $d\le2$ から
 $\operatorname{rank}P=3$、$d=2$ を得る。残りは階数式から従う。
 \end{proof}
+
+\begin{corollary}[正則 $(u,w)$ 束における $v$ 係数の階数四の排除]
+\label{cor:cross-product-distinct-roots-rank-four}
+貼合せ型 $(vw,uw(w-u))$ で $\det N(u,0,w)$ が恒等零でない
+rigid Schur completion では $\operatorname{rank}B\le3$ である。
+\end{corollary}
+\begin{proof}
+命題~\ref{prop:cross-product-distinct-roots-initial} の基底で
+$\operatorname{rank}B=4$ と仮定する。
+同命題により $\operatorname{rank}P=3$、$c=1$、$d=2$、$\gamma=0$ である。
+$x\in\ker P$ なら $x\in\ker(BP)$ かつ $Qx=x$ なので，
+圧縮接合写像が零であることから $Bx\in\operatorname{im}[P,B]$ を得る。
+この像は一次元であり，$\dim\ker P=2$、$\dim\ker B=1$ なので
+$\ker B\subseteq\ker P$ となる。
+従って $P(\ker(BP))\subseteq\ker B\subseteq\ker P$ であり，
+純粋な $b_0$ 方向 $P^3$ は $\ker(BP)$ 上で零である。
+この拡大方向は $a_1=1$ の元の拡大 class と独立なので
+第一方向の剛性に反する。階数五も前命題で排除されている。
+\end{proof}
+
+\begin{corollary}[正則 $(u,w)$ 束における階数一以下の排除]
+\label{cor:cross-product-distinct-roots-rank-one}
+系~\ref{cor:cross-product-distinct-roots-rank-four} の仮定の下では
+$\operatorname{rank}B\in\{2,3\}$ である。
+\end{corollary}
+\begin{proof}
+$K=\ker(BP)$ とする。$B=0$ なら純粋な $a_0$ 方向が零になるので，
+$\operatorname{rank}B=1$ と仮定し $B=ab^{\mathsf t}$ と書く。
+$BP=0$ の場合は $BQ^2=B$ かつ $B^2Q=B^2=(b^{\mathsf t}a)B$ なので，
+二つの純粋な $a_0,a_1$ 方向が線型従属になる。
+元の class の $b_2$ は非零なので，これは第一方向の剛性に反する。
+
+$BP\ne0$ とする。$b^{\mathsf t}P$ が $b^{\mathsf t}$ に比例すれば
+$K=\ker B$ となり，$B^2Q|_K=B^2|_K=0$ であって矛盾する。
+両汎関数が独立なら $[P,B]=(Pa)b^{\mathsf t}-a(b^{\mathsf t}P)$ の像は $a$ を含む。
+従って $B^2Q$ の像は $\operatorname{im}[P,B]$ に入り，
+やはり純粋な $a_0$ 方向の接合微分が零となる。
+\end{proof}

@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.438。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.439。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.439 の系 `cor:cross-product-distinct-roots-rank-four` は手計算で再現する。階数四の場合に $P$ の核で圧縮接合を評価し、$B$ の核の包含から余分な拡大微分核を得る。系 `cor:cross-product-distinct-roots-rank-one` では階数一の係数を列と行の積に分け、拡大方向の従属性を調べる。
 
 v0.438 の命題 `prop:cross-product-distinct-roots-initial` は手計算で再現する。商 block の右核と拡大 block の第二列を比較し、正則な $(u,w)$ 行列束では六拡大方向を圧縮して評価する。
 
