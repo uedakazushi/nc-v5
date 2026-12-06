@@ -2956,6 +2956,48 @@ def check_last_cubic_invertible_second_endpoint():
     print("last cubic layout: remaining invertible second endpoint excluded")
 
 
+def check_last_cubic_rank_two_independent_rows():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 1, 2, 2)
+    k, ell, u, v, w = s.symbols("k ell u v w")
+    for ranks in ((0, 3, 7, 6, 2), (0, 3, 8, 5, 2), (0, 3, 8, 6, 1)):
+        blocks, _, (U, V, _), W, _, equations = chart((x, y, (2, 1), ranks))
+        assert W.todok() == {(0, 2): 1, (1, 3): 1, (3, 4): 1}
+        head_keys = (*U[2, :2], *V[2, :2])
+        tail_keys = (*U[4, 2:4], *V[4, 2:4])
+        tail = dict(zip(tail_keys, (1, 0, 0, 1)))
+        for values in ((1, 0, 0, 1), (1, 0, k, 0), (0, 0, 1, 0)):
+            assert_localized_implications(equations, {**dict(zip(head_keys, values)), **tail}, 1, [1])
+    a, b, c, d = (*U[0, :2], *U[1, :2])
+    A, B, C, D = (*V[0, :2], *V[1, :2])
+    f, g = V[3, 3], V[3, 2]
+    H = d*(a-B)+b*(D-c)
+    head = dict(zip(head_keys, (1, 0, 0, 1)))
+    for proportional, values, linear in (
+        (True, (1, 0, ell, 0), u+ell*v),
+        (False, (0, 0, 1, 0), v),
+    ):
+        normalized = {**head, **dict(zip(tail_keys, values))}
+        assert_localized_implications(equations, normalized, 1, [A, C, U[3, 3]-f])
+        base = {**normalized, A: 0, C: 0, U[3, 3]: f}
+        determinant = (u*U+v*V+w*W).xreplace(base).det(method="domain-ge")
+        assert s.expand(determinant-w**2*u*linear*(b*u+(B-a)*v)) == 0
+        relations = [ell*b, ell*d*f, b*g+d*f] if proportional else [b, d*f]
+        assert_localized_implications(equations, base, H, relations)
+        families = ({D: c+d*(B-a)/b}, {d: b*(D-c)/(B-a)})
+        if proportional:
+            families += ({ell: 0, g: -d*f/b}, {b: 0, f: 0})
+        else:
+            families += ({b: 0, f: 0},)
+        for extra in families:
+            sub = {**{key: s.sympify(value).xreplace(extra) for key, value in base.items()}, **extra}
+            assert all(s.cancel(eq.xreplace(sub)) == 0 for eq in equations)
+        if not proportional:
+            assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                         for block in blocks) == ranks
+            assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == 19
+    print("last cubic rank-two normalization: independent tail or specified independent head excluded")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3008,3 +3050,4 @@ if __name__ == "__main__":
     check_last_cubic_invertible_first_endpoint()
     check_last_cubic_singular_endpoints()
     check_last_cubic_invertible_second_endpoint()
+    check_last_cubic_rank_two_independent_rows()
