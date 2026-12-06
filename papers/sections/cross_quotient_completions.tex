@@ -5854,3 +5854,36 @@ $B=I,Q=0$ なら $c=0,a=e,b=0$ が従い、$A$ を自由に動かせる。
 自己準同型階数は \nolinkurl{scripts/check_cross_vw_u_w_square_components.py}
 が検算する。
 \end{proof}
+
+\begin{proposition}[中間の重み零の矢が階数一の正規化の排除]
+\label{prop:cross-vw-u-w-square-rank-one-middle-final-cubic}
+前命題と同じ重み配置と正規化で、接合階数 $(3,6,7,2,0)$ の
+非零行列式点には第二方向の剛性を持つ Schur 点がない。
+この重み配置を全排除した後の残余は十二重み配置、
+二十三正規化、五十九階数候補であり、$r=3$ が十、
+$r=4$ が四十九である。
+\end{proposition}
+\begin{proof}
+前命題の記号を使う。先頭 block を $b=c=0,d=1$ または
+$d=0,f=g=0,h=1$ とし、末端を $A=I,P=0$、$B=I,Q=0$、
+または両端が特異で
+$A=\operatorname{diag}(1,0),B=\operatorname{diag}(0,1),P+Q=0$
+の三形にする。
+
+$A=I,P=0$ は、先頭の二形のいずれでも上限階数式に反する。
+$d=1$ と他の二形の組合せでは、上限階数イデアルは $h=0$ で
+特殊化した式が生成するイデアルに等しい。
+従って第二行列式の一次因子 $u+hv$ を自由に動かせる。
+
+$d=0,h=1$ とする。$B=I,Q=0$ のとき、
+$(P\mid A)$ の階数は一以下である。
+$c=0$ ではこの block を列と行の積で表示でき、
+$\det(uA+vI)$ の射影類が動く。$c\ne0$ なら
+$P=A=0$ および $b=0$ が従い、自己準同型階数が不足する。
+両端が特異な形では $c=0,P_2=0$ となり、この場合も
+自己準同型階数が不足する。
+
+各変形で接合の上限階数式が成り立ち、第二行列式の射影類が動く。
+上限階数イデアルの等号、その帰結、変形の代入と自己準同型階数は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}

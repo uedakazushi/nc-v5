@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.303。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.304。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.304 の命題 `prop:cross-vw-u-w-square-rank-one-middle-final-cubic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。先頭と末端の正規形でイデアルの等号、第二行列式の変動と固定二枝の自己準同型階数を確認する。
 
 v0.303 の命題 `prop:cross-vw-u-w-square-rank-one-middle-companion-cubic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。一次因子の係数を動かす際のイデアルの等号、末端の二次行列束を動かす代入、固定境界の自己準同型階数を確認する。v0.298 の変形についてもイデアルの等号を両方向から照合する。
 
