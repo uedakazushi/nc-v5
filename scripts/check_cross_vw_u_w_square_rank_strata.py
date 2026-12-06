@@ -46,6 +46,7 @@ REVERSE_MIXED_CUBIC_PROFILES = tuple(
     for ranks in ((1, 4, 8, 4, 1), (1, 5, 7, 4, 1))
 )
 SINGLE_RANK_CUBIC_PROFILE = (*DOUBLE_RANK_TWO_CUBIC_PROFILE[:2], (1, 1), (1, 5, 7, 4, 1))
+PROPORTIONAL_QUARTIC_PROFILE = ((0, 1, 1, 2, 3), (1, 2, 2, 3, 3), (1, 1, 1), (0, 3, 5, 6, 4, 0))
 
 
 def extension_positions(source, target, degrees, arrows):
@@ -1510,6 +1511,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             MOVING_PENCIL_COMPANION_PROFILE, MOVING_CUBIC_PROFILE,
                             PARALLEL_TAIL_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MIXED_RANK_CUBIC_PROFILE,
                             *REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+                            PROPORTIONAL_QUARTIC_PROFILE,
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1632,7 +1634,7 @@ def main():
             "Laurent joint support": 8,
             "Schur localized incidence": 4,
             "a1 open condition": 8,
-            "both deferred": 58,
+            "both deferred": 57,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1646,7 +1648,7 @@ def main():
             "factor localization extension support": 6,
             "factor localization first rigidity": 2,
             "first direction open conditions": 10,
-            "geometric component exclusion": 8,
+            "geometric component exclusion": 9,
             "graded Schur support blocks": 4,
             "incidence support": 85,
             "joint differential open conditions": 3,

@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -886,6 +886,73 @@ def check_single_rank_cubic():
     print("single-rank cubic chart: all upper rank branches verified")
 
 
+def check_proportional_quartic():
+    profile = PROPORTIONAL_QUARTIC_PROFILE
+    blocks, _, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[0, 0], V[0, 0]
+    P, Q = U[1:3, 1:3], V[1:3, 1:3]
+    A, B, C, D = P[0, :], P[1, :], Q[0, :], Q[1, :]
+    e, c, f, d = U[3, 3], U[4, 3], V[3, 3], V[4, 3]
+    k, ell = s.symbols("k ell")
+    delta = P.det()
+    mu = s.Matrix.vstack(C, B).det()
+    cross = s.Matrix.vstack(A, D).det()
+
+    def assign(row, values):
+        return dict(zip(row, values))
+
+    base = {b: 0}
+    assert set(map(s.expand, (b, c*s.Matrix.vstack(B, D).det(), d*s.Matrix.vstack(B, D).det()))) <= (
+        equations | {-g for g in equations}
+    )
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant+w*(a*u+b*v)*(c*u+d*v)*(u*P+v*Q).det()) == 0
+
+    parallel = {**base, **assign(D, k*B)}
+    zero_b = {**base, **dict.fromkeys(B, 0)}
+    for sub, invert, conclusions in (
+        (parallel, c, [c*mu-d*delta, e*mu-f*delta]),
+        (parallel, a*c*d*delta*mu, [k]),
+        ({**parallel, **dict.fromkeys(D, 0)}, a*c*d*delta*mu, [B[1]]),
+        ({**parallel, c: 0}, d, [e*(delta-mu)]),
+        ({**parallel, c: 0}, a*d*delta, [k*mu, B[1]*(C[1]-k*A[1]), k*B[0]*A[1]-B[1]*C[0]]),
+        (zero_b, c, [d*cross-c*Q.det(), e*Q.det()-f*cross]),
+        ({**zero_b, c: 0}, d, [e*(cross-Q.det())]),
+    ):
+        assert_localized_implications(equations, sub, invert, conclusions)
+
+    zero_d = dict.fromkeys(D, 0)
+    disjoint = {**base, B[1]: 0, **zero_d}
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    required = tuple(bound for bound, _ in endomorphisms)
+    assert required == (1, 4, 8, 9, 5, 1)
+    for sub in (
+        ({**disjoint, C[1]: d/c*A[1], f: d/c*e}),
+        ({**parallel, c: 0, e: 0, **assign(C, k*A[1]/B[1]*B)}),
+        ({**base, c: 0, e: 0, **dict.fromkeys(C, 0), **zero_d}),
+        ({**disjoint, c: 0, C[1]: A[1]}),
+        ({**zero_b, **assign(C, d/c*A+ell*D), f: d/c*e}),
+    ):
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert any(actual < bound for actual, bound in zip(ranks, required))
+
+    for sub in (
+        ({**parallel, d: 0, f: 0, **assign(C, ell*B)}),
+        ({**parallel, c: 0, e: 0, **assign(A, ell*B)}),
+        ({**disjoint, c: 0, e: 0}),
+        ({**zero_b, c: 0, e: 0}),
+    ):
+        assert all(s.cancel(g.xreplace(sub)) == 0 for g in equations)
+    fixed = {**zero_b, c: 0, **assign(C, A+ell*D)}
+    assert all(s.cancel(g.xreplace(fixed)) == 0 for g in equations)
+    assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(fixed)).rank()
+                 for block in blocks) == profile[3]
+    assert second_differential_rank([N.xreplace(fixed) for N in (U, V, W)]) == 24
+    print("proportional quartic rows: moving cases, Schur obstructions and differential rank 24 verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -902,3 +969,4 @@ if __name__ == "__main__":
     check_mixed_rank_cubic()
     check_reverse_mixed_cubic()
     check_single_rank_cubic()
+    check_proportional_quartic()
