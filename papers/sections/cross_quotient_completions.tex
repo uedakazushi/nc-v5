@@ -7591,3 +7591,36 @@ $x_1=0$ なら $a$ を動かすと階数が保たれ、因子 $v+au$ が動く�
 必要階数は十である。これは上の正規形を代入して
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} で検算する。
 \end{proof}
+
+\begin{proposition}[第四ブロック階数二の二次因子層の排除]
+\label{prop:cross-vw-u-w-square-quartic-double-pencil-fourth-two}
+同じ正規化の階数層 $(0,4,8,4,2)$ に第二方向の剛性を持つ
+非零行列式 Schur 点はない。
+\end{proposition}
+\begin{proof}
+命題 \ref{prop:cross-vw-u-w-square-quartic-double-pencil-lower-rank}
+より $C$ は階数一であり、$DA=YA=0$、$B$ は可逆である。
+$D$ が可逆なら $A=0$ であり、$B=D=I$ としてよい。
+第三ブロックの階数三は
+$\operatorname{rank}(-C^2;-X-(X-Y)C)=1$ と同値である。
+$\operatorname{tr}C=c\ne0$ の場合、$C=\operatorname{diag}(c,0)$ とすれば
+この条件は $X$ の第二成分が零であることと同値であり、
+$c$ を動かしても全階数を保つので下側因子が動く。
+$\operatorname{tr}C=0$ の場合は $C=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$
+とできる。この正規形は重み $-1$ の自己準同型方程式で階数が高々八であり、
+必要階数十に達しない。
+
+$D$ が特異なら、下側行列束が正則であることから $D$ は階数一で、
+$C,D$ は互いに異なる像と核を持つ。従って下側の独立な左右基底変換で
+$C=\operatorname{diag}(1,0)$、$D=\operatorname{diag}(0,1)$ とできる。
+第三・第四列の基底変換を第一・第二行と連動させれば $N_w$ を固定でき、
+第一・第二列の基底で $B=I$ にできる。
+$DA=0$ より $A=\left(\begin{smallmatrix}a&b\\0&0\end{smallmatrix}\right)$
+であり、$Y=(y_1,y_2)$ とすると $YA=0$ は $y_1a=y_1b=0$ を与える。
+第三ブロックでは中間行以外の行が、左側の第一座標と右側の両座標を張る。
+従って第三ブロックの階数三は $X$ の第二成分が零であることと同値である。
+$y_1=0$ なら $a$ を動かすと全階数を保ったまま上側因子が動く。
+$y_1\ne0$ なら $A=0$ であり、重み $-1$ の自己準同型方程式の階数は
+高々八である。両正規形の階数上界は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} で検算する。
+\end{proof}

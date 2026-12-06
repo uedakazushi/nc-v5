@@ -4347,6 +4347,29 @@ def check_quartic_double_pencil_minimal_third():
     print("quartic double pencil: minimal third block fixed branch is non-Schur")
 
 
+def check_quartic_double_pencil_fourth_two():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 2, 2, 2)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (2, 1), (0, 4, 8, 4, 2)))
+    head = {**dict.fromkeys(U[:2, :2], 0), **dict(zip(V[:2, :2], s.eye(2)))}
+    nilpotent = {
+        **head,
+        **dict(zip(U[3:5, 2:4], [0, 1, 0, 0])),
+        **dict(zip(V[3:5, 2:4], s.eye(2))),
+    }
+    singular_second = {
+        **head,
+        **dict(zip(U[3:5, 2:4], s.diag(1, 0))),
+        **dict(zip(V[3:5, 2:4], s.diag(0, 1))),
+        U[2, 3]: 0,
+    }
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=-1)
+    assert bound == 10
+    equations = s.Matrix(rows)
+    for normal in (nilpotent, singular_second):
+        assert DomainMatrix.from_Matrix(equations.xreplace(normal)).rank() == 8
+    print("quartic double pencil fourth two: both fixed branches are non-Schur")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4423,3 +4446,4 @@ if __name__ == "__main__":
     check_quartic_proportional_tail_final()
     check_quartic_double_pencil_lower_rank()
     check_quartic_double_pencil_minimal_third()
+    check_quartic_double_pencil_fourth_two()
