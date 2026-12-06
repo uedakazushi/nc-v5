@@ -244,8 +244,49 @@ def check_free_linear_factor():
     print("both strata: invertible P and nonzero d force a moving squared linear factor")
 
 
+def check_singular_quartic_tails():
+    for k, ranks in enumerate(((0, 4, 6, 5, 2, 1), (0, 4, 6, 5, 3, 0))):
+        profile = (*MOVING_QUARTIC_PROFILE[:3], ranks)
+        _, _, (U, V, _), W, _, equations = chart(profile)
+        c = U[1, 1]
+        x, y = U[2, 2], U[2, 3]
+        R = V.extract([2, 3, 4], [2, 3])
+        Q = R[1:, :]
+        m, n = Q[1, 0], Q[1, 1]
+        base = {U[0, 0]: k, V[0, 0]: 1-k, V[1, 1]: 1,
+                U[4, 2]: 0, U[4, 3]: 0}
+        endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+
+        def schur_ranks(substitutions):
+            return tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(substitutions)).rank()
+                         for _, rows in endomorphisms)
+
+        zero = {**base, c: 0, U[3, 2]: 0, U[3, 3]: 0}
+        assert schur_ranks(zero)[3] == 10
+        first = {**base, U[3, 2]: 1, U[3, 3]: 0}
+        second = {**base, U[3, 2]: 0, U[3, 3]: 1}
+        assert schur_ranks({**second, c: 1, **{V[i, 3]: 0 for i in (2, 3, 4)}})[3] == 10
+        if k == 0:
+            assert schur_ranks({**first, c: 0, n: 0})[1] == 4
+
+        rank_one = [R.extract([i, j], [0, 1]).det() for i, j in ((0, 1), (0, 2), (1, 2))]
+        inv = s.Symbol("inv")
+        for substitutions, invert, generators in (
+            (first, c*n, [y, *rank_one]),
+            (second, c*m, [x*(c-1), x*n, *rank_one]),
+            ({**first, c: 0}, 1, [y*n]),
+            ({**second, c: 0}, 1, [x*m, x*n, y*Q.det()-rank_one[1]]),
+        ):
+            actual = [g.xreplace(substitutions) for g in equations] + [inv*invert-1]
+            expected = [*generators, inv*invert-1]
+            variables = sorted(set().union(*(s.sympify(g).free_symbols for g in actual + expected)), key=str)
+            assert s.groebner(actual, *variables) == s.groebner(expected, *variables)
+    print("singular tails: four localized ideals and the Schur obstructions verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
     check_moving_quartic()
     check_free_linear_factor()
+    check_singular_quartic_tails()

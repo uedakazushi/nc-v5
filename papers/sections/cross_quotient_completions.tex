@@ -3909,3 +3909,67 @@ $U$ の第3列の $d/c$ 倍と第4列の $\ell$ 倍との和である。
 式と代入は \nolinkurl{scripts/check_cross_vw_u_w_square_components.py}
 が検算する。
 \end{proof}
+
+\begin{proposition}[特異下端の一方の階数層の排除]
+\label{prop:cross-vw-u-w-square-singular-tail-normal-forms}
+前命題の二層のうち $(0,4,6,5,2,1)$ は全排除される。
+$(0,4,6,5,3,0)$ に第二方向の剛性を持つ Schur 点があれば、
+$b=c=0$、$a=d=1$、$P=\operatorname{diag}(1,0)$、
+$Q_{22}=0$、$\det Q\ne0$ に正規化できる。
+従って残る階数候補は $r=3$ が二十八、$r=4$ が六十七である。
+\end{proposition}
+\begin{proof}
+前命題により $d\ne0$、$\det P=0$ である。第一の層では
+$a=0,b\ne0$、第二の層では $b=0,a\ne0$ である。
+$W$ を保つ対角基底変換で、$d$ と $a,b$ の非零の方をそれぞれ $1$
+にできる。実際、第1 source 座標の尺度は独立に選べ、第2 target
+座標の尺度は第3 source 座標と同時に動かせる。
+また第4・第5 target 座標に任意の基底変換を施せる。
+第3・第4 source 座標では、第3座標を取る線型形式を保つ
+基底変換が許される。従って $P$ は零、
+$\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$、
+$\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$
+のいずれかにできる。最後の二形は第2列が零か否かに対応する。
+
+$R$ を $V$ の下三行の第3・第4列の部分行列とし、
+$Q$ の下行を $(m,n)$、$R$ の上行を $L$、$Q$ の上行を $K$ と書く。
+さらに $(x,y)=(U_{33},U_{34})$ と置く。$c\ne0$ なら前命題の
+小行列式から $\operatorname{rank}R\le1$ なので $\det Q=0$ である。
+$P=0$ の場合、$c\ne0$ では第二行列式が零である。
+$c=0$ では重み零の自己準同型行列の階数上界は $10$ で、
+必要階数 $11$ に達しない。
+
+$P=\operatorname{diag}(1,0)$ の場合、
+$\det(uP+vQ)=uvn+v^2\det Q$ である。
+$c\ne0$ なら $n\ne0$ であり、上限階数式は $y=0$ と
+$\operatorname{rank}R\le1$ と同値である。$c$ を動かすと
+行列式の因子 $cu+v$ が動き、第二方向の剛性は失われる。
+$c=0$ の場合は上限階数式が $yn=0$ と同値である。
+$y=0$ の枝では $Q$ を自由に動かせるので、
+$[uvn+v^2\det Q]$ はこの既約な枝で非定数であり、全点を排除できる。
+$n=0$ の枝では非零行列式から $\det Q\ne0$ である。
+この枝で第一の層の自己準同型行列は、必要階数5の block で
+階数高々4となる。第二の層ではこの枝が残る。
+
+最後に $P=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$
+とする。このとき $\det(uP+vQ)=-uvm+v^2\det Q$ である。
+$c\ne0$ なら $m\ne0$ で、上限階数式は
+$\operatorname{rank}R\le1$、$x(c-1)=xn=0$ と同値である。
+$x=0$ の枝では $c$ を動かして剛性を排除する。
+$x\ne0$ なら $c=1,n=0$ であり、$m\ne0$ と
+$\operatorname{rank}R\le1$ により $R$ の第2列が零となる。
+この枝でも必要階数11の自己準同型 block の階数は高々10である。
+$c=0$ の場合は上限階数式が $xm=xn=0$ と
+$\det(yK-L,(m,n))=0$ である。行列式の非零性から $(m,n)\ne0$
+なので $x=0$、$L=yK+\lambda(m,n)$ と書ける。
+この被覆は自由パラメータの開集合で既約であり、
+$(m,n)=(1,0),K=(0,t),y=\lambda=0$ と取れば
+$[-uv+tv^2]$ が動く。従って剛性点はない。
+
+上記の行列式が動く枝では、指定階数・非零行列式・Schur 性の部分は
+開であり、前掲の系の議論が適用される。上限階数式の同値は
+指定した非零条件で局所化したイデアルで確かめられ、
+自己準同型行列の上界は分数体上の階数から従う。
+両方の検算を
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} に収めた。
+\end{proof}

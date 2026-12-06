@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.266。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.267。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.267 の命題 `prop:cross-vw-u-w-square-singular-tail-normal-forms` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。特異下端の標準形で局所化イデアルの一致と自己準同型階数の上界を確認する。
 
 v0.266 の命題 `prop:cross-vw-u-w-square-quartic-singular-tail` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。同じ重み配置の二階数層で、下端ブロックが可逆な枝の上限階数式と第二行列式を確認する。
 
