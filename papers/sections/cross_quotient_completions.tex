@@ -14111,3 +14111,50 @@ $\langle e_1\rangle$ に送る。
 純粋な $b$ 方向の非自明な結合が微分の核に入る。
 これも剛性に反する。以上から $\operatorname{rank}C=2$、$\delta=0$ となる。
 \end{proof}
+
+\begin{corollary}[冪零型 $(3,2)$ の全排除]
+\label{cor:cross-product-distinct-roots-nilpotent-three-two-excluded}
+貼合せ型 $(vw,uw(w-u))$ の非零行列式枝では，
+混合正規化の $B$ は冪零型 $(3,2)$ にならない。
+\end{corollary}
+\begin{proof}
+冪零性から $s=0$ の正規化を選べ，この変更は $B$ の冪零 Jordan 型を保つ。
+三次鎖を $e_1,e_2,e_3$、二次鎖を $f_1,f_2$ とし，
+$E=\ker B$、$U=\operatorname{im}B$、$H=\ker B^2$、
+$K=\ker(BP)$、$C=[P,B]$ と置く。
+系~\ref{cor:cross-product-distinct-roots-nilpotent-three-commutator} により
+積の階数は一，交換子の階数は二，圧縮接合は零である。
+従って $\operatorname{rank}P=3$、$P(K)=E$ である。
+もし $P$ が二次元空間 $E$ を保てば，
+三つの純粋な $b$ 方向が $P:K\to E$ を経て従属する。
+従って $C|_E=-BP|_E\ne0$ であり，
+$\operatorname{im}(BP)\subseteq\operatorname{im}C$ である。
+また $PB=BP+C$ により $P(U)\subseteq\operatorname{im}C$ である。
+
+積の像が $\langle e_1\rangle=\operatorname{im}B^2$ なら，
+$\operatorname{im}C$ は $B^2$ の像を含むため，純粋な $a_0$ 方向が零となる。
+積の像が $E$ に含まれなければ，命題~\ref{prop:cross-product-distinct-roots-three-two-bottom}
+と同様に $B$ と可換な基底変換で $\langle e_2\rangle$ にできる。
+このとき $\operatorname{im}P=B^{-1}(\langle e_2\rangle)
+=\langle e_1,e_3,f_1\rangle$ である。
+$P,B$ の像はともに $f_2^{\mathsf t}$ に消されるので，
+$E\cap\ker P$ が非零なら階数一の共通自己準同型が生じる。
+従って $P|_E$ は単射である。$E\subseteq U$ より
+$P(U)$ は二次元以上であり，$P(U)=\operatorname{im}C$ となる。
+しかし $\operatorname{im}C$ は $e_2$ を含み，$\operatorname{im}P$ は含まない。
+これは矛盾である。
+
+残る場合は $B$ と可換な基底変換で積の像を $\langle f_1\rangle$ とできる。
+このとき $\operatorname{im}P=B^{-1}(\langle f_1\rangle)
+=\langle e_1,f_1,f_2\rangle\subseteq H$ である。
+両係数の像は $e_3^{\mathsf t}$ に消されるため，
+先と同じ Schur 性の議論から $P|_E$ は単射である。
+従って $P(U)=P(E)=\operatorname{im}C$ である。
+$\ker P$ 上で圧縮接合式は $-[Bx]=0$ を与えるので
+$B(\ker P)\subseteq U\cap\operatorname{im}P=E$ である。
+よって $\ker P\subseteq H$ であり，
+$\dim H=4$、$\dim\ker P=2$ から $P(H)=P(E)=\operatorname{im}C$ となる。
+特に $\operatorname{im}C\subseteq H$ なので $P$ は $\operatorname{im}C$ を保つ。
+すると $P(K)=E$ より $P^3(K)\subseteq\operatorname{im}C$ であり，
+純粋な $b_0$ 方向が微分の余分な核を与える。これも剛性に反する。
+\end{proof}
