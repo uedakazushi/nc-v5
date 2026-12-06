@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    JORDAN_COMPLEMENT_CUBIC_PROFILE, DUAL_FULL_W_CUBIC_PROFILE, FULL_W_CUBIC_PROFILE, BORDERED_COMPLEMENT_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -2146,6 +2146,56 @@ def check_dual_full_w_cubic():
     print("dual cubic with rank-three W: moving determinants or differential rank 20")
 
 
+def check_jordan_complement_cubic():
+    profile = JORDAN_COMPLEMENT_CUBIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[1, 0], V[1, 0]
+    P, Q = U[2:, 1], V[2:, 1]
+    A, B = U[2:, 2:], V[2:, 2:]
+    assert W.todok() == {(0, 0): 1, (1, 1): 1}
+    u, v, w, z = s.symbols("u v w z")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant-w**2*(u*A+v*B).det()) == 0
+
+    unit_a = {**dict(zip(A, s.eye(3))), **dict.fromkeys(P, 0)}
+    unit_b = {**dict(zip(B, s.eye(3))), **dict.fromkeys(Q, 0)}
+    heads = ({a: 1}, {a: 0, b: 1})
+    for head in heads:
+        assert_localized_implications(equations, {**unit_a, **head}, 1, [1])
+    assert_localized_implications(equations, {**unit_b, **heads[1]}, 1, [1])
+    full_a = P.row_join(A)
+    minors = [full_a[:, list(cols)].det() for cols in combinations(range(4), 3)]
+    assert_localized_implications(equations, {**unit_b, **heads[0]}, 1, [b-1, *minors])
+    left = s.Matrix(3, 2, s.symbols("L:6"))
+    right = s.Matrix(2, 4, s.symbols("K:8"))
+    family = {**unit_b, a: 1, b: 1, **dict(zip(full_a, left*right))}
+    assert all(s.expand(poly.xreplace(family)) == 0 for poly in equations)
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert tuple(bound for bound, _ in endomorphisms) == (3, 4, 22, 4)
+    for t in (1, 2):
+        k = s.Rational(1, t)
+        diagonal = s.diag(0, k, z)
+        forms = (diagonal, s.Matrix([[0, 0, 1], [0, k, 0], [0, 0, 0]]),
+                 s.Matrix([[0, 0, 0], [0, k, 1], [0, 0, k]]))
+        for head in heads:
+            for matrix, condition in zip(forms, (Q[1]*(z-k), Q[1], Q[2])):
+                sub = {**head, **dict(zip(A, s.eye(3)-t*matrix)), **dict(zip(B, matrix)),
+                       **dict(zip(P, -t*Q))}
+                assert_localized_implications(equations, sub, 1, [condition])
+            moving = {**head, **dict(zip(A, s.eye(3)-t*diagonal)), **dict(zip(B, diagonal)),
+                      **dict(zip(P, (-t*Q).xreplace({Q[1]: 0}))), Q[1]: 0}
+            assert all(s.expand(poly.xreplace(moving)) == 0 for poly in equations)
+            assert s.expand(determinant.xreplace(moving)-k*w**2*u*v*((1-t*z)*u+z*v)) == 0
+            for matrix, zero_q in ((s.diag(0, k, k), {}), (forms[1], {Q[1]: 0}),
+                                   (forms[2], {Q[2]: 0})):
+                sub = {**head, **dict(zip(A, s.eye(3)-t*matrix)), **dict(zip(B, matrix)),
+                       **dict(zip(P, (-t*Q).xreplace(zero_q))), **zero_q}
+                assert any(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank() < bound
+                           for bound, rows in endomorphisms)
+    print("cubic Jordan complement: moving determinants or Schur obstructions")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -2183,3 +2233,4 @@ if __name__ == "__main__":
     check_bordered_complement_cubic()
     check_full_w_cubic()
     check_dual_full_w_cubic()
+    check_jordan_complement_cubic()
