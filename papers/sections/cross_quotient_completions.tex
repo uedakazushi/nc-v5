@@ -15454,3 +15454,73 @@ $(I+(s-s')B')^{-1}$ を掛ければよい。
 $P|_H$ の跡または行列式が非零なら，この変形は一次でそれを動かし第二方向の剛性に反する。
 従って $P|_H$ は冪零であり，$L$ を保たないため階数一である。
 \end{proof}
+
+\begin{corollary}[零固有値部分 $(2,1)$ の不変な交換子像の全排除]
+\label{cor:cross-product-distinct-roots-three-two-zero-pair-invariant-excluded}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ とし，
+零固有値部分の Jordan 型を $(2,1)$ とする。
+このとき $\operatorname{im}[P,B]$ は $B$ 不変でない。
+\end{corollary}
+\begin{proof}
+$L=\operatorname{im}[P,B]$ が不変であるとする。
+命題~\ref{prop:cross-product-distinct-roots-three-two-zero-pair-invariant} の証明によって，
+零側 $V_0$ と非零側 $H$ の分解のもとで $B=N\oplus\lambda I_H$ であり，
+ある非零ベクトル $l\in L\subset H$ と線型形式 $f:V_0\to k$ を用いて
+\[
+ P=\begin{pmatrix}S&0\\lf&T\end{pmatrix},\qquad
+ SN=NS=0,\qquad f|_{\ker N}\ne0,\qquad Tl\notin L
+\]
+と書ける。$SN=0$ は $NS=0$ と可換性から従う。
+$f|_{\ker N}\ne0$ は $[P,B](\ker B)\ne0$ による。
+$g(X)=(1-tX)(1-(t+1)X)=1+\ell X+mX^2$ とする。
+
+まず $s\lambda\ne1$ と仮定する。
+$h\in\ker T$ なら $h\in\ker P$ であり，
+圧縮接合より $\lambda(1-s\lambda) h\in L$ となる。
+従って $\ker T\subseteq L$ だが $Tl\notin L$ なので $T$ は可逆である。
+$K=\ker(BP)$ の元は $(x,-T^{-1}l f(x))$ ($x\in V_0$) で，
+その $P$ による像は $(Sx,0)$ である。
+圧縮接合を $V_0$ と $H/L$ に射影すると
+\[
+ g(S)S=N,\qquad
+ m f S=\frac{\lambda(1-s\lambda)}{\det T}\,f
+\]
+となる。後式は $[T^{-1}l]=-[Tl]/\det T$ と $[Tl]\ne0$ による。
+従って $S,f$ を固定し，$\lambda$ を $\lambda'$ に動かしながら
+$T$ を $uT$ に置き換え，
+$u^2=\lambda'(1-s\lambda')/(\lambda(1-s\lambda))$、初期値 $u=1$ とすれば，
+両式は保たれる。これは形式的な変形として存在する。
+積階数二と交換子階数一も保たれ，$Q=I-tP-sB$ として正規化点を固定できる。
+$\operatorname{tr}B=2\lambda'$ が一次で動くので，第二方向の剛性に反する。
+
+次に $s\lambda=1$ とする。
+前命題の証明末尾の変形はこの等式だけを使うので，$T$ は階数一の冪零である。
+$Tl\notin L$ より $\operatorname{im}T$ と $L$ は独立であり，
+$K=\ker f\oplus\ker T$、$P(K)=S(\ker f)\subseteq E=\ker N$ である。
+$B(I-sB)=N\oplus0$ なので，接合の $H/L$ 成分は $m f(P(K))=0$ を与える。
+もし $m\ne0$ なら $P(K)$ は一次元以下である。
+また $P^2(K)\subseteq E$、$P^3(K)\subseteq E+L$ となるので，
+純粋な三つの $b$ 方向は $K\to P(K)$ を経由し $E$ に値を取り，従属する。
+従って $m=0$ である。
+
+この場合 $g(S)S=N$ が $V_0$ 全体で成立することを示す。
+圧縮接合から $\ker f$ 上では成立している。
+$F=\operatorname{im}N$ と置くと，$S$ は $F$ を消すので $F$ 上でも成立している。
+$f(F)\ne0$ なら $\ker f+F=V_0$ である。
+$f(F)=0$ なら，$Nz=0$ かつ $z\notin F$ となる $z$ を取ると $f(z)\ne0$ であり，
+$K\cap V_0$ は $F$ と $Nv\ne0$ を満たす一つの元 $v$ で張られる。
+$y=Sv$ が $F$ に入ると $P(K)\subseteq F$、$P^2(K)=0$ となり，剛性に反する。
+従って $y$ は $E/F$ で非零である。
+$S$ の $E/F$ 上の scalar を $w$ とすると $g(S)y=Nv\in F$ より $g(w)=0$ である。
+$Sz\in E$、$S(F)=0$ なので $S^2 z=wSz$ であり，$g(S)S z=0=Nz$ となる。
+これで $\ker f$ に $z$ を加えて $V_0$ 全体での等式を得る。
+
+最後に $T$ を $T+\epsilon I_H$ に置き換え，$B,S,f$ と正規化点を固定する。
+積階数二と交換子階数一は保たれる。
+新たな積の核の元 $(x,h)$ は $P(x,h)=(Sx,0)$ を満たす。
+$g$ は一次なので $g(P)P(x,h)$ の $H$ 成分は $L$ に入り，
+零側は $g(S)Sx=Nx$ であるから圧縮接合も保たれる。
+$B$ を固定した基底変換は $H$ 上の $P$ の跡を保つが，
+この変形では跡が一次で変わる。従って第二方向の剛性に反する。
+\end{proof}
