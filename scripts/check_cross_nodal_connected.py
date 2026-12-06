@@ -3,6 +3,8 @@
 
 import argparse
 from collections import Counter
+from functools import lru_cache
+from math import comb
 
 import sympy as s
 
@@ -137,6 +139,54 @@ def square_schur_open(layout, weights, substitutions, base, *, weight_only=None)
     return None if result.contains(s.Integer(1)) else result
 
 
+SPLIT_CUBIC_SCHUR_CHARTS = {
+    (((0, 0, 1, 2, 2), (0, 1, 2, 2, 3)), (1, 4, 6, 4, 3, 0), (1, 1, 2)),
+    (((0, 0, 1, 2, 2), (0, 1, 2, 2, 3)), (1, 5, 6, 3, 3, 0), (1, 1, 2)),
+    (((0, 1, 1, 2, 3), (1, 1, 2, 3, 3)), (0, 2, 5, 6, 4, 1), (2, 1, 1)),
+}
+
+
+SPLIT_CUBIC_MINOR_CHARTS = {
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (2, 4, 6, 5, 1), (2, 2)),
+    (((0, 0, 1, 2, 2), (0, 1, 2, 2, 3)), (1, 4, 6, 4, 3, 0), (1, 1, 1)),
+    (((0, 0, 1, 1, 2), (0, 1, 1, 2, 3)), (1, 3, 5, 6, 3, 0), (1, 2, 1)),
+    (((0, 1, 1, 2, 3), (1, 1, 2, 3, 3)), (0, 2, 5, 5, 4, 2), (2, 1, 1)),
+    (((0, 1, 2, 2, 3), (1, 1, 2, 3, 4)), (1, 3, 4, 5, 3, 2), (1, 1, 1)),
+}
+
+
+def schur_minor_open(layout, weights, substitutions, base):
+    ring, reduce = normal_forms(base)
+    reduce = lru_cache(maxsize=8192)(reduce)
+    factors = set()
+    for needed, rows in schur_equations(layout, weights, substitutions):
+        entries = {
+            (i, j): value.as_expr()
+            for i, row in enumerate(rows) for j, entry in enumerate(row)
+            if (value := reduce(ring.from_expr(entry)))
+        }
+        row_count = len({i for i, _ in entries})
+        col_count = len({j for _, j in entries})
+        if needed > 6 or comb(row_count, needed)*comb(col_count, needed) > 1800:
+            continue
+        common = ring.zero
+        for minor in block_minors(entries, needed, ring, reduce):
+            common = common.gcd(minor) if common else minor
+            if common.is_ground:
+                break
+        if not common:
+            return None
+        factors.update(factor for factor, _ in s.factor_list(common.as_expr())[1])
+    if not factors:
+        return base
+    inverses = s.symbols(f"schur_minor_inverse:{len(factors)}")
+    opened = groebner(
+        [*base, *(1-z*factor for z, factor in zip(inverses, sorted(factors, key=str)))],
+        [*inverses, *base.gens],
+    )
+    return None if opened.contains(s.Integer(1)) else opened
+
+
 LAST_WEIGHT_TWO_CHART = (
     ((0, 1, 1, 2, 3), (1, 1, 2, 2, 3)), (0, 2, 4, 6, 4, 2), (1, 1, 1),
 )
@@ -213,6 +263,17 @@ def check(*, degrees=None, model_names=None, localized=False):
                 continue
             if degree == 2 and normalized_obstruction(case, profile, substitutions) is not None:
                 continue
+            if degree == 3 and name == "split quadratic" and (
+                layout, profile, ranks
+            ) in SPLIT_CUBIC_SCHUR_CHARTS | SPLIT_CUBIC_MINOR_CHARTS:
+                base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=2)
+                opened = square_schur_open(layout, weights, substitutions, base)
+                if opened is not None and (layout, profile, ranks) in SPLIT_CUBIC_MINOR_CHARTS:
+                    opened = schur_minor_open(layout, weights, substitutions, opened)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=3, base=opened,
+                ):
+                    continue
             if degree in (4, 5) and not pencil_open_possible(
                 case, layout, weights, profile, substitutions, degree=degree,
             ):
@@ -309,7 +370,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 22, 32), 4: (12, 21, 24), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 22, 32), 4: (12, 21, 24), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (11, 33, 49), 4: (13, 32, 39), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (8, 28, 41), 4: (13, 32, 39), 5: (0, 0, 0)},
 }
 
 
