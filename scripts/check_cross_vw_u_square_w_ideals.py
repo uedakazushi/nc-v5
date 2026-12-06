@@ -536,6 +536,45 @@ def check_doubled_weight_final():
 GAP_WEIGHT = ((0, 2, 2, 3, 3), (2, 3, 3, 4, 4), (1, 5, 6, 4, 1, 1))
 
 
+LOWEST_W_ROW = ((0, 0, 1, 1, 2), (0, 1, 2, 2, 3), (1, 3, 5, 6, 3, 0, 0))
+
+
+def check_lowest_w_row():
+    source, target, ranks = LOWEST_W_ROW
+    first = first_coefficients()
+    _, _, cases = graded_rank_cases(source, target, first)
+    assert ranks in cases
+    a, b, c, d, e, f, h, i, j, k = s.symbols("a b c d e f h i j k")
+    fixed = (
+        ((0, 1), (i, 0, j, 0), (0, 0), (e, f), 47),
+        ((0, 1), (h, 0, 0, 0), (h, 0), (c, d), 48),
+        ((0, 1), (0, 0, 0, 0), (h, 0), (c, d), 47),
+        ((i, 0), (0, 1, 0, 0), (0, 0), (e, f), 48),
+        ((i, 0), (0, 1, 0, 0), (h, 0), (c, d), 49),
+    )
+    for r, central, hcol, brow, rank in fixed:
+        u = s.SparseMatrix(5, 5, {(1, 0): r[0], (1, 1): r[1], (2, 2): a, (2, 3): b,
+                                   (3, 2): c, (3, 3): d, (4, 4): 1})
+        v = s.SparseMatrix(5, 5, {**dict(zip(product((2, 3), (0, 1)), central)),
+                                   (4, 2): brow[0], (4, 3): brow[1]})
+        w = s.SparseMatrix(5, 5, {(0, 0): 1, (1, 2): j, (1, 3): k, (2, 4): hcol[0], (3, 4): hcol[1]})
+        assert net_schur_rank((u, v, w)) == rank
+    first_net = [s.SparseMatrix(5, 5, {(x, y): q for x, y, q in group}) for group in first]
+    tensor = DomainMatrix.from_Matrix(sum(
+        (s.kronecker_product(p, n) for p, n in zip(first_net, (u, v, w))), s.zeros(25),
+    ))
+    left = tensor.transpose().nullspace().to_Matrix()
+    right = tensor.nullspace().to_Matrix().T
+    assert left.rows == right.cols == 7
+    columns = []
+    for arrow, row, col in product(range(3), range(5), range(5)):
+        unit = s.SparseMatrix(5, 5, {(row, col): 1})
+        value = left*s.kronecker_product(first_net[arrow], unit)*right
+        columns.append(value.reshape(49, 1))
+    assert DomainMatrix.from_Matrix(s.Matrix.hstack(*columns)).rank() == 21
+    print("lowest w row: Schur rank bounds and second differential rank 21 verified")
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -838,7 +877,7 @@ def census():
                 continue
             if support is None:
                 counts["torus support deferred"] += 1
-            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT):
+            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -860,6 +899,7 @@ if __name__ == "__main__":
     check_three_row_middle()
     check_doubled_weight_final()
     check_gap_weight()
+    check_lowest_w_row()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -871,8 +911,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 51, "remaining second rigidity deferred": 35,
-        "geometric exclusion": 8,
-        "remaining layouts": 25, "remaining rank distributions": 51,
+        "remaining first rigidity deferred": 50, "remaining second rigidity deferred": 34,
+        "geometric exclusion": 9,
+        "remaining layouts": 24, "remaining rank distributions": 50,
     }, counts
     print(dict(counts), flush=True)
