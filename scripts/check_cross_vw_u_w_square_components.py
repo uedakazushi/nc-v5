@@ -3923,6 +3923,96 @@ def check_quartic_three_rows_with_terminal_scalar():
     print("quartic terminal scalar: determinant and reduced ranks verified in three strata")
 
 
+def check_quartic_bordered_terminal_scalar():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 1, 2, 3)
+    ranks = (1, 3, 7, 6, 1)
+    blocks, _, (U, V, _), W, _, equations = chart((x, y, (2, 1), ranks))
+    assert W.todok() == {(0, 2): 1, (1, 3): 1, (3, 4): 1}
+    x_keys = (*U[2, :2], *V[2, :2])
+    p_keys = (*U[3, 2:4], *V[3, 2:4])
+    a, b, c, d = (*U[0, :2], *U[1, :2])
+    A, B, C, D = (*V[0, :2], *V[1, :2])
+    e, f = U[4, 4], V[4, 4]
+    k, ell, t, u, v, w = s.symbols("k ell t u v w")
+    heads = ((1, 0, 0, 1), (1, 0, k, 0), (0, 0, 1, 0))
+    tails = ((1, 0, 0, 1), (1, 0, ell, 0), (0, 0, 1, 0))
+    detB = A*D-B*C
+
+    def form(i, j, scalars):
+        return dict(zip((*x_keys, *p_keys, e, f), (*heads[i], *tails[j], *scalars)))
+
+    def normalize(base, values):
+        return {**{key: s.sympify(value).xreplace(values) for key, value in base.items()}, **values}
+
+    def require(base, values, invert, facts):
+        assert_localized_implications(equations, normalize(base, values), invert, facts)
+
+    def family(base, values, relations=(), expected=None):
+        sub = normalize(base, values)
+        polys = [s.cancel(eq.xreplace(sub)) for eq in equations]
+        if relations:
+            variables = sorted(set().union(*(eq.free_symbols for eq in [*polys, *relations])), key=str)
+            basis = s.groebner(relations, *variables)
+            assert all(basis.reduce(eq)[1] == 0 for eq in polys)
+        else:
+            assert not any(polys)
+        if expected is not None:
+            generic = tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                            for block in blocks)
+            if expected == 0:
+                assert any(actual < required for actual, required in zip(generic, ranks))
+            else:
+                assert generic == ranks
+                assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == expected
+
+    for scalars in ((1, t), (0, 1)):
+        for i, j in ((0, 0), (0, 1), (0, 2), (1, 0), (2, 0)):
+            require(form(i, j, scalars), {}, 1, [1])
+    for i, H in ((1, u+k*v), (2, v)):
+        for j, L in ((1, u+ell*v), (2, v)):
+            sub = {**dict(zip(x_keys, heads[i])), **dict(zip(p_keys, tails[j]))}
+            determinant = (u*U+v*V+w*W).xreplace(sub).det(method="domain-ge")
+            assert s.expand(determinant+w*H*L*(b*u+B*v)*(e*u+f*v)) == 0
+        require(form(i, 2, (1, t)), {}, 1, [1])
+
+    base = form(1, 1, (1, 0))
+    require(base, {}, 1, [ell, k*B, k*D, detB])
+    family(base, {ell: 0, B: 0, D: 0})
+    family(base, {ell: 0, k: 0}, [detB])
+
+    base = form(1, 1, (0, 1))
+    require(base, {}, 1, [B-ell*b])
+    require(base, {}, b*ell, [k, D-ell*d, b*C-A*d])
+    family(base, {k: 0, B: ell*b, D: ell*d, C: A*d/b})
+    require(base, {ell: 0}, D, [k, A])
+    family(base, {ell: 0, B: 0, D: 0})
+    family(base, {ell: 0, B: 0, k: 0, A: 0}, expected=20)
+
+    base = form(1, 1, (1, t))
+    require(base, {}, 1, [ell-t])
+    require(base, {}, t, [B-t*b])
+    require(base, {}, b*t, [k, D-t*d, b*C-A*d])
+    family(base, {ell: t, k: 0, B: t*b, D: t*d, C: A*d/b})
+
+    base = form(1, 2, (0, 1))
+    require(base, {}, 1, [k*B, k*D, detB])
+    require(base, {}, b, [b*D-d*B, b*C-A*d+k*(a*d-b*c)])
+    family(base, {B: 0, D: 0, C: (A*d-k*(a*d-b*c))/b})
+    family(base, {k: 0, D: d*B/b, C: A*d/b})
+    family(base, {b: 0, k: 0, C: A*D/B}, expected=18)
+
+    for scalars in ((1, 0), (0, 1)):
+        base = form(2, 1, scalars)
+        require(base, {}, b, [ell, B, D])
+        family(base, {ell: 0, B: 0, D: 0}, expected=0)
+    base = form(2, 1, (1, t))
+    require(base, {}, t, [b, B])
+    base = form(2, 2, (0, 1))
+    require(base, {}, 1, [B, D])
+    family(base, {B: 0, D: 0}, expected=20)
+    print("quartic bordered terminal scalar: rank (1,3,7,6,1) excluded")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3989,3 +4079,4 @@ if __name__ == "__main__":
     check_quartic_three_by_four_rank_one_arrow()
     check_quartic_three_by_four_rank_two_arrow()
     check_quartic_three_rows_with_terminal_scalar()
+    check_quartic_bordered_terminal_scalar()
