@@ -4395,6 +4395,30 @@ def check_quartic_double_pencil_last_lower_rank():
     print("quartic double pencil last: zero lower first coefficient is non-Schur")
 
 
+def check_quartic_double_pencil_last():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 2, 2, 2)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (2, 1), (0, 4, 8, 5, 1)))
+    a, b, e, f, t = s.symbols("a b e f t")
+    A, B = U[:2, :2], V[:2, :2]
+    C, D = U[3:5, 2:4], V[3:5, 2:4]
+    nilpotent = {
+        **dict(zip(A, s.diag(1, 0))), **dict(zip(B, s.diag(0, 1))),
+        **dict(zip(C, [0, t, 0, 0])), **dict(zip(D, s.eye(2))),
+    }
+    singular_second = {
+        **dict(zip(A, [a, 0, b, 0])), **dict(zip(B, [0, e, 0, f])),
+        **dict(zip(C, s.diag(1, 0))), **dict(zip(D, s.diag(0, 1))),
+    }
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=-1)
+    assert bound == 10
+    equations = s.Matrix(rows)
+    assert DomainMatrix.from_Matrix(equations.xreplace(nilpotent)).rank() == 9
+    singular_equations = equations.xreplace(singular_second)
+    for boundary in ({e: 0}, {U[2, 3]: -V[2, 2]*a/b}):
+        assert DomainMatrix.from_Matrix(singular_equations.xreplace(boundary)).rank() == 8
+    print("quartic double pencil last: three fixed branches are non-Schur")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4473,3 +4497,4 @@ if __name__ == "__main__":
     check_quartic_double_pencil_minimal_third()
     check_quartic_double_pencil_fourth_two()
     check_quartic_double_pencil_last_lower_rank()
+    check_quartic_double_pencil_last()
