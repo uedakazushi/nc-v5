@@ -6547,3 +6547,48 @@ $\det M\ne0$ なら $q=(N_u)_{23}$、$U_i,V_i$ を $N_u,N_v$ の
 上限階数式の Gröbner 簡約、逆代入と行列式は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[四次階数層 $(1,7,8,2)$ の排除]
+\label{prop:cross-vw-u-w-square-quartic-rank-two-quotient-companion}
+前命題の重み配置と正規化 $(2)$ で、階数層 $(1,7,8,2)$ に
+第二方向の剛性を持つ非零行列式点はない。
+\end{proposition}
+\begin{proof}
+前命題により残る端点は、$A$ が階数二で $B$ が階数一以下の場合と、
+両端点が階数一の場合である。共通核直線を第三列に取り、
+前命題の標準形を使う。共通核直線から $N_w$ の像への
+$N_u,N_v$ の列を $(p,q)^\mathsf{t},(r,z)^\mathsf{t}$ とする。
+第二行列式は $-wL(pu+rv)\det K$ であり、
+$L=u+\ell v$ または $L=v$ である。
+
+$A=(I_2\mid 0)$ とし、$M$ を $B$ の最初の二列とする。
+$\det M=0$ である。$p\ne0$ なら $(p,q)=(1,0)$ とでき、
+$p=0$ なら $r\ne0$ で $(r,z)=(1,0)$ とできる。
+これは $N_w$ の像上で行 $e_1$ を固定する変換と、共通核直線の
+基底の拡大でできる。前命題の $U_i,V_i$ の記号を使う。
+
+$L=u+\ell v$ なら、$p=0,r=1,z=0$ は上限階数式に反する。
+$p=1,q=0$ では $r=\ell$ が従う。$r\ne0$ なら
+$z=0,V_2=U_2M$ が必要で、この代入と $\det M=0$ で
+全上限階数式を満たす。$r=0$ なら $\ell=0$ であり、
+$z=0$ では $M$ の階数一以下、$z\ne0$ では
+$\operatorname{rank}\binom{V_1}{M}\le1$ で全上限階数式を満たす。
+$L=v$ で $p=1,q=0$ なら $z=0,V_2=U_2M$ が従い、
+$p=0,r=1,z=0$ なら $\operatorname{rank}\binom{V_2}{M}\le1$ が従う。
+これらの代入も十分である。
+いずれも階数一以下の行列を列と行の積で表示し、
+$M$ に対応する列成分を変えて $\operatorname{tr}M$ を動かせる。
+これで $\det(uI_2+vM)$ の $uv$ の係数が動く。
+
+両端点が階数一なら前命題の標準形では $\det K=uv$ である。
+上限階数式は、$N_v$ の第一・第二行の第一成分を $s,t$ として
+$r t-z s=0$ および、$L=u+\ell v$ のときの $r=\ell p$ に帰着する。
+$L=v$ で $r\ne0$ なら $p$ は自由である。
+$r=0,p\ne0$ なら $\left(\begin{smallmatrix}r&z\\s&t\end{smallmatrix}\right)$
+を列と行の積で表示し、両因子を変えて $r$ を動かせる。
+$L=u+\ell v$ では $p\ne0$ なので、同じ表示で $r$ を動かし
+$\ell=r/p$ とする。行列式の射影類はこの変形で動く。
+
+各変形で接合階数下限は開条件である。局所化と逆代入は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}

@@ -3431,6 +3431,64 @@ def check_quartic_rank_two_quotient_rows():
     print("quartic rank-two quotient: independent terminal rows and the second full-rank branch excluded")
 
 
+def check_quartic_rank_two_quotient_companion():
+    x, y = (0, 0, 0, 1, 1), (1, 1, 1, 1, 2)
+    ranks = (1, 7, 8, 2)
+    _, _, (U, V, _), W, _, equations = chart((x, y, (2,), ranks))
+    A, B = U[2:4, :3], V[2:4, :3]
+    p, q, r, z = U[0, 2], U[1, 2], V[0, 2], V[1, 2]
+    ell = s.Symbol("ell")
+    keys = (*U[4, 3:5], *V[4, 3:5])
+    first_full = {**dict(zip(A, (1, 0, 0, 0, 1, 0))), **dict.fromkeys(B[:, 2], 0)}
+    both_small = dict(zip((*A, *B), (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0)))
+    M = B[:, :2]
+    top, lower = V[0, :2], V[1, :2]
+    aligned = dict(zip(lower, U[1, :2]*M))
+
+    def check(base, relations=(), extra=None):
+        extra = extra or {}
+        sub = {**{key: s.sympify(value).xreplace(extra) for key, value in base.items()}, **extra}
+        polys = [s.expand(eq.xreplace(sub)) for eq in equations]
+        variables = sorted(set().union(*(f.free_symbols for f in [*polys, *relations])), key=str)
+        if relations:
+            basis = s.groebner(relations, *variables, order="grevlex")
+            assert all(basis.reduce(f)[1] == 0 for f in polys)
+        else:
+            assert not any(polys)
+
+    def minors_with(row):
+        return [M.det(), row.col_join(M[0, :]).det(), row.col_join(M[1, :]).det()]
+
+    for tail in ((1, 0, ell, 0), (0, 0, 1, 0)):
+        base = {**first_full, **dict(zip(keys, tail))}
+        common = [*equations, M.det()]
+        p_one = {**base, p: 1, q: 0}
+        r_one = {**base, p: 0, r: 1, z: 0}
+        if tail[0]:
+            assert_localized_implications(common, r_one, 1, [1])
+            assert_localized_implications(common, p_one, 1, [r-ell])
+            assert_localized_implications(common, p_one, r, [z, *(key-value for key, value in aligned.items())])
+            check(p_one, [M.det()], {r: ell, z: 0, **aligned})
+            at_zero = {**p_one, keys[2]: 0, r: 0}
+            assert_localized_implications(common, at_zero, z, minors_with(top))
+            check(at_zero, minors_with(top))
+            check(at_zero, [M.det()], {z: 0})
+        else:
+            assert_localized_implications(common, p_one, 1, [z, *(key-value for key, value in aligned.items())])
+            check(p_one, [M.det()], {z: 0, **aligned})
+            assert_localized_implications(common, r_one, 1, minors_with(lower))
+            check(r_one, minors_with(lower))
+
+        base = {**both_small, **dict(zip(keys, tail))}
+        condition = r*V[1, 0]-z*V[0, 0]
+        assert_localized_implications(equations, base, 1, [condition]+([r-ell*p] if tail[0] else []))
+        if tail[0]:
+            check(base, [p*ell*V[1, 0]-z*V[0, 0]], {r: ell*p})
+        else:
+            check(base, [condition])
+    print("quartic companion: all remaining endpoint ranks excluded by moving determinants")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3489,3 +3547,4 @@ if __name__ == "__main__":
     check_last_cubic_rank_two_rank_eight()
     check_last_cubic_final_stratum()
     check_quartic_rank_two_quotient_rows()
+    check_quartic_rank_two_quotient_companion()

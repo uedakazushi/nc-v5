@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.319。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.320。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.320 の命題 `prop:cross-vw-u-w-square-quartic-rank-two-quotient-companion` は成分検算で確認する。第一端点が階数二の各枝と両端点が階数一の場合について、局所化と上限階数式への逆代入を確認する。
 
 v0.319 の命題 `prop:cross-vw-u-w-square-quartic-rank-two-quotient` は成分検算で確認する。四次二層の独立末端形と共通核条件を Gröbner 簡約し、行列式の分解を検査する。
 
