@@ -28,7 +28,9 @@ from check_cross_nodal_weight_two import (
     OTHER, PROFILES, SOURCE, TARGET, compressed_ideal, prepare_case,
 )
 from check_cross_vw_u_square_w_ideals import block_minors
-from check_cross_vw_u_w_square_rank_strata import graded_endomorphism_equations
+from check_cross_vw_u_w_square_rank_strata import (
+    graded_endomorphism_equations, remove_constant_pivots,
+)
 
 
 def connected_zero_weight_charts(source, target, arrow, *, minimum_rank):
@@ -135,8 +137,28 @@ def compressed_derivative_obstruction(case, profile, substitutions, ideal):
     return None
 
 
+def sharpen_local_incidence(blocks, profile, substitutions, base):
+    """Adjoin small rank minors after taking constant pivots in the open chart."""
+    ring, reduce = normal_forms(base)
+    reduce = lru_cache(maxsize=8192)(reduce)
+    equations = set()
+    for block, rank in zip(blocks.values(), profile):
+        entries = {
+            cell: value.as_expr() for cell, entry in block.items()
+            if (value := reduce(ring.from_expr(entry.subs(substitutions))))
+        }
+        entries, rank = remove_constant_pivots(entries, rank, ring)
+        rows = len({i for i, _ in entries})
+        cols = len({j for _, j in entries})
+        if rank <= 3 and comb(rows, rank+1)*comb(cols, rank+1) <= 400:
+            equations.update(minor.monic().as_expr()
+                             for minor in block_minors(entries, rank+1, ring, reduce))
+    return groebner([*base, *equations], base.gens) if equations else base
+
+
 def pencil_open_possible(case, layout, weights, profile, substitutions, *, degree, max_terms=2, base=None,
-                        compressed_derivatives=False, schur_max_rank=6, schur_weight=1):
+                        compressed_derivatives=False, schur_max_rank=6, schur_weight=1,
+                        local_incidence=False):
     if base is None:
         base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=max_terms)
 
@@ -159,6 +181,14 @@ def pencil_open_possible(case, layout, weights, profile, substitutions, *, degre
             case, profile, substitutions, localized,
         ) is not None:
             continue
+        if local_incidence:
+            stronger = sharpen_local_incidence(case[0], profile, substitutions, localized)
+            if stronger.contains(s.Integer(1)) or projected_obstruction(
+                case, profile, substitutions, stronger,
+            ) is not None or compressed_derivative_obstruction(
+                case, profile, substitutions, stronger,
+            ) is not None:
+                continue
         if schur_obstruction(
             layout, weights, substitutions, localized, max_rank=schur_max_rank, weight=schur_weight,
         ) is None:
@@ -237,6 +267,12 @@ def complete_compressed_ideal(compressed, base):
 SPLIT_QUARTIC_RANK_CHART = (
     ((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (1, 6, 7, 3, 1), (1, 2),
 )
+
+
+SPLIT_QUARTIC_LOCAL_INCIDENCE_CHARTS = {
+    (((0, 1, 2, 2, 3), (1, 2, 2, 3, 4)), (1, 3, 5, 5, 3, 1), (1, 2, 1)),
+    (((0, 1, 1, 2, 3), (1, 1, 2, 3, 4)), (1, 3, 4, 5, 4, 1), (2, 1, 1)),
+}
 
 
 SPLIT_QUARTIC_SCHUR_CHART = (
@@ -560,6 +596,16 @@ def check(*, degrees=None, model_names=None, localized=False):
                     schur_weight=0 if zero_weight_schur else 1,
                 ):
                     continue
+            if degree == 4 and name == "split quadratic" and (
+                layout, profile, ranks
+            ) in SPLIT_QUARTIC_LOCAL_INCIDENCE_CHARTS:
+                base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
+                opened = square_schur_open(layout, weights, substitutions, base)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=4, base=opened,
+                    compressed_derivatives=True, local_incidence=True,
+                ):
+                    continue
             if degree == 4 and name != "split quadratic" and (
                 layout, profile, ranks
             ) == FIRST_QUARTIC_SCHUR_CHART:
@@ -696,7 +742,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (10, 18, 21), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (7, 17, 25), 4: (10, 18, 22), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (7, 17, 25), 4: (8, 16, 20), 5: (0, 0, 0)},
 }
 
 
