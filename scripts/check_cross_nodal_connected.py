@@ -276,6 +276,61 @@ def verify_three_root_parameter_symmetry():
     )
 
 
+def last_three_root_cubic_forms(layout, ranks):
+    source, target = layout
+    a, off_a, off_b, b = s.symbols("n2_0 n2_1 n2_5 n2_6")
+    representatives = tuple(pencil_interval_charts(layout, ranks, (1, -1), zero=1))
+    assert len(representatives) == 2
+    for substitutions, eta in zip(representatives, s.symbols("n2_18 n2_23")):
+        arrows = tuple(s.Matrix(5, 5, lambda i, j: (
+            s.Symbol(f"n{arrow}_{5*i+j}").subs(substitutions)
+            if target[i]-source[j] == int(arrow != 1) else 0
+        )) for arrow in range(3))
+        u, v, w = arrows
+        evaluated = u-w
+        assert evaluated[:2, :2] == s.eye(2) and evaluated[2:, :2] == s.zeros(3, 2)
+        assert evaluated[:2, 2:] == s.zeros(2, 3)
+        assert v[:2, :] == s.zeros(2, 5) and v[:, :2] == s.zeros(5, 2)
+        assert w[:2, :2] == s.Matrix([[a, off_a], [off_b, b]])
+        for arrow, scalar in ((u, eta+1), (w, eta)):
+            value = s.expand((v+arrow).det(method="domain-ge"))
+            product = s.expand(arrow[:2, :2].det()*scalar)
+            assert value in (product, -product)
+
+        diagonal = {off_a: 0, off_b: 0}
+        jordan = {off_a: 1, off_b: 0}
+        for fixed in (
+            {**diagonal, a: -1, b: 0},
+            {**diagonal, a: -1, eta: 0},
+            {**diagonal, a: 0, eta: -1},
+            {**jordan, a: -1, b: -1, eta: 0},
+            {**jordan, a: 0, b: 0, eta: -1},
+        ):
+            yield {
+                symbol: s.sympify(value).subs(fixed, simultaneous=True)
+                for symbol, value in substitutions.items()
+            } | fixed
+
+
+def last_three_root_cubic_possible(case, layout, profile, ranks, weights):
+    verify_three_root_parameter_symmetry()
+    args = case, layout, profile, ranks
+    options = dict(degree=3, zero=1, higher_ranks=True, schur_weights=weights)
+    if pencil_interval_possible(*args, **options, points=((0, 1),)):
+        return True
+    if pencil_interval_possible(
+        *args, **options, points=((1, 0),), zero_points=((0, 1),), open_parameter=True, factor_depth=4,
+    ):
+        return True
+    return any(
+        interval_incidence_possible(
+            case, profile, substitutions, higher_ranks=True, open_parameter=True,
+            schur_data=(layout, weights), factor_depth=4, early_factor_depth=4,
+        )
+        for substitutions in last_three_root_cubic_forms(layout, ranks)
+    )
+
+
 def last_double_quartic_interval_possible(case, layout, profile, ranks):
     zero = 1
     point, *other_points = PENCIL_EVALUATION_POINTS[:5]
@@ -542,6 +597,11 @@ DOUBLE_ROOT_LAST_CUBIC_CHARTS = {
 
 THREE_ROOTS_CUBIC_FACTORED_CHART = (
     ((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 6, 8, 3), (2, 1),
+)
+
+
+LAST_THREE_ROOT_CUBIC_CHART = (
+    ((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 6, 8, 3), (1, 1),
 )
 
 
@@ -1025,6 +1085,9 @@ def check(*, degrees=None, model_names=None, localized=False):
                     points=((1, 0), (0, 1), (1, -1)),
                 ):
                     continue
+            if name == "three roots" and degree == 3 and chart == LAST_THREE_ROOT_CUBIC_CHART:
+                if not last_three_root_cubic_possible(case, layout, profile, ranks, weights):
+                    continue
             if chart in first_interval_charts.get((name, degree), ()):
                 if not pencil_interval_possible(
                     case, layout, profile, ranks, degree=degree, zero=weights.index(0), higher_ranks=True,
@@ -1309,7 +1372,7 @@ def check_empty_minor():
 
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (1, 1, 1), 4: (0, 0, 0), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
     "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
 }
 

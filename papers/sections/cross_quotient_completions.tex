@@ -13953,6 +13953,69 @@ $\lambda\notin\{0,1\}$ よりこれは他の三点と異なり、$H_3$ は恒等
 これで表示の一チャートに絞られる。
 \end{proof}
 
+\begin{proposition}\label{prop:cross-nodal-three-root-cubic-empty}
+節点値非零の三根族で第二行列式の重みが三である場合は空である。
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:cross-nodal-three-root-cubic-inversion} の最後のチャートを取る。
+$(u,w)=(0,1)$ の二区間正規形は、全圧縮接合条件と
+自己準同型・微分の必要階数で排除できる。
+この消滅を加えた $(1,0)$ の二区間正規形も、
+$\lambda(\lambda-1)$ を可逆化し因子分岐を行うと排除できる。
+従って $H_3(0,1)=H_3(1,0)=0$ である。
+
+次に $(u,w)=(1,-1)$ が可逆と仮定する。
+零重み矢を $N_v$、評価した重み一の矢を $B=N_u-N_w$ とする。
+二区間正規形とも、上端の二次元入側・出側に制限した $B$ は
+単位行列であり、このブロックとその補空間を結ぶ成分は零である。
+$N_v$ はこの二次元ブロックの行・列で零である。
+従ってこの二次元部分に同じ基底変換を施しても $N_v$ と $B$ は固定され、
+$N_w$ の上端 $2\times2$ ブロック $A$ を任意に相似変換できる。
+区間正規形ごとに所定の $N_w$ の成分を $\eta$ とすると、
+両軸の評価行列式は符号を除いて
+$\det A\cdot\eta$ と $\det(I_2+A)\cdot(1+\eta)$ である。
+よって対角形の固有値の順序を交換してよいことを用いると、
+両軸の消滅を満たす形は以下の五通りに含まれる。
+\[
+\begin{array}{c|c}
+ A & \eta \\\hline
+ \operatorname{diag}(-1,0) & \text{任意}\\
+ \operatorname{diag}(-1,b) & 0\\
+ \operatorname{diag}(0,b) & -1\\
+ \begin{pmatrix}-1&1\\0&-1\end{pmatrix} & 0\\
+ \begin{pmatrix}0&1\\0&0\end{pmatrix} & -1
+\end{array}
+\]
+二区間正規形でこれら十場合を調べる。
+$\lambda(\lambda-1)$ を可逆化した圧縮接合条件を用い、
+因子分岐と必要階数検査でいずれも排除できる。
+従って $H_3(1,-1)=0$ であり、
+命題~\ref{prop:cross-nodal-three-root-cubic-inversion} の反転により
+$H_3(\lambda,-1)=0$ も成り立つ。
+四点は相異なるから三次斉次式 $H_3$ は恒等的に零となる。
+\end{proof}
+
+\begin{corollary}\label{cor:cross-nodal-nonzero-value-nonsingular-empty}
+節点値非零の三型・族
+\[
+(w^2,-w^2(w-u)),\qquad
+(w^2,-w(w-u)(w-\lambda u))\quad(\lambda\notin\{0,1\}),\qquad
+(w(w-v),-w^3)
+\]
+には、非零第二行列式を持つ剛性 Schur 補完が存在しない。
+\end{corollary}
+
+\begin{proof}
+二重根型と分裂二次型は系~\ref{cor:cross-nodal-double-nonsingular-empty} と
+\ref{cor:cross-nodal-split-nonsingular-empty} による。
+三根族では、命題~\ref{prop:cross-nodal-value-torus-cover} の重み二から五を順に
+命題~\ref{prop:cross-nodal-connected-weight-two-empty}、
+\ref{prop:cross-nodal-three-root-cubic-empty}、
+系~\ref{cor:cross-nodal-three-root-quartic-empty}、
+命題~\ref{prop:cross-nodal-higher-pencil-evaluations} が排除する。
+\end{proof}
+
 \subsection{節点値が零で二つの異なる根を持つ非分裂型}
 \label{subsec:cross-coupled-distinct-roots}
 
