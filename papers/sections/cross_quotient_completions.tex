@@ -15064,3 +15064,71 @@ $BP(V_0)\subseteq L$、$BP(H)\subseteq H$ である。
 $\operatorname{rank}(BP)=2$ から $BP(H)=H$ であるため $K\subseteq V_0$ となる。
 従って $B^2(K)\subseteq L$ であり，やはり剛性に反する。
 \end{proof}
+
+\begin{proposition}[零固有値部分 $(3,1)$ の交換子像の中段成分]
+\label{prop:cross-product-distinct-roots-three-two-middle}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ とし，
+$B$ の零固有値部分の Jordan 型を $(3,1)$ とする。
+三次鎖を $Be_3=e_2$、$Be_2=e_1$ とし，非零固有値を $\lambda$ とする。
+交換子像の $e_2$ 成分が非零なら，
+$s\lambda=1$ かつ $Pe_1=0$、$Pe_2=e_1$ である。
+特に正則束では，交換子像は $\langle e_1,h\rangle$ に含まれ，
+その二つの成分がともに非零である。ただし $Bh=\lambda h$ とする。
+\end{proposition}
+\begin{proof}
+零側の一次鎖を $z$ とする。$C=[P,B]$、$L=\operatorname{im}C$、
+$K=\ker(BP)$、$D=B(I-sB)$、$g(X)=(1-tX)(1-(t+1)X)$ と置く。
+$P$ は $\operatorname{im}B=\langle e_1,e_2,h\rangle$ を保ち，
+接合条件は $g(P)Px-Dx\in L$ ($x\in K$) である。
+$B$ と可換な三次鎖の基底変換で $L=\langle e_2+\alpha h\rangle$ とできる。
+$C=(e_2+\alpha h)f$ と書くと，
+零一般化固有空間への射影と，そこに制限した $B$ を用いた巡回跡から
+$f(e_1)=f(e_2)=0$ である。非零固有空間への射影からは $\alpha f(h)=0$ となる。
+従って $C e_1=C e_2=0$ であり，
+$Pe_1=p e_1$、$Pe_2=r e_1+p e_2$ と書ける。
+また $C|_{\ker B}$ は非零なので，$BPz=k(e_2+\alpha h)$ で $k\ne0$ である。
+
+$Pe_3$ の $e_3$ 成分を $q$ と置く。
+$C e_3=Pe_2-BPe_3\in L$ より
+\[
+ BPe_3=r e_1+q e_2+(q-p)\alpha h .
+\]
+さらに $C h=(\lambda I-B)Ph$ と $\alpha f(h)=0$ により
+\[
+ Ph=c(\lambda^{-1}e_1+e_2)+d h,\qquad
+ BPh=c e_1+\lambda d h,\qquad c\alpha=0 .
+\]
+これらと $BPe_2=p e_1$ を用いる。
+
+$\alpha\ne0$ なら $c=0$ である。
+$d\ne0$ と仮定すると $BPz$ と $BPh$ が
+$\langle e_2,h\rangle$ を張るので，積の階数二から $p=r=0$ となる。
+すると $e_2\in K$、$Pe_2=0$ であり，$D e_2=e_1$ は $L$ に属さないので矛盾する。
+よって $d=0$ である。$p\ne0$ なら $BPe_2,BPz,BPe_3$ の三本は独立である。
+実際，最後の列から $(q/k)BPz$ を引いたものの $h$ 成分は $-p\alpha$ であり，
+$e_2$ 成分は零である。従って $p=0$ である。
+$e_2\in K$ の接合条件から $r=1$ となり，
+$h\in\ker P$ の接合条件から $\lambda(1-s\lambda)h\in L$，
+従って $s\lambda=1$ を得る。
+
+$\alpha=0$ のときも $d\ne0$ なら $BPz,BPh$ により $p=r=0$ となり，
+$e_2$ の接合条件に反する。よって $d=0$ である。
+この場合 $P$ の像は零一般化固有空間に入る。
+実際，$C$ の零側から非零側への成分が零であり，
+$B|_{V_0}-\lambda I$ が可逆なので，$P$ の同じ成分も零である。
+もし $c=0$ なら $Ph=0$ であり，$H=\langle h\rangle$ への固有射影が
+$P,B$ と可換となって Schur 性に反する。
+$x=e_2-(p/c)h$ は $K$ に属し，$Px=(r-p/\lambda)e_1$ である。
+$e_1$ と $x$ の接合を $e_1$ 成分で評価すると
+\[
+ p g(p)=0,\qquad (r-p/\lambda)g(p)=1
+\]
+となる。従って $p=0$、$r=1$ を得る。
+$e_3-(q/k)z-(1/c)h\in K$ での接合を $h$ 成分で評価すると，
+$g(P)P$ は $h$ 成分を持たず $L\subset V_0$ なので，$s\lambda=1$ となる。
+
+正則束では $s=0$ に正規化できるため，中段成分は消える。
+系~\ref{cor:cross-product-distinct-roots-three-two-zero-triple} により
+$L=\langle e_1\rangle$ と $L=H$ はともに排除されるので，最後の主張を得る。
+\end{proof}
