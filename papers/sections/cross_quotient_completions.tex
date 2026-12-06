@@ -12735,3 +12735,67 @@ $[S,P]|_L=0$ である。従って $BP|_L=0$ となる。
 支持される。$BP$ の階数二により第二行は非零なので，
 再び $K\subset\ker B^2$ を得て矛盾する。
 \end{proof}
+
+\begin{proposition}[Jordan 型 $(3,1,1)$ の積階数一における交換子の制約]
+\label{prop:cross-coupled-distinct-roots-three-one}
+命題~\ref{prop:cross-coupled-distinct-roots} の非零行列式枝で
+$B$ の型が $(3,1,1)$、$\operatorname{rank}(BP)=1$ とする。
+$[P,B]$ が階数一なら $B^2P=0$ かつ $\operatorname{rank}P=4$ である。
+\end{proposition}
+\begin{proof}
+系~\ref{cor:cross-coupled-distinct-roots-three-square} と同じ基底と記号
+$C=ab^{\mathsf t}$、$F=\langle e_4,e_5\rangle$、$K=\ker(BP)$ を用いる。
+同じ巡回跡条件から $a_3=0$ なので $P_{31}=P_{32}=0$ である。
+また純粋な $a_0$ 方向の剛性から $B^2|_K\ne0$ である。
+$a_2b_F^{\mathsf t}=0$ なら $P_{3,F}=0$ なので，
+$B^2|_K\ne0$ を保つには $P_{33}=0$ が必要である。
+この場合は $B^2P=0$ となる。さらに $a$ は $e_1$ に比例しない。
+比例すれば $B^2$ の像が $C$ の像に含まれ，純粋な $a_0$ 方向の
+接合微分が零となるからである。
+$a_F\ne0$ なら $F$ の自己準同型と $F$ から $\langle e_1\rangle$ への写像を
+巡回跡条件に使って $b_F=0$ と $b_1=0$ を得る。
+$a_F=0$ なら $a_2\ne0$ なので $a_2b_F^{\mathsf t}=0$ と $b^{\mathsf t}Ba=0$ から
+同じ結論を得る。従って $E=\ker B$ を $C$ が消し，$P$ は $E$ を保つ。
+$e_3^{\mathsf t}$ は $P,B$ の両方の像を消すので，$P|_E$ に非零の核ベクトル $z$ があれば
+$ze_3^{\mathsf t}$ が非 scalar な共通自己準同型となる。従って $P|_E$ は可逆である。
+$H=\ker B^2$ への $P$ の像は $H$ に含まれる。$H/E$ 上の $P$ の scalar が零なら
+$BP$ は $H$ を消し，$\operatorname{rank}(BP)=1$ から $K=H$ となる。
+これは $B^2|_K\ne0$ に反するので，$P|_H$ は可逆であり $\operatorname{rank}P=4$ となる。
+
+逆に $a_2b_F^{\mathsf t}\ne0$ と仮定する。同系の巡回跡条件と共役により，
+$C$ の支持を第二行だけにでき，$C$ の第一・第二列は零である。
+$L=\operatorname{im}B$ への制限も同系と同様で，
+$BP|_L=0$ かつ $P$ の第二行は第三列にだけ支持される。
+一方 $P_{3,F}\ne0$ なので，$BP$ の階数一により第二行は零である。
+従って $P|_L=0$ となる。実際，$P$ の第一行第二列も
+$C_{13}=P_{12}-P_{23}=0$ によって零である。
+最小多項式の制約から $\operatorname{rank}P\ge3$ なので
+$W=\operatorname{im}P$ は三次元である。
+
+$W$ の第二成分は零であるから $W\cap L$ は $\langle e_1\rangle$ に含まれる。
+もし $e_1\in W$ なら $W+L$ は四次元であり，
+その非零消滅汎関数 $\ell$ に対して $e_1\ell$ は $P,B$ の両方と可換する。
+実際，$e_1$ は両方の核に入り，$\ell$ は両方の像を消す。
+これは Schur 性に反するので $V=L\oplus W$ である。
+$P$ は $L$ 上零、$W$ 上可逆であり，
+$K=L\oplus(K\cap W)$ かつ $\dim(K\cap W)=2$ である。
+
+$T=PQ(Q-P)$ と置く。圧縮接合写像 $\delta$ は
+$K$ 上の $T-B^2Q$ を $C$ の像で割ったものである。
+$\operatorname{im}C=\langle e_2\rangle$ であり，$T$ の像は $W$ に入る。
+従って $V/\operatorname{im}C=W\oplus\langle[e_1]\rangle$ における
+$\delta$ の $[e_1]$ 成分は $-B^2|_K$ により非零である。
+接合階数式から $\operatorname{rank}\delta=1$ なので，
+$\ker\delta=K\cap\ker B^2$ である。
+$B^2$ は $L$ を消すため，この核は $L$ と $W$ 内の直線の直和である。
+その直線上の非零 $x$ について $Tx=0$ であり，
+$P|_W$ が可逆なので $Q(Q-P)x=0$ となる。
+
+$Q(Q-P)$ は $P$ の高々二次の非零多項式であるから，
+$x$ の $P$ による巡回部分空間は高々二次元である。
+純粋な三つの $b$ 方向の評価 $P^3,P^2Q,PQ^2$ はいずれも $L$ を消し，
+$x$ ではその巡回部分空間に値を取る。
+従って三方向の非自明な線型結合が $\ker\delta$ 上で零になり，
+第一方向の接合微分に余分な核を与える。
+この方向は $a_0=1$ の元の class と独立なので剛性に反する。
+\end{proof}
