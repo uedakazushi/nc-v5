@@ -12919,6 +12919,36 @@ Schur 条件も合わせると隣接組についてこの階数は $\max(1,m_i)$
 \nolinkurl{scripts/check_cross_nodal_connected.py} の重み二指定が残余を照合する。
 \end{proof}
 
+\begin{proposition}[訂正後の接続被覆]
+\label{prop:cross-nodal-corrected-connected}
+節点値非零型の必要条件を満たす残余は次の表で上から抑えられる。
+各欄は配置数，階数プロファイル数，零重み係数のブロック階数を指定した場合の数を表す。
+\[
+\begin{array}{c|ccc}
+ & \text{二重根型} & \text{三根族} & \text{分裂二次型}\\ \hline
+2&(2,2,3)&(2,2,3)&(3,4,7)\\
+3&(8,27,46)&(8,27,46)&(11,36,60)\\
+4&(12,32,36)&(12,32,36)&(14,40,51)\\
+5&(0,0,0)&(0,0,0)&(5,6,6)
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:cross-nodal-corrected-census} の訂正後の初期被覆を用いる。
+各配置で命題~\ref{prop:cross-nodal-connected-blocks} の隣接ブロック条件と
+非零行列式が強制する階数下限を課し，残るブロックを階数ごとの標準形に正規化する。
+圧縮した接合の四項以下の上側小行列式を用い，行列式の係数，接合階数の下限，
+三つの射影微分の階数下限，次数一の自己準同型の必要条件を検査する。
+重み二には命題~\ref{prop:cross-nodal-corrected-census} の個別検査も用いる。
+重み三では最初の二型・族に対する短い配置の一プロファイルと
+もう一方の配置の四プロファイルを
+\nolinkurl{scripts/check_cross_nodal_weight_three_localized.py} で個別に再検証した。
+後者で他に残るプロファイルはなく，短い配置に追加で現れたプロファイルは保持する。
+この集計では，訂正前の候補表を重み三・四の入力に使わない。
+\nolinkurl{scripts/check_cross_nodal_connected.py} によって
+以上の必要条件の有理数上の検査と表の再現を行う。
+\end{proof}
+
 \subsection{節点値が零で二つの異なる根を持つ非分裂型}
 \label{subsec:cross-coupled-distinct-roots}
 

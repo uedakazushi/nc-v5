@@ -12,6 +12,9 @@ from sympy.polys.rings import ring
 from check_coupled_cross_weight_supports import groebner
 from check_cross_nodal_torus import census, first_models, projected_coordinate_test
 from check_cross_nodal_weight_three import normalized_obstruction, zero_weight_charts
+from check_cross_nodal_weight_three_localized import (
+    FIRST_LOCALIZED_EXCLUSIONS, FIRST_PROFILE_EXCLUSIONS,
+)
 from check_cross_nodal_weight_three_schur import schur_obstruction
 from check_cross_nodal_weight_four import projected_obstruction
 from check_cross_nodal_weight_two import (
@@ -56,7 +59,7 @@ def localized_projected_possible(case, layout, weights, profile, substitutions, 
     return False
 
 
-def check(*, degrees=None, model_names=None):
+def check(*, degrees=None, model_names=None, localized=False):
     models = {name: (extension, weights) for name, extension, weights in first_models()}
     cases = {}
     remaining = {}
@@ -66,6 +69,11 @@ def check(*, degrees=None, model_names=None):
         layout = source, target
         if name != "split quadratic" and (source, target, degree, profile) in weight_two_exclusions:
             return
+        excluded_ranks = ()
+        if degree == 3 and name != "split quadratic":
+            if (layout, profile) in FIRST_PROFILE_EXCLUSIONS:
+                return
+            excluded_ranks = FIRST_LOCALIZED_EXCLUSIONS.get((layout, profile), ())
         key = name, layout
         extension, weights = models[name]
         if key not in cases:
@@ -75,14 +83,17 @@ def check(*, degrees=None, model_names=None):
         for ranks, substitutions in connected_zero_weight_charts(
             *layout, weights.index(0), minimum_rank=5-degree,
         ):
+            if ranks in excluded_ranks:
+                continue
             ideal, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=4)
             if projected_obstruction(case, profile, substitutions, ideal) is not None:
                 continue
             if schur_obstruction(layout, weights, substitutions, ideal) is not None:
                 continue
-            if degree == 2 and (
-                normalized_obstruction(case, profile, substitutions) is not None
-                or not localized_projected_possible(case, layout, weights, profile, substitutions, ideal)
+            if degree == 2 and normalized_obstruction(case, profile, substitutions) is not None:
+                continue
+            if (degree == 2 or localized) and not localized_projected_possible(
+                case, layout, weights, profile, substitutions, ideal,
             ):
                 continue
             ranks_left.append(ranks)
@@ -117,17 +128,28 @@ def check_empty_minor():
     assert projected(0, 0, 1)
 
 
+EXPECTED_COVER = {
+    "double root": {2: (2, 2, 3), 3: (8, 27, 46), 4: (12, 32, 36), 5: (0, 0, 0)},
+    "three roots": {2: (2, 2, 3), 3: (8, 27, 46), 4: (12, 32, 36), 5: (0, 0, 0)},
+    "split quadratic": {2: (3, 4, 7), 3: (11, 36, 60), 4: (14, 40, 51), 5: (5, 6, 6)},
+}
+
+
 if __name__ == "__main__":
     check_empty_minor()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--weight", choices=(2, 3, 4, 5), type=int, action="append")
-    parser.add_argument("--model", choices=tuple(name for name, _, _ in first_models()), action="append")
+    parser.add_argument("--model", choices=tuple(EXPECTED_COVER), action="append")
+    parser.add_argument("--localized", action="store_true",
+                        help="add determinant localization to the selected weights")
     args = parser.parse_args()
-    counts = check(degrees=args.weight, model_names=args.model)
-    if args.weight == [2]:
-        expected = {"double root": (2, 2, 3), "three roots": (2, 2, 3), "split quadratic": (3, 4, 7)}
-        for name in args.model or expected:
-            actual = tuple(counts[name, 2, label] for label in ("layouts", "profiles", "charts"))
-            assert actual == expected[name], (name, actual)
-    for (name, degree, label), value in sorted(counts.items()):
-        print(name, degree, label, value)
+    counts = check(degrees=args.weight, model_names=args.model, localized=args.localized)
+    labels = ("layouts", "profiles", "charts")
+    for name in args.model or EXPECTED_COVER:
+        for degree in args.weight or (2, 3, 4, 5):
+            actual = tuple(counts[name, degree, label] for label in labels)
+            expected = EXPECTED_COVER[name][degree]
+            assert all(value <= bound for value, bound in zip(actual, expected)), (name, degree, actual)
+            if not args.localized:
+                assert actual == expected, (name, degree, actual)
+            print(name, degree, actual)

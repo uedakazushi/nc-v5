@@ -9,7 +9,8 @@ from check_coupled_cross_incidence import normal_forms
 from check_coupled_cross_weight_supports import groebner
 from check_cross_nodal_torus import first_models
 from check_cross_nodal_weight_three import (
-    LONG, LONG_REMAINING, normalized_obstruction, split_normalized_cover, zero_weight_charts,
+    LONG, LONG_PROFILES, SHORT, SHORT_PROFILE, exclude_short,
+    normalized_obstruction, split_normalized_cover, zero_weight_charts,
 )
 from check_cross_nodal_weight_two import compressed_ideal, prepare_case
 from check_cross_vw_u_square_w_ideals import block_minors
@@ -35,16 +36,19 @@ def localized_rank_possible(case, profile, substitutions, *, max_terms=None):
     return False
 
 
+FIRST_PROFILE_EXCLUSIONS = {(SHORT, SHORT_PROFILE), *((LONG, profile) for profile in LONG_PROFILES)}
+
+
 def check_first_families():
-    remaining = {}
     for name, extension, weights in islice(first_models(), 2):
-        _, case = prepare_case(*LONG, extension, weights)
-        remaining[name] = tuple(
-            ranks for ranks, substitutions in zero_weight_charts(*LONG)
-            if normalized_obstruction(case, LONG_REMAINING, substitutions) is None
-            and localized_rank_possible(case, LONG_REMAINING, substitutions)
-        )
-    return remaining
+        _, short_case = prepare_case(*SHORT, extension, weights)
+        exclude_short(short_case)
+        _, long_case = prepare_case(*LONG, extension, weights)
+        for profile in LONG_PROFILES:
+            for ranks, substitutions in zero_weight_charts(*LONG):
+                assert normalized_obstruction(long_case, profile, substitutions) is not None or (
+                    not localized_rank_possible(long_case, profile, substitutions)
+                ), (name, profile, ranks)
 
 
 FIRST_LOCALIZED_EXCLUSIONS = {
@@ -99,7 +103,6 @@ def check_split_quadratic():
 
 
 if __name__ == "__main__":
-    assert check_first_families() == {"double root": (), "three roots": ()}
+    check_first_families()
     check_first_family_shorter_layouts()
-    check_split_quadratic()
-    print("Excluded the long layout in both first families and five split quadratic charts")
+    print("Revalidated the individual weight-three exclusions in both first families")
