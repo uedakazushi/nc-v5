@@ -7,7 +7,10 @@ import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
 from check_cross_vw_u_w_square_rank_strata import (
-    PARALLEL_TAIL_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE, MOVING_PENCIL_QUARTIC_PROFILE, NON_SCHUR_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
+    DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
+    MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
+    NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
+    arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
 
@@ -571,6 +574,87 @@ def check_parallel_tail_cubic():
     print("parallel cubic tails: four moving cases and three non-Schur cases verified")
 
 
+def check_double_rank_two_cubic():
+    profile = DOUBLE_RANK_TWO_CUBIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    X, Y = U[:2, 0], V[:2, 0]
+    P, Q = U[2:4, 1:3], V[2:4, 1:3]
+    A, B = U[4, 3:5], V[4, 3:5]
+    p, q, r, t = tuple(P)
+    e, f, g, j = tuple(Q)
+    k, h, inv, witness = s.symbols("k h inv witness")
+
+    def pair(keys, values):
+        return dict(zip(keys, values))
+
+    independent = pair([*X, *Y], [1, 0, 0, 1])
+    proportional = pair([*X, *Y], [1, 0, h, 0])
+    zero_x = pair([*X, *Y], [0, 0, 1, 0])
+    zero_a = pair([*A, *B], [0, 0, 1, 0])
+    nonzero_a = pair([*A, *B], [1, 0, k, 0])
+    v_sub = {e: k*p, f: k*q}
+    zero_b = pair([*A, *B], [1, 0, 0, 0])
+    assert W.todok() == {(0, 1): 1, (1, 2): 1, (2, 3): 1, (3, 4): 1}
+    normalized = {A.col_join(B).det()} | {
+        a*g for a in A for g in P.T*B.T-Q.T*A.T
+    }
+    assert set(map(s.expand, normalized)) <= equations | {-g for g in equations}
+
+    def imply(sub, invert, conclusions):
+        polys = [s.expand(g.xreplace(sub)) for g in equations] + [inv*invert-1]
+        for conclusion in conclusions:
+            extended = [*polys, witness*conclusion-1]
+            variables = sorted(set().union(*(s.sympify(g).free_symbols for g in extended)), key=str)
+            assert s.groebner(extended, *variables).exprs == [1], (sub, conclusion)
+
+    # First force e=k*p and f=k*q when A is normalized to (1,0).
+    imply(nonzero_a, 1, [e-k*p, f-k*q])
+    a_branch = {**nonzero_a, **v_sub}
+    for invert in (p, q):
+        imply({**independent, **a_branch}, invert, [k, g, j, P.det()])
+    imply({**proportional, **a_branch}, p*k, [h-k, g-k*r, p*(t-j)-q*(r-g)])
+    imply({**proportional, **zero_b, e: 0, f: 0}, p,
+          [(h-1)*g, p*(t-j)-q*(r-g)])
+    imply({**zero_x, **a_branch}, p, [k, g, p*(t-j)-q*r])
+    imply({**independent, **zero_a}, 1, [e, g, q])
+    imply({**independent, **zero_a, e: 0, g: 0, q: 0}, p, [t, f, j])
+    imply({**independent, **zero_a, e: 0, g: 0, q: 0, p: 0}, f, [r, t])
+    imply({**zero_x, **zero_a}, e, [p, q, r, e*(j-t)-f*g])
+    imply({**proportional, **zero_a}, p, [e-h*p, f-h*q, g-h*r, p*(t-j)-(1-h)*q*r])
+    imply({**proportional, **zero_a, p: 0}, e, [q])
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    required = tuple(required for required, _ in endomorphisms)
+    assert required == (4, 8, 9, 4)
+    for sub in (
+        {**pair([*X, *Y], [1, 0, 1, 0]), **zero_b, e: 0, f: 0, j: t-q*(r-g)/p},
+        {**zero_x, **zero_b, e: 0, f: 0, g: 0, j: t-q*r/p},
+        {**independent, **zero_a, q: 0, e: 0, g: 0, t: 0, f: 0, j: 0},
+        {**independent, **zero_a, **dict.fromkeys(P, 0), e: 0, g: 0},
+        {**zero_x, **zero_a, p: 0, q: 0, r: 0, j: t+f*g/e},
+        {**proportional, **zero_a, e: h*p, f: h*q, g: h*r, j: t-(1-h)*q*r/p},
+        {**proportional, **zero_a, p: 0, q: 0},
+    ):
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert any(actual < bound for actual, bound in zip(ranks, required)), (sub, ranks)
+
+    u, v, w, ell = s.symbols("u v w ell")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant-w**2*((u*A+v*B)*(u*P+v*Q)*(u*X+v*Y))[0]) == 0
+    for sub, expected in (
+        ({**independent, **zero_b, **dict.fromkeys(Q, 0), r: ell*p, t: ell*q},
+         u**2*w**2*(p*u+q*v)),
+        ({**pair([*X, *Y], [1, 0, k, 0]), **a_branch, g: k*r, j: t-(1-k)*q*r/p},
+         p*w**2*(u+k*v)**3),
+        ({**proportional, **zero_b, e: 0, f: 0, g: 0, j: t-q*r/p},
+         p*u**2*w**2*(u+h*v)),
+    ):
+        assert all(s.cancel(poly.xreplace(sub)) == 0 for poly in equations), sub
+        assert s.cancel(determinant.xreplace(sub)-expected) == 0
+    print("rank-two cubic chart: localized branch implications and rigidity exclusions verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -583,3 +667,4 @@ if __name__ == "__main__":
     check_moving_pencil_companion()
     check_moving_cubic()
     check_parallel_tail_cubic()
+    check_double_rank_two_cubic()
