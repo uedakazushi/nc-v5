@@ -57,6 +57,46 @@ FIRST_LOCALIZED_EXCLUSIONS = {
 }
 
 
+CUBIC_EVALUATION_CHART = (
+    ((0, 1, 2, 2, 3), (1, 2, 2, 3, 3)), (1, 7, 6, 3, 1), (1, 2, 1),
+)
+
+
+def additional_localized_exclusions(name):
+    """Rank charts excluded by the localized projected tests in v0.509."""
+    if name == "split quadratic":
+        middle = ((0, 1, 1, 2, 2), (1, 1, 2, 2, 3))
+        low = ((0, 0, 1, 2, 2), (0, 1, 2, 2, 3))
+        low_other = ((0, 0, 1, 1, 2), (0, 1, 1, 2, 3))
+        high = ((0, 1, 1, 2, 3), (1, 1, 2, 3, 3))
+        high_other = ((0, 1, 2, 2, 3), (1, 2, 2, 3, 3))
+        return {
+            (middle, (1, 3, 7, 5, 2)): ((1, 2), (2, 2)),
+            (middle, (2, 4, 6, 5, 1)): ((1, 2),),
+            (middle, (2, 4, 7, 4, 1)): ((2, 2),),
+            (low, (1, 5, 5, 4, 3, 0)): ((1, 1, 2),),
+            (low_other, (1, 3, 5, 5, 4, 0)): ((1, 2, 1),),
+            (low_other, (1, 4, 5, 5, 3, 0)): ((1, 2, 1),),
+            (high, (0, 2, 4, 6, 5, 1)): ((2, 1, 1),),
+            (high, (0, 2, 5, 5, 4, 2)): ((1, 1, 1),),
+            (high_other, (0, 3, 5, 6, 3, 1)): ((1, 2, 1),),
+            (high_other, (0, 3, 6, 5, 3, 1)): ((1, 2, 1),),
+        }
+    middle = ((0, 1, 1, 2, 2), (1, 1, 2, 2, 3))
+    high = ((0, 1, 2, 2, 3), (1, 2, 2, 3, 3))
+    return {
+        (((0, 1, 1, 1, 1), (1, 1, 1, 2, 2)), (0, 8, 8, 2)): ((3,),),
+        (((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (0, 7, 7, 4, 0)): ((1, 2),),
+        (SHORT, (0, 4, 9, 5, 0)): ((1, 2),),
+        (middle, (0, 3, 7, 6, 2)): ((1, 2), (2, 2)),
+        (middle, (0, 4, 6, 6, 2)): ((2, 1),),
+        (middle, (0, 4, 7, 5, 2)): ((1, 1), (1, 2)),
+        (middle, (0, 4, 7, 6, 1)): ((1, 2), (2, 2)),
+        (middle, (0, 4, 8, 5, 1)): ((1, 2), (2, 2)),
+        (high, (1, 6, 7, 3, 1)): ((1, 2, 1),),
+    }
+
+
 def check_first_family_shorter_layouts():
     for _, extension, weights in islice(first_models(), 2):
         for (layout, profile), exclusions in FIRST_LOCALIZED_EXCLUSIONS.items():

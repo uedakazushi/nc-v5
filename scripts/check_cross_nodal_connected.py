@@ -13,7 +13,8 @@ from check_coupled_cross_weight_supports import groebner
 from check_cross_nodal_torus import census, first_models, projected_coordinate_test
 from check_cross_nodal_weight_three import normalized_obstruction, zero_weight_charts
 from check_cross_nodal_weight_three_localized import (
-    FIRST_LOCALIZED_EXCLUSIONS, FIRST_PROFILE_EXCLUSIONS,
+    FIRST_LOCALIZED_EXCLUSIONS, FIRST_PROFILE_EXCLUSIONS, CUBIC_EVALUATION_CHART,
+    additional_localized_exclusions,
 )
 from check_cross_nodal_weight_three_schur import schur_obstruction
 from check_cross_nodal_weight_four import projected_obstruction
@@ -59,10 +60,42 @@ def localized_projected_possible(case, layout, weights, profile, substitutions, 
     return False
 
 
+def cubic_pencil_open_possible(case, layout, weights, profile, substitutions):
+    source, target = layout
+    zero = weights.index(0)
+    linear_arrows = tuple(arrow for arrow in range(3) if arrow != zero)
+    base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=2)
+
+    # A binary cubic vanishing at all four distinct points is zero.
+    for point in ((1, 0), (0, 1), (1, 1), (1, -1)):
+        values = {zero: 1, **dict(zip(linear_arrows, point))}
+        evaluated = s.Matrix(5, 5, lambda i, j: sum(
+            values[arrow]*s.Symbol(f"n{arrow}_{5*i+j}").subs(substitutions)
+            for arrow, weight in enumerate(weights) if target[i]-source[j] == weight
+        ))
+        determinant = evaluated.det(method="domain-ge")
+        if not base.reduce(determinant)[1]:
+            continue
+        factors = [factor for factor, _ in s.factor_list(determinant)[1]]
+        inverses = s.symbols(f"pencil_inverse:{len(factors)}")
+        localized = groebner(
+            [*base, *(1-z*factor for z, factor in zip(inverses, factors))],
+            [*inverses, *base.gens],
+        )
+        if localized.contains(s.Integer(1)):
+            continue
+        if projected_obstruction(case, profile, substitutions, localized) is None and (
+            schur_obstruction(layout, weights, substitutions, localized) is None
+        ):
+            return True
+    return False
+
+
 def check(*, degrees=None, model_names=None, localized=False):
     models = {name: (extension, weights) for name, extension, weights in first_models()}
     cases = {}
     remaining = {}
+    additional_exclusions = {name: additional_localized_exclusions(name) for name in models}
     weight_two_exclusions = {OTHER, *((SOURCE, TARGET, 2, profile) for profile in PROFILES)}
 
     def track(name, source, target, degree, profile):
@@ -70,10 +103,12 @@ def check(*, degrees=None, model_names=None, localized=False):
         if name != "split quadratic" and (source, target, degree, profile) in weight_two_exclusions:
             return
         excluded_ranks = ()
-        if degree == 3 and name != "split quadratic":
-            if (layout, profile) in FIRST_PROFILE_EXCLUSIONS:
-                return
-            excluded_ranks = FIRST_LOCALIZED_EXCLUSIONS.get((layout, profile), ())
+        if degree == 3:
+            excluded_ranks = additional_exclusions[name].get((layout, profile), ())
+            if name != "split quadratic":
+                if (layout, profile) in FIRST_PROFILE_EXCLUSIONS:
+                    return
+                excluded_ranks += FIRST_LOCALIZED_EXCLUSIONS.get((layout, profile), ())
         key = name, layout
         extension, weights = models[name]
         if key not in cases:
@@ -84,6 +119,10 @@ def check(*, degrees=None, model_names=None, localized=False):
             *layout, weights.index(0), minimum_rank=5-degree,
         ):
             if ranks in excluded_ranks:
+                continue
+            if degree == 3 and name != "split quadratic" and (
+                layout, profile, ranks
+            ) == CUBIC_EVALUATION_CHART:
                 continue
             ideal, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=4)
             if projected_obstruction(case, profile, substitutions, ideal) is not None:
@@ -116,6 +155,33 @@ def cover_counts(remaining):
     return counts
 
 
+def verify_localized_weight_three(model_names=None):
+    for name, extension, weights in first_models():
+        if model_names is not None and name not in model_names:
+            continue
+        cases = {}
+        verified = 0
+        for (layout, profile), ranks_to_check in additional_localized_exclusions(name).items():
+            if layout not in cases:
+                _, cases[layout] = prepare_case(*layout, extension, weights)
+            case = cases[layout]
+            charts = dict(connected_zero_weight_charts(*layout, weights.index(0), minimum_rank=2))
+            for ranks in ranks_to_check:
+                substitutions = charts[ranks]
+                ideal, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=4)
+                assert not localized_projected_possible(
+                    case, layout, weights, profile, substitutions, ideal,
+                ), (name, layout, profile, ranks)
+                verified += 1
+        if name != "split quadratic":
+            layout, profile, ranks = CUBIC_EVALUATION_CHART
+            _, case = prepare_case(*layout, extension, weights)
+            charts = dict(connected_zero_weight_charts(*layout, weights.index(0), minimum_rank=2))
+            assert not cubic_pencil_open_possible(case, layout, weights, profile, charts[ranks])
+            verified += 1
+        print(name, verified, "weight-three charts excluded", flush=True)
+
+
 def check_empty_minor():
     polynomial_ring, _ = ring("x", QQ)
 
@@ -129,9 +195,9 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (2, 2, 3), 3: (8, 27, 46), 4: (12, 32, 36), 5: (0, 0, 0)},
-    "three roots": {2: (2, 2, 3), 3: (8, 27, 46), 4: (12, 32, 36), 5: (0, 0, 0)},
-    "split quadratic": {2: (3, 4, 7), 3: (11, 36, 60), 4: (14, 40, 51), 5: (5, 6, 6)},
+    "double root": {2: (2, 2, 3), 3: (8, 22, 32), 4: (12, 32, 36), 5: (0, 0, 0)},
+    "three roots": {2: (2, 2, 3), 3: (8, 22, 32), 4: (12, 32, 36), 5: (0, 0, 0)},
+    "split quadratic": {2: (3, 4, 7), 3: (11, 33, 49), 4: (14, 40, 51), 5: (5, 6, 6)},
 }
 
 
@@ -142,7 +208,12 @@ if __name__ == "__main__":
     parser.add_argument("--model", choices=tuple(EXPECTED_COVER), action="append")
     parser.add_argument("--localized", action="store_true",
                         help="add determinant localization to the selected weights")
+    parser.add_argument("--verify-localized-three", action="store_true",
+                        help="verify the recorded weight-three localization exclusions")
     args = parser.parse_args()
+    if args.verify_localized_three:
+        verify_localized_weight_three(args.model)
+        raise SystemExit(0)
     counts = check(degrees=args.weight, model_names=args.model, localized=args.localized)
     labels = ("layouts", "profiles", "charts")
     for name in args.model or EXPECTED_COVER:
