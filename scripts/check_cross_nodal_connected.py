@@ -167,8 +167,36 @@ FIRST_QUARTIC_SCHUR_CHART = (
 )
 
 
+FIRST_QUARTIC_FULL_CHART = (
+    ((0, 1, 1, 2, 2), (1, 1, 2, 3, 3)), (0, 4, 6, 6, 2), (2, 1),
+)
+DOUBLE_ROOT_QUARTIC_FULL_CHART = (
+    ((0, 1, 1, 2, 3), (1, 1, 2, 3, 4)), (0, 3, 4, 5, 5, 1), (2, 1, 1),
+)
+
+
+def complete_compressed_ideal(compressed, base):
+    """Adjoin the full rank upper bounds one block at a time."""
+    for block, rank in compressed.values():
+        ring, reduce = normal_forms(base)
+        reduce = lru_cache(maxsize=8192)(reduce)
+        entries = {
+            key: value.as_expr() for key, entry in block.items()
+            if (value := reduce(ring.from_expr(entry)))
+        }
+        minors = {value.monic().as_expr() for value in block_minors(entries, rank+1, ring, reduce)}
+        if minors:
+            base = groebner([*base, *minors], base.gens)
+    return base
+
+
 SPLIT_QUARTIC_RANK_CHART = (
     ((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (1, 6, 7, 3, 1), (1, 2),
+)
+
+
+SPLIT_QUARTIC_SIX_TERM_CHART = (
+    ((0, 0, 1, 2, 2), (0, 1, 2, 3, 3)), (2, 4, 6, 3, 3, 0), (1, 1, 1),
 )
 
 
@@ -271,6 +299,11 @@ def check(*, degrees=None, model_names=None, localized=False):
     cases = {}
     remaining = {}
     additional_exclusions = {name: additional_localized_exclusions(name) for name in models}
+    full_quartic_charts = {
+        "double root": {FIRST_QUARTIC_FULL_CHART, DOUBLE_ROOT_QUARTIC_FULL_CHART},
+        "three roots": {FIRST_QUARTIC_FULL_CHART},
+        "split quadratic": set(),
+    }
     weight_two_exclusions = {OTHER, *((SOURCE, TARGET, 2, profile) for profile in PROFILES)}
 
     def track(name, source, target, degree, profile):
@@ -329,6 +362,13 @@ def check(*, degrees=None, model_names=None, localized=False):
                     case, layout, weights, profile, substitutions, degree=4, base=opened,
                 ):
                     continue
+            if degree == 4 and (layout, profile, ranks) in full_quartic_charts[name]:
+                full = complete_compressed_ideal(compressed, ideal)
+                opened = square_schur_open(layout, weights, substitutions, full)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=4, base=opened,
+                ):
+                    continue
             if degree == 4 and name == "split quadratic" and (
                 layout, profile, ranks
             ) == SPLIT_QUARTIC_RANK_CHART:
@@ -341,6 +381,15 @@ def check(*, degrees=None, model_names=None, localized=False):
                 layout, profile, ranks
             ) in SPLIT_QUARTIC_CHARTS:
                 opened = square_schur_open(layout, weights, substitutions, ideal)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=4, base=opened,
+                ):
+                    continue
+            if degree == 4 and name == "split quadratic" and (
+                layout, profile, ranks
+            ) == SPLIT_QUARTIC_SIX_TERM_CHART:
+                base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
+                opened = square_schur_open(layout, weights, substitutions, base)
                 if opened is None or not pencil_open_possible(
                     case, layout, weights, profile, substitutions, degree=4, base=opened,
                 ):
@@ -435,9 +484,9 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (8, 22, 32), 4: (11, 20, 23), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (8, 22, 32), 4: (11, 20, 23), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (8, 28, 41), 4: (13, 27, 32), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (8, 22, 32), 4: (10, 18, 21), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (8, 22, 32), 4: (11, 19, 22), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (8, 28, 41), 4: (12, 26, 31), 5: (0, 0, 0)},
 }
 
 
