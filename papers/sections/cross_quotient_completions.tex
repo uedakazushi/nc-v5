@@ -12826,3 +12826,50 @@ $\operatorname{rank}(BP)=1$ である。
 同命題の証明は $P$ が $\ker B^2$ 上可逆であることも示している。
 これは矛盾なので交換子の階数は二であり，接合階数式より $\delta=0$ となる。
 \end{proof}
+
+\begin{proposition}[積の像が二段目にある場合の持上げ制約]
+\label{prop:cross-coupled-distinct-roots-product-line}
+系~\ref{cor:cross-coupled-distinct-roots-kernel} の型 $(3,1,1)$ において
+$B^2P\ne0$ とする。$B$ の Jordan 基底を選んで
+$Be_3=e_2$、$Be_2=e_1$、$BP=e_2q$ と書ける。ここで $q$ は行汎関数である。
+$F=\langle e_4,e_5\rangle$ と置くと，
+\[
+ \operatorname{rank}(PB)=1,\qquad
+ q(e_1)=0,\qquad q|_F\ne0.
+\]
+さらに $q(e_2)\ne0$ なら $Pe_1=0$ である。
+\end{proposition}
+\begin{proof}
+$BP$ の像は $\operatorname{im}B=\langle e_1,e_2\rangle$ 内の直線で，
+$B^2P\ne0$ により $\langle e_1\rangle$ とは異なる。
+$B$ と可換な $I+zB$ の共役でこの直線を $\langle e_2\rangle$ にできる。
+従って $P$ の第二行は零で，第三行は $q$ である。
+
+$D=BP$ と置けば，持上げ方程式から $[S,D]=2BD$ である。
+$S$ は $L=\operatorname{im}B$ を保ち，$B|_L$ と可換なので
+$Se_1=se_1$、$Se_2=se_2+re_1$ と書ける。
+$D=e_2q$ を交換子式へ代入すると $r=2$ と $qS=sq$ を得る。
+この後者を $e_2$ に適用して $q(e_1)=0$ を得る。また
+$BS e_3=SB e_3-B^2e_3=se_2+e_1$ なので
+$Se_3=se_3+e_2+ue_1+f$（$f\in F$）である。
+従って $q(e_2)+q(f)=0$ となる。
+もし $q|_F=0$ なら $q$ は $e_3^{\mathsf t}$ に比例するが，
+このとき $\ker(BP)\subseteq\ker B^2$ となり
+純粋な $a_0$ 方向の剛性に反する。従って $q|_F\ne0$ である。
+
+$PB$ の像は $\operatorname{im}P$ に含まれ，第二成分を持たない。
+よって $C=[P,B]=PB-e_2q$ の行空間は
+$PB$ の行空間と $\langle q\rangle$ の和である。
+$PB$ の行空間は $\langle e_2^{\mathsf t},e_3^{\mathsf t}\rangle$ に含まれ，
+$q|_F\ne0$ だからこの和は直和である。
+$c=2$ により $\operatorname{rank}(PB)=1$ を得る。
+
+最後に $PB=a\ell$ と書く。$\ell$ は上の二汎関数の張る空間に属し，
+$a$ と $e_2$ は独立である。持上げ方程式から
+$[S,PB]=e_2qB+(PB)B$ を得る。
+これを左側の値域で $\langle a\rangle$ を割ると
+$[Sa]\ell=[e_2]qB$ となる。
+$qB=q(e_2)e_3^{\mathsf t}$ なので，$q(e_2)\ne0$ なら
+$\ell$ は $e_3^{\mathsf t}$ に比例する。
+従って $Pe_1=PB e_2=0$ である。
+\end{proof}
