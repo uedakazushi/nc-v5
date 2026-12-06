@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.447。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.448。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.448 の系 `cor:cross-product-distinct-roots-mixed-rank-four-excluded` は手計算で再現する。共通自己準同型の不存在で固有値と固有空間の次元を決め、交換子の成分と不変商の可逆性を比較する。
 
 v0.447 の命題 `prop:cross-product-distinct-roots-rank-four-cyclic` は手計算で再現する。純粋な拡大方向で像の独立性を得て、圧縮接合の核で交換子の像を比較する。
 

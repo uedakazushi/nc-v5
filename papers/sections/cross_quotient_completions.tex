@@ -13745,3 +13745,45 @@ $Z\cap\ker A$ は二次元であり，$D|_Z$ の $1/s$ 固有空間に含まれ�
 しかし $D|_Z$ は巡回なので各固有空間は一次元以下である。
 よって $\dim Z=2$ であり，$v,Dv,Av$ の独立性から $Av\notin Z$ である。
 \end{proof}
+
+\begin{corollary}[混合正規化における階数四の全排除]
+\label{cor:cross-product-distinct-roots-mixed-rank-four-excluded}
+貼合せ型 $(vw,uw(w-u))$ の非零行列式枝では，
+命題~\ref{prop:cross-product-distinct-roots-mixed} の混合正規化において
+$\operatorname{rank}B\in\{2,3\}$ である。
+\end{corollary}
+\begin{proof}
+階数四を仮定して，命題~\ref{prop:cross-product-distinct-roots-rank-four-cyclic}
+の記号を用いる。$\lambda=1/s$、$w=Av$ と置き，$Dw=\mu w$ と書く。
+$\operatorname{im}P$ は $pe+v,v,w$ が張る。
+$\ker A$ は二次元で $D$ の $\lambda$ 固有空間に含まれるので，
+$D$ の左 $\lambda$ 固有空間も二次元以上である。
+
+もし $\mu\ne\lambda$ なら，左 $\lambda$ 固有汎関数は $w$ をすべて消す。
+従って $v$ も消す非零の左 $\lambda$ 固有汎関数 $\ell$ が存在する。
+また $\mu=\lambda$ で $\lambda$ 固有空間が三次元以上なら，
+$v,w$ を消す非零の $\ell$ が存在する。
+いずれの場合も $\ell$ を $e$ で零に延長し，$0\ne z\in\ker A$ とすると
+$z\ell$ は $P,B$ の両方と可換な非 scalar の自己準同型である。
+これは Schur 性に反する。従って $\mu=\lambda$ であり，
+$\ker A$ は $D$ の $\lambda$ 固有空間に等しい。
+
+$\dim Z=2$ で $A|_Z$ は $D$ と可換し，像は $\langle w\rangle$ である。
+$Z\cap\ker A$ と $Z/(Z\cap\ker A)$ 上の $D$ の固有値はいずれも $\lambda$ なので，
+$k=(D-\lambda I)v$ と置けば $k\ne0$ かつ $Dk=\lambda k$ である。
+また $w\notin Z$、$w,k\in\ker A$ なので，$\{v,w,k\}$ は独立である。
+これを $z'$ で $U$ の基底に延長し，
+\[
+ Az'=a v+b w,\qquad Dz'=\alpha v+\beta w+\gamma k+r z'
+\]
+と書く。$Av=w$、$Aw=Ak=0$ と $\operatorname{rank}A=2$ により $a\ne0$ である。
+一方
+\[
+ [A,D]z'=a(r-\lambda)v+(\alpha+b(r-\lambda))w-a k
+\]
+であり，これは交換子の像 $\langle Dv\rangle=\langle\lambda v+k\rangle$ に入る。
+$v,k$ 成分を比較すると $a(r-\lambda)=-a\lambda$、すなわち $r=0$ である。
+ところが $\langle v,w,k\rangle$ は $D$ 不変で，$D$ は可逆なので
+その一次元商における $D$ の係数 $r$ は零でありえない。
+これで階数四は排除され，残る階数は前の階数制約から従う。
+\end{proof}
