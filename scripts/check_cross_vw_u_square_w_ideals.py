@@ -699,6 +699,28 @@ TWO_ROW_TAIL_FOUR = (*TWO_ROW_TAIL_FIVE[:2], (0, 1, 4, 6, 5, 2, 0))
 TWO_ROW_TAIL_INDEPENDENT_FOUR = (*TWO_ROW_TAIL_FIVE[:2], (0, 2, 4, 6, 5, 1, 0))
 
 
+TWO_ROW_TAIL_INDEPENDENT_FIVE = (*TWO_ROW_TAIL_FIVE[:2], (0, 2, 5, 5, 5, 1, 0))
+
+
+def check_two_row_tail_independent_five():
+    source, target, ranks = TWO_ROW_TAIL_INDEPENDENT_FIVE
+    _, _, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases
+    b, c, d, e, f, g, h = s.symbols("b c d e f g h")
+    fixed = (
+        (0, (1, 0), (1, 0), (0, 0, 0, 1), (0, 0), (b, c, d, e), 46),
+        (0, (1, 0), (1, 0), (d, e, 0, 1), (0, 0), (b, c, f, 0), 47),
+        (1, (0, 0), (1, 0), (1, 0, 0, 1), (h, 0), (0, 1, 0, 0), 47),
+        (1, (0, 0), (e, f), (1, 0, 0, 1), (0, 0), (b, c, d, g), 45),
+    )
+    for r, p, t, a, q, lower, rank in fixed:
+        u = s.SparseMatrix(5, 5, {(0, 0): r, (3, 3): 1, **dict(zip(product((1, 2), repeat=2), a))})
+        v = s.SparseMatrix(5, 5, {(1, 0): p[0], (2, 0): p[1], **dict(zip(product((3, 4), (1, 2)), lower))})
+        w = s.SparseMatrix(5, 5, {(0, 1): t[0], (0, 2): t[1], (1, 3): q[0], (2, 3): q[1], (4, 4): 1})
+        assert net_schur_rank((u, v, w)) == rank
+    print("independent tail: fixed Schur rank bounds 46, 47, 47, 45 verified")
+
+
 def check_two_row_tail_independent_four():
     source, target, ranks = TWO_ROW_TAIL_INDEPENDENT_FOUR
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1103,7 +1125,7 @@ def census():
                 counts["torus support deferred"] += 1
             if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
-                                          TWO_ROW_TAIL_INDEPENDENT_FOUR):
+                                          TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1131,6 +1153,7 @@ if __name__ == "__main__":
     check_two_row_tail_six()
     check_two_row_tail_four()
     check_two_row_tail_independent_four()
+    check_two_row_tail_independent_five()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -1142,8 +1165,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 42, "remaining second rigidity deferred": 26,
-        "geometric exclusion": 17,
-        "remaining layouts": 22, "remaining rank distributions": 42,
+        "remaining first rigidity deferred": 41, "remaining second rigidity deferred": 25,
+        "geometric exclusion": 18,
+        "remaining layouts": 22, "remaining rank distributions": 41,
     }, counts
     print(dict(counts), flush=True)
