@@ -924,6 +924,37 @@ STAIRCASE_TOP_FIVE = ((0, 1, 2, 3, 3), (2, 2, 3, 3, 4), (1, 3, 5, 5, 3, 1))
 STAIRCASE_TOP_SIX = (*STAIRCASE_TOP_FIVE[:2], (1, 3, 6, 4, 3, 1))
 
 
+STAIRCASE_FINAL = (*STAIRCASE_TOP_FIVE[:2], (1, 3, 6, 5, 2, 1))
+
+
+def check_staircase_final():
+    source, target, ranks = STAIRCASE_FINAL
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases
+    n = s.symbols("n:25")
+    a, h, k = (s.Matrix(pair) for pair in ((n[12], n[17]), (n[13], n[18]), (n[14], n[19])))
+    normal = dict(zip((n[i] for i in (0, 1, 5, 6, 23, 24)), (1, 1, 0, 0, 1, 0)))
+    block = blocks[-1]
+    rows = sorted({row for row, _ in block})
+    cols = sorted({col for _, col in block})
+    matrix = s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows]).xreplace(normal)
+    pivot_rows, pivot_cols = (4, 2, 3), (1, 3, 0)
+    keep_rows, keep_cols = (0, 1, 5, 6), (2, 4, 5, 6)
+    residual = matrix.extract(keep_rows, keep_cols) - (
+        matrix.extract(keep_rows, pivot_cols) * matrix.extract(pivot_rows, pivot_cols).inv()
+        * matrix.extract(pivot_rows, keep_cols)
+    )
+    assert residual.applyfunc(s.expand) == s.BlockMatrix([[-k, n[22]*h, h, k], [s.zeros(2, 1), a, h, k]]).as_explicit()
+
+    a, b, c, d, x, y = s.symbols("a b c d x y")
+    for a_col, h_col, low, rank in (((a, b), (0, c), d, 48), ((0, a), (b, c), 0, 47)):
+        u = s.SparseMatrix(5, 5, {(0, 1): 1, (2, 2): a_col[0], (3, 2): a_col[1], (4, 3): 1})
+        v = s.SparseMatrix(5, 5, {(0, 0): 1, (2, 1): 1, (4, 2): low})
+        w = s.SparseMatrix(5, 5, {(0, 2): x, (1, 2): y, (2, 3): h_col[0], (3, 3): h_col[1], (3, 4): 1})
+        assert net_schur_rank((u, v, w)) == rank
+    print("staircase final: compressed block and fixed Schur rank bounds 48, 47 verified")
+
+
 def check_staircase_independent_top():
     source, target, ranks = STAIRCASE_TOP_FIVE
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1275,7 +1306,7 @@ def census():
             if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
-                                          TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX):
+                                          TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1308,6 +1339,7 @@ if __name__ == "__main__":
     check_one_middle_two_profiles()
     check_one_middle_final()
     check_staircase_independent_top()
+    check_staircase_final()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -1319,8 +1351,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 35, "remaining second rigidity deferred": 20,
-        "geometric exclusion": 24,
-        "remaining layouts": 20, "remaining rank distributions": 35,
+        "remaining first rigidity deferred": 34, "remaining second rigidity deferred": 20,
+        "geometric exclusion": 25,
+        "remaining layouts": 19, "remaining rank distributions": 34,
     }, counts
     print(dict(counts), flush=True)

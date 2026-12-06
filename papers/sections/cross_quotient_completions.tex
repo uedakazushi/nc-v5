@@ -10885,3 +10885,51 @@ $46,47,47,46,46,47$ である。特殊化で階数は増えないため
 いずれにも Schur 点はない。圧縮式と階数は
 \nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py} で検算する。
 \end{proof}
+
+\begin{proposition}[階段状配置の最後の階数層]
+\label{prop:cross-vw-u-square-w-staircase-final}
+前命題と同じ配置の最後の階数層 $(1,3,6,5,2,1)$ に
+非零行列式 Schur 点はない。従って同配置は全排除される。
+\end{proposition}
+\begin{proof}
+前命題の記号を用い、$L=(1,0)$ とする。次数二から $p\ne0$、
+次数一から $\operatorname{rank}(p\mid r)+{\bf1}_{b\ne0}=2$ である。
+$p,r$ が独立なら $b=0$ であり、前命題と同じ次数零の
+$p,r$ による消去後、残余の第1列が零となるため
+元のブロックの階数が高々四となる。
+
+従って $p=e_1,r=\rho e_1$ とし、$b\ne0$ である。
+非零行列式から $y\ne0$、$b,k$ は独立である。
+実際、$p,t$ を上端で使い、$L$ を下端で使うと、
+残る二列の行列式は $\det(b;k)$ の非零単項式倍となる。
+次数零で $p$ と末尾の $y$ を消すと、
+$(-b\mid a)$、$(0\mid-y)$、および残る $\rho$ の列により
+元の階数は $4+{\bf1}_{\rho\ne0}$ となる。
+従って $\rho\ne0$ なので $r=e_1$ と正規化する。
+
+次数 $-1$ で $L,r$ を消した残余は
+\[
+ \begin{pmatrix}
+ -dh+xb&-k&xb&H\\
+ y&0&y&0\\
+ 0&0&a&H
+ \end{pmatrix}.
+\]
+$y$ をさらに消した残余の指定階数は三であり、それは
+\[
+ \begin{pmatrix}-k&dh&H\\0&a&H\end{pmatrix}
+\]
+の階数である。$H$ が階数一なら上の二行は一方向であり、
+$k\ne0$ なので下の二行との重なりはない。
+従って $a,k$ は独立である。$b,k$ を座標列に取ると
+$H=(\lambda e_2\mid e_2)$ となる。この標準形の
+自己準同型方程式の一般階数は $48$ である。
+
+$H$ が可逆なら、次数 $-2$ の階数三から $d=0$ である。
+上の二行から下の二行を引くと、残余の階数は
+$2+\operatorname{rank}(k\mid a)$ となる。よって $a\parallel k$。
+$b,k$ を座標列に取った標準形の自己準同型方程式の一般階数は
+$47$ である。いずれの階数上界も特殊化で保たれるので
+Schur 条件に反する。圧縮式と階数は
+\nolinkurl{scripts/check_cross_vw_u_square_w_ideals.py} で検算する。
+\end{proof}
