@@ -322,6 +322,11 @@ SPLIT_CUBIC_JOINT_DERIVATIVE_CHARTS = {
 }
 
 
+SPLIT_CUBIC_FULL_DERIVATIVE_CHART = (
+    ((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (3, 6, 6, 3, 0), (1, 1),
+)
+
+
 SPLIT_CUBIC_LOCAL_INCIDENCE_CHARTS = {
     (((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (2, 6, 7, 3, 0), (1, 1)),
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 3, 7, 5, 2), (1, 1)),
@@ -694,6 +699,14 @@ def check(*, degrees=None, model_names=None, localized=False):
                     compress_projection=True, compressed_derivatives=chart in SPLIT_CUBIC_JOINT_DERIVATIVE_CHARTS,
                 ):
                     continue
+            if degree == 3 and name == "split quadratic" and chart == SPLIT_CUBIC_FULL_DERIVATIVE_CHART:
+                full = complete_compressed_ideal(compressed, ideal)
+                opened = square_schur_open(layout, weights, substitutions, full)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=3, base=opened,
+                    compress_projection=True, compressed_derivatives=True,
+                ):
+                    continue
             local_incidence = (
                 name == "split quadratic" and (
                     degree == 3 and chart in SPLIT_CUBIC_LOCAL_INCIDENCE_CHARTS
@@ -849,7 +862,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (8, 15, 18), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (8, 15, 18), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (4, 5, 8), 4: (7, 10, 14), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (4, 5, 7), 4: (7, 10, 14), 5: (0, 0, 0)},
 }
 
 

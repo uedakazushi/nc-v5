@@ -2161,3 +2161,5 @@ v0.529 の命題 `prop:cross-nodal-joint-derivatives` では、同じ検査で�
 v0.530 の命題 `prop:cross-nodal-split-cubic-weight-one-derivative` は、三次行列式の四評価で重み一の圧縮接合微分の消滅と、別チャートの射影微分の階数不足を確認し、各一チャートを排除する。残りは4配置・7階数列・10チャート。
 
 v0.531 の命題 `prop:cross-nodal-split-cubic-two-middle-profiles` では、同じ四評価の微分階数検査を別配置の二つの接合階数列に適用して全排除した。残りは4配置・5階数列・8チャート。
+
+v0.532 の命題 `prop:cross-nodal-split-cubic-full-derivative` は、全圧縮小行列式を課すことで一チャートを排除する。同じ接合階数列では零重みブロック階数 $(1,2)$ が残る。全体は4配置・5階数列・7チャート。
