@@ -13027,3 +13027,42 @@ $a$ の $f$ 成分が非零の場合も，$f$ への射影と準同型 $f\mapsto
 $B$ の適切な冪で $e_1$ を得るので $b^{\mathsf t}e_1=0$ である。
 補題により $b^{\mathsf t}$ は $\ker B$ を消さないため，$b^{\mathsf t}f\ne0$ である。
 \end{proof}
+
+\begin{proposition}[型 $(4,1)$ の積階数二における交換子の鎖位置]
+\label{prop:cross-coupled-distinct-roots-four-position}
+型 $(4,1)$ で $\operatorname{rank}(BP)=2$ なら，
+$B$ と可換な基底変換によって $[P,B]=e_kb^{\mathsf t}$ と書ける。
+可能な $k$ は二または三である。
+$S$ の四次鎖上の第一超対角成分を $s_i=S_{i,i+1}$ とすると，
+$s_{k-1}=2$、$s_k=1$ である。
+\end{proposition}
+\begin{proof}
+系~\ref{cor:cross-coupled-distinct-roots-three-two-square} の記号を用いる。
+$a$ の最後の非零成分の位置を $k$ とする。
+$a,Ba,\ldots,B^{k-1}a$ が最初の $k$ 段を張るので，
+$B$ の可逆な多項式で $a$ を $e_k$ に送れる。
+従って $[P,B]=e_kb^{\mathsf t}$ とし，巡回跡条件から
+$b^{\mathsf t}$ は最初の $k$ 段を消す。
+特に $[P,B]$ の四次鎖上の block は狭義上三角である。
+成分漸化式から $P$ の同じ block は上三角であり，
+その隣り合う対角値が異なりうるのは位置 $k,k+1$ だけである。
+また $[P,B]f=-BPf=b^{\mathsf t}f\,e_k$ なので，
+$Pf$ の四次鎖成分は $-b^{\mathsf t}f\,e_{k+1}$ と $e_1$ の倍数の和である。
+
+$k=1$ と仮定する。$P$ の第三・第四行はそれぞれ
+$p_3e_3^{\mathsf t}+P_{34}e_4^{\mathsf t}$、$p_4e_4^{\mathsf t}$ であり，
+$p_3=p_4$ である。
+この共通値が非零なら両行は独立で，第二行も $f$ 成分が非零なので，
+$BP$ の階数は三となって矛盾する。
+従って $p_3=p_4=0$ であり，階数二のために $P_{34}\ne0$ である。
+よって $\ker(BP)\subseteq\ker e_4^{\mathsf t}$ となる。
+この核上で $B^2Q=B^2$ の像は $\langle e_1\rangle$ に入るが，
+これは $[P,B]$ の像なので，純粋な $a_0$ 方向の接合微分が零となる。
+従って $k=1$ は排除される。
+
+残る $k\ge2$ について，Jacobi 恒等式と持上げ方程式より
+$[S,[P,B]]=2B[P,B]+[P,B]B$ である。
+従って $(S-2B)e_k$ は $\langle e_k\rangle$ に入る。
+その $e_{k-1}$ 成分から $s_{k-1}=2$ であり，
+$[S,B]=B^2$ の $(k-1,k+1)$ 成分から $s_{k-1}-s_k=1$ を得る。
+\end{proof}

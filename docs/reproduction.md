@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.431。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.432。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.432 の命題 `prop:cross-coupled-distinct-roots-four-position` は手計算で再現する。交換子像を Jordan 鎖の一段に正規化し、底の場合を拡大微分で排除し、残る場合の超対角成分を Jacobi 恒等式から求める。
 
 v0.431 の補題 `lem:cross-coupled-distinct-roots-small-invariant-kernel` と系 `cor:cross-coupled-distinct-roots-three-two-square` は手計算で再現する。二次元核の最小多項式で拡大微分の従属を示し、各 Jordan 鎖間の準同型で交換子の支持を調べる。
 
