@@ -1976,6 +1976,41 @@ def check_final_layout_degree_zero_five():
     print("final layout degree zero five:", ranks)
 
 
+FINAL_LAYOUT_DEGREE_ZERO_SIX = (*FINAL_LAYOUT_DEGREE_ZERO_FIVE[0][:2], (1, 2, 4, 6, 4, 1, 0))
+
+
+def check_final_layout_degree_zero_six():
+    source, target, profile = FINAL_LAYOUT_DEGREE_ZERO_SIX
+    first = first_coefficients()
+    _, _, cases = graded_rank_cases(source, target, first)
+    assert profile in cases
+    a, b, c, j, d, r, h, q = s.symbols("a b c j d r h q")
+
+    def net(a_entries, d_row, r_entry, h_entry, q_entry):
+        u = s.diag(0, 0, 0, r_entry, 1)
+        u[1:3, 1:3] = s.Matrix(2, 2, a_entries)
+        v = s.SparseMatrix(5, 5, {(1, 0): 1, (3, 1): d_row[0], (3, 2): d_row[1], (4, 3): q_entry})
+        w = s.SparseMatrix(5, 5, {(0, 1): 1, (2, 3): 1, (3, 4): h_entry})
+        return u, v, w
+
+    ranks = [
+        net_schur_rank(net(entries, d_row, r_entry, h_entry, q_entry))
+        for entries, d_row, r_entry, h_entry, q_entry in (
+            ((0, b, c, 0), (0, 1), 0, h, 0),
+            ((0, 0, c, 0), (0, 1), r, h, 0),
+            ((a, b, c, 0), (0, 1), 0, 0, q),
+            ((0, 0, c, 0), (0, 1), r, 0, q),
+            ((0, b, 0, 0), (0, 1), r, 0, q),
+            ((0, b, c, 0), (0, 1), r, 0, 0),
+            ((0, 0, 0, j), (d, 0), r, h, 0),
+        )
+    ]
+    assert ranks == [47, 47, 48, 47, 47, 48, 47], ranks
+    family = net((a, 0, 0, j), (d, 0), r, 0, q)
+    assert exact_second_differential_rank(first, family) == 24
+    print("final layout degree zero six:", ranks, "second differential rank: 24")
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -2278,7 +2313,7 @@ def census():
                 continue
             if support is None:
                 counts["torus support deferred"] += 1
-            if (source, target, ranks) in (*CENTRAL_DOUBLE_FINAL, *EARLY_SOURCE_LATE_TARGET, *FINAL_LAYOUT_DEGREE_ZERO_FIVE, TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
+            if (source, target, ranks) in (*CENTRAL_DOUBLE_FINAL, *EARLY_SOURCE_LATE_TARGET, *FINAL_LAYOUT_DEGREE_ZERO_FIVE, FINAL_LAYOUT_DEGREE_ZERO_SIX, TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
@@ -2337,6 +2372,7 @@ if __name__ == "__main__":
     check_central_double_final()
     check_early_source_late_target()
     check_final_layout_degree_zero_five()
+    check_final_layout_degree_zero_six()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -2348,8 +2384,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 4, "remaining second rigidity deferred": 3,
-        "geometric exclusion": 55,
-        "remaining layouts": 1, "remaining rank distributions": 4,
+        "remaining first rigidity deferred": 3, "remaining second rigidity deferred": 3,
+        "geometric exclusion": 56,
+        "remaining layouts": 1, "remaining rank distributions": 3,
     }, counts
     print(dict(counts), flush=True)
