@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.497。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.498。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 構造研究の再現と検証範囲（2026-12-06 / 第1版）
@@ -25,6 +25,8 @@ python3 scripts/check_global_recognition.py
 このChatの初期環境にはLaTeX formatと日本語依存がなかったため、既存の互換LuaHBTeX 1.18用format・LuaTeX-ja・HaranoAjiを含む汎用TeX資産を、TEXMF/TEXFORMATSとフォント探索変数で選択した。キャッシュ・出力はrepoのbuild以下に置き、リポジトリのエンジン・ビルド設定は変更していない。通常の整合したTeX Live環境では下記の標準手順を使う。VS CodeのUI操作および形式証明器による確認は実施していない。
 
 ## 境界解析の再現資産
+
+v0.498 の系 `cor:cross-nodal-value-weight-two-excluded` は `python scripts/check_cross_nodal_weight_two.py` で再現する。先頭列の比例と比例定数の条件を有理数上で検算し、前段に残った配置の全二十場合を排除する。
 
 v0.497 の命題 `prop:cross-nodal-value-weight-two-normalized` は `python scripts/check_cross_nodal_weight_two.py` で再現する。重み二の候補を再集計し、正規化した小行列式から二枝への分割を検算し、全八場合を排除する。
 
