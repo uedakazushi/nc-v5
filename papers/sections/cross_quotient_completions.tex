@@ -14647,3 +14647,47 @@ $\operatorname{rank}\delta=1$ により $\dim(U\cap W)\ge2$ である。
 $\dim(U\cap W)=1$ となって矛盾する。
 従って $\dim(E\cap U)=1$ である。最後の主張は接合階数式から従う。
 \end{proof}
+
+\begin{corollary}[正則束の係数階数三・積階数一における交換子階数一の全排除]
+\label{cor:cross-product-distinct-roots-three-one-regular}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=1$ かつ $I-sB$ が可逆なら，
+$\operatorname{rank}[P,B]=2$、$\delta=0$ である。
+\end{corollary}
+\begin{proof}
+$F=(I-sB)^{-1}$ により $(P,B)$ を $(FP,FB)$ に置き換え，
+$s=0$ に正規化し直せる。積の階数は $F^2BP$，
+交換子の階数は $F^2[P,B]F$ の階数に等しいので両階数は保たれる。
+以下では $s=0$ とする。
+
+$C=[P,B]$ が階数一と仮定し，
+$E=\ker B$、$U=\operatorname{im}B$、$W=\operatorname{im}P$、
+$K=\ker(BP)$、$L=\operatorname{im}C$、$E_1=E\cap U$ と置く。
+命題~\ref{prop:cross-product-distinct-roots-three-one-image} から
+$E_1$ は一次元で，$P(U)=L=\operatorname{im}(BP)$、$B(L)\subseteq L$ である。
+また同命題の接合の射影の議論により $\dim(W\cap U)\ge2$ である。
+$E\subset W$ かつ $\dim E_1=1$ により $\dim(W\cap U)=2$ である。
+従って $\dim(W+U)=4$ であり，Schur 性によって
+$\ker P\cap E=0$ である。
+
+$L=E_1$ なら $P(U)\subseteq E$ かつ $P(L)\subseteq L$ なので，
+$U\subseteq K$ であり，$PR(R-P)$ は $U$ を $L$ に送る。
+従って $\delta(U)$ は $B(U)$ の $V/L$ への像である。
+$\operatorname{rank}(B|_U)=2$ と $\operatorname{rank}\delta=1$ から
+$L\subseteq B(U)$ かつ $\operatorname{im}\delta=B(U)/L$ となる。
+一方 $\operatorname{im}B^2=B(U)$ なので，純粋な $a_0$ 方向は
+$\operatorname{coker}\delta$ において零であり，剛性に反する。
+
+残る $L\ne E_1$ の場合は $W\cap U=E_1+L$ であり，
+$B(W\cap U)\subseteq L$ である。
+$\operatorname{im}\delta$ の $V$ への逆像を $S$ と置くと $\dim S=2$ である。
+$\ker P$ 上で $\delta(x)=-[Bx]$ なので $B(\ker P)\subseteq S$ であり，
+$\ker P\cap E=0$ により $B(\ker P)$ は二次元である。
+従って $S=B(\ker P)\subseteq U$ である。
+$K$ 上の圧縮接合式から $PR(R-P)(K)\subseteq W\cap U$ となる。
+特に $x\in\ker\delta$ なら
+$Bx\in PR(R-P)x+L\subseteq W\cap U$ であり，
+$B^2x\in L$ である。
+従って純粋な $a_0$ 方向の接合微分は零であり，やはり第一方向の剛性に反する。
+これで交換子階数一は排除され，階数和から主張が従う。
+\end{proof}
