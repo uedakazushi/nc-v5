@@ -4841,6 +4841,25 @@ def check_quartic_bordered_two_zero_d_final():
     print("quartic bordered two zero d: fixed branch ranks verified")
 
 
+def check_quartic_bordered_two_second_third_two():
+    x, y = (0, 1, 1, 1, 2), (1, 1, 2, 2, 3)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (2, 1), (1, 4, 7, 5, 1)))
+    r = s.Symbol("r")
+    X, Z, Y, T = U[2:3, 1:4], U[3:4, 1:4], V[2:3, 1:4], V[3:4, 1:4]
+    head = {**dict(zip(U[:2, 0], [1, 0])), **dict(zip(V[:2, 0], [0, 1])), U[4, 4]: 0}
+    rank_two = {**dict.fromkeys(Z, 0), T[0]: 0, T[2]: 0,
+                **dict(zip(X, [0, r*T[1], 0]))}
+    rank_one = dict.fromkeys(U[2:4, 2:4], 0)
+    for boundary, expected in (
+        (rank_two, 19),
+        ({**rank_one, **dict.fromkeys(X, 0), **dict.fromkeys(T, 0)}, 20),
+        ({**rank_one, **dict.fromkeys(Z, 0), **dict.fromkeys(Y, 0)}, 21),
+    ):
+        normal = {**head, **boundary}
+        assert second_differential_rank([matrix.xreplace(normal) for matrix in (U, V, W)]) == expected
+    print("quartic bordered two second and third two: fixed branch ranks 19, 20, 21 verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4937,3 +4956,4 @@ if __name__ == "__main__":
     check_quartic_bordered_two_zero_central()
     check_quartic_bordered_two_fourth_one()
     check_quartic_bordered_two_zero_d_final()
+    check_quartic_bordered_two_second_third_two()
