@@ -1,7 +1,12 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.351。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.352。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.352 の二命題 `prop:cross-vw-u-w-square-quartic-bordered-two-third-three` と
+`prop:cross-vw-u-w-square-quartic-bordered-two-zero-head` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_bordered_two_third_three; check_quartic_bordered_two_third_three()'`
+で、対象三層の圧縮ブロックと行列式を検算する。
 
 v0.351 の命題 `prop:cross-vw-u-w-square-quartic-head-final-two` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_two_linear_head_final_two; check_quartic_two_linear_head_final_two()'`

@@ -4693,6 +4693,45 @@ def check_quartic_two_linear_head_final_two():
     print("quartic head final two: proportional coefficient and quotient equations verified")
 
 
+def check_quartic_bordered_two_third_three():
+    for profile, ranks in (
+        ((1, 5, 6, 5, 1), (1, 3, 3, 4, 1)),
+        ((1, 5, 7, 4, 1), (1, 3, 4, 3, 1)),
+        ((1, 5, 7, 5, 0), (1, 3, 4, 4, 0)),
+    ):
+        check_quartic_bordered_two_blocks(profile, ranks)
+    print("quartic bordered two: three compressed block formulas verified")
+
+
+def check_quartic_bordered_two_blocks(profile, ranks):
+    x, y = (0, 1, 1, 1, 2), (1, 1, 2, 2, 3)
+    _, compressed, (U, V, _), W, _, _ = chart((x, y, (1, 1), profile))
+    a, p, b, q = U[0, 0], U[1, 0], V[0, 0], V[1, 0]
+    X, Z, Y, T = U[2:3, 1:4], U[3:4, 1:4], V[2:3, 1:4], V[3:4, 1:4]
+    e, f = U[4, 4], V[4, 4]
+    first, second, third, fourth, fifth = [dense(block) for block, _ in compressed]
+    assert W.todok() == {(0, 1): 1, (2, 4): 1}
+    assert tuple(rank for _, rank in compressed) == ranks
+    assert first == s.Matrix([f, -e])
+    assert second == s.Matrix([[*T, 0], [*-Z, 0], [*(e*Y-f*X), f], [0, 0, 0, e]])
+    assert third[:5, :] == s.Matrix([
+        [0, 0, 0, 0, q, 0, 0, 0], [0, 0, 0, 0, -p, 0, 0, 0],
+        [*-T[:, 1:], *Z[:, 1:], b*Z[0]-a*T[0], T[0], 0, 0],
+        [*Y[:, 1:], *-X[:, 1:], a*Y[0]-b*X[0], X[0]-Y[0], *X[:, 1:]],
+        [0, 0, 0, 0, 0, *Z],
+    ])
+    assert (third[5:6, :]-f*third[3:4, :]).applyfunc(s.expand) == s.Matrix([[0, 0, 0, 0, 0, *(-f*X)]])
+    assert fourth == s.Matrix([
+        [-q, p, 0, 0, 0], [b, -a, a, 0, 0], [0, 0, p, 0, 0],
+        [b*Y[0], -a*Y[0], 0, *Y[:, 1:]],
+        [b*T[0], -a*T[0], 0, *T[:, 1:]],
+    ])
+    assert fifth == s.Matrix([b, q])
+    u, v, w = s.symbols("u v w")
+    pencil = u*X.col_join(Z)[:, 1:]+v*Y.col_join(T)[:, 1:]
+    assert s.expand((u*U+v*V+w*W).det(method="domain-ge")+w*(u*p+v*q)*(u*e+v*f)*pencil.det()) == 0
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4783,3 +4822,4 @@ if __name__ == "__main__":
     check_quartic_two_linear_head_third_one_final()
     check_quartic_two_linear_head_second_two()
     check_quartic_two_linear_head_final_two()
+    check_quartic_bordered_two_third_three()
