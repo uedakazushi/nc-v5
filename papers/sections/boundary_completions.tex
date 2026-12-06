@@ -1919,3 +1919,37 @@ $J,H$ については $\pi FJ=0,\ J(\ker D)=0,\ \pi FH=0$ から対応する積�
 全次数五なのでこれで尽くされ、両端の核次元がそれぞれ一であることから
 Jordan 型も決まる。
 \end{proof}
+
+\begin{corollary}\label{cor:quadratic-distinct-e22-saturated-empty}
+$E_{22}$ 型の非零第二行列式枝で、圧縮行列の右下ブロックが階数三の
+剛性 Schur 補完は存在しない。
+\end{corollary}
+
+\begin{proof}
+命題~\ref{prop:quadratic-distinct-e22-one-simple-endpoint} により第二行列式は
+$u^2v^2(u-v)$ の定数倍である。従って混合可逆点として $s=2$ を選べる。
+$P$ を対角固有値 $(0,0,1/2,1/2,1)$ とし、Jordan ブロックの
+二つの超対角成分を一に取る。以下、行と列は零から数える。
+$C_0=PA$ とし、$K_{ij}$ を圧縮行列の四ブロックとする。
+$K_{12}$ が $\ker C_0$ を消し、$K_{21}$ の像が $\operatorname{im}C_0$ に
+入るという線型条件は、係数 $B$ を次の形に限定する。
+\[
+ B=\begin{pmatrix}
+ b_0&b_1&0&b_3&b_4\\
+ 0&0&0&0&b_9\\
+ 0&b_{11}&0&b_{13}&b_{14}\\
+ 0&0&0&b_{18}&0\\
+ 0&b_{21}&b_{22}&b_{23}&b_{24}
+ \end{pmatrix}.
+\]
+系~\ref{cor:quadratic-distinct-e22-saturated-third-root} の二つの単射により
+$b_9,b_{22}$ はともに非零である。実際、$P$ の左核は $e_1^t$、
+$A$ の右核は $e_2$ であり、両者の $B$ による像を見ればよい。
+
+$R=(0,2,4)$、$S=(1,3,4)$ では $(C_0)_{R,S}=\operatorname{diag}(1,-1,-1)$
+である。階数三条件は
+\[
+ K_{11}- (K_{12})_{*,S}(C_0)_{R,S}^{-1}(K_{21})_{R,*}=0
+\]
+を与える。この行列の $(1,3)$ 成分は $-2b_9b_{22}$ であり、矛盾する。
+\end{proof}

@@ -416,7 +416,36 @@ def check_basepoint_parabolic_action(q, rows, left_syzygies):
     assert (expected[:2, 2:]-(c*b-a*b*a)).applyfunc(s.expand) == zero
     assert (t*expected[2:, :2]-(b*a-a*b*linear)).applyfunc(s.expand) == zero
 
+    check_e22_saturated_exclusion()
     print("Quadratic base-point orbit action: parabolic generators and trace-zero rank drop verified.")
+
+
+def check_e22_saturated_exclusion():
+    """Reproduce the linear constraints and the obstructing Schur complement entry."""
+    p = s.diag(0, 0, s.Rational(1, 2), s.Rational(1, 2), 1)
+    p[0, 1] = p[2, 3] = 1
+    a = s.eye(5)-2*p
+    linear = 3*s.eye(5)-4*p
+    pivot_block = p*a
+    variables = s.symbols("b0:25")
+    b = s.Matrix(5, 5, variables)
+    upper = p*b+2*a*b*p
+    lower = p*b*linear-b*(a+p)
+    left_kernel = s.Matrix.hstack(*pivot_block.T.nullspace()).T
+    right_kernel = s.Matrix.hstack(*pivot_block.nullspace())
+    equations = list(upper*right_kernel)+list(left_kernel*lower)
+    solution = s.solve(equations, variables)
+    free = (0, 1, 3, 4, 9, 11, 13, 14, 18, 21, 22, 23, 24)
+    assert solution == {variable: 0 for i, variable in enumerate(variables) if i not in free}
+    b = b.subs(solution)
+    assert s.eye(5)[1, :]*b == variables[9]*s.eye(5)[4, :]
+    assert b[:, 2] == variables[22]*s.eye(5)[:, 4]
+    rows, columns = [0, 2, 4], [1, 3, 4]
+    pivot = pivot_block[rows, columns]
+    assert pivot == s.diag(1, -1, -1)
+    entry = ((-a*b**2*linear)[1, 3]
+             -(upper.subs(solution)[1, columns]*pivot.inv()*lower.subs(solution)[rows, 3])[0])
+    assert s.expand(entry) == -2*variables[9]*variables[22]
 
 
 def check_two_basepoint_net():
