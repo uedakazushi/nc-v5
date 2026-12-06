@@ -16228,3 +16228,82 @@ $P(K)\subseteq E$ で $E$ は $P$ 不変なので，
 従って $\ker\delta\subseteq E$ となる。
 すると純粋な $a_0,a_1$ 方向はともに $\ker\delta$ 上で零になり，剛性に反する。
 \end{proof}
+
+\begin{proposition}[特異束の核不変枝における二次元商の制約]
+\label{prop:cross-product-distinct-roots-rank-two-invariant-singular}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で $\operatorname{rank}B=2$、
+$P(E)\subseteq E$ ($E=\ker B$) とする。
+商 $V/E$ 上の $P$ の誘導写像は階数一で非冪零であり，
+$\operatorname{im}(BP)=E\cap\operatorname{im}B$ は一次元である。
+このとき $B$ の零側の Jordan 型は $(2,1,1)$ で，
+唯一の非零固有値は $1/s$ である。
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:cross-product-distinct-roots-rank-two-product} と
+系~\ref{cor:cross-product-distinct-roots-regular-pencil-excluded} により，
+$\operatorname{rank}(BP)=1$ であり，$(u,w)$ 束は特異なので $s\ne0$ である。
+系~\ref{cor:cross-product-distinct-roots-regular-pencil-excluded} の記号を用い，
+$\pi:V\to V/E$、$T=\bar P$、$A=\bar B$ とする。
+$\ker T=\langle q_1\rangle$、$b=\mathcal B q_1$、$c=\mathcal B q_2$ と置き，
+$A$ の行列を $\left(\begin{smallmatrix}x&z\\y&w\end{smallmatrix}\right)$ と書く。
+純粋な $a$ 方向の剛性により $b,Bb$ は独立であるため $y\ne0$ である。
+また $\det(I-sA)=0$ である。
+$K=\pi^{-1}(\langle q_1\rangle)$ において $B(I-sB)$ の評価を決めるベクトルは
+$(1-sx)b-syc$ である。
+
+$T$ が冪零なら $Tq_2=q_1$ としてよい。
+変数 $r$ を $1$ の近傍で動かし，
+\[
+ b'=rb,\qquad c'=rc+k b,\qquad s'=s/r^2,\qquad
+ k=r(r-1)/(s y)
+\]
+として新しい $B'$ を定める。
+$P$ は固定する。積の核は固定され，交換子像もその生成元 $Pb,Pc-b$ を
+それぞれ $rPb,r(Pc-b)+kPb$ に置き換えるだけなので保たれる。
+さらに $K$ 上の $B'(I-s'B')$ の評価は
+$(r-s'r^2x-s'rky)b-s'r^2yc=(1-sx)b-syc$ なので保たれる。
+従って $Q'=I-tP-s'B'$ としたとき接合階数は十八のままである。
+
+元の混合点で正規化し直すため，全係数に左から $(I+(s-s')B')^{-1}$ を掛ける。
+$B$ の核は $E$ に固定されているので，商上の $P$ の跡は
+正規化点を保つ基底変換の不変量である。
+この跡は $r=1+\epsilon$ に対して一次の項 $-2s y\epsilon$ を持つ。
+実際，商上の新しい $P$ は $(I+(s-s')\bar B')^{-1}T$ で，
+$\operatorname{tr}(AT)=y$ である。従って第二方向の剛性に反する。
+
+よって $Tq_2=\beta q_2$、$\beta\ne0$ とできる。
+今度は $b'=rb$、$c'=qc$、$s'=s/(rq)$ とし，
+\[
+ r(1-sx/q)=1-sx
+\]
+を保つ。交換子像は $Pb,(P-\beta I)c$ の個別の scalar 倍により保たれ，
+積の核と $K$ 上の $B'(I-s'B')$ の評価も保たれる。
+$r=q=1$ を通る非定数の変形が存在する。実際 $sx\ne1$ なら $q$ から $r$ を求め，
+$sx=1$ なら $q=1$ として $r$ を動かせばよい。
+一次変化を $R=\dot r,\ Q_1=\dot q$ とすれば
+\[
+ (1-sx)R+sxQ_1=0
+\]
+であり，$(R,Q_1)\ne(0,0)$ である。
+
+元の点で正規化し直した商上の係数の微分は
+\[
+ \dot A=A\operatorname{diag}(R,Q_1)-s(R+Q_1)A^2,\qquad
+ \dot T=-s(R+Q_1)AT
+\]
+である。ここで $\Delta=\det A$ と置く。
+$R+Q_1\ne0$ なら行列式の微分は
+$\Delta(R+Q_1)(1-s\operatorname{tr}A)=-s^2\Delta^2(R+Q_1)$ であるから，
+剛性により $\Delta=0$ となる。
+さらに $\operatorname{tr}\dot T=-s(R+Q_1)\beta w$ なので $w=0$ である。
+もし $R+Q_1=0$ なら $sx=1/2$、$\operatorname{tr}\dot A=R(x-w)$ である。
+剛性により $w=x=1/(2s)$ となるが，
+$\operatorname{tr}(AT)$ の微分は $\beta w Q_1\ne0$ であり矛盾する。
+いずれも固定した $E$ で割った商の同時共役で不変な量を用いている。
+従って $\Delta=0$、$w=0$ が必要である。
+
+$y\ne0$ なので $\Delta=0=w$ から $z=0$，すなわち $c\in E$ となる。
+また $\det(I-sA)=0$ から $x=1/s$ である。
+従って $\operatorname{im}(BP)=\langle c\rangle=E\cap\operatorname{im}B$ である。
+零固有値の幾何重複度は三，代数重複度は四なので，零側の型は $(2,1,1)$ となる。
+\end{proof}
