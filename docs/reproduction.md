@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.537。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.538。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 構造研究の再現と検証範囲（2026-12-06 / 第1版）
@@ -37,6 +37,11 @@ v0.504 の命題 `prop:cross-nodal-weight-three-schur` は `python scripts/check
 v0.505 の命題 `prop:cross-nodal-weight-four-normalized` は `python scripts/check_cross_nodal_weight_four.py` で再現する。重み四の被覆を再集計し、零重み係数を正規化した接合ブロックと微分を簡約して、最初の二型・族の各八プロファイルおよび第三型の六プロファイルを排除する。
 
 v0.505 の命題 `prop:cross-nodal-weight-five-normalized` は `python scripts/check_cross_nodal_weight_five.py` で再現する。重み五の零重み係数の全隣接ブロックを正階数に限定し、第一・第二型の残余が空で第三型が五配置・六プロファイルであることを照合する。
+
+v0.538 の命題 `prop:cross-nodal-first-cubic-interval` は
+`python scripts/check_cross_nodal_connected.py --weight 3 --model "double root" --model "three roots"` で再現する。
+区間正規化し、二重根型は148場合、三根族はパラメータを変数に含む140場合を有理数上で排除した。
+各型の被覆上界は `(3, 4, 6)`。
 
 v0.537 の命題 `prop:cross-nodal-double-quartic-empty` と `prop:cross-nodal-three-root-quartic-interval` は
 `python scripts/check_cross_nodal_connected.py --weight 4 --model "double root" --model "three roots"` で再現する。

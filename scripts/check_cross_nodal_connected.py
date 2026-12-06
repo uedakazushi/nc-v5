@@ -374,6 +374,33 @@ def square_schur_open(layout, weights, substitutions, base, *, weight_only=None)
     return None if result.contains(s.Integer(1)) else result
 
 
+FIRST_CUBIC_INTERVAL_CHARTS = {
+    (((0, 0, 0, 1, 1), (0, 1, 1, 1, 2)), (0, 5, 8, 5, 0), (1, 2)),
+    (((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (0, 6, 8, 4, 0), (1, 1)),
+    (((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (0, 6, 8, 4, 0), (1, 2)),
+    (((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (0, 7, 8, 3, 0), (1, 2)),
+    (((0, 0, 1, 1, 1), (1, 1, 1, 1, 2)), (0, 5, 10, 3), (3,)),
+    (((0, 0, 1, 1, 1), (1, 1, 1, 1, 2)), (0, 6, 9, 3), (3,)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 5, 9, 3), (1, 1)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 6, 9, 2), (1, 1)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 7, 7, 3), (2, 1)),
+    (((0, 1, 1, 1, 1), (1, 1, 1, 2, 2)), (0, 9, 8, 1), (3,)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 3, 7, 6, 2), (1, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 3, 7, 6, 2), (2, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 4, 7, 6, 1), (1, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 4, 7, 6, 1), (2, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 4, 8, 5, 1), (2, 1)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 5, 7, 5, 1), (1, 2)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 5, 7, 5, 1), (2, 2)),
+    (((0, 1, 2, 2, 3), (1, 2, 2, 3, 3)), (1, 6, 6, 4, 1), (1, 1, 1)),
+    (((0, 1, 2, 2, 3), (1, 2, 2, 3, 3)), (1, 6, 6, 4, 1), (1, 2, 1)),
+}
+
+DOUBLE_ROOT_CUBIC_INTERVAL_CHARTS = FIRST_CUBIC_INTERVAL_CHARTS | {
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 4, 6, 6, 2), (1, 2)),
+}
+
+
 LAST_DOUBLE_ROOT_QUARTIC_INTERVAL_CHART = (
     ((0, 1, 1, 1, 1), (1, 1, 2, 2, 2)), (0, 10, 7, 1), (2,),
 )
@@ -755,6 +782,12 @@ def check(*, degrees=None, model_names=None, localized=False):
         },
         "split quadratic": SPLIT_CUBIC_DERIVATIVE_CHARTS,
     }
+    first_interval_charts = {
+        ("double root", 3): DOUBLE_ROOT_CUBIC_INTERVAL_CHARTS,
+        ("three roots", 3): FIRST_CUBIC_INTERVAL_CHARTS,
+        ("double root", 4): DOUBLE_ROOT_QUARTIC_INTERVAL_CHARTS,
+        ("three roots", 4): THREE_ROOTS_QUARTIC_INTERVAL_CHARTS,
+    }
     weight_two_exclusions = {OTHER, *((SOURCE, TARGET, 2, profile) for profile in PROFILES)}
 
     def track(name, source, target, degree, profile, case):
@@ -789,10 +822,7 @@ def check(*, degrees=None, model_names=None, localized=False):
                     higher_ranks=degree == 4 or chart == LAST_SPLIT_CUBIC_INTERVAL_CHART,
                 ):
                     continue
-            if degree == 4 and (
-                name == "double root" and chart in DOUBLE_ROOT_QUARTIC_INTERVAL_CHARTS
-                or name == "three roots" and chart in THREE_ROOTS_QUARTIC_INTERVAL_CHARTS
-            ):
+            if chart in first_interval_charts.get((name, degree), ()):
                 if not pencil_interval_possible(
                     case, layout, profile, ranks, degree=degree, zero=weights.index(0), higher_ranks=True,
                 ):
@@ -1063,8 +1093,8 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (0, 0, 0), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (3, 3, 3), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (3, 4, 6), 4: (0, 0, 0), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (3, 4, 6), 4: (3, 3, 3), 5: (0, 0, 0)},
     "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
 }
 
