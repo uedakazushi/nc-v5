@@ -15132,3 +15132,75 @@ $g(P)P$ は $h$ 成分を持たず $L\subset V_0$ なので，$s\lambda=1$ と�
 系~\ref{cor:cross-product-distinct-roots-three-two-zero-triple} により
 $L=\langle e_1\rangle$ と $L=H$ はともに排除されるので，最後の主張を得る。
 \end{proof}
+
+\begin{corollary}[正則束の零固有値部分 $(3,1)$ の全排除]
+\label{cor:cross-product-distinct-roots-three-two-zero-triple-regular}
+貼合せ型 $(vw,uw(w-u))$ の正則 $(u,w)$ 束で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ なら，
+$B$ の零固有値部分の Jordan 型は $(2,1)$ に限られる。
+\end{corollary}
+\begin{proof}
+$s=0$ に正規化する。
+系~\ref{cor:cross-product-distinct-roots-three-two-zero-double} より
+零側の型 $(3,1)$ だけをさらに排除すればよい。
+三次鎖を $Be_3=e_2$、$Be_2=e_1$ とし，$Bz=0$、$Bh=\lambda h$ と書く。
+命題~\ref{prop:cross-product-distinct-roots-three-two-middle} により，
+$h$ をスカラー倍すれば
+$L=\operatorname{im}[P,B]=\langle e_1+h\rangle$ とできる。
+$[P,B]=(e_1+h)f$ とすれば，
+零側と非零側への固有射影による巡回跡から $f(e_1)=f(h)=0$ である。
+従って $Pe_1=p e_1$、$Ph=d h$ である。
+$d=0$ なら $h\in\ker(BP)$ であり，圧縮接合が $Bh\in L$ を強制するので矛盾する。
+従って $d\ne0$ である。
+また $[P,B]|_{\ker B}$ は非零なので $BPz=k(e_1+h)$、$k\ne0$ である。
+$BPz$ と $BPh$ は独立だから，積の階数二より $BP(V)=\langle e_1,h\rangle$ となる。
+従って $P$ の値に $e_3$ 成分はない。
+
+この像の条件と交換子の条件から，次の形を得る。
+\[
+\begin{aligned}
+ Pe_1&=p e_1,& Ph&=d h,\\
+ Pe_2&=r e_1-p\lambda^{-1}h,\qquad&
+ Pz&=u e_1+k e_2+wz+k\lambda^{-1}h,\\
+ Pe_3&=a e_1+b e_2+jz+\lambda^{-1}(b-\rho)h,\qquad&
+ \rho&=r+p/\lambda .
+\end{aligned}
+\]
+$K=\ker(BP)$ の基底は
+\[
+ e_1,\qquad e_2+\frac{p}{\lambda d}h,\qquad
+ x=e_3-\frac{b}{k}z+\frac{\rho}{\lambda d}h
+\]
+である。$g(X)=(1-tX)(1-(t+1)X)$ とすると，接合は $g(P)P=B$ を
+$K\to V/L$ で要求する。
+最初の二本の評価は $p g(p)=0$、$r g(p)=1-p/d$ である。
+従って $p\ne0$ なら $g(p)=0$ かつ $d=p$ である。
+
+$x$ に対し $Px=(a-bu/k)e_1+(j-bw/k)z$、
+$Bx=e_2+(\rho/d)h$ である。
+接合の $e_2$ 成分により $j-bw/k\ne0$ となり，
+$z$ 成分から $g(w)=0$ を得る。特に $w\ne0$ である。
+$g(X)=1+\ell X+mX^2$ と書き，$A_y=\ell+m(y+w)$ と置く。
+$V/L$ で $h=-e_1$ として計算すると
+\[
+ [g(P)z]=
+ \bigl(uA_p-kA_d/\lambda+km\rho\bigr)[e_1]
+   +kA_0[e_2]+g(w)[z].
+\]
+従って $\lambda$ を動かすとき，
+$p,d,k,b,w,j,\rho,a-bu/k,uA_p-kA_d/\lambda$ を固定すれば，
+$x$ の接合条件は保たれる。
+最初の二本の条件も，$p=0$ なら $r=\rho$ が一定であり，
+$p\ne0$ なら $g(p)=0$ であるため保たれる。
+
+実際，$A_p\ne0$ なら $u$ を調整して $uA_p-kA_d/\lambda$ を一定にできる。
+$A_p=0$ なら $p\ne0$ である。というのも
+$A_0=(g(w)-1)/w=-1/w\ne0$ だからである。
+このとき $d=p$ なので $A_d=0$ となり，$u$ を固定できる。
+以上により $\lambda$ を可変とし，表示に従って $r,u,a$ を調整すると，
+積階数二，交換子階数一と圧縮接合零が保たれる。
+$Q=I-tP$ として元の行列束を正規化点で固定すれば，接合階数十八を保つ変形である。
+正規化点を固定した基底変換の接方向では $B$ の跡は一定だが，
+この変形では $\operatorname{tr}B=\lambda$ が一次で変化する。
+従って第二方向の剛性に反する。
+\end{proof}
