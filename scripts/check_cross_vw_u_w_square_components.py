@@ -4802,6 +4802,28 @@ def check_quartic_bordered_two_zero_central():
     print("quartic bordered two: zero central first coefficient fixed branch is non-Schur")
 
 
+def check_quartic_bordered_two_fourth_one():
+    x, y = (0, 1, 1, 1, 2), (1, 1, 2, 2, 3)
+    _, compressed, (U, V, _), W, _, _ = chart((x, y, (2, 1), (1, 5, 8, 3, 1)))
+    X, Z, Y, T = U[2:3, 1:4], U[3:4, 1:4], V[2:3, 1:4], V[3:4, 1:4]
+    f = V[4, 4]
+    base = {**dict.fromkeys(U[:2, 0], 0), **dict(zip(V[:2, 0], [1, 0])),
+            V[2, 3]: 0, V[3, 3]: 0}
+    third = dense(compressed[2][0]).xreplace(base)
+    assert third[:, 0] == s.zeros(4, 1)
+    third[3:4, :] = (third[3:4, :]-f*third[1:2, :]).applyfunc(s.expand)
+    assert third[:, 1:] == s.Matrix([
+        [Z[2], Z[0], T[0], T[1], 0],
+        [-X[2], -X[0], X[0]-Y[0], X[1]-Y[1], X[2]],
+        [0, 0, *Z], [0, 0, *(-f*X)],
+    ])
+    normal = {**base, U[4, 4]: 0, **dict.fromkeys(X, 0), Z[2]: 1}
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=-2)
+    assert bound == 3
+    assert DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(normal)).rank() == 2
+    print("quartic bordered two fourth one: projected block and fixed branch verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4896,3 +4918,4 @@ if __name__ == "__main__":
     check_quartic_bordered_two_one_one_final()
     check_quartic_bordered_two_two_one_ranks()
     check_quartic_bordered_two_zero_central()
+    check_quartic_bordered_two_fourth_one()
