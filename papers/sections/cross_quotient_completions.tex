@@ -6036,3 +6036,31 @@ $(m,p,a),(n,q,b)$ とし、$G=(g,h),T=(z,j)$ と書く。
 行列式、自己準同型階数は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[第一末端列が零の枝の排除]
+\label{prop:cross-vw-u-w-square-both-bordered-rank-two-zero-tail}
+前命題の二形のうち $(P,Q)=(0,e_1)$ の非零行列式点は
+第二方向の剛性を持たない。
+\end{proposition}
+\begin{proof}
+前命題の記号で $F=(e,f),R=(r,d)$ と書く。$G=0$ であり、
+接合の上限階数式から $n=z=0$ が従う。
+$j\ne0$ では $e=r=0$ であり、さらに $d\ne0$ なら $m=a=0$ である。
+後者では代入後の上限階数式は恒等的に成り立ち、
+$w^2v^2(du+jv)$ の射影類を $j$ の変化で動かせる。
+
+$j=0$ かつ $d\ne0$ なら $a=0,m=r(p-q)/d,e=rf/d$ が従う。
+この代入で上限階数式は恒等的に成り立ち、
+$w^2uv(ru+dv)$ の射影類を $r$ の変化で動かせる。
+いずれの変形でも階数下限は開条件である。
+
+$d=0$ の残る二枝を調べる。$j\ne0$ なら上で得た
+$e=r=0$ を課す。$j=0$ なら行列式非零から $r\ne0$ であり、
+上限階数式から $f=0$ を得る。各線型部分空間では
+上限階数式が恒等的に成り立ち、一般点が指定接合階数を持つ。
+その開部分上の第二方向の接合微分は核から余核への写像として
+定義され、一般階数は両方とも二十二である。
+従って開部分の全点で階数は高々二十二であり、剛性に必要な
+二十六に達しない。上限階数式の帰結、各代入と階数は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}

@@ -2724,6 +2724,41 @@ def check_both_bordered_rank_two_boundary():
     print("rank-two both-bordered boundary: proportional heads and independent tails excluded")
 
 
+def check_both_bordered_rank_two_zero_tail():
+    x, y, w_ranks, _ = BOTH_BORDERED_RANK_TWO_CUBIC_PROFILE
+    profile = (x, y, w_ranks, (0, 4, 8, 5, 1))
+    blocks, _, (U, V, _), W, _, equations = chart(profile)
+    e, f = U[3, 1:3]
+    r, d = U[4, 1:3]
+    m, p, a = U[2, 1:4]
+    n, q, _ = V[2, 1:4]
+    z, j = V[4, 1:3]
+    u, v, w = s.symbols("u v w")
+    keys = (*U[:2, 0], *V[:2, 0], *U[3:5, 3], *V[3:5, 3], *V[3, 1:3])
+    base = dict(zip(keys, (1, 0, 0, 1, 0, 0, 1, 0, 0, 0)))
+    assert_localized_implications(equations, base, 1, [n, z])
+    assert_localized_implications(equations, base, j, [e, r])
+    assert_localized_implications(equations, base, j*d, [m, a])
+    assert_localized_implications(equations, {**base, j: 0}, d,
+                                  [a, d*m-r*(p-q), d*e-r*f])
+    assert_localized_implications(equations, {**base, j: 0, d: 0}, r, [f])
+    for sub, determinant in (
+        ({**base, **dict.fromkeys((n, z, e, r, m, a), 0)}, w**2*v**2*(d*u+j*v)),
+        ({**base, **dict.fromkeys((n, z, j, a), 0), m: r*(p-q)/d, e: r*f/d},
+         w**2*u*v*(r*u+d*v)),
+    ):
+        assert all(s.cancel(equation.xreplace(sub)) == 0 for equation in equations)
+        computed = (u*U+v*V+w*W).xreplace(sub).det(method="domain-ge")
+        assert s.cancel(computed-determinant) == 0
+    for zeros in ((n, z, e, r, d), (n, z, j, d, f)):
+        sub = {**base, **dict.fromkeys(zeros, 0)}
+        assert all(s.expand(equation.xreplace(sub)) == 0 for equation in equations)
+        assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                     for block in blocks) == profile[3]
+        assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == 22
+    print("rank-two both-bordered zero first tail: moving determinants or differential rank 22")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -2771,3 +2806,4 @@ if __name__ == "__main__":
     check_both_bordered_companion_cubic()
     check_both_bordered_rank_two_cubic()
     check_both_bordered_rank_two_boundary()
+    check_both_bordered_rank_two_zero_tail()
