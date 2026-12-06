@@ -1,8 +1,8 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.594。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.595。[研究方針](../00_research_plan.md) が再開の入口。
 
-v0.594 の行列束と加法持上げの次元検査は `python scripts/check_e22_singular_joint_dimensions.py` で再現する。二、三、四重みで27、702、446階数割当てが残り、接合階数代表は4、64、60。最新版の組版・全計算の通し検証は未実施。
+v0.595 の行列束と加法持上げの同時次元検査は `python scripts/check_e22_singular_joint_dimensions.py` で再現する。二、三、四重みで27、681、438階数割当てが残り、接合階数代表は4、62、54。直前の個別上界は [v0.594 の保存版](https://github.com/uedakazushi/nc-v5/commit/6b2f44dbd4c06e2631542eafd0751b796b4612e9) で再現できる。最新版の組版・全計算の通し検証は未実施。
 
 v0.593 の異基点 E22 型の零第二行列式枝の五重み排除は `python scripts/check_e22_singular_rank_charts.py` で再現する。五重みは接合余次元と係数支持で全排除し、連結条件後の二から四重みの代表数は6、69、69。最新版の組版と全計算の通し検証は未実施。
 
