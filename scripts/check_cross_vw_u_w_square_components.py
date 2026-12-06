@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify geometric exclusions and boundary reductions for rank strata."""
 
-from itertools import product
+from itertools import combinations, product
 
 import sympy as s
 from sympy.polys.matrices import DomainMatrix
@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE, COMPLEMENT_QUADRATIC_CUBIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE, INVARIANT_LINE_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE, TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -1848,16 +1848,12 @@ def check_complement_quadratic_cubic():
 
     unit_a = {**dict(zip(A, s.eye(2))), **dict.fromkeys(P, 0)}
     unit_b = {**dict(zip(B, s.eye(2))), **dict.fromkeys(Q, 0)}
-    split = {**dict(zip(A, s.diag(1, 0))), **dict(zip(B, s.diag(0, 1))),
-             P[0]: 0, Q[1]: 0}
     assert_localized_implications(equations, {**unit_a, c: 0, d: 1}, 1, [1])
     assert_localized_implications(equations, {**unit_a, c: 1}, 1,
                                   [d, (a-b)*B.det(), Q.row_join(B[:, 0]).det()])
     assert_localized_implications(equations, {**unit_b, c: 1}, 1, [a-b, P[1]])
     assert_localized_implications(equations, {**unit_b, c: 0, d: 1}, 1,
                                   [a-b, A.det(), *(P.row_join(A[:, i]).det() for i in range(2))])
-    for tail, conclusion in (({c: 1}, d*P[1]), ({c: 0, d: 1}, P[1])):
-        assert_localized_implications(equations, {**split, **tail}, 1, [conclusion])
 
     lam, mu, x, y, z, f, g = s.symbols("lam mu x y z f g")
     assert all(len(s.Poly(poly.xreplace({**unit_b, c: 1, b: a, P[1]: 0}), d).monoms()) <= 1
@@ -1870,16 +1866,73 @@ def check_complement_quadratic_cubic():
         {**unit_a, c: 1, d: 0, **dict.fromkeys(B[:, 0], 0)},
         {**unit_b, c: 1, d: 0, b: a, P[1]: 0},
         {**unit_b, c: 0, d: 1, b: a, **dict(zip(P.row_join(A), column*row))},
-        {**split, c: 1, P[1]: 0},
     ):
         assert all(s.expand(poly.xreplace(sub)) == 0 for poly in equations), sub
 
-    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
-    assert tuple(bound for bound, _ in endomorphisms) == (1, 3, 7, 11, 5, 1)
-    for sub in ({**split, c: 1, d: 0}, {**split, c: 0, d: 1, P[1]: 0}):
-        bound, rows = endomorphisms[2]
-        assert DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank() < bound
+    check_quadratic_complement_split(profile, equations, W, A, B, P, Q, c, d)
     print("cubic with a quadratic complement: moving determinants or Schur obstructions")
+
+
+def check_quadratic_complement_split(profile, equations, W, A, B, P, Q, c, d):
+    """Check the singular endpoints while fixing the incoming W line."""
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    for index, projector in enumerate((s.diag(0, 1), s.diag(1, 0), s.Matrix([[0, 0], [1, 1]]))):
+        base = {**dict(zip(A, s.eye(2)-projector)), **dict(zip(B, projector))}
+        top, bottom = P[0, :], P[1, :]
+        zero_rows = ({}, dict.fromkeys(bottom, 0), dict.fromkeys(top, 0))[index]
+        moving_zero = (dict.fromkeys(bottom, 0), dict.fromkeys(P, 0), dict.fromkeys(P, 0))[index]
+        assert_localized_implications(equations, {**base, **dict(zip(Q, -P)), c: 1}, d,
+                                      list(moving_zero))
+        moving_p = P.xreplace(moving_zero)
+        moving = {**base, **moving_zero, **dict(zip(Q, -moving_p)), c: 1}
+        assert all(s.expand(poly.xreplace(moving)) == 0 for poly in equations)
+
+        fixed_u = {**base, **zero_rows, **dict(zip(Q, -P.xreplace(zero_rows))), c: 1, d: 0}
+        if zero_rows:
+            assert_localized_implications(equations, {**base, **dict(zip(Q, -P)), c: 1, d: 0},
+                                          1, list(zero_rows))
+        fixed_v = {**base, **dict(zip(Q, -P)), c: 0, d: 1}
+        for sub in (fixed_u, fixed_v):
+            assert any(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank() < bound
+                       for bound, rows in endomorphisms)
+
+
+def check_two_column_complement_cubic():
+    profile = TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    c, d = U[4, 4], V[4, 4]
+    P, Q = U[2:4, :2], V[2:4, :2]
+    A, B = U[2:4, 2:4], V[2:4, 2:4]
+    assert W.todok() == {(0, 0): 1, (1, 1): 1, (2, 4): 1}
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant-w**2*(c*u+d*v)*(u*A+v*B).det()) == 0
+
+    unit_a = {**dict(zip(A, s.eye(2))), **dict.fromkeys(P, 0)}
+    unit_b = {**dict(zip(B, s.eye(2))), **dict.fromkeys(Q, 0)}
+    assert_localized_implications(equations, {**unit_a, c: 0, d: 1}, 1, [1])
+    def minors(matrix):
+        return [matrix[:, [i, j]].det() for i, j in combinations(range(matrix.cols), 2)]
+
+    assert_localized_implications(equations, {**unit_a, c: 1}, 1,
+                                  [d, *minors(Q.row_join(B[:, 0]))])
+    assert_localized_implications(equations, {**unit_b, c: 1}, 1, list(P[1, :]))
+    assert_localized_implications(equations, {**unit_b, c: 0, d: 1}, 1, minors(P.row_join(A)))
+    zero_bottom = dict.fromkeys(P[1, :], 0)
+    assert all(len(s.Poly(poly.xreplace({**unit_b, **zero_bottom, c: 1}), d).monoms()) <= 1
+               for poly in equations)
+
+    x, y, z, h, f, g = s.symbols("x y z h f g")
+    column = s.Matrix([f, g])
+    for sub in (
+        {**unit_a, c: 1, d: 0, **dict(zip(Q.row_join(B[:, 0]), column*s.Matrix([[x, y, z]])))},
+        {**unit_b, c: 1, d: 0, **zero_bottom},
+        {**unit_b, c: 0, d: 1, **dict(zip(P.row_join(A), column*s.Matrix([[x, y, z, h]])))},
+    ):
+        assert all(s.expand(poly.xreplace(sub)) == 0 for poly in equations)
+
+    check_quadratic_complement_split(profile, equations, W, A, B, P, Q, c, d)
+    print("two-column cubic complement: moving determinants or Schur obstructions")
 
 
 if __name__ == "__main__":
@@ -1915,3 +1968,4 @@ if __name__ == "__main__":
     check_rectangular_pencil_cyclic_rows()
     check_rectangular_pencil_eigenrow()
     check_complement_quadratic_cubic()
+    check_two_column_complement_cubic()

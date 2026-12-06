@@ -61,6 +61,7 @@ CUBIC_FACTOR_QUARTIC_PROFILE = ((0, 0, 1, 1, 1), (0, 1, 2, 2, 2), (1, 1), (3, 7,
 INVARIANT_LINE_QUARTIC_PROFILE = ((0, 0, 0, 1, 2), (1, 1, 1, 2, 2), (1, 1), (0, 3, 6, 6, 3))
 RECTANGULAR_QUARTIC_PROFILE = ((0, 1, 1, 1, 2), (1, 2, 2, 2, 2), (1, 1), (0, 5, 8, 4, 1))
 COMPLEMENT_QUADRATIC_CUBIC_PROFILE = ((0, 1, 1, 1, 2), (0, 1, 2, 2, 3), (1, 1, 1), (1, 5, 6, 5, 1, 0))
+TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE = ((0, 0, 0, 0, 1), (0, 0, 1, 1, 2), (2, 1), (1, 5, 8, 4, 0))
 
 
 def extension_positions(source, target, degrees, arrows):
@@ -1532,7 +1533,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             INDEPENDENT_ROWS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE,
                             TWO_QUADRATICS_QUARTIC_PROFILE, CUBIC_FACTOR_QUARTIC_PROFILE,
                             INVARIANT_LINE_QUARTIC_PROFILE, RECTANGULAR_QUARTIC_PROFILE,
-                            COMPLEMENT_QUADRATIC_CUBIC_PROFILE,
+                            COMPLEMENT_QUADRATIC_CUBIC_PROFILE, TWO_COLUMN_COMPLEMENT_CUBIC_PROFILE,
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1625,7 +1626,7 @@ def main():
             "Laurent joint support": 1,
             "Schur localized incidence": 2,
             "a1 open condition": 4,
-            "both deferred": 20,
+            "both deferred": 19,
             "bounded ideal": 5,
             "cofactor pairings": 7,
             "compressed second rigidity": 2,
@@ -1647,9 +1648,9 @@ def main():
             "low-degree rank": 7,
             "lower rank": 10,
             "reduced extension support": 13,
-            "geometric component exclusion": 8,
+            "geometric component exclusion": 9,
             "second support": 8,
-        }, {2: 5, 3: 6}, 8, 23, 0, {}),
+        }, {2: 5, 3: 5}, 7, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
             "Schur localized incidence": 4,
