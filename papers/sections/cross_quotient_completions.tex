@@ -15290,3 +15290,103 @@ $N(t,s,1)=I$ を保つ基底変換の接方向なら $\operatorname{tr}\dot B=0$
 系~\ref{cor:cross-product-distinct-roots-three-two-zero-triple} から
 残る二成分はともに非零となる。
 \end{proof}
+
+\begin{corollary}[積階数二における零固有値部分 $(3,1)$ の全排除]
+\label{cor:cross-product-distinct-roots-three-two-zero-triple-all}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ なら，
+零固有値部分の Jordan 型 $(3,1)$ は起こらない。
+\end{corollary}
+\begin{proof}
+正則束は系~\ref{cor:cross-product-distinct-roots-three-two-zero-triple-regular} で排除済みである。
+特異束では $s\lambda=1$ である。実際，唯一の非零固有値を $\lambda$ とすると
+$I-sB$ が特異だからである。
+系~\ref{cor:cross-product-distinct-roots-three-two-middle-excluded} により
+交換子像は $L=\langle e_1+h\rangle$ とできる。
+$B$ の Jordan 基底を $(e_1,e_2,e_3,z,h)$ とし，
+$K=\ker(BP)$、$D=B(I-sB)$、$g(X)=1+\ell X+mX^2=(1-tX)(1-(t+1)X)$ と置く。
+巡回跡により $[P,B]e_1=[P,B]h=0$ である。
+$P$ は $\operatorname{im}B$ を保ち，$[P,B]z=-BPz\ne0$ なので，
+積像と交換子から
+\[
+\begin{aligned}
+ Pe_1&=p e_1,\qquad &Ph&=d h,\\
+ Pe_2&=r e_1+q e_2+(q-p)\lambda^{-1}h,\qquad&
+ Pz&=u e_1+k e_2+wz+k\lambda^{-1}h,\\
+ Pe_3&=a e_1+b e_2+q e_3+jz+\lambda^{-1}(q+b-\rho)h,\qquad&
+ \rho&=r+p/\lambda
+\end{aligned}
+\]
+となる。ここで $k\ne0$ である。接合条件は $g(P)P=D$ を $K\to V/L$ で要求する。
+
+$q\ne0$ の場合，$BPe_3$ は非零の $e_2$ 成分を持ち，
+$BPz=k(e_1+h)$ である。$BPh=\lambda d h$ と
+$BPe_2=q(e_1+h)-p h$ を合わせると，積の階数二により $p=d=0$ となる。
+従って $K\subseteq\langle e_1,e_2,z,h\rangle$ であり，この四次元空間は $P$ 不変である。
+$Pe_3$ に $z$ の倍数を加えても $BP$、$[P,B]$ と接合条件は変わらない。
+この変形が正規化を保つ基底変換の接方向なら，$B$ と可換な $T$ で
+$[T,P]$ がこの変化を与える。そのような $T$ は
+\[
+ Te_1=x e_1,\quad Te_2=y e_1+x e_2,\quad
+ Te_3=v e_1+y e_2+x e_3+\xi z,\quad Tz=\eta e_1+\omega z,\quad Th=\nu h
+\]
+と書ける。
+$[T,P]e_2$ の $e_1$ 成分は $qy$ なので $y=0$ である。
+$[T,P]z$ の $e_2$ 成分は $k(x-\omega)$ なので $\omega=x$ である。
+さらに $[T,P]e_3$ の $e_2$ 成分は $-k\xi$ なので $\xi=0$ である。
+そこで $[T,P]e_3$ の $z$ 成分 $(q-w)\xi+j(\omega-x)$ は零となる。
+従ってこの変形は第二方向の剛性に反する。
+
+$q=0$、$d\ne0$ の場合，前の正則束の証明と同じ積の核の基底を用いる。
+$D$ は $h$ を消すので，最初の二本の接合条件は $pg(p)=0$、$rg(p)=1$ となり，
+$p=0$、$r=1$ を得る。第三の基底元での接合の $e_2,z$ 成分から
+$j-bw/k\ne0$、$g(w)=0$ を得る。従って $w\ne0$ である。
+前の証明と同じく $A_y=\ell+m(y+w)$ と置くと，
+$[g(P)z]$ の $e_1$ 成分は $uA_0-k A_d/\lambda+km$ であり，
+$A_0=-1/w\ne0$ である。
+従って $d$ を動かして $u$ と $a$ を調整し，
+$uA_0-kA_d/\lambda$ と $a-bu/k$ を固定できる。
+このとき第三の基底元の $D$ による値 $e_2-s e_1$ は一定であり，
+接合は保たれる。積と交換子の階数も保たれるが，
+$\operatorname{tr}P=d+w$ が変化するため第二方向の剛性に反する。
+
+残る $q=d=0$ の場合，もし $p=0$ なら
+$K=\langle e_1,e_2,h\rangle$、$P^2(K)=0$ となり，剛性に反する。
+従って $p\ne0$ である。$K$ の基底は $e_1,h$ と
+$x=e_3-(b/k)z-(\rho/p)e_2$ である。
+$e_1$ から $g(p)=0$ を得る。
+$x$ に対して
+\[
+ Px=(a-bu/k-\rho r/p)e_1+(j-bw/k)z,\qquad
+ Dx=e_2-(s+\rho/p)e_1 .
+\]
+$e_2,z$ 成分により $g(w)=0$、$j-bw/k=-w/k$ を得る。
+実際 $e_2$ 成分が非零なので $j-bw/k\ne0$ であり，
+$z$ 成分から $g(w)=0$、次いで $A_0=-1/w$ を使う。
+$e_1$ 成分の条件は
+\[
+ \frac{w}{k}u A_p+(wm-1/p)\rho=0
+\]
+である。$w=p$ なら $A_p=g'(p)=mp-1/p\ne0$ なので $u=-k\rho/p$ となる。
+ここで $g$ の二根が存在して相異なることは $g(p)=g(w)=0$ と
+$g=(1-tX)(1-(t+1)X)$ に従う。一次の可能性があれば
+$A_p=g'(p)=-1/p\ne0$ でも同じ結論となる。
+
+$B$ と可換な基底変換を行う。$e_2$ に $e_1$ を，$e_3$ に同じ倍数の $e_2$ を加えて
+$\rho=0$ とできる。このとき $w=p$ なら上の等式から $u=0$ である。
+$w\ne p$ なら $z$ に $e_1$ の倍数を加えることで $u=0$ とする。
+さらに $z$ をスカラー倍して $k=1$ とし，
+$e_3$ に $z$ と $e_1$ の倍数を加えて $b=a=0$ とする。
+従って
+\[
+ Pe_1=p e_1,\qquad Pe_2=-(p/\lambda)(e_1+h),\qquad
+ Pe_3=-wz,\qquad Pz=e_2+wz+\lambda^{-1}h,\qquad Ph=0 .
+\]
+混合正規化の格子では $t\in\{0,\dots,5\}$、$s\in\{1,\dots,5\}$ であり，
+$p,w$ は $g$ の根から重複を許して選ぶ。
+全百五組で
+$\dot P=-spE_{11}$、$\dot B=E_{11}$、$\dot Q=-t\dot P-s\dot B$
+は接合行列の階数十八の接方向である。
+これは \texttt{scripts/check\_cross\_singular\_middle\_tangent.py} で有理数上で検査する。
+$\operatorname{tr}\dot B=1$ なので，この場合も第二方向の剛性に反する。
+\end{proof}
