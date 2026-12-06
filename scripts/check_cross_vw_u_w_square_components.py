@@ -4419,6 +4419,39 @@ def check_quartic_double_pencil_last():
     print("quartic double pencil last: three fixed branches are non-Schur")
 
 
+def check_quartic_double_pencil_one_one_fourth():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 2, 2, 2)
+    u, v, w = s.symbols("u v w")
+    for profile, ranks in (
+        ((0, 4, 7, 5, 2), (0, 2, 4, 4, 2)),
+        ((0, 4, 8, 4, 2), (0, 2, 5, 3, 2)),
+        ((0, 4, 8, 5, 1), (0, 2, 5, 4, 1)),
+    ):
+        _, compressed, (U, V, _), W, _, _ = chart((x, y, (1, 1), profile))
+        assert W.todok() == {(0, 2): 1, (2, 4): 1}
+        assert tuple(rank for _, rank in compressed) == ranks
+        a, c, b, d = U[:1, :2], U[1:2, :2], V[:1, :2], V[1:2, :2]
+        C, D = U[3:5, 2:4], V[3:5, 2:4]
+        X, Y = U[2:3, 2:4], V[2:3, 2:4]
+        _, second, third, fourth, fifth = [dense(block) for block, _ in compressed]
+        assert second == D.col_join(-C)
+        assert third == s.Matrix(
+            [[0, 0, *d, 0, 0], [0, 0, *-c, 0, 0]]
+            + [[-dr[1], cr[1], *(cr[0]*b-dr[0]*a), dr[0], 0]
+               for cr, dr in zip(C.tolist(), D.tolist())]
+            + [[Y[1], -X[1], *(Y[0]*a-X[0]*b), X[0]-Y[0], X[1]]]
+            + [[0, 0, 0, 0, *row] for row in C.tolist()]
+        )
+        assert fourth == s.Matrix(
+            [[*-d, *c, 0, 0, 0], [*b, *-a, *a, 0], [0, 0, 0, 0, *c, 0]]
+            + [[*(r*b), *(-r*a), 0, 0, z] for r, z in Y.col_join(D).tolist()]
+        )
+        assert fifth == b.col_join(d)
+        determinant = (u*U+v*V+w*W).det(method="domain-ge")
+        assert s.expand(determinant-w*(u*a.col_join(c)+v*b.col_join(d)).det()*(u*C+v*D).det()) == 0
+    print("quartic double pencil one-one: compressed blocks verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4498,3 +4531,4 @@ if __name__ == "__main__":
     check_quartic_double_pencil_fourth_two()
     check_quartic_double_pencil_last_lower_rank()
     check_quartic_double_pencil_last()
+    check_quartic_double_pencil_one_one_fourth()
