@@ -47,6 +47,7 @@ def check_chart(multiplicity, chart, supports):
                for factor, _ in s.factor_list(s.Poly(forbidden, X, Y))[1]}
     counts = Counter()
     memo = {}
+    multilevel = Counter()
     for weights, b, variables in supports:
         upper = p*b+chart*a*b*p
         lower = p*b*linear-b*(a+p)
@@ -77,7 +78,19 @@ def check_chart(multiplicity, chart, supports):
         conditions = memo[key]
         if not conditions:
             assert weights in ((0, 0, 0, 1, 1), (1, 1, 1, 0, 0))
+        if conditions != ("1",) and weights not in ((0, 0, 0, 1, 1), (1, 1, 1, 0, 0)):
+            assert chart in (2, 3) and conditions == (f"y - {s.Rational(1, chart-1)}",)
+            assert weights in ((1, 2, 0, 0, 1), (1, 2, 1, 0, 1), (1, 3, 1, 0, 2))
+            fixed = residual.subs(Y, s.Rational(1, chart-1))
+            for r, c in product(combinations(rows, 2), combinations(cols, 2)):
+                assert s.expand(fixed.extract(r, c).det()) == 0
+            multilevel[weights] += 1
         counts[conditions] += 1
+    expected_multilevel = Counter()
+    if multiplicity == 1 and chart in (2, 3):
+        expected_multilevel = Counter({(1, 2, 0, 0, 1): 1, (1, 2, 1, 0, 1): 1,
+                                       (1, 3, 1, 0, 2): 1})
+    assert multilevel == expected_multilevel
     return counts
 
 if __name__ == "__main__":
