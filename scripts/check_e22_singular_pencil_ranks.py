@@ -32,6 +32,11 @@ def schur_capacity(source, target, pencils, w):
         for degree, arrow, rank in ((0, "u", u), (0, "v", v),
                                    (1, "w", w[i] if i+1 < width else 0))
     }
+    return graded_schur_capacity(source, target, coefficient_ranks)
+
+
+def graded_schur_capacity(source, target, coefficient_ranks):
+    width = len(source)
     for shift in range(1-width, width):
         sizes = [dims[i]*dims[i+shift] if 0 <= i+shift < width else 0
                  for dims in (source, target) for i in range(width)]
