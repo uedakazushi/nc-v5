@@ -12547,6 +12547,29 @@ $k$ 行と $k+1$ 列を選んで得る余因子ベクトルで生成される。
 計算は \nolinkurl{scripts/check_cross_nodal_torus.py} で再現する。
 \end{proof}
 
+\begin{proposition}[節点値が非零の枝の接合微分の追加検査]
+\label{prop:cross-nodal-value-expanded-cofactor}
+命題~\ref{prop:cross-nodal-value-enlarged-minor-ideal} の残余を再検査すると，
+配置数と階数候補数の上界は次の通りである。
+\[
+\begin{array}{c|rrrr}
+ &r=2&r=3&r=4&r=5\\\hline
+ \text{最初の二型（各型）}&(2,3)&(5,19)&(13,33)&(3,5)\\
+ \text{第三型}&(0,0)&\text{(4,29)}&(12,57)&(5,15)
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+指定階数 $k\le4$ の各ブロックで，非零の $(k+1)$ 次小行列式を順に
+高々二百五十六個取り，八項以下のものを集める。
+これを演算数と文字列表現で整列し，高々七十二式を零単項式に加える。
+指定階数四までの非消滅条件もそのイデアルを法として検査し，
+第一拡大の五方向について余因子の評価行列を作る。
+評価行列の有理関数体上の階数を上から抑えるので，その階数不足は全特殊化で成立する。
+係数環は一変数族のパラメータを含み，検査の上限に達した場合はその段階で排除しない。
+再現は \nolinkurl{scripts/check_cross_nodal_torus.py} による。
+\end{proof}
+
 \subsection{節点値が零で二つの異なる根を持つ非分裂型}
 \label{subsec:cross-coupled-distinct-roots}
 

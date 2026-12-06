@@ -118,11 +118,18 @@ def determinant_coefficients(source, target, weights):
     return [s.Add(*terms) for terms in coefficients.values()]
 
 
-def polynomial_filter(blocks, coefficients, columns, rows, *, extended=False):
+
+def polynomial_filter(blocks, coefficients, columns, rows, *, extended=False, expanded=False):
     variables = sorted({symbol for entries in blocks.values() for value in entries.values()
                         for symbol in value.free_symbols}
                        | {symbol for value in coefficients for symbol in value.free_symbols}, key=str)
     ring, identity = normal_forms(groebner([], variables))
+
+    minor_budget, term_budget, generator_budget = {
+        (False, False): (None, 2, 12),
+        (True, False): (128, 6, 36),
+        (True, True): (256, 8, 72),
+    }[extended, expanded]
 
     @lru_cache(None)
     def equations(degree, rank):
@@ -131,23 +138,23 @@ def polynomial_filter(blocks, coefficients, columns, rows, *, extended=False):
             return ()
         return tuple({
             minor.as_expr() for minor in islice(
-                block_minors(entries, rank+1, ring, identity), 128 if extended else None,
+                block_minors(entries, rank+1, ring, identity), minor_budget,
             )
-            if len(minor) <= (6 if extended else 2)
+            if len(minor) <= term_budget
         })
 
     def test(profile, masks, patterns, requirements, kernel, cokernel):
         # A bounded subset suffices for exclusions and keeps elimination small.
         generators = {s.prod(mask) for mask in masks}
         candidates = {f for degree, rank in zip(blocks, profile) for f in equations(degree, rank)}
-        generators.update(sorted(candidates, key=lambda f: (s.count_ops(f), str(f)))[:36 if extended else 12])
+        generators.update(sorted(candidates, key=lambda f: (s.count_ops(f), str(f)))[:generator_budget])
         basis = groebner(generators, variables)
         reduced_ring, reduce = normal_forms(basis)
         reduce = lru_cache(maxsize=8192)(reduce)
         if not any(reduce(reduced_ring.from_expr(value)) for value in coefficients):
             return "polynomial determinant exclusions"
         for entries, rank in zip(blocks.values(), profile):
-            if 0 < rank <= 2 and next(block_minors(entries, rank, reduced_ring, reduce), None) is None:
+            if 0 < rank <= (4 if expanded else 2) and next(block_minors(entries, rank, reduced_ring, reduce), None) is None:
                 return "polynomial rank exclusions"
         ranks = dict(zip(blocks, profile))
         reduced_blocks = {
@@ -277,6 +284,7 @@ def census():
             coefficients = determinant_coefficients(x, y, weights)
             test_polynomial = polynomial_filter(blocks, coefficients, columns, rows)
             test_extended = polynomial_filter(blocks, coefficients, columns, rows, extended=True)
+            test_expanded = polynomial_filter(blocks, coefficients, columns, rows, extended=True, expanded=True)
             accepted = 0
             for profile in profiles:
                 masks = set().union(*(forbidden[d, k] for d, k in zip(blocks, profile)))
@@ -306,6 +314,10 @@ def census():
                 if obstruction:
                     statuses[f"extended {obstruction}"] += 1
                     continue
+                obstruction = test_expanded(profile, masks, patterns, (req1, req2, req_extension), kernel, cokernel)
+                if obstruction:
+                    statuses[f"expanded {obstruction}"] += 1
+                    continue
                 accepted += 1
             if accepted:
                 surviving[degree] += 1
@@ -333,7 +345,7 @@ if __name__ == "__main__":
          "determinant support exclusions": 110, "projected derivative exclusions": 94, "derivative support exclusions": 13,
          "polynomial determinant exclusions": 11, "polynomial projected derivative exclusions": 51,
          "extension cofactor exclusions": 2, "extended polynomial determinant exclusions": 4,
-         "extended extension cofactor exclusions": 1},
-        {3: 5, 4: 12, 5: 5},
-        {3: 30, 4: 57, 5: 15},
+         "extended extension cofactor exclusions": 1, "expanded extension cofactor exclusions": 1},
+        {3: 4, 4: 12, 5: 5},
+        {3: 29, 4: 57, 5: 15},
     )
