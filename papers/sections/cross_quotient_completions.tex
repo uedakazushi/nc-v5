@@ -13066,3 +13066,63 @@ $[S,[P,B]]=2B[P,B]+[P,B]B$ である。
 その $e_{k-1}$ 成分から $s_{k-1}=2$ であり，
 $[S,B]=B^2$ の $(k-1,k+1)$ 成分から $s_{k-1}-s_k=1$ を得る。
 \end{proof}
+
+\begin{corollary}[型 $(4,1)$ の三段目および非零末端対角の排除]
+\label{cor:cross-coupled-distinct-roots-four-upper}
+型 $(4,1)$ で $\operatorname{rank}(BP)=2$ なら，
+命題~\ref{prop:cross-coupled-distinct-roots-four-position} の基底で
+$k=2$ かつ $P_{33}=P_{44}=0$ である。
+\end{corollary}
+\begin{proof}
+まず $k=3$ とする。$P,S$ は鎖の最初の二段を保ち，
+そこで $P$ の対角は一定、$S$ の対角も一定なので両者は可換である。
+$[S,P]=BP$ を制限すると $P_{11}=P_{22}=0$ である。
+交換子は第三行だけに支持されるので $P_{33}=0$ となる。
+さらに $P_{12}=P_{23}=P_{34}=r$、$P_{13}=P_{24}=u$ である。
+$\beta=b^{\mathsf t}f\ne0$ と置くと，
+$BP$ の非零となりうる三行は
+\[
+ r e_3^{\mathsf t}+u e_4^{\mathsf t},\qquad
+ r e_4^{\mathsf t},\qquad P_{44}e_4^{\mathsf t}-\beta f^{\mathsf t}
+\]
+である。階数二なので $r=0$、$u\ne0$ であり，
+$\ker(BP)=\langle e_1,e_2,e_3\rangle$ となる。
+その上で $P$ は $e_3\mapsto u e_1$ 以外を消すので，
+$P^3$ の純粋な $b_0$ 方向は微分の余分な核方向となり，剛性に反する。
+
+次に $k=2$ とする。$P_{11}=P_{22}=0$ は同様に従い，
+$P_{33}=P_{44}=\lambda$ である。$\lambda\ne0$ と仮定する。
+$P$ の第三・第四行は
+$\lambda e_3^{\mathsf t}+P_{34}e_4^{\mathsf t}-\beta f^{\mathsf t}$、
+$\lambda e_4^{\mathsf t}$ である。
+$P$ の第二行は $f$ 成分が零なので，$BP$ の階数二により第四行の倍数であり，
+$P_{23}=P_{12}=0$ となる。
+
+$S$ の四次鎖上の対角値を $s$ とする。
+証明済みの交換子式により $(S-2B)e_2=se_2$、
+$b^{\mathsf t}(S+B)=sb^{\mathsf t}$ である。
+$S$ は $\ker B$ を保ち，$b^{\mathsf t}e_1=0$、$b^{\mathsf t}f\ne0$ なので，
+$f$ の対角値も $s$ となる。$S$ から $sI$ を引いてよい。
+ここで $S_{34}=0$ は前命題の $s_2=1$ と $s_2-s_3=1$ から従う。
+従って $Se_4$ の成分は最初の二段と $f$ だけであり，
+$f$ の係数を $z$ と置く。
+$P f=P_{1f}e_1-\beta e_3+\omega f$ と書くと，
+$[S,P]e_4=BP e_4$ の $e_3$、$f$ 成分はそれぞれ
+\[
+ z\beta=\lambda,\qquad z(\lambda-\omega)=0
+\]
+となる。ゆえに $\omega=\lambda$ である。
+
+$x=\beta e_3+\lambda f$ と置く。上の行表示より $x\in\ker(BP)$ である。
+$U=\langle e_1,e_3,f\rangle$ は $P$ 不変で，$Pe_1=0$ である。
+$\overline P$ を $U/\langle e_1\rangle$ 上の誘導行列とすると，
+$\overline P\,\overline x=\lambda^2\overline f$ である。
+この商で $\overline P$ は固有値 $\lambda$ の長さ二の Jordan 鎖を持ち，
+$\overline f$ はその巡回ベクトルである。
+ところが圧縮接合が零なので $PQ(Q-P)x-B^2x\in\langle e_2\rangle$ である。
+左辺は $U$ に入り，さらに $B^2x=\beta e_1$ なので，商では
+\[
+ (I-t\overline P)(I-(t+1)\overline P)\overline f=0
+\]
+となる。この多項式は重根を持たず，長さ二の鎖を消せない。従って $\lambda=0$ である。
+\end{proof}

@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.432。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.433。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.433 の系 `cor:cross-coupled-distinct-roots-four-upper` は手計算で再現する。三段目は積の核上で純粋な拡大方向を評価し、二段目の末端対角非零の場合は商の二次 Jordan 鎖に接合多項式を適用する。
 
 v0.432 の命題 `prop:cross-coupled-distinct-roots-four-position` は手計算で再現する。交換子像を Jordan 鎖の一段に正規化し、底の場合を拡大微分で排除し、残る場合の超対角成分を Jacobi 恒等式から求める。
 
