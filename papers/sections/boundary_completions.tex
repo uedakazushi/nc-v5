@@ -1992,3 +1992,63 @@ $\left(\begin{smallmatrix}K\\J\end{smallmatrix}\right)$ は単射である。
 今度は $\operatorname{rank}U\ge\dim V_1$、
 $\operatorname{rank}V\ge\dim V_0$ となる。いずれの場合も接合階数三に矛盾する。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e22-low-rank-cover}
+$E_{22}$ 型の非零第二行列式枝で残る右下階数一・二の剛性 Schur 補完は、
+以下の Jordan 型と整数重みの有限個の配置で覆われる。
+$s=2,3,4,5,6,7$ のいずれかで $N_u+sN_v=I$ と正規化する。
+端点固有値を $0,1/s$ とし、端点以外の一般化固有空間の次元の和を $m$ とする。
+表では大きさ一の端点ブロックを省略する。
+\[
+\begin{array}{c|c|l}
+\operatorname{rank}(PA)&m&\text{大きさ二以上の端点 Jordan ブロック}\\\hline
+1&0&2\\
+1&1&\text{なし}\\
+2&0&3\ \text{または}\ 2,2\\
+2&1&2\\
+2&2&\text{なし}
+\end{array}
+\]
+表の各ブロックは二つの端点のいずれかに置く。
+端点以外の次元二では、異なる固有値、同一固有値の二つの一次ブロック、
+または一つの二次ブロックを取る。固有値そのものはパラメータである。
+
+各 Jordan ブロックには $0,\ldots,h$ の整数重みを一つ割り当てる。
+ただし $h\le4$ で各重みが現れ、$B$ は重みを一つ上げる。
+同じ重み一の定数行列 $X$ が存在して
+\[
+ [X,P]=(I-(1+s)P)B,\qquad [X,B]=-(1+s)B^2
+\]
+を満たす。これらに加え、圧縮行列を $\left(\begin{smallmatrix}
+K_{11}&K_{12}\\K_{21}&PA\end{smallmatrix}\right)$ と書くと
+\[
+ \operatorname{rank}(K_{12}|_{\ker(PA)})
+ +\operatorname{rank}(\pi K_{21})\le 3-\operatorname{rank}(PA),
+ \qquad \pi:\mathbb C^5\to\operatorname{coker}(PA)
+\]
+が必要である。
+\end{proposition}
+
+\begin{proof}
+非零五次行列式は六つの点 $(1,s)$ の少なくとも一つで消えない。
+$PA=P(I-sP)$ の階数は、端点以外の各 Jordan ブロックではその大きさ、
+端点ではその大きさから一を引いた値を加えたものである。
+これは二端点が $x(1-sx)$ の単純根であることから従い、表を与える。
+
+$w\partial_w$ の持上げにより $[H,P]=0$、$[H,B]=B$ となる。
+$H$ の一般固有空間を固有値の $\mathbb Z$ による剰余類にまとめれば、
+各和は $P,B$ を保つので、Schur 性により一つの剰余類だけが現れる。
+途中に重みの欠落があればその前後が直和因子になるので、欠落もない。
+最低の重みを零に移すと、空間の次元五から $h\le4$ となる。
+各重み空間内で $P$ を Jordan 形にできる。
+
+第二側の加法導分 $(u+v)\partial_w$ の持上げを $XN-NY$ とする。
+$N=u(I-sP)+vP+wB$ の係数を比較し、$u$ の係数と $v$ の係数の $s$ 倍を
+加えると $X-Y=(1+s)B$ となる。残る二式が表示した交換子方程式である。
+$X$ を重み差ごとの成分に分け、重み一だけを残しても、
+右辺の二つの重みはそれぞれ一と二なので方程式は保たれる。
+
+最後に $PA$ の階数分のピボットを取ると、残る行列の右下ブロックは零で、
+右上と左下はそれぞれ $K_{12}|_{\ker(PA)}$ と $\pi K_{21}$ に一致する。
+従って残りの階数は両ブロックの階数和以上であり、圧縮階数三から不等式を得る。
+\end{proof}
