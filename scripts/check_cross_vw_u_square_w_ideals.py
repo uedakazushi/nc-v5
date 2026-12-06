@@ -850,6 +850,45 @@ ONE_MIDDLE_FOUR = ((0, 0, 1, 2, 3), (1, 2, 2, 3, 3), (0, 2, 4, 4, 5, 3, 0))
 ONE_MIDDLE_FIVE = (*ONE_MIDDLE_FOUR[:2], (0, 2, 4, 5, 4, 3, 0))
 
 
+ONE_MIDDLE_FINAL = (*ONE_MIDDLE_FOUR[:2], (0, 2, 5, 5, 4, 2, 0))
+
+
+def check_one_middle_final():
+    source, target, ranks = ONE_MIDDLE_FINAL
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases
+    n = s.symbols("n:25")
+    t, a, d, q, h, b, c = (n[i] for i in (2, 7, 12, 8, 13, 17, 22))
+    block = blocks[0]
+    rows = sorted({row for row, _ in block})
+    cols = sorted({col for _, col in block})
+    raw = s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows])
+    for r, central, pivot_rows, pivot_cols, expected in (
+        (0, (1, 0, 0, 1), (3, 0, 1), (1, 2, 3),
+         s.Matrix([[t, t, 0], [-c, 0, 0], [0, a, q], [0, d, h]])),
+        (1, (0, 1, 0, 0), (3, 2, 0), (1, 2, 3),
+         s.Matrix([[-b*h, 0, h], [-c, 0, 0], [0, a, q], [0, d, h]])),
+    ):
+        normal = dict(zip(
+            (n[i] for i in (0, 1, 5, 6, 10, 11, 18, 23, 19, 24)),
+            (r, 0, *central, 1, 0, 0, 1),
+        ))
+        matrix = raw.xreplace(normal)
+        keep_rows = [i for i in range(matrix.rows) if i not in pivot_rows]
+        keep_cols = [i for i in range(matrix.cols) if i not in pivot_cols]
+        residual = matrix.extract(keep_rows, keep_cols) - (
+            matrix.extract(keep_rows, pivot_cols)
+            * matrix.extract(pivot_rows, pivot_cols).inv()
+            * matrix.extract(pivot_rows, keep_cols)
+        )
+        assert residual == expected
+    u, v, w = s.symbols("u v w")
+    pencil = s.Matrix([[u, 0, w*t, 0, 0], [0, v, u*a, w*q, 0],
+                       [0, 0, u*d, w*h, 0], [0, 0, v*b, u, 0], [0, 0, v*c, 0, w]])
+    assert s.expand(pencil.det(method="domain-ge") - u*v*w*(u**2*d-v*w*b*h)) == 0
+    print("one middle column: both zero-degree compressions and rank-one C determinant verified")
+
+
 def check_one_middle_two_profiles():
     source, target, ranks = ONE_MIDDLE_FOUR
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1186,7 +1225,7 @@ def census():
             if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
-                                          TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE):
+                                          TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1217,6 +1256,7 @@ if __name__ == "__main__":
     check_two_row_tail_independent_five()
     check_two_row_tail_independent_six()
     check_one_middle_two_profiles()
+    check_one_middle_final()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -1228,8 +1268,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 38, "remaining second rigidity deferred": 22,
-        "geometric exclusion": 21,
-        "remaining layouts": 21, "remaining rank distributions": 38,
+        "remaining first rigidity deferred": 37, "remaining second rigidity deferred": 21,
+        "geometric exclusion": 22,
+        "remaining layouts": 20, "remaining rank distributions": 37,
     }, counts
     print(dict(counts), flush=True)
