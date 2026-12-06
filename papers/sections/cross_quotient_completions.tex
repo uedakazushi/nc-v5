@@ -13422,3 +13422,40 @@ $x\in\ker\delta$ なら $Bx\in E$ となる。
 第一方向の剛性に反する。
 残る階数の範囲は $c+d+\gamma=3$ と $c\ge1$ から従う。
 \end{proof}
+
+\begin{corollary}[正則 $(u,w)$ 束における二つの積階数二の枝の排除]
+\label{cor:cross-product-distinct-roots-rank-three-p}
+貼合せ型 $(vw,uw(w-u))$ で $\det N(u,0,w)$ が恒等零でない
+rigid Schur completion において，$\operatorname{rank}(BP)=2$ なら
+$\operatorname{rank}P\ge4$ である。
+\end{corollary}
+\begin{proof}
+$\operatorname{rank}(BP)=2$、$\operatorname{rank}P=3$ と仮定する。
+$C=[P,B]$、$K=\ker(BP)$、$W=\operatorname{im}P$、$U=\operatorname{im}B$ と置く。
+系~\ref{cor:cross-product-distinct-roots-zero-product} により
+$\operatorname{rank}C=1$、$\delta=0$ である。
+$x\in\ker P$ なら圧縮接合の評価は $-[Bx]$ なので
+$B(\ker P)\subseteq\operatorname{im}C$ である。
+従って $\dim\ker P=2$ により $\ker P\cap\ker B$ は非零である。
+この共通核の非零ベクトル $z$ と $W+U$ の非零消滅汎関数 $\eta$ があれば
+$z\eta$ が非 scalar な共通自己準同型となる。
+従って Schur 性により $W+U$ は全空間である。
+
+$\operatorname{rank}B=2$ なら $W\cap U=0$ であり，
+$\operatorname{im}(BP)=U$ の $V/W$ への像は二次元である。
+しかし $PB$ の像は $W$ に入るから，これは階数一の交換子 $C$ の像の
+$V/W$ への射影と一致して矛盾する。
+
+残る $\operatorname{rank}B=3$ では $W\cap U$ は一次元である。
+もし $B(\ker P)=0$ なら $\ker P=\ker B$ であり，
+$P^3$ は $P(K)\subseteq\ker B=\ker P$ により $K$ 上で零となって剛性に反する。
+よって $B(\ker P)=\operatorname{im}C\subseteq U$ である。
+このため $PB=BP+C$ の像は $W\cap U$ に入る。
+もし $\operatorname{im}C\subseteq W$ なら $BP=PB-C$ の像も
+$W\cap U$ に入って階数二に反する。
+従って $\operatorname{im}C\cap W=0$ であり，$x\in K$ では
+$PBx=Cx\in W\cap\operatorname{im}C=0$ となる。
+従って $B(K)\subseteq\ker P$、$B^2(K)\subseteq\operatorname{im}C$ である。
+$B^2Q|_K=B^2|_K$ なので，純粋な $a_0$ 方向が接合微分の余分な核を与え，
+第一方向の剛性に反する。
+\end{proof}
