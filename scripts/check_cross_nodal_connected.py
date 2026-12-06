@@ -9,11 +9,14 @@ from math import comb
 import sympy as s
 
 from sympy import QQ
+from sympy.polys.polyerrors import ExactQuotientFailed
 from sympy.polys.rings import ring
 
 from check_coupled_cross_incidence import normal_forms
 from check_coupled_cross_weight_supports import groebner
-from check_cross_nodal_torus import census, first_models, projected_coordinate_test
+from check_cross_nodal_torus import (
+    census, compressed_extension_rows, first_models, projected_coordinate_test,
+)
 from check_cross_nodal_weight_three import normalized_obstruction, zero_weight_charts
 from check_cross_nodal_weight_three_localized import (
     FIRST_LOCALIZED_EXCLUSIONS, FIRST_PROFILE_EXCLUSIONS, CUBIC_EVALUATION_CHART,
@@ -96,7 +99,44 @@ def evaluated_pencil_factors(layout, weights, substitutions, point):
     return tuple(sorted(set(factors), key=str))
 
 
-def pencil_open_possible(case, layout, weights, profile, substitutions, *, degree, max_terms=2, base=None):
+def compressed_rank_obstructed(entries, required, ideal):
+    ring, reduce = normal_forms(ideal)
+    reduce = lru_cache(maxsize=8192)(reduce)
+    return next(block_minors(entries, required, ring, reduce), None) is None
+
+
+def compressed_derivative_obstruction(case, profile, substitutions, ideal):
+    blocks, _, patterns, columns, rows, requirements = case
+    ring, reduce = normal_forms(ideal)
+    reduce = lru_cache(maxsize=8192)(reduce)
+    reduced = tuple({
+        slot: value.as_expr() for slot, entry in block.items()
+        if (value := reduce(ring.from_expr(entry.subs(substitutions))))
+    } for block in blocks.values())
+    evaluate = compressed_extension_rows(reduced, profile, columns, rows, ring, reduce)
+    indices = {degree: i for i, degree in enumerate(blocks)}
+    kernel = {d: len(c)-r for d, c, r in zip(blocks, columns, profile)}
+    cokernel = {d: len(c)-r for d, c, r in zip(blocks, rows, profile)}
+    for pattern, required in zip(patterns, requirements):
+        for degree, rank in required.items():
+            if rank != 1:
+                continue
+            directions = [
+                [(indices[src], col, indices[dst], row, entry.subs(substitutions))
+                 for src, dst, row, col, entry in direction if kernel[src] and cokernel[dst]]
+                for direction in pattern[degree]
+            ]
+            try:
+                # The generator emits only nonzero rows, or None if it cannot finish.
+                if next(evaluate(directions), ()) == ():
+                    return degree, rank
+            except ExactQuotientFailed:
+                continue
+    return None
+
+
+def pencil_open_possible(case, layout, weights, profile, substitutions, *, degree, max_terms=2, base=None,
+                        compressed_derivatives=False):
     if base is None:
         base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=max_terms)
 
@@ -113,9 +153,13 @@ def pencil_open_possible(case, layout, weights, profile, substitutions, *, degre
         )
         if localized.contains(s.Integer(1)):
             continue
-        if projected_obstruction(case, profile, substitutions, localized) is None and (
-            schur_obstruction(layout, weights, substitutions, localized) is None
-        ):
+        if projected_obstruction(case, profile, substitutions, localized) is not None:
+            continue
+        if compressed_derivatives and compressed_derivative_obstruction(
+            case, profile, substitutions, localized,
+        ) is not None:
+            continue
+        if schur_obstruction(layout, weights, substitutions, localized) is None:
             return True
     return False
 
@@ -205,6 +249,22 @@ SPLIT_QUARTIC_CHARTS = {
     (((0, 1, 1, 2, 3), (1, 1, 2, 3, 4)), (1, 2, 4, 5, 4, 2), (2, 1, 1)),
     (((0, 1, 1, 2, 3), (1, 1, 2, 3, 4)), (1, 2, 5, 5, 4, 1), (2, 1, 1)),
     (((0, 1, 1, 2, 3), (1, 1, 2, 3, 4)), (1, 3, 4, 4, 5, 1), (2, 1, 1)),
+}
+
+
+FIRST_CUBIC_DERIVATIVE_PROFILE = (
+    ((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (0, 6, 9, 3, 0),
+)
+
+
+SPLIT_CUBIC_RANK_CHART = (
+    ((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 3, 8, 4, 2), (2, 1),
+)
+
+
+SPLIT_CUBIC_EIGHT_TERM_CHARTS = {
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 3, 6, 7, 2), (2, 1)),
+    (((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (0, 3, 7, 6, 2), (2, 1)),
 }
 
 
@@ -343,6 +403,31 @@ def check(*, degrees=None, model_names=None, localized=False):
                     case, layout, weights, profile, substitutions, degree=3, base=opened,
                 ):
                     continue
+            if degree == 3 and name == "split quadratic" and (
+                layout, profile, ranks
+            ) == SPLIT_CUBIC_RANK_CHART:
+                entries, required = compressed[-1]
+                assert required == 4
+                if compressed_rank_obstructed(entries, required, ideal):
+                    continue
+            if degree == 3 and name == "split quadratic" and (
+                layout, profile, ranks
+            ) in SPLIT_CUBIC_EIGHT_TERM_CHARTS:
+                base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=8)
+                opened = square_schur_open(layout, weights, substitutions, base)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=3, base=opened,
+                ):
+                    continue
+            if degree == 3 and name != "split quadratic" and (
+                layout, profile
+            ) == FIRST_CUBIC_DERIVATIVE_PROFILE and ranks in {(1, 1), (1, 2)}:
+                opened = square_schur_open(layout, weights, substitutions, ideal)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=3, base=opened,
+                    compressed_derivatives=True,
+                ):
+                    continue
             if degree in (4, 5) and not pencil_open_possible(
                 case, layout, weights, profile, substitutions, degree=degree,
             ):
@@ -371,9 +456,8 @@ def check(*, degrees=None, model_names=None, localized=False):
                 layout, profile, ranks
             ) == SPLIT_QUARTIC_RANK_CHART:
                 entries, required = compressed[-2]
-                ring, reduce = normal_forms(ideal)
                 assert required == 4
-                if next(block_minors(entries, required, ring, lru_cache(maxsize=8192)(reduce)), None) is None:
+                if compressed_rank_obstructed(entries, required, ideal):
                     continue
             if degree == 4 and name == "split quadratic" and (
                 layout, profile, ranks
@@ -482,9 +566,9 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (8, 22, 32), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (8, 22, 32), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (8, 28, 41), 4: (12, 26, 31), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (8, 21, 30), 4: (10, 18, 21), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (8, 21, 30), 4: (10, 18, 21), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (8, 26, 38), 4: (12, 26, 31), 5: (0, 0, 0)},
 }
 
 
