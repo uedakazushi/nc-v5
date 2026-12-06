@@ -12799,3 +12799,30 @@ $x$ ではその巡回部分空間に値を取る。
 第一方向の接合微分に余分な核を与える。
 この方向は $a_0=1$ の元の class と独立なので剛性に反する。
 \end{proof}
+
+\begin{corollary}[階数一の二乗と $P$ の核]
+\label{cor:cross-coupled-distinct-roots-kernel}
+命題~\ref{prop:cross-coupled-distinct-roots} の非零行列式枝では，
+$\operatorname{rank}B^2=1$ なら $\ker P\subseteq\ker B^2$ である。
+特に $B$ の Jordan 型が $(3,1,1)$ なら
+$\operatorname{rank}(BP)=1$、$\operatorname{rank}[P,B]=2$ であり，
+圧縮接合写像 $\delta$ は零である。
+\end{corollary}
+\begin{proof}
+$K=\ker(BP)$、$C=[P,B]$ と置く。$x\in\ker P$ なら $x\in K$ かつ $Qx=x$ であり，
+圧縮接合写像は $\delta(x)=-[B^2x]$ を与える。もし $B^2x\ne0$ なら，
+$\operatorname{im}B^2$ は一次元なので，その $\operatorname{coker}C$ への像は
+$\operatorname{im}\delta$ に含まれる。従って純粋な $a_0$ 方向
+$-B^2Q$ の $\ker\delta$ から $\operatorname{coker}\delta$ への微分は零である。
+この方向は $b_2=1$ の元の拡大 class と独立なので剛性に反する。
+従って $\ker P\subseteq\ker B^2$ である。
+
+型 $(3,1,1)$ では $B^2$ の階数は一であり，
+系~\ref{cor:cross-coupled-distinct-roots-three-square} により
+$\operatorname{rank}(BP)=1$ である。
+交換子の階数まで一なら，命題~\ref{prop:cross-coupled-distinct-roots-three-one}
+より $\operatorname{im}P=\ker B^2$ かつ $\dim\ker P=1$ である。
+上で示した核の包含から $\ker P\subset\operatorname{im}P$ となるが，
+同命題の証明は $P$ が $\ker B^2$ 上可逆であることも示している。
+これは矛盾なので交換子の階数は二であり，接合階数式より $\delta=0$ となる。
+\end{proof}
