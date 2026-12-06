@@ -4546,6 +4546,35 @@ def check_quartic_double_pencil_one_one_final():
     print("quartic double pencil final: quotient formulas and negative-weight rank verified")
 
 
+def check_quartic_two_linear_head():
+    x, y = (0, 1, 2, 2, 2), (1, 2, 2, 3, 3)
+    u, v, w = s.symbols("u v w")
+    for profile, ranks in (
+        ((2, 6, 6, 3, 1), (2, 4, 3, 2, 1)),
+        ((3, 6, 6, 3, 0), (3, 4, 3, 2, 0)),
+    ):
+        _, compressed, (U, V, _), W, _, _ = chart((x, y, (1, 1), profile))
+        a, b = U[0, 0], V[0, 0]
+        p, q = U[1, 1], V[1, 1]
+        r, z = U[2, 1], V[2, 1]
+        e, f = U[3:, 2], V[3:, 2]
+        A, B = U[3:, 3:], V[3:, 3:]
+        assert W.todok() == {(0, 1): 1, (1, 2): 1}
+        assert tuple(rank for _, rank in compressed) == ranks
+        first, second, third, fourth, fifth = [dense(block) for block, _ in compressed]
+        assert first == f.row_join(B).col_join((-e).row_join(-A))
+        assert second == s.Matrix([[0, 0, 0, 0, z, 0, 0, 0], [0, 0, 0, 0, -r, 0, 0, 0]]
+                                  + [[*-B[i, :], *A[i, :], q*e[i]-p*f[i], f[i], 0, 0] for i in range(2)]
+                                  + [[0, 0, 0, 0, 0, e[i], *A[i, :]] for i in range(2)])
+        assert third == s.Matrix([[b*r-a*z, z, 0, 0], [a*q-b*p, p-q, 0, 0], [0, r, 0, 0]]
+                                 + [[(a*q-b*p)*f[i], -q*f[i], *B[i, :]] for i in range(2)]).applyfunc(s.expand)
+        assert fourth == s.Matrix([[b, -a, a], [b*q, -a*q, 0], [b*z, -a*z, 0]])
+        assert fifth == s.Matrix([[b]])
+        determinant = (u*U+v*V+w*W).det(method="domain-ge")
+        assert s.expand(determinant+w*(u*a+v*b)*(u*r+v*z)*(u*A+v*B).det()) == 0
+    print("quartic two linear head: both rank-one normalizations verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4630,3 +4659,4 @@ if __name__ == "__main__":
     check_quartic_double_pencil_one_one_zero_row()
     check_quartic_double_pencil_one_one_third_four()
     check_quartic_double_pencil_one_one_final()
+    check_quartic_two_linear_head()
