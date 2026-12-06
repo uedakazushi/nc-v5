@@ -1738,7 +1738,7 @@ def main():
             "Laurent joint support": 8,
             "Schur localized incidence": 4,
             "a1 open condition": 8,
-            "both deferred": 12,
+            "both deferred": 11,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1764,6 +1764,7 @@ def main():
             "lower rank": 2,
             "reduced extension support": 15,
             "second pairings": 1,
+            "second pairings deferred": 1,
             "second support": 14,
         }, {1: 1, 2: 1, 3: 2}, 2, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
