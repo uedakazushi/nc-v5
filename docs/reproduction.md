@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.284。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.285。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.285 の命題 `prop:cross-vw-u-w-square-lower-incidence-quartic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。標準形の局所化帰結、自己準同型階数と残る枝の第二方向の接合微分階数24を確認する。
 
 v0.284 の命題 `prop:cross-vw-u-w-square-head-boundary-quartic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。標準形における局所化帰結、射影行列式が動く代入と自己準同型階数を確認する。
 

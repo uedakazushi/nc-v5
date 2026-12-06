@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -1393,6 +1393,85 @@ def check_head_boundary_quartic():
     print("quartic head boundary: localized implications, moving families and Schur obstructions verified")
 
 
+def check_lower_incidence_quartic():
+    profile = LOWER_INCIDENCE_QUARTIC_PROFILE
+    blocks, compressed, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[0, 0], V[0, 0]
+    X, Y = U[1:4, 1:3], V[1:4, 1:3]
+    A, B = U[4, 3:5], V[4, 3:5]
+    L, M, R = (X[i, :] for i in range(3))
+    P, N, T = (Y[i, :] for i in range(3))
+    p, q, r, t = (*L, *M)
+    e, f, g, j = (*P, *N)
+    k, ell = s.symbols("k ell")
+
+    def put(keys, values):
+        return dict(zip(keys, values))
+
+    assert dense(compressed[-1][0]) == s.Matrix([[b]]) and compressed[-1][1] == 1
+    assert W.todok() == {(0, 1): 1, (1, 3): 1, (2, 4): 1}
+    wedge = s.Matrix.vstack(R, T).det()
+    needed = [A.col_join(B).det(), *(entry*wedge for entry in (*A, *B))]
+    assert set(map(s.expand, needed)) <= equations | {-poly for poly in equations}
+    vertical = {**put(R, (0, 1)), **put(T, (0, ell))}
+    horizontal = {**put(R, (1, 0)), **put(T, (ell, 0))}
+    t_vertical = {**dict.fromkeys(R, 0), **put(T, (0, 1))}
+    t_horizontal = {**dict.fromkeys(R, 0), **put(T, (1, 0))}
+    zero_a = {b: 1, **put([*A, *B], (0, 0, 1, 0))}
+    zero_b = {b: 1, **put([*A, *B], (1, 0, 0, 0))}
+    nonzero_a = {b: 1, **put([*A, *B], (1, 0, k, 0))}
+
+    for tail in (zero_a, nonzero_a):
+        assert_localized_implications(equations, {**vertical, **tail}, 1, [p, e])
+        assert_localized_implications(equations, {**horizontal, **tail, a: 0}, 1, [q, f])
+    for sub, invert, conclusions in (
+        ({**horizontal, **zero_a}, a, [q]),
+        ({**horizontal, **zero_a}, a*f, [t, a*ell-1, a*f*g-r*f+p*j-a*j*e]),
+        ({**horizontal, **nonzero_a}, a, [f, k*q]),
+        ({**horizontal, **nonzero_a}, a*q, [a*ell-1, j]),
+        ({**t_vertical, **zero_a}, a, [q]),
+        ({**t_vertical, **zero_a}, a*p, [a*e-p, a*g-r, t]),
+        ({**t_vertical, **zero_a, p: 0}, a*e, [r*(a-1), t]),
+        ({**t_vertical, **nonzero_a}, a, [e-k*p]),
+        ({**t_vertical, **nonzero_a}, a*k*p, [a*k-1, q, t, a*g-r]),
+        ({**t_vertical, **zero_b}, a*p, [g*(a-1), p*t-q*(r-g)]),
+        ({**t_horizontal, **zero_a}, a, [q]),
+        ({**t_horizontal, **zero_a}, a*f, [p, t, r*(a-1)]),
+        ({**t_horizontal, **nonzero_a}, a, [f, k*q]),
+        ({**t_horizontal, **zero_b}, a*q, [j, (a-1)*(p*t-q*r)]),
+    ):
+        assert_localized_implications(equations, sub, invert, conclusions)
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    required = tuple(bound for bound, _ in endomorphisms)
+    assert required == (3, 10, 11, 4)
+    for sub in (
+        {**zero_a, a: 0},
+        {**nonzero_a, a: 0, **dict.fromkeys(R, 0)},
+        {**horizontal, **zero_a, q: 0, t: 0, T[0]: 1/a, g: r/a+j*(e-p/a)/f},
+        {**horizontal, **zero_b, T[0]: 1/a, f: 0, j: 0},
+        {**t_vertical, **zero_a, p: a*e, r: a*g, q: 0, t: 0},
+        {**t_vertical, **zero_a, p: 0, r: 0, q: 0, t: 0},
+        {**t_vertical, **zero_a, a: 1, p: 0, q: 0, t: 0},
+        {**t_vertical, **nonzero_a, B[0]: 1/a, e: p/a, g: r/a, q: 0, t: 0},
+        {**t_vertical, **zero_b, e: 0, g: 0, t: q*r/p},
+        {**t_horizontal, **zero_a, a: 1, p: 0, q: 0, t: 0},
+        {**t_horizontal, **zero_a, p: 0, q: 0, r: 0, t: 0},
+        {**t_horizontal, **zero_b, a: 1, f: 0, j: 0},
+        {**t_horizontal, **zero_b, f: 0, j: 0, r: p*t/q},
+    ):
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert any(actual < bound for actual, bound in zip(ranks, required)), sub
+
+    fixed = {**t_vertical, **zero_b, a: 1, e: 0, t: q*(r-g)/p}
+    assert all(s.cancel(poly.xreplace(fixed)) == 0 for poly in equations)
+    assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(fixed)).rank()
+                 for block in blocks) == profile[3]
+    assert second_differential_rank([N.xreplace(fixed) for N in (U, V, W)]) == 24
+    print("lower incidence quartic: Schur obstructions and differential rank 24 verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -1416,3 +1495,4 @@ if __name__ == "__main__":
     check_tail_normal_form_quartic()
     check_zero_column_quartic()
     check_head_boundary_quartic()
+    check_lower_incidence_quartic()
