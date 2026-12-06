@@ -15204,3 +15204,62 @@ $Q=I-tP$ として元の行列束を正規化点で固定すれば，接合階�
 この変形では $\operatorname{tr}B=\lambda$ が一次で変化する。
 従って第二方向の剛性に反する。
 \end{proof}
+
+\begin{proposition}[零固有値部分 $(3,1)$ の交換子像の中段正規形]
+\label{prop:cross-product-distinct-roots-three-two-middle-normal}
+命題~\ref{prop:cross-product-distinct-roots-three-two-middle} の仮定のもとで，
+交換子像に三次鎖の中段成分があるとする。
+$g(X)=(1-tX)(1-(t+1)X)=1+\ell X+mX^2$ と置く。
+$m\ne0$、$s\lambda=1$ であり，$B$ の Jordan 基底
+$(e_1,e_2,e_3,z,h)$ を選び直すと，
+\[
+ \operatorname{im}[P,B]=\langle e_2\rangle,\qquad
+ Pe_1=0,\quad Pe_2=e_1,\quad Pe_3=e_2-m^{-1}z,\quad
+ Pz=e_3-(\ell/m)z,\quad Ph=\lambda^{-1}e_1+e_2
+\]
+とできる。
+\end{proposition}
+\begin{proof}
+前命題の記号と基底を用い，$L=\langle e_2+\alpha h\rangle$ とする。
+前命題の証明により $p=d=0$、$r=1$ である。
+$\alpha\ne0$ なら $c=0$ であり，
+$BPe_3=e_1+q(e_2+\alpha h)$、$BPz=k(e_2+\alpha h)$ である。
+従って $K=\langle e_1,e_2,h\rangle$ となり，$P^2(K)=0$ である。
+これは純粋な $b$ 方向の剛性に反する。よって $\alpha=0$ である。
+
+この場合，前命題の証明により $c\ne0$ であり，
+あるスカラー $a,u,w,j$ を用いて
+\[
+ Pe_3=a e_1+e_2+q e_3+jz,\qquad
+ Pz=u e_1+k e_3+wz,\qquad
+ Ph=c(\lambda^{-1}e_1+e_2)
+\]
+と書ける。ここで $k\ne0$ である。
+$K$ は $e_1,e_2,x=e_3-(q/k)z-c^{-1}h$ で張られ，
+$Px=A e_1+Jz$ と書くと $A=a-qu/k-1/(\lambda c)$、$J=j-qw/k$ である。
+もし $J=0$ なら $P(K)\subseteq\langle e_1\rangle$ なので $P^2(K)=0$ となり，
+剛性に反する。よって $J\ne0$ である。
+
+$x$ の接合条件は $g(P)Px\equiv -s e_1 \pmod L$ である。
+$g(P)z$ の $e_3,z$ 成分はそれぞれ
+$k(\ell+m(q+w))$、$1+\ell w+m(kj+w^2)$ なので
+\[
+ \ell+m(q+w)=0,\qquad 1+mkJ=0
+\]
+を得る。特に $m\ne0$ である。
+$g(P)z$ の $e_1$ 成分は $\ell u+m(ka+wu)=m(ka-qu)$ である。
+従って $g(P)Px$ の $e_1$ 成分は
+\[
+ A+Jm(ka-qu)=-1/(\lambda c)
+\]
+であり，$s\lambda=1$ により $c=1$ となる。
+
+最後に $B$ と可換な基底変換で $k=1$、$q=0$、$a=u=0$ とする。
+まず $z$ を $z/k$ に替えて $k=1$ とし，
+次に $e_3$ に $z$ の倍数を加えて $q=0$ とする。
+これらは $e_1,e_2,h$ を固定し，三次鎖の条件を保つ。
+上の等式により $w=-\ell/m$、$j=-1/m$ となる。
+$e_3,z$ にそれぞれ $e_1$ の倍数を加えると，
+$a,u$ の変化を決める二次行列の行列式は $qw-kj=1/m\ne0$ なので，
+両係数を零にできる。これで表示を得る。
+\end{proof}
