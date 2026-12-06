@@ -13126,3 +13126,35 @@ $\overline f$ はその巡回ベクトルである。
 \]
 となる。この多項式は重根を持たず，長さ二の鎖を消せない。従って $\lambda=0$ である。
 \end{proof}
+
+\begin{corollary}[積階数二の全排除]
+\label{cor:cross-coupled-distinct-roots-square-excluded}
+命題~\ref{prop:cross-coupled-distinct-roots} の非零行列式枝で残る候補は，
+$B$ の型 $(4,1),(3,2)$ で $\operatorname{rank}(BP)=1$ の場合に限られる。
+型 $(3,2)$ ではさらに $\operatorname{rank}[P,B]=2$ かつ $\delta=0$ である。
+\end{corollary}
+\begin{proof}
+型 $(4,1)$ で $\operatorname{rank}(BP)=2$ と仮定する。
+系~\ref{cor:cross-coupled-distinct-roots-four-upper} の基底で
+$[P,B]=e_2b^{\mathsf t}$、$\beta=b^{\mathsf t}f\ne0$ であり，
+$P$ の四次鎖上の対角は零である。
+成分式より $Pe_1=0$、$Pe_2=r e_1$、
+$P_{23}=P_{12}=r$、$P_{24}=P_{13}=u$ である。
+$e_2$ は $\ker(BP)$ に入り，$PQ(Q-P)e_2=r e_1$、$B^2Qe_2=0$ である。
+圧縮接合が零なので $r e_1$ は $\operatorname{im}[P,B]=\langle e_2\rangle$
+に入り，$r=0$ となる。
+
+従って $BP$ の非零となりうる行は $u e_4^{\mathsf t}$ と
+$P_{34}e_4^{\mathsf t}-\beta f^{\mathsf t}$ だけであり，
+階数二のために $u\ne0$ である。
+よって $\ker(BP)=\langle e_1,e_2,e_3\rangle$ となる。
+この上で $P$ は $Pe_3=u e_1$ 以外を消すので $P^3$ は $\ker(BP)$ 上零である。
+これは純粋な $b_0$ 方向に独立な微分核を与え，第一方向の剛性に反する。
+
+型 $(3,2)$ で交換子階数一を排除する議論は，
+系~\ref{cor:cross-coupled-distinct-roots-three-two-square} の証明のうち，
+階数一の交換子の表示から始まる型 $(3,2)$ の部分である。
+そこでは積の階数を使わず，巡回跡条件と第一方向の剛性だけで矛盾を得た。
+従って積階数一の場合も交換子階数は一ではなく，
+$c+d+\gamma=3$ により $c=2$、$\gamma=0$ である。
+\end{proof}
