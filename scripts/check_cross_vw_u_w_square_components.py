@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    TWO_QUADRATICS_QUARTIC_PROFILE, RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -1571,6 +1571,43 @@ def check_rank_one_w_quartic():
     print("quartic rank (1,1): both terminal row forms are non-Schur")
 
 
+def check_two_quadratics_quartic():
+    profile = TWO_QUADRATICS_QUARTIC_PROFILE
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    x, y = U[:2, 0], V[:2, 0]
+    C, D = U[2, 1:3], V[2, 1:3]
+    A, B = U[3:5, 3:5], V[3:5, 3:5]
+    assert W.todok() == {(0, 1): 1, (1, 2): 1, (2, 3): 1}
+    u, v, w, lam = s.symbols("u v w lam")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    top = ((u*C+v*D)*(u*x+v*y))[0]
+    assert s.expand(determinant+w*top*(u*A+v*B).det()) == 0
+
+    pairing = (D*x)[0]
+    difference = pairing-(C*y)[0]
+    bracket = C.col_join(D).det()
+    needed = [pairing*x.row_join(y).det(),
+              *(entry*term for entry in B[:, 1] for term in (*tuple(C-D), difference)),
+              *(entry*bracket for entry in B[:, 0])]
+    signed_equations = equations | {-poly for poly in equations}
+    assert set(map(s.expand, needed)) <= signed_equations
+    zero_b = dict.fromkeys(B, 0)
+    assert_localized_implications(equations, zero_b, A.det(), list(D))
+
+    zero_second = dict.fromkeys(B[:, 1], 0)
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert tuple(bound for bound, _ in endomorphisms) == (6, 6, 11, 4, 1)
+    for sub, expected in (
+        ({**dict(zip(D, C)), **dict(zip(y, x))}, 10),
+        ({**zero_second, **dict(zip(D, lam*C))}, 10),
+        ({**zero_second, **dict.fromkeys(C, 0)}, 10),
+        ({**zero_b, **dict.fromkeys(D, 0)}, 9),
+    ):
+        _, rows = endomorphisms[2]
+        assert DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank() == expected
+    print("quartic with two quadratic factors: the weight-zero Schur rank is at most 10")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -1597,3 +1634,4 @@ if __name__ == "__main__":
     check_lower_incidence_quartic()
     check_independent_rows_quartic()
     check_rank_one_w_quartic()
+    check_two_quadratics_quartic()
