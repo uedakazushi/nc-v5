@@ -14,7 +14,9 @@ from check_cross_vw_u_square_w_ideals import block_minors
 from check_cross_vw_u_square_w import generic_decomposition, reflection_excludes_schur
 from check_cross_vw_u_square_w_graded import graded_rank_cases, matching_bound, required_ranks
 from check_cross_vw_u_w_square import candidates
-from check_cross_vw_u_w_square_rank_strata import second_pairings_possible
+from check_cross_vw_u_w_square_rank_strata import (
+    compressed_extension_rows, generic_rank_test, second_pairings_possible,
+)
 from check_linear_kernel_incidence import K, U, V, W
 
 
@@ -119,7 +121,7 @@ def determinant_coefficients(source, target, weights):
 
 
 
-def polynomial_filter(blocks, coefficients, columns, rows, *, extended=False, expanded=False):
+def polynomial_filter(blocks, coefficients, columns, rows, *, extended=False, expanded=False, compressed=False):
     variables = sorted({symbol for entries in blocks.values() for value in entries.values()
                         for symbol in value.free_symbols}
                        | {symbol for value in coefficients for symbol in value.free_symbols}, key=str)
@@ -197,6 +199,26 @@ def polynomial_filter(blocks, coefficients, columns, rows, *, extended=False, ex
             return None
         if result is False:
             return "extension cofactor exclusions"
+        if compressed:
+            evaluate = compressed_extension_rows(
+                tuple(reduced_blocks.values()), profile, columns, rows, reduced_ring, reduce,
+            )
+            for pattern, required in zip(patterns, requirements):
+                for degree, rank in sorted(required.items(), key=lambda item: item[1]):
+                    if not 0 < rank <= 12:
+                        continue
+                    directions = [
+                        [(indices[src], col, indices[dst], row, value)
+                         for src, dst, row, col, value in direction if kernel[src] and cokernel[dst]]
+                        for direction in pattern[degree]
+                    ]
+                    try:
+                        evaluations = list(islice(evaluate(directions), 65))
+                        if len(evaluations) <= 64 and all(row is not None for row in evaluations):
+                            if generic_rank_test(iter(evaluations), rank, reduced_ring, compress=True) is False:
+                                return "normalized compressed derivative exclusions"
+                    except ExactQuotientFailed:
+                        continue
         return None
 
     return test
@@ -235,7 +257,7 @@ def forbidden_monomials(blocks, profiles, parameter):
     return forbidden
 
 
-def census():
+def census(*, degrees=None, survivor=None):
     layouts = []
     prefilter = Counter()
     for source, target, dims, edges, degree, _ in candidates():
@@ -256,6 +278,8 @@ def census():
         first, first_source, first_target = graded_first(extension, weights)
         statuses, surviving, ranks = Counter(), Counter(), Counter()
         for x, y, degree in layouts:
+            if degrees is not None and degree not in degrees:
+                continue
             status, blocks, profiles = graded_rank_cases(
                 x, y, first, first_source=first_source, first_target=first_target,
                 arrow_weights=weights, symbolic_bounds=False,
@@ -318,6 +342,8 @@ def census():
                 if obstruction:
                     statuses[f"expanded {obstruction}"] += 1
                     continue
+                if survivor is not None:
+                    survivor(name, x, y, degree, profile)
                 accepted += 1
             if accepted:
                 surviving[degree] += 1
