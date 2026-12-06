@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.330。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.331。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.331 の命題 `prop:cross-vw-u-w-square-quartic-two-linear-tail` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_two_linear_tail; check_quartic_two_linear_tail()'`
+で圧縮接合ブロックと行列式の二次・一次因子への分解を検算する。
 
 v0.330 の命題 `prop:cross-vw-u-w-square-quartic-bordered-rank-one-terminal` は成分検算で確認する。末端スカラーを持つ階数一・一正規化の圧縮接合ブロックと行列式を検査する。
 

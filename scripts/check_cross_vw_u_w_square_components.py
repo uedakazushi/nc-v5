@@ -4153,6 +4153,35 @@ def check_quartic_bordered_rank_one_terminal():
     print("quartic bordered terminal scalar: rank-one normalization blocks verified")
 
 
+def check_quartic_two_linear_tail():
+    x, y = (0, 0, 1, 2, 2), (1, 1, 2, 2, 3)
+    _, compressed, (U, V, _), W, _, _ = chart((x, y, (1, 1), (1, 5, 6, 4, 2)))
+    assert W.todok() == {(0, 2): 1, (2, 3): 1}
+    assert tuple(rank for _, rank in compressed) == (1, 3, 3, 3, 2)
+    a, c, b, d = U[:1, :2], U[1:2, :2], V[:1, :2], V[1:2, :2]
+    p, q = tuple(U[2:4, 2]), tuple(V[2:4, 2])
+    e, f = tuple(U[4, 3:5]), tuple(V[4, 3:5])
+    first, second, third, fourth, fifth = [dense(block) for block, _ in compressed]
+    assert first == s.Matrix([f, [-i for i in e]])
+    assert second == s.Matrix([
+        [0, 0, q[1], 0, 0], [0, 0, -p[1], 0, 0],
+        [-f[1], e[1], e[0]*q[0]-f[0]*p[0], f[0], 0], [0, 0, 0, *e],
+    ])
+    assert third[:, -1] == s.Matrix([0, 0, 0, 0, 0, f[1]])
+    assert not (set(f) & third[:-1, :].free_symbols)
+    assert third[:, 3:].subs(dict.fromkeys(f, 0)) == s.zeros(6, 1)
+    assert fourth == s.Matrix([
+        [*-d, *c, 0, 0], [*b, *-a, *a], [0, 0, 0, 0, *c],
+        [*(q[0]*b), *(-q[0]*a), 0, 0], [*(q[1]*b), *(-q[1]*a), 0, 0],
+    ])
+    assert fifth == b.col_join(d)
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    pencil = u*a.col_join(c)+v*b.col_join(d)
+    assert s.expand(determinant+w*(u*p[1]+v*q[1])*(u*e[1]+v*f[1])*pencil.det()) == 0
+    print("quartic two linear tail: normalized blocks and determinant verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4222,3 +4251,4 @@ if __name__ == "__main__":
     check_quartic_bordered_terminal_scalar()
     check_quartic_bordered_terminal_companion()
     check_quartic_bordered_rank_one_terminal()
+    check_quartic_two_linear_tail()
