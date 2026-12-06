@@ -12873,3 +12873,39 @@ $qB=q(e_2)e_3^{\mathsf t}$ なので，$q(e_2)\ne0$ なら
 $\ell$ は $e_3^{\mathsf t}$ に比例する。
 従って $Pe_1=PB e_2=0$ である。
 \end{proof}
+
+\begin{corollary}[積像が二段目にある場合の $P$ の核と像]
+\label{cor:cross-coupled-distinct-roots-product-kernel}
+命題~\ref{prop:cross-coupled-distinct-roots-product-line} の基底では
+\[
+ \ker P=\langle e_1\rangle,\qquad
+ \operatorname{im}P=\ker e_2^{\mathsf t}.
+\]
+特に $P$ の階数は四であり，固有値零の Jordan 鎖は一つで，長さは二以上である。
+\end{corollary}
+\begin{proof}
+まず $Pe_1=0$ を示す。$q(e_2)\ne0$ なら引用した命題の結論である。
+$q(e_2)=0$ なら同命題の $q(e_1)=0$ と合わせて $qB=0$ である。
+$PB=a\ell$ と書けば $[S,PB]=(PB)B$ より
+$Sa\ell=a\ell(S+B)$ となる。従って $\ell$ は $S+B$ の左固有汎関数である。
+もし $\ell(e_2)\ne0$ なら，
+$(S+B)e_2=se_2+3e_1$ と $\ell(e_1)=0$ からその固有値は $s$ となる。
+しかし $(S+B)e_3=se_3+2e_2+ue_1+f$（$f\in F$）なので，
+$\ell|_F=0$ と合わせると $\ell(e_2)=0$ となって矛盾する。
+従って $Pe_1=(PB)e_2=a\ell(e_2)=0$ である。
+
+$W=\operatorname{im}P$ と置く。$P$ の第二行は零なので $W\subseteq\ker e_2^{\mathsf t}$、
+また $\operatorname{im}[P,B]\subseteq W+\langle e_2\rangle$ である。
+純粋な $a_0$ 方向の剛性から $B^2|_{\ker(BP)}\ne0$ なので，
+$B^2x$ が $e_1$ の非零倍となる $x\in\ker(BP)$ を取れる。
+圧縮接合写像が零なので
+$B^2x=B^2Qx\in PQ(Q-P)x+\operatorname{im}[P,B]$ である。
+従って $e_1\in W+\langle e_2\rangle$ であり，第二成分を比較して $e_1\in W$ を得る。
+
+もし $W+\operatorname{im}B$ が真部分空間なら，
+その非零消滅汎関数 $\eta$ に対して $e_1\eta$ は $P,B$ の両方と可換である。
+これは $Pe_1=Be_1=0$ によるが，Schur 性に反する。
+従って $W+\operatorname{im}B=W+\langle e_2\rangle$ が全空間であり，
+$W=\ker e_2^{\mathsf t}$ となる。これで核と像が決まり，
+$e_1\in W\cap\ker P$ から零固有値の Jordan 鎖の主張も従う。
+\end{proof}
