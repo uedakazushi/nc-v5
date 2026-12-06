@@ -1,6 +1,6 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.499。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.500。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
 ## 構造研究の再現と検証範囲（2026-12-06 / 第1版）
@@ -27,6 +27,8 @@ python3 scripts/check_global_recognition.py
 ## 境界解析の再現資産
 
 v0.499 の命題 `prop:cross-nodal-value-weight-three-normalized` は `python scripts/check_cross_nodal_weight_three.py` で再現する。重み三の二配置について零重み係数を正規化し、圧縮接合小行列式と微分で全五十六場合を排除する。
+
+v0.500 の命題 `prop:cross-nodal-split-weight-three-normalized` は同じスクリプトで再現する。分裂二次型の重み三を29プロファイルから8プロファイルまで絞り、残る17のブロック階数の場合を照合する。
 
 v0.498 の系 `cor:cross-nodal-value-weight-two-excluded` は `python scripts/check_cross_nodal_weight_two.py` で再現する。先頭列の比例と比例定数の条件を有理数上で検算し、前段に残った配置の全二十場合を排除する。
 

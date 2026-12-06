@@ -12684,6 +12684,30 @@ $(1,4,6,5,2)$、$(1,4,6,6,1)$、$(1,5,6,5,1)$ の各八場合がすべて排除�
 以上の有理数上の検査は \nolinkurl{scripts/check_cross_nodal_weight_three.py} で再現する。
 \end{proof}
 
+\begin{proposition}[節点値が非零の分裂二次型における重み三の追加排除]
+\label{prop:cross-nodal-split-weight-three-normalized}
+分裂二次型の重み三の残余は二配置・八階数プロファイル以下である。
+全重みの残余は十九配置・八十階数プロファイル以下である。
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:cross-nodal-value-expanded-cofactor} の後に残る
+重み三の四配置・二十九階数プロファイルを出発点とする。
+分裂二次型の矢の重みは $(0,1,1)$ であり，
+第二 net の行列式の非零単項式は $u$ 次数が二である。
+したがって $N_u$ の階数は二以上である。
+始域と終域の同重みブロックごとに基底を変え，
+$N_u$ の各ブロックをその階数の単位行列と零で表す。
+階数の和が二以上となる選択の全列挙により，この正規化は全配置を覆う。
+
+各プロファイルと各ブロック階数で，
+接合の定数ピボットを圧縮し，四項以下の上側小行列式を生成元とする
+イデアルで行列式係数と所定階数の小行列式を簡約する。
+それで排除できない場合は命題~\ref{prop:cross-nodal-value-weight-three-normalized}
+と同じ射影微分・余因子検査を行う。
+\nolinkurl{scripts/check_cross_nodal_weight_three.py} の有理数上の検査により，
+二配置・二十一プロファイルが全ブロック階数で排除される。
+\end{proof}
+
 \subsection{節点値が零で二つの異なる根を持つ非分裂型}
 \label{subsec:cross-coupled-distinct-roots}
 

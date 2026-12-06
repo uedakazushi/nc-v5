@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact normalized exclusions on two nodal determinant-weight-three layouts."""
+"""Exact normalized exclusions on nodal determinant-weight-three layouts."""
 
 from itertools import islice, product
 
@@ -17,7 +17,7 @@ LONG_PROFILES = ((1, 4, 6, 5, 2), (1, 4, 6, 6, 1), (1, 5, 5, 5, 2), (1, 5, 6, 5,
 LONG_REMAINING = (1, 5, 5, 5, 2)
 
 
-def zero_weight_charts(source, target):
+def zero_weight_charts(source, target, arrow=1):
     groups = [
         ([i for i, weight in enumerate(target) if weight == degree],
          [j for j, weight in enumerate(source) if weight == degree])
@@ -27,7 +27,7 @@ def zero_weight_charts(source, target):
         if sum(ranks) < 2:
             continue
         substitutions = {
-            s.Symbol(f"n1_{5*i+j}"): int(r == c and r < rank)
+            s.Symbol(f"n{arrow}_{5*i+j}"): int(r == c and r < rank)
             for (rows, cols), rank in zip(groups, ranks)
             for r, i in enumerate(rows) for c, j in enumerate(cols)
         }
@@ -71,12 +71,40 @@ def exclude_short(case):
 def check():
     target_layouts = (SHORT, LONG)
     seen = set()
+    split = {}
+    split_cases = {}
+    _, split_extension, split_weights = tuple(first_models())[2]
+    assert split_weights == (0, 1, 1)
 
     def track(name, source, target, degree, profile):
-        if name != "split quadratic" and (source, target) in target_layouts:
-            seen.add((name, source, target, degree, profile))
+        layout = source, target
+        if name == "split quadratic":
+            if layout not in split_cases:
+                _, split_cases[layout] = prepare_case(*layout, split_extension, split_weights)
+            charts = tuple(zero_weight_charts(*layout, arrow=0))
+            split[layout, profile] = tuple(
+                ranks for ranks, substitutions in charts
+                if normalized_obstruction(split_cases[layout], profile, substitutions) is None
+            )
+        elif layout in target_layouts:
+            seen.add((name, *layout, degree, profile))
 
     census(degrees={3}, survivor=track)
+    assert len(split) == 29
+    split_remaining = {key: ranks for key, ranks in split.items() if ranks}
+    layout = ((0, 1, 1, 2, 2), (1, 1, 2, 2, 3))
+    other = ((0, 0, 1, 1, 2), (0, 1, 1, 2, 3))
+    assert split_remaining == {
+        (layout, (1, 3, 7, 5, 2)): ((2, 2),),
+        (layout, (1, 4, 6, 5, 2)): ((1, 1), (1, 2), (2, 1)),
+        (layout, (1, 4, 7, 4, 2)): ((2, 1), (2, 2)),
+        (layout, (1, 4, 7, 5, 1)): ((2, 1), (2, 2)),
+        (layout, (2, 4, 6, 5, 1)): ((1, 1), (1, 2), (2, 1), (2, 2)),
+        (layout, (2, 4, 7, 4, 1)): ((2, 1), (2, 2)),
+        (layout, (2, 5, 6, 4, 1)): ((1, 2),),
+        (other, (1, 3, 6, 5, 3, 0)): ((1, 2, 0), (1, 2, 1)),
+    }
+    print("split quadratic: 2 layouts, 8 profiles, 17 normalized charts remain")
     assert seen == {
         (name, *layout, 3, profile)
         for name in ("double root", "three roots")
