@@ -136,7 +136,7 @@ def compressed_derivative_obstruction(case, profile, substitutions, ideal):
 
 
 def pencil_open_possible(case, layout, weights, profile, substitutions, *, degree, max_terms=2, base=None,
-                        compressed_derivatives=False, schur_max_rank=6):
+                        compressed_derivatives=False, schur_max_rank=6, schur_weight=1):
     if base is None:
         base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=max_terms)
 
@@ -160,7 +160,7 @@ def pencil_open_possible(case, layout, weights, profile, substitutions, *, degre
         ) is not None:
             continue
         if schur_obstruction(
-            layout, weights, substitutions, localized, max_rank=schur_max_rank,
+            layout, weights, substitutions, localized, max_rank=schur_max_rank, weight=schur_weight,
         ) is None:
             return True
     return False
@@ -239,11 +239,20 @@ SPLIT_QUARTIC_RANK_CHART = (
 )
 
 
+SPLIT_QUARTIC_SCHUR_CHART = (
+    ((0, 1, 2, 3, 3), (1, 2, 3, 3, 4)), (1, 3, 6, 4, 3, 1), (1, 1, 2),
+)
+
+
 SPLIT_QUARTIC_DERIVATIVE_CHARTS = {
     (((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (1, 5, 7, 4, 1), (1, 1)),
     (((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (1, 5, 7, 4, 1), (1, 2)),
     (((0, 0, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 6, 5, 2), (1, 2)),
     (((0, 0, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 7, 4, 2), (1, 2)),
+    (((0, 1, 2, 3, 3), (1, 2, 3, 3, 4)), (1, 3, 5, 5, 3, 1), (1, 1, 1)),
+    (((0, 1, 2, 3, 3), (1, 2, 3, 3, 4)), (1, 4, 5, 4, 3, 1), (1, 1, 2)),
+    (((0, 1, 2, 3, 3), (1, 2, 3, 3, 4)), (1, 4, 6, 3, 3, 1), (1, 1, 2)),
+    (((0, 1, 2, 3, 3), (1, 2, 3, 3, 4)), (1, 4, 6, 4, 2, 1), (1, 1, 2)),
 }
 
 
@@ -542,11 +551,13 @@ def check(*, degrees=None, model_names=None, localized=False):
                 continue
             if degree == 4 and name == "split quadratic" and (
                 layout, profile, ranks
-            ) in SPLIT_QUARTIC_DERIVATIVE_CHARTS:
+            ) in SPLIT_QUARTIC_DERIVATIVE_CHARTS | {SPLIT_QUARTIC_SCHUR_CHART}:
                 opened = square_schur_open(layout, weights, substitutions, ideal)
+                zero_weight_schur = (layout, profile, ranks) == SPLIT_QUARTIC_SCHUR_CHART
                 if opened is None or not pencil_open_possible(
                     case, layout, weights, profile, substitutions, degree=4, base=opened,
-                    compressed_derivatives=True,
+                    compressed_derivatives=True, schur_max_rank=7 if zero_weight_schur else 6,
+                    schur_weight=0 if zero_weight_schur else 1,
                 ):
                     continue
             if degree == 4 and name != "split quadratic" and (
@@ -685,7 +696,7 @@ def check_empty_minor():
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (10, 18, 21), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (10, 18, 21), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (7, 17, 25), 4: (11, 23, 27), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (7, 17, 25), 4: (10, 18, 22), 5: (0, 0, 0)},
 }
 
 
