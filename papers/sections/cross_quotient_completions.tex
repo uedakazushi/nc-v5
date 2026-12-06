@@ -15970,3 +15970,62 @@ $u^2=\lambda'(1-s\lambda')/(\lambda(1-s\lambda))$、初期値 $u=1$ とすれば
 積と交換子の階数も保たれるが $B$ の跡が一次で変化する。
 第二方向の剛性に反するので，$A$ は対角化可能でない。
 \end{proof}
+
+\begin{corollary}[半単純零固有値枝の不変交換子像の全排除]
+\label{cor:cross-product-distinct-roots-three-two-semisimple-invariant-excluded}
+命題~\ref{prop:cross-product-distinct-roots-three-two-semisimple-structure} の仮定のもとで，
+交換子像が $A$ の作用で生成する部分空間はちょうど二次元である。
+\end{corollary}
+\begin{proof}
+前命題の記号で $L=\langle a\rangle$ が $A$ 不変と仮定する。
+その証明により $Ta\notin L$、$X=a f_E$ ($f_E\ne0$) であり，
+$A$ は対角化可能でない。
+$M=\langle a,Ta\rangle$ と置くと，
+$\operatorname{rank}(BP)=2$ により $M=L+\operatorname{im}T$ となる。
+また $Aa=\lambda a$、$[T,A]a\in L$ より
+$A(Ta)\equiv\lambda Ta\pmod L$ なので $M$ は $A$ 不変である。
+$A|_M$ は $\lambda I_M$ である。
+実際，$M$ の基底を $a,Ta$ とすれば $A|_M$ は対角が $\lambda$ の上三角行列であり，
+$T|_M$ の左下成分は一である。交換子の右下成分が零であるから，
+$A|_M$ の右上成分も零となる。
+
+$J=T^{-1}(L)\subset H$ と置く。$T$ の $M/L$ への射影は階数一なので
+$J$ は二次元であり，$K=\ker(BP)$ の $H$ への射影は $J$ である。
+$a\notin J$ なので $J$ は $M$ に含まれず，$H/M$ への射影は全射である。
+$P(K)\subseteq E$ と $P(E+M)\subseteq E+M$ を使うと，
+圧縮接合より $A(I-sA)(J)\subseteq M$ となる。
+従って $A$ の $H/M$ 上の固有値は $\mu=1/s$ である。
+$\lambda\ne\mu$ なら $A$ は対角化可能なので，前命題に反する。
+よって $A=\mu I_H+N$、$N(M)=0$、$F=\operatorname{im}N\subseteq M$ であり，
+$A$ は対角化可能でないので $\dim F=1$ である。
+
+$NT=0$ なので $[T,A]=TN$ である。従って $T(F)\subseteq L$ であり，
+$Ta\notin L$ から $F\ne L$、従って $J\cap M=F$ となる。
+$A(I-sA)=-N$ であり，$\ker T$ 上の圧縮接合から
+$N(\ker T)\subseteq F\cap L=0$、すなわち $\ker T\subseteq M$ を得る。
+もし $T$ が階数一なら $\ker T=M$ となり $Ta\ne0$ に反する。
+従って $T$ は階数二で $\operatorname{im}T=M$ である。
+$T(\ker T)=0$ かつ $J\cap M=F$ なので $\ker T=F$ である。
+特に $TN=0$ である。
+
+$Nh=b$ となる $h\in H\setminus M$ を取り，$H$ の基底を $a,b,h$ とする。
+\[
+ Ta=d a+e b,\qquad Tb=0,\qquad Th=u a+v b,\qquad
+ e\ne0,\quad \Delta=dv-eu\ne0
+\]
+と書く。$K$ の元で $E$ 成分が $x$ なら，$H$ 成分の $h$ 係数は
+$e f_E(x)/\Delta$ である。これは $T$ による値が $-a f_E(x)$ だからである。
+その $P$ による像は $(Sx,0)$ である。
+$g(X)=1+\ell X+mX^2=(1-tX)(1-(t+1)X)$ として，
+圧縮接合を $E$ と $M/L$ に射影すると
+\[
+ g(S)S=0,\qquad m f_E S=-\Delta^{-1} f_E
+\]
+となる。後式では $[Ta]=e[b]$ と $A(I-sA)=-N$ を使う。
+従って $d$ を動かし，$u=(dv-\Delta)/e$ として $\Delta$ を固定すれば，
+接合式，積階数二および交換子階数一を保つ変形が得られる。
+$Q=I-tP-sB$ で正規化点を固定できるが，
+$\operatorname{tr}P=\operatorname{tr}S+d$ が一次で変化する。
+第二方向の剛性に反するので $L$ は不変でない。
+前命題と合わせて巡回部分空間の次元は二となる。
+\end{proof}
