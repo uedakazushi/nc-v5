@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.460。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.461。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.461 の命題 `prop:cross-product-distinct-roots-rank-two-product` は手計算で再現する。二つの純粋な拡大方向の始域と値域を比較し、積像の非不変性から交換子階数一を排除する。
 
 v0.460 の系 `cor:cross-product-distinct-roots-nilpotent-three-one-reverse` と `cor:cross-product-distinct-roots-nilpotent-excluded` は手計算で再現する。逆順積の二階数層で接合を保つ変形を作り、基底変換の接方向と比較する。
 

@@ -14454,3 +14454,51 @@ $H e_2=h e_2+r e_1$、$e_3^{\mathsf t}H=h e_3^{\mathsf t}$ である。
 所望の変形ではこの成分が非零に変化するので，正規化を保つ基底変換の
 接方向ではない。第二方向の剛性に反し，冪零係数の全候補が排除された。
 \end{proof}
+
+\begin{proposition}[混合正規化の係数階数二における積と交換子]
+\label{prop:cross-product-distinct-roots-rank-two-product}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化において $\operatorname{rank}B=2$ なら
+$\operatorname{rank}(BP)=1$ である。
+さらに $P(\ker B)\nsubseteq\ker B$ なら
+$\operatorname{rank}[P,B]=2$、$\delta=0$ であり，
+$\operatorname{im}(BP)$ は $B$ 不変でない。
+\end{proposition}
+\begin{proof}
+$E=\ker B$、$U=\operatorname{im}B$、$K=\ker(BP)$、
+$C=[P,B]$ と置く。命題~\ref{prop:cross-product-distinct-roots-mixed-rank-four}
+の証明により，純粋な $a_0,a_1$ 方向の評価は
+$\operatorname{coker}C$ で $-B^2$、$-D$（$D=B(I-sB)$）である。
+
+積の階数が二なら $P$ は $E$ を保たず，
+$\operatorname{im}C\subseteq U$ で $\operatorname{rank}C=1$ となる。
+従って $C|_E=-BP|_E$ は階数一であり，
+$\dim(K\cap E)=2$、$\dim K=3$ より $K/(K\cap E)$ は一次元である。
+両方向ともこの商を経て一次元の $U/\operatorname{im}C$ に値を取るので
+従属し，剛性に反する。
+
+次に積階数一かつ $P(E)\nsubseteq E$ とする。
+$L=\operatorname{im}(BP)$ と置けば $C(E)=L\subseteq U$ である。
+$L$ が $B$ 不変なら $B$ は一次元の商 $U/L$ に作用し，
+$B^2,D$ の評価はその商においていずれも $B$ の評価の倍数になる。
+従って両方向はすでに $\operatorname{coker}C$ で従属し，剛性に反する。
+よって $L$ は $B$ 不変でない。
+
+ここで $\operatorname{rank}C=1$ と仮定すると $\operatorname{im}C=L$ である。
+$PB=BP+C$ より $P(U)\subseteq L$ であり，$BP(U)\subseteq L$ でもある。
+$B(L)\nsubseteq L$ により $P(U)=0$ を得る。
+従って $\ker P=U$、$\operatorname{rank}P=3$ である。
+$U\subseteq K$ であり，$U$ 上で $\delta=[-D]$ なので，
+$D(U)\nsubseteq L$ なら一次元の $U/L$ は $\operatorname{im}\delta$ に入る。
+この場合 $a_0$ 方向が微分の余核で零となるので矛盾する。
+従って $D(U)\subseteq L$ であり，$D$ は $B$ と可換で $U$ は $B$ 不変なので，
+$L$ が不変でないことから $D(U)=0$ である。
+もし $B|_U$ が可逆なら $D(U)=0$ から $B|_U=(1/s)I$ となり，
+再び $L$ は不変となって矛盾する。
+よって $E\cap U\ne0$ である。$W=\operatorname{im}P$ とすれば，
+共通核 $E\cap U=E\cap\ker P$ が非零なので Schur 性より $W+U=V$ であり，
+次元により $W\cap U=0$ である。
+$x\in\ker\delta$ 上では $D x$ が $PR(R-P)x$ と $L$ を法として一致するから，
+$W\cap U=0$ より $Dx\in L$ となる。
+従って純粋な $a_1$ 方向が微分の核に入り，剛性に反する。
+以上により $\operatorname{rank}C=2$、$\delta=0$ である。
+\end{proof}
