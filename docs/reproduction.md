@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.374。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.375。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.375 の命題 `prop:cross-vw-u-square-w-full-positive-block` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_full_positive_block; check_full_positive_block()'`
+で五つの接合ブロックを検算する。
 
 v0.374 の命題 `prop:cross-vw-u-square-w-three-row-middle` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_three_row_middle; check_three_row_middle()'`

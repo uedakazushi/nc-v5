@@ -477,6 +477,43 @@ TWO_ROW_HEAD = ((0, 1, 1, 1, 2), (1, 1, 2, 3, 3), (1, 4, 5, 6, 2, 0))
 THREE_ROW_MIDDLE = ((0, 0, 1, 2, 2), (1, 2, 2, 2, 3), (1, 3, 6, 5, 3, 0))
 
 
+FULL_POSITIVE_BLOCK = ((0, 0, 1, 1, 2), (1, 1, 2, 2, 3), (1, 2, 5, 7, 3, 0))
+
+
+def check_full_positive_block():
+    source, target, ranks = FULL_POSITIVE_BLOCK
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases
+    n = s.Matrix(5, 5, s.symbols("n:25"))
+    r, t = n[:2, :2], n[:2, 2:4]
+    c, a, h = n[2:4, :2], n[2:4, 2:4], n[2:4, 4:]
+    b, l = n[4:, 2:4], n[4:, 4:]
+    z = s.zeros
+    expected = {
+        -2: -l,
+        -1: s.BlockMatrix([[z(1), b, z(1)], [h, -a, h], [z(1), z(1, 2), l]]).as_explicit(),
+        0: s.BlockMatrix([
+            [z(2), -h, c, z(2), h],
+            [t, z(2, 1), -r, t, z(2, 1)],
+            [-b, l, z(1, 2), z(1, 2), z(1)],
+            [z(2), z(2, 1), z(2), a, h],
+        ]).as_explicit(),
+        1: s.BlockMatrix([
+            [z(2), -t, z(2), t],
+            [-c, a, z(2), z(2)],
+            [z(2), z(2), r, t],
+            [z(1, 2), z(1, 2), z(1, 2), b],
+        ]).as_explicit(),
+        2: s.diag(r, c),
+    }
+    for degree, matrix in expected.items():
+        block = blocks[degree]
+        rows = sorted({row for row, _ in block})
+        cols = sorted({col for _, col in block})
+        assert s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows]) == matrix
+    print("full positive block: graded blocks verified")
+
+
 def check_three_row_middle():
     source, target, ranks = THREE_ROW_MIDDLE
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -743,7 +780,7 @@ def census():
                 continue
             if support is None:
                 counts["torus support deferred"] += 1
-            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE):
+            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -763,6 +800,7 @@ if __name__ == "__main__":
     check_rank_one_tail_five(RECTANGULAR_RANK_ONE_TAIL)
     check_rank_one_tail_five(TWO_ROW_HEAD)
     check_three_row_middle()
+    check_full_positive_block()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -774,8 +812,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 54, "remaining second rigidity deferred": 37,
-        "geometric exclusion": 5,
-        "remaining layouts": 27, "remaining rank distributions": 54,
+        "remaining first rigidity deferred": 53, "remaining second rigidity deferred": 36,
+        "geometric exclusion": 6,
+        "remaining layouts": 27, "remaining rank distributions": 53,
     }, counts
     print(dict(counts), flush=True)
