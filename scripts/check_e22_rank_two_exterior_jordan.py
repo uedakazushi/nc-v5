@@ -77,7 +77,7 @@ def check_chart(multiplicity, chart, supports):
         elif divisor.degree() == 0:
             counts["rank"] += 1
         else:
-            assert chart == 2 and divisor == s.Poly((EXTERIOR-1)**divisor.degree(), EXTERIOR)
+            assert chart == 2 and divisor.monic().as_expr() == s.expand((EXTERIOR-1)**divisor.degree())
             assert divisor.degree() in (1, 2)
             counts["fixed"] += 1
     return counts["rank"], counts["no monomial"], counts["fixed"]
