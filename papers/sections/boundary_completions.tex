@@ -1855,3 +1855,67 @@ $E_{22}$ 型の非零第二行列式枝で右下ブロックが階数三の剛�
 存在するなら、第二行列式は $uv(u-v)m(u,v)$ と書ける。
 二次式 $m$ は $u$ または $v$ で割り切れる。
 \end{corollary}
+
+\begin{proposition}\label{prop:quadratic-distinct-e22-one-simple-endpoint}
+$E_{22}$ 型の非零第二行列式枝で、右下ブロックが階数三の剛性 Schur 補完が
+存在するなら、第二行列式は $u^2v^2(u-v)$ の定数倍である。
+両端での Jordan 型はそれぞれ長さ二の一ブロックである。
+\end{proposition}
+
+\begin{proof}
+両端の核次元はそれぞれ一である。
+命題~\ref{prop:quadratic-distinct-e22-saturated-endpoints-empty} の転置対称性と
+命題~\ref{prop:quadratic-distinct-e22-simple-endpoints} の排除により、
+残るのは両端が重根の場合と、$P=1/s$ 側のみが単純根の場合である。
+後者では $P=0$ の一般化固有空間 $V_0$ 上の作用を $D$ とすると、
+$D$ は長さ二以上の一つの冪零 Jordan ブロックである。
+$Q=V_0/\operatorname{im}D$、$\pi:V_0\to Q$ と置く。
+前命題と同じ記号を用いれば、系~\ref{cor:quadratic-distinct-e22-saturated-third-root}
+の核と像の条件から
+\[
+ B=\begin{pmatrix}K&F&0\\J&G&H\\0&0&0\end{pmatrix},
+ \quad \pi K=0,\quad J(\ker D)=0,\quad
+ (\pi F)P_W=c\pi F,\quad P_WH=cH .
+\]
+ここで $B$ は $\ker P$ を保ち、$P$ の左核を $C$ の左核に写す。
+また $B(V_1)\subseteq\ker C$ であり、$V_1$ への行は $A$ を消すので、
+その行は $V_1$ 上も含めて零である。二つの単射から $\pi F,H$ は非零である。
+$B$ の冪零性と $\ker D$ の一次元性により $K(\ker D)=0$ となる。
+
+圧縮行列の右五列が全像を張る。
+$V_0$ 行を $\pi$ で取った $K_{12}$ は $W$ の列にのみ非零成分
+$s(\pi F)P_W$ を持つ。従って全像のこの成分は、下側の $W$ 成分に
+$s(\pi F)A_W^{-1}$ を施したものに等しい。
+これを左五列に適用する。$B_{W,*}=(J,G,H)$ と書くと
+\[
+ -(\pi F) B_{W,*} L
+ =s(\pi F)A_W^{-1}(P_W B_{W,*}L-B_{W,*}C).
+\]
+$L-sC=A$ を用いて $(\pi F)B_{W,*}A=0$ を得る。
+$A$ は $V_0,W$ 上で可逆なので $\pi FJ=\pi FG=0$ である。
+
+一方、左五列のうち $V_1$ を入力とする下側成分は
+$(P_W-s^{-1}I)H$ であり、$W$ のみに入る。
+従って右五列への持上げの入力として $-(sc)^{-1}H$ を取れる。
+$\mathcal V=V_0\oplus W\oplus V_1$ 全体で見ると、その上側について
+\[
+ -A B H=-(sc)^{-1}(P B+s A B P)H
+\]
+であり、$PH=cH$ を代入すると $P B H=0$ となる。
+従って $DFH=0$ および $GH=0$ が成り立つ。
+$\ker D\subseteq\operatorname{im}D$ だから $\pi FH=0$ でもある。
+
+同型 $i:Q\to V_1$ を一つ選ぶ。
+$V_0,W,V_1$ 上でそれぞれ $FHi\pi,Hi\pi F,0$ と作用する対角写像を考える。
+第一成分は像が $\ker D$ にあり $\operatorname{im}D$ を消し、
+第二成分の左右の固有値はともに $c$ なので、この写像は $P$ と可換である。
+$\pi K=0$ と $K(\ker D)=0$ から第一成分は $K$ と可換である。
+$\pi FG=GH=0$ から第二成分は $G$ と可換である。
+$F$ については二つの積がともに $FHi\pi F$ となり、
+$J,H$ については $\pi FJ=0,\ J(\ker D)=0,\ \pi FH=0$ から対応する積が消える。
+従ってこの写像は $B$ とも可換し、$Hi\pi F$ が非零なので Schur 性に反する。
+
+残る両端重根の場合は $u^2,v^2,u-v$ が第二行列式を割る。
+全次数五なのでこれで尽くされ、両端の核次元がそれぞれ一であることから
+Jordan 型も決まる。
+\end{proof}
