@@ -4288,6 +4288,47 @@ def check_quartic_proportional_tail_final():
     print("quartic proportional tail final: both fixed branches are non-Schur")
 
 
+def check_quartic_double_pencil_lower_rank():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 2, 2, 2)
+    u, v, w, z = s.symbols("u v w z")
+    for profile, ranks in (
+        ((0, 4, 7, 5, 2), (0, 2, 2, 3, 2)),
+        ((0, 4, 8, 4, 2), (0, 2, 3, 2, 2)),
+    ):
+        _, compressed, (U, V, _), W, _, _ = chart((x, y, (2, 1), profile))
+        assert W.todok() == {(0, 2): 1, (1, 3): 1, (2, 4): 1}
+        assert tuple(rank for _, rank in compressed) == ranks
+        A, B = U[:2, :2], V[:2, :2]
+        C, D = U[3:5, 2:4], V[3:5, 2:4]
+        X, Y = U[2:3, 2:4], V[2:3, 2:4]
+        _, second, third, fourth, fifth = [dense(block) for block, _ in compressed]
+        assert second == D.col_join(-C)
+        assert third == (
+            (C*B-D*A).row_join(D).col_join((Y*A-X*B).row_join(X-Y))
+            .col_join(s.zeros(2, 2).row_join(C))
+        )
+        assert fourth == (
+            B.row_join(-A).row_join(A).col_join((Y*B).row_join(-Y*A).row_join(s.zeros(1, 2)))
+            .col_join((D*B).row_join(-D*A).row_join(s.zeros(2, 2)))
+        )
+        assert fifth == B
+        determinant = (u*U+v*V+w*W).det(method="domain-ge")
+        assert s.expand(determinant-w*(u*A+v*B).det()*(u*C+v*D).det()) == 0
+
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=-1)
+    equations = s.Matrix(rows)
+    c_zero = dict.fromkeys(C, 0)
+    normal = {
+        **c_zero, **dict(zip(B, s.eye(2))), **dict(zip(D, s.eye(2))),
+        **dict(zip(A, s.diag(1, 0))), **dict(zip(X, [z, 0])),
+    }
+    zero_ends = {**c_zero, **dict.fromkeys(A, 0)}
+    assert bound == 10
+    assert DomainMatrix.from_Matrix(equations.xreplace(normal)).rank() == 8
+    assert DomainMatrix.from_Matrix(equations.xreplace(zero_ends)).rank() == 6
+    print("quartic double pencil: both strata require lower first coefficient of rank one")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4362,3 +4403,4 @@ if __name__ == "__main__":
     check_quartic_proportional_tail_rank_two()
     check_quartic_proportional_tail_invertible()
     check_quartic_proportional_tail_final()
+    check_quartic_double_pencil_lower_rank()
