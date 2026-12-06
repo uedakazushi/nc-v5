@@ -118,7 +118,9 @@ def pencil_interval_charts(layout, ranks, point, *, zero=0):
 PENCIL_EVALUATION_POINTS = ((1, 0), (0, 1), (1, 1), (1, -1), (1, 2), (1, -2))
 
 
-def interval_incidence_possible(case, profile, substitutions, *, higher_ranks, open_parameter=False):
+def interval_incidence_possible(
+    case, profile, substitutions, *, higher_ranks, open_parameter=False, schur_data=None,
+):
     parameter = s.Symbol("lambda") if open_parameter else None
     base, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6, last_variable=parameter)
     if parameter is not None:
@@ -130,19 +132,28 @@ def interval_incidence_possible(case, profile, substitutions, *, higher_ranks, o
     ) is not None:
         return False
     full = complete_compressed_ideal(compressed, base)
+    if full.contains(s.Integer(1)):
+        return False
+    if schur_data is not None:
+        full = schur_minor_open(*schur_data, substitutions, full)
+        if full is None:
+            return False
     return (
-        not full.contains(s.Integer(1))
-        and projected_obstruction(case, profile, substitutions, full, compress_projection=True) is None
+        projected_obstruction(case, profile, substitutions, full, compress_projection=True) is None
         and compressed_derivative_obstruction(
             case, profile, substitutions, full, higher_ranks=higher_ranks,
         ) is None
     )
 
 
-def pencil_interval_possible(case, layout, profile, ranks, *, degree, zero, higher_ranks=False, open_parameter=False):
+def pencil_interval_possible(
+    case, layout, profile, ranks, *, degree, zero, higher_ranks=False, open_parameter=False, schur_weights=None,
+):
+    schur_data = (layout, schur_weights) if schur_weights is not None else None
     return any(
         interval_incidence_possible(
             case, profile, substitutions, higher_ranks=higher_ranks, open_parameter=open_parameter,
+            schur_data=schur_data,
         )
         for point in PENCIL_EVALUATION_POINTS[:degree+1]
         for substitutions in pencil_interval_charts(layout, ranks, point, zero=zero)
@@ -405,6 +416,13 @@ FIRST_CUBIC_INTERVAL_CHARTS = {
 
 DOUBLE_ROOT_CUBIC_INTERVAL_CHARTS = FIRST_CUBIC_INTERVAL_CHARTS | {
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (0, 4, 6, 6, 2), (1, 2)),
+}
+
+
+DOUBLE_ROOT_CUBIC_SCHUR_INTERVAL_CHARTS = {
+    (((0, 0, 0, 1, 1), (0, 1, 1, 1, 2)), (0, 4, 9, 5, 0), (1, 1)),
+    (((0, 1, 1, 1, 2), (1, 1, 2, 2, 2)), (1, 8, 7, 2), (1, 1)),
+    (((0, 1, 1, 1, 2), (1, 1, 2, 2, 2)), (1, 8, 7, 2), (2, 1)),
 }
 
 
@@ -831,6 +849,12 @@ def check(*, degrees=None, model_names=None, localized=False):
                     higher_ranks=degree == 4 or chart == LAST_SPLIT_CUBIC_INTERVAL_CHART,
                 ):
                     continue
+            if name == "double root" and degree == 3 and chart in DOUBLE_ROOT_CUBIC_SCHUR_INTERVAL_CHARTS:
+                if not pencil_interval_possible(
+                    case, layout, profile, ranks, degree=degree, zero=weights.index(0),
+                    higher_ranks=True, schur_weights=weights,
+                ):
+                    continue
             if chart in first_interval_charts.get((name, degree), ()):
                 if not pencil_interval_possible(
                     case, layout, profile, ranks, degree=degree, zero=weights.index(0), higher_ranks=True,
@@ -1108,7 +1132,7 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (3, 4, 6), 4: (0, 0, 0), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (2, 2, 3), 4: (0, 0, 0), 5: (0, 0, 0)},
     "three roots": {2: (0, 0, 0), 3: (3, 4, 6), 4: (1, 1, 1), 5: (0, 0, 0)},
     "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
 }
