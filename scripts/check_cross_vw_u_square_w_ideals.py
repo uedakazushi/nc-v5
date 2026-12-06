@@ -639,6 +639,50 @@ def check_separated_tails_six():
     print("separated tails: Schur rank bounds 48, 48, 45, 45 verified")
 
 
+THREE_ROW_TAIL_FIVE = ((0, 1, 1, 2, 3), (1, 2, 3, 3, 3), (0, 2, 5, 5, 5, 1, 0))
+THREE_ROW_TAIL_SIX = (*THREE_ROW_TAIL_FIVE[:2], (0, 2, 6, 4, 4, 2, 0))
+
+
+def check_three_row_tail():
+    source, target, ranks = THREE_ROW_TAIL_FIVE
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert ranks in cases and THREE_ROW_TAIL_SIX[2] in cases
+    n = s.Matrix(5, 5, s.symbols("n:25"))
+    r, t = n[:1, :1], n[:1, 1:3]
+    p, a, h = n[1:2, :1], n[1:2, 1:3], n[1:2, 3:4]
+    b, l, w = n[2:, 1:3], n[2:, 3:4], n[2:, 4:]
+    z = s.zeros
+    expected = {
+        -2: w.row_join(-l).row_join(w),
+        -1: s.BlockMatrix([
+            [z(3, 1), -w, b, z(3, 1), w],
+            [h, z(1), -a, h, z(1)],
+            [z(3, 1), z(3, 1), z(3, 2), l, w],
+        ]).as_explicit(),
+        0: s.BlockMatrix([
+            [z(1, 2), -h, p, z(1, 2), h],
+            [t, z(1), -r, t, z(1)],
+            [-b, l, z(3, 1), z(3, 2), z(3, 1)],
+            [z(1, 2), z(1), z(1), a, h],
+        ]).as_explicit(),
+        1: s.BlockMatrix([
+            [z(1), -t, z(1), t], [-p, a, z(1), z(1, 2)],
+            [z(1), z(1, 2), r, t], [z(3, 1), z(3, 2), z(3, 1), b],
+        ]).as_explicit(),
+        2: s.diag(r, p),
+    }
+    for degree, matrix in expected.items():
+        block = blocks[degree]
+        rows = sorted({row for row, _ in block})
+        cols = sorted({col for _, col in block})
+        assert s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows]) == matrix
+    u = s.SparseMatrix(5, 5, {(0, 0): 1, (1, 1): a[0], (1, 2): a[1], (2, 3): 1})
+    v = s.SparseMatrix(5, 5, dict(zip(product(range(2, 5), (1, 2)), b)))
+    w = s.SparseMatrix(5, 5, {(0, 1): t[0], (0, 2): t[1], (3, 4): 1})
+    assert net_schur_rank((u, v, w)) == 47
+    print("three-row tail: graded blocks and Schur rank bound 47 verified")
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -941,7 +985,8 @@ def census():
                 continue
             if support is None:
                 counts["torus support deferred"] += 1
-            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX):
+            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
+                                          THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -965,6 +1010,7 @@ if __name__ == "__main__":
     check_gap_weight()
     check_lowest_w_row()
     check_separated_tails_six()
+    check_three_row_tail()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -976,8 +1022,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 48, "remaining second rigidity deferred": 32,
-        "geometric exclusion": 11,
-        "remaining layouts": 23, "remaining rank distributions": 48,
+        "remaining first rigidity deferred": 46, "remaining second rigidity deferred": 30,
+        "geometric exclusion": 13,
+        "remaining layouts": 22, "remaining rank distributions": 46,
     }, counts
     print(dict(counts), flush=True)
