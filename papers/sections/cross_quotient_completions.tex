@@ -13692,6 +13692,46 @@ $(1,-1)$ では第一方向の重み $-2$ の四次小行列式がすべて零�
 必要条件が破れる。したがって表示の一チャートに限られる。
 \end{proof}
 
+\begin{proposition}\label{prop:cross-nodal-double-quartic-empty}
+節点値非零の二重根型で第二行列式の重みが四である場合は空である。
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:cross-nodal-double-quartic-interval} の一チャートには
+各評価で区間正規形が一つある。
+$(0,1),(1,1),(1,-1),(1,2)$ では、全圧縮接合条件を課すと
+射影微分が必要階数に達しない。
+$(1,0)$ の正規形で、添字を行優先で零から数え、$u$ の係数では
+$0,11,18,24$ の成分、$v$ の係数では $1,7$ の成分を一とする。
+これら二矢の残りの成分は零である。
+$w$ の係数の添字 $11$ の成分を $a$ と置くと、
+全圧縮接合小行列式のイデアルで $a^2(a-1)$ の剰余が零である。
+$a=0$ と $a=1$ をそれぞれ課すと、両場合で射影微分が必要階数を下回る。
+\end{proof}
+
+\begin{proposition}\label{prop:cross-nodal-three-root-quartic-interval}
+節点値非零の三根族で第二行列式の重みが四の場合、
+候補は次の三配置の三接合階数列・三チャートに限られる。
+\[
+\begin{array}{cccc}
+(0,0,0,1,1)&(1,1,1,1,2)&(0,4,11,3)&(2)\\
+(0,0,1,1,1)&(1,1,1,2,2)&(0,7,9,2)&(2)\\
+(0,1,1,1,1)&(1,1,2,2,2)&(0,10,7,1)&(2)
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:cross-nodal-compress-projected-coordinate} の十八チャートのうち、
+上の三チャートを除いた十五チャートに同じ五評価の区間正規化を適用する。
+これは命題~\ref{prop:cross-nodal-double-quartic-interval} の表のチャートから
+上の最初の二チャートを除いた集合である。
+接合条件と余因子評価の計算は、$\lambda$ を変数に含めた
+有理数上の多項式環で行う。$\lambda$ に依存する式で割る操作を用いない。
+圧縮接合階数、射影微分または圧縮微分の必要階数が各場合で不足するので、
+十五チャートの排除は許された全 $\lambda$ で成り立つ。
+\end{proof}
+
 \subsection{節点値が零で二つの異なる根を持つ非分裂型}
 \label{subsec:cross-coupled-distinct-roots}
 

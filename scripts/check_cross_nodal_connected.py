@@ -115,24 +115,49 @@ def pencil_interval_charts(layout, ranks, point, *, zero=0):
         yield substitutions
 
 
+PENCIL_EVALUATION_POINTS = ((1, 0), (0, 1), (1, 1), (1, -1), (1, 2), (1, -2))
+
+
+def interval_incidence_possible(case, profile, substitutions, *, higher_ranks):
+    base, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
+    if base.contains(s.Integer(1)) or projected_obstruction(
+        case, profile, substitutions, base, compress_projection=True,
+    ) is not None:
+        return False
+    full = complete_compressed_ideal(compressed, base)
+    return (
+        not full.contains(s.Integer(1))
+        and projected_obstruction(case, profile, substitutions, full, compress_projection=True) is None
+        and compressed_derivative_obstruction(
+            case, profile, substitutions, full, higher_ranks=higher_ranks,
+        ) is None
+    )
+
+
 def pencil_interval_possible(case, layout, profile, ranks, *, degree, zero, higher_ranks=False):
-    points = ((1, 0), (0, 1), (1, 1), (1, -1), (1, 2), (1, -2))
-    for point in points[:degree+1]:
-        for substitutions in pencil_interval_charts(layout, ranks, point, zero=zero):
-            base, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
-            if base.contains(s.Integer(1)) or projected_obstruction(
-                case, profile, substitutions, base, compress_projection=True,
-            ) is not None:
-                continue
-            full = complete_compressed_ideal(compressed, base)
-            if full.contains(s.Integer(1)) or projected_obstruction(
-                case, profile, substitutions, full, compress_projection=True,
-            ) is not None or compressed_derivative_obstruction(
-                case, profile, substitutions, full, higher_ranks=higher_ranks,
-            ) is not None:
-                continue
-            return True
-    return False
+    return any(
+        interval_incidence_possible(case, profile, substitutions, higher_ranks=higher_ranks)
+        for point in PENCIL_EVALUATION_POINTS[:degree+1]
+        for substitutions in pencil_interval_charts(layout, ranks, point, zero=zero)
+    )
+
+
+def last_double_quartic_interval_possible(case, layout, profile, ranks):
+    zero = 1
+    point, *other_points = PENCIL_EVALUATION_POINTS[:5]
+    substitutions, = pencil_interval_charts(layout, ranks, point, zero=zero)
+    base, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
+    full = complete_compressed_ideal(compressed, base)
+    entry = s.Symbol("n2_11")
+    if full.reduce(entry**2*(entry-1))[1]:
+        return True
+    return any(
+        interval_incidence_possible(case, profile, branch, higher_ranks=True)
+        for branch in (
+            *({**substitutions, entry: s.Integer(value)} for value in (0, 1)),
+            *(sub for point in other_points for sub in pencil_interval_charts(layout, ranks, point, zero=zero)),
+        )
+    )
 
 
 def localized_projected_possible(case, layout, weights, profile, substitutions, ideal):
@@ -273,8 +298,7 @@ def pencil_open_possible(case, layout, weights, profile, substitutions, *, degre
         base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=max_terms)
 
     # A binary form of degree d vanishing at d+1 distinct points is zero.
-    points = ((1, 0), (0, 1), (1, 1), (1, -1), (1, 2), (1, -2))
-    for point in points[:degree+1]:
+    for point in PENCIL_EVALUATION_POINTS[:degree+1]:
         factors = evaluated_pencil_factors(layout, weights, substitutions, point)
         if factors is None or any(not base.reduce(factor)[1] for factor in factors):
             continue
@@ -350,6 +374,11 @@ def square_schur_open(layout, weights, substitutions, base, *, weight_only=None)
     return None if result.contains(s.Integer(1)) else result
 
 
+LAST_DOUBLE_ROOT_QUARTIC_INTERVAL_CHART = (
+    ((0, 1, 1, 1, 1), (1, 1, 2, 2, 2)), (0, 10, 7, 1), (2,),
+)
+
+
 DOUBLE_ROOT_QUARTIC_INTERVAL_CHARTS = {
     (((0, 0, 0, 1, 1), (1, 1, 1, 1, 2)), (0, 4, 11, 3), (2,)),
     (((0, 0, 1, 1, 1), (1, 1, 1, 2, 2)), (0, 7, 9, 2), (1,)),
@@ -368,6 +397,12 @@ DOUBLE_ROOT_QUARTIC_INTERVAL_CHARTS = {
     (((0, 1, 1, 2, 2), (1, 2, 2, 2, 3)), (0, 5, 8, 4, 1), (1, 2)),
     (((0, 1, 2, 2, 2), (1, 2, 2, 3, 3)), (0, 6, 7, 4, 1), (1, 2)),
     (((0, 1, 2, 2, 2), (1, 2, 2, 3, 3)), (0, 7, 7, 3, 1), (1, 2)),
+}
+
+
+THREE_ROOTS_QUARTIC_INTERVAL_CHARTS = DOUBLE_ROOT_QUARTIC_INTERVAL_CHARTS - {
+    (((0, 0, 0, 1, 1), (1, 1, 1, 1, 2)), (0, 4, 11, 3), (2,)),
+    (((0, 0, 1, 1, 1), (1, 1, 1, 2, 2)), (0, 7, 9, 2), (2,)),
 }
 
 
@@ -754,10 +789,16 @@ def check(*, degrees=None, model_names=None, localized=False):
                     higher_ranks=degree == 4 or chart == LAST_SPLIT_CUBIC_INTERVAL_CHART,
                 ):
                     continue
-            if name == "double root" and degree == 4 and chart in DOUBLE_ROOT_QUARTIC_INTERVAL_CHARTS:
+            if degree == 4 and (
+                name == "double root" and chart in DOUBLE_ROOT_QUARTIC_INTERVAL_CHARTS
+                or name == "three roots" and chart in THREE_ROOTS_QUARTIC_INTERVAL_CHARTS
+            ):
                 if not pencil_interval_possible(
                     case, layout, profile, ranks, degree=degree, zero=weights.index(0), higher_ranks=True,
                 ):
+                    continue
+            if name == "double root" and degree == 4 and chart == LAST_DOUBLE_ROOT_QUARTIC_INTERVAL_CHART:
+                if not last_double_quartic_interval_possible(case, layout, profile, ranks):
                     continue
             ideal, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=4)
             if projected_obstruction(case, profile, substitutions, ideal) is not None:
@@ -1022,8 +1063,8 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (1, 1, 1), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (8, 15, 18), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (0, 0, 0), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (3, 3, 3), 5: (0, 0, 0)},
     "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
 }
 
