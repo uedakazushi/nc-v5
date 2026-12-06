@@ -4860,6 +4860,32 @@ def check_quartic_bordered_two_second_third_two():
     print("quartic bordered two second and third two: fixed branch ranks 19, 20, 21 verified")
 
 
+def check_quartic_bordered_two_second_three_third_two():
+    x, y = (0, 1, 1, 1, 2), (1, 1, 2, 2, 3)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (2, 1), (1, 5, 7, 4, 1)))
+    r = s.Symbol("r")
+    X, Z, Y, T = U[2:3, 1:4], U[3:4, 1:4], V[2:3, 1:4], V[3:4, 1:4]
+    c, d = U[:2, 0], V[:2, 0]
+    first = dict(zip(c, [1, 0]))
+    along = dict(zip(d, [1, 0]))
+    independent = dict(zip(d, [0, 1]))
+    f_zero = {V[4, 4]: 0}
+    c_zero = dict.fromkeys(c, 0)
+    cases = (
+        ({**c_zero, **along, U[4, 4]: 0, **dict.fromkeys(X, 0), Y[2]: 0,
+          **dict(zip(Z, [r*Y[0], r*Y[1], 0]))}, 19),
+        ({**first, **along, **f_zero, X[2]: 0, Z[2]: 1,
+          **dict(zip(Y, [X[0], X[1], 0])), **dict(zip(T, [r*X[0], r*X[1], 0]))}, 23),
+        ({**first, **independent, **f_zero, Z[1]: 0, Z[2]: 0, Y[0]: 0, Y[2]: 0,
+          **dict.fromkeys(T, 0)}, 23),
+        ({**c_zero, **along, **f_zero, **dict.fromkeys(X, 0), Y[2]: 0, T[2]: 1,
+          **dict(zip(Z, [r*Y[0], r*Y[1], 0]))}, 23),
+    )
+    for normal, expected in cases:
+        assert second_differential_rank([matrix.xreplace(normal) for matrix in (U, V, W)]) == expected
+    print("quartic bordered two second three third two: fixed ranks 19, 23, 23, 23 verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4957,3 +4983,4 @@ if __name__ == "__main__":
     check_quartic_bordered_two_fourth_one()
     check_quartic_bordered_two_zero_d_final()
     check_quartic_bordered_two_second_third_two()
+    check_quartic_bordered_two_second_three_third_two()
