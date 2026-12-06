@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -1302,6 +1302,97 @@ def check_zero_column_quartic():
     print("zero-column quartic: moving linear head factor or failure of the Schur condition")
 
 
+def check_head_boundary_quartic():
+    profile = HEAD_BOUNDARY_QUARTIC_PROFILE
+    _, compressed, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[0, 0], V[0, 0]
+    A, B = U[4, 3:5], V[4, 3:5]
+    X, Y = U[1:4, 1:3], V[1:4, 1:3]
+    L, M, R = (X[i, :] for i in range(3))
+    P, N, T = (Y[i, :] for i in range(3))
+    p, q, r, t = (*L, *M)
+    e, f, g, j = (*P, *N)
+    k, ell = s.symbols("k ell")
+
+    def put(keys, values):
+        return dict(zip(keys, values))
+
+    assert dense(compressed[-1][0]) == s.Matrix([[b]]) and compressed[-1][1] == 1
+    assert W.todok() == {(0, 1): 1, (1, 3): 1, (2, 4): 1}
+    wedge = s.Matrix.vstack(R, T).det()
+    needed = [A.col_join(B).det(), *(entry*wedge for entry in (*A, *B)),
+              *(a*a*Y.extract(pair, (0, 1)).det() for pair in ((0, 1), (0, 2), (1, 2)))]
+    assert set(map(s.expand, needed)) <= equations | {-poly for poly in equations}
+    vertical = {**put(R, (0, 1)), **put(T, (0, ell))}
+    horizontal = {**put(R, (1, 0)), **put(T, (ell, 0))}
+    zero_t = dict.fromkeys(T, 0)
+    t_vertical = {**dict.fromkeys(R, 0), **put(T, (0, 1))}
+    t_horizontal = {**dict.fromkeys(R, 0), **put(T, (1, 0))}
+    zero_a = {b: 1, **put([*A, *B], (0, 0, 1, 0))}
+    zero_b = {b: 1, **put([*A, *B], (1, 0, 0, 0))}
+    nonzero_a = {b: 1, **put([*A, *B], (1, 0, k, 0))}
+    for sub, invert, conclusions in (
+        ({**vertical, **nonzero_a, a: 0}, p, [e, k, g, p*j-ell*(p*t-r*q)-r*f]),
+        ({**horizontal, **nonzero_a, a: 0}, q, [f, j, k]),
+        ({**vertical, **zero_a}, a*ell, [e, p]),
+        ({**vertical, **nonzero_a}, a*ell*p, [e, g, k, p*j-ell*(p*t-r*q)-r*f]),
+        ({**vertical, **zero_a, **zero_t, e: 0}, a*p, [1]),
+        ({**vertical, **zero_a, **zero_t}, a*e*p, [p-a*e, r-a*g, f, j]),
+        ({**vertical, **zero_a, **zero_t, p: 0}, a*e, [r*(a-1), e*j-f*g, r*f, r*j]),
+        ({**vertical, **nonzero_a, **zero_t}, a*e, [p-a*e, r-a*g, a*k-1, f, j]),
+        ({**vertical, **nonzero_a, **zero_t, e: 0}, a*p, [k, g*(a-1), g*f, g*j, p*j-r*f]),
+        ({**horizontal, **zero_a}, a*ell*q, [a*ell-1, f, j, q*(g-ell*r)-t*(e-ell*p)]),
+        ({**horizontal, **nonzero_a}, a*ell*q, [k, f, j]),
+        ({**horizontal, **zero_a, **zero_t, f: 0}, a*q, [1]),
+        ({**horizontal, **zero_a, **zero_t}, a*f, [q, t, f*g-e*j]),
+        ({**horizontal, **nonzero_a, **zero_t}, a, [f]),
+        ({**horizontal, **nonzero_a, **zero_t}, a*q, [k, j]),
+        ({**t_vertical, **zero_a}, a*p, [e, g, p*t-q*r]),
+        ({**t_vertical, **nonzero_a}, a*p, [e, g, k]),
+        ({**t_horizontal, **zero_a}, a*q, [f, j, (a-1)*(p*t-q*r)]),
+        ({**t_horizontal, **nonzero_a}, a*q, [f, j, k]),
+    ):
+        assert_localized_implications(equations, sub, invert, conclusions)
+
+    for sub in (
+        {**vertical, **zero_b, a: 0, e: 0, g: 0, j: ell*t+r*(f-ell*q)/p},
+        {**horizontal, **zero_b, a: 0, f: 0, j: 0},
+        {**vertical, **zero_b, e: 0, g: 0, j: ell*t+r*(f-ell*q)/p},
+        {**vertical, **zero_a, **zero_t, p: a*e, r: a*g, f: 0, j: 0},
+        {**vertical, **zero_a, **zero_t, p: 0, r: 0, j: f*g/e},
+        {**vertical, **nonzero_a, **zero_t, B[0]: 1/a, p: a*e, r: a*g, f: 0, j: 0},
+        {**vertical, **zero_b, **zero_t, e: 0, g: 0, j: r*f/p},
+        {**horizontal, **zero_a, a: 1/ell, f: 0, j: 0, g: ell*r+t*(e-ell*p)/q},
+        {**horizontal, **zero_b, f: 0, j: 0},
+        {**horizontal, **zero_a, **zero_t, q: 0, t: 0, g: e*j/f},
+        {**t_vertical, **zero_a, e: 0, g: 0, t: q*r/p},
+        {**t_vertical, **zero_b, e: 0, g: 0},
+        {**t_horizontal, **zero_a, f: 0, j: 0, r: p*t/q},
+        {**t_horizontal, **zero_b, f: 0, j: 0},
+    ):
+        assert all(s.cancel(poly.xreplace(sub)) == 0 for poly in equations), sub
+
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    middle = (u*A+v*B)*(u*X[:2, :]+v*Y[:2, :])
+    assert s.expand(determinant - w*(a*u+b*v)*s.Matrix.vstack(middle, u*R+v*T).det()) == 0
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    required = tuple(bound for bound, _ in endomorphisms)
+    assert required == (3, 10, 11, 4)
+    for sub in (
+        {**zero_a, a: 0},
+        {**nonzero_a, a: 0, **dict.fromkeys(R, 0)},
+        {**vertical, **zero_a, **zero_t, a: 1, p: 0, f: 0, j: 0},
+        {**vertical, **zero_b, **zero_t, a: 1, e: 0, f: 0, j: 0},
+        {**t_horizontal, **zero_a, a: 1, f: 0, j: 0},
+    ):
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert any(actual < bound for actual, bound in zip(ranks, required))
+    print("quartic head boundary: localized implications, moving families and Schur obstructions verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -1324,3 +1415,4 @@ if __name__ == "__main__":
     check_rank_one_companion()
     check_tail_normal_form_quartic()
     check_zero_column_quartic()
+    check_head_boundary_quartic()
