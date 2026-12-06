@@ -1670,6 +1670,46 @@ def check_invariant_line_quartic():
     print("quartic invariant line: all three tail forms force B to preserve the W image")
 
 
+def check_rectangular_pencil_invertible_ends():
+    profile = ((0, 1, 1, 1, 2), (1, 2, 2, 2, 2), (1, 1), (0, 5, 8, 4, 1))
+    _, _, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[0, 0], V[0, 0]
+    X, Y = U[1, 1:4], V[1, 1:4]
+    A, B = U[2:, 1:4], V[2:, 1:4]
+    assert W.todok() == {(0, 1): 1, (1, 4): 1}
+    u, v, w, lam = s.symbols("u v w lam")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant+w*(a*u+b*v)*(u*A+v*B).det()) == 0
+
+    unit_a = {**dict(zip(A, s.eye(3))), **dict.fromkeys(X, 0)}
+    unit_b = {**dict(zip(B, s.eye(3))), **dict.fromkeys(Y, 0)}
+    assert_localized_implications(equations, {**unit_a, a: 0, b: 1}, 1, [1])
+    assert_localized_implications(equations, {**unit_b, a: 1}, 1, [1])
+    assert_localized_implications(equations, {**unit_a, a: 1}, 1,
+                                  [B[0, 0]-b, B[0, 1], B[0, 2], *Y])
+
+    b_open = {**unit_b, a: 0, b: 1}
+    reduced = {s.expand(poly.xreplace(b_open)) for poly in equations}
+    variables = sorted(set().union(*(poly.free_symbols for poly in reduced)), key=str)
+    basis = s.groebner(reduced, *variables, order="grevlex")
+    for i, j in ((0, 1), (0, 2), (1, 2)):
+        minor = A.extract((i, j), (1, 2)).det()
+        assert all(basis.reduce(entry*minor)[1] == 0 for entry in X)
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert tuple(bound for bound, _ in endomorphisms) == (1, 9, 20, 3)
+    for sub in (
+        {**unit_a, a: 1, B[0, 0]: b, B[0, 1]: 0, B[0, 2]: 0, **dict.fromkeys(Y, 0)},
+        {**b_open, **dict.fromkeys(X, 0)},
+        {**b_open, **dict(zip(A[:, 2], lam*A[:, 1]))},
+        {**b_open, **dict.fromkeys(A[:, 1], 0)},
+    ):
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert any(rank < bound for rank, (bound, _) in zip(ranks, endomorphisms))
+    print("rectangular quartic pencil: both invertible-end branches are excluded")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -1699,3 +1739,4 @@ if __name__ == "__main__":
     check_two_quadratics_quartic()
     check_cubic_factor_quartic()
     check_invariant_line_quartic()
+    check_rectangular_pencil_invertible_ends()
