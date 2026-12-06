@@ -1,7 +1,7 @@
 """Enumerate dimension and incidence-rank profiles for regular E21 completions."""
 
 from collections import Counter
-from itertools import product
+from itertools import permutations, product
 
 FIRST_SOURCE = (0, 1, 1, 2, 3)
 FIRST_TARGET = (0, 1, 1, 3, 2)
@@ -92,6 +92,65 @@ def differential_rank_bound(variables, capacities):
                      for grades in variables])
 
 
+def triangular_lower_bound(allowed, forced):
+    """Largest triangular minor certified by forced nonzero diagonal entries."""
+    def acyclic(edges):
+        remaining = set(edges)
+        while remaining:
+            sinks = {(source, target) for source, target in remaining
+                     if all(other_source == source or (other_source, target) not in allowed
+                            for other_source, _ in remaining)}
+            if not sinks:
+                return False
+            remaining -= sinks
+        return True
+
+    sources = sorted(forced)
+
+    def search(index, selected, targets):
+        if index == len(sources):
+            return len(selected)
+        source = sources[index]
+        best = search(index+1, selected, targets)
+        for target in forced.get(source, ()):
+            if target in targets:
+                continue
+            edges = selected+[(source, target)]
+            if acyclic(edges):
+                best = max(best, search(index+1, edges, targets | {target}))
+        return best
+
+    return search(0, [], set())
+
+
+def determinant_lower_bounds(source, target, width):
+    """One vector of certified incidence lower bounds per viable determinant term."""
+    a = [i for i, n in enumerate(source) for _ in range(n)]
+    b = [i for i, n in enumerate(target) for _ in range(n)]
+    blocks = []
+    for grade in range(-3, width):
+        inputs = [(c, i) for c, i in product(range(5), repeat=2) if a[i]-FIRST_SOURCE[c] == grade]
+        outputs = [(r, k) for r, k in product(range(5), repeat=2) if b[k]-FIRST_TARGET[r] == grade]
+        labels = {(s, t): (i, k) for s, (c, i) in enumerate(inputs)
+                  for t, (r, k) in enumerate(outputs) if (r, c) in FIRST_ARROWS}
+        blocks.append(labels)
+
+    vectors = set()
+    for permutation in permutations(range(5)):
+        shifts = {b[k]-a[i] for i, k in enumerate(permutation)}
+        if len(shifts) == 1 or not shifts <= {-1, 0, 1}:
+            continue
+        bounds = []
+        for labels in blocks:
+            edges = [(s, t) for (s, t), (i, k) in labels.items() if permutation[i] == k]
+            forced = {}
+            for s, t in edges:
+                forced.setdefault(s, []).append(t)
+            bounds.append(triangular_lower_bound(labels, forced))
+        vectors.add(tuple(bounds))
+    return vectors
+
+
 def enumerate_profiles():
     counts, by_width = Counter(), Counter()
     for total in compositions(10):
@@ -126,6 +185,8 @@ def enumerate_profiles():
             first_support, second_support = differential_support(source, target)
             surviving_ranks = 0
             support_ranks = 0
+            determinant_ranks = 0
+            lower_bounds = None
             for ranks in capped_compositions(tuple(caps), 18):
                 kernel = [len(c)-r for c, r in zip(cols, ranks)]
                 cokernel = [len(c)-r for c, r in zip(rows, ranks)]
@@ -144,13 +205,20 @@ def enumerate_profiles():
                     zip(shifts, capacities, first_required, second_required)
                 ):
                     support_ranks += 1
+                    if lower_bounds is None:
+                        lower_bounds = determinant_lower_bounds(source, target, width)
+                    if any(all(lo <= rank for lo, rank in zip(bounds, ranks)) for bounds in lower_bounds):
+                        determinant_ranks += 1
             if surviving_ranks:
                 counts["rigid profiles"] += 1
                 counts["rigid ranks"] += surviving_ranks
             if support_ranks:
                 counts["support profiles"] += 1
                 counts["support ranks"] += support_ranks
-                by_width[width] += support_ranks
+            if determinant_ranks:
+                counts["determinant profiles"] += 1
+                counts["determinant ranks"] += determinant_ranks
+                by_width[width] += determinant_ranks
     return counts, by_width
 
 
@@ -159,8 +227,8 @@ if __name__ == "__main__":
     assert counts == {
         "connected": 6090, "Schur": 875, "determinant": 875, "incidence": 875,
         "rigid profiles": 447, "rigid ranks": 4979, "support profiles": 428,
-        "support ranks": 4619,
+        "support ranks": 4619, "determinant profiles": 400, "determinant ranks": 3319,
     }, counts
-    assert by_width == {2: 18, 3: 386, 4: 1536, 5: 1667, 6: 873, 7: 137, 8: 2}, by_width
+    assert by_width == {2: 18, 3: 351, 4: 1173, 5: 1144, 6: 549, 7: 84}, by_width
     print(dict(counts))
     print("Rank profiles by occupied weight count:", dict(sorted(by_width.items())))
