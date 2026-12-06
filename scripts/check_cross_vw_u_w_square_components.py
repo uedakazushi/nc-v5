@@ -5069,6 +5069,22 @@ def check_quartic_final_layout_rank_two_fourth_one():
     print("quartic final layout rank-two fourth one: fixed differential rank 19 verified")
 
 
+def check_quartic_final_layout_rank_two_third_five_fourth_one():
+    x, y = (0, 0, 1, 1, 1), (1, 1, 1, 2, 2)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (2,), (2, 8, 7, 1)))
+    a, b, t, l = s.symbols("a b t l")
+    normal = {
+        **dict(zip(U[3:, 2:], [0, l, 0, 0, 0, 0])),
+        **dict(zip(V[3:, 2:], [0, 0, 1, 0, 1, 0])),
+        **dict(zip(U[1:3, :2], [a, 0, 1, 0])),
+        **dict(zip(V[:3, :2], [0, t, 0, b, 0, 1])),
+    }
+    normalized = [matrix.xreplace(normal) for matrix in (U, V, W)]
+    assert second_differential_rank(normalized) == 20
+    assert second_differential_rank([matrix.subs(l, 0) for matrix in normalized]) <= 20
+    print("quartic final layout rank-two third five fourth one: fixed differential rank bound 20 verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -5174,3 +5190,4 @@ if __name__ == "__main__":
     check_quartic_final_layout_rank_three_final()
     check_quartic_final_layout_rank_two_blocks()
     check_quartic_final_layout_rank_two_fourth_one()
+    check_quartic_final_layout_rank_two_third_five_fourth_one()

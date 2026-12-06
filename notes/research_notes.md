@@ -1758,3 +1758,7 @@ $(2,9,5,2)$ を全排除する。四次候補は1配置・1正規化・4層。
 命題 `prop:cross-vw-u-w-square-quartic-final-layout-third-four-fourth-one` は
 階数二正規化の $(2,9,6,1)$ を全排除する。固定正規形の第二接合微分は階数十九。
 四次候補は1配置・1正規化・3層。
+
+命題 `prop:cross-vw-u-w-square-quartic-final-layout-third-five-fourth-one` は
+階数二正規化の $(2,8,7,1)$ を全排除する。固定正規形の第二接合微分は階数二十。
+残りは1配置・1正規化の $(2,7,7,2),(2,8,6,2)$。
