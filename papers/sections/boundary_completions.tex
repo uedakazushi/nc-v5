@@ -3887,3 +3887,51 @@ $U,B',C$ の係数から、区間作用と可換な自己準同型方程式を�
 接合階数への射影は主張の個数となる。
 検査は \texttt{scripts/check\_coincident\_basepoint\_lower\_schur.py} で再現できる。
 \end{proof}
+
+\begin{lemma}\label{lem:quadratic-coincident-diagonal-singular-lattice}
+同基点対角型 $A=\operatorname{diag}(1,t)$ の剛性 Schur 補完は、
+三矢の重みを $(0,0),(1,0),(0,1)$ とする二重整数重みを持つ。
+源と標的を合わせた非零の重み空間の許容成分グラフは連結である。
+従って重みを一つ原点に移すと、すべての重みは
+$|i|+|j|\le9$ を満たす。
+\end{lemma}
+
+\begin{proof}
+命題~\ref{prop:quadratic-basepoint-parabolic-orbits} の作用式から、
+$v,w$ を独立にスケールする作用は対角 $A$ を保つ。
+この二つの矢導分は第一側に持ち上がり、剛性から第二側にも持ち上がる。
+持上げの交換子は三矢と可換するから、Schur 性によりスカラーである。
+各行列の交換子の跡は零なので、このスカラーも零になる。
+従って左右の可換な持上げ行列を同時一般固有空間に分解できる。
+矢の作用を合わせるため、必要なら共通の符号とスカラーを調整すると、
+重みの移動量は主張の三つとなる。
+許容成分グラフが非連結なら成分射影が共通自己準同型になる。
+連結グラフは高々十頂点を持ち、根から各頂点まで九辺以内で到達できる。
+各辺は二つの座標の一方を一だけ変えるか、重みを保つ。
+よって根を平行移動で原点に取った重みは整数であり、所要の範囲に入る。
+\end{proof}
+
+\begin{proposition}\label{prop:quadratic-coincident-basepoint-singular-lower-mixed}
+同基点型の零第二行列式枝の三・四重みは、
+対角一般型では $5,3$、非半単純型では $5,4$、$t=-1$ では $5,3$
+の接合階数候補に限られる。
+\end{proposition}
+
+\begin{proof}
+命題~\ref{prop:quadratic-coincident-basepoint-singular-lower-schur} の
+各区間表示で、一般の持上げを $(X,Y)$、もう一方を $(X_C,Y_C)$ とする。
+$U\in\ker\partial^2$、$B'=\partial U$ とし、
+$X_C,Y_C$ はそれぞれ $X,Y$ と可換な重み一の空間を動く。
+$C=X_CU-UY_C$ と置くと、混合二階作用の消滅は $XC-CY=0$ である。
+この式の成分は座標の二次式であり、同じ次数の $C$ の成分を
+それらの線形包で簡約できる。すなわち二次単項式を列とする係数行列を
+行簡約し、枢軸単項式を残りの単項式の線形結合で置き換える。
+
+簡約した係数は、式の零点上では元の $C$ と一致する。
+従って簡約後の $U,B',C$ に対する、区間作用と可換な
+自己準同型方程式の関数体上の階数は、所要の点における階数の上界である。
+その上界が Schur 性の必要階数に届かない百組を排除する。
+残る区間対と階数候補の組は型の順に $18,23,18$ であり、
+接合階数への射影が主張の個数を与える。
+検査は \texttt{scripts/check\_coincident\_basepoint\_lower\_mixed.py} で再現できる。
+\end{proof}
