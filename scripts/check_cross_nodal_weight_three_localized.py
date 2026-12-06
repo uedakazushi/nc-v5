@@ -15,9 +15,11 @@ from check_cross_nodal_weight_two import compressed_ideal, prepare_case
 from check_cross_vw_u_square_w_ideals import block_minors
 
 
-def localized_rank_possible(case, profile, substitutions):
+def localized_rank_possible(case, profile, substitutions, *, max_terms=None):
     blocks, determinant = case[:2]
-    ideal, compressed, _, _ = compressed_ideal(blocks, profile, substitutions)
+    ideal, compressed, _, _ = compressed_ideal(
+        blocks, profile, substitutions, max_terms=max_terms,
+    )
     inverse = s.Symbol("det_inverse")
     for coefficient in determinant:
         reduced = ideal.reduce(coefficient.subs(substitutions))[1]
@@ -43,6 +45,25 @@ def check_first_families():
             and localized_rank_possible(case, LONG_REMAINING, substitutions)
         )
     return remaining
+
+
+def check_first_family_shorter_layouts():
+    excluded = ((0, 1, 1, 1, 2), (1, 1, 2, 2, 2))
+    reduced = ((0, 0, 1, 1, 2), (1, 1, 1, 2, 2))
+    profiles = {excluded: (1, 9, 6, 2), reduced: (1, 5, 9, 3)}
+    for _, extension, weights in islice(first_models(), 2):
+        for layout, profile in profiles.items():
+            _, case = prepare_case(*layout, extension, weights)
+            charts = {
+                ranks: substitutions for ranks, substitutions in zero_weight_charts(*layout)
+                if normalized_obstruction(case, profile, substitutions) is None
+            }
+            assert tuple(charts) == ((1, 1), (2, 1))
+            remaining = tuple(
+                ranks for ranks, substitutions in charts.items()
+                if localized_rank_possible(case, profile, substitutions, max_terms=4)
+            )
+            assert remaining == (() if layout == excluded else ((1, 1),))
 
 
 def check_split_quadratic():
@@ -75,5 +96,6 @@ def check_split_quadratic():
 
 if __name__ == "__main__":
     assert check_first_families() == {"double root": (), "three roots": ()}
+    check_first_family_shorter_layouts()
     check_split_quadratic()
     print("Excluded the long layout in both first families and five split quadratic charts")
