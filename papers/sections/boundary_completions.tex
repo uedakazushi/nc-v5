@@ -2052,3 +2052,49 @@ $X$ を重み差ごとの成分に分け、重み一だけを残しても、
 右上と左下はそれぞれ $K_{12}|_{\ker(PA)}$ と $\pi K_{21}$ に一致する。
 従って残りの階数は両ブロックの階数和以上であり、圧縮階数三から不等式を得る。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e22-rank-one-exterior-empty}
+$E_{22}$ 型の非零第二行列式枝で右下ブロックが階数一かつ、
+端点以外の一般化固有空間が一次元である剛性 Schur 補完は存在しない。
+\end{proposition}
+
+\begin{proof}
+$P$ は半単純であり、命題~\ref{prop:quadratic-distinct-e22-low-rank-cover} の正規化で
+固有値 $0,d=1/s,\lambda$ に対応する空間を $V_0,V_1,W$ とする。
+$\lambda\ne0,d$ かつ $\dim W=1$、$\dim V_0+\dim V_1=4$ である。
+同命題の加法持上げの第一式を各端点の対角ブロックで比較すると、
+$1-(1+s)P$ の両端での値 $1,-1/s$ が非零なので、$B$ の両端の
+対角ブロックは零である。$W$ 上の対角ブロックも重みから零である。
+従って
+\[
+ B=\begin{pmatrix}0&F&g\\J&0&k\\f&h&0\end{pmatrix}.
+\]
+各端点について、$B$ の対応する列が単射であるか、対応する行が全射であるかの
+少なくとも一方が必要である。両方が失敗するなら、その端点上で
+$B$ の列の核の非零ベクトルと $B$ の行を消す非零共変ベクトルの外積を取り、
+他の空間上で零とすれば Schur 性に反する。
+
+$c=1+(1-s)\lambda$ と置く。
+$K_{12}|_{\ker(PA)}$ と $\pi K_{21}$ はそれぞれ
+\[
+ U=\begin{pmatrix}0&F\\dJ&0\\\lambda f&c h\end{pmatrix},\qquad
+ V=\begin{pmatrix}0&-dF&-c g\\dJ&0&(d-\lambda)k\end{pmatrix}
+\]
+である。両階数の和は二以下なので $\operatorname{rank}F+\operatorname{rank}J\le1$ となる。
+もしどちらかの端点次元が三以上なら、その端点の行・列の階数はいずれも高々二である。
+従って両端点は二次元である。さらに $F=J=0$ も同じ行・列条件に反する。
+
+$F=0,J\ne0$ なら、$V_0$ の行は階数一以下なので $V_0$ の列は単射であり、
+$V_1$ の列は階数一以下なので $V_1$ の行は全射である。
+$\lambda,d-\lambda$ は非零なので、表示から $U,V$ はそれぞれ階数二以上となって矛盾する。
+$J=0,F\ne0$ なら、同様に $V_1$ の列は単射、$V_0$ の行は全射である。
+$c\ne0$ なら再び $U,V$ の階数はともに二以上となる。
+$c=0$ の場合には $F$ の非零性から $U,V$ の階数はそれぞれ一でなければならず、
+表示から $f=k=0$ となる。
+
+最後の場合、単射 $\left(\begin{smallmatrix}F\\h\end{smallmatrix}\right)$ と全射 $[F\ g]$ により
+$V_1=\ker h\oplus\ker F$ および $V_0=\operatorname{im}F\oplus\operatorname{im}g$ である。
+$\ker h\oplus\operatorname{im}F$ と
+$\ker F\oplus W\oplus\operatorname{im}g$ はともに $P,B$ 不変であり、
+この直和分解が Schur 性に反する。
+\end{proof}
