@@ -3856,3 +3856,34 @@ $U_i,\partial U_i$ の関数体階数を上界として求める。
 これらの検査を三・四重みについて実行すると主張の個数を得る。
 列挙は \texttt{scripts/check\_coincident\_basepoint\_lower\_weights.py} で再現できる。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-coincident-basepoint-singular-lower-schur}
+同基点型の零第二行列式枝の三・四重みは、
+対角一般型では $11,11$、非半単純型では $11,14$、$t=-1$ では $11,11$
+の接合階数候補に限られる。
+\end{proposition}
+
+\begin{proof}
+一般の加法持上げを区間表示 $(X,Y)$ に固定し、その二係数を
+$U$ と $B'=XU-UY$ とする。真の補完では
+$XB'=B'Y$ および $XC=CY$ が成立する。従って
+\[
+ X^mU-UY^m=mB'Y^{m-1},\qquad
+ X^mB'=B'Y^m,\qquad X^mC=CY^m
+\]
+を得る。$U\in\ker\partial^2$ の線形空間全体で $B'Y^{m-1}=0$ であり、
+$(X^m,Y^m)$ が非零なら、それは正の重みの共通自己準同型となり
+Schur 性に反する。
+
+残る区間対では、$C$ の持上げが $X,Y$ と可換であることを課し、
+$U,B',C$ の係数から、区間作用と可換な自己準同型方程式を作る。
+その方程式を重み別に分け、パラメータの係数比較で共通する核を求める。
+この核がスカラー次元を超える場合は区間対全体を排除する。
+さらに、関数体上の階数が Schur 性の要求に届かない場合も排除する。
+これらの方程式は第二係数を $B'-\lambda C$ に戻しても同じである。
+係数比較で三十四組、関数体上の階数で八十七組を排除する。
+持上げの冪だけで排除される区間対はなかった。
+残る区間対と階数候補の組は型の順に $50,59,50$ であり、
+接合階数への射影は主張の個数となる。
+検査は \texttt{scripts/check\_coincident\_basepoint\_lower\_schur.py} で再現できる。
+\end{proof}
