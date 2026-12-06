@@ -1936,6 +1936,46 @@ def check_early_source_late_target():
     print("early source late target:", ranks)
 
 
+FINAL_LAYOUT_DEGREE_ZERO_FIVE = tuple(((0, 1, 1, 2, 3), (1, 2, 2, 3, 4), profile) for profile in (
+    (1, 2, 4, 5, 5, 1, 0), (1, 2, 5, 5, 4, 1, 0),
+))
+
+
+def check_final_layout_degree_zero_five():
+    source, target, _ = FINAL_LAYOUT_DEGREE_ZERO_FIVE[0]
+    first = first_coefficients()
+    _, _, cases = graded_rank_cases(source, target, first)
+    assert all(profile in cases for _, _, profile in FINAL_LAYOUT_DEGREE_ZERO_FIVE)
+    a, b, c, j, d, e, f, g, r, t, z, h, q, scale = s.symbols("a b c j d e f g r t z h q scale")
+
+    def schur(p, b_col, a_entries, t_col, d_row, s_row, h_entry, q_entry):
+        u = s.diag(p, 0, 0, r, 1)
+        u[1:3, 1:3] = s.Matrix(2, 2, a_entries)
+        v = s.SparseMatrix(5, 5, {
+            (1, 0): b_col[0], (2, 0): b_col[1], (3, 1): d_row[0], (3, 2): d_row[1], (4, 3): q_entry,
+        })
+        w = s.SparseMatrix(5, 5, {
+            (0, 1): s_row[0], (0, 2): s_row[1], (1, 3): t_col[0], (2, 3): t_col[1], (3, 4): h_entry,
+        })
+        return net_schur_rank((u, v, w))
+
+    ranks = []
+    for h_entry, q_entry in ((h, 0), (0, q)):
+        ranks.extend((
+            schur(1, (0, 0), (a, b, c, j), (f, g), (d, e), (t, z), h_entry, q_entry),
+            schur(0, (1, 0), (a, b, c, j), (0, 0), (d, e), (t, z), h_entry, q_entry),
+            schur(0, (1, 0), (a, b, c, j), (1, 0), (scale*t, scale*z), (t, z), h_entry, q_entry),
+            schur(0, (1, 0), (0, 0, c, j), (0, 1), (d, e), (t, z), h_entry, q_entry),
+            schur(0, (1, 0), (a, b, c, j), (0, 1), (0, 0), (t, z), h_entry, q_entry),
+        ))
+    ranks.extend((
+        schur(0, (1, 0), (a, b, c, j), (1, 0), (scale*c, scale*j), (t, z), 0, q),
+        schur(0, (1, 0), (b*(r*c-d)/(r*j), b, c, j), (0, 1), (d, 0), (1, 0), h, 0),
+    ))
+    assert max(ranks) == 48, ranks
+    print("final layout degree zero five:", ranks)
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -2238,7 +2278,7 @@ def census():
                 continue
             if support is None:
                 counts["torus support deferred"] += 1
-            if (source, target, ranks) in (*CENTRAL_DOUBLE_FINAL, *EARLY_SOURCE_LATE_TARGET, TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
+            if (source, target, ranks) in (*CENTRAL_DOUBLE_FINAL, *EARLY_SOURCE_LATE_TARGET, *FINAL_LAYOUT_DEGREE_ZERO_FIVE, TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
@@ -2296,6 +2336,7 @@ if __name__ == "__main__":
     check_central_double_extremes()
     check_central_double_final()
     check_early_source_late_target()
+    check_final_layout_degree_zero_five()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -2307,8 +2348,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 6, "remaining second rigidity deferred": 5,
-        "geometric exclusion": 53,
-        "remaining layouts": 1, "remaining rank distributions": 6,
+        "remaining first rigidity deferred": 4, "remaining second rigidity deferred": 3,
+        "geometric exclusion": 55,
+        "remaining layouts": 1, "remaining rank distributions": 4,
     }, counts
     print(dict(counts), flush=True)
