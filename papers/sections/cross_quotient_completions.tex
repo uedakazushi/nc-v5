@@ -11525,3 +11525,61 @@ $h=q=0$ を階数一、二の順に、$q\ne0$ を $A=0$、$A\ne0$ の順に並�
 $48,45,47,47,46,47,47$ である（\texttt{check\_doubled\_low\_source}）。
 特殊化で階数は増えず、Schur 性に必要な四十九に達しない。
 \end{proof}
+
+\begin{proposition}
+\label{prop:cross-vw-u-square-w-doubled-low-target}
+$(vw,u^2w)$ 型で入側重み $(0,1,2,3,4)$、出側重み
+$(2,2,3,4,5)$ の配置の階数列 $(1,2,4,4,4,2,1)$ は、
+第二行列式が非零なら Schur 性に反する。
+\end{proposition}
+\begin{proof}
+第二行列束は
+\[
+\begin{pmatrix}
+vP&uR&wT&0&0\\0&vb&ua&wh&0\\0&0&vd&uk&wj\\0&0&0&vq&uL
+\end{pmatrix},
+\qquad P,R,T\in\mathbb C^2 .
+\]
+次数 $-4$ と二より $L\ne0$、$P\ne0$ であるから $L=1$、
+$P=(1,0)^t$ とする。次数 $-3$ における $L$ の消去後の階数一より
+$jq=0$ である。次数一の階数は
+$\operatorname{rank}(P\mid R)+\operatorname{rank}(b)=2$ である。
+従って $b=0$ なら $R=(0,1)^t$ に正規化でき、$b\ne0$ なら
+$R=(r,0)^t$ である。$R=(x,y)^t$、$T=(t,z)^t$ と書く。
+
+次数 $-2$ で $L$ を消去した残り $C$ と、次数 $-1,0$ の行列
+$M,Z$ はそれぞれ
+\[
+C=\begin{pmatrix}-jq&d&0&j\\h&-a&h&0\\0&0&k&j\end{pmatrix},
+\quad
+M=\begin{pmatrix}
+0&-h&b&0&h\\t&0&-x&t&0\\z&0&-y&z&0\\-d&k&0&0&0\\
+0&0&0&a&h\\0&0&0&0&q
+\end{pmatrix},
+\quad
+Z=\begin{pmatrix}
+0&-t&1&0&t\\0&-z&0&0&z\\-b&a&0&0&0\\0&0&0&x&t\\
+0&0&0&y&z\\0&0&0&0&d
+\end{pmatrix},
+\]
+で、その階数は順に三、四、四である。
+
+$b=0$ では行列式の非零性は $ak u^2-dh vw\ne0$ に同値である。
+$q\ne0$ なら $j=0$ であり、$C$ の階数三より $kdh\ne0$ である。
+$M$ の五次小行列式に $-dhqt$ と $-adhq$ があるので $a=t=0$ となる。
+$q=0$ なら $M$ の最初の五行の行列式 $ht(ak-dh)$ が零である。
+従って $h=0$、$t=0$、または $ak=dh$ の三場合で覆われる。
+最後の場合は行列式の非零性から $ak=dh\ne0$ であり、
+$k=1$ にして $a=dh$ とできる。
+
+$b\ne0$ では行列式は $-bv^2 w z k u^2$ だから $zk\ne0$ である。
+$Z$ の最初の五行の行列式 $-brz^2$ の消滅より $r=0$ となる。
+さらに $M$ の第二行を除いた五行の行列式 $abkqz$ が零なので、
+$q\ne0$ なら $a=j=0$ である。$q=0$ と合わせて二場合を得る。
+
+以上の順に、$b=0$ の四場合と $b\ne0$ の二場合で、
+残る自由係数を独立変数とした有理関数体上の自己準同型方程式の階数は
+$48,44,47,48,47,47$ である
+（\texttt{check\_doubled\_low\_target}）。
+特殊化で階数は増えないので、Schur 性に必要な四十九に達しない。
+\end{proof}
