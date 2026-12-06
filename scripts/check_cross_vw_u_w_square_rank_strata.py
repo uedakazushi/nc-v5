@@ -95,6 +95,7 @@ QUARTIC_THREE_ROWS_TERMINAL_SCALAR_PROFILES = tuple(
     for ranks in ((1, 5, 8, 4, 0), (1, 6, 7, 4, 0), (1, 6, 8, 3, 0))
 )
 QUARTIC_BORDERED_TERMINAL_SCALAR_PROFILE = ((0, 0, 1, 1, 2), (1, 1, 1, 2, 3), (2, 1), (1, 3, 7, 6, 1))
+QUARTIC_BORDERED_TERMINAL_COMPANION_PROFILE = (*QUARTIC_BORDERED_TERMINAL_SCALAR_PROFILE[:3], (1, 4, 7, 5, 1))
 
 
 def extension_positions(source, target, degrees, arrows):
@@ -1581,6 +1582,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             QUARTIC_TWO_PENCIL_RANK_TWO_PROFILE, QUARTIC_TWO_PENCIL_RANK_ONE_PROFILE,
                             QUARTIC_THREE_BY_FOUR_RANK_ONE_PROFILE, *QUARTIC_THREE_BY_FOUR_RANK_TWO_PROFILES,
                             *QUARTIC_THREE_ROWS_TERMINAL_SCALAR_PROFILES, QUARTIC_BORDERED_TERMINAL_SCALAR_PROFILE,
+                            QUARTIC_BORDERED_TERMINAL_COMPANION_PROFILE,
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1701,7 +1703,7 @@ def main():
             "Laurent joint support": 8,
             "Schur localized incidence": 4,
             "a1 open condition": 8,
-            "both deferred": 36,
+            "both deferred": 35,
             "bounded first independence": 1,
             "bounded ideal": 8,
             "cofactor pairings": 17,
@@ -1715,7 +1717,7 @@ def main():
             "factor localization extension support": 6,
             "factor localization first rigidity": 2,
             "first direction open conditions": 10,
-            "geometric component exclusion": 33,
+            "geometric component exclusion": 34,
             "graded Schur support blocks": 4,
             "incidence support": 85,
             "joint differential open conditions": 3,
@@ -1729,7 +1731,7 @@ def main():
             "second pairings": 1,
             "second pairings deferred": 2,
             "second support": 14,
-        }, {1: 1, 2: 6, 3: 6}, 6, 68, 0, {}),
+        }, {1: 1, 2: 6, 3: 5}, 6, 68, 0, {}),
         5: ({0: 8, 1: 22, 2: 22, 3: 9, 4: 1}, {
             "cofactor pairings": 1, "determinant": 28,
             "disconnected support": 439, "quintic dependent extensions": 1,

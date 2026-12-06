@@ -4013,6 +4013,116 @@ def check_quartic_bordered_terminal_scalar():
     print("quartic bordered terminal scalar: rank (1,3,7,6,1) excluded")
 
 
+def check_quartic_bordered_terminal_companion():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 1, 2, 3)
+    ranks = (1, 4, 7, 5, 1)
+    blocks, _, (U, V, _), W, _, equations = chart((x, y, (2, 1), ranks))
+    x_keys = (*U[2, :2], *V[2, :2])
+    p_keys = (*U[3, 2:4], *V[3, 2:4])
+    a, b, c, d = (*U[0, :2], *U[1, :2])
+    A, B, C, D = (*V[0, :2], *V[1, :2])
+    e, f = U[4, 4], V[4, 4]
+    k, ell, t, u, v, w = s.symbols("k ell t u v w")
+    heads = ((1, 0, 0, 1), (1, 0, k, 0), (0, 0, 1, 0))
+    tails = ((1, 0, 0, 1), (1, 0, ell, 0), (0, 0, 1, 0))
+    delta = a*d-b*c
+    net = u*U+v*V+w*W
+
+    def form(i, j, scalars=(e, f)):
+        return dict(zip((*x_keys, *p_keys, e, f), (*heads[i], *tails[j], *scalars)))
+
+    def normalize(base, values):
+        return {**{key: s.sympify(value).xreplace(values) for key, value in base.items()}, **values}
+
+    def require(base, values, invert, facts):
+        assert_localized_implications(equations, normalize(base, values), invert, facts)
+
+    def family(base, values, relation=None, expected=None):
+        sub = normalize(base, values)
+        polys = [s.fraction(s.cancel(eq.xreplace(sub)))[0] for eq in equations]
+        if relation is not None:
+            variables = sorted(set().union(*(eq.free_symbols for eq in polys+[relation])), key=str)
+            basis = s.groebner([relation], *variables)
+            assert all(basis.reduce(eq)[1] == 0 for eq in polys)
+        else:
+            assert not any(polys)
+        if expected is not None:
+            generic = tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                            for block in blocks)
+            if expected == 0:
+                assert any(actual < required for actual, required in zip(generic, ranks))
+            else:
+                assert generic == ranks
+                assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == expected
+
+    def determinant(base, factors):
+        assert s.expand(net.xreplace(base).det(method="domain-ge")+w*(e*u+f*v)*factors) == 0
+
+    for scalars in ((1, t), (0, 1)):
+        for j in (0, 2):
+            require(form(0, j, scalars), {}, 1, [1])
+    determinant(form(0, 1), (u+ell*v)*(b*u**2+(B-a)*u*v-A*v**2))
+    require(form(0, 1, (0, 1)), {}, 1, [1])
+    base = form(0, 1, (1, t))
+    require(base, {}, 1, [t, ell-1, b, A, C])
+    require(base, {}, B-a, [d])
+    family(base, {t: 0, ell: 1, b: 0, A: 0, C: 0, d: 0}, expected=20)
+
+    for i, H in ((1, u+k*v), (2, v)):
+        for j, factor in ((0, b*u**2+(d+B)*u*v+D*v**2),
+                          (1, (u+ell*v)*(b*u+B*v)), (2, v*(b*u+B*v))):
+            determinant(form(i, j), H*factor)
+        require(form(i, 0, (0, 1)), {}, 1, [1])
+        require(form(i, 0, (1, t)), {}, 1, [t])
+
+    base = form(1, 0, (1, 0))
+    require(base, {}, 1, [d])
+    require(base, {}, b, [D, C-k*c, k*B])
+    family(base, {d: 0, D: 0, B: 0, C: k*c})
+    family(base, {d: 0, D: 0, k: 0, C: 0})
+    require(base, {b: 0}, B, [k, B*C-A*D])
+    require(base, {b: 0, B: 0}, D, [k, A])
+    family(base, {b: 0, d: 0, k: 0, C: A*D/B})
+    family(base, {b: 0, d: 0, k: 0, A: B*C/D})
+
+    base = form(1, 1, (1, 0))
+    require(base, {}, b, [ell, b*D-d*B, b*C-A*d+k*delta, k*B])
+    family(base, {ell: 0, B: 0, D: 0, C: (A*d-k*delta)/b})
+    family(base, {ell: 0, k: 0, D: d*B/b, C: A*d/b})
+    require(base, {b: 0}, B, [k, d, B*C-A*D])
+    family(base, {b: 0, k: 0, d: 0, C: A*D/B})
+    for scalars, active in (((0, 1), 1), ((1, t), t)):
+        base = form(1, 1, scalars)
+        require(base, {b: 0}, active*B, [1])
+        require(base, {}, active*b, [ell, B, D, b*C-A*d+k*delta])
+        family(base, {ell: 0, B: 0, D: 0, C: (A*d-k*delta)/b})
+
+    for scalars, active in (((0, 1), 1), ((1, t), t)):
+        require(form(1, 2, scalars), {}, active*b, [1])
+        require(form(1, 2, scalars), {b: 0}, active*B, [k, d, B*C-A*D])
+    base = form(1, 2, (1, 0))
+    require(base, {}, b, [1])
+    require(base, {b: 0}, B, [k, d, B*C-A*D])
+    family(form(1, 2), {b: 0, k: 0, d: 0, C: A*D/B})
+
+    base = form(2, 0, (1, 0))
+    require(base, {}, 1, [B, D, delta])
+    family(base, {B: 0, D: 0}, delta)
+    base = form(2, 1, (1, 0))
+    require(base, {}, 1, [B, D])
+    require(base, {}, b*ell, [delta])
+    family(base, {B: 0, D: 0}, delta)
+    family(base, {B: 0, D: 0, ell: 0}, expected=0)
+    for scalars, active in (((0, 1), 1), ((1, t), t)):
+        require(form(2, 1, scalars), {}, active*b, [ell, B, D])
+    family(form(2, 1), {ell: 0, B: 0, D: 0})
+
+    for scalars, active in (((1, 0), 1), ((0, 1), 1), ((1, t), 1)):
+        require(form(2, 2, scalars), {}, active*b, [B, D, delta])
+    family(form(2, 2), {B: 0, D: 0}, delta)
+    print("quartic bordered terminal companion: all normalized row pairs excluded")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4080,3 +4190,4 @@ if __name__ == "__main__":
     check_quartic_three_by_four_rank_two_arrow()
     check_quartic_three_rows_with_terminal_scalar()
     check_quartic_bordered_terminal_scalar()
+    check_quartic_bordered_terminal_companion()

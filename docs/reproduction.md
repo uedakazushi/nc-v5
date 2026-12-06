@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.328。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.329。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.329 の命題 `prop:cross-vw-u-w-square-quartic-bordered-terminal-companion` は成分検算で確認する。末端スカラーが自由な族を含め、局所化と逆代入、行列式および固定族の階数を検査する。
 
 v0.328 の命題 `prop:cross-vw-u-w-square-quartic-bordered-terminal-scalar` は成分検算で確認する。先頭・末端行対の標準形、末端スカラー対の局所化、逆代入と固定族の階数を検査する。
 
