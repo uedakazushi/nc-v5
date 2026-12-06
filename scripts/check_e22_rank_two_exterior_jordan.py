@@ -79,8 +79,47 @@ def check_chart(multiplicity, chart, supports):
         else:
             assert chart == 2 and divisor.monic().as_expr() == s.expand((EXTERIOR-1)**divisor.degree())
             assert divisor.degree() in (1, 2)
+            fixed_weights = {
+                1: ((1, 1, 1, 0), (2, 2, 0, 1)),
+                2: ((0, 0, 0, 1), (2, 0, 0, 1)),
+            }
+            assert weights in fixed_weights[multiplicity]
             counts["fixed"] += 1
     return counts["rank"], counts["no monomial"], counts["fixed"]
+
+
+def check_fixed_forms():
+    u, v, w = s.symbols("u v w")
+    first = s.Matrix([[-v, u, 0, 0, 0], [-w, 0, 0, u, 0], [0, 0, -w, 0, u],
+                      [0, 0, 0, -w, v], [-w, -w, v, v, 0]])
+    first_coefficients = [first.diff(variable) for variable in (u, v, w)]
+    tensor = s.kronecker_product
+    units = [s.eye(25)[:, i].reshape(5, 5) for i in range(25)]
+    cases = (
+        (2, [(3, 0), (3, 1), (4, 2)], (18, 23)),
+        (1, [(0, 3), (1, 4), (2, 4)], (18, 23)),
+        (1, [(0, 3), (1, 4), (3, 2)], (18, 21)),
+        (1, [(0, 3), (1, 4), (4, 2)], (19, None)),
+        (2, [(3, 1), (4, 2), (0, 3)], (19, None)),
+        (2, [(3, 1), (4, 2), (0, 4)], (18, 21)),
+    )
+    for multiplicity, positions, (incidence_rank, tangent_rank) in cases:
+        p = s.diag(*([0]*(3-multiplicity) + [s.Rational(1, 2)]*multiplicity + [1, 1]))
+        p[3, 4] = 1
+        b = s.zeros(5)
+        for position in positions:
+            b[position] = 1
+        second_coefficients = [s.eye(5)-2*p, p, b]
+        incidence = sum((tensor(a, b) for a, b in zip(first_coefficients, second_coefficients)),
+                        s.zeros(25))
+        assert incidence.rank() == incidence_rank
+        if tangent_rank is None:
+            continue
+        left = s.Matrix.hstack(*incidence.T.nullspace()).T
+        right = s.Matrix.hstack(*incidence.nullspace())
+        tangent = s.Matrix.hstack(*(s.Matrix(list(left*tensor(a, delta)*right))
+                                   for a in first_coefficients for delta in units))
+        assert tangent.rank() == tangent_rank
 
 
 if __name__ == "__main__":
@@ -93,3 +132,5 @@ if __name__ == "__main__":
             result = check_chart(multiplicity, chart, supports)
             assert result == expected, (multiplicity, chart, result)
             print(multiplicity, chart, len(supports), result, flush=True)
+    check_fixed_forms()
+    print("Six fixed forms excluded by incidence or second tangent rank.")
