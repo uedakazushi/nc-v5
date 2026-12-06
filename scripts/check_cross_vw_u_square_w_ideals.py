@@ -1290,6 +1290,64 @@ def check_doubled_low_middle():
     print("doubled low middle:", ranks)
 
 
+DOUBLED_LOW_SOURCE = ((0, 0, 1, 2, 3), (0, 2, 2, 3, 4), (1, 2, 4, 4, 4, 3, 0, 0))
+
+
+def check_doubled_low_source():
+    source, target, profile = DOUBLED_LOW_SOURCE
+    _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
+    assert profile in cases
+    n = s.Matrix(5, 5, s.symbols("n:25"))
+    t, a_col, p_mat = n[1:3, 3:4], n[1:3, 2:3], n[1:3, :2]
+    b_entry, h_entry, k_entry, q_entry = n[3, 2], n[3, 4], n[3, 3], n[4, 3]
+    for degree, pivot_row, pivot_col, expected in (
+        (-1, 3, 1, s.BlockMatrix([
+            [s.Matrix([[-h_entry*q_entry]]), s.Matrix([[b_entry]]), s.zeros(1, 1), s.Matrix([[h_entry]])],
+            [t, -a_col, t, s.zeros(2, 1)],
+            [s.zeros(1, 1), s.zeros(1, 1), s.Matrix([[k_entry]]), s.Matrix([[h_entry]])],
+        ]).as_explicit()),
+        (0, 2, 0, s.BlockMatrix([
+            [-t, p_mat, s.zeros(2, 1), t],
+            [s.zeros(2, 1), s.zeros(2), a_col, t],
+            [s.zeros(1, 1), s.zeros(1, 2), s.zeros(1, 1), s.Matrix([[q_entry]])],
+        ]).as_explicit()),
+    ):
+        block = blocks[degree]
+        rows = sorted({row for row, _ in block})
+        cols = sorted({col for _, col in block})
+        matrix = s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows])
+        matrix = matrix.xreplace({n[4, 4]: 1})
+        keep_rows = [row for row in range(matrix.rows) if row != pivot_row]
+        keep_cols = [col for col in range(matrix.cols) if col != pivot_col]
+        residual = matrix.extract(keep_rows, keep_cols) - (
+            matrix.extract(keep_rows, [pivot_col]) * matrix.extract([pivot_row], keep_cols)
+            / matrix[pivot_row, pivot_col]
+        )
+        assert residual == expected
+    a, b, c, d, e, f, g, h, k, q = s.symbols("a b c d e f g h k q")
+    ranks = []
+    for a_col, t_col, p_entries, h_entry, k_entry, q_entry in (
+        ((a, 0), (c, 0), (d, e, f, g), h, k, 0),
+        ((0, 1), (1, 0), (d, e, 0, 0), h, 0, 0),
+        ((a, 0), (1, 0), (d, e, f, g), h, 0, 0),
+        ((a, 0), (1, 0), (d, e, f, g), 0, k, 0),
+        ((0, 1), (1, 0), (d, e, 0, 0), 0, k, 0),
+        ((0, 0), (1, 0), (d, e, f, g), 0, k, q),
+        ((0, 1), (1, 0), (d, e, 0, 0), 0, k, q),
+    ):
+        u, v, w = (s.zeros(5) for _ in range(3))
+        u[1:3, 2] = s.Matrix(a_col)
+        u[3, 3], u[4, 4] = k_entry, 1
+        v[1:3, :2] = s.Matrix(2, 2, p_entries)
+        v[3, 2], v[4, 3] = b, q_entry
+        w[0, :2] = s.Matrix([[1, 0]])
+        w[1:3, 3] = s.Matrix(t_col)
+        w[3, 4] = h_entry
+        ranks.append(net_schur_rank((u, v, w)))
+    assert ranks == [48, 45, 47, 47, 46, 47, 47], ranks
+    print("doubled low source:", ranks)
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -1596,7 +1654,7 @@ def census():
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
-                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL, ISOLATED_LOW_ROW, DOUBLED_LOW_MIDDLE):
+                                          RECTANGULAR_STAIRCASE_SHORT, RECTANGULAR_STAIRCASE_FOUR, RECTANGULAR_STAIRCASE_FIVE, RECTANGULAR_STAIRCASE_SIX, RECTANGULAR_STAIRCASE_FINAL, THREE_TOP_ROWS, GAP_SPLIT_TAIL, ISOLATED_LOW_ROW, DOUBLED_LOW_MIDDLE, DOUBLED_LOW_SOURCE):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -1638,6 +1696,7 @@ if __name__ == "__main__":
     check_gap_split_tail()
     check_isolated_low_row()
     check_doubled_low_middle()
+    check_doubled_low_source()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -1649,8 +1708,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 25, "remaining second rigidity deferred": 13,
-        "geometric exclusion": 34,
-        "remaining layouts": 14, "remaining rank distributions": 25,
+        "remaining first rigidity deferred": 24, "remaining second rigidity deferred": 13,
+        "geometric exclusion": 35,
+        "remaining layouts": 13, "remaining rank distributions": 24,
     }, counts
     print(dict(counts), flush=True)

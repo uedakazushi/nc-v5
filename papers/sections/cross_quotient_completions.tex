@@ -11458,3 +11458,70 @@ $B$ は $\ker A$ 上非零であり、$T\notin\operatorname{im}A$ である。
 （\texttt{check\_doubled\_low\_middle}）。
 特殊化で階数は増えず、Schur 性に必要な四十九に達しない。
 \end{proof}
+
+\begin{proposition}
+\label{prop:cross-vw-u-square-w-doubled-low-source}
+$(vw,u^2w)$ 型で入側重み $(0,0,1,2,3)$、出側重み
+$(0,2,2,3,4)$ の配置の階数列 $(1,2,4,4,4,3,0,0)$ は、
+第二行列式が非零なら Schur 性に反する。
+\end{proposition}
+\begin{proof}
+第二行列束の重みブロックを
+\[
+\begin{pmatrix}
+wS&0&0&0\\vP&uA&wT&0\\0&vb&uk&wh\\0&0&vq&uL
+\end{pmatrix}
+\]
+と書く。$S$ は二成分の行、$P$ は二次正方行列、$A,T$ は列である。
+行列式より $S\ne0$、$L\ne0$ であり、$L=1$ とする。
+次数 $-2$ で $L$ を消去した残りは
+$\bigl(\begin{smallmatrix}0&q\\h&-k\end{smallmatrix}\bigr)$
+で階数一だから $hq=0$ かつ $(h,q,k)\ne(0,0,0)$ である。
+$x$ を $\ker S$ の生成元とし $J=Px$ とすると、第二行列式の非零性は
+$u^2 k\det(J,A)-vw b\det(J,T)\ne0$ となる。
+従って $(A\mid T)$ の階数は一または二である。
+
+次数一の階数四より $b\ne0$ かつ
+$\operatorname{rank}(P\mid A)=2$ である。
+次数零で $b$ をピボットにして残る行列は
+\[
+\begin{pmatrix}-T&P&0&T\\0&0&A&T\\0&0&0&q\end{pmatrix}.
+\]
+$q=0$ なら、その最終列の上段の $T$ は第一列で消去できるので
+$\operatorname{rank}(T\mid P)+\operatorname{rank}(A\mid T)=3$ である。
+$q\ne0$ なら最終列を消去して
+$\operatorname{rank}(T\mid P)+\operatorname{rank}A=2$ となる。
+次数 $-1$ で $L$ を消去した残りは
+\[
+\begin{pmatrix}0&b&0&h\\T&-A&T&0\\0&0&k&h\end{pmatrix}
+\]
+で階数三である。
+
+$h\ne0$ なら $q=0$ である。$(A\mid T)$ が階数二なら最上行と
+最下行の差が中央二行の張る空間に属する。中央二行の第一列と第三列は
+等しいので $k=0$ であり、次数零より $\operatorname{im}P\subseteq\mathbb CT$ である。
+$(A\mid T)$ が階数一なら、$k=0$ の場合は行列式より $T\ne0$ であり、
+$k\ne0$ の場合は $T=0$ も許される。
+
+$h=q=0$ なら $k\ne0$ である。$T=0$ だと次数 $-1$ の残りが
+階数二以下となるので $T\ne0$ である。
+$(A\mid T)$ の階数は一または二であり、階数二なら
+$\operatorname{im}P\subseteq\mathbb CT$ である。
+
+$q\ne0$ なら $h=0$ である。$A=0$ の場合は行列式より $T\ne0$、
+次数 $-1$ より $k\ne0$ である。$A\ne0$ の場合、
+次数零より $\operatorname{rank}(T\mid P)=1$ である。
+次数一より $A$ は $\operatorname{im}P$ と独立である。
+$T=0$ なら次数 $-1$ の残りの階数が二以下となる。
+従って $T\ne0$ で、$A,T$ は独立である。このとき最上行が
+中央二行の張る空間に入るので、階数三には $k\ne0$ が必要である。
+
+以上の七場合の自己準同型方程式を、自由係数を独立変数とする
+有理関数体上で調べる。$A,T$ が独立なら標準二列を選び、
+従属なら共通の像を第一座標に取る。$S=(1,0)$ は最低入側の基底で正規化できる。
+各場合の階数上界は、$h\ne0$ の三場合を $k\ne0$、
+$k=0$ で階数二、$k=0$ で階数一の順に並べ、
+$h=q=0$ を階数一、二の順に、$q\ne0$ を $A=0$、$A\ne0$ の順に並べると、
+$48,45,47,47,46,47,47$ である（\texttt{check\_doubled\_low\_source}）。
+特殊化で階数は増えず、Schur 性に必要な四十九に達しない。
+\end{proof}
