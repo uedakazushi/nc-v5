@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.331。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.332。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.332 の命題 `prop:cross-vw-u-w-square-quartic-proportional-tail-open` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_proportional_tail_open; check_quartic_proportional_tail_open()'`
+で三つの圧縮接合階数層のブロックと行列式を検算する。
 
 v0.331 の命題 `prop:cross-vw-u-w-square-quartic-two-linear-tail` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_two_linear_tail; check_quartic_two_linear_tail()'`

@@ -4182,6 +4182,47 @@ def check_quartic_two_linear_tail():
     print("quartic two linear tail: normalized blocks and determinant verified")
 
 
+def check_quartic_proportional_tail_open():
+    x, y = (0, 0, 1, 2, 2), (1, 1, 2, 2, 3)
+    profiles = (
+        ((1, 5, 6, 4, 2), (1, 1, 2, 3, 2)),
+        ((1, 5, 6, 5, 1), (1, 1, 2, 4, 1)),
+        ((1, 6, 6, 4, 1), (1, 2, 2, 3, 1)),
+    )
+    parameter, u, v, w = s.symbols("t u v w")
+    for profile, ranks in profiles:
+        _, compressed, (U, V, _), W, _, _ = chart((x, y, (1, 2), profile))
+        assert tuple(rank for _, rank in compressed) == ranks
+        a, c, b, d = U[:1, :2], U[1:2, :2], V[:1, :2], V[1:2, :2]
+        p, q = U[2:4, 2], V[2:4, 2]
+        e, f = U[4, 3:5], V[4, 3:5]
+        proportional = dict(zip(f, parameter*e))
+        first, second, third, fourth, fifth = [dense(block) for block, _ in compressed]
+        k, ell = (e*p)[0], (e*q)[0]
+        assert first == f.col_join(-e)
+        assert second.subs(proportional).applyfunc(s.expand) == s.Matrix([
+            [ell-parameter*k, *parameter*e], [0, *e],
+        ]).applyfunc(s.expand)
+        middle = s.Matrix([[*(qi*a-pi*b), pi-qi] for pi, qi in zip(p, q)])
+        assert third[:-1, :] == s.Matrix([[*d, 0], [*-c, 0]]).col_join(middle)
+        last = third[-1:, :].subs(proportional) - parameter*e*middle
+        assert last.applyfunc(s.expand) == s.Matrix([[0, 0, -parameter*k]]).applyfunc(s.expand)
+        zero_e = dict.fromkeys(e, 0)
+        last = third[-1:, :].subs(zero_e) - f*middle
+        assert (last-s.Matrix([[0, 0, -(f*p)[0]]])).applyfunc(s.expand) == s.zeros(1, 3)
+        assert second.subs(zero_e) == s.Matrix([[-(f*p)[0], *f], [0, 0, 0]])
+        assert fourth == s.Matrix([
+            [*-d, *c, 0, 0], [*b, *-a, *a], [0, 0, 0, 0, *c],
+            [*(q[0]*b), *(-q[0]*a), 0, 0], [*(q[1]*b), *(-q[1]*a), 0, 0],
+        ])
+        assert fifth == b.col_join(d)
+        determinant = (u*U+v*V+w*W).det(method="domain-ge")
+        pencil = u*a.col_join(c)+v*b.col_join(d)
+        assert s.expand(determinant.subs(proportional)+w*(u+parameter*v)*(k*u+ell*v)*pencil.det()) == 0
+        assert s.expand(determinant.subs(zero_e)+w*v*(u*(f*p)[0]+v*(f*q)[0])*pencil.det()) == 0
+    print("quartic proportional tail: normalized blocks and determinant verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4252,3 +4293,4 @@ if __name__ == "__main__":
     check_quartic_bordered_terminal_companion()
     check_quartic_bordered_rank_one_terminal()
     check_quartic_two_linear_tail()
+    check_quartic_proportional_tail_open()
