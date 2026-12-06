@@ -3091,6 +3091,90 @@ def check_last_cubic_rank_two_proportional_rows():
     print("last cubic rank-two normalization: proportional rows excluded in rank (0,3,8,6,1)")
 
 
+def check_last_cubic_rank_two_rank_seven():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 1, 2, 2)
+    ranks = (0, 3, 7, 6, 2)
+    blocks, _, (U, V, _), W, _, equations = chart((x, y, (2, 1), ranks))
+    a, b, c, d = (*U[0, :2], *U[1, :2])
+    A, B, C, D = (*V[0, :2], *V[1, :2])
+    f, F, g, h = V[3, 3], U[3, 3], V[3, 2], U[3, 2]
+    k, ell, u, v, w = s.symbols("k ell u v w")
+    head_keys = (*U[2, :2], *V[2, :2])
+    tail_keys = (*U[4, 2:4], *V[4, 2:4])
+    net = u*U+v*V+w*W
+    delta = a*d-b*c
+
+    def normalize(base, extra):
+        return {**{key: s.sympify(value).xreplace(extra) for key, value in base.items()}, **extra}
+
+    def implies(base, extra, invert, conclusions):
+        assert_localized_implications(equations, normalize(base, extra), invert, conclusions)
+
+    def family(base, extra, relation=None):
+        sub = normalize(base, extra)
+        reduced = [s.fraction(s.cancel(eq.xreplace(sub)))[0] for eq in equations]
+        if relation is None:
+            assert not any(reduced)
+        else:
+            variables = sorted(set().union(*(eq.free_symbols for eq in reduced+[relation])), key=str)
+            ideal = s.groebner([relation], *variables)
+            assert all(ideal.reduce(eq)[1] == 0 for eq in reduced)
+        return sub
+
+    for tail, factor in (((1, 0, ell, 0), u+ell*v), ((0, 0, 1, 0), v)):
+        tail_form = dict(zip(tail_keys, tail))
+        implies({**dict(zip(head_keys, (1, 0, 0, 1))), **tail_form}, {}, 1, [1])
+        for first in (True, False):
+            head = (1, 0, k, 0) if first else (0, 0, 1, 0)
+            base = {**dict(zip(head_keys, head)), **tail_form}
+            determinant = net.xreplace(base).det(method="domain-ge")
+            assert s.expand(determinant-w**2*(u+k*v if first else v)*factor*(b*u+B*v)) == 0
+            implies(base, {}, 1, [F-f])
+            if tail[0]:
+                implies(base, {}, 1, [B-b*ell])
+                implies(base, {f: 0}, b, [g-ell*h])
+                common = {f: 0, F: 0, B: b*ell, g: ell*h}
+                if first:
+                    aligned = {C: k*c+(A-k*a)*d/b, D: ell*d}
+                    implies(base, {f: 0}, b*ell, [b*(C-k*c)-(A-k*a)*d, D-ell*d])
+                    family(base, {**common, **aligned})
+                    family(base, {f: 0, F: 0, B: 0, g: 0, ell: 0})
+                else:
+                    family(base, common)
+                nonzero = {F: f, B: b*ell, g: ell*h+(D-d)*f/b}
+                implies(base, {}, b, [b*g-B*h-(D-d)*f])
+                if first:
+                    implies(base, {}, b*ell*f, [b*(C-k*c)-(A-k*a)*d, D-ell*d])
+                    implies(base, {ell: 0}, b*f, [D])
+                    family(base, {**nonzero, **aligned, g: ell*h+(ell-1)*d*f/b})
+                    family(base, {ell: 0, B: 0, D: 0, F: f, g: -d*f/b})
+                else:
+                    implies(base, {}, b*ell*f, [delta])
+                    family(base, nonzero, delta)
+                    sub = family(base, {ell: 0, B: 0, F: f, g: (D-d)*f/b})
+                    assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank() for block in blocks) == ranks
+                    assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == 24
+                continue
+            implies(base, {}, 1, [f*(D-d)+h*(B-b)])
+            if first:
+                aligned = {C: k*c+(A-k*a)*d/b, D: B*d/b}
+                implies(base, {}, b, [b*(C-k*c)-(A-k*a)*d, b*D-B*d])
+                implies(base, {b: 0}, B*f, [d])
+                implies(base, {b: 0, f: 0}, B, [h])
+                family(base, {**aligned, F: f}, (B-b)*(b*h+d*f))
+                family(base, {b: 0, d: 0, D: -B*h/f, F: f})
+                family(base, {b: 0, f: 0, F: 0, h: 0})
+            else:
+                implies(base, {}, f, [delta])
+                family(base, {F: f, D: d+(b-B)*h/f}, delta)
+                family(base, {f: 0, F: 0, h: 0})
+                sub = family(base, {f: 0, F: 0, B: b})
+                assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                             for block in blocks) == ranks
+                assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == 24
+    print("last cubic rank (0,3,7,6,2): all proportional branches excluded")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3145,3 +3229,4 @@ if __name__ == "__main__":
     check_last_cubic_invertible_second_endpoint()
     check_last_cubic_rank_two_independent_rows()
     check_last_cubic_rank_two_proportional_rows()
+    check_last_cubic_rank_two_rank_seven()
