@@ -4123,6 +4123,36 @@ def check_quartic_bordered_terminal_companion():
     print("quartic bordered terminal companion: all normalized row pairs excluded")
 
 
+def check_quartic_bordered_rank_one_terminal():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 1, 2, 3)
+    _, compressed, (U, V, _), W, _, _ = chart((x, y, (1, 1), (1, 4, 6, 5, 2)))
+    assert W.todok() == {(0, 2): 1, (3, 4): 1}
+    assert tuple(rank for _, rank in compressed) == (1, 2, 3, 4, 2)
+    A, B = U[1:3, :2], V[1:3, :2]
+    X, Y = U[0, :2], V[0, :2]
+    p, q = U[3, 2:4]
+    r, s_ = V[3, 2:4]
+    e, f = U[4, 4], V[4, 4]
+    matrix = [dense(block) for block, _ in compressed]
+    assert matrix[0] == s.Matrix([f, -e])
+    assert matrix[1] == s.Matrix([[e*r-f*p, e*s_-f*q, f], [0, 0, e]])
+    third = matrix[2].copy()
+    third[5, :] = (third[5, :]-f*third[4, :]).applyfunc(s.expand)
+    assert third[:4, :] == s.zeros(4, 2).row_join(B.col_join(-A)).row_join(s.zeros(4, 2))
+    assert third[4:6, [0, 1, 4, 5]] == s.Matrix([[s_, -q, p-r, q], [0, 0, -f*p, -f*q]])
+    assert matrix[3] == (
+        (-B).row_join(A).row_join(s.zeros(2, 3))
+        .col_join(Y.row_join(-X).row_join(X).row_join(s.zeros(1, 1)))
+        .col_join(s.zeros(2, 4).row_join(A).row_join(s.zeros(2, 1)))
+        .col_join((r*Y).row_join(-r*X).row_join(s.zeros(1, 2)).row_join(s.Matrix([[s_]])))
+    )
+    assert matrix[4] == Y.col_join(B)
+    u, v, w = s.symbols("u v w")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant-w*(q*u+s_*v)*(e*u+f*v)*(u*A+v*B).det()) == 0
+    print("quartic bordered terminal scalar: rank-one normalization blocks verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4191,3 +4221,4 @@ if __name__ == "__main__":
     check_quartic_three_rows_with_terminal_scalar()
     check_quartic_bordered_terminal_scalar()
     check_quartic_bordered_terminal_companion()
+    check_quartic_bordered_rank_one_terminal()
