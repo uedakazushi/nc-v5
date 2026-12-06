@@ -1,6 +1,6 @@
 # nc-v5：現行研究ノート
 
-2026-12-06 / v0.362。最初に [研究方針](../00_research_plan.md) を読む。
+2026-12-06 / v0.363。最初に [研究方針](../00_research_plan.md) を読む。
 証明の正本は [主原稿](../papers/nc-v5.tex)。ここには次の研究に必要な補足を置く。
 完全分類の主軸は、全第一net上の有限候補空間を幾何的に層別化し、残ったcompletionの全次数AS性と左右Noetherian性を判定することにある。
 古典GIT fiberは同変な代数的模型と軌道分類を持つが、全AS対象がこのfiberに入るとは証明していない。曲面拡張は§6の補助構成として維持する。
@@ -1733,3 +1733,9 @@ $(1,5,7,4,1)$ を全排除する。固定四枝の第二接合微分は階数十
 命題 `prop:cross-vw-u-w-square-quartic-final-layout-rank-one` は
 $(0,0,1,1,1)\to(1,1,1,2,2)$ の正規化 $(1)$ の唯一の層 $(2,7,7,2)$
 を全排除する。四次候補は1配置・2正規化・9層。
+
+命題 `prop:cross-vw-u-w-square-quartic-final-layout-common-kernel` は
+最後の九層の第二行列式を共通核で二つの二次因子に分解し、
+階数三の正規化の圧縮接合階数を $C,D,M,N$ で表す。
+命題 `prop:cross-vw-u-w-square-quartic-final-layout-first-invertible` は
+$(2,8,6,2),(2,8,7,1)$ の $C$ 可逆枝を排除する。

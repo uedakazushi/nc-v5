@@ -4938,6 +4938,44 @@ def check_quartic_final_layout_rank_one():
     print("quartic final layout rank one: all compressed block formulas verified")
 
 
+def check_quartic_final_layout_common_kernel():
+    x, y = (0, 0, 1, 1, 1), (1, 1, 1, 2, 2)
+    u, v, w = s.symbols("u v w")
+    profiles = {
+        (2,): (
+            ((2, 7, 7, 2), (2, 3, 5, 2)),
+            ((2, 8, 6, 2), (2, 4, 4, 2)),
+            ((2, 8, 7, 1), (2, 4, 5, 1)),
+            ((2, 9, 5, 2), (2, 5, 3, 2)),
+            ((2, 9, 6, 1), (2, 5, 4, 1)),
+        ),
+        (3,): (
+            ((2, 8, 6, 2), (2, 2, 3, 2)),
+            ((2, 8, 7, 1), (2, 2, 4, 1)),
+            ((2, 9, 5, 2), (2, 3, 2, 2)),
+            ((2, 9, 6, 1), (2, 3, 3, 1)),
+        ),
+    }
+    for normalization, candidates in profiles.items():
+        for profile, ranks in candidates:
+            _, compressed, (U, V, _), W, _, _ = chart((x, y, normalization, profile))
+            P, Q = U[:3, :2], V[:3, :2]
+            E, F = U[3:, 2:], V[3:, 2:]
+            first, second, third, fourth = [dense(block) for block, _ in compressed]
+            assert tuple(rank for _, rank in compressed) == ranks
+            assert first == F.col_join(-E)
+            if normalization == (3,):
+                assert W[:3, 2:] == s.eye(3)
+                assert second == (E*Q-F*P).row_join(F).col_join(s.zeros(2, 2).row_join(E))
+                assert third == Q.row_join(-P).row_join(P).col_join(
+                    (F*Q).row_join(-F*P).row_join(s.zeros(2, 2))
+                )
+                assert fourth == Q
+                determinant = (u*U+v*V+w*W).det(method="domain-ge")
+                assert s.expand(determinant-w*((u*E+v*F)*(u*P+v*Q)).det()) == 0
+    print("quartic final layout: common kernel and rank-three normalization formulas verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -5038,3 +5076,4 @@ if __name__ == "__main__":
     check_quartic_bordered_two_second_three_third_two()
     check_quartic_bordered_two_final()
     check_quartic_final_layout_rank_one()
+    check_quartic_final_layout_common_kernel()
