@@ -1,6 +1,8 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.591。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.592。[研究方針](../00_research_plan.md) が再開の入口。
+
+v0.592 の命題 `prop:quadratic-distinct-e22-singular-pencil-ranks` は `python scripts/check_e22_singular_pencil_ranks.py` で再現する。行列束、加法持上げ、Schur 条件により159代表が残る。最新版の組版と全計算の通し検証は未実施。
 
 v0.591 の異基点 E22 型の零第二行列式枝の重み候補表と転置恒等式は `python scripts/check_e22_singular_profiles.py` で再現する。全計算と最新版の組版は未確認。
 
