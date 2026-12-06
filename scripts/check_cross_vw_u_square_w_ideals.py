@@ -480,10 +480,13 @@ THREE_ROW_MIDDLE = ((0, 0, 1, 2, 2), (1, 2, 2, 2, 3), (1, 3, 6, 5, 3, 0))
 FULL_POSITIVE_BLOCK = ((0, 0, 1, 1, 2), (1, 1, 2, 2, 3), (1, 2, 5, 7, 3, 0))
 
 
+DOUBLED_WEIGHT_FINAL = (*FULL_POSITIVE_BLOCK[:2], (1, 3, 6, 6, 2, 0))
+
+
 def check_full_positive_block():
     source, target, ranks = FULL_POSITIVE_BLOCK
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
-    assert ranks in cases
+    assert ranks in cases and DOUBLED_WEIGHT_FINAL[2] in cases
     n = s.Matrix(5, 5, s.symbols("n:25"))
     r, t = n[:2, :2], n[:2, 2:4]
     c, a, h = n[2:4, :2], n[2:4, 2:4], n[2:4, 4:]
@@ -512,6 +515,22 @@ def check_full_positive_block():
         cols = sorted({col for _, col in block})
         assert s.Matrix([[block.get((row, col), 0) for col in cols] for row in rows]) == matrix
     print("full positive block: graded blocks verified")
+
+
+def check_doubled_weight_final():
+    check_full_positive_block()
+    a, b, c, d, e, f, g, h, i, j, k, m = s.symbols("a b c d e f g h i j k m")
+    fixed = (
+        ((a, b, c, d), (g, 0), (i*c, i*d), 48),
+        ((a, b, c, d), (0, 0), (i, m), 47),
+        ((a*c, a*d, b*c, b*d), (g, h), (0, 0), 46),
+    )
+    for middle, h, b, rank in fixed:
+        u = s.SparseMatrix(5, 5, {(0, 0): 1, (4, 4): 1, **dict(zip(product((2, 3), repeat=2), middle))})
+        v = s.SparseMatrix(5, 5, {(2, 1): 1, (4, 2): b[0], (4, 3): b[1]})
+        w = s.SparseMatrix(5, 5, {(0, 2): e, (0, 3): f, (1, 2): j, (1, 3): k, (2, 4): h[0], (3, 4): h[1]})
+        assert net_schur_rank((u, v, w)) == rank
+    print("doubled weight: Schur rank bounds 48, 47, 46 verified")
 
 
 def check_three_row_middle():
@@ -780,7 +799,7 @@ def census():
                 continue
             if support is None:
                 counts["torus support deferred"] += 1
-            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK):
+            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL):
                 counts["geometric exclusion"] += 1
                 continue
             if first_result is None:
@@ -800,7 +819,7 @@ if __name__ == "__main__":
     check_rank_one_tail_five(RECTANGULAR_RANK_ONE_TAIL)
     check_rank_one_tail_five(TWO_ROW_HEAD)
     check_three_row_middle()
-    check_full_positive_block()
+    check_doubled_weight_final()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -812,8 +831,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 53, "remaining second rigidity deferred": 36,
-        "geometric exclusion": 6,
-        "remaining layouts": 27, "remaining rank distributions": 53,
+        "remaining first rigidity deferred": 52, "remaining second rigidity deferred": 35,
+        "geometric exclusion": 7,
+        "remaining layouts": 26, "remaining rank distributions": 52,
     }, counts
     print(dict(counts), flush=True)
