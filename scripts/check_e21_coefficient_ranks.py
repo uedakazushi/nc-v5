@@ -4,7 +4,8 @@ from collections import Counter, deque
 from itertools import product
 
 from check_e21_weighted_profiles import (
-    FIRST_ARROWS, FIRST_SOURCE, FIRST_TARGET, enumerate_profiles, required_tangent_rank,
+    FIRST_ARROWS, FIRST_SOURCE, FIRST_TARGET, differential_rank_bound,
+    differential_support, enumerate_profiles, required_tangent_rank,
 )
 
 
@@ -68,6 +69,17 @@ def triangular_matchings(edges):
     return set(collect(0, [], set()))
 
 
+def connected_nonzero(source, target, nonzero):
+    total = sum(n > 0 for n in source)+sum(n > 0 for n in target)
+    reached = {(0, next(i for i, n in enumerate(source) if n))}
+    while True:
+        expanded = reached | {(1, k) for i, k in nonzero if (0, i) in reached}
+        expanded |= {(0, i) for i, k in nonzero if (1, k) in reached}
+        if expanded == reached:
+            return len(reached) == total
+        reached = expanded
+
+
 def check_profile(source, target, incidence_ranks):
     width = len(source)
     net_edges = {(i, k): (i, k) for i, k in product(range(width), repeat=2)
@@ -86,6 +98,15 @@ def check_profile(source, target, incidence_ranks):
         return False
     if any(flow_bound(a, b, edges, caps) < required for a, b, edges, _, required in patterns):
         return False
+    orbit_dimension = sum(n*n for n in (*source, *target))-1
+    kernel = [sum(a)-r for a, _, _, _, r in patterns]
+    cokernel = [sum(b)-r for _, b, _, _, r in patterns]
+    first_dimensions = (1, 1, 2, 1)
+    first_requirements = {
+        t: required_tangent_rank(first_dimensions, first_dimensions, t)
+        for t in range(-4, 5)
+    }
+    verified_supports = {}
     for values in product(*(range(cap+1) for cap in caps.values())):
         ranks = dict(zip(caps, values))
         if any(sum(rank for (i, k), rank in ranks.items() if k-i == d) > 4 for d in (-1, 0, 1)):
@@ -93,9 +114,38 @@ def check_profile(source, target, incidence_ranks):
         if any(sum(ranks[block] for block in diagonal) > required
                for _, _, _, diagonals, required in patterns for diagonal in diagonals):
             continue
+        if sum(rho*(source[i]+target[k]-rho) for (i, k), rho in ranks.items()) < orbit_dimension:
+            continue
         if flow_bound(source, target, net_edges, ranks) < 5:
             continue
         if any(flow_bound(a, b, edges, ranks) < required for a, b, edges, _, required in patterns):
+            continue
+        nonzero = frozenset(block for block, rho in ranks.items() if rho)
+        if nonzero not in verified_supports:
+            if not connected_nonzero(source, target, nonzero):
+                verified_supports[nonzero] = None
+                continue
+            first_support, _ = differential_support(source, target, nonzero)
+            if any(
+                bound > 0 and differential_rank_bound(
+                    first_support.get(t, ()),
+                    [n*cokernel[j+t] if 0 <= j+t < len(cokernel) else 0
+                     for j, n in enumerate(kernel)],
+                ) < bound
+                for t, bound in first_requirements.items()
+            ):
+                verified_supports[nonzero] = None
+                continue
+            verified_supports[nonzero] = [
+                triangular_matchings({edge: block for edge, block in edges.items() if block in nonzero})
+                for _, _, edges, _, _ in patterns
+            ]
+        diagonals = verified_supports[nonzero]
+        if diagonals is None:
+            continue
+        if any(sum(ranks[block] for block in diagonal) > required
+               for diagonals_at_grade, required in zip(diagonals, incidence_ranks)
+               for diagonal in diagonals_at_grade):
             continue
         return True
     return False
@@ -113,7 +163,7 @@ if __name__ == "__main__":
             counts[len(source)] += 1
 
     enumerate_profiles(check)
-    assert len(profiles) == 196
-    assert counts == {3: 182, 4: 689, 5: 694}, counts
+    assert len(profiles) == 188
+    assert counts == {3: 140, 4: 450, 5: 395}, counts
     print("Remaining dimension profiles:", len(profiles))
     print("Remaining incidence-rank profiles:", dict(sorted(counts.items())))

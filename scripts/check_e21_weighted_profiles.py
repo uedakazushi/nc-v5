@@ -65,14 +65,15 @@ def required_tangent_rank(source, target, degree):
     return variations-endomorphisms+int(degree == 0)
 
 
-def differential_support(source, target):
+def differential_support(source, target, nonzero=None):
     """Possible source grades reached by each entry of either variation."""
     first, second = {}, {}
     width = len(source)
     for r, c, arrow in product(range(5), range(5), (-1, 0, 1)):
         shift = arrow-FIRST_TARGET[r]+FIRST_SOURCE[c]
         grades = tuple(i-FIRST_SOURCE[c]+3 for i in range(width)
-                       if source[i] and 0 <= i+arrow < width and target[i+arrow])
+                       if source[i] and 0 <= i+arrow < width and target[i+arrow]
+                       and (nonzero is None or (i, i+arrow) in nonzero))
         first.setdefault(shift, []).append(grades)
     for i, k, arrow in product(range(width), range(width), (-1, 0, 1)):
         shift = k-i-arrow
