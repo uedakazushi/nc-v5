@@ -2011,6 +2011,39 @@ def check_final_layout_degree_zero_six():
     print("final layout degree zero six:", ranks, "second differential rank: 24")
 
 
+FINAL_LAYOUT_COMPLETE = tuple((*FINAL_LAYOUT_DEGREE_ZERO_SIX[:2], profile) for profile in (
+    (0, 2, 4, 5, 5, 2, 0), (0, 2, 5, 4, 5, 2, 0), (0, 2, 5, 5, 4, 2, 0),
+))
+
+
+def check_final_layout_complete():
+    source, target, _ = FINAL_LAYOUT_COMPLETE[0]
+    _, _, cases = graded_rank_cases(source, target, first_coefficients())
+    assert all(profile in cases for _, _, profile in FINAL_LAYOUT_COMPLETE)
+    a, b, c, j, d, e, r, t, z, scale, ratio = s.symbols("a b c j d e r t z scale ratio")
+    ranks = []
+    for a_entries, t_col, r_entry, s_row, d_row in (
+        ((0, 0, 0, 1), (0, 0), r, (1, 0), (d, e)),
+        ((0, 0, 0, 1), (0, 1), r, (1, 0), (0, 0)),
+        ((a, b, c, j), (0, 0), r, (0, 0), (d, e)),
+        ((a, b, c, j), (0, 0), 0, (t, z), (0, 0)),
+        ((a, b, c, j), (0, 0), 0, (scale*c, scale*j), (ratio*c, ratio*j)),
+        ((a, b, c, j), (1, 0), r, (t, z), (0, 0)),
+        ((a, b, c, j), (1, 0), r, (scale*c, scale*j), (r*scale*c, r*scale*j)),
+        ((a, b, c, j), (0, 1), r, (0, 0), (0, 0)),
+        ((0, b, 0, 1), (0, 1), r, (1, 0), (0, 0)),
+    ):
+        u = s.diag(1, 0, 0, r_entry, 0)
+        u[1:3, 1:3] = s.Matrix(2, 2, a_entries)
+        v = s.SparseMatrix(5, 5, {(1, 0): 1, (3, 1): d_row[0], (3, 2): d_row[1], (4, 3): 1})
+        w = s.SparseMatrix(5, 5, {
+            (0, 1): s_row[0], (0, 2): s_row[1], (1, 3): t_col[0], (2, 3): t_col[1], (3, 4): 1,
+        })
+        ranks.append(net_schur_rank((u, v, w)))
+    assert ranks == [48, 47, 47, 46, 47, 48, 48, 46, 48], ranks
+    print("final layout complete:", ranks)
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -2313,7 +2346,7 @@ def census():
                 continue
             if support is None:
                 counts["torus support deferred"] += 1
-            if (source, target, ranks) in (*CENTRAL_DOUBLE_FINAL, *EARLY_SOURCE_LATE_TARGET, *FINAL_LAYOUT_DEGREE_ZERO_FIVE, FINAL_LAYOUT_DEGREE_ZERO_SIX, TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
+            if (source, target, ranks) in (*CENTRAL_DOUBLE_FINAL, *EARLY_SOURCE_LATE_TARGET, *FINAL_LAYOUT_DEGREE_ZERO_FIVE, FINAL_LAYOUT_DEGREE_ZERO_SIX, *FINAL_LAYOUT_COMPLETE, TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
@@ -2373,6 +2406,7 @@ if __name__ == "__main__":
     check_early_source_late_target()
     check_final_layout_degree_zero_five()
     check_final_layout_degree_zero_six()
+    check_final_layout_complete()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -2384,8 +2418,6 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 3, "remaining second rigidity deferred": 3,
-        "geometric exclusion": 56,
-        "remaining layouts": 1, "remaining rank distributions": 3,
+        "geometric exclusion": 59,
     }, counts
     print(dict(counts), flush=True)

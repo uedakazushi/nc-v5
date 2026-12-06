@@ -1,7 +1,12 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.413。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.414。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.414 の命題 `prop:cross-vw-u-square-w-final-layout-complete` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_final_layout_complete; check_final_layout_complete()'`
+で最後の九係数空間の自己準同型階数を検算する。全配置の候補集計は
+`python scripts/check_cross_vw_u_square_w_ideals.py` で再現し、残余は零である。
 
 v0.413 の命題 `prop:cross-vw-u-square-w-final-layout-degree-zero-six` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_final_layout_degree_zero_six; check_final_layout_degree_zero_six()'`
