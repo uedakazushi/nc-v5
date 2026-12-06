@@ -4732,6 +4732,22 @@ def check_quartic_bordered_two_blocks(profile, ranks):
     assert s.expand((u*U+v*V+w*W).det(method="domain-ge")+w*(u*p+v*q)*(u*e+v*f)*pencil.det()) == 0
 
 
+def check_quartic_bordered_two_one_one_final():
+    x, y = (0, 1, 1, 1, 2), (1, 1, 2, 2, 3)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (1, 1), (1, 5, 7, 4, 1)))
+    r, t = s.symbols("r t")
+    normal = {
+        U[1, 0]: 0, U[4, 4]: 0,
+        **dict(zip(U[2:3, 1:4], r*U[3:4, 1:4])),
+        **dict(zip(V[2:3, 1:4], t*V[3:4, 1:4])),
+    }
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=-1)
+    assert bound == 10
+    assert DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(normal)).rank() == 9
+    check_quartic_bordered_two_blocks((1, 4, 7, 5, 1), (1, 2, 4, 4, 1))
+    print("quartic bordered two one-one final: fixed branch is non-Schur")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4823,3 +4839,4 @@ if __name__ == "__main__":
     check_quartic_two_linear_head_second_two()
     check_quartic_two_linear_head_final_two()
     check_quartic_bordered_two_third_three()
+    check_quartic_bordered_two_one_one_final()
