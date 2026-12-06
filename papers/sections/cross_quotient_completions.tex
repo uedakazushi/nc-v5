@@ -15807,3 +15807,86 @@ $d,\lambda$ を固定して $b$ を動かし，この式で $u$ を調整すれ�
 同時共役で不変であり，この変形では一次で変化する。
 従ってこの場合も第二方向の剛性に反する。
 \end{proof}
+
+\begin{corollary}[積階数二における零固有値部分 $(2,1)$ の全排除]
+\label{cor:cross-product-distinct-roots-three-two-zero-pair-all}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ なら，
+零固有値部分は半単純であり，$(u,w)$ 束は特異である。
+\end{corollary}
+\begin{proof}
+既に排除した場合を除くと，特異束で零側が $(2,1)$，
+交換子像 $L$ が非零側 $H$ に含まれる場合を調べればよい。
+$L$ は不変でないので，系~\ref{cor:cross-product-distinct-roots-three-two-zero-pair-nonzero-regular}
+の冒頭と同様に，$B=N\oplus A$、$C=af$、$L=\langle a\rangle$ として
+\[
+ P=\begin{pmatrix}S&0\\Y&T\end{pmatrix},\quad
+ [N,S]=[A,T]=0,\qquad
+ Y=-b f-c fN,\qquad b=A^{-1}a,\quad c=A^{-1}b
+\]
+と書ける。$a,b$ は $H$ の基底であり，$f|_{\ker N}\ne0$ である。
+$N^2=0$、$\operatorname{rank}N=1$、$A$ は可逆である。
+特異束の条件により $\mu=1/s$ は $A$ の固有値であり，他方を $\lambda$ とする。
+$g(X)=1+\ell X+mX^2=(1-tX)(1-(t+1)X)$、$D_H=A(I-sA)$ と置く。
+
+$T=0$ なら，$H\subseteq\ker P$ での圧縮接合から $D_H(H)\subseteq L$ となる。
+$D_H(H)$ は $A$ 不変で $L$ は不変でないので $D_H=0$ であり，
+$A=\mu I$ となる。これは矛盾である。
+
+$T$ が可逆なら $BP(H)=H$ であり，積階数二から $NS=SN=0$ である。
+$K=\ker(BP)$ は $(x,-T^{-1}Yx)$ ($x\in V_0$) で表され，
+その $P$ による像は $(Sx,0)$ である。
+従って圧縮接合は
+\[
+ g(S)S=N,\qquad
+ -[b](\ell fS+mfS^2)-m[Tb]fS
+   =[(I-sA)T^{-1}a]f+[(I-sA)T^{-1}b]fN
+\]
+である。右辺の商は $H/L$ で取る。
+$T=\tau I+\nu A$ と書き，$Ab=a$、
+$Aa=(\mu+\lambda)a-\mu\lambda b$ を使うと
+\[
+ [Tb]=\tau[b],\qquad
+ [(I-sA)T^{-1}a]=\frac{\lambda}{\tau+\nu\lambda}[b],\qquad
+ [(I-sA)T^{-1}b]=\frac{1}{\tau+\nu\lambda}[b]
+\]
+を得る。
+$0\ne e_1\in\operatorname{im}N$ 上で評価すると $f(e_1)=0$ であるから $fN=0$ となる。
+従って $\mu,\tau,S,f$ と $a,b$ を固定し，
+$\lambda$ を $\lambda'$ に動かしながら
+$\nu'=\nu+\tau(1/\lambda-1/\lambda')$ とすれば接合式を保てる。
+$A$ は上の基底で $\mu,\lambda'$ に対応する行列に置き換え，
+$T,Y$ は表示に従って更新する。
+積と交換子の階数も保たれるが $\operatorname{tr}B=\mu+\lambda'$ が変化し，
+第二方向の剛性に反する。
+
+最後に $\operatorname{rank}T=1$ とする。
+$\ker T$ は $A$ 不変で，その上での圧縮接合は $D_H(\ker T)\subseteq L$ を要求するので，
+$A|_{\ker T}=\mu I$ となる。
+$T$ は非 scalar の二次行列であり $A$ は $T$ と可換なので，
+$A=\mu I+\beta T$ と書ける。$A$ は scalar でないため $\beta\ne0$ である。
+$G=\operatorname{im}T$ は $A$ 不変直線であり，$G\ne L$ である。
+$BP(H)=G$、$BP(\ker N)=L$ なので積階数二から $BP(V)\subset H$，
+従って $NS=SN=0$ である。
+$K$ の $V_0$ への射影は
+\[
+ K_0=\ker(f+s fN)
+\]
+である。実際，$T h=-Yx$ が解ける条件は $a f(x)+b fN(x)\in G$ であり，
+$A$ は $H/G$ 上で $\mu I$ なので $b\equiv s a\pmod G$ である。
+$(x,h)\in K$ なら $P(x,h)=(Sx,0)$ であり，
+$D_Hh=-s\beta ATh=-s\beta(a f(x)+b fN(x))$ である。
+また $[Tb]=-(\mu/\beta)[b]$ なので，
+圧縮接合は $K_0$ 上の
+\[
+ g(S)S=N,\qquad
+ (\ell-m\mu/\beta) fS+mfS^2=s\beta fN
+\]
+と同値である。この二式は $\lambda$ に依存しない。
+従って $a,b,\mu,\beta,S,f$ を固定し，$Ab=a$、
+$Aa=(\mu+\lambda)a-\mu\lambda b$ の $\lambda$ を動かし，
+$T=(A-\mu I)/\beta$、$Y=-bf-A^{-1}b fN$ を更新すれば，
+積と交換子の階数および圧縮接合を保つ。
+正規化点は $Q=I-tP-sB$ により固定されるが $B$ の跡は変化するので，
+第二方向の剛性に反する。
+\end{proof}
