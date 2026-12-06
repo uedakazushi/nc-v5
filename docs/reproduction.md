@@ -1,8 +1,10 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.601。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.602。[研究方針](../00_research_plan.md) が再開の入口。
 
-v0.601 の定理 `thm:quadratic-distinct-e22-empty` の零第二行列式枝は `python scripts/check_e22_singular_last_slices.py` で再現する。接合と係数の余次元・必要階数、特殊化自己準同型、束の階数で最後の12組を排除する。`--last-only` は記録済み十二組を入力とする局所検査。最新版の組版と全計算の通し検証は未実施。
+v0.602 の同基点型の零第二行列式枝の重み検査は `python scripts/check_coincident_basepoint_singular_profiles.py` で再現する。対角一般型と非半単純型は各92候補、対角型のパラメータが $-1$ の場合は82候補を残す。共通列挙の変更後に異基点 E22 型の重み検査も再実行した。最新版の組版と全研究計算の通し検証は未実施。
+
+v0.601 の定理 `thm:quadratic-distinct-e22-empty` の零第二行列式枝は `python scripts/check_e22_singular_last_slices.py` で再現する。接合と係数の余次元・必要階数、特殊化自己準同型、束の階数で最後の12組を排除する。`--last-only` は記録済み十二組を入力とする局所検査。v0.602 で候補再生成を含む異基点 E22 型零枝の通し検証を確認した。
 
 v0.600 の異基点 E22 型の零第二行列式枝の自己準同型検査は `python scripts/check_e22_singular_lift_endomorphisms.py` で再現する。三・四重みで各6組、接合階数では2、3代表を残す。独立な束の階数検査は `python scripts/check_e22_singular_lift_pencil_minors.py` で再現する。最新版の組版と全計算の通し検証は未実施。
 

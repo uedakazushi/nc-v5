@@ -18,10 +18,10 @@ FIRST_ARROWS = {
 ARROW_DEGREES = (0, 0, 1)
 
 
-def tangent_rank(source, target, shift):
+def tangent_rank(source, target, shift, arrow_degrees=ARROW_DEGREES):
     orbit = sum(source[i]*source[k] + target[i]*target[k]
                 for i, k in product(range(len(source)), repeat=2) if k-i == shift)
-    variations = sum(source[i]*target[k]*ARROW_DEGREES.count(k-i-shift)
+    variations = sum(source[i]*target[k]*arrow_degrees.count(k-i-shift)
                      for i, k in product(range(len(source)), repeat=2))
     return variations-orbit+int(shift == 0)
 
@@ -38,44 +38,49 @@ def connected(source, target):
         reached = expanded
 
 
-def support(source, target):
+def support(source, target, first_source, first_target, first_arrows, arrow_degrees):
     width = len(source)
     first, second = {}, {}
-    for row, col, degree in product(range(5), range(5), ARROW_DEGREES):
-        shift = degree-FIRST_TARGET[row]+FIRST_SOURCE[col]
-        grades = tuple(i-FIRST_SOURCE[col]+2 for i in range(width)
+    offset = max(*first_source, *first_target)
+    for row, col, degree in product(range(5), range(5), arrow_degrees):
+        shift = degree-first_target[row]+first_source[col]
+        grades = tuple(i-first_source[col]+offset for i in range(width)
                        if source[i] and i+degree < width and target[i+degree])
         first.setdefault(shift, []).append(grades)
-    for i, k, degree in product(range(width), range(width), ARROW_DEGREES):
+    for i, k, degree in product(range(width), range(width), arrow_degrees):
         shift = k-i-degree
-        grades = tuple(sorted({i-FIRST_SOURCE[c]+2 for r, c in FIRST_ARROWS
-                               if FIRST_TARGET[r]-FIRST_SOURCE[c] == degree}))
+        grades = tuple(sorted({i-first_source[c]+offset for r, c in first_arrows
+                               if first_target[r]-first_source[c] == degree}))
         second.setdefault(shift, []).extend([grades]*(source[i]*target[k]))
     return first, second
 
 
-def surviving_profiles():
+def surviving_profiles(first_source=FIRST_SOURCE, first_target=FIRST_TARGET,
+                       first_arrows=FIRST_ARROWS, arrow_degrees=ARROW_DEGREES):
     survivors = set()
+    offset = max(*first_source, *first_target)
+    first_input = tuple(first_source.count(i) for i in range(offset+1))
+    first_output = tuple(first_target.count(i) for i in range(offset+1))
     for total in compositions(10):
         width = len(total)
         shifts = range(-max(3, width), max(3, width)+1)
-        first_required = [tangent_rank((2, 2, 1), (1, 2, 2), -t) for t in shifts]
+        first_required = [tangent_rank(first_input, first_output, -t, arrow_degrees) for t in shifts]
         for source in capped_compositions(total, 5):
             target = tuple(n-a for n, a in zip(total, source))
             if not connected(source, target):
                 continue
-            second_required = [tangent_rank(source, target, t) for t in shifts]
+            second_required = [tangent_rank(source, target, t, arrow_degrees) for t in shifts]
             if min(second_required) < 0:
                 continue
             cols = [[c for c, i in product(range(5), range(width))
-                     if i-FIRST_SOURCE[c] == g for _ in range(source[i])]
-                    for g in range(-2, width)]
+                     if i-first_source[c] == g for _ in range(source[i])]
+                    for g in range(-offset, width)]
             rows = [[r for r, k in product(range(5), range(width))
-                     if k-FIRST_TARGET[r] == g for _ in range(target[k])]
-                    for g in range(-2, width)]
-            caps = tuple(matching([[i for i, r in enumerate(rs) if (r, c) in FIRST_ARROWS]
+                     if k-first_target[r] == g for _ in range(target[k])]
+                    for g in range(-offset, width)]
+            caps = tuple(matching([[i for i, r in enumerate(rs) if (r, c) in first_arrows]
                                    for c in cs]) for cs, rs in zip(cols, rows))
-            first, second = support(source, target)
+            first, second = support(source, target, first_source, first_target, first_arrows, arrow_degrees)
             for ranks in capped_compositions(caps, 18):
                 kernel = [len(cs)-r for cs, r in zip(cols, ranks)]
                 cokernel = [len(rs)-r for rs, r in zip(rows, ranks)]

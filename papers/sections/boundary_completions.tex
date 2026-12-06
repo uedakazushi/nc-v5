@@ -3656,3 +3656,59 @@ Schur 軌道を含む上限を超える。五組では、必要な階数の小�
 各組の小行列式を有理数上で計算する。記録した表を入力として最後の検査だけを
 実行するには \texttt{--last-only} を指定する。
 \end{proof}
+
+\subsection{同基点型の零第二行列式}
+
+\begin{proposition}\label{prop:quadratic-coincident-basepoint-singular-profiles}
+命題~\ref{prop:quadratic-basepoint-parabolic-orbits} の同基点型で、
+第二行列式が恒等的に零となる剛性 Schur 補完の重み次元と接合階数を考える。
+$A=\operatorname{diag}(1,t)$ の $t\ne -1$ の場合と非半単純型では、
+三重みから六重みの順に $21,49,19,3$ 候補に限られる。
+$t=-1$ ではそれぞれ $17,41,21,3$ 候補に限られる。
+さらに二つの加法持上げは互いに可換な重み一の行列対として取れ、
+第二 net の係数に対する二階の作用はすべて零になる。
+\end{proposition}
+
+\begin{proof}
+同基点での矢作用 $u\partial_v,u\partial_w$ と対角作用の持上げは
+系~\ref{cor:quadratic-coincident-basepoint-nonsingular-empty} の証明の冒頭の通りであり、
+第二行列式の非零性を必要としない。第二側の係数を $U,B,C$ とし、
+$u,v,w$ の重みは共通の平行移動を用いて $(0,1,1)$ と取る。
+加法持上げの重み一の成分を $(X_B,Y_B),(X_C,Y_C)$ とすれば、
+作用 $\partial_B(Z)=X_BZ-ZY_B$、$\partial_C(Z)=X_CZ-ZY_C$ について
+\[
+ B=\partial_B U,\qquad C=\partial_C U,\qquad
+ \partial_B B=\partial_B C=\partial_C B=\partial_C C=0
+\]
+となる。二つの持上げの交換子は三係数の共通自己準同型であり、
+重み二なので Schur 性の下で零になる。
+
+第一側の syzygy 行列を $R$ とし、その行を $R_0,\ldots,R_5$ と書く。
+対角型の第一 net は
+$(R_0,R_1-(1+t)R_2,R_4,R_3,R_5)$、
+非半単純型は $(R_0+R_2,R_1-2R_2,R_4,R_3,R_5)$ と取れる。
+列の重みは $(0,1,0,1,1)$、行の重みは $(1,1,1,2,2)$ である。
+従って命題~\ref{prop:quadratic-distinct-e22-singular-profiles} と同じ
+差重みの接合、マッチング上界および両方向の微分支持の検査を用い、
+矢の重みの多重集合だけを $(0,1,1)$ とする。
+第二側の重み占有範囲は、源・標的の許容成分グラフの連結性から
+連続する整数十個以内である。
+得られる接合階数候補は対角型の $t\ne-1$ と非半単純型で各 $161$、
+$t=-1$ で $143$ である。
+
+第二側重み $i$ の係数 $U_i$ の階数を $r_i$、源と標的の次元を $a_i,b_i$ とする。
+$U=0$ なら $B=C=0$ となり Schur 性に反するので、
+零第二行列式の条件と合わせて $1\le\sum_i r_i\le4$ となる。
+最低標的重みには重みを上げる矢の像がなく、最高源重みからは
+重みを上げる矢が出ない。共通余核と共通核は零なので、
+$r_0=b_0$ と $r_h=a_h$ を得る。
+また $B_i,C_i$ は $\ker U_i$ をともに $\operatorname{im}U_{i+1}$ に送る。
+共通核の消滅により $a_i-r_i\le2r_{i+1}$ となり、
+転置した議論により $b_{i+1}-r_{i+1}\le2r_i$ となる。
+差重み $i-1$ の接合ブロックは第二側の重みでブロック三角であり、
+第一側の $u$ 係数と $U_i$ のテンソル積を対角に含む。
+第一側の $u$ 係数は対角型の $t\ne-1$ と非半単純型で階数三、
+$t=-1$ で階数二なので、その積を接合階数の下界に使う。
+これらの必要条件を全列に課すと主張の候補数を得る。
+検査は \texttt{scripts/check\_coincident\_basepoint\_singular\_profiles.py} で再現できる。
+\end{proof}
