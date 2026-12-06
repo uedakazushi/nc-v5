@@ -11,6 +11,57 @@ from check_e21_seven_weights import FIRST
 from check_e21_weighted_profiles import FIRST_SOURCE, FIRST_TARGET
 
 
+FINAL_ASSIGNMENTS = (((0, 1, 2, 2, 0),
+  (1, 0, 2, 1, 1),
+  (0, 1, 3, 4, 5, 4, 1, 0),
+  (((1, 0), 1), ((1, 2), 1), ((2, 2), 2), ((2, 3), 1), ((3, 2), 2), ((3, 3), 1), ((3, 4), 1))),
+ ((0, 2, 1, 2, 0),
+  (1, 1, 1, 1, 1),
+  (0, 2, 3, 5, 4, 3, 1, 0),
+  (((1, 0), 1),
+   ((1, 1), 1),
+   ((1, 2), 1),
+   ((2, 1), 1),
+   ((2, 2), 1),
+   ((2, 3), 0),
+   ((3, 2), 1),
+   ((3, 3), 1),
+   ((3, 4), 1))),
+ ((0, 2, 2, 1),
+  (1, 1, 2, 1),
+  (0, 1, 3, 5, 5, 3, 1),
+  (((1, 0), 1),
+   ((1, 1), 1),
+   ((1, 2), 2),
+   ((2, 1), 1),
+   ((2, 2), 1),
+   ((2, 3), 1),
+   ((3, 2), 1),
+   ((3, 3), 1))),
+ ((0, 2, 2, 1),
+  (1, 1, 2, 1),
+  (0, 1, 3, 5, 5, 3, 1),
+  (((1, 0), 1),
+   ((1, 1), 1),
+   ((1, 2), 2),
+   ((2, 1), 1),
+   ((2, 2), 2),
+   ((2, 3), 1),
+   ((3, 2), 1),
+   ((3, 3), 1))),
+ ((0, 2, 2, 1, 0),
+  (1, 1, 1, 1, 1),
+  (0, 2, 3, 4, 5, 3, 1, 0),
+  (((1, 0), 1),
+   ((1, 1), 1),
+   ((1, 2), 1),
+   ((2, 1), 1),
+   ((2, 2), 1),
+   ((2, 3), 1),
+   ((3, 2), 1),
+   ((3, 3), 0),
+   ((3, 4), 1))))
+
 @lru_cache(maxsize=16384)
 def monomial_height(supports):
     if not supports:
@@ -67,16 +118,18 @@ def codimension_test(source, target, incidence_ranks, assignments):
 
 if __name__ == "__main__":
     counts = Counter()
-    dimensions, profiles = set(), set()
+    dimensions, profiles, residual = set(), set(), set()
     for a, b, ranks, assignments, schur in checked_assignments():
         if not schur:
             continue
         outcome = codimension_test(a, b, ranks, assignments)
         counts[outcome] += 1
         if outcome == "remaining":
+            residual.add((a, b, ranks, assignments))
             dimensions.add((a, b))
             profiles.add((a, b, ranks))
     assert counts == {"minors": 90, "basis": 22, "remaining": 5}, counts
+    assert residual == set(FINAL_ASSIGNMENTS), residual
     assert len(dimensions) == len(profiles) == 4
     assert Counter(len(a) for a, _, _ in profiles) == {4: 1, 5: 3}
     print(dict(counts))
