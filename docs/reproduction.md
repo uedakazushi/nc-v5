@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.465。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.466。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.466 の命題 `prop:cross-product-distinct-roots-three-one-singular` は手計算で再現する。係数像の交わりと Schur 性から零側の Jordan 型を絞り、圧縮接合の像の逆像に $B(I-sB)$ または $B^2$ が入る枝を排除する。
 
 v0.465 の系 `cor:cross-product-distinct-roots-three-one-regular` は手計算で再現する。正則束で積像が $B$ の核に入る場合と入らない場合に分け、純粋な拡大方向を圧縮接合の核と余核で評価する。
 

@@ -14691,3 +14691,61 @@ $B^2x\in L$ である。
 従って純粋な $a_0$ 方向の接合微分は零であり，やはり第一方向の剛性に反する。
 これで交換子階数一は排除され，階数和から主張が従う。
 \end{proof}
+
+\begin{proposition}[特異束の係数階数三・積階数一における交換子像]
+\label{prop:cross-product-distinct-roots-three-one-singular}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化で
+$I-sB$ が特異かつ $\operatorname{rank}B=3$、
+$\operatorname{rank}(BP)=\operatorname{rank}[P,B]=1$ とする。
+$U=\operatorname{im}B$、$F=\ker B\cap U$、
+$L=\operatorname{im}[P,B]$ と置くと，$F$ は一次元である。
+零固有値の Jordan 型と交換子像は次のいずれかに限られる。
+\begin{enumerate}
+\item 型 $(2,1)$ で $L\ne F$ かつ $B(I-sB)(U)\subseteq L$。
+\item 型 $(3,1)$ で $L=F$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$K=\ker(BP)$、$W=\operatorname{im}P$、$E=\ker B$、
+$T=PR(R-P)$、$D=B(I-sB)$ と置く。
+命題~\ref{prop:cross-product-distinct-roots-three-one-image} より
+$\dim W=3$、$E+L\subseteq W$、$L\subseteq U$、
+$P(U)=L$、$B(L)\subseteq L$、$\dim F\le1$ である。
+また $\operatorname{rank}\delta=1$ で，
+命題~\ref{prop:cross-product-distinct-roots-mixed-rank-four} の計算より
+$\delta(x)=[Tx-Dx]$ ($x\in K$) と書ける。
+純粋な $a_0,a_1$ 方向はそれぞれ $-B^2,-D$ を
+$\ker\delta$ に制限して $\operatorname{coker}\delta$ へ射影した写像である。
+
+$x\in\ker\delta$ なら $Dx\in W\cap U$ である。
+$W\cap U=L$ なら純粋な $a_1$ 方向が零となり，第一方向の剛性に反する。
+$E$ は $W$ 内で余次元一なので
+$2\le\dim(W\cap U)\le\dim F+1\le2$ である。
+よって $\dim F=1$、$\dim(W+U)=4$ である。
+もし $E\cap\ker P$ が非零なら，$W+U$ を消す非零線型形式と
+$E\cap\ker P$ の非零ベクトルから得られる階数一写像が
+$P,B$ と可換であり，Schur 性に反する。
+従って $U=F\oplus\ker P$ であり，$D(F)=0$ から
+$D(U)=D(\ker P)$ である。
+$S\subset V$ を $\operatorname{im}\delta\subset V/L$ の逆像とすると，
+$\ker P\subset K$ 上で $T=0$ なので $L+D(U)\subseteq S$ となる。
+$\dim S=2$ により $D(U)\not\subseteq L$ のとき等号が成り立つ。
+
+$V_0$ を零一般化固有空間，$H$ を非零一般化固有空間の直和とする。
+$\dim E=2$、$\dim F=1$ なので零側には二本の Jordan 鎖があり，
+長さ二以上はちょうど一本である。
+$I-sB$ が特異なので $H\ne0$ であり，零側は $(2,1)$ または $(3,1)$ となる。
+$B$ 不変直線 $L$ は $F$ に等しいか $H$ に含まれる。
+
+型 $(2,1)$ なら $U=F\oplus H$、$\dim H=2$ であり，
+$D(V)=F+D(U)$、$B^2(V)=H$ である。
+$L=F$ なら $D(V)\subseteq S$ となり純粋な $a_1$ 方向が零となる。
+$L\ne F$ かつ $D(U)\not\subseteq L$ なら $S=L+D(U)=H$ であり，
+純粋な $a_0$ 方向が零となる。
+従って $L\ne F$ かつ $D(U)\subseteq L$ が必要である。
+
+型 $(3,1)$ なら $H$ は一次元で，$I-sB$ は $H$ を消す。
+従って $D(U)=F$、$B^2(V)=F+H$ である。
+$L\ne F$ なら $L=H$ であり，$S=F+H$ となって純粋な $a_0$ 方向が零となる。
+よって $L=F$ が必要である。
+\end{proof}
