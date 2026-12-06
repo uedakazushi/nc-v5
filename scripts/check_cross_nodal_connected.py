@@ -174,7 +174,7 @@ def sharpen_local_incidence(blocks, profile, substitutions, base):
 
 def pencil_open_possible(case, layout, weights, profile, substitutions, *, degree, max_terms=2, base=None,
                         compressed_derivatives=False, schur_max_rank=6, schur_weight=1,
-                        local_incidence=False):
+                        local_incidence=False, compress_projection=False):
     if base is None:
         base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=max_terms)
 
@@ -191,7 +191,9 @@ def pencil_open_possible(case, layout, weights, profile, substitutions, *, degre
         )
         if localized.contains(s.Integer(1)):
             continue
-        if projected_obstruction(case, profile, substitutions, localized) is not None:
+        if projected_obstruction(
+            case, profile, substitutions, localized, compress_projection=compress_projection,
+        ) is not None:
             continue
         if compressed_derivatives and compressed_derivative_obstruction(
             case, profile, substitutions, localized,
@@ -304,6 +306,7 @@ SPLIT_CUBIC_LOCAL_INCIDENCE_CHARTS = {
     (((0, 0, 1, 1, 1), (0, 1, 1, 2, 2)), (2, 6, 7, 3, 0), (1, 1)),
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 3, 7, 5, 2), (1, 1)),
     (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 4, 6, 5, 2), (1, 2)),
+    (((0, 1, 1, 2, 2), (1, 1, 2, 2, 3)), (1, 5, 6, 5, 1), (1, 1)),
 }
 
 
@@ -314,6 +317,11 @@ SPLIT_QUARTIC_COLUMN_RANK_CHART = (
 
 FIRST_QUARTIC_LOCAL_INCIDENCE_CHART = (
     ((0, 1, 2, 3, 3), (1, 2, 3, 3, 4)), (0, 4, 6, 4, 3, 1), (1, 1, 2),
+)
+
+
+FIRST_QUARTIC_COMPRESSED_PROJECTION_CHART = (
+    ((0, 1, 1, 2, 2), (1, 1, 2, 3, 3)), (0, 5, 6, 6, 1), (2, 1),
 )
 
 
@@ -649,6 +657,16 @@ def check(*, degrees=None, model_names=None, localized=False):
                     schur_weight=0 if zero_weight_schur else 1,
                 ):
                     continue
+            if degree == 4 and name != "split quadratic" and (
+                layout, profile, ranks
+            ) == FIRST_QUARTIC_COMPRESSED_PROJECTION_CHART:
+                base, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6)
+                opened = square_schur_open(layout, weights, substitutions, base)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=4, base=opened,
+                    compress_projection=True,
+                ):
+                    continue
             chart = layout, profile, ranks
             local_incidence = (
                 name == "split quadratic" and (
@@ -803,9 +821,9 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (9, 16, 19), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (9, 16, 19), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (7, 16, 22), 4: (7, 10, 14), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (8, 19, 26), 4: (8, 15, 18), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (8, 18, 25), 4: (8, 15, 18), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (7, 15, 21), 4: (7, 10, 14), 5: (0, 0, 0)},
 }
 
 

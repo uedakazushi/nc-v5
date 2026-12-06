@@ -4,6 +4,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import islice, permutations, product
+from math import comb
 
 import sympy as s
 from sympy.polys.polyerrors import ExactQuotientFailed
@@ -15,7 +16,7 @@ from check_cross_vw_u_square_w import generic_decomposition, reflection_excludes
 from check_cross_vw_u_square_w_graded import graded_rank_cases, matching_bound, required_ranks
 from check_cross_vw_u_w_square import candidates
 from check_cross_vw_u_w_square_rank_strata import (
-    compressed_extension_rows, generic_rank_test, second_pairings_possible,
+    compressed_extension_rows, generic_rank_test, remove_constant_pivots, second_pairings_possible,
 )
 from check_linear_kernel_incidence import K, U, V, W
 
@@ -121,7 +122,7 @@ def determinant_coefficients(source, target, weights):
 
 
 
-def projected_coordinate_test(blocks, ranks, ring, reduce):
+def projected_coordinate_test(blocks, ranks, ring, reduce, *, compress=False):
     """Return the possible nonzero coordinate projections at prescribed ranks."""
     @lru_cache(None)
     def projected(degree, coordinate, side):
@@ -132,6 +133,16 @@ def projected_coordinate_test(blocks, ranks, ring, reduce):
             return False
         if rank <= 4:
             return next(block_minors(entries, rank, ring, reduce), None) is not None
+        if compress:
+            entries, rank = remove_constant_pivots(entries, rank, ring)
+            if matching_bound(entries) < rank:
+                return False
+            if rank == 0:
+                return True
+            rows = len({i for i, _ in entries})
+            cols = len({j for _, j in entries})
+            if comb(rows, rank)*comb(cols, rank) <= 1000:
+                return next(block_minors(entries, rank, ring, reduce), None) is not None
         return True
 
     return projected

@@ -34,7 +34,7 @@ FIRST_EXCLUDED = {
 }
 
 
-def projected_obstruction(case, profile, substitutions, ideal):
+def projected_obstruction(case, profile, substitutions, ideal, *, compress_projection=False):
     blocks, determinant, patterns, columns, rows, requirements = case
     ring, reduce = normal_forms(ideal)
     reduce = lru_cache(maxsize=8192)(reduce)
@@ -61,7 +61,7 @@ def projected_obstruction(case, profile, substitutions, ideal):
 
     kernel = {degree: len(col)-ranks[degree] for degree, col in zip(blocks, columns)}
     cokernel = {degree: len(row)-ranks[degree] for degree, row in zip(blocks, rows)}
-    projected = projected_coordinate_test(reduced, ranks, ring, reduce)
+    projected = projected_coordinate_test(reduced, ranks, ring, reduce, compress=compress_projection)
     for pattern, required in zip(patterns, requirements):
         specialized = {
             degree: [
