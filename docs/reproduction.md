@@ -1,9 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.459。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.460。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
 
-v0.459 の命題 `prop:cross-product-distinct-roots-nilpotent-three-one-p-rank` は手計算で再現する。逆順積の二階数に分け、圧縮接合を $P$ の核または $B$ の核に制限する。
+v0.460 の系 `cor:cross-product-distinct-roots-nilpotent-three-one-reverse` と `cor:cross-product-distinct-roots-nilpotent-excluded` は手計算で再現する。逆順積の二階数層で接合を保つ変形を作り、基底変換の接方向と比較する。
+
+v0.460 の命題 `prop:cross-product-distinct-roots-nilpotent-three-one-p-rank` は手計算で再現する。逆順積の二階数に分け、圧縮接合を $P$ の核または $B$ の核に制限する。
 
 v0.458 の補題 `lem:cross-product-distinct-roots-invertible-kernel` と系 `cor:cross-product-distinct-roots-nilpotent-three-one-upper` は手計算で再現する。$P$ が $B$ の核を可逆に保つとき、純粋な拡大方向が接合の像に入ることを確認する。
 

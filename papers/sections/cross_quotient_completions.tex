@@ -14361,3 +14361,96 @@ $q_3\ne0$ と矛盾する。
 三つの純粋な $b$ 方向が $P:K\to E$ を経て従属する。
 従って最小多項式は三次であり，$A g(A)=0$ による三根を全て持つ。
 \end{proof}
+
+\begin{corollary}[残る冪零枝における逆順積の階数二の排除]
+\label{cor:cross-product-distinct-roots-nilpotent-three-one-reverse}
+型 $(3,1,1)$ の残る冪零枝では，$s=0$ の正規化において
+$\operatorname{rank}(PB)=1$、$\ker P=\langle e_1\rangle$ である。
+\end{corollary}
+\begin{proof}
+命題~\ref{prop:cross-product-distinct-roots-nilpotent-three-one-p-rank} の
+$\operatorname{rank}(PB)=2$ の場合を仮定する。
+$E=\ker B$、$A=P|_E$、$g(X)=(1-tX)(1-(t+1)X)$ と置く。
+三次鎖の基底で $BP=e_2(q_2 e_2^{\mathsf t}+q_3e_3^{\mathsf t})$、
+$q_2\ne0$ であり，$Pe_2=a+q_2e_3$、$Pe_3=b+q_3 e_3$ と書ける。
+ここで $a,b\in E$ である。既出の接合条件から
+$Ag(A)=0$ および $(A-q_3I)e_1\in\ker A$ が成り立つ。
+従って $(A-q_3I)e_1=-q_3g(A)e_1$ である。
+実際，$A$ は三つの相異なる固有値を持ち，$g(A)$ は零固有空間への射影である。
+
+$K=E+\langle e_3-(q_3/q_2)e_2\rangle$ 上の圧縮接合条件は
+\[
+ g(A)\bigl(b-(q_3/q_2)(a-e_1)\bigr)=0
+\]
+と同値である。
+実際 $E$ 上では $Ag(A)=0$ であり，
+$e_3-(q_3/q_2)e_2$ での $PR(R-P)$ の値は
+$g(A)(b-(q_3/q_2)a)$ である。
+一方その上での $B$ の値は交換子の像を法として
+$(A-q_3I)e_1/q_2$ である。
+交換子の像と $E$ の交差は零なので，表示の等式を得る。
+
+そこで $q_2$ を近傍の非零値 $q'_2$ に動かし，
+$b$ を $b+q_3(1/q'_2-1/q_2)(a-e_1)$ に変更する。
+$A,B,a,q_3$ を固定し，$Q=I-tP$ を保てば，
+上の等式は保たれる。積の階数は一で，交換子の二本の列は
+引き続き第二・第三成分によって独立である。
+従って圧縮接合は零のままであり，接合階数十八を保つ変形を得る。
+
+もしこの変形が基底変換の接方向なら，$N(t,0,1)=I$ を保つため
+ある $H$ で $[H,B]=0$ かつ $[H,P]$ がこの変化を与える。
+$H$ は $E$ を保ち，$V/E$ では二次正則冪零係数と可換なので，
+$e_2,e_3$ の商基底でその行列は
+$\left(\begin{smallmatrix}h&r\\0&h\end{smallmatrix}\right)$ である。
+同じ商で $P$ は
+$\left(\begin{smallmatrix}0&0\\q_2&q_3\end{smallmatrix}\right)$ であり，
+交換子の左下成分は零である。
+これは $q_2$ を動かす接方向に反する。従って第二方向の剛性に矛盾する。
+逆順積が零なら交換子の階数も一以下になるので，
+残る階数は一である。核の主張は前命題による。
+\end{proof}
+
+\begin{corollary}[冪零な第二係数の全排除]
+\label{cor:cross-product-distinct-roots-nilpotent-excluded}
+貼合せ型 $(vw,uw(w-u))$ の非零行列式枝では，
+混合正規化の $B$ は冪零にならない。
+\end{corollary}
+\begin{proof}
+前系により最後の候補は $s=0$、$B$ は型 $(3,1,1)$、
+$BP=e_2q$、$\operatorname{rank}(PB)=1$、$\ker P=\langle e_1\rangle$ である。
+$E=\ker B$、$W=\operatorname{im}P=\ker e_2^{\mathsf t}$、
+$D=P|_W$、$a=Pe_2$ と置く。
+$\operatorname{im}[P,B]=\langle e_2,a\rangle$ であり，剛性により
+$e_1\notin\operatorname{im}[P,B]$ なので $a,e_1$ は独立である。
+$W$ は $P$ 不変で，$P$ は $V/\langle e_1\rangle$ と $W$ の同型を与えるので，
+$W=\operatorname{im}D\oplus\langle a\rangle$ である。
+$W$ 上の汎関数 $\ell$ を $\ell|_{\operatorname{im}D}=0$、$\ell(a)=1$ で定める。
+すると $\ell(Px)=x_2$ である。
+
+$g(X)=(1-tX)(1-(t+1)X)$ と置くと，$P(K)=E$ なので
+圧縮接合が零であることは
+\[
+ g(D)y-\ell(y)e_1\in\langle a\rangle\qquad(y\in E)
+\]
+と同値である。実際 $y=Px$ とすれば $\ell(y)=x_2$ であり，
+$Bx=x_2e_1+x_3e_2$ の第二項は交換子の像に入る。
+$De_1=0$ なので $y=e_1$ における式と $a,e_1$ の独立性から
+$\ell(e_1)=1$ となる。
+さらに $\ell D=0$ より $\ell g(D)=\ell$ なので，表示の左辺は $\ell$ に消される。
+従って条件は $g(D)y=\ell(y)e_1$（$y\in E$）に直る。
+
+ここで $P$ を $W$ 上で固定し，$a=Pe_2$ を $a+\varepsilon v$ と動かす。
+ただし $v\in\operatorname{im}D$ で $e_3^{\mathsf t}v\ne0$ とする。
+そのような $v$ が存在する。実際 $\dim\operatorname{im}D=3$ なので，
+もし $\operatorname{im}D\subseteq E$ なら等号となり，
+$\ell(e_1)=1$ に反する。
+この変形で $B,D,\ell$ は固定され，$P(K)=E$ と上の接合条件を保つ。
+$\operatorname{im}[P,B]=\langle e_2,a+\varepsilon v\rangle$、
+$\operatorname{rank}(BP)=1$ も保たれ，接合階数は十八である。
+
+一方 $[H,B]=0$ なら，三次鎖上の $H$ の共通対角成分を $h$ として
+$H e_2=h e_2+r e_1$、$e_3^{\mathsf t}H=h e_3^{\mathsf t}$ である。
+従って $Pe_1=0$ より $[H,P]_{3,2}=0$ となる。
+所望の変形ではこの成分が非零に変化するので，正規化を保つ基底変換の
+接方向ではない。第二方向の剛性に反し，冪零係数の全候補が排除された。
+\end{proof}
