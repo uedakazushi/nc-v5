@@ -2855,6 +2855,58 @@ def check_last_cubic_invertible_first_endpoint():
     print("last cubic layout: both rank profiles excluded at the invertible first endpoint")
 
 
+def check_last_cubic_singular_endpoints():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 1, 2, 2)
+    for ranks, fixed_ranks in (
+        ((0, 3, 7, 6, 2), (18, 20, 20)),
+        ((0, 4, 7, 6, 1), (19, None, None, None, 21)),
+    ):
+        constrained = ranks[1] == 4
+        blocks, _, (U, V, _), W, _, equations = chart((x, y, (1, 1), ranks))
+        A, B = U[1:3, :2], V[1:3, :2]
+        R, S = U[0, 1], V[0, 0]
+        a, f, c, e = U[3, 2], U[3, 3], U[4, 2], U[4, 3]
+        b, g, d, k = V[3, 2], V[3, 3], V[4, 2], V[4, 3]
+        top = {**dict(zip(A, (1, 0, 0, 0))), **dict(zip(B, (0, 0, 0, 1)))}
+        if constrained:
+            top_conditions = {S: 0}
+            moving = (
+                ({e: 1, R: 0}, k, {S: 0, g: f*k, b: a-f*(c-d)}),
+                ({e: 1}, k*R, {S: 0, g: f*k, a: c*f, b: d*f}),
+            )
+            zero_k = {S: 0, g: 0, b: a-f*(c-d)}
+            zero_e = [S, f*c, R*(b-d*g)]
+        else:
+            top_conditions = {}
+            moving = (
+                ({e: 1, R: 0}, k, {g: f*k, d: c*k, b: a+f*c*(k-1)}),
+                ({e: 1}, k*R, {g: f*k, d: c*k, a: c*f, b: c*f*k}),
+            )
+            zero_k = {g: 0, d: 0, b: a-f*c}
+            zero_e = [c, R*(b-d*g)]
+        for values, invert, solution in moving+(({e: 1, k: 0}, 1, zero_k),):
+            base = {**top, **values}
+            assert_localized_implications(equations, base, invert,
+                                          [key-value for key, value in solution.items()])
+            assert all(s.expand(eq.xreplace({**base, **solution})) == 0 for eq in equations)
+        assert_localized_implications(equations, {**top, e: 0, k: 1}, 1, zero_e)
+        fixed = [{e: 1, k: 0, **zero_k}]
+        for row_condition in ({R: 0}, {b: d*g}):
+            for zero in ((c, f) if constrained else (c,)):
+                fixed.append({e: 0, k: 1, zero: 0, **top_conditions, **row_condition})
+        for values, expected in zip(fixed, fixed_ranks, strict=True):
+            sub = {**top, **values}
+            assert all(s.expand(eq.xreplace(sub)) == 0 for eq in equations)
+            generic = tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                            for block in blocks)
+            if expected is None:
+                assert any(actual < required for actual, required in zip(generic, ranks))
+            else:
+                assert generic == ranks
+                assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == expected
+    print("last cubic layout: both-singular endpoints excluded in two rank profiles")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -2905,3 +2957,4 @@ if __name__ == "__main__":
     check_both_bordered_rank_two_zero_tail()
     check_both_bordered_rank_two_proportional_tail()
     check_last_cubic_invertible_first_endpoint()
+    check_last_cubic_singular_endpoints()
