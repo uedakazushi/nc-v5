@@ -15586,3 +15586,69 @@ $u+w(\ell v+m(jv-u))=0$ となる。
 従って $-e_1-Tb\in L$、すなわち $Tb=a$ となるが $a\notin G$ に反する。
 よって $G=\langle a\rangle$ であり，主張が従う。
 \end{proof}
+
+\begin{corollary}[正則束の零固有値部分 $(2,1)$ における非零側交換子像の排除]
+\label{cor:cross-product-distinct-roots-three-two-zero-pair-nonzero-regular}
+貼合せ型 $(vw,uw(w-u))$ の正則束の $s=0$ 正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=2$ とし，
+零固有値部分の Jordan 型を $(2,1)$ とする。
+このとき交換子像は非零一般化固有空間に含まれない。
+\end{corollary}
+\begin{proof}
+$V_0,H$ を零側と非零側の一般化固有空間とし，$B=N\oplus A$ と置く。
+$N^2=0$、$\dim H=2$ である。
+$L=\operatorname{im}[P,B]\subseteq H$ と仮定する。
+系~\ref{cor:cross-product-distinct-roots-three-two-zero-pair-invariant-excluded} により
+$L$ は $A$ 不変でない。$L=\langle a\rangle$、$C=[P,B]=af$ と書くと，
+非零側への射影とその $B$ 倍による巡回跡から $f(a)=f(Aa)=0$ であり，
+$a,Aa$ は独立なので $f|_H=0$ である。
+従って
+\[
+ P=\begin{pmatrix}S&0\\Y&T\end{pmatrix},\qquad
+ [S,N]=0,\quad [T,A]=0,\quad
+ Y=-A^{-1}a f-A^{-2}a fN
+\]
+と書ける。最後の式は $YN-AY=a f$ と $N^2=0$ から得る。
+ここで $f$ は $V_0$ への制限を表す。
+
+$h\in\ker T$ なら $h\in\ker P$ であり，$s=0$ の圧縮接合条件により $Ah\in L$ となる。
+$\ker T$ は $A$ 不変で $A$ は可逆なので $\ker T\subseteq L$ である。
+$L$ は不変でないから $\ker T=0$ となる。
+従って $BP(H)=H$ であり，積の階数二から $NS=SN=0$ である。
+$K=\ker(BP)$ の元は $(x,-T^{-1}Yx)$ ($x\in V_0$) と書け，
+その $P$ による像は $(Sx,0)$ である。
+
+$g(X)=1+\ell X+mX^2=(1-tX)(1-(t+1)X)$、$b=A^{-1}a$ と置くと，
+圧縮接合条件を $V_0$ と $H/L$ に射影して
+\[
+ g(S)S=N,\qquad
+ -[b](\ell fS+mfS^2)-m[Tb]fS=[T^{-1}a]f+[T^{-1}b]fN
+\]
+を得る。後式では $NS=0$ と $TA=AT$ を用いた。
+$a,b$ は $H$ の基底である。$T$ は $A$ と可換なので
+$T=\tau I+\nu A$ と書ける。従って $[Tb]=\tau[b]$、
+\[
+ [T^{-1}a]=\frac{\nu\det A}{\det T}[b]
+\]
+である。最後の式は $Aa=(\operatorname{tr}A)a-(\det A)b$ から従う。
+
+$\nu=0$ なら圧縮接合式は $A$ の跡・行列式に依存しない。
+$\nu\ne0$ なら，零側の長さ二の鎖の端 $e_1$ は $S e_1=N e_1=0$ を満たすので，
+後式を $e_1$ で評価すると $f(e_1)=0$，従って $fN=0$ となる。
+このとき圧縮接合式の $A$ への依存は
+$\gamma=\nu\det A/\det T$ だけである。
+$\theta=\operatorname{tr}A$、$\Delta=\det A$ と置くと，
+$\tau,\nu,\gamma$ を固定する条件は
+\[
+ \nu\Delta=\gamma(\tau^2+\tau\nu\theta+\nu^2\Delta)
+\]
+という一次方程式であり，$\theta,\Delta$ をともに固定することはない。
+
+いずれの場合も $a,b$ を固定した基底とし，
+$A$ を $Ab=a$、$Aa=\theta a-\Delta b$ で定め，
+許される方向に $\theta$ または $\Delta$ を一次で動かす。
+$S,f,\tau,\nu$ を固定して $T,Y$ を上の式で更新すれば，
+積階数二、交換子階数一と圧縮接合零が保たれる。
+$Q=I-tP$ により正規化点も保たれる。
+この変形は $B$ の特性多項式を一次で変えるため，第二方向の剛性に反する。
+\end{proof}
