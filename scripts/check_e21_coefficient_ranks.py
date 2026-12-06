@@ -236,19 +236,24 @@ def check_profile(source, target, incidence_ranks):
     return False
 
 
-if __name__ == "__main__":
-    counts = Counter()
+def surviving_profiles():
     profiles = set()
 
     def check(source, target, ranks):
         if len(source) > 5 or required_tangent_rank(source, target, 0) == 0:
             return
         if check_profile(source, target, ranks):
-            profiles.add((source, target))
-            counts[len(source)] += 1
+            profiles.add((source, target, ranks))
 
     enumerate_profiles(check)
-    assert len(profiles) == 139
+    return profiles
+
+
+if __name__ == "__main__":
+    profiles = surviving_profiles()
+    counts = Counter(len(source) for source, _, _ in profiles)
+    dimensions = {(source, target) for source, target, _ in profiles}
+    assert len(dimensions) == 139
     assert counts == {3: 94, 4: 359, 5: 275}, counts
-    print("Remaining dimension profiles:", len(profiles))
+    print("Remaining dimension profiles:", len(dimensions))
     print("Remaining incidence-rank profiles:", dict(sorted(counts.items())))
