@@ -1,8 +1,8 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.588。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.589。[研究方針](../00_research_plan.md) が再開の入口。
 
-v0.588 の命題 `prop:quadratic-distinct-e21-singular-three-empty` は `python scripts/check_e21_singular_three_weights.py` で再現する。一般 Schur 検査で4割当て、小行列式の余次元下界で1割当てを排除する。
+v0.588–0.589 の三重み・六重みの排除は `python scripts/check_e21_singular_extreme_weights.py` で再現する。三重みは一般 Schur 検査で4割当て、小行列式の余次元下界で1割当て、六重みは小行列式と Gröbner 基底の余次元下界で各3割当てを排除する。
 
 v0.587 の命題 `prop:quadratic-distinct-e21-singular-profiles` は `python scripts/check_e21_singular_profiles.py` で再現する。零枝の有限検査は32配置・105階数候補を返し、従来の非零枝の重み検査も再実行した。形式証明器と全計算の通し再実行は未実施。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。

@@ -1,4 +1,4 @@
-"""Exclude the three-weight E21 profiles with singular second determinant."""
+"""Exclude the three- and six-weight E21 profiles with singular second determinant."""
 
 from collections import Counter
 
@@ -13,15 +13,17 @@ def exclusion_counts():
     counts = Counter()
 
     def check(source, target, incidence_ranks):
-        if len(source) != 3:
+        width = len(source)
+        if width not in (3, 6):
             return
 
         def check_assignment(source, target, assignments):
             if endomorphism_capacity(source, target, assignments):
                 if schur_possible(source, target, assignments):
-                    counts[codimension_test(source, target, incidence_ranks, assignments)] += 1
+                    outcome = codimension_test(source, target, incidence_ranks, assignments)
+                    counts[width, outcome] += 1
                 else:
-                    counts["Schur"] += 1
+                    counts[width, "Schur"] += 1
             return False
 
         check_profile(source, target, incidence_ranks, check_assignment, singular=True)
@@ -32,5 +34,6 @@ def exclusion_counts():
 
 if __name__ == "__main__":
     counts = exclusion_counts()
-    assert counts == {"Schur": 4, "minors": 1}, counts
+    assert counts == {(3, "Schur"): 4, (3, "minors"): 1,
+                      (6, "minors"): 3, (6, "basis"): 3}, counts
     print(dict(counts))
