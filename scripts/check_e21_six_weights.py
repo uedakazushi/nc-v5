@@ -10,6 +10,19 @@ from check_e21_seven_weights import FIRST, rank_bounds
 from check_e21_weighted_profiles import FIRST_SOURCE, FIRST_TARGET, enumerate_profiles
 
 
+RESIDUAL_PROFILES = {
+    ((0, 1, 1, 1, 2, 0), (1, 0, 1, 1, 1, 1)): (
+        {(0, 0), (1, 0), (1, 1), (1, 2), (3, 2), (3, 3), (3, 4), (4, 3), (4, 4)},
+        {(2, 3), (2, 4)},
+    ),
+    ((1, 0, 1, 1, 1, 1), (0, 1, 1, 1, 2, 0)): (
+        {(0, 0), (0, 1), (1, 1), (2, 1), (2, 3), (3, 3), (3, 4), (4, 3), (4, 4)},
+        {(3, 2), (4, 2)},
+    ),
+}
+RESIDUAL_RANKS = (0, 1, 2, 2, 4, 4, 4, 1, 0)
+
+
 def connected(support):
     reached = {0}
     while True:
@@ -43,6 +56,9 @@ def check_ranks(blocks, ranks, bounds, variables, pure, mixed):
         return "saturated"
     if not any(basis.reduce(coefficient)[1] != 0 for coefficient in mixed):
         return "determinant"
+    b33, b34, b43, b44 = s.symbols("b33 b34 b43 b44")
+    assert {b33, b34, b43, b44} <= set(variables)
+    assert basis.reduce(b33*b44-b34*b43)[1] == 0
     return "remaining"
 
 
@@ -98,6 +114,9 @@ def check_profiles(profiles):
                 outcome = check_ranks(blocks, vector, bounds, variables, pure, mixed)
                 counts[outcome] += 1
                 if outcome == "remaining":
+                    mandatory, optional = RESIDUAL_PROFILES[source, target]
+                    assert mandatory < support <= mandatory | optional
+                    assert vector == RESIDUAL_RANKS
                     remaining[source, target].add(vector)
     return counts, remaining
 
