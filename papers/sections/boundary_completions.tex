@@ -3457,3 +3457,43 @@ $B$ に対する二条件を、$K$ を $U_1(\ker D_1)$ へ送り、
 Schur 軌道の次元に満たない。
 有限検査は \texttt{scripts/check\_e22\_singular\_two\_weights.py} で再現できる。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-distinct-e22-singular-difference}
+異基点 $E_{22}$ 型の零第二行列式枝は、三重みの四十七代表と
+四重みの三十二代表に限られる。
+\end{proposition}
+
+\begin{proof}
+各重みで $D_i=U_i-V_i$、$d_i=\operatorname{rank}D_i$ とする。
+$U_i,V_i,D_i$ の任意の二つは、同じ共通核 $K_i$ と像の和 $I_i$ を定める。
+従って $\max(H_i,J_i)-\min(u_i,v_i)\le d_i\le\min(H_i,J_i,u_i+v_i)$ である。
+加法持上げによって $X_iD_i=D_{i+1}Y_i$ となるから、
+\[
+ B_i(K_i)\subset U_{i+1}(\ker D_{i+1}),\qquad
+ B_i(\operatorname{Ann} L_i)\subset I_{i+1},\qquad
+ L_i=\{\lambda U_i:\lambda D_i=0\}.
+\]
+第一の包含は $B_i=X_iU_i-U_{i+1}Y_i$ を $K_i$ に制限して得る。
+第二の包含は $T_{i+1}/I_{i+1}$ への射影を取ると
+$X_i$ の行が $D_i$ の左核に入ることから従う。
+小さい方の像空間の次元は $J_{i+1}-d_{i+1}$ であり、
+$L_i$ の次元は $H_i-d_i$ である。
+Schur 性により $B_i$ は $K_i$ 上単射であり、$T_{i+1}/I_{i+1}$ へ全射を誘導する。
+従って $J_{i+1}-d_{i+1}\ge\dim K_i$ および
+$H_i-d_i\ge\dim(T_{i+1}/I_{i+1})$ を課すことができる。
+
+共通核と像の和を固定すると、三つの縮約行列のうち任意の二つで残る一つが決まる。
+従って小さい方の二階数の固定階数行列層の次元和が、束の次元上界になる。
+縮約束が正方で、いずれかが可逆か、二つの階数の和が正方次元と等しく
+共通核と共通余核がない場合、一般線形結合が可逆である。
+後者では二つの像が補空間をなし、核の交わりが零だからである。
+この場合は命題~\ref{prop:quadratic-distinct-e22-singular-two-empty} の
+三固有空間の次元条件を課せる。
+
+上の二つの包含条件は源と標的で入れ子になっているので、
+命題~\ref{prop:quadratic-distinct-e22-singular-simultaneous-lift} の
+同時次元計算を適用できる。これと以前の $B_i$ の次元上界の小さい方を使う。
+各重みの束と各 $B_i$ の次元の和が Schur 軌道次元に満たない割当てを除くと、
+三・四重みでそれぞれ $267,151$ 割当てが残り、接合階数への射影が主張を与える。
+検査は \texttt{scripts/check\_e22\_singular\_difference\_ranks.py} で再現できる。
+\end{proof}
