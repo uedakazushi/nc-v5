@@ -7,7 +7,7 @@ import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
 from check_cross_vw_u_w_square_rank_strata import (
-    NON_SCHUR_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
+    MOVING_PENCIL_QUARTIC_PROFILE, NON_SCHUR_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
 
@@ -361,6 +361,67 @@ def check_non_schur_quartic():
     print("quartic layout: all seven cases fail the Schur rank condition")
 
 
+def check_moving_pencil_quartic():
+    profile = MOVING_PENCIL_QUARTIC_PROFILE
+    _, _, (U, V, _), W, variables, equations = chart(profile)
+    P, Q = U[2:4, 2:4], V[2:4, 2:4]
+    A, B = U[1, :2], V[1, :2]
+    c, d = U[4, 4], V[4, 4]
+    delta, epsilon = P.det(), Q.det()
+
+    def bracket(l, r):
+        return s.Matrix.vstack(l, r).det()
+
+    row_relation = bracket(P[1, :], Q[1, :])
+    mixed = bracket(P[0, :], Q[1, :])
+    numerator = Q[0, 0]*P[1, 1]-P[0, 1]*Q[1, 0]
+    necessary = [d*row_relation, c*row_relation, A[1]**2*epsilon, A[0]*B[1]*epsilon,
+                 c*(d*delta+c*bracket(P[1, :], Q[0, :])),
+                 c*(d*mixed-c*epsilon),
+                 d*delta*(P[0, 1]*Q[1, 1]-P[1, 1]*Q[0, 1])]
+    necessary.extend(d*delta*(delta*B[j]-numerator*A[j]) for j in range(2))
+    assert {s.expand(g) for g in necessary} <= equations | {-g for g in equations}
+
+    u, v, w = s.symbols("u v w")
+    assert W.todok() == {(0, 0): 1, (1, 2): 1, (2, 4): 1}
+    assert s.expand((u*U+v*V+w*W).det(method="domain-ge") -
+                    w*(A[1]*u+B[1]*v)*(c*u+d*v)*(u*P+v*Q).det()) == 0
+
+    for substitutions, constraints, free in (
+        ({d: 0}, [epsilon], set(A) | set(B)),
+        ({c: 0}, [epsilon, delta, row_relation], set(A) | set(B)),
+    ):
+        ideal = s.groebner(constraints, *variables)
+        reduced = [ideal.reduce(s.expand(g.xreplace(substitutions)))[1] for g in equations]
+        assert all(not (g.free_symbols & free) for g in reduced)
+        if d not in substitutions:
+            assert not any(reduced)
+
+    k, ell, m = s.symbols("k ell m")
+    zero_a = dict.fromkeys(A, 0)
+    for sub in (
+        {**zero_a, c: 0, **dict(zip(P, s.Matrix.vstack(ell*Q[1, :], m*Q[1, :])))},
+        {**zero_a, c: 0, **dict.fromkeys(P[1, :], 0)},
+        {**zero_a, **dict.fromkeys(P[1, :], 0), **dict(zip(P[0, :], c/d*Q[0, :]+ell*Q[1, :]))},
+    ):
+        assert all(s.cancel(g.xreplace(sub)) == 0 for g in equations)
+
+    triangular = {**dict(zip(Q, P*s.Matrix([[k, 0], [ell, m]]))), **dict(zip(B, k*A))}
+    reduced = [g.xreplace(triangular) for g in equations]
+    r, t = P[1, 0], P[1, 1]
+    for sub, expected in (
+        ({k: 0, ell: m*r/t}, [c*d*delta, m*c*d*delta]),
+        ({m: 0, ell: -k*r/t}, [c*(k*c-d)*delta]),
+        ({t: 0, k: 0}, [P[0, 1]*r*c*(m*c-d)]),
+        ({t: 0, m: 0}, [P[0, 1]*r*c*d, k*P[0, 1]*r*c*d]),
+    ):
+        actual = {s.cancel(g.xreplace(sub)) for g in reduced} - {0}
+        wanted = set(map(s.expand, expected))
+        assert actual <= wanted | {-g for g in wanted}
+        assert wanted <= actual | {-g for g in actual}
+    print("quartic pencil stratum: every branch admits a moving determinant")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -369,3 +430,4 @@ if __name__ == "__main__":
     check_singular_quartic_tails()
     check_fixed_quartic_tail()
     check_non_schur_quartic()
+    check_moving_pencil_quartic()
