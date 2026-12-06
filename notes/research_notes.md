@@ -932,6 +932,7 @@ Grassmann錐内の被約nullconeの三つの既約成分は各6次元で、一�
 
 | 結果 | 証明と状態 |
 | --- | --- |
+| 節点値が零の非分裂型 $(v^2,uw(w-u))$ | `prop:cross-coupled-distinct-roots`。第二 net の冪零係数の四 Jordan 型・八階数候補に縮約。各型で $S=H_0B+Z$ として接合と剛性を検査する。 |
 | 二netによる大域復元 | `thm:global-pair-classification`。25×25行列Φのrank18、支持条件から四重tensorを復元。全AS同型類を捉えるが全incidence点のAS性は主張しない。 |
 | 固定第一netの有限候補と全体の候補空間 | `thm:universal-finite-candidates`。rigid Schur locusのPGL5商 C→Gr(5,15) は有限型・準分離・準有限・非分岐。全AS対象を含む。 |
 | 全候補点の23方程式と候補数の一様有限性 | `prop:all-candidates-twenty-three-equations`、`cor:candidate-finite-etale-strata`。50次元net chartのétale近傍で23正則関数。被約基底の有限層別化後は有限étale。層・次数・上界の実際の列挙は未了。候補空間の被約性や大域有限性を意味しない。 |

@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.420。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.421。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.421 の命題 `prop:cross-coupled-distinct-roots` は手計算で再現する。六点での正規化、左右核による接合の圧縮、六拡大方向の評価、五次の冪零 Jordan 分割を順に確認する。
 
 v0.420 の命題 `prop:cross-nodal-value-enlarged-minor-ideal` は
 `python scripts/check_cross_nodal_torus.py` で再現する。最大三十六式を選んだ

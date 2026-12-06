@@ -12546,3 +12546,75 @@ $k$ 行と $k+1$ 列を選んで得る余因子ベクトルで生成される。
 四候補、余因子評価の階数により一候補を追加排除する。
 計算は \nolinkurl{scripts/check_cross_nodal_torus.py} で再現する。
 \end{proof}
+
+\subsection{節点値が零で二つの異なる根を持つ非分裂型}
+\label{subsec:cross-coupled-distinct-roots}
+
+\begin{proposition}[加法持上げと四つの冪零 Jordan 型への縮約]
+\label{prop:cross-coupled-distinct-roots}
+第一 net の貼合せ座標を $(f,g)=(v^2,uw(w-u))$ とする。
+非零行列式の rigid Schur completion があれば，
+ある $t\in\{0,1,2,3,4,5\}$ に対して
+\[
+ N=uP+vB+wQ,\qquad Q=I-tP,\qquad
+ [S,P]=BP,\quad [S,B]=B^2
+\]
+と正規化できる。$P$ の最小多項式の次数は四以上である。
+冪零行列 $B$ の Jordan 型と $d=\operatorname{rank}(BP)$ の候補は
+\[
+\begin{array}{c|cccc}
+ B & (5)&(4,1)&(3,2)&(3,1,1)\\\hline
+ d & 2&1,2&1,2&0,1,2
+\end{array}
+\]
+に含まれる。とくに $(5)$ 型では $\operatorname{rank}P=3$ かつ
+$\operatorname{rank}[P,B]=1$ である。
+\end{proposition}
+\begin{proof}
+命題~\ref{prop:cross-coupled-one-ga-normalization} と同じ第一側の
+$w$ の $v$ 方向への平行移動は $f,g$ を保つ。その第二側の導分
+$w\partial_v$ が持ち上がり，非零行列式は $v$ に依存しない。
+斉次五次式 $\det N(u,0,w)$ の $w=1$ での特殊化は零でないので，
+表示の六点のいずれかで $N(t,0,1)$ は可逆である。
+これを $I$ に正規化すると $Q=I-tP$ となり，
+$\det(I+sB)=1$ より $B$ は冪零である。持上げを $YN-NX$ と書くと，
+$(t,0,1)$ で $Y-X=B$ となる。$S=-X$ として $u,v$ の係数を比較すれば
+所望の交換子方程式を得る。
+
+$c=\operatorname{rank}[P,B]$ とする。補題~\ref{lem:linear-kernel-incidence-block-ranks}
+の標準交代 block の左核は $(\xi P,\xi B,\xi Q)$（$\xi[P,B]=0$）である。
+実際，左核の成分を $(x,y,z)$ とすると $xQ=zP$，$xB=yP$，$yQ=zB$ であるから，
+$\xi=tx+z$ と置けば $x=\xi P$，$y=\xi B$，$z=\xi Q$ を得る。
+商 block の右核は $(-Qz,Pz)$（$BPz=0$）である。
+実際，$Px+Qy=0$ なら $z=ty-x$ でこの表示を得る。
+従って両 block の階数は $10+c,5+d$ である。
+
+この左右核で六つの拡大方向を評価すると，
+命題~\ref{prop:cross-coupled-one-ga-incidence-tangent} と同じ
+$(-B^2Q,-BQ^2,-Q^3,P^3,P^2Q,PQ^2)$ を得る。
+この型の元の拡大 class は $a_0=b_2=1$，$b_1=-1$ で他は零である。
+従って接合の残りは $\ker(BP)$ から $\operatorname{coker}[P,B]$ への
+$PQ^2-P^2Q-B^2Q$ の誘導写像であり，その階数を $\gamma$ とすると
+$c+d+\gamma=3$ である。$P,B$ が可換なら両者のうち非 scalar なものが共通の
+自己準同型を与え，両方 scalar の場合も Schur 性に反するので $c\ge1$ である。
+
+第一方向の剛性により接合の微分の核は元の拡大 class の直線である。
+$B^2=0$ なら純粋な $a_0$ 方向も微分の核に入り，$b_2=1$ により
+元の class と独立なので矛盾する。また $P^3,P^2Q,PQ^2,Q^3$ は
+$Q=I-tP$ を代入して三次以下の多項式の基底をなす。
+$P$ の最小多項式の次数が三以下なら，これらの間の線型関係は
+$a_0=0$ の独立な微分核方向を与え，やはり矛盾する。
+
+最後に $\operatorname{rank}P\ge3$ である。実際，最小多項式の
+非零固有値の因子の次数の和は対応する一般化固有空間の次元以下で，
+零固有値での最大 Jordan 鎖長はその一般化固有空間上での
+$P$ の階数に一を加えた値以下である。従って最小多項式の次数は
+$\operatorname{rank}P+1$ 以下である。
+$3\le\operatorname{rank}P\le d+\dim\ker B$ と $d\le2$ から表を得る。
+$(5)$ 型では $d=2$ なので $c+d+\gamma=3$ から $c=1$ となる。
+\end{proof}
+
+この縮約では Jordan 標準形で $B$ を固定してよい。
+$[H_0,B]=B$ となる対角行列 $H_0$ を各鎖の連続番号から取れば，
+$[S,B]=B^2$ の全解は $S=H_0B+Z$（$[Z,B]=0$）である。
+残る持上げ条件は $(S-B)P=PS$ という線型方程式になる。
