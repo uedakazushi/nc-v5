@@ -13829,3 +13829,46 @@ $b^{\mathsf t}Ze_2=0$ なので $Z=I,B$ により $b^{\mathsf t}|_U=0$ を得る
 $\delta(e_1)=0$ を用いると $p(1-tp)(1-(t+1)p)e_1\in\operatorname{im}C$
 を得る。$e_1,e_2$ は独立なので積は零である。
 \end{proof}
+
+\begin{corollary}[冪零階数二の係数における積階数二の排除]
+\label{cor:cross-product-distinct-roots-nilpotent-rank-two}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化において，
+$B$ が冪零で階数二なら $\operatorname{rank}(BP)=1$ である。
+\end{corollary}
+\begin{proof}
+$\operatorname{rank}(BP)=2$ と仮定して
+命題~\ref{prop:cross-product-distinct-roots-product-two-invariant} の基底を用いる。
+$U=\langle e_1,e_2\rangle$、$C=[P,B]=e_2b^{\mathsf t}$、
+$P|_U=pI+r B|_U$ と書く。
+$[P,B]$ の第一行は零なので $P$ の第二行は
+$p e_2^{\mathsf t}+r e_3^{\mathsf t}$ である。
+実際，$e_1^{\mathsf t}PB$ は鎖上でこの行に等しく，一次鎖を消す。
+従って $K=\ker(BP)$ では $p x_2+r x_3=0$ である。
+もし $p=0$ なら $BP$ の階数二より $r\ne0$ であり，
+$B^2|_K=0$ となって純粋な $a_0$ 方向の剛性に反する。
+従って $p\ne0$ である。
+
+一方 $K$ 上で $a_0,a_1$ 方向の評価は
+$\operatorname{coker}C$ ではそれぞれ $-B^2$ と $-B+sB^2$ である。
+ここで $B^2x=x_3e_1$、$Bx=x_2e_1+x_3e_2$ なので，
+$x_2=-(r/p)x_3$ と $\operatorname{im}C=\langle e_2\rangle$ により
+両方向は線型従属である。
+この関係は純粋な $a$ 方向のみからなり，$b_2$ が非零の元の拡大 class と独立である。
+よって第一方向の剛性に反する。
+\end{proof}
+
+\begin{corollary}[冪零型 $(3,2)$ における積階数二の排除]
+\label{cor:cross-product-distinct-roots-nilpotent-three-two}
+貼合せ型 $(vw,uw(w-u))$ の混合正規化において，
+$B$ の冪零 Jordan 型が $(3,2)$ なら $\operatorname{rank}(BP)=1$ である。
+\end{corollary}
+\begin{proof}
+$\operatorname{rank}(BP)=2$ と仮定すれば $C=[P,B]$ は階数一である。
+系~\ref{cor:cross-coupled-distinct-roots-three-two-square} の型 $(3,2)$ における
+中心化代数の議論は貼合せ型に依存せず，
+$C$ が $\ker B$ を消すか，$\operatorname{im}C=\operatorname{im}B^2$ であることを示す。
+前者では $BP|_{\ker B}=-C|_{\ker B}=0$ より
+$P$ は $B$ の核を保つが，命題~\ref{prop:cross-product-distinct-roots-product-two-invariant}
+に反する。後者では純粋な $a_0$ 方向 $-B^2R$ の評価が $\operatorname{coker}C$ で
+零となり，第一方向の剛性に反する。
+\end{proof}
