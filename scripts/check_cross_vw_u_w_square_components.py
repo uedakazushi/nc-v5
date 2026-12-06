@@ -3175,6 +3175,109 @@ def check_last_cubic_rank_two_rank_seven():
     print("last cubic rank (0,3,7,6,2): all proportional branches excluded")
 
 
+def check_last_cubic_rank_two_rank_eight():
+    x, y = (0, 0, 1, 1, 2), (1, 1, 1, 2, 2)
+    ranks = (0, 3, 8, 5, 2)
+    blocks, _, (U, V, _), W, _, equations = chart((x, y, (2, 1), ranks))
+    a, b, c, d = (*U[0, :2], *U[1, :2])
+    A, B, C, D = (*V[0, :2], *V[1, :2])
+    f, F, g = V[3, 3], U[3, 3], V[3, 2]
+    k, ell, u, v, w = s.symbols("k ell u v w")
+    head = (*U[2, :2], *V[2, :2])
+    tail = (*U[4, 2:4], *V[4, 2:4])
+    net = u*U+v*V+w*W
+
+    def base(head_values, tail_values):
+        return dict(zip((*head, *tail), (*head_values, *tail_values)))
+
+    def normalize(form, values):
+        return {**{key: s.sympify(value).xreplace(values) for key, value in form.items()}, **values}
+
+    def require(form, values, invert, facts):
+        assert_localized_implications(equations, normalize(form, values), invert, facts)
+
+    def family(form, values, expected=None):
+        sub = normalize(form, values)
+        assert all(s.cancel(eq.xreplace(sub)) == 0 for eq in equations)
+        if expected is not None:
+            generic = tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                            for block in blocks)
+            if expected == 0:
+                assert any(left < right for left, right in zip(generic, ranks))
+            else:
+                assert generic == ranks
+                assert second_differential_rank(tuple(mat.xreplace(sub) for mat in (U, V, W))) == expected
+
+    for proportional, tail_values in ((True, (1, 0, ell, 0)), (False, (0, 0, 1, 0))):
+        L = u+ell*v if proportional else v
+        form = base((1, 0, 0, 1), tail_values)
+        assert s.expand(net.xreplace(form).det(method="domain-ge")
+                        -w**2*L*(b*u**2+(B-a)*u*v-A*v**2)) == 0
+        if proportional:
+            require(form, {}, b, [ell, F-f, b*C-A*d, b*(D-c)-(B-a)*d, b*g+d*f])
+            family(form, {ell: 0, F: f, C: A*d/b, D: c+(B-a)*d/b, g: -d*f/b})
+        else:
+            require(form, {}, b, [1])
+        require(form, {b: 0}, B-a, [d, F-f, (B-a)*C-A*(D-c)])
+        require(form, {b: 0, B: a}, A, [d, F-f, D-c])
+        family(form, {b: 0, d: 0, F: f, C: A*(D-c)/(B-a)})
+        family(form, {b: 0, d: 0, F: f, D: c+(B-a)*C/A})
+
+        form = base((1, 0, k, 0), tail_values)
+        assert s.expand(net.xreplace(form).det(method="domain-ge")
+                        -w**2*L*(u+k*v)*(b*u+B*v)) == 0
+        if proportional:
+            require(form, {}, b, [ell, b*C-b*k*c-(A-k*a)*d, b*D-B*d, b*g+d*f, B*(F-f)])
+            aligned = {ell: 0, C: k*c+(A-k*a)*d/b, g: -d*f/b}
+            family(form, {**aligned, D: B*d/b, F: f})
+            family(form, {**aligned, B: 0, D: 0})
+        else:
+            require(form, {}, b, [1])
+        require(form, {b: 0}, B, [d, B*(C-k*c)-(A-k*a)*D]+([F-f] if proportional else []))
+        family(form, {b: 0, d: 0, C: k*c+(A-k*a)*D/B, **({F: f} if proportional else {})})
+
+        form = base((0, 0, 1, 0), tail_values)
+        assert s.expand(net.xreplace(form).det(method="domain-ge")-w**2*L*v*(b*u+B*v)) == 0
+        aligned = {c: a*d/b, D: B*d/b}
+        facts = [b*c-a*d, b*D-B*d]
+        if not proportional:
+            require(form, {}, b, facts)
+            family(form, aligned)
+        else:
+            require(form, {}, b*ell, [*facts, (B-b*ell)*(F-f)])
+            family(form, {**aligned, F: f})
+            family(form, {**aligned, B: b*ell, D: ell*d})
+            J = b*g+d*f
+            require(form, {ell: 0}, b*J, [*facts, B*(F-f)])
+            family(form, {ell: 0, **aligned, B: 0, D: 0}, 0)
+            flat = {ell: 0, g: -d*f/b}
+            assert_localized_implications([*equations, J], normalize(form, {ell: 0}), b,
+                                          [f*(a*d-b*c), B*(F-f)])
+            family(form, {**flat, f: 0, F: 0, g: 0})
+            family(form, {**flat, c: a*d/b, F: f})
+            family(form, {**flat, B: 0, f: 0, g: 0}, 21)
+            family(form, {**flat, B: 0, c: a*d/b}, 22)
+
+        split = ({b: 0}, B*ell) if proportional else ({b: 0}, B)
+        values, invert = split
+        require(form, values, invert, [a*d, a*(B*c-D*a), d*f, c*f*(B*c-D*a)]
+                + ([F-f] if proportional else []))
+        zero_b = ({a: 0, f: 0}, {d: 0, c: D*a/B})
+        for extra, expected in zip(zero_b, (20, 14), strict=True):
+            family(form, {b: 0, **extra, **({F: extra.get(f, f)} if proportional else {})},
+                   None if proportional else expected)
+        if proportional:
+            fixed = {b: 0, ell: 0}
+            require(form, fixed, B, [F-f, d*f, a*d*g, (B*c-D*a)*(a*g+c*f)])
+            for extra, expected in (
+                ({a: 0, f: 0, F: 0}, 20), ({f: 0, F: 0, g: 0}, 18),
+                ({d: 0, c: D*a/B, F: f}, 20), ({d: 0, g: -c*f/a, F: f}, 23),
+                ({d: 0, a: 0, f: 0, F: 0}, 20),
+            ):
+                family(form, {**fixed, **extra}, expected)
+    print("last cubic rank (0,3,8,5,2): all row forms excluded")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3230,3 +3333,4 @@ if __name__ == "__main__":
     check_last_cubic_rank_two_independent_rows()
     check_last_cubic_rank_two_proportional_rows()
     check_last_cubic_rank_two_rank_seven()
+    check_last_cubic_rank_two_rank_eight()
