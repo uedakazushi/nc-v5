@@ -11926,3 +11926,53 @@ $\operatorname{rank}(p)+\operatorname{rank}(B)=1$ である。
 特殊化で階数は増えず、どの枝も Schur 性に必要な四十九に達しない
 （\texttt{check\_gap\_final\_source\_two}）。
 \end{proof}
+
+\begin{proposition}
+\label{prop:cross-vw-u-square-w-low-source-u-row}
+$(vw,u^2w)$ 型で入側重み $(0,0,1,2,3)$、出側重み
+$(1,2,2,3,4)$ の配置の階数列 $(1,2,4,5,4,2,0)$ は、
+第二行列式が非零なら Schur 性に反する。
+\end{proposition}
+\begin{proof}
+第二行列束を
+\[
+\begin{pmatrix}
+uS&ws&0&0\\vP&uA&wT&0\\0&vb&uk&wh\\0&0&vq&uL
+\end{pmatrix}
+\]
+と書く。$S$ は行、$P$ は二次正方行列、$A,T$ は列である。
+次数 $-3$ より $L=1$ に正規化し、$S$ の零・非零で分ける。
+
+まず $S\ne0$ なら、次数二の階数は $\operatorname{rank}S+
+\operatorname{rank}P=2$ なので $P$ は階数一である。$P$ は $\ker S$ 上非零である。そうでなければ
+$\ker S$ は行列束の共通核に含まれる。
+最低入側の基底を $\ker P,\ker S$ に取り、中央出側の第一基底を
+$P(\ker S)$ の生成元に取ると
+$S=(1,0)$、$P=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$
+となる。$L=1$ とし、$A=(a,c)^t,T=(t,z)^t$ と書く。
+次数 $-2$ で $L$ を消去した二次正方行列の階数一より $hq=0$ である。
+$q=0$ の枝は他の係数を自由に取っても、有理関数体上の
+自己準同型方程式の階数が四十八である。
+$q\ne0$ なら $h=0$ である。次数零の六次小行列式に
+$a b q z$ と $b c q z$ があるので、$bz\ne0$ なら $A=0$ である。
+従って $A=0$、$b=0$、$z=0$ の三つの係数空間で覆える。
+それらの自己準同型方程式の階数は順に四十八、四十六、四十七である。
+
+最後に $S=0$ とする。最初の行より $s\ne0$ であり、
+次数二の階数二より $P$ は可逆なので $s=1$、$P=I$ にする。
+次数 $-2$ より $hq=0$ であり、第二行列式は
+符号を除いて $v^2w(u^2k-vwhq)$ なので $k\ne0$ である。
+次数零で $P,s$ の三つのピボットを消去した残りは
+\[
+\begin{pmatrix}k&b&0\\0&A&T\\0&0&q\end{pmatrix}
+\]
+で階数二である。従って $\bigl(\begin{smallmatrix}A&T\\0&q\end{smallmatrix}\bigr)$
+の階数は一であり、$q=0$ なら $A,T$ は従属、$q\ne0$ なら $A=0$ である。
+$q=0$ では $A,T$ の張る直線を第一座標に取る。
+$q\ne0$ では $h=0$ であり、$T$ は第一座標の倍数とできる。
+各係数空間の有理関数体上の自己準同型方程式の階数は四十七である。
+
+以上の六つの階数計算は
+\texttt{check\_low\_source\_u\_row} で再現できる。
+特殊化で階数は増えず、いずれも Schur 性に必要な四十九に達しない。
+\end{proof}

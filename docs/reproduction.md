@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.407。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.408。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.408 の命題 `prop:cross-vw-u-square-w-low-source-u-row` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_low_source_u_row; check_low_source_u_row()'`
+で次数零の小行列式と圧縮式、六場合の自己準同型階数を検算する。
 
 v0.407 の命題 `prop:cross-vw-u-square-w-gap-final-source-two` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_square_w_ideals import check_gap_final_source_two; check_gap_final_source_two()'`
