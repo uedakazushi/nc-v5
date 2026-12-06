@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the geometric exclusions for three rank strata."""
+"""Verify geometric exclusions and boundary reductions for rank strata."""
 
 import sympy as s
 from sympy.polys.matrices import DomainMatrix
@@ -206,7 +206,46 @@ def check_moving_quartic():
     print("quartic stratum: two determinantal components with moving projective determinants")
 
 
+def check_free_linear_factor():
+    linear_profile = (*MOVING_QUARTIC_PROFILE[:3], (0, 4, 6, 5, 2, 1))
+    second_profile = (*MOVING_QUARTIC_PROFILE[:3], (0, 4, 6, 5, 3, 0))
+    _, compressed, (U, V, _), W, _, equations = chart(linear_profile)
+    a, b, c, d = U[0, 0], V[0, 0], U[1, 1], V[1, 1]
+    assert dense(compressed[5][0]) == s.Matrix([[b]])
+    assert dense(compressed[4][0]) == s.Matrix([[b, -a, a], [b*d, -a*d, 0]])
+    assert dense(compressed[4][0]).extract([0, 1], [0, 2]).det() == -a*b*d
+    assert {a*b*d, a**2*d} <= equations | {-g for g in equations}
+    assert all(a not in g.xreplace({d: 0}).free_symbols for g in equations)
+
+    u, v, w = s.symbols("u v w")
+    P, Q = (M.extract([3, 4], [2, 3]) for M in (U, V))
+    determinant = (u*U + v*V + w*W).det(method="domain-ge")
+    assert s.expand(determinant.xreplace({d: 0}) - w*c*u*(a*u+b*v)*(u*P+v*Q).det()) == 0
+    print("linear factor stratum: at d=0 the free coefficient a moves the determinant")
+
+    parameter = s.Symbol("ell")
+    for profile, leading, other in (
+        (linear_profile, a, b),
+        (second_profile, b, a),
+    ):
+        _, _, _, _, _, upper_minors = chart(profile)
+        v_tail = V.extract([2, 3, 4], [2, 3])
+        assert all(
+            s.expand(c*(a*d-c*b)*v_tail.extract([i, j], [0, 1]).det())
+            in upper_minors | {-g for g in upper_minors}
+            for i, j in ((0, 1), (0, 2), (1, 2))
+        )
+        branch = {leading: 0, **{V[i, 3]: 0 for i in (2, 3, 4)},
+                  **{V[i, 2]: d/c*U[i, 2]+parameter*U[i, 3] for i in (2, 3, 4)}}
+        assert all(s.cancel(g.xreplace(branch)) == 0 for g in upper_minors)
+        factor = v if leading == a else u
+        assert s.cancel(determinant.xreplace(branch) -
+                        w*other*factor*u*(c*u+d*v)**2*P.det()/c) == 0
+    print("both strata: invertible P and nonzero d force a moving squared linear factor")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
     check_moving_quartic()
+    check_free_linear_factor()
