@@ -7,7 +7,7 @@ import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
 from check_cross_vw_u_w_square_rank_strata import (
-    MOVING_PENCIL_QUARTIC_PROFILE, NON_SCHUR_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
+    MOVING_PENCIL_COMPANION_PROFILE, MOVING_PENCIL_QUARTIC_PROFILE, NON_SCHUR_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
 
@@ -422,6 +422,52 @@ def check_moving_pencil_quartic():
     print("quartic pencil stratum: every branch admits a moving determinant")
 
 
+def check_moving_pencil_companion():
+    profile = MOVING_PENCIL_COMPANION_PROFILE
+    _, _, (U, V, _), W, variables, equations = chart(profile)
+    P, Q = U[2:4, 2:4], V[2:4, 2:4]
+    A, B = U[1, :2], V[1, :2]
+    c, d = U[4, 4], V[4, 4]
+    p, q, r, t = tuple(P)
+    e, f, g, h = tuple(Q)
+    delta, epsilon, J, L = P.det(), Q.det(), p*h-r*f, e*t-q*g
+    base = {d: 0}
+    assert all(c not in poly.free_symbols for poly in equations)
+    reduced = {s.expand(poly.xreplace(base)) for poly in equations} - {0}
+    necessary = [A[1]**2*epsilon, A[0]*B[1]*epsilon, t*(delta-L)]
+    for z in (r, t):
+        necessary.append(z*(q*h-t*f))
+        necessary.extend(z*(delta*B[j]-L*A[j]) for j in range(2))
+        necessary.extend(z*(J*B[j]-epsilon*A[j]) for j in range(2))
+    assert {s.expand(poly) for poly in necessary} <= reduced | {-poly for poly in reduced}
+
+    u, v, w = s.symbols("u v w")
+    assert s.expand((u*U+v*V+w*W).det(method="domain-ge") -
+                    w*(A[1]*u+B[1]*v)*(c*u+d*v)*(u*P+v*Q).det()) == 0
+    zero_a, zero_b = dict.fromkeys(A, 0), dict.fromkeys(B, 0)
+    zero_tail = {**base, r: 0, t: 0}
+    assert all(poly.xreplace({**zero_tail, **zero_a}) == 0 for poly in equations)
+    ideal = s.groebner([epsilon], *variables)
+    assert all(ideal.reduce(s.expand(poly.xreplace(zero_tail)))[1] == 0 for poly in equations)
+
+    ell, k = s.symbols("ell k")
+    branches = (
+        ({**base, **dict(zip(B, A)), **dict(zip(Q, P*s.Matrix([[1, 0], [ell, 0]])))},
+         (1, 4, 7, 8, 5, 1)),
+        ({**base, t: 0, h: 0, g: 0, **zero_b}, (1, 3, 7, 7, 5, 1)),
+        ({**base, t: 0, h: 0, f: 0, **dict(zip(B, g/r*A))}, (1, 4, 6, 7, 5, 1)),
+        ({**base, t: 0, q: 0, **zero_b, e: k*f, g: k*h}, (1, 3, 7, 8, 5, 1)),
+        ({**base, t: 0, q: 0, **zero_a, f: p*h/r}, (1, 4, 8, 8, 5, 1)),
+    )
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert tuple(required for required, _ in endomorphisms) == (1, 4, 8, 9, 5, 1)
+    for sub, expected in branches:
+        assert all(s.cancel(poly.xreplace(sub)) == 0 for poly in equations)
+        assert tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                     for _, rows in endomorphisms) == expected
+    print("quartic pencil companion: moving determinant or failure of the Schur condition")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -431,3 +477,4 @@ if __name__ == "__main__":
     check_fixed_quartic_tail()
     check_non_schur_quartic()
     check_moving_pencil_quartic()
+    check_moving_pencil_companion()
