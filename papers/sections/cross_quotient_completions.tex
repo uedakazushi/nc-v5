@@ -13912,6 +13912,47 @@ $\lambda(\lambda-1)$ を可逆化した各枝で必要階数が不足するの�
 \ref{prop:cross-nodal-higher-pencil-evaluations} が排除する。
 \end{proof}
 
+\begin{proposition}\label{prop:cross-nodal-three-root-cubic-inversion}
+節点値非零の三根族の重み三では、入側 $(0,0,1,1,2)$、出側 $(1,1,1,2,2)$、
+接合階数列 $(1,6,8,3)$、零重みブロック階数 $(1,1)$ の
+一チャートに候補を限定できる。
+\end{proposition}
+
+\begin{proof}
+三根族の第一 net の行列を $M_\lambda$ と書く。直接の係数比較から
+\[
+ L M_\lambda(u/\lambda,v,w)
+   =M_{1/\lambda}(u,v,w)R,
+\quad
+ L=\operatorname{diag}(\lambda^{-2},\lambda^{-1},\lambda^{-1},1,1),
+\quad
+ R=\operatorname{diag}(\lambda^{-1},\lambda^{-2},\lambda^{-2},\lambda^{-1},1).
+\]
+従って、第一 net を $M_{1/\lambda}$ に移すときは、
+第二 net を $N(\lambda u,v,w)$ に移せば、
+接合写像 $\sum_i M_i\otimes N_i$ は左右の可逆変換を受ける。
+矢のスケーリングは二方向の微分階数および Schur 性を保つ。
+またこの変換は重みを保つので、同じ配置・接合階数列・零重み階数に留まる。
+
+命題~\ref{prop:cross-nodal-first-cubic-factored} の残余から、次の二チャートを取る。
+\[
+\begin{array}{cccc}
+(0,0,0,1,1)&(0,1,1,1,2)&(0,4,9,5,0)&(1,1)\\
+(0,1,1,1,2)&(1,1,2,2,2)&(1,8,7,2)&(1,1)
+\end{array}
+\]
+各々について $(u,w)=(1,0),(0,1),(1,-1)$ が可逆な場合を調べる。
+各評価に二つの区間正規形がある。$\lambda(\lambda-1)$ を可逆化し、
+圧縮接合条件と自己準同型・微分の階数を検査すると、
+第一のチャートでは全圧縮条件を課した後の因子分岐で、
+第二では部分イデアルからの因子分岐も用いて、両チャートの全十二場合が排除される。
+従って $H_3$ はこの三点で零である。
+パラメータ $1/\lambda$ でも $(1,-1)$ が排除されるから、
+上の同変性により $H_3(\lambda,-1)=0$ も従う。
+$\lambda\notin\{0,1\}$ よりこれは他の三点と異なり、$H_3$ は恒等的に零である。
+これで表示の一チャートに絞られる。
+\end{proof}
+
 \subsection{節点値が零で二つの異なる根を持つ非分裂型}
 \label{subsec:cross-coupled-distinct-roots}
 

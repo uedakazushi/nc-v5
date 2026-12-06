@@ -15,7 +15,7 @@ from sympy.polys.rings import ring
 from check_coupled_cross_incidence import normal_forms
 from check_coupled_cross_weight_supports import groebner
 from check_cross_nodal_torus import (
-    census, compressed_extension_rows, first_models, projected_coordinate_test,
+    census, compressed_extension_rows, first_models, graded_first, projected_coordinate_test,
 )
 from check_cross_nodal_weight_three import normalized_obstruction, zero_weight_charts
 from check_cross_nodal_weight_three_localized import (
@@ -118,6 +118,18 @@ def pencil_interval_charts(layout, ranks, point, *, zero=0):
 PENCIL_EVALUATION_POINTS = ((1, 0), (0, 1), (1, 1), (1, -1), (1, 2), (1, -2))
 
 
+def interval_split_factors(ideal):
+    choices = []
+    for polynomial in ideal:
+        if s.count_ops(polynomial) <= 80:
+            factors = tuple(factor for factor, _ in s.factor_list(polynomial)[1])
+            if len(factors) > 1:
+                choices.append((sum(s.count_ops(factor) for factor in factors), len(factors), str(factors), factors))
+    if not choices:
+        return ()
+    return min(choices, key=lambda choice: choice[:3])[-1]
+
+
 def factored_interval_obstructed(case, profile, substitutions, ideal, depth, schur_data):
     if ideal.contains(s.Integer(1)) or projected_obstruction(
         case, profile, substitutions, ideal, compress_projection=True,
@@ -133,15 +145,9 @@ def factored_interval_obstructed(case, profile, substitutions, ideal, depth, sch
             return factored_interval_obstructed(case, profile, substitutions, opened, depth, None)
     if not depth:
         return False
-    choices = []
-    for polynomial in ideal:
-        if s.count_ops(polynomial) <= 80:
-            factors = tuple(factor for factor, _ in s.factor_list(polynomial)[1])
-            if len(factors) > 1:
-                choices.append((sum(s.count_ops(factor) for factor in factors), len(factors), str(factors), factors))
-    if not choices:
+    factors = interval_split_factors(ideal)
+    if not factors:
         return False
-    factors = min(choices, key=lambda choice: choice[:3])[-1]
     return all(
         factored_interval_obstructed(
             case, profile, substitutions, groebner([*ideal, factor], ideal.gens), depth-1, None,
@@ -151,7 +157,8 @@ def factored_interval_obstructed(case, profile, substitutions, ideal, depth, sch
 
 
 def interval_incidence_possible(
-    case, profile, substitutions, *, higher_ranks, open_parameter=False, schur_data=None, equations=(), factor_depth=0,
+    case, profile, substitutions, *, higher_ranks, open_parameter=False, schur_data=None, equations=(),
+    factor_depth=0, early_factor_depth=0,
 ):
     parameter = s.Symbol("lambda") if open_parameter else None
     base, compressed, *_ = compressed_ideal(case[0], profile, substitutions, max_terms=6, last_variable=parameter)
@@ -164,10 +171,29 @@ def interval_incidence_possible(
         equations = (*equations, 1-inverse*parameter*(parameter-1))
     if equations:
         base = groebner([*base, *equations], variables)
+    return reduced_interval_incidence_possible(
+        case, profile, substitutions, base, compressed, higher_ranks=higher_ranks,
+        schur_data=schur_data, factor_depth=factor_depth, early_factor_depth=early_factor_depth,
+    )
+
+
+def reduced_interval_incidence_possible(
+    case, profile, substitutions, base, compressed, *, higher_ranks, schur_data, factor_depth, early_factor_depth,
+):
     if base.contains(s.Integer(1)) or projected_obstruction(
         case, profile, substitutions, base, compress_projection=True,
     ) is not None:
         return False
+    factors = interval_split_factors(base) if early_factor_depth else ()
+    if factors:
+        return any(
+            reduced_interval_incidence_possible(
+                case, profile, substitutions, groebner([*base, factor], base.gens), compressed,
+                higher_ranks=higher_ranks, schur_data=schur_data, factor_depth=factor_depth,
+                early_factor_depth=early_factor_depth-1,
+            )
+            for factor in factors
+        )
     full = complete_compressed_ideal(compressed, base)
     if factor_depth:
         return not factored_interval_obstructed(case, profile, substitutions, full, factor_depth, schur_data)
@@ -187,7 +213,7 @@ def interval_incidence_possible(
 
 def pencil_interval_possible(
     case, layout, profile, ranks, *, degree, zero, higher_ranks=False, open_parameter=False, schur_weights=None,
-    points=None, zero_points=(), factor_depth=0,
+    points=None, zero_points=(), factor_depth=0, early_factor_depth=0,
 ):
     schur_data = (layout, schur_weights) if schur_weights is not None else None
     if points is None:
@@ -202,6 +228,7 @@ def pencil_interval_possible(
             if interval_incidence_possible(
                 case, profile, substitutions, higher_ranks=higher_ranks, open_parameter=open_parameter,
                 schur_data=schur_data, equations=equations, factor_depth=factor_depth,
+                early_factor_depth=early_factor_depth,
             ):
                 return True
     return False
@@ -232,6 +259,20 @@ def first_cubic_factored_possible(case, layout, profile, ranks, weights, *, open
     return pencil_interval_possible(
         *args, **options, open_parameter=open_parameter, zero_points=zero_points, factor_depth=4,
         points=tuple(point for point in points if point not in zero_points),
+    )
+
+
+def verify_three_root_parameter_symmetry():
+    parameter = s.Symbol("lambda")
+    _, extension, weights = next(model for model in first_models() if model[0] == "three roots")
+    arrows, _, _ = graded_first(extension, weights)
+    left = (parameter**-2, parameter**-1, parameter**-1, 1, 1)
+    right = (parameter**-1, parameter**-2, parameter**-2, parameter**-1, 1)
+    scales = (parameter**-1, 1, 1)
+    assert all(
+        s.cancel(left[i]*scale*value - s.sympify(value).subs(parameter, 1/parameter)*right[j]) == 0
+        for scale, coefficients in zip(scales, arrows)
+        for i, j, value in coefficients
     )
 
 
@@ -502,6 +543,12 @@ DOUBLE_ROOT_LAST_CUBIC_CHARTS = {
 THREE_ROOTS_CUBIC_FACTORED_CHART = (
     ((0, 0, 1, 1, 2), (1, 1, 1, 2, 2)), (1, 6, 8, 3), (2, 1),
 )
+
+
+THREE_ROOTS_CUBIC_SYMMETRY_CHARTS = {
+    (((0, 0, 0, 1, 1), (0, 1, 1, 1, 2)), (0, 4, 9, 5, 0), (1, 1)): 0,
+    (((0, 1, 1, 1, 2), (1, 1, 2, 2, 2)), (1, 8, 7, 2), (1, 1)): 4,
+}
 
 
 THREE_ROOTS_CUBIC_FACTORED_WITHOUT_AXES = {
@@ -969,6 +1016,15 @@ def check(*, degrees=None, model_names=None, localized=False):
                     higher_ranks=True, open_parameter=True, schur_weights=weights, factor_depth=4,
                 ):
                     continue
+            if name == "three roots" and degree == 3 and chart in THREE_ROOTS_CUBIC_SYMMETRY_CHARTS:
+                verify_three_root_parameter_symmetry()
+                if not pencil_interval_possible(
+                    case, layout, profile, ranks, degree=degree, zero=weights.index(0),
+                    higher_ranks=True, open_parameter=True, schur_weights=weights, factor_depth=4,
+                    early_factor_depth=THREE_ROOTS_CUBIC_SYMMETRY_CHARTS[chart],
+                    points=((1, 0), (0, 1), (1, -1)),
+                ):
+                    continue
             if chart in first_interval_charts.get((name, degree), ()):
                 if not pencil_interval_possible(
                     case, layout, profile, ranks, degree=degree, zero=weights.index(0), higher_ranks=True,
@@ -1253,7 +1309,7 @@ def check_empty_minor():
 
 EXPECTED_COVER = {
     "double root": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (3, 3, 3), 4: (0, 0, 0), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (1, 1, 1), 4: (0, 0, 0), 5: (0, 0, 0)},
     "split quadratic": {2: (0, 0, 0), 3: (0, 0, 0), 4: (0, 0, 0), 5: (0, 0, 0)},
 }
 
