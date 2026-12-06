@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.444。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.445。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.445 の命題 `prop:cross-product-distinct-roots-zero-block` は手計算で再現する。圧縮接合を零一般化固有空間への商に射影し、一次・二次の係数形と行列式の分解を確認する。系 `cor:cross-product-distinct-roots-zero-block-invertible` では二次可逆枝の拡大微分が二次元空間を経由することを確認する。
 
 v0.444 の命題 `prop:cross-product-distinct-roots-mixed-rank-four` は手計算で再現する。二つの拡大方向を交換子の余核で評価し、階数一の交換子の像を中心化代数との巡回跡で制限する。
 

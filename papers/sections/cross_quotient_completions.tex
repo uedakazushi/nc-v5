@@ -13603,3 +13603,63 @@ $\ker B$ の像は誘導される $P$ により保たれる。
 $(\ker B+U)/\operatorname{im}C$ に値を取り，この値域の次元は $\dim U$ である。
 $\dim U\le2$ なら三方向は従属するので，剛性により $\dim U\ge3$ を得る。
 \end{proof}
+
+\begin{proposition}[階数四における零一般化固有空間への誘導係数]
+\label{prop:cross-product-distinct-roots-zero-block}
+命題~\ref{prop:cross-product-distinct-roots-mixed-rank-four} の階数四の場合，
+$V/U$ 上の誘導係数を $P_0,B_0$、$m=\dim(V/U)\in\{1,2\}$ とする。
+$P_0$ は次の形に限られる。
+\[
+ \begin{array}{c|c|c}
+ &P_0&\operatorname{rank}(P|_U)\\\hline
+ m=1 &p I,quad (1-tp)(1-(t+1)p)=0 &2\\
+ m=2\text{，可逆}&pI+q B_0,quad (1-tp)(1-(t+1)p)=0&1\\
+ m=2\text{，特異}&B_0&1\text{ または }2
+ \end{array}
+\]
+さらに $(u,w)$ 束が特異なら
+$\det(I_U-sB|_U+xP|_U)$ は $x$ の恒等零多項式である。
+\end{proposition}
+\begin{proof}
+$U$ は $P,B$ に共通不変で，交換子の像は $U$ に入る。
+従って $P_0$ は正則冪零行列 $B_0$ と可換である。
+$E=\ker B$ は一次元で $E\cap U=0$ であり，
+$K=\ker(BP)$ に対して $P(K)=E$ が
+$\operatorname{rank}P-\operatorname{rank}(BP)=1$ から従う。
+従って $P_0=0$ は不可能である。
+また圧縮接合が零なので，$K$ の $V/U$ への像上で
+\[
+ P_0(I-tP_0)(I-(t+1)P_0)=B_0
+\]
+が成り立つ。ここでは $B_0^2=0$ と $B_0P_0|_{\operatorname{im}(K\to V/U)}=0$
+を用いた。
+
+$P_0$ が可逆なら，$P(K)=E$ により $K$ の射影は $\ker B_0$ に等しい。
+そこで $P_0$ の作用は非零 scalar $p$ なので，上式から
+$(1-tp)(1-(t+1)p)=0$ を得る。
+この場合 $\operatorname{rank}P=m+\operatorname{rank}(P|_U)$ である。
+$P_0$ が特異なら，$m=2$ かつ $P_0=qB_0$（$q\ne0$）である。
+$P(K)=E$ なので $K$ の射影は $B_0$ の核に含まれない。
+上式の左辺は $qB_0$ となるから $q=1$ である。
+また $\operatorname{rank}P=3$ と $\operatorname{rank}P_0=1$ より，
+$P|_U$ の階数は高々二で，もし零なら $\operatorname{rank}P\le\dim(V/U)=2$ となる。
+
+最後に $I-sB+xP$ の行列式は $U$ 上と $V/U$ 上の二因子に分かれる。
+商側の因子は $x=0$ で一なので，束が特異なら $U$ 側の因子は恒等零である。
+\end{proof}
+
+\begin{corollary}[二次の零一般化固有空間で可逆な誘導係数の排除]
+\label{cor:cross-product-distinct-roots-zero-block-invertible}
+命題~\ref{prop:cross-product-distinct-roots-zero-block} の $m=2$ の場合，
+$P_0=B_0$ である。
+\end{corollary}
+\begin{proof}
+$P_0$ が可逆なら $P|_U$ の階数は一である。
+$0\ne e\in E=\ker B$ とし，$P(K)=E$ により $Px=e$ となる
+$x\in K$ を取る。$x$ の $V_0$ 成分は $p^{-1}e$ である。
+従って $Pe-p e$ は $\operatorname{im}(P|_U)$ に入る。
+この像の直線は $P$ 不変なので，
+$\langle e\rangle+\operatorname{im}(P|_U)$ は二次元の $P$ 不変空間である。
+三つの純粋な $b$ 方向は $P:K\to E$ を経てこの二次元空間に値を取る。
+従って従属となり，第一方向の剛性に反する。
+\end{proof}
