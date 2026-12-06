@@ -152,7 +152,7 @@ def determinant_lower_bounds(source, target, width):
     return vectors
 
 
-def enumerate_profiles(on_candidate=None):
+def enumerate_profiles(on_candidate=None, *, singular=False):
     counts, by_width = Counter(), Counter()
     for total in compositions(10):
         width = len(total)
@@ -170,9 +170,10 @@ def enumerate_profiles(on_candidate=None):
             counts["Schur"] += 1
             a = [i for i, n in enumerate(source) for _ in range(n)]
             b = [i for i, n in enumerate(target) for _ in range(n)]
-            if matching([[j for j, y in enumerate(b) if abs(x-y) <= 1] for x in a]) != 5:
-                continue
-            counts["determinant"] += 1
+            if not singular:
+                if matching([[j for j, y in enumerate(b) if abs(x-y) <= 1] for x in a]) != 5:
+                    continue
+                counts["determinant"] += 1
             cols = [[j for j, x in product(range(5), a) if x-FIRST_SOURCE[j] == g]
                     for g in range(-3, width)]
             rows = [[i for i, y in product(range(5), b) if y-FIRST_TARGET[i] == g]
@@ -206,6 +207,11 @@ def enumerate_profiles(on_candidate=None):
                     zip(shifts, capacities, first_required, second_required)
                 ):
                     support_ranks += 1
+                    if singular:
+                        by_width[width] += 1
+                        if on_candidate is not None:
+                            on_candidate(source, target, tuple(ranks))
+                        continue
                     if lower_bounds is None:
                         lower_bounds = determinant_lower_bounds(source, target, width)
                     if any(all(lo <= rank for lo, rank in zip(bounds, ranks)) for bounds in lower_bounds):

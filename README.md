@@ -1,6 +1,8 @@
 # Noncommutative quintic del Pezzo threefolds
 
-2026-12-06 / v0.586。日本語研究草稿。正本は `main`。
+2026-12-06 / v0.587。日本語研究草稿。正本は `main`。
+
+異基点 E21 型の零第二行列式枝について、剛性 Schur 補完を32の重み次元配置、105の接合階数候補に絞った。
 
 **最優先目標は、標準V5型AS-regular Z-algebraの完全分類です。**
 再開は [研究方針](00_research_plan.md) から。分類対象は隣接生成数 `(5,3,5,7)`、

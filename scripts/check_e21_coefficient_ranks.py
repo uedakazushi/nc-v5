@@ -148,7 +148,7 @@ def second_capacity_bound(source, target, patterns, kernel, cokernel, shift, ran
     return flow_bound(sizes, target_sizes, edges, capacities)
 
 
-def check_profile(source, target, incidence_ranks, accept_assignment=None):
+def check_profile(source, target, incidence_ranks, accept_assignment=None, *, singular=False):
     width = len(source)
     net_edges = {(i, k): (i, k) for i, k in product(range(width), repeat=2)
                  if source[i] and target[k] and abs(i-k) <= 1}
@@ -162,7 +162,7 @@ def check_profile(source, target, incidence_ranks, accept_assignment=None):
         for block in edges.values():
             caps[block] = min(caps[block], required)
         patterns.append((a, b, edges, triangular_matchings(edges), required))
-    if flow_bound(source, target, net_edges, caps) < 5:
+    if not singular and flow_bound(source, target, net_edges, caps) < 5:
         return False
     if any(flow_bound(a, b, edges, caps) < required for a, b, edges, _, required in patterns):
         return False
@@ -192,7 +192,7 @@ def check_profile(source, target, incidence_ranks, accept_assignment=None):
         stratum_dimension = sum(rho*(source[i]+target[k]-rho) for (i, k), rho in ranks.items())
         if stratum_dimension < orbit_dimension:
             continue
-        if flow_bound(source, target, net_edges, ranks) < 5:
+        if not singular and flow_bound(source, target, net_edges, ranks) < 5:
             continue
         if any(flow_bound(a, b, edges, ranks) < required for a, b, edges, _, required in patterns):
             continue
@@ -229,6 +229,11 @@ def check_profile(source, target, incidence_ranks, accept_assignment=None):
         ) < required_in_stratum:
             continue
         if stratum_dimension == orbit_dimension:
+            # A full block flow realizes an invertible specialization in the
+            # closure of the coefficient-rank stratum. A full-dimensional
+            # Schur orbit would meet that open locus.
+            if singular and flow_bound(source, target, net_edges, ranks) == 5:
+                continue
             witness = rank_stratum_witness(source, target, tuple(ranks.items()))
             if any(found > required for found, required in zip(witness, incidence_ranks)):
                 continue
