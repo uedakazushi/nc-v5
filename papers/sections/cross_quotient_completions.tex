@@ -7476,3 +7476,31 @@ $P=m(-f,e)$ と書ける。両正規形の重み零の自己準同型方程式�
 必要な階数十一に達しない。この上界を
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} で検算する。
 \end{proof}
+
+\begin{proposition}[第一係数が可逆な比例末端層の排除]
+\label{prop:cross-vw-u-w-square-quartic-proportional-tail-final}
+同じ正規化の最後の階数層 $(1,5,6,5,1)$ に第二方向の剛性を持つ
+非零行列式 Schur 点はない。従ってこの重み配置の四次候補は全て排除される。
+\end{proposition}
+\begin{proof}
+第四ブロックの階数四は $Q\ne0$ を要し、その階数公式から
+$(a;c)=A$ は可逆である。第五ブロックより $B$ は階数一である。
+前命題と同じ二つの末端条件に縮約でき、第三ブロックの行空間も同じ記述を持つ。
+
+$P=0$ なら、第三ブロックの階数二から $d\in\mathbb{k}c$ である。
+$d\ne0$ なら $b$ も $c$ に比例し、$B$ を非零倍すれば
+$u^2$ 係数を固定したまま $uv$ 係数 $\det(a;d)$ を動かせる。
+第三ブロックには $b$ が現れず、$d$ の張る直線も変わらない。
+$d=0$ なら $b\ne0$ を動かして階数一を保ち、$uv$ 係数
+$\det(b;c)$ を動かせる。両場合とも第四ブロックの階数四は開条件である。
+
+$P\ne0$ なら $P,Q$ は独立であり、第三ブロックの階数二から
+$c,d$ は比例する。$\bar b=\lambda\bar a$ と
+$\mathbb{k}^2/\mathbb{k}c$ で書くと、第三ブロックを $(c,0)$ で
+割った二行の係数は $(q_i-\lambda p_i,p_i-q_i)$ である。
+その階数が一なので $\lambda=1$ であり、$B$ の階数一から $d=0$
+となる。最初の二列の基底を変えて
+$A=I$, $B=\left(\begin{smallmatrix}1&z\\0&0\end{smallmatrix}\right)$
+とできる。末端条件に対応する二つの正規形の重み零の自己準同型方程式は、
+前命題と同様にどちらも必要階数十一に達しない。
+\end{proof}

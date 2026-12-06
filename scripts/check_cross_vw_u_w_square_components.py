@@ -4265,6 +4265,29 @@ def check_quartic_proportional_tail_invertible():
     print("quartic proportional tail invertible: both fixed branches are non-Schur")
 
 
+def check_quartic_proportional_tail_final():
+    x, y = (0, 0, 1, 2, 2), (1, 1, 2, 2, 3)
+    _, _, (U, V, _), W, _, _ = chart((x, y, (1, 2), (1, 5, 6, 5, 1)))
+    z, p, q, e, f, m = s.symbols("z p q e f m")
+    head = {**dict(zip(U[:2, :2], s.eye(2))), **dict(zip(V[:2, :2], [1, z, 0, 0]))}
+    ((bound, rows),) = graded_endomorphism_equations(x, y, W, weight_only=0)
+    equations = s.Matrix(rows)
+    for middle, other_middle, tail, other_tail in (
+        (U[2:4, 2], V[2:4, 2], U[4, 3:5], V[4, 3:5]),
+        (V[2:4, 2], U[2:4, 2], V[4, 3:5], U[4, 3:5]),
+    ):
+        normal = {
+            **head,
+            **dict(zip(middle, [p, q])),
+            **dict(zip(other_middle, [-m*f, m*e])),
+            **dict(zip(tail, [e, f])),
+            **dict.fromkeys(other_tail, 0),
+        }
+        assert bound == 11
+        assert DomainMatrix.from_Matrix(equations.xreplace(normal)).rank() == 10
+    print("quartic proportional tail final: both fixed branches are non-Schur")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4338,3 +4361,4 @@ if __name__ == "__main__":
     check_quartic_proportional_tail_open()
     check_quartic_proportional_tail_rank_two()
     check_quartic_proportional_tail_invertible()
+    check_quartic_proportional_tail_final()
