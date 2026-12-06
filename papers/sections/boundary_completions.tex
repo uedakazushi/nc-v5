@@ -3969,3 +3969,23 @@ $S$ は符号付き置換なので、接合の共通矢添字に現れる符号�
 で照合すると、非半単純型で三重み一組、四重み四組を排除し、
 各型で三重み六組を三代表、四重み十二組を七代表に縮約する。
 \end{proof}
+
+\begin{proposition}\label{prop:quadratic-coincident-basepoint-singular-lower-incidence}
+命題~\ref{prop:quadratic-coincident-basepoint-singular-lower-duality} の
+辞書式順序の最初の代表は排除できる。従って残余は高々二十九代表である。
+\end{proposition}
+
+\begin{proof}
+この代表は対角一般型の四重みである。区間表示において
+$B'=\partial U$、$C=X_CU-UY_C$ と置き、二階作用の消滅
+$X_0C-CY_0=X_CC-CY_C=0$ を課す。接合には第二係数
+$U,B'-\lambda C,C$ を用いる。接合の各重みブロックに指定階数の
+上界を課し、係数ブロックにも残存割当ての最大階数を上界として課す。
+これらの条件が定める多項式イデアルを有理数上で作る。
+重み一の接合ブロックは $8\times 10$ で指定階数は八であるが、
+その八次小行列式はすべてイデアルの Gröbner 基底で零に簡約される。
+従って指定階数に達する点は存在しない。このイデアル所属は
+標数零の係数体への拡大でも保たれる。
+\texttt{scripts/check\_coincident\_basepoint\_lower\_incidence.py}
+を引数 \texttt{0} で実行すると再現できる。
+\end{proof}

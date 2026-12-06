@@ -1,6 +1,8 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.609。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.610。[研究方針](../00_research_plan.md) が再開の入口。
+
+v0.610 の追加排除はリポジトリ直下で `python scripts/check_coincident_basepoint_lower_incidence.py 0` を実行する。Python 3、SymPy、python-flint、Singular 4.4.1 を使用した。有理数上の Gröbner 基底で重み一の接合ブロックの八次小行列式が全消滅する。引数0で辞書式順序の最初の代表のみを検査する。本版の組版と残る29代表の通し検査は未実施。
 
 v0.609 の同時転置による縮約は `python scripts/check_coincident_basepoint_lower_duality.py` で再現する。第一 net の行列恒等式と基底の重みを厳密に検算し、非半単純型の5組を排除する。残る54組は各型で三重み3代表と四重み7代表に縮約する。LuaLaTeX と latexmk は終了コード0で685頁の PDF と SyncTeX を生成した。最終ログの参照・引用は解決済みで、既存箇所に組版警告が残る。全研究計算の通し検証は未実施。
 
