@@ -7,7 +7,7 @@ import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
 from check_cross_vw_u_w_square_rank_strata import (
-    MOVING_PENCIL_COMPANION_PROFILE, MOVING_PENCIL_QUARTIC_PROFILE, NON_SCHUR_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
+    MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE, MOVING_PENCIL_QUARTIC_PROFILE, NON_SCHUR_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE, NON_SCHUR_COMPANION_PROFILE, arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
 
@@ -20,11 +20,12 @@ def dense(block):
 
 def chart(profile):
     source, target, selected_w_ranks, ranks = profile
-    blocks, profiles = next((b, ps) for x, y, b, ps in graded_layouts(4)
+    degree = sum(target) - sum(source)
+    blocks, profiles = next((b, ps) for x, y, b, ps in graded_layouts(degree)
                             if (x, y) == (source, target))
     assert ranks in profiles
     arrows = [arrow_matrix(source, target, a) for a in range(3)]
-    W = next(normal for w_ranks, _, normal, _ in rank_charts(source, target, arrows, 4)
+    W = next(normal for w_ranks, _, normal, _ in rank_charts(source, target, arrows, degree)
              if w_ranks == selected_w_ranks)
     normalization = {value: W[i, j] for (i, j), value in arrows[2].todok().items()}
     blocks = [{key: value for key, f in block.items() if (value := f.xreplace(normalization))}
@@ -468,6 +469,45 @@ def check_moving_pencil_companion():
     print("quartic pencil companion: moving determinant or failure of the Schur condition")
 
 
+def check_moving_cubic():
+    _, _, (U, V, _), W, variables, equations = chart(MOVING_CUBIC_PROFILE)
+    X, Y = U[1:4, 1:3], V[1:4, 1:3]
+    P, Q = X[1:, :], Y[1:, :]
+    a, b, c, d = U[0, 0], V[0, 0], U[4, 3], V[4, 3]
+    F = a*X[:, 1].row_join(Y).det() + b*X.row_join(Y[:, 1]).det()
+    pairs = ((0, 1), (0, 2), (1, 2))
+    minors_y = [Y.extract(rows, [0, 1]).det() for rows in pairs]
+    minors_x = [X.extract(rows, [0, 1]).det() for rows in pairs]
+    tail = s.Matrix.vstack(P, Q)
+    necessary = (
+        [a*a*g for g in minors_y] + [a*b*g for g in minors_y]
+        + [P.det()*F] + [d*g*F for g in minors_x]
+        + [(c-d)*tail.extract(rows, [0, 1]).det() for rows in product(range(4), repeat=2)
+           if rows[0] < rows[1]]
+    )
+    expected = {s.expand(g) for g in necessary}
+    assert equations <= expected | {-g for g in expected}
+    assert expected <= equations | {-g for g in equations}
+
+    u, v, w, t = s.symbols("u v w t")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    assert s.expand(determinant-w**2*(a*u+b*v)*(u*P+v*Q).det()) == 0
+    assert W.todok() == {(0, 1): 1, (1, 3): 1, (4, 4): 1}
+
+    identity = s.eye(2)
+    varying = (
+        ({a: 1, b: 0}, identity, s.diag(t, 0), u**2*w**2*(u+t*v)),
+        ({a: 0, b: 1}, s.diag(1, 0), s.diag(t, 1), v**2*w**2*(u+t*v)),
+        ({a: 0, b: 1}, identity, s.diag(1, t), v*w**2*(u+v)*(u+t*v)),
+    )
+    for head, lower_x, lower_y, expected_det in varying:
+        point = dict.fromkeys(variables, 0)
+        point.update({**head, **dict(zip(P, lower_x)), **dict(zip(Q, lower_y))})
+        assert all(s.expand(g.xreplace(point)) == 0 for g in equations)
+        assert s.expand(determinant.xreplace(point)-expected_det) == 0
+    print("cubic layout: exact upper rank equations and moving determinant families verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -478,3 +518,4 @@ if __name__ == "__main__":
     check_non_schur_quartic()
     check_moving_pencil_quartic()
     check_moving_pencil_companion()
+    check_moving_cubic()

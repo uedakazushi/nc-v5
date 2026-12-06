@@ -4207,3 +4207,65 @@ $(r,t)\ne0$ の以上五枝では、各々のパラメータの分数体上の
 には達しない。小行列式、代入と分数体上の階数は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[射影行列式の変動による三次重み配置の排除]
+\label{prop:cross-vw-u-w-square-moving-cubic-layout}
+$(vw,uw^2)$ 型で source・target の重みが $(0,1,1,2,3)$ と
+$(1,2,2,2,3)$ である配置は全排除される。残余は二十七配置・
+四十三正規化場合で、階数候補は $r=3$ が二十七、$r=4$ が六十三である。
+\end{proposition}
+\begin{proof}
+既出の検査で残るのは、$N_w$ の重み別階数が $(1,1,1)$、
+接合階数が $(0,2,5,7,3,1)$ の層である。
+$N_w$ は成分 $(1,2),(2,4),(5,5)$ が $1$、他は零と正規化する。
+$U,V$ を $u,v$ の係数行列とし、その第2から第4行・第2と第3列
+の部分行列を $X,Y$、さらに $X,Y$ の下二行を $P,Q$ とする。
+$(a,b,c,d)=(U_{11},V_{11},U_{54},V_{54})$ と置く。
+第二行列式は $w^2(au+bv)\det(uP+vQ)$ である。
+$X_i,Y_i$ を列ベクトルとして
+\[
+ F=a\det(X_2,Y_1,Y_2)+b\det(X_1,X_2,Y_2)
+\]
+と書く。圧縮した接合 block の上限階数式は、符号を除き
+以下の積で尽くされる。
+\[
+ \begin{gathered}
+ a^2 I_2(Y),\quad ab I_2(Y),\quad (\det P) F,\quad dF I_2(X),\quad
+ (c-d) I_2\!\begin{pmatrix}P\\Q\end{pmatrix}.
+ \end{gathered}
+\]
+ここで $I_2$ は二次小行列式の集合を表す。
+式と行列式の分解は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+
+非零行列式により $c=d$ である。実際、$c\ne d$ では
+$P,Q$ の全行が同じ直線に入り、$\det(uP+vQ)=0$ となる。
+$a\ne0$ なら $\operatorname{rank}Y\le1$ であり、$F$ は
+$a$ に依存しない。$b\ne0$ なら $a$ を動かして
+第二行列式の射影類を変えられる。
+$b=0$ なら、上限階数条件は $c=d$ と $\operatorname{rank}Y\le1$
+で尽くされる。この既約集合では $a=1$、$P=I_2$、
+$Q=\operatorname{diag}(t,0)$ を取れば射影類が
+$[u^2(u+tv)]$ と動く。
+
+$a=0$ なら $b\ne0$ である。$G=\det(X_1,X_2,Y_2)$ と置くと、
+上限階数条件は $c=d$ の下で次の三つの既約な集合で覆われる。
+すなわち $(d,\det P)=(0,0)$、
+$\operatorname{rank}X\le1$、または $\operatorname{rank}X=2$ かつ
+$Y_2$ が $X_1,X_2$ の線型結合となる場合である。
+実際 $G\ne0$ なら $\det P=0$ かつ $dI_2(X)=0$、
+$G=0$ なら $X$ の階数で後二者に分けられる。
+最初の二集合は階数一以下の行列多様体と自由座標空間の積である。
+最後の集合は階数二の $X$、自由な $Y_1$ と二つの線型結合係数で
+パラメータ付けされる。
+最初の二集合では $b=1$、$P=\operatorname{diag}(1,0)$、
+$Q=\operatorname{diag}(t,1)$ を取り、$X,Y$ の最初の行を零と置けば、
+射影類が $[v^2(u+tv)]$ となる。
+最後の集合では $P=I_2$、$Q=\operatorname{diag}(1,t)$ として
+同じく最初の行を零と置けば $[v(u+v)(u+tv)]$ となる。
+
+いずれの場合も指定階数・非零行列式・Schur 性は開条件である。
+各既約集合でこの開部分が非空なら射影類はその上でも非定数であり、
+系 \ref{cor:cross-vw-u-w-square-moving-determinant-component}
+の議論により第二方向の剛性点はない。
+\end{proof}

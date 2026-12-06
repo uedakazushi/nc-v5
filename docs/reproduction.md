@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.271。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.272。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.272 の命題 `prop:cross-vw-u-w-square-moving-cubic-layout` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。圧縮した上限階数式の全リストと第二行列式が動く族を確認する。
 
 v0.271 の命題 `prop:cross-vw-u-w-square-moving-pencil-companion` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。第二行列式が動かない場合を五枝で覆い、分数体上の自己準同型階数を確認する。
 

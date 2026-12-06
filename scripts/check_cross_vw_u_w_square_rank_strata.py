@@ -37,6 +37,7 @@ MOVING_QUARTIC_PROFILE = ((0, 1, 2, 2, 3), (1, 2, 3, 3, 3), (1, 1, 1), (0, 4, 7,
 NON_SCHUR_QUARTIC_PROFILE = ((0, 0, 1, 2, 3), (1, 1, 2, 3, 3), (1, 1, 1), (0, 3, 4, 5, 4, 2))
 MOVING_PENCIL_QUARTIC_PROFILE = ((0, 0, 1, 1, 2), (0, 1, 2, 2, 3), (1, 1, 1), (1, 4, 6, 5, 2, 0))
 MOVING_PENCIL_COMPANION_PROFILE = (*MOVING_PENCIL_QUARTIC_PROFILE[:3], (1, 5, 5, 5, 2, 0))
+MOVING_CUBIC_PROFILE = ((0, 1, 1, 2, 3), (1, 2, 2, 2, 3), (1, 1, 1), (0, 2, 5, 7, 3, 1))
 
 
 def extension_positions(source, target, degrees, arrows):
@@ -1498,7 +1499,7 @@ def census(determinant_degree, open_products=False, split_factors=False, schur_p
                             (*MOVING_QUARTIC_PROFILE[:3], (0, 4, 6, 5, 2, 1)),
                             (*MOVING_QUARTIC_PROFILE[:3], (0, 4, 6, 5, 3, 0)),
                             NON_SCHUR_QUARTIC_PROFILE, MOVING_PENCIL_QUARTIC_PROFILE,
-                            MOVING_PENCIL_COMPANION_PROFILE,
+                            MOVING_PENCIL_COMPANION_PROFILE, MOVING_CUBIC_PROFILE,
                         ):
                             status = "geometric component exclusion"
                 outcomes[status] += 1
@@ -1613,9 +1614,10 @@ def main():
             "low-degree rank": 7,
             "lower rank": 10,
             "reduced extension support": 13,
-            "second pairings deferred": 3,
+            "geometric component exclusion": 1,
+            "second pairings deferred": 2,
             "second support": 8,
-        }, {2: 6, 3: 10, 4: 2}, 12, 23, 0, {}),
+        }, {2: 6, 3: 9, 4: 2}, 11, 23, 0, {}),
         4: ({1: 26, 2: 48, 3: 30, 4: 5}, {
             "Laurent joint support": 8,
             "Schur localized incidence": 4,
