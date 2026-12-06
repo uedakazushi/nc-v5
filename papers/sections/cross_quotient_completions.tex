@@ -6879,3 +6879,94 @@ $v^3$ の係数は一であり、第二行列式の射影類が変わる。
 接合ブロックと行列式の計算は
 \nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
 \end{proof}
+
+\begin{proposition}[長方形行列束の階数二の中間写像の排除]
+\label{prop:cross-vw-u-w-square-quartic-three-by-four-rank-two}
+前命題の重み配置の正規化 $(2)$ の二つの階数層は、
+第二方向の剛性を持つ非零行列式点を含まない。
+従ってこの重み配置の四次候補は全て排除される。
+\end{proposition}
+\begin{proof}
+前命題の共通核の標準形を使い、$A=(P\mid R), B=(Q\mid S)$ と
+分ける。$P,Q$ は列、$R,S$ は二列の小行列である。
+圧縮した第二・第三接合ブロックはそれぞれ
+\[
+ \begin{pmatrix}-S&R&dP-bQ&0&Q&0\\
+                 0&0&0&0&P&R\end{pmatrix},\qquad
+ \begin{pmatrix}c&-a&a&0\\d&-b&b&0\\dQ&-bQ&0&S\end{pmatrix}
+\]
+である。第一、第四ブロックは縦に重ねた $(B;-A)$（零列を除く）と
+$(c,d)^\mathsf{t}$ である。二つの階数層で、圧縮した第二・第三ブロックの
+指定階数の組は $(4,4),(5,3)$ となる。
+
+$N_v$ を $t\ne0$ 倍すると、四ブロックとも行と列の拡大だけで
+もとのブロックに戻せる。第二行列式は $v$ を $tv$ に置換したものと
+なるので、その射影類が動かないためには $u,v$ の単項式でなければ
+ならない。従って一次因子 $bu+dv$ に対し $bd=0$ が必要である。
+
+以下で使う変形を述べる。正則な $3\times3$ 束で
+$\operatorname{rank}A+\operatorname{rank}B\ge4$ なら、
+片方を固定して他方の定義域の基底を動かすと行列式の射影類は動く。
+例えば $B$ を固定し、独立な列だけが非零となるよう共通の基底を取る。
+$3-\operatorname{rank}A\le j\le\operatorname{rank}B$ の各 $j$ で、
+$B$ の $j$ 列を選び、残る位置に $\operatorname{im} A$ の列を補って
+独立な三列を得られる。これは両像の和が全空間を張ることによる。
+補った列は、$A$ の定義域の基底を選べば得られる。さらにその列を
+独立に拡大すれば、行列式展開でその項を他の項と異なる拡大パラメータの
+単項式にできる。従って $u^{3-j}v^j$ の係数は恒等的には零でない。
+区間には二つ以上の $j$ がある。一方、もとの行列式は単項式なので、
+任意の開近傍でその射影類が動く。$A$ を固定する場合も同様である。
+
+第二ブロックの階数を具体的に書く。
+$E=\operatorname{im}R+\operatorname{im}S+\langle dP-bQ\rangle$、
+$m=\dim E$、$r_A=\operatorname{rank}A$ とする。
+階数は $m+r_A+\epsilon$ である。ただし $\epsilon=1$ となるのは
+$P\in\operatorname{im}R$ かつ $Q\notin E$ の場合に限る。
+実際、下半分への射影の階数が $r_A$ であり、その核は上半分に
+$E$ を含み、$P$ を $R$ の列の線型結合で消せる場合に限り
+$Q$ を追加する。
+
+$b\ne0,d=0$ の場合、第四ブロックから $c\ne0$ である。
+第三ブロックの階数は $2+\operatorname{rank}B$ なので、
+二層の $\operatorname{rank}B$ は順に二、一である。
+このとき $E=\operatorname{im}R+\operatorname{im}B$ で $\epsilon=0$。
+正則性から $m$ は二または三である。
+$m=2$ なら $r_A$ は順に二、三で、先の定義域の変形を $B$ に
+適用できる。その全過程で第二・第三ブロックの階数は保たれる。
+$m=3$ なら $d$ を零から動かせる。$E$ が全空間であることは
+開条件であり、第三ブロックの階数も変わらないので、一次因子が動く。
+
+$b=0,d\ne0$ の場合は $E=\operatorname{im}A+\operatorname{im}S$ であり、
+$\operatorname{im}B=\operatorname{im}S+\langle Q\rangle$ である。
+$A$ の像と $B$ の像の和が全空間なので $m$ は二または三で、
+$m=2$ なら $Q\notin E$ である。
+第三ブロックの階数は $h+\operatorname{rank}S$ であり、
+$h=2$ （$a\ne0$）または $h=1$ （$a=0$）である。
+従って第一層では $h=2,\operatorname{rank}S=2$、
+第二層では $(h,\operatorname{rank}S)=(2,1)$ または $(1,2)$ である。
+
+$m=3,h=2,Q\in\operatorname{im}S$ なら、$b$ を零から動かせる。
+第三ブロックの階数は $2+\operatorname{rank}B=2+\operatorname{rank}S$
+に保たれ、第二ブロックも全空間 $E$ と $r_A$ で決まる。
+$m=3$ の他の場合には $\operatorname{rank}A+\operatorname{rank}B\ge4$
+である。実際、第一層では $r_A=1,\operatorname{rank}B=3$、
+第二層では $r_A=2,\operatorname{rank}B\ge2$ である。
+$A$ の定義域を変形しても $E$ と $S$ は変わらず、接合階数を保てる。
+
+$m=2$ の第一層では $S$ が $E$ を張り $B$ は可逆である。
+$\epsilon=0$ なら $r_A=2$、$\epsilon=1$ なら $r_A=1$ であり、
+いずれの場合も $R$ の階数は一である。
+$P$ を固定し、$R$ の二列だけの定義域を動かすと、
+$\operatorname{tr}(B^{-1}A)$ を動かせる。
+実際 $B^{-1}R$ は非零で下二次元に入るので、右からの二次の
+基底変換でその下二行の跡が変わる。
+この変形は $\epsilon$ を含む接合階数を保つ。
+$m=2$ の第二層では $r_A\le2$ より $r_A=2,\epsilon=1$ が必要で、
+$R$ は階数二である。$\operatorname{rank}B\ge2$ なので、
+$A$ の定義域を変形できる。$R$ の階数二は開条件であり、
+$\epsilon=1$ を保てる。
+
+以上ですべての場合に第二行列式の射影類が動く。
+各ブロックと拡大による階数の保存は
+\nolinkurl{scripts/check_cross_vw_u_w_square_components.py} が検算する。
+\end{proof}

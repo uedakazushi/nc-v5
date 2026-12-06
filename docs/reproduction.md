@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.325。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.326。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.326 の命題 `prop:cross-vw-u-w-square-quartic-three-by-four-rank-two` は成分検算で確認する。共通核を持つ標準形で圧縮ブロックを算出し、第二行列の拡大が接合階数を保つことを検査する。
 
 v0.325 の命題 `prop:cross-vw-u-w-square-quartic-three-by-four-rank-one` は成分検算で確認する。$3\times4$ 行列束の共通核、定数ピボット圧縮後のブロックと行列式の分解を検査する。
 

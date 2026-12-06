@@ -3860,6 +3860,38 @@ def check_quartic_three_by_four_rank_one_arrow():
     print("quartic three-by-four rank-one arrow: common-kernel block ranks verified")
 
 
+def check_quartic_three_by_four_rank_two_arrow():
+    x, y = (0, 1, 1, 1, 1), (1, 1, 2, 2, 2)
+    for ranks, middle, last in (
+        ((3, 8, 6, 1), 4, 4),
+        ((3, 9, 5, 1), 5, 3),
+    ):
+        _, compressed, (U, V, _), _, _, _ = chart((x, y, (2,), ranks))
+        assert tuple(rank for _, rank in compressed) == (3, middle, last, 1)
+        a, b, c, d = (*U[:2, 0], *V[:2, 0])
+        P, Q = U[2:5, 2], V[2:5, 2]
+        R, S = U[2:5, 3:5], V[2:5, 3:5]
+        common_kernel = dict.fromkeys((*U[2:5, 1], *V[2:5, 1]), 0)
+        matrix = [dense(block).xreplace(common_kernel) for block, _ in compressed]
+        assert matrix[1] == (
+            (-S).row_join(R).row_join(d*P-b*Q).row_join(s.zeros(3, 1))
+            .row_join(Q).row_join(s.zeros(3, 2))
+        ).col_join(s.zeros(3, 6).row_join(P).row_join(R))
+        assert matrix[2] == s.Matrix([[c, -a, a, 0, 0], [d, -b, b, 0, 0]]).col_join(
+            (d*Q).row_join(-b*Q).row_join(s.zeros(3, 1)).row_join(S)
+        ).applyfunc(s.expand)
+        assert matrix[3] == s.Matrix([c, d])
+        t = s.Symbol("t", nonzero=True)
+        scale = {entry: t*entry for entry in (c, d, *Q, *S)}
+        assert matrix[0].xreplace(scale) == s.diag(t, t, t, 1, 1, 1)*matrix[0]
+        assert matrix[1].xreplace(scale).applyfunc(s.expand) == (
+            s.diag(t, t, t, 1, 1, 1)*matrix[1]*s.diag(1, 1, 1/t, 1/t, 1, 1, 1, 1, 1)
+        ).applyfunc(s.expand)
+        assert matrix[2].xreplace(scale) == s.diag(1, 1, t, t, t)*matrix[2]*s.diag(t, 1, 1, 1, 1)
+        assert matrix[3].xreplace(scale) == t*matrix[3]
+    print("quartic three-by-four rank-two arrow: normalized blocks and scaling verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3924,3 +3956,4 @@ if __name__ == "__main__":
     check_two_quadratic_pencils_rank_two_boundary()
     check_two_quadratic_pencils_rank_one_boundary()
     check_quartic_three_by_four_rank_one_arrow()
+    check_quartic_three_by_four_rank_two_arrow()
