@@ -139,6 +139,21 @@ def square_schur_open(layout, weights, substitutions, base, *, weight_only=None)
     return None if result.contains(s.Integer(1)) else result
 
 
+FIRST_QUARTIC_SCHUR_CHART = (
+    ((0, 1, 2, 2, 3), (1, 2, 2, 3, 4)), (0, 3, 5, 6, 3, 1), (1, 2, 1),
+)
+
+
+SPLIT_QUARTIC_CHARTS = {
+    (((0, 1, 2, 2, 2), (1, 2, 2, 3, 3)), (2, 6, 6, 3, 1), (1, 1)),
+    (((0, 1, 2, 2, 3), (1, 2, 2, 3, 4)), (1, 3, 5, 5, 3, 1), (1, 1, 1)),
+    (((0, 1, 2, 2, 3), (1, 2, 2, 3, 4)), (1, 3, 5, 6, 2, 1), (1, 2, 1)),
+    (((0, 1, 1, 2, 3), (1, 1, 2, 3, 4)), (1, 2, 4, 5, 4, 2), (2, 1, 1)),
+    (((0, 1, 1, 2, 3), (1, 1, 2, 3, 4)), (1, 2, 5, 5, 4, 1), (2, 1, 1)),
+    (((0, 1, 1, 2, 3), (1, 1, 2, 3, 4)), (1, 3, 4, 4, 5, 1), (2, 1, 1)),
+}
+
+
 SPLIT_CUBIC_SCHUR_CHARTS = {
     (((0, 0, 1, 2, 2), (0, 1, 2, 2, 3)), (1, 4, 6, 4, 3, 0), (1, 1, 2)),
     (((0, 0, 1, 2, 2), (0, 1, 2, 2, 3)), (1, 5, 6, 3, 3, 0), (1, 1, 2)),
@@ -278,6 +293,22 @@ def check(*, degrees=None, model_names=None, localized=False):
                 case, layout, weights, profile, substitutions, degree=degree,
             ):
                 continue
+            if degree == 4 and name != "split quadratic" and (
+                layout, profile, ranks
+            ) == FIRST_QUARTIC_SCHUR_CHART:
+                opened = square_schur_open(layout, weights, substitutions, ideal, weight_only=-3)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=4, base=opened,
+                ):
+                    continue
+            if degree == 4 and name == "split quadratic" and (
+                layout, profile, ranks
+            ) in SPLIT_QUARTIC_CHARTS:
+                opened = square_schur_open(layout, weights, substitutions, ideal)
+                if opened is None or not pencil_open_possible(
+                    case, layout, weights, profile, substitutions, degree=4, base=opened,
+                ):
+                    continue
             if degree == 5 and not pencil_open_possible(
                 case, layout, weights, profile, substitutions, degree=degree, max_terms=4,
             ):
@@ -368,9 +399,9 @@ def check_empty_minor():
 
 
 EXPECTED_COVER = {
-    "double root": {2: (0, 0, 0), 3: (8, 22, 32), 4: (12, 21, 24), 5: (0, 0, 0)},
-    "three roots": {2: (0, 0, 0), 3: (8, 22, 32), 4: (12, 21, 24), 5: (0, 0, 0)},
-    "split quadratic": {2: (0, 0, 0), 3: (8, 28, 41), 4: (13, 32, 39), 5: (0, 0, 0)},
+    "double root": {2: (0, 0, 0), 3: (8, 22, 32), 4: (11, 20, 23), 5: (0, 0, 0)},
+    "three roots": {2: (0, 0, 0), 3: (8, 22, 32), 4: (11, 20, 23), 5: (0, 0, 0)},
+    "split quadratic": {2: (0, 0, 0), 3: (8, 28, 41), 4: (13, 28, 33), 5: (0, 0, 0)},
 }
 
 
