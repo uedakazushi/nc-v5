@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.451。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.452。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.452 の命題 `prop:cross-product-distinct-roots-nilpotent-four-zero` は手計算で再現する。末端対角零の正規形で商の核を求め、拡大微分と接合条件を評価する。系 `cor:cross-product-distinct-roots-nilpotent-four-equal` では一致枝の共通自己準同型を直接検算する。
 
 v0.451 の命題 `prop:cross-product-distinct-roots-nilpotent-four` は手計算で再現する。四次鎖上の交換子の位置を分け、積の階数と二次商上の巡回ベクトルで絞る。系 `cor:cross-product-distinct-roots-nilpotent-four-nonzero` では接合を保つ変形と基底変換の接方向を比較する。
 

@@ -13962,3 +13962,65 @@ $[H,P]_{3,f}=-\beta(h-k)$ である。
 その場合 $[H,P]_{f,4}=(q-\omega)H_{f,4}+(k-h)z=0$ である。
 これは所望の接方向に反し，第二方向の剛性に矛盾する。
 \end{proof}
+
+\begin{proposition}[冪零型 $(4,1)$ の末端対角零枝の制約]
+\label{prop:cross-product-distinct-roots-nilpotent-four-zero}
+命題~\ref{prop:cross-product-distinct-roots-nilpotent-four} の階数二の場合は，
+$s=0$ の正規化を選べる。その正規形において $q=r=0$、
+$p,\omega\ne0$ であり，
+\[
+ g(p)=g(\omega)=0,\qquad
+ z+(w/\beta)\omega=\omega/\beta,qquad
+ g(X)=(1-tX)(1-(t+1)X)
+\]
+が必要である。さらに $p=\omega$ なら $d=\beta u/p$ である。
+\end{proposition}
+\begin{proof}
+混合正規化において $I-sB$ は冪零性により可逆であり，
+これで正規化し直せば $s=0$ となる。
+新しい $B=(I-sB)^{-1}B$ は同じ冪零 Jordan 型を持ち，
+積 $BP$ の階数も，共通左因子 $(I-sB)^{-1}$ が $B$ と可換であるため不変である。
+前系から新しい正規形でも $q=0$ である。
+
+まず $p=0$ と仮定する。$e_2\in K=\ker(BP)$ であり，
+$P e_2=r e_1$、$P e_1=0$ なので
+接合条件 $Pg(P)e_2-Be_2\in\langle e_2\rangle$ から $r=1$ を得る。
+従って $K$ は $e_1,e_2,x=e_4-u e_3+(w/\beta)f$ により張られる。
+$Px=c e_1+kf$ と書くと，
+$(P^3-\omega P^2)x=-k\beta(u e_1+e_2)$、
+また $(P^3-\omega P^2)e_i=0$（$i=1,2$）である。
+一方 $-B^2x$ は $\operatorname{coker}[P,B]$ で $u[e_1]$ となり，
+$-B^2e_i=0$（$i=1,2$）である。
+従って純粋な $b$ 方向の $P^3-\omega P^2$ と純粋な $a_0$ 方向は
+接合微分で従属し，元の class は $a_1$ が非零なので剛性に反する。
+従って $p\ne0$ である。
+
+$e_1\in K$ で接合を評価すると $p g(p)=0$ であり，$g(p)=0$ を得る。
+$y=e_3-(r/p)e_2$ も $K$ に入り $Py\in\langle e_1\rangle$ なので
+$Pg(P)y=0$ である。一方 $By\equiv-(r/p)e_1\pmod{\langle e_2\rangle}$ だから
+$r=0$ である。そこで
+$x=e_4-(u/p)e_2+(w/\beta)f$ を取ると $x\in K$ で，
+$Px=c e_1+kf$、$k=z+(w/\beta)\omega$ である。
+$Pg(P)x=k g(P)f$ が $Bx\equiv e_3-(u/p)e_1\pmod{\langle e_2\rangle}$
+と一致するので，$k\ne0$ かつ $g(\omega)=0$ である。
+$g(0)=1$ なので $\omega\ne0$ であり，
+$g(P)f$ の $e_3$ 成分は $\beta(2t+1-t(t+1)\omega)=\beta/\omega$ なので
+$k=\omega/\beta$ を得る。
+最後に $p=\omega$ なら $g(P)f$ の $e_1$ 成分は
+$g'(p)d-t(t+1)\beta u$ である。
+これを $-(u/p)/k$ と比較し，$g'(p)=t(t+1)p-1/p\ne0$ により $d=\beta u/p$ を得る。
+\end{proof}
+
+\begin{corollary}[冪零型 $(4,1)$ の一致する非零対角の排除]
+\label{cor:cross-product-distinct-roots-nilpotent-four-equal}
+命題~\ref{prop:cross-product-distinct-roots-nilpotent-four-zero} の
+$p,\omega$ は相異なる。
+\end{corollary}
+\begin{proof}
+$p=\omega$ とする。$B$ と可換な行列
+$H=E_{1,f}+(z/p)E_{1,4}$ を考える。
+$Pe_1=pe_1$ であり，$P$ の $f$ 行は $z e_4^{\mathsf t}+p f^{\mathsf t}$、
+第四行は零なので，$HP=PH$ である。
+従って $H$ は $P,B,Q$ の非 scalar な共通自己準同型となり，
+Schur 性に反する。
+\end{proof}
