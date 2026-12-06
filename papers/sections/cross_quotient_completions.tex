@@ -16029,3 +16029,104 @@ $\operatorname{tr}P=\operatorname{tr}S+d$ が一次で変化する。
 第二方向の剛性に反するので $L$ は不変でない。
 前命題と合わせて巡回部分空間の次元は二となる。
 \end{proof}
+
+\begin{corollary}[貼合せ型 $(vw,uw(w-u))$ の係数階数三の全排除]
+\label{cor:cross-product-distinct-roots-rank-three-all-excluded}
+貼合せ型 $(vw,uw(w-u))$ の非零行列式の rigid Schur completion は，
+混合正規化において $\operatorname{rank}B=2$、$\operatorname{rank}(BP)=1$ を満たす。
+\end{corollary}
+\begin{proof}
+係数階数三では，既出の排除により，零側が半単純で積階数二の特異束だけが残る。
+命題~\ref{prop:cross-product-distinct-roots-three-two-semisimple-structure} と
+系~\ref{cor:cross-product-distinct-roots-three-two-semisimple-invariant-excluded} の記号を用いる。
+$E=\ker B$、$H=\operatorname{im}B$、$A=B|_H$、
+$T=P|_H$、$S$ を $P$ の $E$ 上の対角成分とする。
+$L=\langle a\rangle=\operatorname{im}[P,B]$、$b=A^{-1}a$ とすると，
+$M=\langle a,b\rangle$ は $A$ 不変な二次元空間である。
+$P$ の $E$ から $H$ への成分を $X=b f_E$ と書く。$f_E\ne0$ である。
+巡回跡により交換子は $M$ を消す。従って $T|_M$ は $A$ と可換な写像
+$M\to H$ である。また $K=\ker(BP)$、$D=A(I-sA)$ と置くと，
+$D(\ker T)\subseteq L$ であり，$\dim(\langle b\rangle+\operatorname{im}T)=2$ である。
+
+まず $T(M)\subseteq M$ を示す。
+もしそうでなければ $M\to H/M$ への $T$ の射影の核は $A$ 不変直線である。
+その核を $T$ は $\langle b\rangle$ に送るが，$b$ は固有ベクトルではないので
+その直線を消す。従って $T(M)=\langle y\rangle$ は $M$ の外の固有直線となる。
+$Ay=\mu y$ とすると $Ty\in\langle b,y\rangle$ であり，
+$[T,A]y\in L$ から $Ty\in\langle y\rangle$ となる。
+実際 $Ty$ の $b$ 成分は交換子に $(\mu b-a)$ の倍数を寄与する。
+このとき $T$ は $A$ と可換で，$T(H)=\langle y\rangle$ により
+$K=\ker f_E\oplus\ker T$ である。
+$D(\ker T)$ は $A$ 不変で $L$ に含まれるから零であり，
+純粋な $a_1$ 方向が消えて剛性に反する。
+
+$U=T|_M$ と置く。もし $U=0$ なら $D(M)\subseteq L$ であり，
+不変性から $D(M)=0$ となって $A|_M$ が scalar になる。従って $U\ne0$ である。
+$U$ が階数一ならその像は固有直線なので $\langle b\rangle$ と異なり，
+$U$ が可逆ならその像は $M$ である。
+いずれも $\langle b\rangle+\operatorname{im}T=M$ となり $T(H)\subset M$ を得る。
+従って $K$ の $H/M$ への射影は全射である。
+$P(K)\subseteq E$、$P(E+M)\subseteq E+M$ なので，
+圧縮接合を $H/M$ に射影すると，$A$ のこの商上の固有値は $\mu=1/s$ である。
+以下 $A_M=A|_M$、$g(X)=1+\ell X+mX^2=(1-tX)(1-(t+1)X)$ と書く。
+
+まず $U$ が可逆とする。$\ker T$ を張る $h_0\notin M$ を選ぶ。
+$Ah_0=\mu h_0+w$ と書くと，交換子より $Uw=c a$ となる。
+$D h_0=-s A_M w\in L$ なので，$c\ne0$ なら
+$A_M U^{-1}$ は $L$ を保つ。これは $A_M$ と可換で $a$ は巡回ベクトルであるから，
+$U$ は $A_M$ の scalar 倍である。
+$K$ の残りの元は $(x,-U^{-1}b f_E(x))$ ($x\in E$) で表され，
+その $P$ による像は $(Sx,0)$ である。
+$U=\tau I+\nu A_M$、$\theta=\operatorname{tr}A_M$、$\Delta=\det A_M$ と置く。
+系~\ref{cor:cross-product-distinct-roots-three-two-zero-pair-nonzero-regular} と同様に，
+$Ab=a$、$Aa=\theta a-\Delta b$ を用いて $M/L$ で評価すると，
+接合条件は
+\[
+ g(S)S=0,\qquad
+ (\ell+m\tau) f_E S + m f_E S^2=-\gamma f_E,\qquad
+ \gamma=\frac{\Delta(\nu+s\tau)}{\tau^2+\tau\nu\theta+\nu^2\Delta}
+\]
+となる。
+$\tau,\nu,\gamma$ を固定する条件は $\theta,\Delta$ に対する高々一本の一次方程式である。
+そこで $a,b,\mu,c,S,f_E$ を固定して $\theta,\Delta$ をその方程式に沿って動かし，
+$Ab=a$、$Aa=\theta a-\Delta b$、$U=\tau I+\nu A_M$、$Ah_0=\mu h_0+cU^{-1}a$ を保つ。
+$c=0$ なら $D h_0=0$ が保たれ，$c\ne0$ なら $\tau=0$ が保たれるため
+$D h_0\in L$ が引き続き成り立つ。
+従って接合階数十八を保ったまま $B$ の特性多項式を一次で動かせるので，
+第二方向の剛性に反する。
+
+次に $\operatorname{rank}U=1$ とする。$\ker U$ 上の接合から
+$A_M(I-sA_M)(\ker U)\subseteq L$ であり，$\ker U$ は $A_M$ 不変で $L$ と異なるので，
+$A_M|_{\ker U}=\mu I$ となる。
+従って $A_M=\mu I+\beta U$ と書ける。$\beta\ne0$ である。
+他方の固有値を $\lambda$ とし，$h_0\notin M$ を
+$Th_0=k b$ となるように選ぶ。これは $\operatorname{im}U$ と $\langle b\rangle$ が異なるためである。
+$Ah_0=\mu h_0+w$ と書くと，交換子の条件から
+\[
+ Uw=k\beta U b,\qquad w=k\beta b+n,\qquad n\in\ker U
+\]
+となる。実際，$[T,A]h_0=Uw-k\beta Ub$ は $\operatorname{im}U$ と $L$ の共通部分に入る。
+$K$ の元 $(x,h+zh_0)$ ($x\in E$、$h\in M$) は
+$h\in\ker U$、$f_E(x)+kz=0$ で特徴づけられる。
+また $D h=0$、$[D h_0]=-[n]$ が $M/L$ で成り立つ。
+$k=0$ なら $h_0\in\ker T$ なので $[n]=0$，従って $n=0$ となる。
+すると純粋な $a_1$ 方向 $D$ が $K$ を消すので剛性に反する。
+よって $k\ne0$ である。
+
+$n=\zeta(a-\lambda b)$ と書ける。$[U b]=-(\mu/\beta)[b]$ と
+$z=-f_E(x)/k$ を用いると，圧縮接合は
+\[
+ g(S)S=0,\qquad
+ (\ell-m\mu/\beta) f_E S+mf_E S^2=-\frac{\zeta\lambda}{k}f_E
+\]
+となる。
+従って $a,b,\mu,\beta,S,f_E,k$ を固定し，
+$\lambda$ を $\lambda'$ に動かしつつ $\zeta\lambda$ を固定し，
+$A_M b=a$、$A_M a=(\mu+\lambda')a-\mu\lambda' b$、
+$U=(A_M-\mu I)/\beta$、$Ah_0=\mu h_0+k\beta b+n$ を保てば，
+接合階数十八を保つ変形となる。
+このとき $B$ の跡が一次で変化するため，第二方向の剛性に反する。
+
+以上で係数階数三を全排除した。階数二では
+命題~\ref{prop:cross-product-distinct-roots-rank-two-product} により積階数一である。
+\end{proof}
