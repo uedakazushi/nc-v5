@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.348。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.349。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.349 の命題 `prop:cross-vw-u-w-square-quartic-head-third-one-final` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_two_linear_head_third_one_final; check_quartic_two_linear_head_third_one_final()'`
+で、中間二列が独立となる二つの固定正規形の重み零の自己準同型階数を検算する。
 
 v0.348 の命題 `prop:cross-vw-u-w-square-quartic-head-third-one-fixed` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_two_linear_head_third_one_fixed; check_quartic_two_linear_head_third_one_fixed()'`
