@@ -3587,6 +3587,71 @@ def check_quartic_rank_two_quotient_final():
     print("quartic common-kernel final stratum: moving determinants or differential obstructions")
 
 
+def check_two_quadratic_pencils_first_endpoints():
+    x, y = (0, 0, 0, 1, 1), (0, 1, 1, 2, 2)
+    u, v, w = s.symbols("u v w")
+    for w_ranks in ((1, 1), (1, 2)):
+        blocks, _, (U, V, _), W, _, equations = chart((x, y, w_ranks, (2, 6, 7, 3, 0)))
+        A, B = U[1:3, 1:3], V[1:3, 1:3]
+        C, D = U[3:5, 3:5], V[3:5, 3:5]
+        X, Y = U[1:3, 0], V[1:3, 0]
+        net = u*U+v*V+w*W
+        assert s.expand(net.det(method="domain-ge")-w*(u*A+v*B).det()*(u*C+v*D).det()) == 0
+        identity = (1, 0, 0, 1)
+        first = dict(zip((*A, *C), identity+identity))
+        assert_localized_implications(equations, dict(zip((*A, *D), identity+identity)), 1, [1])
+
+        if w_ranks == (1, 2):
+            relation = D.det()
+            aligned = {**dict(zip(B, D)), **dict(zip(Y, D*X))}
+            assert_localized_implications(equations, first, 1, [
+                *(B-D), *(Y-D*X), relation
+            ])
+            polys = [s.expand(eq.xreplace({**first, **aligned})) for eq in equations]
+            variables = sorted(set().union(*(eq.free_symbols for eq in polys+[relation])), key=str)
+            ideal = s.groebner([relation], *variables)
+            assert all(ideal.reduce(eq)[1] == 0 for eq in polys)
+            assert_localized_implications(equations, dict(zip((*B, *C), identity+identity)), 1, [1])
+            singular = (1, 0, 0, 0, 0, 0, 0, 1)
+            bottom_singular = dict(zip((*C, *D), singular))
+            top_singular = dict(zip((*A, *B), singular))
+            for sub in ({**bottom_singular, **dict(zip(B, identity))},
+                        {**top_singular, **dict(zip(C, identity))}):
+                assert_localized_implications(equations, sub, 1, [1])
+            sub = {**bottom_singular, **dict(zip(A, identity))}
+            zeros = [*B[0, :], Y[0]]
+            assert_localized_implications(equations, sub, 1, zeros)
+            assert all(s.expand(eq.xreplace({**sub, **dict.fromkeys(zeros, 0)})) == 0
+                       for eq in equations)
+            sub = {**top_singular, **dict(zip(D, identity))}
+            zeros = [C[0, 0], C[1, 0], C[1, 1], X[1]]
+            assert_localized_implications(equations, sub, 1, zeros)
+            sub.update(dict.fromkeys(zeros, 0))
+            assert all(s.expand(eq.xreplace(sub)) == 0 for eq in equations)
+            assert tuple(DomainMatrix.from_Matrix(dense(block).xreplace(sub)).rank()
+                         for block in blocks) == (2, 6, 7, 2, 0)
+        else:
+            a, b, lower, d = B
+            e, f, g, h = D
+            facts = [lower, f, e-a, *(Y-B*X), a*h]
+            assert_localized_implications(equations, first, 1, facts)
+            for zero in ({a: 0, e: 0}, {h: 0}):
+                sub = {**first, lower: 0, f: 0, e: a,
+                       **dict(zip(Y, B.xreplace({lower: 0, **zero})*X)), **zero}
+                assert all(s.expand(eq.xreplace(sub)) == 0 for eq in equations)
+
+            mixed = dict(zip((*B, *C), identity+identity))
+            a, b, lower, d = A
+            e, f, g, h = D
+            assert_localized_implications(equations, mixed, 1,
+                                          [lower, f, a*e-1, *(X-A*Y), d*h])
+            for zero in ({d: 0}, {h: 0}):
+                sub = {**mixed, lower: 0, f: 0, e: 1/a,
+                       **dict(zip(X, A.xreplace({lower: 0, **zero})*Y)), **zero}
+                assert all(s.cancel(eq.xreplace(sub)) == 0 for eq in equations)
+    print("two quadratic pencils: invertible endpoint cases and adjacent singular boundaries verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3647,3 +3712,4 @@ if __name__ == "__main__":
     check_quartic_rank_two_quotient_rows()
     check_quartic_rank_two_quotient_companion()
     check_quartic_rank_two_quotient_final()
+    check_two_quadratic_pencils_first_endpoints()
