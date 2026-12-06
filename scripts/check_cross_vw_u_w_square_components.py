@@ -4575,6 +4575,41 @@ def check_quartic_two_linear_head():
     print("quartic two linear head: both rank-one normalizations verified")
 
 
+def check_quartic_two_linear_head_rank_two():
+    x, y = (0, 1, 2, 2, 2), (1, 2, 2, 3, 3)
+    u, v, w = s.symbols("u v w")
+    profiles = (
+        ((2, 6, 6, 3, 1), (2, 2, 2, 2, 1)),
+        ((2, 7, 5, 3, 1), (2, 3, 1, 2, 1)),
+        ((2, 7, 6, 2, 1), (2, 3, 2, 1, 1)),
+        ((2, 7, 6, 3, 0), (2, 3, 2, 2, 0)),
+        ((3, 7, 5, 3, 0), (3, 3, 1, 2, 0)),
+    )
+    for profile, ranks in profiles:
+        _, compressed, (U, V, _), W, _, _ = chart((x, y, (1, 2), profile))
+        a, b = U[0, 0], V[0, 0]
+        p, q, r, z = U[1, 1], V[1, 1], U[2, 1], V[2, 1]
+        E, F = U[3:, 2:], V[3:, 2:]
+        e, g, h = [E[:, i] for i in range(3)]
+        f, j, k = [F[:, i] for i in range(3)]
+        assert W.todok() == {(0, 1): 1, (1, 2): 1, (2, 3): 1}
+        assert tuple(rank for _, rank in compressed) == ranks
+        first, second, third, fourth, fifth = [dense(block) for block, _ in compressed]
+        assert first == F.col_join(-E)
+        assert second == (
+            (-k).row_join(h).row_join(q*e-p*f+z*g-r*j).row_join(f).row_join(j)
+            .row_join(s.zeros(2, 1)).col_join(s.zeros(2, 3).row_join(E))
+        )
+        reduced = s.Matrix([[a*q-b*p, p-q, 0], [a*z-b*r, r-z, 0]])
+        assert third == reduced.col_join(((a*q-b*p)*f+(a*z-b*r)*j).row_join(-q*f-z*j).row_join(k)).applyfunc(s.expand)
+        assert fourth == s.Matrix([[b, -a, a], [b*q, -a*q, 0], [b*z, -a*z, 0]])
+        assert fifth == s.Matrix([[b]])
+        pencil = s.Matrix([[u*r+v*z, -u*p-v*q, 0]]).col_join(u*E+v*F)
+        determinant = (u*U+v*V+w*W).det(method="domain-ge")
+        assert s.expand(determinant+w*(u*a+v*b)*pencil.det()) == 0
+    print("quartic two linear head rank two: five compressed profiles verified")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -4660,3 +4695,4 @@ if __name__ == "__main__":
     check_quartic_double_pencil_one_one_third_four()
     check_quartic_double_pencil_one_one_final()
     check_quartic_two_linear_head()
+    check_quartic_two_linear_head_rank_two()

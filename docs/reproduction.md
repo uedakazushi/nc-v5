@@ -1,7 +1,11 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.346。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.347。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.347 の命題 `prop:cross-vw-u-w-square-quartic-two-linear-head-rank-two` は
+`PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_two_linear_head_rank_two; check_quartic_two_linear_head_rank_two()'`
+で、正規化 $(1,2)$ の五層の圧縮接合ブロックと第二行列式を検算する。
 
 v0.346 の命題 `prop:cross-vw-u-w-square-quartic-two-linear-head` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_two_linear_head; check_quartic_two_linear_head()'`
