@@ -66,10 +66,22 @@ def check_first_family_shorter_layouts():
             assert remaining == (() if layout == excluded else ((1, 1),))
 
 
-def check_split_quadratic():
-    _, extension, weights = tuple(first_models())[2]
+def split_localized_cover():
     layout = ((0, 1, 1, 2, 2), (1, 1, 2, 2, 3))
     other = ((0, 0, 1, 1, 2), (0, 1, 1, 2, 3))
+    return {
+        (layout, (1, 4, 6, 5, 2)): ((1, 1), (1, 2)),
+        (layout, (1, 4, 7, 4, 2)): ((2, 1), (2, 2)),
+        (layout, (1, 4, 7, 5, 1)): ((2, 1), (2, 2)),
+        (layout, (2, 4, 6, 5, 1)): ((1, 1), (2, 1)),
+        (layout, (2, 4, 7, 4, 1)): ((2, 1),),
+        (layout, (2, 5, 6, 4, 1)): ((1, 2),),
+        (other, (1, 3, 6, 5, 3, 0)): ((1, 2, 0), (1, 2, 1)),
+    }
+
+
+def check_split_quadratic():
+    _, extension, weights = tuple(first_models())[2]
     cases = {}
     remaining = {}
     for (current, profile), rank_cover in split_normalized_cover().items():
@@ -83,15 +95,7 @@ def check_split_quadratic():
         if ranks_left:
             remaining[current, profile] = ranks_left
 
-    assert remaining == {
-        (layout, (1, 4, 6, 5, 2)): ((1, 1), (1, 2)),
-        (layout, (1, 4, 7, 4, 2)): ((2, 1), (2, 2)),
-        (layout, (1, 4, 7, 5, 1)): ((2, 1), (2, 2)),
-        (layout, (2, 4, 6, 5, 1)): ((1, 1), (2, 1)),
-        (layout, (2, 4, 7, 4, 1)): ((2, 1),),
-        (layout, (2, 5, 6, 4, 1)): ((1, 2),),
-        (other, (1, 3, 6, 5, 3, 0)): ((1, 2, 0), (1, 2, 1)),
-    }
+    assert remaining == split_localized_cover()
 
 
 if __name__ == "__main__":

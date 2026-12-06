@@ -1427,8 +1427,8 @@ def extension_evaluations(blocks, ranks, direction, columns, rows, ring, reduce)
         yield None if row is None else row[0]
 
 
-def graded_endomorphism_equations(source, target, normal, weight_only=None):
-    """Use the w commutation equations to parametrize each weight space."""
+def graded_endomorphism_equations(source, target, normal, weight_only=None, *, arrows=None):
+    """Use the normalized arrow to parametrize each weight space."""
     by_weight = defaultdict(list)
     for side, weights in enumerate((source, target)):
         for i, j in product(range(5), repeat=2):
@@ -1440,7 +1440,8 @@ def graded_endomorphism_equations(source, target, normal, weight_only=None):
         left, right = pair
         return right*arrow - arrow*left
 
-    arrows = [arrow_matrix(source, target, index) for index in (0, 1)]
+    if arrows is None:
+        arrows = [arrow_matrix(source, target, index) for index in (0, 1)]
     for weight, endomorphisms in sorted(by_weight.items()):
         if weight_only is not None and weight != weight_only:
             continue
