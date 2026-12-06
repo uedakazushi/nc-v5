@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.286。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.287。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.287 の命題 `prop:cross-vw-u-w-square-rank-one-w-quartic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。行列式を分解し、終端行の二標準形で重み別自己準同型階数を確認する。
 
 v0.286 の命題 `prop:cross-vw-u-w-square-independent-rows-quartic` は `python scripts/check_cross_vw_u_w_square_components.py` で検算する。平行な下端行と独立な下端行の各標準形で、局所化帰結と自己準同型階数を確認する。
 

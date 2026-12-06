@@ -10,7 +10,7 @@ from check_cross_vw_u_w_square_rank_strata import (
     MIXED_RANK_CUBIC_PROFILE, DOUBLE_RANK_TWO_CUBIC_PROFILE, MOVING_CUBIC_PROFILE, MOVING_PENCIL_COMPANION_PROFILE,
     MOVING_PENCIL_QUARTIC_PROFILE, MOVING_QUARTIC_PROFILE, NONRIGID_SCHUR_PROFILE,
     NON_SCHUR_COMPANION_PROFILE, NON_SCHUR_QUARTIC_PROFILE, PARALLEL_TAIL_CUBIC_PROFILE,
-    INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
+    RANK_ONE_W_QUARTIC_PROFILE, INDEPENDENT_ROWS_QUARTIC_PROFILE, LOWER_INCIDENCE_QUARTIC_PROFILE, HEAD_BOUNDARY_QUARTIC_PROFILE, ZERO_COLUMN_QUARTIC_PROFILE, TAIL_NORMAL_FORM_QUARTIC_PROFILE, RANK_ONE_COMPANION_PROFILE, RANK_ONE_PENCIL_QUARTIC_PROFILE, PROPORTIONAL_COMPANION_PROFILE, PROPORTIONAL_QUARTIC_PROFILE, REVERSE_MIXED_CUBIC_PROFILES, SINGLE_RANK_CUBIC_PROFILE,
     arrow_matrix, block_minors, first_coefficients, graded_endomorphism_equations, graded_layouts,
     groebner, matching_bound, normal_forms, rank_charts, remove_constant_pivots,
 )
@@ -1544,6 +1544,33 @@ def check_independent_rows_quartic():
     print("quartic lower rows: zero determinant or Schur obstruction in all normal forms")
 
 
+def check_rank_one_w_quartic():
+    profile = RANK_ONE_W_QUARTIC_PROFILE
+    _, compressed, (U, V, _), W, _, equations = chart(profile)
+    a, b = U[0, 0], V[0, 0]
+    M, R = U[2, 1:3], U[3, 1:3]
+    N, T = V[2, 1:3], V[3, 1:3]
+    A, B = U[4, 3:5], V[4, 3:5]
+    assert dense(compressed[-1][0]) == s.Matrix([[b]]) and compressed[-1][1] == 1
+    assert W.todok() == {(0, 1): 1, (1, 3): 1}
+    wedge = A.col_join(B).det()
+    assert wedge in equations or -wedge in equations
+
+    u, v, w, k = s.symbols("u v w k")
+    determinant = (u*U+v*V+w*W).det(method="domain-ge")
+    bottom = s.Matrix.vstack(u*M+v*N, u*R+v*T)
+    assert s.expand(determinant-w*(a*u+b*v)*(u*A[1]+v*B[1])*bottom.det()) == 0
+
+    endomorphisms = tuple(graded_endomorphism_equations(*profile[:2], W))
+    assert tuple(bound for bound, _ in endomorphisms) == (3, 10, 13, 6, 1)
+    for tail in ((0, 0, 0, 1), (0, 1, 0, k)):
+        sub = {b: 1, **dict(zip([*A, *B], tail))}
+        ranks = tuple(DomainMatrix.from_Matrix(s.Matrix(rows).xreplace(sub)).rank()
+                      for _, rows in endomorphisms)
+        assert ranks == (3, 10, 12, 6, 1)
+    print("quartic rank (1,1): both terminal row forms are non-Schur")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -1569,3 +1596,4 @@ if __name__ == "__main__":
     check_head_boundary_quartic()
     check_lower_incidence_quartic()
     check_independent_rows_quartic()
+    check_rank_one_w_quartic()
