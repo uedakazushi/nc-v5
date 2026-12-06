@@ -163,6 +163,22 @@ def basis_for(equations, variables):
     return s.groebner(sorted(equations, key=str), *variables, order="grevlex", method="f5b")
 
 
+def localized_basis(equations, constraints, variables):
+    factors = set()
+    for matrix, rank in constraints:
+        if rank:
+            common = s.gcd_list([f.as_expr() for f in minors(matrix, rank, variables)])
+            if common not in (0, 1, -1):
+                factors.update(factor for factor, _ in s.factor_list(common)[1])
+    if not factors:
+        return basis_for(equations, variables)
+    inverse = s.Symbol("inverse")
+    nonzero = s.prod(sorted(factors, key=str))
+    extended = s.groebner(sorted(equations, key=str)+[inverse*nonzero-1],
+                          inverse, *variables, order="lex")
+    return basis_for({polynomial for polynomial in extended if not polynomial.has(inverse)}, variables)
+
+
 def obstruction(profile, w, y, x, spare, assignments):
     variables, constraints, equations = slice_constraints(profile, w, y, x)
     basis = basis_for(equations, variables)
@@ -177,15 +193,22 @@ def obstruction(profile, w, y, x, spare, assignments):
 
     a, b, coefficients, _ = lift_space(y, x)
     levels = tuple(pencil_blocks(a, b, coefficients, len(profile[0])))
+    localized = False
     for pencils, edge_ranks in sorted(assignments):
         if edge_ranks != w:
             continue
         tests = [(m, r) for matrices, ranks in zip(levels, pencils) for m, r in zip(matrices, ranks)]
         pencil_equations = {f.monic().as_expr() for matrix, rank in tests
                             for f in minors(matrix, rank+1, variables)}
-        if not rank_impossible(constraints+tests, variables, basis_for(equations | pencil_equations, variables)):
+        joint = constraints+tests
+        joint_equations = equations | pencil_equations
+        if rank_impossible(joint, variables, basis_for(joint_equations, variables)):
+            continue
+        basis = localized_basis(joint_equations, joint, variables)
+        if not rank_impossible(joint, variables, basis) and schur_obstruction(y, x, basis) is None:
             return "remaining"
-    return "pencil ranks"
+        localized = True
+    return "pencil localization" if localized else "pencil ranks"
 
 
 def last_slices(verify_cover=True):
@@ -206,6 +229,6 @@ if __name__ == "__main__":
     parser.add_argument("--last-only", action="store_true", help="use the recorded list of twelve slices")
     counts = last_slices(verify_cover=not parser.parse_args().last_only)
     assert counts == {(3, "codimension"): 2, (3, "rank"): 1,
-                      (3, "Schur -1"): 1, (3, "Schur 0"): 1, (3, "pencil ranks"): 1,
+                      (3, "Schur -1"): 1, (3, "Schur 0"): 1, (3, "pencil localization"): 1,
                       (4, "codimension"): 2, (4, "rank"): 4}, counts
     print(dict(sorted(counts.items())))
