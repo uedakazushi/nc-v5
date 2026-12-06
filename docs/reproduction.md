@@ -1,7 +1,12 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.368。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.369。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.369 の二命題 `prop:cross-vw-u-w-square-quartic-final-layout-third-four-fourth-two` と
+`prop:cross-vw-u-w-square-quartic-final-layout-last` は、共通核基底における圧縮式を
+`check_quartic_final_layout_rank_two_blocks` で検算する。対象二層の登録は
+`scripts/check_cross_vw_u_w_square_rank_strata.py` の四次列挙に反映する。
 
 v0.368 の命題 `prop:cross-vw-u-w-square-quartic-final-layout-third-five-fourth-one` は
 `PYTHONPATH=scripts python -c 'from check_cross_vw_u_w_square_components import check_quartic_final_layout_rank_two_third_five_fourth_one; check_quartic_final_layout_rank_two_third_five_fourth_one()'`

@@ -1762,3 +1762,8 @@ $(2,9,5,2)$ を全排除する。四次候補は1配置・1正規化・4層。
 命題 `prop:cross-vw-u-w-square-quartic-final-layout-third-five-fourth-one` は
 階数二正規化の $(2,8,7,1)$ を全排除する。固定正規形の第二接合微分は階数二十。
 残りは1配置・1正規化の $(2,7,7,2),(2,8,6,2)$。
+
+命題 `prop:cross-vw-u-w-square-quartic-final-layout-third-four-fourth-two` と
+`prop:cross-vw-u-w-square-quartic-final-layout-last` は $(2,8,6,2),(2,7,7,2)$ を
+接合階数を保つ変形で全排除する。これで $(vw,uw^2)$ 型の非零行列式枝が尽きる。
+次の有限列挙は $(vw,u^2w)$ 型の32配置・59候補。
