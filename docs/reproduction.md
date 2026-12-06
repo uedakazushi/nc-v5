@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.470。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.471。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.471 の二つの系 `cor:cross-product-distinct-roots-three-one-left-kernel` と `cor:cross-product-distinct-roots-three-one-all-excluded` は手計算で再現する。圧縮接合式で積像を $I-sB$ の像に入れ、共通左核を強制する。逆順積と共通核の情報から積像の $B$ 不変性を得て矛盾を導く。
 
 v0.470 の系 `cor:cross-product-distinct-roots-three-one-reverse-and-kernel` は手計算で再現する。純粋な $b$ 方向の値域から逆順積の像を直線に限定し、固有空間の単射性と両立しない枝を排除する。圧縮接合と二次元商で係数像の交わりを求める。
 

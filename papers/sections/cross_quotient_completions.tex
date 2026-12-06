@@ -14932,3 +14932,62 @@ $(P^3-\tau P^2)(V)\subseteq M$ である。
 $J\cap U=L$ を得る。最後に $\ker P\subseteq K$ 上では
 $\delta=[-D]$ なので $D(\ker P)\subseteq J\cap U=L$ である。
 \end{proof}
+
+\begin{corollary}[特異束の共通右核の排除]
+\label{cor:cross-product-distinct-roots-three-one-left-kernel}
+貼合せ型 $(vw,uw(w-u))$ の特異 $(u,w)$ 束の混合正規化で
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=1$ とする。
+$A=I-sB$、$D=BA$、$U=\operatorname{im}B$、
+$W=\operatorname{im}P$、$L=\operatorname{im}(BP)$ と置く。
+このとき $W\subseteq\operatorname{im}A$ かつ $\ker A\cap\ker P=0$ である。
+さらに
+\[
+ \ker P\subseteq U,\qquad
+ U=\ker P\oplus\ker A,\qquad
+ D(\ker P)=D(U)=L,\qquad
+ \dim(\ker B\cap U)=1 .
+\]
+\end{corollary}
+\begin{proof}
+系~\ref{cor:cross-product-distinct-roots-three-one-reverse-and-kernel} より
+$\dim\ker A=1$、$L\cap W=0$、$D(\ker P)\subseteq L$、
+$\dim(W\cap U)\in\{1,2\}$ である。
+$\operatorname{rank}(P|_U)=1$、$\dim U=3$、$\operatorname{rank}P=3$ より
+$\ker P\subseteq U$ である。
+$\dim(W\cap U)=1$ なら前系から $L\subseteq\operatorname{im}D$ である。
+$\dim(W\cap U)=2$ なら $W+U$ は四次元で，Schur 性により
+$\ker P\cap\ker B=0$ である。実際，共通核の非零ベクトルと
+$W+U$ を消す非零線型形式の積が階数一の共通自己準同型となる。
+$\ker D=\ker B\oplus\ker A$ なので
+$\dim(\ker P\cap\ker D)\le1$ であり，$D(\ker P)=L$ を得る。
+従って両場合とも $L\subseteq\operatorname{im}D\subseteq\operatorname{im}A$ である。
+
+$A$ の像を消す左固有形式 $\ell$ に対し $\ell B=(1/s)\ell$ である。
+$B(W)=L$ だから $\ell(W)=0$ となり，$W\subseteq\operatorname{im}A$ である。
+命題~\ref{prop:cross-product-distinct-roots-three-one-pencil-kernel} の排他的二分により
+$\ker A\cap\ker P=0$ となる。
+$\ker A\subseteq U$ なので $U=\ker P\oplus\ker A$ であり，
+$D(U)=D(\ker P)\subseteq L$ を得る。
+また $\ker B\cap U$ が二次元なら，$\ker B\subseteq W$ より
+$\dim(W\cap U)=2$ である。この場合は既に得た
+$\ker P\cap\ker B=0$ が，$U$ 内の二つの二次元部分空間の次元と矛盾する。
+よって $\dim(\ker B\cap U)\le1$ であり，
+$\ker(D|_U)=(\ker B\cap U)\oplus\ker A$ から
+$\operatorname{rank}(D|_U)\ge1$ となる。
+従って $D(U)=D(\ker P)=L$ かつ $\dim(\ker B\cap U)=1$ である。
+\end{proof}
+
+\begin{corollary}[係数階数三・積階数一の全排除]
+\label{cor:cross-product-distinct-roots-three-one-all-excluded}
+貼合せ型 $(vw,uw(w-u))$ の非零行列式 rigid Schur completion では
+$\operatorname{rank}B=3$、$\operatorname{rank}(BP)=1$ は起こらない。
+\end{corollary}
+\begin{proof}
+正則束は系~\ref{cor:cross-product-distinct-roots-three-one-regular-excluded} で排除済みである。
+特異束では前系から $L=D(U)$ である。$D$ は $B$ と可換であり
+$U$ は $B$ 不変なので $L$ も $B$ 不変である。
+一方 $B(W)=L$、$\dim W=3$、$\dim\ker B=2$ より $W=B^{-1}(L)$ である。
+$B(L)\subseteq L$ は $L\subseteq W$ を強制し，
+系~\ref{cor:cross-product-distinct-roots-three-one-reverse-and-kernel} の
+$L\cap W=0$ に矛盾する。
+\end{proof}
