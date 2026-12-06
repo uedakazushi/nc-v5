@@ -1834,6 +1834,61 @@ def check_central_double_extremes():
     print("central double extremes:", ranks)
 
 
+CENTRAL_DOUBLE_FINAL = tuple((*CENTRAL_DOUBLE_FOUR[:2], profile) for profile in (
+    (0, 2, 6, 5, 3, 2, 0), (0, 3, 5, 5, 3, 2, 0), (1, 3, 5, 5, 3, 1, 0),
+))
+
+
+def check_central_double_final():
+    source, target, _ = CENTRAL_DOUBLE_FOUR
+    first = first_coefficients()
+    _, _, cases = graded_rank_cases(source, target, first)
+    assert all(profile in cases for _, _, profile in CENTRAL_DOUBLE_FINAL)
+    d, e, f, g, h, j, r, t, z, x, scale = s.symbols("d e f g h j r t z x scale")
+
+    def net(b, a_diag, s_entry, r_entry, b_col, t_row, h_col, d_row):
+        u = s.diag(1, r_entry, *a_diag, 1)
+        v = s.SparseMatrix(5, 5, {
+            (1, 0): b, (2, 1): b_col[0], (3, 1): b_col[1], (4, 2): d_row[0], (4, 3): d_row[1],
+        })
+        w = s.SparseMatrix(5, 5, {
+            (0, 1): s_entry, (1, 2): t_row[0], (1, 3): t_row[1], (2, 4): h_col[0], (3, 4): h_col[1],
+        })
+        return u, v, w
+
+    forms = []
+    for b in (0, 1):
+        forms.append((b, (0, 0), x, r, (f, g), (t, z), (h, j), (d, e)))
+        for diag in ((1, 1), (1, 0)):
+            forms.extend((
+                (b, diag, x, r, (f, g), (t, z), (0, 0), (d, e)),
+                (b, diag, x, r, (f, g), (t, z), (h, j), (0, 0)),
+            ))
+        s_entry = x if b == 0 else 0
+        forms.extend((
+            (b, (1, 0), s_entry, r, (f, g), (t, 0), (h, 0), (d, e)),
+            (b, (1, 0), s_entry, 0, (f, g), (scale*d, scale*e), (h, 0), (d, e)),
+            (b, (1, 0), s_entry, r if b == 0 else 0, (0, g), (t, z), (0, j), (d, 0)),
+        ))
+    forms.extend((
+        (0, (1, 1), x, r, (0, 0), (t, z), (h, 0), (0, e)),
+        (0, (1, 1), x, r, (f, g), (0, 0), (h, 0), (0, e)),
+        (0, (1, 1), x, r, (f, 0), (0, z), (h, 0), (0, e)),
+        (1, (1, 1), 0, r, (f, g), (0, z), (h, 0), (0, e)),
+        (1, (1, 1), x, r, (0, 0), (0, z), (h, 0), (0, e)),
+    ))
+    ranks = [net_schur_rank(net(*form)) for form in forms]
+    assert max(ranks) == 48, ranks
+    fixed = net(0, (1, 1), 1, 0, (0, 1), (0, 1), (1, 0), (0, 1))
+    tensor = sum(
+        (s.kronecker_product(s.SparseMatrix(5, 5, {(i, j): q for i, j, q in group}), n)
+         for group, n in zip(first, fixed)),
+        s.zeros(25),
+    )
+    assert tensor.rank() == 19
+    print("central double final:", ranks, "fixed incidence rank:", tensor.rank())
+
+
 def check_gap_weight():
     source, target, ranks = GAP_WEIGHT
     _, blocks, cases = graded_rank_cases(source, target, first_coefficients())
@@ -2136,7 +2191,7 @@ def census():
                 continue
             if support is None:
                 counts["torus support deferred"] += 1
-            if (source, target, ranks) in (TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
+            if (source, target, ranks) in (*CENTRAL_DOUBLE_FINAL, TWO_DIMENSIONAL_ENDS, RANK_ONE_TAIL_FIVE, RECTANGULAR_RANK_ONE_TAIL, TWO_ROW_HEAD, THREE_ROW_MIDDLE, FULL_POSITIVE_BLOCK, DOUBLED_WEIGHT_FINAL, GAP_WEIGHT, LOWEST_W_ROW, SEPARATED_TAILS_FIVE, SEPARATED_TAILS_SIX,
                                           THREE_ROW_TAIL_FIVE, THREE_ROW_TAIL_SIX, TWO_ROW_TAIL_FIVE, TWO_ROW_TAIL_SIX, TWO_ROW_TAIL_FOUR,
                                           TWO_ROW_TAIL_INDEPENDENT_FOUR, TWO_ROW_TAIL_INDEPENDENT_FIVE,
                                           TWO_ROW_TAIL_INDEPENDENT_SIX, ONE_MIDDLE_FOUR, ONE_MIDDLE_FIVE, ONE_MIDDLE_FINAL, STAIRCASE_TOP_FIVE, STAIRCASE_TOP_SIX, STAIRCASE_FINAL,
@@ -2192,6 +2247,7 @@ if __name__ == "__main__":
     check_gap_final_source_two()
     check_low_source_u_row()
     check_central_double_extremes()
+    check_central_double_final()
     counts = census()
     assert counts == {
         "layouts": 179, "rank distributions": 854, "first extension exclusions": 146,
@@ -2203,8 +2259,8 @@ if __name__ == "__main__":
         "multidegree zero-weight exclusions": 60, "multidegree other extension exclusions": 6,
         "multidegree second rigidity exclusions": 2, "multidegree full first rigidity exclusions": 44,
         "support exclusions": 16, "torus support exclusions": 28, "torus support deferred": 33,
-        "remaining first rigidity deferred": 12, "remaining second rigidity deferred": 8,
-        "geometric exclusion": 47,
-        "remaining layouts": 3, "remaining rank distributions": 12,
+        "remaining first rigidity deferred": 9, "remaining second rigidity deferred": 8,
+        "geometric exclusion": 50,
+        "remaining layouts": 2, "remaining rank distributions": 9,
     }, counts
     print(dict(counts), flush=True)
