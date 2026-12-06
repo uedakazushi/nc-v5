@@ -14260,3 +14260,41 @@ $p(1-tp)(1-(t+1)p)[e_1]$ である。
 $[e_1]$ は $\operatorname{im}\delta$ に属せば純粋な $a_0$ 方向が微分で零になるので，
 この値は零でなければならない。これで主張を得る。
 \end{proof}
+
+\begin{lemma}[核上の可逆制限による剛性障害]
+\label{lem:cross-product-distinct-roots-invertible-kernel}
+命題~\ref{prop:cross-product-distinct-roots-mixed} の仮定の下で
+$P(\ker B)=\ker B$ となることはない。
+\end{lemma}
+\begin{proof}
+$E=\ker B$ とし，$P(E)=E$ と仮定する。$E\subseteq K=\ker(BP)$ である。
+$T=PR(R-P)$ と置けば，$E$ 上で $B$ による項が消えるので
+$[T(E)]\subseteq\operatorname{im}\delta$ とみなせる。
+一方 $P(K)\subseteq P(E)$ で，$T=P R(R-P)=R(R-P)P$ なので
+$T(K)\subseteq T(E)$ である。
+従って $T$ に対応する純粋な $b$ 方向は微分の余核で零となる。
+この方向は $b_2-b_1$ に対応する非零拡大方向で，
+元の class は $a_1$ 成分を持つため，第一方向の剛性に反する。
+\end{proof}
+
+\begin{corollary}[冪零型 $(3,1,1)$ の下段枝と交換子階数一の排除]
+\label{cor:cross-product-distinct-roots-nilpotent-three-one-upper}
+貼合せ型 $(vw,uw(w-u))$ の非零行列式枝で $B$ が冪零型 $(3,1,1)$ なら，
+$s=0$ の正規化において $B^2P\ne0$、$\operatorname{rank}[P,B]=2$、$\delta=0$ である。
+\end{corollary}
+\begin{proof}
+$B^2P=0$ と仮定する。積の階数は一なので，
+$BP$ の像は $\langle e_1\rangle=\operatorname{im}B^2$ である。
+$E=\ker B$ と置く。$BP|_E\ne0$ なら
+$C|_E=-BP|_E$ により $\operatorname{im}B^2\subseteq\operatorname{im}C$ となり，
+純粋な $a_0$ 方向が余核で零になる。
+従って $BP|_E=0$ であり，$P$ は $E$ を保つ。
+一方 $P,B$ の像は $\ker B^2$ に含まれるので，その非零消滅汎関数 $\ell$ と
+$z\in E\cap\ker P$ があれば $z\ell$ が共通自己準同型を与える。
+Schur 性により $P|_E$ は単射，従って可逆である。
+これは補題~\ref{lem:cross-product-distinct-roots-invertible-kernel} に反する。
+従って $B^2P\ne0$ である。
+命題~\ref{prop:cross-product-distinct-roots-nilpotent-three-one} により交換子階数一なら
+$B^2P=0$ なので，これも排除される。
+階数和から交換子階数二と $\delta=0$ が従う。
+\end{proof}

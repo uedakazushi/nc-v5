@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.457。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.458。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.458 の補題 `lem:cross-product-distinct-roots-invertible-kernel` と系 `cor:cross-product-distinct-roots-nilpotent-three-one-upper` は手計算で再現する。$P$ が $B$ の核を可逆に保つとき、純粋な拡大方向が接合の像に入ることを確認する。
 
 v0.457 の命題 `prop:cross-product-distinct-roots-nilpotent-three-one` は手計算で再現する。積像の上段を交換子の行空間で排除し、下段では巡回跡と共通自己準同型を使う。
 
