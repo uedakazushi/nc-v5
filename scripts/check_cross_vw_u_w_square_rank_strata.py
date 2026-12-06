@@ -1117,6 +1117,44 @@ def bounded_ideal_obstruction(blocks, ranks, determinant, directions, columns, r
                     return "determinant tangent obstruction"
             except ReductionLimit:
                 pass
+    if determinant_tangent and graded_arrows is not None:
+        _, _, w_matrix = graded_arrows
+        endomorphism_dimension = next(
+            (required for required, _ in graded_endomorphism_equations(
+                source, target, w_matrix, weight_only=0,
+            )), 0,
+        )
+        max_rank = len(directions_by_symbol) - endomorphism_dimension
+        if 0 <= max_rank <= 6 and len(directions_by_symbol) == len(variables):
+            steps = 0
+            position = len(basis)
+            try:
+                entries = list(islice(compressed_extension_rows(
+                    blocks, ranks, columns, rows, ring, bounded_reduce,
+                )(tuple(directions_by_symbol[z] for z in variables)), 65))
+                if len(entries) <= 64 and all(row is not None for row in entries):
+                    entries = tuple(dict.fromkeys(entries))
+                    gradients = [tuple(f.diff(z) for z in ring.gens) for f in determinant_polynomials]
+                    wedge_rows = []
+                    for i, j in combinations(range(len(determinant_polynomials)), 2):
+                        f, g = determinant_polynomials[i], determinant_polynomials[j]
+                        row = tuple(bounded_reduce(f*dg-g*df)
+                                    for df, dg in zip(gradients[i], gradients[j]))
+                        if any(row):
+                            wedge_rows.append(row)
+                    for f in representative_augmented_minors(entries, wedge_rows, max_rank, ring, bounded_reduce):
+                        add_bounded(f)
+            except ReductionLimit:
+                pass
+            if len(basis) > position:
+                steps = 0
+                try:
+                    if any(all(not bounded_reduce(f) for f in group)
+                           for group in (*families, *derivative_families, *differential_families,
+                                         *schur_open_families)):
+                        return "augmented determinant tangent"
+                except ReductionLimit:
+                    pass
     del basis[before_a1:]
 
     def split_monomial(depth, units):
@@ -1280,7 +1318,7 @@ def extension_evaluations(blocks, ranks, direction, columns, rows, ring, reduce)
         yield None if row is None else row[0]
 
 
-def graded_endomorphism_equations(source, target, normal):
+def graded_endomorphism_equations(source, target, normal, weight_only=None):
     """Use the w commutation equations to parametrize each weight space."""
     by_weight = defaultdict(list)
     for side, weights in enumerate((source, target)):
@@ -1295,6 +1333,8 @@ def graded_endomorphism_equations(source, target, normal):
 
     arrows = [arrow_matrix(source, target, index) for index in (0, 1)]
     for weight, endomorphisms in sorted(by_weight.items()):
+        if weight_only is not None and weight != weight_only:
+            continue
         constraints = s.Matrix.hstack(*(
             s.Matrix(25, 1, list(commutator(pair, normal))) for pair in endomorphisms
         ))
@@ -1347,6 +1387,33 @@ def schur_support_bounds(matrix, ring, reduce):
             size -= 1
         upper += size
     return families, upper
+
+
+def representative_augmented_minors(rows, extra_rows, rank, ring, reduce):
+    """Select minors of the augmented tangent matrix using an exact sample."""
+    if not extra_rows or len(rows) < rank:
+        return
+    width = len(extra_rows[0])
+    if not rank:
+        yield from (value for row in extra_rows for value in row if value)
+        return
+    point = tuple(range(2, 2+len(ring.gens)))
+    values = s.Matrix([
+        [sum((coefficient*prod(z**power for z, power in zip(point, exponents))
+              for exponents, coefficient in f.items()), s.QQ.zero) for f in row]
+        for row in rows
+    ])
+    row_indices = values.T.rref()[1][:rank]
+    if len(row_indices) < rank:
+        return
+    column_indices = values[list(row_indices), :].rref()[1][:rank]
+    selected = [rows[i] for i in row_indices]
+    matrix = {i: dict(enumerate(row)) for i, row in enumerate((*extra_rows, *selected))}
+    evaluate = minor_evaluator(matrix, ring.zero, reduce)
+    row_suffix = tuple(range(len(extra_rows), len(extra_rows)+rank))
+    for i, j in product(range(len(extra_rows)), range(width)):
+        if j not in column_indices:
+            yield evaluate((i, *row_suffix), tuple(sorted((*column_indices, j))))
 
 
 def census(determinant_degree, open_products=False, split_factors=False, schur_products=False,
