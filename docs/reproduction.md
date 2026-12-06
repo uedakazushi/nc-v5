@@ -1,7 +1,9 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.326。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-06 / v0.327。[研究方針](../00_research_plan.md) が再開の入口。
 現在の再現方法と実際の確認範囲を記す。試行履歴は収録しない。
+
+v0.327 の命題 `prop:cross-vw-u-w-square-quartic-three-rows-terminal-scalar` は成分検算で確認する。末端スカラーを持つ三層の行列式と圧縮ブロックの等式を検査する。
 
 v0.326 の命題 `prop:cross-vw-u-w-square-quartic-three-by-four-rank-two` は成分検算で確認する。共通核を持つ標準形で圧縮ブロックを算出し、第二行列の拡大が接合階数を保つことを検査する。
 

@@ -3892,6 +3892,37 @@ def check_quartic_three_by_four_rank_two_arrow():
     print("quartic three-by-four rank-two arrow: normalized blocks and scaling verified")
 
 
+def check_quartic_three_rows_with_terminal_scalar():
+    x, y = (0, 0, 0, 0, 1), (0, 1, 1, 1, 2)
+    u, v, w = s.symbols("u v w")
+    for ranks, second, third, fourth in (
+        ((1, 5, 8, 4, 0), 3, 5, 3),
+        ((1, 6, 7, 4, 0), 4, 4, 3),
+        ((1, 6, 8, 3, 0), 4, 5, 2),
+    ):
+        _, compressed, (U, V, _), W, _, _ = chart((x, y, (1, 1), ranks))
+        assert W.todok() == {(0, 0): 1, (1, 4): 1}
+        assert tuple(rank for _, rank in compressed) == (1, second, third, fourth, 0)
+        F, G = U[1:4, :4], V[1:4, :4]
+        A, B = F[:, 1:4], G[:, 1:4]
+        a, b = U[4, 4], V[4, 4]
+        assert s.expand((u*U+v*V+w*W).det(method="domain-ge")
+                        -w*(a*u+b*v)*(u*A+v*B).det()) == 0
+        matrices = [dense(block) for block, _ in compressed]
+        assert matrices[0] == s.Matrix([b, -a])
+        second_block = G[1:3, :].col_join(-F[1:3, :]).row_join(s.zeros(4, 1))
+        second_block = second_block.col_join((a*G[0, :]-b*F[0, :]).row_join(s.Matrix([[b]])))
+        second_block = second_block.col_join(s.zeros(1, 4).row_join(s.Matrix([[a]])))
+        assert matrices[1] == second_block.applyfunc(s.expand)
+        third_block = matrices[2].copy()
+        third_block[5, :] = (third_block[5, :]-b*third_block[2, :]).applyfunc(s.expand)
+        assert third_block[:3, :6] == s.diag(1, 1, -1)*(-B).row_join(A)[[1, 2, 0], :]
+        assert third_block[3:6, :6] == s.zeros(3, 6)
+        assert third_block[3:6, 6:10] == F[1:3, :].col_join(-b*F[0, :])
+        assert matrices[3] == B
+    print("quartic terminal scalar: determinant and reduced ranks verified in three strata")
+
+
 if __name__ == "__main__":
     check_moving_family()
     check_companion()
@@ -3957,3 +3988,4 @@ if __name__ == "__main__":
     check_two_quadratic_pencils_rank_one_boundary()
     check_quartic_three_by_four_rank_one_arrow()
     check_quartic_three_by_four_rank_two_arrow()
+    check_quartic_three_rows_with_terminal_scalar()
