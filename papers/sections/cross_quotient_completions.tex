@@ -18070,3 +18070,326 @@ $(v^2,uw(w-u))$，$(vw,uw(w-u))$ は順に
 $f=w^2$ の一型と一族および $(w(w-v),-w^3)$ を除くと，
 主張の非分裂商の一型と一族だけが残る．
 \end{proof}
+
+\subsection{上三行の変形と残る二型一族での交換子階数}
+
+\begin{proposition}[上三行を同時に動かす接空間条件]
+\label{prop:linear-kernel-top-three-normal}
+補題~\ref{lem:linear-kernel-incidence-block-ranks} の記号を用いる．
+$M$ が Schur で接合階数が十八，第一方向が相対剛性を満たすとする．
+$e=\dim\End Q$ と置くと，上三行 $(K,C)$ だけの変形に制限した
+$\Psi_M$ の階数は $16-e$ であり，
+\[
+ 16-e\le7(7-\beta).
+\]
+従って $\beta=\dim\ker Q_N$ は分裂商で五以下，非分裂な交差二直線商で四以下である．
+\end{proposition}
+\begin{proof}
+上三行の変形空間は $45$ 次元である．
+基底変換 $LM-MR$ の下二行が零なら，下左の式 $L_{21}K=QR_{21}$ と
+$\Hom(K,Q)=0$ により $L_{21}=R_{21}=0$ である．
+下右の式は $(R_{22},L_{22})\in\End Q$ であり，上の二組の block は自由である．
+従ってこの部分の基底変換の像は $18+12+e-1=29+e$ 次元となる．
+ここで共通 scalar を引いた．第一方向の相対剛性により，
+制限した写像の核はこの像に一致する．一方，これらの変形の値は
+$\operatorname{coker}K_N\to\operatorname{coker}\Phi(M,N)$ の像に入り，
+同補題の完全列により像次元は $\kappa-\gamma=7-\beta$ である．
+$\dim\ker\Phi(M,N)=7$ より主張を得る．
+\end{proof}
+
+\begin{theorem}[残る二型一族の階数一交換子の排除]
+\label{thm:linear-residual-no-rank-one-commutator}
+系~\ref{cor:linear-kernel-residual-two-and-one} の三つの場合のいずれかを $M$ とする．
+$N$ は Schur で行列式が非零とし，接合階数十八と第一方向の相対剛性を仮定する．
+可逆な一次結合を単位行列とした $N$ の残り二成分の交換子の階数は二以上である．
+\end{theorem}
+\begin{proof}
+階数零は Schur 性に反する．階数一と仮定し，
+$[A,B]=a b$ と書き，補題~\ref{lem:schur-rank-one-commutator} の部分と商を
+$S=\kk\langle A,B\rangle a$，$T=V/S$ と書く．
+元の三座標は変えず，$N_u,N_v,N_w$ の一次結合 $I,A,B$ を用いて
+アフィン座標を取る．$s=\dim S$，$t=\dim T$ と置けば $s+t=5$，$s,t\ge1$ である．
+$X=S,T,V$ について $F_X=\Phi(M,N|_X)$，$K_X=\Phi(K,N|_X)$
+と書く．ここで $T$ には商の作用を用いる．
+$K$ の交代表示から，函手的に
+\[
+ \ker K_X\simeq\ker [A,B]_X,\qquad
+ \operatorname{coker}K_X\simeq\operatorname{coker}[A,B]_X
+\]
+である．実際，$I,A,B$ の座標に直して単位成分を用いて消去すればよい．
+従って $\operatorname{coker}K_V=V/\mathbb Ca$ と同一視でき，
+$\operatorname{coker}K_V\to\operatorname{coker}K_T=T$ の核は $s-1$ 次元である．
+また $\ker K_T\to\operatorname{coker}K_S=S$ の接続写像の像は $\mathbb Ca$ である．
+
+\paragraph{可換な部分での評価．}
+$X=S,T$ では係数は可換な有限次元代数 $R_X\subset\End_{\mathbb C} X$
+に属し，巡回性または双対の巡回性により $\dim R_X=\dim X$ である．
+各支持点で $M$ は階数三以上である．非分裂商では
+命題~\ref{prop:cross-conic-rank-drop} により，分裂商の節点では
+$f(0,1)=g(0,1)=1$ による．それ以外の分裂商の点では $\operatorname{rank}Q\ge1$
+である．原始右核の列 $(u,v,w,0,0)^{\mathsf t}$ は各点で消えないので，
+$R_X$ 上でまずこの列を基底に入れ，残る四列から三つの単位 pivot を消去できる．
+局所因子ごとの基底を合わせると
+\[
+ \ker F_X\simeq X\oplus L_X,\qquad L_X\subset X
+\]
+となる．後者は残る一列の二成分の共通核である．
+$p=\dim L_S$，$q=\dim L_T$ と書く．
+
+上三行の変形 $\dot M$ による $\ker F_X\to\operatorname{coker}K_X=X$
+の評価では，$X$ 上と $L_X$ 上でそれぞれ $R_X$ の一元が作用する．
+これは上の基底変換と $\operatorname{coker}K_X$ への射影が
+いずれも $R_X$ 上の行列であることによる．
+従って評価の空間は高々 $2\dim X$ 次元である．
+特に $s\le3$ のとき $S$ 側は高々 $s+p$ 次元である．
+実際 $p=s$ なら明らかで，$p\le2$ なら $L_S$ 上の可換作用の空間は
+$p$ 次元以下である．二次の場合は非 scalar 行列の中心化代数が二次元であることを使う．
+
+\paragraph{上三行の変形の階数．}
+$\partial:\ker F_T\to\operatorname{coker}F_S$ を接続写像とすると
+\[
+ z=\operatorname{rank}\partial=p+q-2,\qquad
+ d=\dim(\ker F_V/\ker F_S)=7-s-p.
+\]
+$\ker F_S$ に制限した上三行の変形の normal map の階数を $m$ とする．
+$z=0$ なら $\mathbb Ca$ が $\operatorname{coker}K_S\to\operatorname{coker}F_S$
+で消える．実際 $K$ から $M$ への包含と接続写像の自然性による．
+$a$ が $S$ を生成し，この写像は $R_S$ 線型なので $m=0$ である．
+一般には先の可換評価から $s\le3$ なら $m\le s+p$，$s=4$ なら $m\le8$ となる．
+
+$\ker F_V$ で $\ker F_S$ の補空間を選ぶ．その上で変形の値を
+まず $\operatorname{coker}K_V$ に取り，$T$ に射影した部分は，
+$\ker F_T$ 上の可換評価の制限なので高々 $2t$ 次元である．
+残りは $S/\mathbb Ca$ に入るため高々 $(s-1)d$ 次元である．
+以上と命題~\ref{prop:linear-kernel-top-three-normal} から
+\[
+ 16-e\le m+(s-1)(7-s-p)+2t .
+\]
+$z=0$ なら右辺は $s=1,2,3,4$ の順に高々 $8,11,12,8$ である．
+$z>0$ なら $p+q\ge3$ より $p\ge\max(0,3-t)$ であり，
+右辺は同じ順に高々 $10,13,15-p,13$ である．
+従って $16-e\ge14$ から等号の場合
+\[
+ e=2,\qquad (s,t,p,q)=(3,2,1,2),\qquad z=1
+\]
+だけが残る．これは分裂商である．
+
+\paragraph{等号の場合の支持．}
+等号には $m=4$ が必要なので，$a$ の像は $\operatorname{coker}F_S$ で
+非零である．従って $\operatorname{im}\partial$ はこの像が張る直線に一致する．
+さらに $S/\mathbb Ca\to\operatorname{coker}F_V$ は単射でなければならない．
+実際，核があれば上の $(s-1)d$ を少なくとも $d=3$ だけ下げられる．
+以上から $\operatorname{coker}K_S\to\operatorname{coker}F_S$ は単射であり，
+補題~\ref{lem:linear-kernel-incidence-block-ranks} の完全列を $S$ に用いると
+$\delta_{C,S}=0$，$\dim\ker Q_S=p=1$ である．
+
+$a$ を $1$ として $S=R_S$ と同一視し，その上での三係数を $x=(U,V_0,W)$ と書く．
+二直線を交換して $\dim\ker U=1$，$V_0$ は単元としてよい．
+すると $U=0$ の支持点 $x_0$ が存在する．
+分裂商では
+\[
+ C_u=(0,-v,w)^{\mathsf t},\qquad C_v=(-u,0,w)^{\mathsf t}
+\]
+を $C$ の二列に取る．$\delta_{C,S}=0$ より
+$(W^2-V_0^2)\ker U=0$ であり，$x_0=[0:1:\pm1]$ である．
+
+$T$ では $q=t$ なので残る一列の二成分が $T$ を殺す．
+従って四次小行列式は全て $R_T$ で零である．
+この分裂商の階数低下スキームは五つの被約点
+\[
+ [0:1:\pm1],\qquad [1:0:\pm1],\qquad [0:0:1]
+\]
+からなる．実際，$K$ の二つの単位 pivot を消去すると
+残る三行二列は行 $(f,g)$ と $\operatorname{diag}(u,v)$ で表され，
+小行列式の局所イデアルは $(uv,vf,ug)$ である．
+従って $R_T$ は被約で，$\dim R_T=t=2$ から $T$ は異なる二点の直和である．
+
+\paragraph{等号の場合の接続写像．}
+$T$ の各点で基底を一つ選び，$V$ に持ち上げる．
+その点の斉次座標を $y$，この列における $T$ から $S$ への三係数を
+$h=(h_u,h_v,h_w)\in R_S^3$ とする．このとき
+\[
+ \det(x,h,y)\in\mathbb C^\times\cdot1\subset R_S .
+\]
+実際，$I,A,B$ の座標では $x=(1,A_S,B_S)$，$h=(0,h_A,h_B)$，
+$y=(1,A_y,B_y)$ と取れ，行列式は符号を除き
+$(A_S-A_y)h_B-(B_S-B_y)h_A$ である．
+これは交換子の当該列で，$b$ が $T^*$ を生成するので非零定数である．
+座標変換と $y$ の再尺度化は非零定数倍しか生じない．
+また $x=G(1,A_S,B_S)^{\mathsf t}$ と書くと
+$G^{\mathsf t}K(x)G=(\det G)K(1,A_S,B_S)$ なので，
+$x^{\mathsf t}$ による $\operatorname{coker}K_S=S$ の同定も
+先の同定と非零定数倍しか違わない．
+
+もし $u(y)=0$ なら $y\ne x_0$ であり，$x_0$ で上の行列式を評価すれば
+$h_u(x_0)\ne0$ である．この $y$ では $\ker M(y)$ に
+第四成分が非零の列が存在する．$[0:1:\pm1]$ では $f(y)=0$，
+節点では $f(y)=g(y)=1$ なので二つの商成分を $(1,-1)$ に取ればよい．
+この列の接続像は $\operatorname{coker}Q_S$ の第一成分 $S/US$ で
+$h_u$ の非零倍となり，$a$ の像が張る直線には入らない．
+従って $T$ の二点は $y=(1,0,c)$，$c=\pm1$ に限られる．
+
+各点で $\xi_c=(0,-c,0,0,1)^{\mathsf t}\in\ker M(y)$ を取る．
+その接続像は $M(h)\xi_c$ の class である．第四成分は零なので，
+第五成分 $h_v$ を $V_0$ で消去してから上三成分に $x^{\mathsf t}$ を掛けると，
+$\operatorname{coker}K_S=S$ における表示は
+\[
+ (W+cU)(h_w-c h_u)-\frac{W^2-U^2}{V_0}h_v
+ =\frac{W+cU}{V_0}\det(x,h,y)
+\]
+となる．この表示は $\operatorname{coker}K_S\to\operatorname{coker}F_S$ の
+単射により一意である．接続像は $a=1$ の像の定数倍なので，
+$(W+U)/V_0$ と $(W-U)/V_0$ はともに定数である．
+三係数の一次結合が $1$ であることから $U,V_0,W$ 自体が定数となる．
+これは $\dim R_S=3$ に反する．
+\end{proof}
+
+\begin{corollary}[残る二型一族の接合階数の有限化]
+\label{cor:linear-residual-commutator-ranks}
+前定理の仮定の下で $r=\operatorname{rank}[A,B]$ とすると，
+$(r,\beta,\gamma)$ は分裂商では
+\[
+ (2,4,0),\qquad(2,5,1),\qquad(3,5,0)
+\]
+のいずれか，非分裂商では $(2,4,0)$ に限られる．
+\end{corollary}
+\begin{proof}
+命題~\ref{prop:linear-kernel-top-three-normal} の上界と
+定理~\ref{thm:linear-residual-no-rank-one-commutator} の下界を
+$\beta=2+r+\gamma$ に代入する．
+\end{proof}
+
+\begin{theorem}[線型核の残余に共通する接合条件]
+\label{thm:linear-residual-unique-ranks}
+定理~\ref{thm:linear-residual-no-rank-one-commutator} の仮定の下で，
+分裂商・非分裂商ともに
+\[
+ (r,\beta,\gamma)=(2,4,0)
+\]
+である．特に $\dim\ker K_N=3$ であり，$\delta_C$ は零写像である．
+\end{theorem}
+\begin{proof}
+前系より分裂商の $\beta=5$ だけを除けばよい．
+$V=\kk^5$，$E=\im(\operatorname{coker}K_N\to\operatorname{coker}\Phi)$
+と置く．命題~\ref{prop:linear-kernel-top-three-normal} で
+$16-e=14=7\dim E$ だから，上三行の変形だけで
+$\Hom(\ker\Phi,E)$ 全体が得られる．従って特に上左の $K$ の変形から
+\begin{equation}\label{eq:linear-split-top-surjection}
+ \{\dot K\}\longrightarrow\Hom(\ker K_N,E)
+\end{equation}
+が全射である．実際，$\ker K_N$ への制限は全射で，その上では
+$\dot C$ の項が消える．
+
+$N_u=A,N_v=B$ とし，$N_w+\sigma A+\tau B$ を単位行列にする．
+これは行列式の非消滅より可能で，$\sigma,\tau\ne\pm1$ に取れる．
+$H=[A,B]$，$X=\ker A$，$Z=\ker B$ と書く．
+交代行列の座標変換により $\ker K_N=\ker H$，$\operatorname{coker}K_N=V/\im H$
+と同定し，自然な射影を $\rho:V\to E$ とする．
+式~\eqref{eq:linear-split-top-surjection} の像は
+\[
+ \rho P(A,B)|_{\ker H},\qquad P\text{ は長さ三以下の語}
+\]
+で張られる．実際，$(A,B,I)$ の座標で右核には $t\mapsto(At,Bt,t)$ を使い，
+変形の三係数は任意で，余核には
+$(x_1,x_2,x_3)\mapsto Ax_1+Bx_2+x_3\bmod\im H$ を使う．
+従って $X\cap Z\ne0$ ならその直線への制限の像が高々一次元となり，
+$\dim E=2$ に反する．$\beta=5$ より $V=X\oplus Z$ である．特に
+\[
+ \im H=\im AB+\im BA
+\]
+が成り立つ．実際 $AB$ は $Z$ を，$BA$ は $X$ を殺す．
+
+分裂商の二つの二次式 $w^2-v^2,w^2-u^2$ の接続像は $E$ で消えるので，
+\begin{equation}\label{eq:split-two-polynomials}
+ \rho L_\tau(B) X=0,\qquad \rho L_\sigma(A) Z=0,
+ \qquad L_c(t)=(1-ct)^2-t^2 .
+\end{equation}
+ここで $\rho L_\tau(B)X=0$ は $X$ 上での恒等的消滅を表す．
+実際，余核射影を元の座標で取ると，$X$ 上の第一列は
+$(I-\sigma A-\tau B)^2-B^2$ で評価され，$A$ を含む項は $X$ 上で零か
+$\im H$ に入る．第二列も同様である．
+定数項が一なので $\rho(\im A+\im B)=E$ である．この和は
+$\im H$ を含み，$\dim(\ker\rho/\im H)=\gamma$ だから
+$\operatorname{codim}(\im A+\im B)\le\gamma$ となる．
+$\rank A+\rank B=5$ より $\dim(\im A\cap\im B)\le\gamma$ である．
+
+$X_0=X\cap\ker AB$，$Z_0=Z\cap\ker BA$ とすると
+\[
+ \dim X_0+\dim Z_0
+ =5-\rank AB-\rank BA\ge5-r-\gamma=2 .
+\]
+$X_0$ 上では $Bx\in X$ なので，式~\eqref{eq:split-two-polynomials} を
+$x,Bx$ に適用できる．従って $\rho B^i|_{X_0}$，$0\le i\le3$ は
+$\rho B,\rho B^2$ の制限で張られる．実際，定数項は一，最高次係数は非零である．
+$A$ を含む長さ三以下の語は，$Ax=ABx=0$ と $\im AB\subset\ker\rho$
+から全て射影後に消える．全射性により
+$2\dim X_0\le2$ で，等号なら $\rho(\im B)=E$ である．
+$Z_0$ についても同様なので両側で等号となり，$\rho(\im A)=E$ も得る．
+しかし $\im BA\subset\im B\cap\ker\rho$，$\im AB\subset\im A\cap\ker\rho$
+より
+\[
+ 5=\rank A+\rank B\ge4+\rank AB+\rank BA\ge4+r\ge6
+\]
+となって矛盾する．
+\end{proof}
+
+\begin{corollary}[両係数の階数]\label{cor:linear-residual-end-ranks}
+前定理と同じ仮定で $N_w+\sigma N_u+\tau N_v$ を単位行列に正規化し，
+$A=N_u,B=N_v$，$p=\rank A,q=\rank B$ とする．分裂商では
+$(p,q)=(3,3)$ である．非分裂商では
+\[
+ \rank BA=1,\quad (p,q)\in\{(3,2),(4,2),(3,3)\},\quad
+ 1\le\rank AB\le2
+\]
+である．
+\end{corollary}
+\begin{proof}
+$H=[A,B]$，$\rho:V\to V/\im H$ とする．前定理より $\gamma=0$ だから
+$\rho$ が余核への射影であり，命題~\ref{prop:linear-kernel-extension-tangent-obstruction}
+における拡大変形は単に $\rho$ を用いて $\ker Q_N$ 上で評価できる．
+
+分裂商では $p+q=6$ である．二列の二元二次式の変形は，それぞれ
+$\ker A,\ker B$ の上で階数二を出さなければならない．実際，両列は独立に動き，
+各三次元のうち元の列の倍は消え，全体で必要な階数は四である．
+特に両係数は非可逆なので，交換を除いて $(4,2)$ を排除すればよい．
+この場合，$0\ne x\in\ker A$ を取る．第一列の変形値は
+$\rho x,\rho Bx,\rho B^2x$ で張られる．原座標の $w$ は $I-\sigma A-\tau B$
+であり，$ABx=Hx$ は射影で消える．式~\eqref{eq:split-two-polynomials}
+の定数項が一なので，$\rho Bx,\rho B^2x$ は独立である．従って
+$\im B\cap\im H=0$，$Bx\ne0$ である．$Z=\ker B$ の上で
+$H=-BA$ だから，$Z$ は $A$ 不変で $A_Z$ は可逆である．
+
+$Z$ 上では三係数が可換である．$K_Z$ の核と余核はともに $Z$，
+$Q_Z$ の核は第二成分の $Z$ で，接続は $L_\sigma(A_Z)$ である．
+その階数を $k$ とすると，$\gamma=0$ より像は $\im H$ に含まれ，$k\le2$ である．
+従って $F_Z=\Phi(M,N|_Z)$ の核は次元 $6-k$ で，$Z$ と
+$\ker L_\sigma(A_Z)$ の直和として表示できる．実際 $K_Z$ の二つの単位
+ブロックを使い，第二成分の持上げを $A_Z$ の多項式で選べる．
+上三行の変形をこの核に制限して $\operatorname{coker}K_Z$ に取ると，
+両直和因子上でそれぞれ $A_Z$ の多項式が作用する．
+Cayley--Hamilton によりこの評価の階数は高々 $3+(3-k)$ である．
+残る $1+k$ 次元からの行先は三次元なので，全体でも
+\[
+ \rank(\Psi_M|_{\text{上三行}})\le 6-k+3(1+k)\le13.
+\]
+これは必要な十四に反する．
+
+非分裂商では，$Q$ の定数変換により右上を $w+\sigma u+\tau v$ とし，
+新しい座標で式~\eqref{eq:cross-conic-canonical-extension} を用いる．
+$\ker Q_N$ は $(x,-Ax)$，$x\in X=\ker BA$ であるから $\rank BA=1$ である．
+六つの拡大変形の評価は，符号を除いて
+\[
+ \rho I,\quad \rho B,\quad \rho B^2,\quad \rho A,\quad \rho A^2,\quad \rho A^3
+ \qquad\text{の }X\text{ への制限}
+\]
+である．その階数は五で，唯一の関係を与える拡大類の定数項は節点値であり
+非零である．従って後ろ五つは独立である．このため $q\ge2$ であり，
+$p\ge3$ でもある．実際 $AX=\im A\cap\ker B$ は次元 $p-1$ で，
+$p\le2$ なら後ろ三写像は高々一次元を経て次元二以下の $\rho(\im A)$ に入る．
+$\rank BA=1$ から $p+q\le6$ であり，これで両係数の候補を得る．
+
+$\rank H=2$ より $\rank AB$ は一から三である．三なら $p=q=3$ で，
+$AB=H+BA$ の階数の等号により $\ker AB\subset\ker BA$ となる．
+従って $A$ は二次元の $\ker B$ を保つ．$AX\subset\ker B$ だから
+Cayley--Hamilton により後ろ三写像が従属してしまう．
+\end{proof}

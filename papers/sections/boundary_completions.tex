@@ -4241,3 +4241,194 @@ $K$ の非零点での階数は二なので，この核の次元は三以下で�
 先頭行変形の階数五に反する．従って $\lambda BA\ne0$ である．
 $q=4$ は同時転置して block の順を反転し，$u,v$ を交換すれば従う．
 \end{proof}
+
+\subsection{階数一の交換子と四成分二次核}
+
+\begin{lemma}\label{lem:schur-rank-one-commutator}
+有限次元複素空間 $V$ 上の $A,B$ の共通中心化代数がスカラーだけで，
+$[A,B]=y\eta$ が階数一とする．$y$ を列，$\eta$ を行とする．
+$Y=\kk\langle A,B\rangle y$，$W=V/Y$ と置くと，$Y,W$ はともに
+非零の可換対で，その同時固有値の集合は互いに素である．
+$Y$ は $y$ を巡回ベクトルとし，$W^*$ は $\eta$ を巡回ベクトルとする．
+\end{lemma}
+\begin{proof}
+補題~\ref{lem:rank-one-commutator-triangularization} により同時上三角表示を取る．
+$y\eta$ は狭義上三角なので $y$ の非零成分は $\eta$ の非零成分より前にある．
+ゆえに $Y$ は $H=\bigcap_P\ker(\eta P)$（$P$ は任意の語）に含まれ，
+$H,W$ で交換子は消える．両者に共通の同時固有値があれば，
+$W$ から対応する一次元商を経て $H$ への非零の準同型があり，
+$V$ の非スカラー自己準同型を与える．ここでは可換対の同時一般固有空間分解を用いた．
+特に $H/Y$ は両者の共通の部分商となるから零である．これで $\eta$ の双対巡回性も従う．
+\end{proof}
+
+\begin{theorem}\label{thm:quadratic-four-no-rank-one-commutator}
+命題~\ref{prop:quadratic-four-regular-compression} の仮定の下では $h\ge2$ である．
+従って同時転置と両端の交換を除く $(p,q,h)$ の候補は
+\[
+ (4,2,2),\ (3,3,2),\ (4,1,2),\ (3,2,2),\ (3,2,3)
+\]
+である．
+\end{theorem}
+\begin{proof}
+$h=1$ と仮定し，前補題の記号を用いる．$N$ の第三係数は $I$ だから
+Schur 性は共通中心化代数についての仮定を与える．
+$P$ の記法を簡略化して
+\[
+ L(X)=aX^2+bX+c_0,\qquad D(X)=d_0X^2+eX+f,\qquad G=be+g
+\]
+と置く．さらに
+\[
+ \Lambda=\{\lambda:\lambda A=0,\ \lambda L(B)=r\eta\},\qquad
+ S=\{s:Bs=0,\ D(A)s=\theta y\}
+\]
+とする．ここで $r=r(\lambda)$，$\theta=\theta(s)$ は一意に決まるスカラーである．
+$U(\lambda)=\lambda y$，$V'(s)=\eta s$，$J(\lambda,s)=\lambda s$ と置く．
+左右の一次形式の積を双線形形式と見て
+\begin{equation}\label{eq:four-one-corner}
+ c_0J=rV',\qquad fJ=U\theta,\qquad F=GJ-ad_0UV'-r\theta .
+\end{equation}
+最初の二式は $L(B),D(A)$ を両側から挟めばよい．
+最後の $F$ は，中央の方程式 $\eta t=-\theta(s)$ を使って
+先頭の式に $\lambda$ を掛けたものである．実際 $\lambda BA s=-U(\lambda)V'(s)$
+であり，$F$ は $L(B)\ker\eta+\im A$ を法とした残りの式である．
+
+$\ell=\dim\Lambda$，$m=\dim S$，$j=\rank F$ と置く．
+$P$ の右核の末尾への射影は $F$ の右核 $S_0$ であり，
+左核の先頭への射影は左核 $\Lambda_0$ である．右核で $s=0$ とすると
+$t\in\ker\eta$ かつ $L(B)t\in\im A$ であり，
+後者が課す条件数は $5-p-\ell$ である．$x$ の自由度 $5-p$ を加えると
+\[
+ 7=\dim\ker P=4+\ell+m-j .
+\]
+角の変化 $\delta g=1$ の接合微分は前命題により非零なので，
+$J|_{\Lambda_0\times S_0}\ne0$ である．よって $j\le1$ であり，
+$j=1$ では $\ell=m=2$，$j=0$ では同時転置と両端の交換により
+$\ell=1,m=2$ とできる．実際，転置後に中央の符号を吸収し，
+命題の形に取り直しても両端の射影の次元は交換されるだけである．
+
+以下で用いる恒等式は
+\begin{equation}\label{eq:four-one-line}
+ r A_W+a U B_W+(a\lambda By+bU)I_W=0 .
+\end{equation}
+添字は制限または商への誘導を表す．
+$\lambda L(B)A=r\eta A$ に $[A,B]=y\eta$ を代入すると，
+左から $\eta$ を掛けた式~\eqref{eq:four-one-line} を得る．
+$A_W,B_W$ が可換で $\eta$ が双対巡回なので，式自体が成り立つ．
+同様に $D(A)s=\theta y$ に $B$ を掛けると
+\[
+ \theta B_Y+d_0 V' A_Y+(d_0\eta As+eV')I_Y=0
+\]
+となる．
+
+\paragraph{角の階数一の場合．}
+$c_0\ne0$ なら $c_0J=rV'$ より $\Lambda_0$ 上で $r$ は非零である．
+この直線上で $F=0$ を用いると $\theta$ は $V'$ に比例する．
+すると $F$ は右で $V'$ を経由し，$S_0=\ker V'$ となり矛盾する．
+双対的に $f\ne0$ も不可能なので $c_0=f=0$ である．
+$F$ が $J$ の定数倍だけになることはないから，次の二場合で尽くされる．
+
+$ad_0UV'\ne0$ なら $r=\theta=0$ である．式~\eqref{eq:four-one-line}
+とその双対により $B_W,A_Y$ はスカラーであり，$V',U$ がそれぞれ非零だから
+$B_W=A_Y=0$ となる．従って $\im B\subset Y\subset\ker A$ であり，
+$p+q\ge5$ より全て等号である．$\lambda L(B)=0$ から
+$\lambda|_Y$ は $aB_Y+bI$ を殺す．$B_Y$ は巡回なのでこの制限の像は
+高々一次元である．同様に $D(A)s=0$ と $\ker A=Y$ より，
+$S$ の $W$ への像は $\ker(d_0 A_W+eI)$ に入り高々一次元である．
+$\ell=m=2$ だから，$Y$ を殺す非零の $\lambda$ と $S\cap Y$ の非零元がある．
+これで $A_W,B_Y$ がともに特異となり，原点が共通の同時固有値となる．
+
+$r\theta\ne0$ なら $U=V'=0$ である．今度は $A_W,B_Y$ がスカラーとなるから，
+$Y$ は $A_Y$ だけで巡回，$W^*$ は $B_W$ の双対だけで巡回する．
+$U=0$ と $\lambda A=0$ より $\lambda|_Y=0$，また $V'=0$ と $Bs=0$ より
+$S\subset Y$ である．すると $J=0$ となり矛盾する．
+
+\paragraph{角が零の場合の二つの端．}
+$\ell=1,m=2$ とし，$0\ne\lambda\in\Lambda$ を固定する．
+$\lambda B$ は $\lambda$ に比例しない．実際，前命題の先頭行の変形の議論で
+必要なのは左核の先頭成分の像が $\kk\lambda$ ということだけである．
+従って $W$ 上で $A_W,L(B_W)$ に同時零点はない．
+もしあれば $W$ 上のその点の同時左固有ベクトルが $\Lambda$ に入り，
+$B$ の左固有ベクトルでこの直線が張られてしまう．
+また $(r,aU)\ne(0,0)$ である．実際 $r=0$ なら $\lambda L(B)=0$ より
+$a\ne0$ であり，さらに $U=0$ なら $\lambda BA=0$ より $\lambda B\in\Lambda$
+となる．
+
+$Z=S\cap\ker\lambda$ は直線である．$Z$ 上で $V'=\theta=0$ を示す．
+$r\ne0$ なら式~\eqref{eq:four-one-corner} の第一式と $F=0$ による．
+$r=0$ なら $U\ne0$ より第二式から $\theta|_Z=0$，
+$d_0\ne0$ なら $F=0$ から $V'|_Z=0$ である．
+$d_0=0$ なら $D$ は $Z$ を殺す非零の一次以下の多項式なので
+$Z$ は $A$ 固有直線となり，$BZ=0$ から $[A,B]Z=0$ を得る．
+これでいずれの場合も $BAZ=0$ である．また $D(A)Z=0$ より
+$AZ\subset S$，$\lambda A=0$ より $AZ\subset Z$ となる．
+従って前補題により $Z\subset Y$ である．
+
+$\pi:V\to W$ とし，$W_0=\pi S$ と置く．その次元は一以下であり，
+$B_W W_0=D(A_W)W_0=0$ である．$r\ne0$ の場合には
+式~\eqref{eq:four-one-line} から $W_0$ は $A_W$ 不変である．
+$r=0$ なら $B_W$ はスカラーなので，$W_0\ne0$ のときは $B_W=0$ である．
+$A|_Z$ の固有値 $\alpha$ は $D$ の根であり，$(\alpha,0)$ は $Y$ の台にある．
+台の分離より $A_W-\alpha I$ は可逆であるから，$D(X)$ を $X-\alpha$ で割った
+一次以下の多項式が $W_0$ を殺す．この場合も $W_0$ は $A_W$ 不変である．
+
+\paragraph{行の延長．}
+$Y$ 上で行 $\lambda_Y$ が $A_Y,L(B_Y)$ を殺し，これと $r$ が
+式~\eqref{eq:four-one-line} を満たすとする．式中の $U,\lambda By$ は
+$\lambda_Y$ の値だけから定まる．このとき
+$\lambda A=0,\lambda L(B)=r\eta$ となる延長が一意に存在する．
+実際，任意の延長 $\lambda'$ に対し $P_1=\lambda' A$，
+$P_2=\lambda' L(B)-r\eta$ を $W$ 上の行と見ると，
+\[
+ P_1L(B_W)-P_2 A_W
+ =\lambda'[A,L(B)]+r\eta A=0
+\]
+である．$A_W,L(B_W)$ は可換で同時零点がなく，一次結合に可逆なものがある．
+従って $(P_1,P_2)=(\rho A_W,\rho L(B_W))$ を満たす行 $\rho$ が一意に存在し，
+$\lambda'-\rho\pi$ が求める延長である．この計算は同時不変な $W_0$ に制限しても，
+双対数環上の変形でも有効である．
+
+\paragraph{$\dim W\ge2$ なら第二方向の変形．}
+$W_0$ を殺す跡一の作用素 $E$ を $W$ 上に取る．変数 $\tau$ を用いて
+\[
+ (A_W,B_W)\longmapsto(A_W+\tau a U E,\ B_W-\tau r E)
+\]
+と変形する．式~\eqref{eq:four-one-line} を保ち，その式から
+二行列の一方は他方の一次式なので可換性も保つ．
+$Y$ 上の作用と $\pi^{-1}W_0$ 上の作用および $[A,B]=y\eta$ を固定して
+この変形を持ち上げられる．実際，分裂 $V=Y\oplus W$ を選ぶと，
+右上二ブロックの補正 $X_1,X_2:W/W_0\to Y$ に対する交換子の写像は
+\[
+ (X_1,X_2)\longmapsto
+ A_Y X_2-X_2 A_{W/W_0}+X_1 B_{W/W_0}-B_Y X_1.
+\]
+双対核は $Y\to W/W_0$ の同時準同型で，台の分離から零である．
+よって元の点で全射であり，同じ極大小行列式を逆にして変形中も補正できる．
+補正前の誤差は $W_0$ 上で零だから，これで十分である．
+
+前段の延長で $\lambda_Y,r$ を固定すると $\lambda$ は $\pi^{-1}W_0$ 上で変化しない．
+従って $S$ の二次元分は残り，その上で $F=0$ が保たれる．
+実際，$Bs$，$D(A)s$，$\lambda s$，$\eta s$ が全て保存される．
+$\dim\Lambda=1$ は開な上界と延長の存在により保たれるので，
+核の次元公式により $\rank P\le8$ が保たれる．元の点では等号なので，
+開近傍で接合階数は十八である．しかし $(r,aU)\ne(0,0)$ より
+$A,B$ の少なくとも一方の跡が一次で動く．第三係数を固定した基底変換は
+同時共役だから，この変形は第二方向の剛性に反する．
+
+\paragraph{$\dim W=1$ なら第一方向の変形．}
+$A_W=0$ なら $\eta$ は $B$ の左固有行で $\Lambda$ に入ってしまう．
+従って $A_W\ne0$ であり，式~\eqref{eq:four-one-line} は任意の
+$\lambda_Y$ に対して $r$ を一意に決める．行の延長により
+$A_Y,L(B_Y)$ を殺す行の空間は一次元となる．この直線は $B_Y$ の作用で
+保たれるので，$\lambda_Y B_Y=\beta'\lambda_Y$ と書けて $L(\beta')=0$ である．
+$L$ を $\beta'$ で消える二次以下の多項式の二次元空間の中で動かし，
+$\lambda_Y$ を固定して $r,\lambda$ を延長する．
+$Z\subset Y$ なので $\lambda$ は $Z$ を殺し続け，$V',\theta$ もそこで消える．
+従って $S$ 上の $F=0$ は $S/Z$ の一本の式であり，
+$\lambda|_S\ne0$ より $g$ の調整で保てる．前段と同様に接合階数は保たれる．
+ところが先頭行だけの基底変換の微分は $cz\bmod u$ をスカラー倍にしか動かせない．
+実際，中央の $K$ から来る行の寄与は $Kz=0$ により消える．
+$L$ に元の多項式と独立な変化を選べるので，第一方向の剛性に反する．
+
+以上で $h=1$ は全て排除された．数値の一覧では前命題の不等式に加えて
+$h\le2\min(p,q)$ を用いた．
+\end{proof}

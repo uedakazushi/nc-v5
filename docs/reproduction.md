@@ -1,6 +1,19 @@
 # 再現手順と現在の検証範囲
 
-2026-12-12 / v0.611。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-12 / v0.612。[研究方針](../00_research_plan.md) が再開の入口。
+
+## 一方だけが特異な場合の交換子階数（v0.612）
+
+リポジトリ直下で Python 3 と SymPy を用いて次の二つを実行した。assert を有効にする。
+
+```bash
+python scripts/check_rank_one_reductions.py
+python scripts/check_singular_pair.py
+```
+
+- 前者は `thm:linear-residual-no-rank-one-commutator` の二つの次元上界列 (8,11,12,8) と (10,13,14,13)、唯一の等号候補 (e,s,t,p,q,z)=(2,3,2,1,2,1)、分裂商の二点での接続恒等式を検算する。角の次元と四成分側の五つの階数の組も列挙する。後者は前版の非可換消去式などの再検算。
+- `papers/sections/boundary_completions.tex` の `lem:schur-rank-one-commutator` と `thm:quadratic-four-no-rank-one-commutator`、`papers/sections/cross_quotient_completions.tex` の上三行の変形から `thm:linear-residual-unique-ranks` までの論証を別途点検した。三角化は主稿の `lem:rank-one-commutator-triangularization` に証明がある。係数階数の系も含め、これらの排除は原稿の線形代数による。上記の有限検算だけで全ての候補の不存在や AS 性を判定するものではない。
+- `latexmk papers/nc-v5.tex` で主稿700頁と SyncTeX を生成した。未解決の参照・引用と欠字はない。既存箇所の Overfull 16件と hyperref の PDF 文字列警告が残る。全旧計算の再実行、形式証明器、VS Code UI、人による確認、新規性の最終確認は未了。
 
 ## 両行列式零の分類と構造定理（v0.611）
 
