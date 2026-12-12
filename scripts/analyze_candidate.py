@@ -107,6 +107,9 @@ def analyze_first_net(matrix):
                   right_kernel=[str(x) for x in u], left_kernel=[str(x) for x in v])
     if tuple(degrees) not in ((1, 2), (2, 1), (1, 3), (3, 1), (2, 2)):
         result["AS_necessary_exclusions"].append("The primitive kernel degrees are excluded by the Schur-net theorem")
+    elif 1 in degrees:
+        result["AS_necessary_exclusions"].append(
+            "A linear primitive kernel excludes a rigid Schur completion (thm:linear-kernel-complete-exclusion)")
     return result
 
 
@@ -219,7 +222,7 @@ def self_check():
     assert report_drop["primitive_kernel_degrees"] == [1, 2]
     assert report_drop["rank_drop_divisor_degree"] == 1
     assert report_drop["schur_rank"] == 49
-    assert not report_drop["AS_necessary_exclusions"]
+    assert "linear primitive kernel" in report_drop["AS_necessary_exclusions"][0]
     repeated = s.diag(z0, z0, z1, z2, z0+z1+z2)
     assert analyze_first_net(repeated)["stratum"] == "nonzero_determinant_acyclic_pure_sheaf"
     reports["rank_drop_net"] = report_drop

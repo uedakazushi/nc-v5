@@ -18393,3 +18393,432 @@ $AB=H+BA$ の階数の等号により $\ker AB\subset\ker BA$ となる．
 従って $A$ は二次元の $\ker B$ を保つ．$AX\subset\ker B$ だから
 Cayley--Hamilton により後ろ三写像が従属してしまう．
 \end{proof}
+
+\subsection{非分裂な交差二直線商の最後の一型と一族}
+
+\begin{theorem}[非分裂商の残余の排除]
+\label{thm:linear-nonsplit-final}
+系~\ref{cor:linear-kernel-residual-two-and-one} の第二，第三の場合には，
+行列式が非零の Schur な第二 net で，接合階数十八かつ両方向の
+相対剛性を満たすものは存在しない．
+\end{theorem}
+\begin{proof}
+前系の正規化を用い，$V=\kk^5$ とする．この証明では
+\[
+ \begin{gathered}
+ I=\im A,\qquad J=\im B,\qquad K=\ker A,\qquad Z=\ker B,\qquad X=\ker BA,\\
+ T=\im AB,\qquad U=\im BA,\qquad H=[A,B],\qquad
+ R=\im H,\qquad \rho:V\longrightarrow V/R
+ \end{gathered}
+\]
+と書き，交代ブロックは $\mathcal K$ と記す．
+$\dim X=4$，$\dim U=1$，$\dim R=2$ である．
+式~\eqref{eq:cross-conic-canonical-extension} で商の右上を単位行列にした後，
+$(x,-Ax)$，$x\in X$ での接続写像の消滅は
+\begin{equation}\label{eq:linear-nonsplit-final-polynomial}
+ \rho\bigl(P(A)+dB+eB^2\bigr)|_X=0,\qquad
+ P(z)=1+c_1z+c_2z^2+c_3z^3
+\end{equation}
+となる．実際，節点値を一にして $P(z)=-g(z,1)$，
+$1+dz+ez^2=f(z,1)$ を新しい座標で取ればよい．
+式~\eqref{eq:cross-conic-pair-action} より正規化の $\tau$ を一般に取って
+$e\ne0$ にできる．前系の証明より
+\begin{equation}\label{eq:linear-nonsplit-five-independent}
+ \rho A,\quad \rho A^2,\quad \rho A^3,\quad \rho B,\quad \rho B^2
+ \qquad\text{は } X \text{ 上で独立である．}
+\end{equation}
+
+以下，第二方向の相対剛性は次の形で使う．
+$M$ と単位係数を固定し，$\rank BA=1$，$\rank H=2$ と
+式~\eqref{eq:linear-nonsplit-final-polynomial} を保つ一次変形は
+全て同時共役から来る．実際，$\mathcal K_N,Q_N$ は階数一定で，
+それらの可逆な小行列を消去して残る接続写像も零のままだから，
+双対数環上で接合階数十八が保たれる．従って変形は $\ker\Psi_N$ に属し，
+単位係数を固定する基底変換は同時共役である．その像は Schur 性より
+二十四次元である．
+
+\paragraph{不変な核の排除．}
+$Z\subset X$，すなわち $AZ\subset Z$ と仮定する．
+$AX=I\cap Z$ は $A$ 不変で次元 $p-1$ なので，$p=3$ なら
+Cayley--Hamilton により式~\eqref{eq:linear-nonsplit-five-independent}
+の最初の三写像が従属する．
+$p=4$ なら $q=2$ で $\dim Z=3$ である．
+$Z$ 上で $B$ は零となり，$\mathcal K_Z$ の核と余核はともに $Z$，
+$Q_Z$ の核は $(x,-A_Zx)$，$x\in Z$ で，接続写像は $P(A_Z)$ になる．
+その階数を $k$ とすると，式~\eqref{eq:linear-nonsplit-final-polynomial}
+より像は $R$ に含まれ $k\le2$ である．
+系~\ref{cor:linear-residual-end-ranks} の分裂商の議論と同様，
+$\mathcal K_Z$ の単位ブロックの消去で
+$\ker\Phi(M,N|_Z)$ を $Z\oplus\ker P(A_Z)$ と表示でき，
+持上げは $A_Z$ の多項式で選べる．
+上三行の変形値をこの部分に制限して $\operatorname{coker}\mathcal K_Z$ に取ると，
+各直和因子上で $A_Z$ の多項式の作用となる．従って階数は高々 $3+(3-k)$ で，
+残る $1+k$ 次元を加えても全体で $6-k+3(1+k)\le13$ となる．
+これは命題~\ref{prop:linear-kernel-top-three-normal} の要求する十五に反する．
+従って $Z\not\subset X$ である．
+
+\paragraph{積の階数二の排除．}
+$\rank AB=2$ とする．$\rank H=2$ より
+$U\subset T$ または $\ker AB\subset X$ である．
+実際，後者が偽なら $H(\ker AB)=U$ なので $R$ は $U$ も $T$ も含む．
+後者なら $Z\subset X$ となるので，$U\subset T$，従って $R=T\subset I$ である．
+$p=3$ なら最初の三写像は二次元の $AX$ を経て一次元の $\rho I$ に入る．
+$p=4$ なら $q=2$ で，$BI=U\subset I$ より $BU\subset U$ だから，
+$B$ は一次元の $J/U$ にスカラーで作用する．$\rho U=0$ より
+最後の二写像が従属する．いずれも式~\eqref{eq:linear-nonsplit-five-independent}
+に反する．
+
+\paragraph{$\rank AB=1$，$(p,q)=(3,2)$ の場合．}
+ここからは $R=T\oplus U$ である．
+$AT\subset T$ なら $\rho|_I$ は二次元の $A$ 加群 $I/T$ を経るので，
+Cayley--Hamilton により最初の三写像が従属する．
+一方，式~\eqref{eq:linear-nonsplit-final-polynomial} を $K$ 上で用いると
+$K\subset J+T$ となる．$\dim(K\cap J)=q-\rank AB=1$ より
+$\dim(K+J)=3$ だから $K+J=J+T$ である．
+従って $AT\subset A(K+J)=T$ となり矛盾する．
+
+\paragraph{$\rank AB=1$，$(p,q)=(3,3)$ の場合．}
+この場合と次の場合には $p+q=6$ なので，
+$\dim(I\cap Z)=p-1=\dim Z$，$\dim(J\cap K)=q-1=\dim K$
+より $Z\subset I$，$K\subset J$ である．また $\im H=T\oplus U$ であり，
+$AX=Z$ である．
+
+既に $Z\not\subset X$ を示したので $\dim(X\cap Z)=1$ である．
+圧縮接合の定数項が一なので $X\subset I+J$ であり，
+$Z\subset I$ と $Z\not\subset X$ により $I+J=V$ となる．
+さらに $U\subset I$ なら $\dim\rho I=1$ であり，先の三写像は
+二次元の $AX$ を経てここに入るので従属する．従って $U\not\subset I$ である．
+また $T\subset J$ なら $AT\subset AJ=T$ なので，
+$A$ は二次元商 $I/T$ に作用する．$\rho|_I$ もこの商を経るから，
+再び Cayley--Hamilton により先の三写像が従属する．
+従って $T\not\subset J$ である．
+$K\cap Z$ では圧縮接合の定数項だけが残るので，
+$K\cap Z\subset I\cap\im H=T$ である．$K\subset J$ より $K\cap Z=0$ を得る．
+
+ここで $I,J$ を三次元部分空間，$K,Z$ をそれぞれ $J,I$ の超平面として動かし，
+二つの同型 $V/K\xrightarrow{\sim}I$，$V/Z\xrightarrow{\sim}J$ も動かす．
+これらは $(A,B)$ から一意に復元でき，固定階数のもとで核と像を取る操作は
+正則なので，この族は滑らかで次元は
+\[
+ 2\cdot 6+2\cdot 2+2\cdot 9=34
+\]
+である．両積の階数一は保たれ，$\rank H=2$，
+$\dim(X\cap Z)=1$，$K\cap Z=0$，$U\not\subset I$，
+$T\not\subset J$ は開条件である．
+この族上の写像
+\[
+ \rho\bigl(P(A)+dB+eB^2\bigr)|_X
+\]
+は $K$ 上で $\rho J$ に，$X\cap Z$ 上で $\rho I$ に入る．
+ここで $J\cap\im H=U$，$I\cap\im H=T$ だから，両行先は
+いずれも次元二である．局所的に $K$ の二本と $X\cap Z$ の一本を
+$X$ の基底に延長する．
+よって圧縮接合の消滅は局所的に高々
+$2\cdot 2+1\cdot 2+1\cdot 3=9$ 本の方程式で課せる．
+これらの微分の共通核は次元 $34-9=25$ 以上であり，
+第二方向の接合微分の核に入る．実際，$K_N,Q_N$ の階数が一定なので，
+それぞれの単位 pivot を消去した残りの写像がこの圧縮接合である．
+単位係数を固定した基底変換の像は Schur 性により同時共役の
+二十四次元しかないので，第二方向の相対剛性に反する．
+
+\paragraph{$\rank AB=1$，$(p,q)=(4,2)$ の場合．}
+$T\subset J$ なら $J=T\oplus U$ となり $\rho B=0$ である．
+また $BU\subset U$ なら $B$ は一次元の $J/U$ にスカラーで作用するので，
+$\rho B^2$ は $\rho B$ の定数倍となる．従って $T\not\subset J$，
+$BU\not\subset U$ である．特に $BI=U$ より $U\not\subset I$ である．
+$0\ne u\in U$ を選び，$V=I\oplus\kk u$ に従って
+\[
+ Ai=Di,\quad Au=h,\qquad Bi=b(i)u,\quad Bu=m+\mu u
+ \qquad(i\in I)
+\]
+と書く．ここで $b\in I^*$ は非零，$m\in I$ も非零である．
+$J=\langle m,u\rangle$，$T=\langle Dm,h\rangle$，
+$I=DI+\kk h$ となる．$\widetilde P(z)=(P(z)-1)/z$ と置くと，
+$x=i+\ell u$ が $X$ に属する条件と，その上での圧縮接合は
+\begin{align*}
+ &b(Di+\ell h)=0,\\
+ &P(D)i+\ell\widetilde P(D)h
+       +m\bigl(e b(i)+(d+e\mu)\ell\bigr)\in T
+\end{align*}
+である．実際，第二式は $U$ 成分を捨てて $I$ で書いたものである．
+
+$Dm\ne0$ なら $h=kDm$ と書ける．$u-km\in K$ に第二式を適用し，
+$m\notin T$ を用いると
+\[
+ d+e\mu=k\bigl(1+e b(m)\bigr)
+\]
+を得る．そこで $y=i+k\ell m$ と置けば，残る条件は
+\[
+ (P(D)+e m b)\ker(bD)\subset T=\kk Dm
+\]
+だけである．$D,b,m$ を固定し，$k$ を動かして上の等式により
+$\mu$ を定める．$e\ne0$ なのでこれは可能である．
+両積の像 $T,U$ は保たれ，交換子の階数は高々二なので，
+元の点の近くで二のままである．
+一方 $\mu=\operatorname{tr}B$ であり，
+$Au=kA(Bu-\mu u)$ による $k$ は $U$ の生成元の選択によらない
+同時共役不変量である．従ってこの変形は第二方向の相対剛性に反する．
+
+$Dm=0$ なら $\ker D=\kk m$，$h\notin DI$ である．
+$\lambda$ を一の近くで動かし，$D,b,m$ を固定して
+\[
+ h'=\lambda h,\qquad d+e\mu'=\lambda(d+e\mu)
+\]
+とする．上の二式で $\ell$ を $\ell/\lambda$ に替えればよいので
+圧縮接合が保たれ，両積の像と交換子階数も保たれる．
+$\mu$ が動けば $\operatorname{tr}B$ が一次で変化する．
+動かない場合にも，この微分が同時共役から来ると仮定すると，
+$I,U$ が固定されるので，共通スカラーを引いて共役の生成元は
+$C\oplus0$，$C\in\End I$ と書ける．
+$D,m$ の固定と $h$ の変化から
+\[
+ CD=DC,\qquad Cm=0,\qquad Ch=h
+\]
+を得る．従って $C$ は $\kk[D]h$ 上で恒等であり，
+この部分空間は $\ker D=\kk m$ と交わらない．
+ゆえに $D$ はその上で可逆となり，$h\notin DI$ に反する．
+以上で両場合とも排除された．
+\end{proof}
+
+\subsection{分裂商の最後の型の排除}
+
+\begin{lemma}[可換な三次元以下の部分での上三行の評価]
+\label{lem:split-final-small-commuting}
+$M$ を分裂商の $\{3,3\}$ 型とし，
+$A,B$ および $I-\sigma A-\tau B$ を第二 net の三係数とする．
+共通不変部分空間の商 $T$ で $A,B$ の作用が可換であり，
+$t=\dim T\le3$ とする．$F_T=\Phi(M,N|_T)$，$K_T=\Phi(K,N|_T)$ と書く．
+上三行の変形を $\ker F_T$ 上で評価し，$\operatorname{coker}K_T=T$ に
+射影して得られる写像の空間は高々 $2t$ 次元である．
+\end{lemma}
+\begin{proof}
+$T$ 上で二作用が生成する可換な単位的代数 $D_T$ の次元は $t$ 以下である．
+実際，$t\le2$ では非 scalar な二次行列の中心化代数は二次元である．
+$t=3$ で一方の作用に二つ以上の固有値があれば一次分解に帰着し，
+最小多項式が三次なら巡回行列の中心化代数を使える．
+残る場合は各固有値を引くとともに二乗零，階数一以下となる．
+二作用の積の像は両方の像の共通部分に含まれ，
+像が同じ直線なら各作用がその直線を殺すので，いずれにしても積は零である．
+
+$M$ は全点で階数三以上であり，原始右核の列
+$(u,v,w,0,0)^{\mathsf t}$ はどの点でも消えない．
+$D_T$ の各局所因子上でこの列を基底に入れ，残り四列から三つの
+単位 pivot を消去する．局所因子の基底を合わせると
+$\ker F_T$ は $T$ と $T$ の部分加群の直和に書ける．
+変形の各直和因子での評価は $D_T$ の一元の作用である．
+実際，消去と $\operatorname{coker}K_T=T$ への射影は全て $D_T$ 上で行える．
+従って階数は高々 $2\dim D_T$ であり，これは $2t$ 以下である．
+\end{proof}
+
+\begin{theorem}[分裂商の $\{3,3\}$ 型の全排除]
+\label{thm:split-three-three-excluded}
+分裂商の $\{3,3\}$ 型の第一 net は rigid Schur completion を持たない．
+\end{theorem}
+\begin{proof}
+そのような補完があると仮定する．
+系~\ref{cor:linear-kernel-partner-nonsingular} により第二行列式は非零である．
+$V=\mathbb C^5$ とし，$N_w+\sigma N_u+\tau N_v=I$ と正規化する．
+$A=N_u$，$B=N_v$ とし，以下の記号を用いる．
+\[
+ H=[A,B],\quad R=\im H,\quad X=\ker A,\quad Z=\ker B,\quad
+ W=\mathbb C\langle A,B\rangle R,\quad w_0=\dim W .
+\]
+定理~\ref{thm:linear-residual-unique-ranks} と
+系~\ref{cor:linear-residual-end-ranks} より
+\[
+ \rank A=\rank B=3,\qquad \dim R=2,\qquad \gamma=0.
+\]
+特に $\operatorname{coker}K_N=V/R$ は
+$\operatorname{coker}\Phi(M,N)$ に単射で入る．
+余核射影は行 $(A,B,I-\sigma A-\tau B)$ を作用させて $R$ で割る写像であり，
+同様の射影は不変部分空間への制限と商への移行に関して自然である．
+式~\eqref{eq:split-two-polynomials} により
+\begin{equation}\label{eq:split-final-gluing}
+ L_\tau(B)X\subset R,\qquad L_\sigma(A)Z\subset R,\qquad
+ L_c(t)=(1-ct)^2-t^2 .
+\end{equation}
+逆にも $X,Z,R$ がそれぞれ核と交換子像である限り，
+この二包含は $\gamma=0$ を与える．実際，$\ker Q_N=X\oplus Z$ での
+二列の接続像がちょうどこの二式の $V/R$ への射影である．
+従ってこれらの次元と包含を保つ変形は接合階数十八を保つ．
+第二方向の相対剛性により，その一次変形は正規化点 $I$ を固定すれば
+同時共役から来る．一方，第一方向の相対剛性により，
+命題~\ref{prop:linear-kernel-top-three-normal} の上三行の変形には階数十四が必要である．
+
+\paragraph{交換子像が生成する部分空間．}
+まず $w_0\ge4$ を示す．もし $w_0=2,3$ なら $T=V/W$ は次元三以下の可換対である．
+上三行の変形の値を $V/R$ から $T$ に射影したものは，
+$\ker F_V\to\ker F_T$ を通じて補題~\ref{lem:split-final-small-commuting}
+の評価から得られる．ここで $F_V=\Phi(M,N)$ とした．
+残りの値は $W/R$ に入るから，
+\[
+ 14\le2(5-w_0)+7(w_0-2)\le11
+\]
+となり矛盾する．
+
+次に $W\not\subset X+Z$ を示す．もし含まれれば，
+$\dim(X+Z)\le4$ より $W=X+Z$ は四次元である．
+補空間を取って
+\[
+ A=\begin{pmatrix}A_0&f\\0&\alpha\end{pmatrix},\qquad
+ B=\begin{pmatrix}B_0&g\\0&\beta_0\end{pmatrix}
+\]
+と書く．$W$ 上の係数を固定し，最後の二列を動かす．
+交換子の最後の列を $R$ に保つ条件は
+\[
+ (A_0-\alpha I)g-(B_0-\beta_0 I)f\equiv0\pmod R
+\]
+で，$W/R$ における二条件である．$f,g$ に関する線型部は零でない．
+実際，零なら $A_0R+B_0R\subset R$ となり，$W=R$ に反する．
+従って微分において $\dot\alpha,\dot\beta_0$ に残る条件は高々一つであり，
+両者が同時に零でない解が存在する．$X,Z$ は $W$ に含まれ，
+式~\eqref{eq:split-final-gluing} は保たれる．
+固定した核と像の包含に加え，もとの階数を与える小行列式は単元のままなので，
+双対数上でも必要な階数は一定である．しかし少なくとも一方の跡が変化し，
+第二方向の相対剛性に反する．
+
+\paragraph{両方の核を固定する変形．}
+$W\not\subset X+Z$ により，$X+Z$ を消し $W$ 上で零でない
+行 $\psi\in V^*$ を一つ選び，$Y=\ker\psi$ と置く．
+以後用いるのは $X+Z\subset Y$ と $W\not\subset Y$ だけである．
+特に $X\cap Z\ne0$ で $X+Z\subsetneq Y$ でもよい．
+次の空間を考える．
+\[
+ \mathcal D=\{(r,s)\in R\oplus R:As-Br\in R\},\qquad
+ d=\dim\mathcal D=6-\dim(R+AR+BR)\ge1.
+\]
+任意の $(r,s)\in\mathcal D$ に対し
+\[
+ A_\epsilon=A+\epsilon r\psi,\qquad B_\epsilon=B+\epsilon s\psi
+\]
+と変形する．交換子の一次変化は
+$(As-Br)\psi+r\psi B-s\psi A$ で，像は $R$ に含まれる．
+$X,Z$ は保たれ，$x\in X$ では $B_\epsilon x=Bx$，
+$B_\epsilon^2x-B^2x=\epsilon s\psi Bx\in R$ である．
+$Z$ 側でも同様であり，式~\eqref{eq:split-final-gluing} が保たれる．
+従ってある $T\in\End V$ により
+\begin{equation}\label{eq:split-final-inner}
+ [T,A]=r\psi,\qquad [T,B]=s\psi
+\end{equation}
+と書ける．$P=aA+bB$ とすれば，$\operatorname{tr}(P^{j+1})$ の
+一次変化が零であることから
+\begin{equation}\label{eq:split-final-traces}
+ \psi P^j(ar+bs)=0\qquad (a,b\in\mathbb C,\ j\ge0)
+\end{equation}
+を得る．
+
+一般の $(a,b)$ に対して $\psi P^jR=0$ が全ての $j$ で成り立つことはない．
+実際，もしそうなら多項式恒等式として全ての $(a,b)$ で成立する．
+長さについての帰納法で，$\psi$ は全ての語を $R$ に作用させた像を殺す．
+二文字の隣接交換の差には $H$ が現れ，その像が $R$ に入るので，
+それより左の短い語についての帰納法が使える．
+従って同じ文字数を持つ語は射影後に同じ値を与え，
+$P^j$ の係数からその値は零である．これは $W\not\subset Y$ に反する．
+
+\paragraph{$d\ge2$ の場合．}
+式~\eqref{eq:split-final-traces} と直前の議論により，
+$\mathcal D\to R$，$(r,s)\mapsto ar+bs$ は一般の $(a,b)$ でも階数一以下である．
+二つの射影の各像も高々一次元であり，$\mathcal D$ がその直和に入るので
+$d=2$ かつ $\mathcal D$ は両像の直和である．
+和の写像も階数一以下だから両像は同じ直線 $L=\mathbb C l$ となる．
+従って $\mathcal D=L\oplus L$，$AL+BL\subset R$ である．
+もし $AL+BL\not\subset L$ なら，一般の $P$ で $l,Pl$ が $R$ を張り，
+式~\eqref{eq:split-final-traces} より $\psi P^jR=0$ となるので矛盾する．
+
+よって $L$ は共通不変直線である．$V/L$ 上の交換子は階数一であり，
+補題~\ref{lem:rank-one-commutator-triangularization} により同時上三角化できる．
+従ってその交換子像が生成する部分空間 $W/L$ は真部分空間で，
+$w_0=4$ となる．さらに $W/L$ 上の交換子は零である．
+実際，上三角表示で階数一交換子を列と行の積に書けば，
+列の非零成分の添字は行のどの非零成分の添字よりも小さい．
+この列が生成する部分空間全体を行が殺す．
+
+$V/W$ は一次元で，$X,Z$ の像がともに非零ならその上で $A,B$ はともに零である．
+これは式~\eqref{eq:split-final-gluing} と $L_c(0)=1$ に反する．
+従って $\dim(X\cap W)+\dim(Z\cap W)\ge3$ である．
+$h=\rank H|_W$ とすると，$F_W=\Phi(M,N|_W)$ に対する接続像は
+$R/HW$ に含まれ，次元は高々 $2-h$ である．
+よって補題~\ref{lem:linear-kernel-incidence-block-ranks} の完全列から
+\[
+ \dim\ker F_W\ge (4-h)+3-(2-h)=5 .
+\]
+$\ker F_W$ での上三行の変形の値は $W/R$ に入る．
+これはまず $W/L$ 上の評価を取り，さらに $W/R$ に射影して得られる．
+$W/L$ は可換な三次元の対なので補題~\ref{lem:split-final-small-commuting}
+により評価の階数は高々六である．残る高々二列からの寄与を足しても
+$6+2\cdot3=12<14$ となり矛盾する．
+
+\paragraph{$d=1$ の場合．}
+$\mathcal D$ の生成元を $(r,s)$ とする．もし $r,s$ が独立なら
+式~\eqref{eq:split-final-traces} の $j=0,1$ から
+\[
+ R\subset Y,\qquad Ar,\ Bs,\ As+Br\in Y
+\]
+を得る．$As-Br\in R$ だから $R+AR+BR\subset Y$ であり，
+$d=1$ からこの和の次元は五なので矛盾する．
+
+従って $r,s$ は従属する．$A,B$ の可逆な線型組替えを $C,D$ とし，
+式~\eqref{eq:split-final-inner} を
+\[
+ [T,C]=0,\qquad [T,D]=l\psi,\qquad 0\ne l\in R
+\]
+と書く．このとき $Cl\in R$ である．実際，組替えにより
+$As-Br$ は組替えの行列式倍となる．
+式~\eqref{eq:split-final-traces} から，多項式恒等式として
+$\psi(aC+bD)^j l=0$ が全ての $a,b,j$ について成立する．
+もし $l,Cl$ が $R$ の基底なら，先の語の交換と同じ帰納法で
+$\psi$ は全ての語を $l$ に作用させた像を殺す．
+実際，長さ $j$ の語の隣接交換の差で $[C,D]$ の像を
+$l,Cl$ の一次結合に直すと，残る語の長さは高々 $j-2+1<j$ である．
+従って $W\subset Y$ となり矛盾する．
+
+最後に $Cl=c l$ とする．$R=\langle l,v\rangle$ と書くと，
+$R+CR+DR=V$ なので
+\[
+ l,\ v,\ Dl,\ Dv,\ Cv
+\]
+は基底である．$[T,[C,D]]=[C,l\psi]$ の像は $R$ に含まれるため
+$TR\subset R$ となる．$C$ と $T$ は可換で，$R$ の中で $C$ により
+$R$ に入る元は $l$ の倍に限られるので，$Tl$ は $l$ の倍である．
+$T$ から scalar を引いて $Tl=0$ とし，$Tv=\alpha l+\beta_1v$ と置く．
+$\psi l=\psi Dl=0$ であり，
+\[
+ TDl=0,\qquad TDv=\alpha Dl+\beta_1Dv+l\psi v,\qquad
+ TCv=\alpha c l+\beta_1 Cv .
+\]
+$\beta_1\ne0$ なら $S=\langle l,Dl\rangle=\ker T$ で，
+$\psi S=0$ と二つの交換子式から $S$ は共通不変である．
+$\beta_1=0$ なら $\alpha\ne0$ である．実際 $\alpha=0$ なら
+$\im T\subset\mathbb Cl$ で，$[T,D]=l\psi$ から $D\im T\subset\mathbb Cl$，
+従って $T=0$ となってしまう．
+よってこの場合は $S=\im T$ であり，やはり二つの交換子式から共通不変である．
+$V/S$ 上の交換子像は $R$ の射影で階数一だから，同時上三角化により
+その像が生成する部分空間は真部分空間となる．
+これは $R+CR+DR=V$ に反する．以上で全ての場合を排除した．
+\end{proof}
+
+\begin{theorem}[線型原始核の全排除]\label{thm:linear-kernel-complete-exclusion}
+接合階数十八で両方向に相対剛性を持つ Schur 対のいずれの net も，
+左右いずれにも線型原始核を持たない．特に標準 $V_5$ 型 AS 正則
+$\mathbb Z$-代数で，一方だけの行列式が恒等的に零なら，その側の
+原始核次数は $(2,2)$ で，左右とも成分空間は四次元である．
+\end{theorem}
+\begin{proof}
+対の交換と同時転置は接合をテンソル因子の交換と転置に移し，
+Schur 性と両方向の相対剛性を保つ．従って第一 net の右核だけを考えればよい．
+定理~\ref{thm:linear-kernel-first-net-classification} の全軌道に対して，
+系~\ref{cor:linear-kernel-as-candidate-list} と
+系~\ref{cor:linear-kernel-residual-two-and-one} の証明で用いた排除は，
+AS 条件のうち接合階数十八，Schur 性と両方向の相対剛性だけを用いている．
+特に特異な相手は系~\ref{cor:linear-kernel-partner-nonsingular} で除かれる．
+残る非分裂商の一型と一変数族には定理~\ref{thm:linear-nonsplit-final}，
+分裂商の一型には定理~\ref{thm:split-three-three-excluded} が適用できる．
+
+AS 対には命題~\ref{prop:quadratic-frobenius-two-bricks} と
+系~\ref{cor:two-sided-rigidity-gates} を適用する．
+系~\ref{cor:first-net-generic-rank-at-least-four} と
+系~\ref{cor:first-net-five-kernel-types} より残る核次数は $(2,2)$ で，
+補題~\ref{lem:primitive-quadratic-small-span} より各成分空間は四次元以上である．
+五次元の側があれば系~\ref{cor:quadratic-full-span-classical} より古典対となり，
+両方の行列式が恒等的に零となる．
+\end{proof}

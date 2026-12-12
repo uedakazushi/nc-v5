@@ -38,7 +38,7 @@ def check_rank_drop_block():
     assert data["schur_rank"] == 49
     assert data["primitive_kernel_degrees"] == [1, 2]
     assert data["rank_drop_divisor_degree"] == 1
-    assert data["AS_necessary_exclusions"] == []
+    assert "linear primitive kernel" in data["AS_necessary_exclusions"][0]
     e = s.eye(5)
     source = s.Matrix.hstack(-e[:, 3], e[:, 2], e[:, 0]-e[:, 1],
                              e[:, 1], e[:, 4])
@@ -81,7 +81,7 @@ def check_scalar_quotient_orbits():
         assert report["schur_rank"] == 49
         assert report["primitive_kernel_degrees"] == [1, 2]
         assert report["rank_drop_divisor_degree"] == 1
-        assert report["AS_necessary_exclusions"] == []
+        assert "linear primitive kernel" in report["AS_necessary_exclusions"][0]
         binary = list(s.Matrix(Z).T*block)
         assert s.gcd_list(binary) == (1 if name == "basepoint_free" else z0)
         if name == "common_root":

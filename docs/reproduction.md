@@ -1,6 +1,23 @@
 # 再現手順と現在の検証範囲
 
-2026-12-12 / v0.612。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-12 / v0.613。[研究方針](../00_research_plan.md) が再開の入口。
+
+## 線型原始核の全排除（v0.613）
+
+リポジトリ直下で固定依存の Python 3 を使い、assert を有効にして次を実行した。
+
+```bash
+python scripts/check_linear_final.py
+python scripts/check_linear_kernel_extensions.py
+python scripts/check_rank_one_reductions.py
+python scripts/check_first_net_stability.py
+python scripts/analyze_candidate.py --self-check
+latexmk papers/nc-v5.tex
+```
+
+- `papers/sections/cross_quotient_completions.tex` の `thm:linear-nonsplit-final`、`thm:split-three-three-excluded`、`thm:linear-kernel-complete-exclusion` が証明の正本。前提は接合階数18、両 Schur、両方向の相対剛性。最後の二型一族までの排除先は `cor:linear-kernel-residual-two-and-one` と v0.506 訂正後の被覆を参照。
+- 最初のスクリプトは分裂商と非分裂商の二重根・相異根（λ=3）の代表と転置について、Schur 階数、核次数、判定器の排除理由を検査する。非分裂商の二つの代入、分裂商の交換子と二次式の微分、次元評価も検算した。全パラメータと特殊化を覆う根拠は原稿の論証であり、代表例の判定は回帰テストである。判定器では第一 net の左右どちらかの原始核次数が1なら排除理由に加えた。
+- 上記の検算は全て成功。分裂商では二核が交わる場合、可換な部分商での評価の上界と同時共役の可能性を別途点検した。LuaLaTeX で主稿705頁を生成し、SyncTeX の圧縮ファイルを検査した。未解決の参照・引用と欠字はなく、既存の Overfull 16件と hyperref の PDF 文字列警告が残る。旧計算の全再実行、形式証明器、VS Code UI、人による確認、新規性の最終確認は未了。
 
 ## 一方だけが特異な場合の交換子階数（v0.612）
 
