@@ -133,3 +133,245 @@ coherence は同じ仮定ではない．また，全次数の $R$-flatness を
 この結果が示す具体的な研究目標は，適切な有限型 chart 上で
 双対代数の flatness を証明し，長さ四の Koszul 複体の障害加群を
 有限個の斉次元で生成することである．
+
+\subsection{一つの頂点の整域性による平坦性の判定}
+
+以下は \texttt{as-decidability} の
+\href{https://github.com/uedakazushi/as-decidability/blob/883b3fd411c189a763d6d8d7a671779fc76a417f/papers/sections/flat-one.tex}{固定版の \texttt{papers/sections/flat-one.tex}}
+の補題 \texttt{fo-growth} の前半と命題 \texttt{fo-quotient} を用いる．
+同稿の系 \texttt{fo-path} の二項係数型の仮定をここでは置かず，
+式~\eqref{eq:hilbert-inverse} と四頂点を巡る矢を使う．
+
+\begin{proposition}\label{prop:v5-corner-flatness}
+$R$ を複素数体上の滑らかな既約多様体の閉点の局所環，
+$\mathfrak m$ をその極大イデアルとする．
+各頂点成分が有限自由で相補幅の積が完全対合となる
+標準型の四周期二次 Frobenius 族を折り畳んで $E$ とし，
+$S=E_0=R^4$，$A=E^!$，$C=A/\mathfrak m A$ と置く．
+双対は第\ref{sec:tensor}節と同じ向きに取り，
+幅 $n$ で始点 $i$ の成分を $e_{i+n}A_n e_i$ と書く．
+頂点の添字は四を法とする．
+$A$ は右次数付き coherent であり，
+右相対 Koszul 候補複体は $S$ を分解すると仮定する．
+頂点冪等元の一つ $e$ で $eCe$ が整域ならば，
+各 $A_n$ は $R$ 上自由であり，閉ファイバーは Koszul である．
+整域性は，$eCe$ の任意の非零斉次両側イデアルが
+左乗法の単射となる元を含むという条件に弱められる．
+\end{proposition}
+
+\begin{proof}
+まず，同じ固定版の
+\href{https://github.com/uedakazushi/as-decidability/blob/883b3fd411c189a763d6d8d7a671779fc76a417f/papers/sections/relative-cobar.tex}{\texttt{relative-cobar.tex}}
+の命題 \texttt{rc-base} により，左相対複体も $S$ を分解する．
+ここでは $S$ が基底の有限直積で，二次代数 $E$ が各幅・頂点対で
+有限自由であることを使い，$A$ の平坦性は使わない．
+増大項を外した左複体を $K_l$ とすると，補題 \texttt{fo-growth} の前半により
+$K_l(C)$ のホモロジーは全内部次数を合わせて有限次元である．
+実際，$C$ は中心の有限個の元による商であり，右 $A$ 上有限表示である．
+右次数付き coherent 性により各段有限生成な右射影分解があり，
+$\Tor_j^A(C,S/\mathfrak m S)$ は有限次元である．
+一方，$K_l(A)$ と $R$ の正則パラメータ系の Koszul 複体の
+$R$ 上のテンソル積の全複体は $S/\mathfrak m S$ の左射影分解となる．
+先に $K_l(A)$ のホモロジーを取ると $S$ が残るためである．
+$C$ を $A$ 上でテンソルするとパラメータの微分は零だから，
+$H_j(K_l(C))$ は上の Tor の直和因子である．
+
+始点を行，終点を列とする頂点別 Hilbert 行列を $\mathcal H_C(t)$ とすると，
+前段の Euler 標数により $\mathcal Q(t)\mathcal H_C(t)$ は多項式行列となる．
+ここで $\mathcal Q(t)$ は式~\eqref{eq:hilbert-inverse} の行列である．
+$\det\mathcal Q(t)=(1-t^4)^4$ より $\dim_\kk C_n=O(n^3)$ である．
+一方，分数体上では相対完全性から Hilbert 行列が $\mathcal Q(t)^{-1}$ になる．
+対角余因子は $1+c_i(t^4+t^8)+t^{12}$，
+$(c_0,c_1,c_2,c_3)=(19,79,179,19)$ である．$t=1$ での値は順に $40,160,360,40$ なので，
+どの頂点でも一般ファイバーの corner の累積増大は四次である．
+
+命題 \texttt{fo-quotient} により，$C$ には各内部次数，各頂点対で
+$A$ の一般階数と同じ次元を持つ斉次商 $C/I$ がある．
+ここで剰余体は非可算である．具体的には，$\dim R>0$ のとき正則局所環を完備化し，
+各次数の一般階数を実現する表示行列の小行列式の最低次項が全て非零となる方向を選ぶ．
+その形式直線に引き戻し，離散付値環上の torsion を除いて特殊化すればよい．
+$\dim R=0$ では $I=0$ とすればよい．
+
+$eIe\ne0$ ならば $B=eCe$ において左乗法が単射となる $x\in eIe$ を取る．
+その最高次数を $b$ とすると
+\[
+ \dim_\kk(B/eIe)_{\le n}\le \dim_\kk B_{\le n}-\dim_\kk B_{\le n-b}=O(n^3).
+\]
+これは $e(C/I)e$ の四次の累積増大に反する．従って $eIe=0$ である．
+従って全ての $eA_n e$ の最小生成元数は一般階数と一致する．
+最小自由被覆の核は整域上の自由加群の torsion 部分加群だから零である．
+
+次に，この一頂点の自由性と相対完全性から $A$ 全体に $R$-torsion が
+ないことを示す．相対複体の最高次微分は左右とも単射であり，
+幅一と幅三の完全対合により，頂点ごとに隣接する全ての矢による乗法を並べたものである．
+従って非零の斉次経路には，右にも左にも積を非零に保つ矢を選べる．
+非零の torsion があれば次数と頂点対に分け，左右それぞれ三回以内の延長で
+$eAe$ 内の非零 torsion となり，自由性に反する．
+
+正則パラメータを一つ割ると，全項上でその作用が単射であるため，
+複体の短完全列により相対完全性は保たれる．一頂点の自由性も保たれる．
+残る正則局所環上でこの議論を繰り返すと，パラメータ系は各 $A_n$ 上正則となる．
+その Koszul 複体により $\Tor_1^R(A_n,R/\mathfrak m)=0$ を得て，
+各次数の有限生成性と中山の補題から自由性が従う．
+各内部次数の増大した有界自由複体は分裂完全なので，閉ファイバーでも完全である．
+\end{proof}
+
+\begin{corollary}\label{cor:v5-corner-serre}
+$\mathcal I^{\mathrm{quad}}$ 上の有限型 chart で，標準型の四周期二次
+Frobenius 族が与えられているとする．一般点が AS となる各被約既約閉部分族の
+ある滑らかな非空アフィン開部分において，相対二次双対が右次数付き coherent
+であり，各閉点で，少なくとも一つの頂点の corner が整域であるか，
+または閉ファイバーの二次双対が左 Noetherian であると仮定する．
+このとき AS locus は開であり，一様有限 Serre 判定が存在する．
+\end{corollary}
+\begin{proof}
+右相対 Koszul 複体の正のホモロジーは右有限生成である．
+一般点で消えるから，有限個の斉次生成元を一つの非零元の局所化で同時に消せる．
+次数付き coherent 性は中心的局所化で保たれる．その開部分の各閉点で，
+一頂点の仮定があれば前命題を適用する．左 Noetherian の場合は同じ固定版の
+\texttt{flat-one.tex} の定理 \texttt{fo-flat} の左右を交換して適用する．
+実際，滑らかな閉点の局所環は正則で複素数体上本質的有限型であり，
+最高次は頂点ごとに階数一，頂点置換は恒等で，必要な完全対合もある．
+この定理の仮定には各始点の二項係数型の次元公式はない．
+いずれも閉ファイバーで Koszul 性を得る．命題~\ref{prop:tensor-reduction} と体上の二次双対性により，
+これらの閉点は全て AS となる．命題~\ref{prop:as-countable-open-tests} の
+各開条件の補集合が空でなければ閉点を含むので，開部分の全点が AS となる．
+一般点が非 AS の既約閉部分族では，ある一つの Serre 条件の閉補集合が
+その全体を含む．Noether 帰納法と命題~\ref{prop:serre-constructibility-criterion}
+で結論を得る．
+\end{proof}
+
+系~\ref{cor:classical-local-noetherian-as} の証明より，古典点の $e_0Ce_0$ は $V_5$ の反標準切断環であり整域である．
+全候補での上記仮定の成立と検査次数の実効的な上界は未証明である．
+
+\subsection{標準型の古典商環と積の非消滅}
+
+\begin{theorem}\label{thm:v5-goldie-ranks}
+標準型の AS 正則代数の四周期表示を折り畳んで $R$ とする．
+$R$ は右 Noetherian かつ左次数付き coherent と仮定する．
+特に左右 Noetherian な標準型はこの仮定を満たす．
+$R$ は素で，古典商環はある斜体 $D$ に対する $\operatorname{Mat}_7(D)$ である．
+頂点冪等元 $e_0,e_1,e_2,e_3$ の行列階数は順に $1,2,3,1$ である．
+特に $e_0Re_0,e_3Re_3$ は整域である．
+$i\le j\le k$ かつ $j\equiv0,3\pmod4$ なら，
+二つの非零経路 $x\in A_{ij}$，$y\in A_{jk}$ の合成 $yx$ は非零である．
+\end{theorem}
+
+\begin{proof}
+定理~\ref{thm:v5-as-serre-recognition} の証明末尾より，展開の
+左右 Noetherian 性は折り畳みの通常の左右 Noetherian 性を与える．
+まず片側を弱めた仮定で半素性を示す．出典は \texttt{as-decidability} の
+\href{https://github.com/uedakazushi/as-decidability/tree/883b3fd411c189a763d6d8d7a671779fc76a417f/papers/sections}{固定版の \texttt{papers/sections}} とする．
+同稿 \texttt{indexed-semiprime.tex} の補題 \texttt{is-concentration} と
+定理 \texttt{is-semiprime} の証明（連結次数付きの場合の Chen--Liu の議論）に，
+\texttt{flat-one.tex} の定理 \texttt{fo-flat} の証明の左零化域の選択を組み合わせる．
+この際，二項係数型の次元公式を要しない箇所を明記する．
+
+非零平方零イデアルがあれば最高項で斉次なもの $I$ に移れる．
+非零斉次両側イデアル $N\subset I$ で左零化域 $\mathfrak p$ を極大に取る．
+右 Noetherian 性より両側イデアルの昇鎖は停止する．
+斉次両側イデアル $J$ が $\mathfrak p$ に含まれないとき，
+$JN\ne0$ の左零化域も $\mathfrak p$ であり，$\mathfrak p$ は斉次素である．
+最高項を取れば通常の素性を得る．$N$ の有限個の斉次右生成元 $n_a$ を使うと，
+$\mathfrak p$ は左加群の写像 $r\mapsto(rn_a)_a$ の核である．
+左次数付き coherent 性からこの核は左有限生成で，$B=R/\mathfrak p$ は
+両側有限表示となる．補題 \texttt{fo-fractions} により，局所有限な非負次数付き
+右 Noetherian 素環 $B$ は両側の単純 Artin 古典商環 $Q_B$ を持ち，
+両側有限生成な次数付き $B$ 双加群の左右の局所化は両側局所化と一致する．
+
+補題 \texttt{fo-duality} を基底体自身に適用する．四周期の折り畳みにより，
+$R$ の二次双対は幅四の有限次元 Frobenius 代数で，頂点ごとの最高次が一次元，
+頂点置換は恒等である．左右の Koszul 複体は頂点単純加群を分解する．
+各側で有限表示の次数付き加群は有限生成射影加群による有限分解を持つ．
+実際，次数付き coherent 性による最小分解は，反対側の単純加群との
+Tor の消滅により長さ四以下である．従って可逆双加群 $\omega$ があり，
+両側有限表示な次数付き双加群 $X$ に対して，全内部次数を合わせて
+\[
+ \Ext_R^i(X,\omega)\simeq\Ext_{R^{\mathrm{op}}}^i(X,\omega)
+\]
+が自然に成り立ち，共通の双加群は両側有限表示となる．
+右加群に対して $\Ext_R$ と書く．$X=B$ の場合，左右の計算から
+両作用は $B$ を経由する．この双加群を $H_i$，その局所化を $V_i$ とする．
+$B\hookrightarrow N^{\oplus m}$，$b\mapsto(bn_a)_a$ は左単射であり，
+$N$ は $x\mapsto(b\mapsto bx)$ により $\Hom_{R^{\mathrm{op}}}(B,R)$ に入る．
+よって $Q_B\otimes_B N\ne0$ である．$\omega$ は左正則加群のシフトで，
+この Hom の左作用は引数への右乗法から来るので $V_0\ne0$ である．
+
+定理 \texttt{fo-flat} の証明中の集中の計算を記す．$B$ の有限右射影分解を
+$\omega$ で二回双対化し左局所化すると，第二頁の $(i,-j)$ 項は
+$\Hom_{Q_B}(V_j,V_i)$ となる．実際，$H_j$ にも上の左右の双対の一致を適用でき，
+変環の $\Ext_B^p(H_j,H_i)$ を左局所化すると，
+各段有限生成の右自由分解を使って $\Ext_{Q_B}^p(V_j,V_i)$ が得られ，
+$p>0$ では消える．$V_j\ne0$ となる最大の $j$ に対して $(0,-j)$ は
+単純 Artin 環上の非零加群間の Hom だから非零で，入る微分も出る微分も零である．
+総次数零への収束から $j=0$ である．
+
+ここで補題 \texttt{is-concentration} の最後のテンソル積の計算の左右を交換する．
+有限表示次数付き左加群 $M$ の有限射影分解 $P_\bullet$ に対し，各項で
+\[
+ \Ext^q_{R^{\mathrm{op}}}(B,\omega\otimes_R P_a)
+ \quad\text{の左局所化は}\quad V_q\otimes_R P_a
+\]
+である．有限自由加群とその直和因子で確認できる．
+$B$ の左射影分解との二重複体を両順序で計算すれば $a>0$ に対し
+\[
+ \Tor_a^R(V_0,M)
+ =Q_B\otimes_B\Ext_{R^{\mathrm{op}}}^{-a}(B,\omega\otimes_R M)=0
+\]
+となる．$V_0$ は右 $Q_B$ 上忠実平坦だから $\Tor_a^R(Q_B,M)=0$ を得る．
+$N$ に含まれる有限生成斉次左イデアル $L$ ごとに $M=R/L$ とし，
+直極限を取れば $Q_B\otimes_R N\to Q_B$ が単射になる．
+始域は $Q_B\otimes_B N\ne0$ で，$N\subset I\subset\mathfrak p$ のため
+写像は零である．この矛盾で半素性が従う．
+
+半素右 Noether 環の Goldie の定理により右古典商環を
+$Q=\prod_\alpha Q_\alpha$ と単純 Artin 環に分ける．
+$R_{\ge1}$ は本質的右イデアルである．実際，非零の元は右からの全ての矢で
+消えることはなく，これは斉次成分ごとに AS 条件の $\Hom$ の消滅から従う．
+従って $R_{\ge1}Q=Q$ であり，頂点単純加群は局所化で消える．
+$a_i^\alpha$ を $e_iQ_\alpha$ の右 $Q_\alpha$ 加群としての長さとすると，
+右単純加群の線型分解の交代和は
+$\mathcal Q(1)^t(a_i^\alpha)_i=0$ を与える．
+式~\eqref{eq:hilbert-inverse} よりこの核は原始列 $(1,2,3,1)^t$ が張る．
+従ってある正整数 $b_\alpha$ により
+$(a_i^\alpha)_i=b_\alpha(1,2,3,1)^t$ である．
+
+有限生成次数付き右加群の有限最小射影分解を取ると，
+$Q$ に移した長さは $b=\sum_\alpha b_\alpha$ の整数倍となる．
+非零斉次右イデアルなら $R\hookrightarrow Q$ と平坦性によりこの長さは正である．
+$j=0,3$ に対して $e_jR$ の長さは局所化後に $b$ なので，
+非零斉次元 $y\in Re_j$ による左乗法 $e_jR\to yR$ は単射となる．
+実際，核と像がともに非零なら局所化後の長さの和が $2b$ 以上となる．
+これで合成の主張を得る．最高項を取れば非斉次な $y$ でも同じ単射性を得る．
+
+最後に $e_0Q$ の非零右部分加群は分母を払うと $e_0R$ と非自明に交わる．
+その交わりの非零元に右から頂点冪等元と矢を掛けて，
+非零のまま始点を $0$ に移せる．ここでも正次数部分による右零化域の消滅を使う．
+得られた $0\ne y\in e_0Re_0$ による左乗法は $e_0R$ 上単射なので，
+局所化後 $e_0Q$ 上で全単射である．よって部分加群は $e_0Q$ 全体である．
+従って $b=1$ となり，単純因子は一つで，四頂点の長さの和は七である．
+非零両側イデアル $J$ に対し $JQ$ は $R$ の左作用で保たれ，
+正則元はこの有限長右 $Q$ 加群に単射，従って全射に作用する．
+よって $JQ$ は両側イデアルであり $Q$ に等しい．
+従って $IJ=0$ なら $IQ=IJQ=0$ となり，$R$ は素である．
+補題 \texttt{fo-fractions} を今度は $R$ 自身に適用すると $Q$ は両側の古典商環である．
+\end{proof}
+
+\begin{corollary}\label{cor:v5-goldie-overlap}
+左右 Noetherian AS 点を与える pair $(R,S)$ の overlap $K$ は，
+全ての $0\ne\alpha\in R^*$ と $0\ne\beta\in S^*$ に対して
+\[
+ \rank\big((\alpha\otimes1)|_K:K\to V_2\big)\ge2,\qquad
+ \rank\big((1\otimes\beta)|_K:K\to V_0\big)\ge2
+\]
+を満たす．これは $\mathcal I$ 上の有限個の行列から判定できる開条件である．
+\end{corollary}
+\begin{proof}
+式~\eqref{eq:overlap-coevaluation} で復元した二次関係のうち，
+$V_2\otimes K^*$ 内のものは前者の写像全体であり，
+$K^*\otimes V_0$ 内のものは後者の写像全体である．
+incidence の全射条件により，非零の $\alpha,\beta$ は非零の写像を与える．
+階数一なら，中間頂点がそれぞれ $3,0$ である二本の非零矢の合成が零となり，
+前定理に反する．各階数一以下の条件は二次小行列式の消滅で定まり，
+$\alpha,\beta$ をそれぞれ射影化して底へ射影すれば閉条件となる．
+\end{proof}

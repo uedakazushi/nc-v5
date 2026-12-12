@@ -88,5 +88,12 @@ if __name__ == "__main__":
     representatives = Counter((kind, len(a)) for kind, (a, _, _) in remaining)
     assert representatives == {(0, 3): 5, (0, 4): 3, (1, 3): 5, (1, 4): 4,
                                (2, 3): 5, (2, 4): 3}, representatives
+    # These are the only data used by the endpoint argument, before duality.
+    for _, (source, target, ranks) in remaining:
+        if len(source) == 3:
+            assert (source, target) == ((2, 3, 0), (0, 3, 2))
+        else:
+            assert (source, target) == ((1, 2, 2, 0), (0, 2, 2, 1))
+            assert ranks[1] <= 2 and ranks[-2] <= 2
     print(dict(sorted(counts.items())))
     print(dict(sorted(representatives.items())))

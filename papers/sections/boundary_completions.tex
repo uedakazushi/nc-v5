@@ -3989,3 +3989,255 @@ $U,B'-\lambda C,C$ を用いる。接合の各重みブロックに指定階数�
 \texttt{scripts/check\_coincident\_basepoint\_lower\_incidence.py}
 を引数 \texttt{0} で実行すると再現できる。
 \end{proof}
+
+\subsection{端の二矢と両行列式が零となる対}
+
+\begin{theorem}[同基点型の全排除]\label{thm:quadratic-coincident-empty}
+命題~\ref{prop:quadratic-basepoint-parabolic-orbits} の同基点型には，
+両方向に剛な Schur 補完が存在しない．
+\end{theorem}
+\begin{proof}
+非零第二行列式枝は系~\ref{cor:quadratic-coincident-basepoint-nonsingular-empty}
+で除かれた．零枝では命題~\ref{prop:quadratic-coincident-basepoint-singular-lower-mixed}
+に残る五十九組を，転置による縮約の前に一括して扱う．同命題の列挙で
+源と標的の重み次元列 $(a,b)$ および接合階数列 $\rho$ を読むと，
+\[
+\begin{array}{c|c|c|c}
+ &a&b&\text{端の接合階数}\\\hline
+ \text{三重み}&(2,3,0)&(0,3,2)&\text{不問}\\
+ \text{四重み}&(1,2,2,0)&(0,2,2,1)&\rho_{-1},\rho_2\le2
+\end{array}
+\]
+となる．この表の照合も同命題のスクリプトに含めた．
+第二側の重み空間を $S_i,T_i$，重み零の矢を $U_i:S_i\to T_i$，
+二矢の線形結合を $D(z)=z_1B+z_2C$ と書く．対応する持上げを
+$X(z),Y(z)$ とすれば
+\[
+ D(z)=X(z)U-UY(z),\qquad X(z)D(z)=D(z)Y(z).
+\]
+Schur 性から三矢の共通核も共通余核も零である．
+
+\paragraph{三重み．}
+$D(z)$ の二ブロックを $P(z):S_0\to T_1$，$L(z):S_1\to T_2$ とする．
+$L(z)=X_1(z)U_1$ なので $\ker U_1$ は共通核に含まれ，
+$U_1$ は同型である．これにより $S_1=T_1=V$ と同定すると
+$P(z)=-Y_0(z)$，$L(z)=X_1(z)$ であり，第二式から $2L(z)P(z)=0$ となる．
+両束は非零で，一般階数の和は $\dim V=3$ 以下である．
+従って一方は一般階数一であり，転置して $P$ がそうであるとしてよい．
+階数一の束は共通の像直線または共通の核超平面を持つ．実際，
+二つの階数一の生成元で像も行空間も異なれば，その和は階数二となる．
+共通核はないので像直線 $H$ が固定され，$L(z)H=0$ が一般の $z$，
+従って全ての $z$ で成り立つ．$V=H\oplus H'$ と分けると
+$S_0,H$ と $H',T_2$ の二部分に表現が分裂し，矛盾する．
+
+\paragraph{四重み．}
+$T_1$ への全ての像は $\im U_1$ に入り，
+$S_2$ から出る全ての矢は $\ker U_2$ を殺す．従って $U_1,U_2$ は
+ともに同型で，これらを用いて $S_1=T_1=V$，$S_2=T_2=W$ とする．
+$B,C$ の最初の列を $p_v,p_w\in V$，最後の行を $r_v,r_w\in W^*$ と書く．
+差重み $-1$ の接合は，第一側の重み一の列と重み二の行による
+\[
+ \begin{pmatrix}-p_w&p_v&0\\0&-p_w&p_v\end{pmatrix}
+\]
+であり，$p_v,p_w$ が独立なら階数三になる．差重み二では第一側の
+重み零の列と重み一の行により，対角型と非半単純型でそれぞれ
+\[
+ \begin{pmatrix}-r_v&0\\t r_w&r_v\\0&-r_w\end{pmatrix},
+ \qquad
+ \begin{pmatrix}-r_v-r_w&0\\r_w&r_v\\0&-r_w\end{pmatrix}
+\]
+を得る．$t\ne0$ なので，いずれも $r_v,r_w$ が独立なら階数三になる．
+従って表の上界により
+\[
+ 0\ne H\in\Hom\bigl(V/\langle p_v,p_w\rangle,\ker r_v\cap\ker r_w\bigr)
+\]
+を取れる．源でも標的でも重み一から二にだけこの写像を置く．
+$U$ とは同定により可換で，二矢との合成は両順序で零である．
+これは非零かつ平方零の自己準同型であり，Schur 性に反する．
+\end{proof}
+
+\begin{corollary}[五成分独立な二次核]\label{cor:quadratic-full-span-classical}
+両方向に剛な接合階数十八の Schur 対の一方が一般階数四，原始核次数 $(2,2)$ で，
+左右の少なくとも一方の核の五成分が独立ならば，その対は古典型である．
+\end{corollary}
+\begin{proof}
+二つの net の交換と同時転置を許し，右核の成分が独立とする．
+その張る二次式の超平面を消す対称形式の階数を考える．
+定理~\ref{thm:jordan-split-no-singular-completion} の証明冒頭の
+一次 syzygy の議論により，階数三では古典 net になり，階数二では
+左原始核が一次になる．前者には命題~\ref{prop:classical-rigid-schur-completion}
+が適用でき，後者は仮定に反する．階数一では超平面は一点で消える
+全二次式の空間である．命題~\ref{prop:quadratic-basepoint-parabolic-orbits}
+の表示で $\alpha,\beta$ が従属なら，左核 $\beta L_1-\alpha L_2$ から
+共通一次因子を除ける．従って両者は独立で，左核も五成分独立となる．
+その全軌道は定理~\ref{thm:quadratic-distinct-e21-empty}，
+\ref{thm:quadratic-distinct-e22-empty}，\ref{thm:quadratic-coincident-empty}
+により排除される．
+\end{proof}
+
+\begin{lemma}[四成分二次核どうしの接合]\label{lem:quadratic-four-pair}
+一般階数四で左右原始核次数が $(2,2)$ の二つの Kronecker brick が，
+それぞれ少なくとも一方の核の成分空間の次元を四とする．
+このとき $\rank\Phi(M,N)\ge19$ である．
+\end{lemma}
+\begin{proof}
+補題~\ref{lem:quadratic-four-double-scalar-block} と
+定理~\ref{thm:no-linear-four-component-partner} の証明の block 表示から，
+両 net はそれぞれ
+\[
+ \begin{pmatrix}\ell_1&c&e\\0&K&d\\0&0&\ell_0\end{pmatrix}
+\]
+の形である．$\ell_1,\ell_0$ は比例すれば商から部分表現への
+非零写像を与えるから独立である．また $cz\bmod\ell_1$，
+$z^td\bmod\ell_0$ はともに非零である．一方が零なら一次核を得るからである．
+
+両側の二本ずつの一次式の間で非零の配対の個数を $s$ とする．
+三次元の完全対合なので $s\ge1$ である．接合の対角 block の階数和は
+$9+4\cdot2+s$ である．ここで $\Phi(K,K)$ は行列式の絶対値が二で，
+$K$ の非零点での階数は二である．従って階数十八以下なら $s=1$ であり，
+全ての対角階数下界が等号となる．特に一方の三角表示だけを用いた下界でも，
+他方の二つの一次式による評価の階数は，配対の非零な側で三，零の側で二である．
+実際，中央の $K$ との接合の階数は $9+2+2$ 以上であり，
+二つの評価の階数はそれぞれ三以上，二以上である．
+
+同時転置と block 順の反転により，$M$ 側の非零配対を先頭に置く．
+双対な矢座標を選び $M$ の一次式を $u,v$，$N$ の対応する二式を
+$u^*,w^*$ に取れる．実際，$u^*$ の核内で $v$ を補う $w$ を
+$w^*(w)=1$ と選べばよい．非零配対の値はあらかじめ一にする．
+$K$ の矢変換は左右の定数変換に吸収される．
+$N$ の非零配対が末尾の場合には，表示を求める際に $N^t$ を用い，
+接合計算では転置を戻す．
+
+$M$ の座標で $z=(u,v,w)^t$ とする．$w^*$ で階数二なので，
+$K$ の右核と左核により $cz$ と $z^td$ の $w^2$ 係数が零になる．
+$u^*$ で階数三なので，先頭の非零 scalar を消去した後の $d$ は
+$K(u^*)$ の像に入り，$z^td$ の $u^2$ 係数も零となる．よって
+\[
+ cz\equiv av^2+bvw\pmod u,\qquad
+ z^td\equiv \delta uw\pmod v,\qquad (a,b)\ne(0,0),\quad \delta\ne0.
+\]
+定数変換により $\delta=1$ とし，$c=(0,av,bv)$，$d=(0,0,u)^t$ とする．
+実際，法とした一次式の倍を外側の行列操作で除き，残る一次 syzygy は
+$K$ の行または列の定数結合で除ける．その際の角成分の変化を含め，
+$e$ は $u,v$ を法として $hw$ にできる．$w^*$ で $c,d$ ともに消えるので
+階数二から $h=0$ である．従って標準形は
+\[
+ F(u,v,w;a,b)=
+ \begin{pmatrix}
+ u&0&av&bv&0\\
+ 0&0&-w&v&0\\
+ 0&w&0&-u&0\\
+ 0&-v&u&0&u\\
+ 0&0&0&0&v
+ \end{pmatrix}.
+\]
+相手も同じ計算で $G=F(u^*,w^*,v^*;c',d')$ または $G^t$ である．
+添字を零から数え，テンソル基底を第一因子優先の辞書式順序で並べる．
+次の表は指定した六行・六列を除いた十九次小行列式である．
+\[
+\begin{array}{c|c|c|r}
+  &\text{除く行}&\text{除く列}&\det\\\hline
+ \Phi(F,G)&4,5,19,20,23,24&1,4,5,19,20,24&b\\
+ \Phi(F,G)&4,5,19,20,23,24&1,4,5,19,20,23&-2a\\
+ \Phi(F,G^t)&1,4,5,20,23,24&1,4,5,19,20,24&-1
+\end{array}
+\]
+展開は \texttt{scripts/check\_singular\_pair.py} で再現できる．
+各場合で少なくとも一つが非零となり，矛盾する．
+\end{proof}
+
+\begin{theorem}[両行列式が恒等的に零となる場合の分類]
+\label{thm:both-singular-classical}
+接合階数十八の両方向に剛な Schur 対で，二つの行列式がともに恒等的に
+零となるのは古典対の一軌道だけである．特に標準 $V_5$ 型 AS 正則
+$\mathbb Z$-代数のこの部分は添字付き同型を除いて古典型一つであり，
+左右 Noetherian である．
+\end{theorem}
+\begin{proof}
+一般階数は両側とも四である．系~\ref{cor:first-net-five-kernel-types} と
+系~\ref{cor:linear-kernel-partner-nonsingular} を対の両順序に適用すると，
+両側とも原始核次数は $(2,2)$ である．補題~\ref{lem:primitive-quadratic-small-span}
+から各核の成分空間の次元は四以上である．五次元のものがあれば
+系~\ref{cor:quadratic-full-span-classical} が適用でき，残りは
+補題~\ref{lem:quadratic-four-pair} に反する．対の交換は接合のテンソル因子を
+入れ替え，同時転置は接合を転置するので，両方向の剛性を保つ．
+古典対の両 net は五次元既約 $\SL_2$ 表現への随伴表現の作用に由来し，
+一般の半単純元は重み零の直線を核に持つ．従っていずれも行列式は零である．
+古典対の同変写像は各側でスカラーを除き一意で，交換・同時転置も
+自己双対性により同じ軌道を与える．AS 対象には
+命題~\ref{prop:quadratic-frobenius-two-bricks} と系~\ref{cor:two-sided-rigidity-gates}
+が適用でき，結論は系~\ref{cor:classical-net-finite-recognition} から従う．
+\end{proof}
+
+\subsection{四成分二次核の相手の行列式が非零の場合}
+
+\begin{proposition}\label{prop:quadratic-four-regular-compression}
+$M$ は一般階数四，原始核次数 $(2,2)$ で成分空間が四次元の核を持ち，
+$\det N\not\equiv0$ とする．両方向に剛な接合階数十八の Schur 対なら，
+矢座標と基底を選び
+\[
+ M=\begin{pmatrix}u&c&gw\\0&K&d\\0&0&v\end{pmatrix},\qquad
+ c=(0,av+bw,c_0w),\quad d=(d_0u+ew,0,fw)^t,\qquad N=(A,B,I)
+\]
+と書ける．ここで $Kz=0$ となる標準交代行列の第一行を $(0,-w,v)$ とし，
+$(a,b,c_0),(d_0,e,f)$ はいずれも非零である．接合階数十八は
+\[
+ \rank P=8,\qquad P=
+ \begin{pmatrix}
+ A&aB^2+bB+c_0 I&(aB+bI)(d_0A+eI)+gI\\
+ 0&[A,B]&d_0A^2+eA+fI\\
+ 0&0&B
+ \end{pmatrix}
+\]
+と同値である．$p=\rank A$，$q=\rank B$，$h=\rank[A,B]$ とすれば
+\[
+ 1\le p,q\le4,\qquad 5\le p+q\le7,\qquad
+ 1\le h\le8-p-q,\qquad \ker B\not\subset\im A.
+\]
+さらに $p=4$ なら $\im[A,B]\not\subset\im A$，
+$q=4$ なら $\ker B\not\subset\ker[A,B]$ である．
+\end{proposition}
+
+\begin{proof}
+補題~\ref{lem:quadratic-four-pair} の冒頭と同じ三角表示で二つの一次式を
+$u,v$ とする．それらの張る平面外で $N$ の評価が可逆な点 $w$ を選べる．
+$u,v,w$ を基底とし，その双対座標で $N$ の第三係数を単位行列にする．
+二つの二次式をそれぞれ $u,v$ を法として持ち上げれば表示の $c,d$ を得る．
+角は $u,v$ の倍を引ける．接合の変数を $(x,y,z',t,s)$ と書くと，
+中央の三行のうち二行から $y=At$，$z'=Bt+(d_0 A+eI)s$ となる．
+残りは $P(x,t,s)^t=0$ であり，単位行列二つの消去で階数は十下がる．
+
+先頭の一行だけを変える十五次元の変形空間上で，
+第一方向の接合微分は階数五であることを示す．$P_u$ を先頭の一次式による
+部分表現，$Q=M/P_u$ とする．$Q$ は $P_v$ の $K$ による非分裂拡大である．
+$K$ と各一次式の間の両方向の Hom は零であり，
+$P_u,P_v$ の間の Hom も零である．従って $\Hom(P_u,Q)=0$，
+$\End Q=\kk$ である．後者では自己準同型が $K$ を保ち，両因子上の
+スカラーが拡大類の非零性により等しいことを使う．
+基底変換の微分 $XM-MY$ が先頭行だけに台を持てば，
+商写像 $\pi:M\to Q$ との合成 $(\pi X,\pi Y)$ は $M\to Q$ の射である．
+これは $\pi$ の定数倍だから，共通スカラーを引いて $X,Y$ はともに
+先頭行だけに台を持つ．この十次元は Schur 性により単射に作用する．
+剛性により接合微分の核は基底変換の像に等しいので，階数は五である．
+
+特に角だけの変化 $\delta g=1$ は接合微分で消えない．実際，先頭行の
+基底変換の微分で $c$ を保つには，$cz\bmod u\ne0$ より
+$X_{11}=0$（添字は一から数える）である．さらに $u=0$ での $K$ に
+共通左核はないから，$X$ の中央三列も零である．角には $u,v$ の倍しか残らない．
+この微分は $\ker P$ の末尾成分 $s\in\ker B$ を先頭に写すから，
+$\ker B\not\subset\im A$ を得る．従って $p,q\le4$ である．
+$p+q<5$ なら $A,B$ の共通右核と共通左核から両者と可換な階数一行列を作れる．
+また $A,B$ が可換でも共通中心化代数はスカラーだけにはならない．
+$N$ の Schur 性と $P$ の対角階数下界から全ての数値制約が従う．
+
+$p=4$ とし，$0\ne\lambda$ が $\lambda A=0$ を満たすとする．
+接合の左核ベクトルの先頭成分は $\kk\lambda$ に入る．
+$\lambda B=b'\lambda$ なら，先頭行変形の接合微分は右核ベクトル $\xi$ の
+$(1\otimes\lambda)\xi$ に対する一つの線形汎関数で決まる．
+実際，各左核ベクトルには先頭成分の比例定数を掛ければよい．
+一方，$\Phi\xi=0$ を $\lambda$ で縮約すると
+$(1\otimes\lambda)\xi\in\ker M(0,b',1)$ となる．
+$K$ の非零点での階数は二なので，この核の次元は三以下であり，
+先頭行変形の階数五に反する．従って $\lambda BA\ne0$ である．
+$q=4$ は同時転置して block の順を反転し，$u,v$ を交換すれば従う．
+\end{proof}

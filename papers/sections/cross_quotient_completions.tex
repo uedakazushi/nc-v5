@@ -12420,7 +12420,8 @@ $(k+1)$ 次小行列式を展開する。第二 net の係数の単一の単項�
 空行列の行列式は一であるため，階数零のブロックの核・余核に対する
 座標射影をこの理由で落とすことはできない。
 修正版で重み三の既存被覆の外に候補が現れることを確認した。
-この節の旧版の節点値非零型の被覆数と，そこから導いた全排除の主張は再検証中である。
+節点値非零型の全排除は命題~\ref{prop:cross-nodal-corrected-census} の訂正後の被覆から
+系~\ref{cor:cross-nodal-nonzero-value-nonsingular-empty} で改めて導く。
 以下の旧数値と旧計算は履歴として掲載し，現行の完全な被覆として用いない。
 ただし，命題~\ref{prop:cross-nodal-weight-five-normalized} の重み五は修正版で再計算した。
 命題~\ref{prop:cross-nodal-connected-blocks} の直和分解はこの計算に依存しない。
@@ -18005,4 +18006,67 @@ $B$ を固定し $Q=I-tP-sB$ とすれば正規化点も固定される。
 一方 $\operatorname{tr}(P^2)=\rho^2+2\alpha\gamma+\operatorname{tr}(A_0^2)$ は
 $\gamma\ne0$ により一次で変化する。
 従って第二方向の剛性に反し，残余は全排除される。
+\end{proof}
+
+\subsection{線型原始核を持つ第一 net の残る候補}
+
+\begin{corollary}[線型原始右核を持つ第一 net の二型と一族]
+\label{cor:linear-kernel-residual-two-and-one}
+線型原始右核を持つ AS 第一 net は，核次数 $(1,3,0)$ を持ち，
+source，target，三つの矢の定数基底変換の下で次のいずれかである．
+\begin{enumerate}
+\item 分裂商の $\{3,3\}$ 型，すなわち $(f,g)=(w^2-v^2,w^2-u^2)$．
+\item 非分裂な交差二直線商の貼合せ型 $(f,g)=(w(w-v),-w^2(w-u))$．
+\item 同じ非分裂商の一変数族
+$(f,g)=(w(w-v),-w(w-u)(w-\lambda u))$．
+ここで $\lambda\in\mathbb C\setminus\{0,1\}$ とし，
+$\lambda\mapsto1-\lambda$ と $\lambda\mapsto1/\lambda$ が生成する
+$S_3$ 作用で同一視する．
+\end{enumerate}
+いずれの場合も第二行列式は恒等的には零でない．
+これは必要条件であり，各候補での AS completion の存在は主張しない．
+\end{corollary}
+
+\begin{proof}
+系~\ref{cor:linear-kernel-as-candidate-list} の十四型と二族を出発点とする．
+AS completion は rigid Schur completion であり，
+系~\ref{cor:linear-kernel-partner-nonsingular} により第二行列式は非零である．
+
+分裂商では，命題~\ref{prop:split-quotient-ten-orbits} の十型から
+系~\ref{cor:jordan-split-three-full-exclusions} と
+定理~\ref{thm:diagonal-eight-no-rigid-completion} で除いた六型を引くと，
+$\{i,3\}$，$0\le i\le3$ の四型が残る．
+定理~\ref{thm:split-zero-three-exclusion} で $\{0,3\}$ 型を除く．
+$\{1,3\}$，$\{2,3\}$ 型では，命題~\ref{prop:split-nonmonomial-high-multiplicity}
+の表示で第二行列式を $u^rH(v,w)$ と書く．
+定理~\ref{thm:split-nonmonomial-multiplicity-four-exclusion} により $r\le3$ であり，
+定理~\ref{thm:split-nonmonomial-multiplicity-zero-exclusion}，
+\ref{thm:split-nonmonomial-multiplicity-one-excluded}，
+\ref{thm:split-nonmonomial-multiplicity-three-excluded} により $r=0,1,3$ は除かれる．
+$r=2$ なら定理~\ref{thm:split-one-three-multiplicity-two-semisimple-excluded}，
+\ref{thm:split-two-three-multiplicity-two-semisimple-excluded} により
+零側の Jordan 型は $(2,1)$ に限られ，これもそれぞれ
+定理~\ref{thm:split-one-three-multiplicity-two-mixed-excluded}，
+\ref{thm:split-two-three-multiplicity-two-mixed-excluded} に反する．
+
+非分裂な交差二直線商では，系~\ref{cor:cross-conic-all-orbit-strata} の
+節点値零かつ $fg\ne0$ の八型のうち，$(v^2,u^3)$ は
+系~\ref{cor:cross-v-square-u-cube-exclusion} で既に除かれている．
+残る七型のうち $(v^2,u^2w)$，$(v^2,uw^2)$，$(vw,u^3)$ は順に
+定理~\ref{thm:cross-coupled-alpha-one-exclusion}，
+\ref{thm:cross-coupled-alpha-two-exclusion}，
+\ref{thm:cross-vw-u-cube-exclusion} で除かれる．
+$(vw,u^2w)$，$(vw,uw^2)$ は順に
+命題~\ref{prop:cross-vw-u-square-w-final-layout-complete}，
+\ref{prop:cross-vw-u-w-square-quartic-final-layout-last} で，
+$(v^2,uw(w-u))$，$(vw,uw(w-u))$ は順に
+系~\ref{cor:cross-coupled-distinct-roots-excluded}，
+\ref{cor:cross-product-distinct-roots-excluded} で除かれる．
+
+節点値非零では $(w^2,-w^3)$ が定理~\ref{thm:diagonal-eight-no-rigid-completion}
+で既に除かれ，出発点に含まれるのは三型と二族である．
+命題~\ref{prop:cross-nodal-corrected-census} の訂正後の被覆に基づく
+系~\ref{cor:cross-nodal-nonzero-value-nonsingular-empty} で
+$f=w^2$ の一型と一族および $(w(w-v),-w^3)$ を除くと，
+主張の非分裂商の一型と一族だけが残る．
 \end{proof}

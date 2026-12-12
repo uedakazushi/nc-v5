@@ -1,6 +1,26 @@
 # 再現手順と現在の検証範囲
 
-2026-12-06 / v0.610。[研究方針](../00_research_plan.md) が再開の入口。
+2026-12-12 / v0.611。[研究方針](../00_research_plan.md) が再開の入口。
+
+## 両行列式零の分類と構造定理（v0.611）
+
+リポジトリ直下で Python 3、SymPy、python-flint を使用し、次を実行した。assert を有効にする。
+
+```bash
+python scripts/check_coincident_basepoint_six_weights.py
+python scripts/check_coincident_basepoint_five_weights.py
+python scripts/check_coincident_basepoint_lower_mixed.py
+python scripts/check_coincident_basepoint_lower_duality.py
+python scripts/check_singular_pair.py
+```
+
+- 同基点の混合二階作用の検査に、転置前の59組が二つの次元列のいずれかであり、四重みでは両端の接合階数が2以下であることの照合を加えた。`thm:quadratic-coincident-empty` はこの段階から直接証明でき、後続の転置と個別のイデアル計算は不要である。
+- 最後のスクリプトは `lem:quadratic-four-pair` の中央ブロックの行列式の絶対値2と19次小行列式 `(b, -2*a, -1)` を記号計算する。さらに `prop:quadratic-four-regular-compression` の二つの単位ブロックの消去を非可換記号で、Hilbert 行列の逆行列の行列式・対角余因子と t=1 の転置核を有理数上で検算した。
+- 線型核の残余二型一族は `cor:linear-kernel-residual-two-and-one` の排除先を照合した。節点値非零の三型・族には v0.506 の訂正後の被覆を使う。従来の全排除の計算証明書を全て再実行したわけではない。
+- [as-decidability 固定版 883b3fd411c189a763d6d8d7a671779fc76a417f](https://github.com/uedakazushi/as-decidability/tree/883b3fd411c189a763d6d8d7a671779fc76a417f/papers/sections) の `relative-flatness.tex`（rf-flat の設定）、`relative-cobar.tex`（rc-base）、`flat-one.tex`（fo-growth の前半、fo-quotient、fo-flat、fo-duality、fo-fractions）、`indexed-semiprime.tex`（is-concentration、is-semiprime の証明）を参照。一般論の該当箇所と本稿への適用を点検した。二項係数型だけの経路非消滅定理は適用しない。右次数付き coherent・相対完全性と閉点一頂点の整域性による平坦性、片側 Noetherian・反対側次数付き coherent な標準 AS の商環の証明は `papers/sections/serre_finiteness.tex`。一様有限認識は同節の族に関する仮定付きである。
+- `latexmk papers/nc-v5.tex` で LuaLaTeX 組版、`build/nc-v5.pdf`（693頁）と SyncTeX を確認した。未解決参照・引用、欠字はない。既存箇所の Overfull と hyperref の PDF 文字列警告が残る。形式証明器と VS Code UI は未実行。人による確認と新規性の最終確認は未了。
+
+## 既存の個別検査
 
 v0.610 の追加排除はリポジトリ直下で `python scripts/check_coincident_basepoint_lower_incidence.py 0` を実行する。Python 3、SymPy、python-flint、Singular 4.4.1 を使用した。有理数上の Gröbner 基底で重み一の接合ブロックの八次小行列式が全消滅する。引数0で辞書式順序の最初の代表のみを検査する。本版の組版と残る29代表の通し検査は未実施。
 
